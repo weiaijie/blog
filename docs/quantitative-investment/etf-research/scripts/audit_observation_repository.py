@@ -16,7 +16,15 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = 'reports/research-observation-publication/catalog.json'
 
 
-def audit(root, catalog, *, live_spool=None, destination=None):
+def verified_cutoff(published, requested):
+    if requested is None:
+        return published
+    if requested > published:
+        raise ValueError('Requested cutoff is later than verified public evidence: ' + published.isoformat())
+    return requested
+
+
+def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None):
     if catalog['schemaVersion'] != 1:
         raise ValueError('Unknown public observation catalog version')
     seed = safe_path(root,catalog['seed']['pack'])
@@ -43,6 +51,7 @@ def audit(root, catalog, *, live_spool=None, destination=None):
         packs.append(pack)
     if catalog['head'] != dict(batchId=exported[-1][0] if exported else None,manifestSha256=previous):
         raise ValueError('Public catalog head does not match the verified chain')
+    verified_cutoff(ceiling, audit_as_of)
     result = dict(schemaVersion=1,publishedBatchCount=len(exported),publishedThrough=ceiling.isoformat(),
                   publishedManifestSha256=previous,liveComparison=None)
     if live_spool is not None:
@@ -69,12 +78,13 @@ def audit(root, catalog, *, live_spool=None, destination=None):
     return result
 
 
-def verify_session(project, destination, day, through):
-    """Recompute a scheduled decision and read its opening evidence from a restored ledger."""
-    observed = instant(through)
-    result = dict(session=str(day), decision=None, opening=None)
+def verify_session(project, destination, day, through, *, as_of=None):
+    """Recompute a scheduled decision and verify opening receipts available by the cutoff."""
+    observed = verified_cutoff(instant(through), as_of)
+    result = dict(session=str(day), asOf=observed.isoformat(), decision=None, opening=None)
     if day > observed.astimezone(TZ).date():
-        return dict(result, status='after_publication_cutoff')
+        status = 'after_requested_cutoff' if as_of is not None else 'after_publication_cutoff'
+        return dict(result, status=status)
 
     from observation_decision_status import FIRST_DECISION, SEALED_INPUT, decision_row
     from observation_labels import check_opens
@@ -105,20 +115,28 @@ def main():
     parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
     parser.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute one scheduled decision and verify opening receipts from public evidence')
+    parser.add_argument('--as-of', type=instant,
+                        help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
+    if args.as_of is not None and args.decision_day is None:
+        parser.error('--as-of requires --decision-day')
     catalog = read(ROOT/CATALOG)
 
     def run(destination):
-        result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination)
+        result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination, audit_as_of=args.as_of)
         if args.decision_day is not None:
-            result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day, result['publishedThrough'])
+            result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day,
+                                                       result['publishedThrough'], as_of=args.as_of)
         return result
 
-    if args.decision_day is not None and args.restore_to is None:
-        with TemporaryDirectory(prefix='etf-session-evidence-') as working:
-            result = run(Path(working) / 'evidence')
-    else:
-        result = run(args.restore_to)
+    try:
+        if args.decision_day is not None and args.restore_to is None:
+            with TemporaryDirectory(prefix='etf-session-evidence-') as working:
+                result = run(Path(working) / 'evidence')
+        else:
+            result = run(args.restore_to)
+    except ValueError as error:
+        parser.exit(2, str(error) + '\n')
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))
 
 

@@ -1,5 +1,5 @@
 from copy import deepcopy
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from shutil import copytree
 import sys
@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from audit_observation_repository import CATALOG, audit
+from audit_observation_repository import CATALOG, audit, verify_session
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 from run_observation_export import TIMER, seal_export
@@ -51,6 +51,27 @@ class ObservationRepositoryTests(unittest.TestCase):
             self.assertEqual(result['publishedThrough'],receipt['asOf'])
             self.assertEqual(result['liveComparison']['unpublishedBatchIds'],[next_export['latest']['batchId']])
             self.assertEqual(result['liveComparison']['sealedBatchCount'],2)
+
+    def test_requested_cutoff_after_publication_does_not_restore(self):
+        catalog = first_published_batch()
+        published = audit(ROOT,catalog)
+        ceiling = instant(published['publishedThrough'])
+        with TemporaryDirectory() as temp:
+            recovery = Path(temp)/'recovery'
+            with self.assertRaisesRegex(ValueError,'later than verified public evidence'):
+                audit(ROOT,catalog,destination=recovery,
+                      audit_as_of=ceiling+timedelta(microseconds=1))
+            self.assertFalse(recovery.exists())
+            at_cutoff = audit(ROOT,catalog,destination=recovery,audit_as_of=ceiling)
+            self.assertEqual(at_cutoff['publishedThrough'],published['publishedThrough'])
+            observed = ceiling - timedelta(days=1)
+            earlier = verify_session(ROOT,recovery,date(2026,11,27),at_cutoff['publishedThrough'],as_of=observed)
+            self.assertEqual(earlier['status'],'after_requested_cutoff')
+            self.assertEqual(earlier['asOf'],observed.isoformat())
+            self.assertIsNone(earlier['decision'])
+            future = verify_session(ROOT,recovery,date(2026,11,30),at_cutoff['publishedThrough'])
+            self.assertEqual(future['status'],'after_publication_cutoff')
+            self.assertIsNone(future['opening'])
 
     def test_deleted_tail_and_changed_receipt_are_rejected(self):
         current = first_published_batch()

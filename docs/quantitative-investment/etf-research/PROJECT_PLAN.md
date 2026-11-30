@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[公开独立研究的按时点复算](reports/2026-11-30-public-research-cutoff/README.md)已加入 --as-of，核对公开截止和真实盘前、开盘回执的微秒边界。
+
 [11 月 30 日 17:45 归档恢复](reports/2026-11-30-scheduled-forward-restore/README.md)已从定时快照恢复 19,012 个文件，核实最新 18 户检查点和前六次失败的原始证据。
 
 [每日触发时点复核](reports/2026-11-30-forward-timer-manager/README.md)已保存 systemd 管理器实际时点与本次服务调用身份，隔离验证陈旧环境时钟和自动重试。
