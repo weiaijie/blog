@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[11 月 30 日 18:30 盘后来源](reports/2026-11-30-pre-observation-sources/README.md)已封存原始响应，记录同日份额、净值和两融尚待披露时的可得范围。
+
 [五日标签到期进度](reports/2026-11-30-label-maturity-queue/README.md)已接到工作台与 Agent，下一到期和已到期待核验分别显示。
 
 [夜间导出定时来源](reports/2026-11-30-observation-export-manager/README.md)已接入 systemd 管理器时钟，同步保留原环境时间与导出截止。

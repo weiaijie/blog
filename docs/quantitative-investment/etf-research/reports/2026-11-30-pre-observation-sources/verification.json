@@ -1,0 +1,105 @@
+{
+  "session": "2026-11-30",
+  "checkedAt": "2026-11-30T10:30:20.929897+00:00",
+  "mode": "validation",
+  "forwardEligible": false,
+  "snapshotManifests": {
+    "20261130T103020Z-559efac0-sse-research-day": "df8d7700c01585e44d8d24f311738f82be0b77d2ff62850ad1e69cfaabb125f4",
+    "20261130T103020Z-7f2fbde5-policy-etf-day": "bd23767fb3e51690357538c1601179648a16c62b3620bbe47432d5f8d1b80c21"
+  },
+  "requests": [
+    {
+      "snapshot": "20261130T103020Z-7f2fbde5-policy-etf-day",
+      "request": "shares_20261130",
+      "expectedDates": [
+        "2026-11-30"
+      ],
+      "status": 200,
+      "receivedAt": "2026-11-30T10:30:20.283346+00:00",
+      "sha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543",
+      "returnedDates": [],
+      "rowCount": 0
+    },
+    {
+      "snapshot": "20261130T103020Z-7f2fbde5-policy-etf-day",
+      "request": "nav_510300",
+      "expectedDates": [
+        "2026-11-27",
+        "2026-11-30"
+      ],
+      "status": 200,
+      "receivedAt": "2026-11-30T10:30:20.498432+00:00",
+      "sha256": "31eb4d206ebdb87871813bca2592b082890c99c3530a406b9957aa13429294e5",
+      "returnedDates": [
+        "2026-11-27"
+      ],
+      "rowCount": 1
+    },
+    {
+      "snapshot": "20261130T103020Z-7f2fbde5-policy-etf-day",
+      "request": "nav_511010_20261201",
+      "expectedDates": [
+        "2026-11-30"
+      ],
+      "status": 404,
+      "receivedAt": "2026-11-30T10:30:20.368497+00:00",
+      "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded",
+      "returnedDates": null,
+      "rowCount": null
+    },
+    {
+      "snapshot": "20261130T103020Z-559efac0-sse-research-day",
+      "request": "margin",
+      "expectedDates": [
+        "2026-11-27",
+        "2026-11-30"
+      ],
+      "status": 200,
+      "receivedAt": "2026-11-30T10:30:20.212770+00:00",
+      "sha256": "80fecedde1f72bac6b9d3138fa226836e220279e2f483f40f63cf79077548692",
+      "returnedDates": [
+        "2026-11-27"
+      ],
+      "rowCount": 1
+    },
+    {
+      "snapshot": "20261130T103020Z-559efac0-sse-research-day",
+      "request": "detail_20261130_1",
+      "expectedDates": [
+        "2026-11-30"
+      ],
+      "status": 200,
+      "receivedAt": "2026-11-30T10:30:20.433484+00:00",
+      "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+      "returnedDates": [],
+      "rowCount": 0
+    }
+  ],
+  "market": {
+    "turnoverCny": "1095533000000.00",
+    "margin": null,
+    "issues": {
+      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+    }
+  },
+  "policy": {
+    "status": "archived",
+    "candidates": 11,
+    "previouslyReviewed": 11,
+    "requiresReview": []
+  },
+  "funds": [
+    {
+      "symbol": "510300",
+      "sameDayNav": null,
+      "sameDayShares": null,
+      "status": "unknown"
+    },
+    {
+      "symbol": "511010",
+      "sameDayNav": null,
+      "sameDayShares": null,
+      "status": "unknown"
+    }
+  ]
+}
