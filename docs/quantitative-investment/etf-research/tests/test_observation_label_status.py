@@ -11,7 +11,7 @@ from etf_research.policy_events import instant
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from observation_label_status import label_counts, label_row
+from observation_label_status import label_counts, label_queue, label_row
 from observation_labels import CALENDAR, label_window
 import seal_observation_labels as sealer
 
@@ -56,7 +56,16 @@ class LabelCoverageTests(unittest.TestCase):
         holding=self.row(before)
         self.assertEqual(holding['status'],'holding_period_incomplete')
         self.assertEqual(label_counts([holding],instant(before)),dict(due=0,ready=0,gaps=0,holding=1,unknownCalendar=0))
-        self.assertEqual(self.row(DUE)['status'],'mature_unsealed')
+        queued=label_queue({str(DAY):holding},instant(before))
+        self.assertEqual(queued['nextMaturity']['entryDay'],str(DAY))
+        self.assertEqual(queued['nextMaturity']['notBefore'],DUE)
+        self.assertEqual(queued['nextMaturity']['sessions'][-1],'2026-12-04')
+        self.assertIsNone(queued['oldestPending'])
+        due=self.row(DUE)
+        self.assertEqual(due['status'],'mature_unsealed')
+        at_close=label_queue({str(DAY):due},instant(DUE))
+        self.assertIsNone(at_close['nextMaturity'])
+        self.assertEqual(at_close['oldestPending']['status'],'mature_unsealed')
         self.build('2026-12-04T20:15:00+08:00','2'*32,complete=False)
         missing=self.row('2026-12-04T20:16:00+08:00')
         self.assertEqual(missing['latest']['gaps'],{'510300':'opening_evidence_missing'})
@@ -81,6 +90,8 @@ class LabelCoverageTests(unittest.TestCase):
         self.assertEqual(binding['receiptSha256'],self.decision['latest']['receiptSha256'])
         self.assertEqual(binding['path'],f"{DECISIONS}/{DAY}/{self.decision['latest']['id']}")
         self.assertEqual(label_counts([brief],instant(now))['ready'],1)
+        self.assertEqual(label_queue({str(DAY):brief},instant(now)),
+                         dict(nextMaturity=None,oldestPending=None))
         self.decision['latest']['receiptSha256']='d'*64
         rejected=self.row(now)
         self.assertEqual(rejected['status'],'unverified')

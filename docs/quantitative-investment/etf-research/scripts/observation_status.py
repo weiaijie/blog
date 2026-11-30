@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 
 from run_research_observation import check_receipt
 from observation_decision_status import FIRST_DECISION, decision_counts, decision_row, schedule
-from observation_label_status import label_counts, label_row
+from observation_label_status import label_counts, label_queue, label_row
 from observation_forecast_status import forecast_counts, forecast_row, model_progress
 from observation_evaluation_status import evaluation_view
 from seal_observation_decision import first_archive
@@ -347,6 +347,7 @@ def report(root, store, *, day=None, before=None, observed=None):
                 calendarUnknownYear=unknown_year or decision_unknown_year,firstQualifiedArchive=milestone,
                 decisionCounts=decision_counts(decisions.values(),observed),
                 labelCounts=label_counts(labels.values(),observed),
+                labelQueue=label_queue(labels,observed),
                 modelProgress=model_progress(root,store,origin,observed),
                 forecastCounts=forecast_counts(forecasts.values(),observed),
                 evaluation=evaluation_view(root,store,observed,origin),

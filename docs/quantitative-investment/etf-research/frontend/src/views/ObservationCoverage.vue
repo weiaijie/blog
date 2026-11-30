@@ -57,6 +57,7 @@ type Day = {
   missingCollectionWindow?:MissingCollectionWindow;
   issues:{id:string; status:string}[]; latestSourceEvidence?:SourceEvidence|null; decision:Decision; label:OutcomeLabel; forecast:Forecast; modelProgress?:ModelProgress;
 };
+type LabelQueueItem = {entryDay:string; notBefore:string; sessions:string[]; status:string};
 type EvidenceGate = {pairs:number; folds:number;policyEvents:number};
 type AssessmentGroup = {status:string; completedPairs:number|null; folds:number|null; policyEvents:number|null;
   shortfall:EvidenceGate|null; selectedWindows:number|null;matchedWindows:number|null; economicStatus?:string};
@@ -81,6 +82,7 @@ type Overview = {
   sessions:Day[]; nextDecision:DecisionClock|null;
   decisionCounts:{expected:number; sealedOnTime:number; eligibleInputDays:number; gaps:number};
   labelCounts:{due:number; ready:number; gaps:number; holding:number; unknownCalendar:number};
+  labelQueue?:{nextMaturity:LabelQueueItem|null; oldestPending:LabelQueueItem|null};
   modelProgress:ModelProgress;
   evaluation:EvaluationProgress;
   forecastCounts:{due:number; sealedDays:number; gaps:number; sealedPairs:Record<string,number>;unknownCalendar:number};
@@ -360,6 +362,14 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
           <div><dt>标签已就绪</dt><dd>{{overview.labelCounts.ready}}</dd></div>
           <div><dt>到期缺口</dt><dd>{{overview.labelCounts.gaps}}</dd></div>
         </dl>
+        <p v-if="overview.labelQueue?.nextMaturity" class="muted">
+          下一次到期 {{time(overview.labelQueue.nextMaturity.notBefore)}}（北京时间）
+          · 决策日 {{overview.labelQueue.nextMaturity.entryDay}}
+        </p>
+        <p v-if="overview.labelQueue?.oldestPending" class="muted">
+          最早到期待核验 · 决策日 {{overview.labelQueue.oldestPending.entryDay}}
+          · {{labelStates[overview.labelQueue.oldestPending.status] ?? overview.labelQueue.oldestPending.status}}
+        </p>
         <p v-if="overview.labelCounts.unknownCalendar" class="muted">另有 {{overview.labelCounts.unknownCalendar}} 个候选窗口待核验交易日历。</p>
       </section>
       <section class="decision-summary" aria-labelledby="forecast-title">

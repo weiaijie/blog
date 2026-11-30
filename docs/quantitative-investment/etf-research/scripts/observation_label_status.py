@@ -58,3 +58,18 @@ def label_counts(rows, observed):
     return dict(due=len(due),ready=ready,gaps=len(due)-ready,
                 holding=sum(row['status']=='holding_period_incomplete' for row in rows),
                 unknownCalendar=sum(row['status']=='calendar_unverified' for row in rows))
+
+
+def label_queue(labels, observed):
+    pending = sorted((instant(row['notBefore']), day, row) for day, row in labels.items()
+                     if row['notBefore'] and row['status'] != 'evidence_complete')
+
+    def summary(item):
+        if item is None:
+            return None
+        _, day, row = item
+        return dict(entryDay=day, notBefore=row['notBefore'], sessions=row['sessions'],
+                    status=row['status'])
+
+    return dict(nextMaturity=summary(next((item for item in pending if item[0] > observed), None)),
+                oldestPending=summary(next((item for item in pending if item[0] <= observed), None)))
