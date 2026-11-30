@@ -1,17 +1,18 @@
 {
   "schema_version": 1,
-  "started_at_utc": "2026-11-27T14:17:04.778396+00:00",
+  "started_at_utc": "2026-11-30T08:44:08.030718+00:00",
   "mode": "scheduled",
-  "operation": "reports/operations/20261127T141704Z-8fda72fd",
+  "operation": "reports/operations/20261130T084408Z-4f5f5150",
   "unfinished_prior_operations": [],
-  "finished_at_utc": "2026-11-27T14:17:05.614730+00:00",
-  "phase": "success",
-  "exit_code": 0,
+  "finished_at_utc": "2026-11-30T08:44:11.575300+00:00",
+  "phase": "failed",
+  "exit_code": 1,
   "result": {
-    "status": "up_to_date",
-    "as_of": "2026-11-27",
-    "network_requests": 0,
-    "account_changes": 0
+    "status": "blocked",
+    "bundle": "reports/daily/20261130T164408-97e0b17a",
+    "error_type": "ValueError",
+    "error": "New source has missing/extra exchange dates",
+    "account_published": false
   },
   "error": null,
   "account_through": "2026-11-27",
@@ -24,14 +25,14 @@
     "linger": "yes"
   },
   "last_success": {
-    "finished_at_utc": "2026-11-27T14:17:05.614730+00:00",
-    "operation": "reports/operations/20261127T141704Z-8fda72fd",
+    "finished_at_utc": "2026-11-30T03:13:33.615211+00:00",
+    "operation": "reports/operations/20261130T031332Z-e70cb783",
     "mode": "scheduled"
   },
   "systemd_trigger": {
     "daily_timer": true,
-    "invocation_id": "f1ce2d8fdcec47c986a0f1333c2cf0f7",
-    "trigger_unix_usec": 1795789024715144
+    "invocation_id": "3a48cf0be4394866b362949ef979bb17",
+    "trigger_unix_usec": 1795842360715399
   },
   "account_before": {
     "schema_version": 1,

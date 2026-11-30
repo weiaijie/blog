@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[定时采集失败证据发布](reports/2026-11-30-forward-failure-publication/README.md)已复核 11 月 30 日前六次失败，支持按交易日独立暂存原始回执及行情，核对定时身份、账户指针和逐文件哈希。
+
 [工作台与 Agent 的采集窗口](reports/2026-11-30-observation-collection-window/README.md)已区分等候首轮、窗口内继续采集和过截止未见归档；下一交易日历未核验时显示截止未知。
 
 [11 月 30 日首次收盘采集](reports/2026-11-30-initial-forward-attempts/README.md)保留 16:10 至 16:14 的三次定时回执与缺日证据。该批次仍以 11 月 27 日的 18 户检查点为准。
