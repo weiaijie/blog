@@ -1,0 +1,39 @@
+{
+  "test": "isolated_export_with_earlier_environment_trigger",
+  "observedEnvironmentUsec": 1796033170715064,
+  "managerActivatedAtUtc": "2026-11-30T10:06:10.715064+00:00",
+  "preservedEnvironmentAtUtc": "2026-11-28T14:20:00.573482+00:00",
+  "verifiedBatchCount": 1,
+  "receipt": {
+    "schemaVersion": 1,
+    "batchId": "20261130T100610779586Z-beccb210",
+    "after": "2026-11-27T21:10:38+08:00",
+    "asOf": "2026-11-30T10:06:10.779586+00:00",
+    "sealedAt": "2026-11-30T10:06:15.776498+00:00",
+    "trigger": {
+      "unit": "etf-observation-export-clock-probe-20261130.timer",
+      "invocationId": "beccb21036bd40e58dd894520143f756",
+      "timerRealtimeUsec": 1795875600573482,
+      "manager_clock": {
+        "timer": "etf-observation-export-clock-probe-20261130.timer",
+        "service": "etf-observation-export-clock-probe-20261130.service",
+        "invocation_id": "beccb21036bd40e58dd894520143f756",
+        "last_trigger_usec": 1796033170715064,
+        "start_limit_interval_usec": 10000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-11-30T10:06:10.798180+00:00"
+    },
+    "previousManifestSha256": "a9a3076a7140b7b67bd1d0bf0a22f654cd27924b13d557b7d716cfeb42beb22d",
+    "packManifestSha256": "17cfbda3f393a645e77305ec7e506b40d2e3eef14ac864bd4905e88ad1a58dcd",
+    "receipts": {
+      "calendar-watch": 5,
+      "decisions": 1,
+      "evaluation": 2,
+      "observation": 8,
+      "origin": 1,
+      "opening": 2
+    },
+    "archives": 18
+  }
+}

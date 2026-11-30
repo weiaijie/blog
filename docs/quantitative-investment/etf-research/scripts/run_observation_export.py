@@ -8,12 +8,14 @@ import re
 from tempfile import mkdtemp
 
 from pack_observation_evidence import export, verify
+from etf_research.forward_timer import capture_service_clock, confirmed_service_activation
 from etf_research.observation_slots import timer_identity
 from etf_research.policy_events import instant
 from etf_research.publication import atomic, create, encoded, lock, read, sha, sync_dir
 
 ROOT=Path(__file__).resolve().parents[1]
 TIMER='etf-research-observation-export.timer'
+SERVICE='etf-research-observation-export.service'
 BATCH=re.compile(r'\d{8}T\d{12}Z-[0-9a-f]{8}')
 EVIDENCE_ERRORS = (OSError,ValueError,KeyError,TypeError)
 PUBLISHED = 'published-receipts'
@@ -35,6 +37,38 @@ def verify_batch(pack, receipt):
         raise ValueError(f'Exported batch {batch} failed verification: {error}') from error
 
 
+def capture_export_clock(trigger, cutoff):
+    invocation = trigger['invocationId']
+    fields = capture_service_clock(TIMER, SERVICE, invocation)
+    checked = fields['manager_clock_checked_at']
+    if (fields['manager_clock'] is not None
+            and confirmed_service_activation(fields, invocation, cutoff.isoformat(),
+                                             timer=TIMER, service=SERVICE, checked_through=checked) is None):
+        fields['unconfirmed_manager_clock'] = fields['manager_clock']
+        fields['manager_clock'] = None
+        fields['manager_clock_error'] = 'UnconfirmedActivation'
+    return dict(trigger, **fields)
+
+
+def verify_export_clock(receipt):
+    trigger = receipt['trigger']
+    fields = {'manager_clock', 'manager_clock_checked_at', 'manager_clock_error'}
+    if fields.isdisjoint(trigger):
+        return
+    if not fields <= trigger.keys():
+        raise ValueError('Incomplete export manager clock evidence')
+    checked = instant(trigger['manager_clock_checked_at'])
+    if not instant(receipt['asOf']) <= checked <= instant(receipt['sealedAt']):
+        raise ValueError('Export manager check lies outside the sealed invocation')
+    if trigger['manager_clock'] is None:
+        if not isinstance(trigger['manager_clock_error'], str) or not trigger['manager_clock_error']:
+            raise ValueError('Missing export manager clock error')
+        return
+    if confirmed_service_activation(trigger, trigger['invocationId'], receipt['asOf'],
+                                    timer=TIMER, service=SERVICE, checked_through=receipt['sealedAt']) is None:
+        raise ValueError('Export manager activation does not prove this invocation')
+
+
 def verify_export_link(pack, receipt, batch_id, previous, ceiling):
     index = read(pack/'index.json')
     after = instant(receipt['after'])
@@ -48,6 +82,7 @@ def verify_export_link(pack, receipt, batch_id, previous, ceiling):
             or trigger['unit']!=TIMER or not re.fullmatch('[a-f0-9]{32}',trigger['invocationId'])
             or batch_id!=identifier(cutoff,trigger)):
         raise ValueError('Broken export chain: '+batch_id)
+    verify_export_clock(receipt)
     return packed, cutoff
 
 
@@ -163,6 +198,7 @@ def seal_export(root, store, seed, seed_sha, spool, cutoff, trigger):
                      sealedAt=datetime.now(timezone.utc).isoformat(),trigger=trigger,
                      previousManifestSha256=status['manifestSha256'],packManifestSha256=packed,
                      receipts=result['receipts'],archives=result['archives'])
+        verify_export_link(temp/'pack',receipt,batch,status['manifestSha256'],after)
         create(temp/'receipt.json',receipt)
         sync_dir(temp)
         target=batches/batch
@@ -201,6 +237,7 @@ def main():
         trigger=timer_identity(os.environ,TIMER)
         if trigger is None:
             parser.error('Scheduled export requires its own systemd timer')
+        trigger=capture_export_clock(trigger,cutoff)
         result=seal_export(ROOT,store,seed,args.seed_manifest_sha256,spool,cutoff,trigger)
     elif args.register_published:
         with lock(spool/'export.lock'):

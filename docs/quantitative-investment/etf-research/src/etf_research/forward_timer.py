@@ -1,4 +1,4 @@
-"""Read and verify the daily timer activation from systemd's user manager."""
+"""Read and verify ETF service activations from systemd's user manager."""
 from datetime import datetime, timedelta, timezone
 import re
 import subprocess
@@ -38,24 +38,27 @@ def read_manager_clock(timer, service, invocation, *, run_query=query):
                 last_trigger_usec=activated, start_limit_interval_usec=restart_window)
 
 
-def capture_manager_clock(trigger):
-    if not trigger['daily_timer'] or trigger['invocation_id'] is None:
-        return trigger
+def capture_service_clock(timer, service, invocation):
     try:
-        clock = read_manager_clock(DAILY_TIMER, DAILY_SERVICE, trigger['invocation_id'])
+        clock = read_manager_clock(timer, service, invocation)
         error = None
     except (OSError, ValueError, subprocess.SubprocessError) as failure:
         clock, error = None, type(failure).__name__
-    return dict(trigger, manager_clock=clock, manager_clock_error=error,
+    return dict(manager_clock=clock, manager_clock_error=error,
                 manager_clock_checked_at=datetime.now(timezone.utc).isoformat())
 
 
-def confirmed_manager_activation(trigger, started):
+def capture_manager_clock(trigger):
+    if not trigger['daily_timer'] or trigger['invocation_id'] is None:
+        return trigger
+    return dict(trigger, **capture_service_clock(DAILY_TIMER, DAILY_SERVICE, trigger['invocation_id']))
+
+
+def confirmed_service_activation(trigger, invocation, started, *, timer, service, checked_through=None):
     clock = trigger.get('manager_clock')
-    invocation = trigger.get('invocation_id')
     if (not isinstance(clock, dict) or trigger.get('manager_clock_error') is not None
             or not isinstance(invocation, str) or not re.fullmatch('[0-9a-f]{32}', invocation)
-            or clock.get('timer') != DAILY_TIMER or clock.get('service') != DAILY_SERVICE
+            or clock.get('timer') != timer or clock.get('service') != service
             or clock.get('invocation_id') != invocation):
         return None
     activated = trigger_instant(clock.get('last_trigger_usec'))
@@ -65,8 +68,15 @@ def confirmed_manager_activation(trigger, started):
     try:
         checked = instant(trigger['manager_clock_checked_at'])
         started = instant(started)
-        if activated <= checked <= started and started - activated <= timedelta(microseconds=window):
+        latest_check = started if checked_through is None else instant(checked_through)
+        if (activated <= checked <= latest_check
+                and timedelta(0) <= started - activated <= timedelta(microseconds=window)):
             return activated
     except (KeyError, TypeError, ValueError, OverflowError):
         pass
     return None
+
+
+def confirmed_manager_activation(trigger, started):
+    return confirmed_service_activation(trigger, trigger.get('invocation_id'), started,
+                                        timer=DAILY_TIMER, service=DAILY_SERVICE)

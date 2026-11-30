@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[夜间导出定时来源](reports/2026-11-30-observation-export-manager/README.md)已接入 systemd 管理器时钟，同步保留原环境时间与导出截止。
+
 [公开独立研究的按时点复算](reports/2026-11-30-public-research-cutoff/README.md)已加入 --as-of，核对公开截止和真实盘前、开盘回执的微秒边界。
 
 [11 月 30 日 17:45 归档恢复](reports/2026-11-30-scheduled-forward-restore/README.md)已从定时快照恢复 19,012 个文件，核实最新 18 户检查点和前六次失败的原始证据。

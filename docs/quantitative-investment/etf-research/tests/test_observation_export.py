@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 
 from etf_research.publication import atomic, lock, read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
-from run_observation_export import PUBLISHED, TIMER, chain, register_existing, seal_export
+from run_observation_export import PUBLISHED, SERVICE, TIMER, capture_export_clock, chain, register_existing, seal_export
 
 SEED=ROOT/'reports/2026-11-27-portable-observation/pack'
 DELTA=ROOT/'reports/2026-11-27-after-filing/pack'
@@ -50,6 +50,49 @@ class ObservationExportTests(unittest.TestCase):
             self.assertEqual(following['batchCount'],2)
             self.assertEqual(following['latest']['receipts'],{})
             self.assertEqual(following['latest']['after'],result['through'])
+
+    def timed_trigger(self):
+        clock = int(CUTOFF.timestamp())*1_000_000-80_000
+        return dict(TRIGGER, timerRealtimeUsec=clock-86_400_000_000,
+                    manager_clock=dict(timer=TIMER, service=SERVICE, invocation_id=TRIGGER['invocationId'],
+                                       last_trigger_usec=clock, start_limit_interval_usec=10_000_000),
+                    manager_clock_checked_at=(CUTOFF+timedelta(milliseconds=20)).isoformat(),
+                    manager_clock_error=None)
+
+    def test_manager_clock_binds_export_and_preserves_stale_environment_time(self):
+        with TemporaryDirectory() as temporary:
+            spool=Path(temporary)/'export'
+            trigger=self.timed_trigger()
+            result=seal_export(self.ledger,self.store,SEED,self.seed_sha,spool,CUTOFF,trigger)
+            self.assertEqual(result['latest']['asOf'],CUTOFF.isoformat())
+            self.assertEqual(chain(SEED,self.seed_sha,spool,full=True)['latest']['trigger'],trigger)
+            self.assertLess(trigger['timerRealtimeUsec'],trigger['manager_clock']['last_trigger_usec'])
+
+    def test_bad_manager_invocation_cannot_enter_export_chain(self):
+        with TemporaryDirectory() as temporary:
+            spool=Path(temporary)/'export'
+            trigger=self.timed_trigger()
+            trigger['manager_clock']['invocation_id']='1'*32
+            with self.assertRaisesRegex(ValueError,'does not prove this invocation'):
+                seal_export(self.ledger,self.store,SEED,self.seed_sha,spool,CUTOFF,trigger)
+            status=chain(SEED,self.seed_sha,spool)
+            self.assertEqual(status['batchCount'],0)
+            self.assertEqual(status['stagedAttempts'],1)
+            self.assertEqual(self.publish(spool)['batchCount'],1)
+
+    def test_unconfirmed_manager_clock_preserves_the_export_and_raw_value(self):
+        with TemporaryDirectory() as temporary:
+            spool=Path(temporary)/'export'
+            fixture=self.timed_trigger()
+            fields={k:v for k,v in fixture.items() if k.startswith('manager_clock')}
+            fields['manager_clock']['last_trigger_usec']-=86_400_000_000
+            with patch('run_observation_export.capture_service_clock', return_value=fields):
+                trigger=capture_export_clock(TRIGGER,CUTOFF)
+            self.assertIsNone(trigger['manager_clock'])
+            self.assertEqual(trigger['manager_clock_error'],'UnconfirmedActivation')
+            self.assertEqual(trigger['unconfirmed_manager_clock']['invocation_id'],TRIGGER['invocationId'])
+            result=seal_export(self.ledger,self.store,SEED,self.seed_sha,spool,CUTOFF,trigger)
+            self.assertEqual(chain(SEED,self.seed_sha,spool,full=True)['latest']['trigger'],result['latest']['trigger'])
 
     def test_failure_preserves_staging_and_retries_same_boundary(self):
         with TemporaryDirectory() as temporary:
