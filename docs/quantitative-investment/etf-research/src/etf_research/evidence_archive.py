@@ -8,7 +8,6 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 import gzip, hashlib, json, os, re, shutil, tempfile, zlib
 from .publication import read, encoded, create, lock, sha, sync_dir, atomic
-from .workbench_assets import WORKBENCH_MANIFEST, workbench_assets
 
 DYNAMIC = ('data/snapshots', 'reports/daily', 'reports/operations', 'reports/health',
            'reports/notice-reviews', 'reports/notice-decisions')
@@ -28,6 +27,8 @@ def safe_path(root, name):
     return target
 
 def inventory(root):
+    from .workbench_assets import WORKBENCH_MANIFEST, workbench_assets
+
     root = Path(root); names = set(read(root / 'config/archive_inventory.json')['files'])
     manifest = 'site/' + WORKBENCH_MANIFEST
     if safe_path(root, manifest).exists():

@@ -1,5 +1,5 @@
 from pathlib import Path
-import gzip, hashlib, sys, tempfile, unittest
+import gzip, hashlib, shutil, subprocess, sys, tempfile, unittest
 from unittest.mock import patch
 from etf_research.evidence_archive import capture, verify, restore, compare, object_path, safe_path, inventory
 from etf_research.publication import create, read, encoded
@@ -95,6 +95,26 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid workbench asset'):
             capture(self.root, self.store)
         self.assertEqual(read(self.root/'.runtime/archive_status.json')['snapshot'], first)
+
+    def test_explicit_archive_reproduces_with_only_archived_module_dependencies(self):
+        modules = self.base/'code/etf_research'
+        modules.mkdir(parents=True)
+        (modules/'__init__.py').touch()
+        installed = Path(__file__).resolve().parents[1]/'src/etf_research'
+        for name in ('evidence_archive.py', 'publication.py'):
+            shutil.copyfile(installed/name, modules/name)
+        program = '''
+from pathlib import Path
+import sys
+base, root, store, destination = map(Path, sys.argv[1:])
+sys.path.insert(0, str(base / 'code'))
+from etf_research.evidence_archive import capture, restore
+snapshot = capture(root, store, ['evidence.json'])['snapshot']
+assert restore(store, snapshot, destination)['verified_files'] == 1
+assert (root / 'evidence.json').read_bytes() == (destination / 'evidence.json').read_bytes()
+'''
+        subprocess.run([sys.executable, '-I', '-B', '-c', program, str(self.base), str(self.root),
+                        str(self.store), str(self.base/'restored')], check=True, capture_output=True, text=True)
 
     def test_malicious_paths_rejected(self):
         for name in ['../escape','/absolute','C:/secret','a\\b','a/../b','a//b']:

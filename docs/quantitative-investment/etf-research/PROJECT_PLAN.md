@@ -16,6 +16,8 @@
 
 [11 月 28–29 日证据批次和 30 日盘前实测](reports/2026-11-30-resumed-observation-publication/README.md)恢复周末的独立研究封存与评估，按实测截止复算首个交易日的输入和开盘证据。
 
+[盘前证据的独立恢复依赖](reports/2026-11-30-decision-restore-dependency/README.md)复现并修复证据包单独校验的工作台模块依赖，历史原始归档按同版源码恢复。
+
 [采集尝试的时点和来源证据](reports/2026-11-28-attempt-qualification-evidence/README.md)已接入工作台与 Agent。最新手工复查的两融缺口和上一轮定时尝试的时钟缺证可追溯到原件。
 
 [GitHub 批次发布准备](reports/2026-11-28-publication-preparation/README.md)已接到独立夜间证据链，按真实回执生成缺少的增量和公开目录，已用首份生产批次完成读回复算。从 GitHub 接续时按[复核顺序](CONTINUATION.md#接手顺序)运行当前版本的校验脚本。
