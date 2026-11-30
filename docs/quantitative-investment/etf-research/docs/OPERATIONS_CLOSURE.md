@@ -1,5 +1,7 @@
 # 运行健康、归档恢复和公告审阅
 
+[从 GitHub 提交字节独立复验](../reports/2026-11-30-github-only-replay/README.md)已恢复公开证据链和 18 户账本，记录 Windows 导出时的换行校验与正确命令。
+
 [前瞻发布证据打包](../reports/2026-11-30-forward-publication-staging/README.md)可独立重放当前定时发布，逐文件核对原始行情、日报和 18 户检查点。
 
 本文件对应OPERATIONS_CLOSURE_PLAN.md。仅研究，不修改冻结引擎或准入规则。所有命令在项目目录使用已配置Python执行。
