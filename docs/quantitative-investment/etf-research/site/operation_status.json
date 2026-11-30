@@ -1,23 +1,22 @@
 {
   "schema_version": 1,
-  "started_at_utc": "2026-11-30T08:44:08.030718+00:00",
+  "started_at_utc": "2026-11-30T09:10:00.078936+00:00",
   "mode": "scheduled",
-  "operation": "reports/operations/20261130T084408Z-4f5f5150",
+  "operation": "reports/operations/20261130T091000Z-88dd15c5",
   "unfinished_prior_operations": [],
-  "finished_at_utc": "2026-11-30T08:44:11.575300+00:00",
-  "phase": "failed",
-  "exit_code": 1,
+  "finished_at_utc": "2026-11-30T09:10:12.898303+00:00",
+  "phase": "success",
+  "exit_code": 0,
   "result": {
-    "status": "blocked",
-    "bundle": "reports/daily/20261130T164408-97e0b17a",
-    "error_type": "ValueError",
-    "error": "New source has missing/extra exchange dates",
-    "account_published": false
+    "status": "published",
+    "bundle": "reports/daily/20261130T171000-4eb67938",
+    "as_of": "2026-11-30",
+    "forward_sessions": 18
   },
   "error": null,
-  "account_through": "2026-11-27",
-  "checkpoint_sha256": "cfb229188255d2cd87d8abf9d6a49565e0d121034433be3520d76f4ff0a0be2d",
-  "account_changed": false,
+  "account_through": "2026-11-30",
+  "checkpoint_sha256": "def0b6c5ef58d215e8e79e4a515e7139b00c4ab65be35dbbf19fa9f323255bfa",
+  "account_changed": true,
   "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
   "scheduler": {
     "timer_enabled": "enabled",
@@ -25,13 +24,13 @@
     "linger": "yes"
   },
   "last_success": {
-    "finished_at_utc": "2026-11-30T03:13:33.615211+00:00",
-    "operation": "reports/operations/20261130T031332Z-e70cb783",
+    "finished_at_utc": "2026-11-30T09:10:12.898303+00:00",
+    "operation": "reports/operations/20261130T091000Z-88dd15c5",
     "mode": "scheduled"
   },
   "systemd_trigger": {
     "daily_timer": true,
-    "invocation_id": "3a48cf0be4394866b362949ef979bb17",
+    "invocation_id": "b6e16aa2d8bf4d4e94b2dbacbb2dcacd",
     "trigger_unix_usec": 1795842360715399
   },
   "account_before": {
@@ -47,13 +46,13 @@
   },
   "account_after": {
     "schema_version": 1,
-    "as_of": "2026-11-27",
-    "checkpoint": "reports/daily/20261127T170315-58f85234/forward_checkpoint.json",
-    "checkpoint_sha256": "cfb229188255d2cd87d8abf9d6a49565e0d121034433be3520d76f4ff0a0be2d",
-    "bundle": "reports/daily/20261127T170315-58f85234",
-    "dashboard": "reports/daily/20261127T170315-58f85234/site/index.html",
-    "research_config": "reports/daily/20261127T170315-58f85234/research.json",
-    "extensions_config": "reports/daily/20261127T170315-58f85234/risk_extensions_config.json",
-    "bundle_manifest_sha256": "93a5ef78f1349ac62d13c965d919b801c8ae163bef9570d4aec77cbe98ab0443"
+    "as_of": "2026-11-30",
+    "checkpoint": "reports/daily/20261130T171000-4eb67938/forward_checkpoint.json",
+    "checkpoint_sha256": "def0b6c5ef58d215e8e79e4a515e7139b00c4ab65be35dbbf19fa9f323255bfa",
+    "bundle": "reports/daily/20261130T171000-4eb67938",
+    "dashboard": "reports/daily/20261130T171000-4eb67938/site/index.html",
+    "research_config": "reports/daily/20261130T171000-4eb67938/research.json",
+    "extensions_config": "reports/daily/20261130T171000-4eb67938/risk_extensions_config.json",
+    "bundle_manifest_sha256": "8e8618bff5fa22f2945f3b1cc8105d376b3e67f03d7041c0f1ca072e511c7aec"
   }
 }

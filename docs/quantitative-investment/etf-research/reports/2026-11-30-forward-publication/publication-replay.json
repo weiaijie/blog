@@ -1,0 +1,291 @@
+{
+  "session": "2026-11-30",
+  "accountPublication": {
+    "status": "timer_published_new_sessions",
+    "bundle": "20261130T171000-4eb67938",
+    "target": "2026-11-30",
+    "old_through": "2026-11-27",
+    "sessions_appended": [
+      "2026-11-30"
+    ],
+    "accounts": 18,
+    "prior_checkpoint": "cfb229188255d2cd87d8abf9d6a49565e0d121034433be3520d76f4ff0a0be2d",
+    "checkpoint": "def0b6c5ef58d215e8e79e4a515e7139b00c4ab65be35dbbf19fa9f323255bfa",
+    "offline": false,
+    "prices": "20261130T171000-4eb67938-prices",
+    "official": "20261130T171000-4eb67938-official",
+    "prior_daily_rows": 306,
+    "new_daily_rows": 324,
+    "added_model_trades": 0,
+    "operation": "20261130T091000Z-88dd15c5",
+    "mode": "scheduled",
+    "systemd_trigger": {
+      "daily_timer": true,
+      "invocation_id": "b6e16aa2d8bf4d4e94b2dbacbb2dcacd",
+      "trigger_unix_usec": 1795842360715399
+    }
+  },
+  "accountPointerSha256": "58c30f5b46ab0b53154424030a1b052ff03e58a8dd38bdc931c5bbd4bb8da65b",
+  "officialCloseCny": {
+    "510300": "4.183",
+    "511010": "141.470"
+  },
+  "availability": {
+    "unavailableAt": "2026-11-30T09:10:12.898302+00:00",
+    "availableAt": "2026-11-30T09:10:12.898303+00:00",
+    "evidence": [
+      {
+        "root": "prices",
+        "path": "reports/operations/20261130T091000Z-88dd15c5/manifest.json",
+        "sha256": "7c0e3c648a4af3881039d78f2e9b7725b3e1b2ed054375362bb6fec5559c585f"
+      },
+      {
+        "root": "prices",
+        "path": "reports/daily/20261130T171000-4eb67938/manifest.json",
+        "sha256": "8e8618bff5fa22f2945f3b1cc8105d376b3e67f03d7041c0f1ca072e511c7aec"
+      },
+      {
+        "root": "prices",
+        "path": "data/snapshots/20261130T171000-4eb67938-prices/manifest.json",
+        "sha256": "e429aecf78509a271f5cc6a4210ae1c4479fb01bd8f3f2d9807508720fcc7911"
+      },
+      {
+        "root": "prices",
+        "path": "data/snapshots/20261130T171000-4eb67938-official/manifest.json",
+        "sha256": "50ce8b78f563ddaa17e3efafbc2c2bb082a9f98d5e245d9e8d422252dcb859c5"
+      }
+    ]
+  },
+  "accountRows": {
+    "cash_low": {
+      "available_cash": "100000",
+      "cash": "100000",
+      "date": "2026-11-30",
+      "equity": "100000",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 0,
+      "priorEquity": "100000",
+      "dayPnl": "0.000"
+    },
+    "cash_base": {
+      "available_cash": "100000",
+      "cash": "100000",
+      "date": "2026-11-30",
+      "equity": "100000",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 0,
+      "priorEquity": "100000",
+      "dayPnl": "0.000"
+    },
+    "cash_high": {
+      "available_cash": "100000",
+      "cash": "100000",
+      "date": "2026-11-30",
+      "equity": "100000",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 0,
+      "priorEquity": "100000",
+      "dayPnl": "0.000"
+    },
+    "equity_hold_low": {
+      "available_cash": "2077.010",
+      "cash": "2077.010",
+      "date": "2026-11-30",
+      "equity": "101632.410",
+      "receivables": "0",
+      "units_510300": 23800,
+      "units_511010": 0,
+      "priorEquity": "101132.610",
+      "dayPnl": "499.800"
+    },
+    "equity_hold_base": {
+      "available_cash": "2009.810",
+      "cash": "2009.810",
+      "date": "2026-11-30",
+      "equity": "101565.210",
+      "receivables": "0",
+      "units_510300": 23800,
+      "units_511010": 0,
+      "priorEquity": "101065.410",
+      "dayPnl": "499.800"
+    },
+    "equity_hold_high": {
+      "available_cash": "1893.590",
+      "cash": "1893.590",
+      "date": "2026-11-30",
+      "equity": "101448.990",
+      "receivables": "0",
+      "units_510300": 23800,
+      "units_511010": 0,
+      "priorEquity": "100949.190",
+      "dayPnl": "499.800"
+    },
+    "bond_hold_low": {
+      "available_cash": "1014.300",
+      "cash": "1014.300",
+      "date": "2026-11-30",
+      "equity": "100043.300",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 700,
+      "priorEquity": "99925.000",
+      "dayPnl": "118.300"
+    },
+    "bond_hold_base": {
+      "available_cash": "955.300",
+      "cash": "955.300",
+      "date": "2026-11-30",
+      "equity": "99984.300",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 700,
+      "priorEquity": "99866.000",
+      "dayPnl": "118.300"
+    },
+    "bond_hold_high": {
+      "available_cash": "836.240",
+      "cash": "836.240",
+      "date": "2026-11-30",
+      "equity": "99865.240",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 700,
+      "priorEquity": "99746.940",
+      "dayPnl": "118.300"
+    },
+    "monthly_20_80_low": {
+      "available_cash": "9955.130",
+      "cash": "9955.130",
+      "date": "2026-11-30",
+      "equity": "100350.230",
+      "receivables": "0",
+      "units_510300": 4700,
+      "units_511010": 500,
+      "priorEquity": "100167.030",
+      "dayPnl": "183.200"
+    },
+    "monthly_20_80_base": {
+      "available_cash": "9902.780",
+      "cash": "9902.780",
+      "date": "2026-11-30",
+      "equity": "100297.880",
+      "receivables": "0",
+      "units_510300": 4700,
+      "units_511010": 500,
+      "priorEquity": "100114.680",
+      "dayPnl": "183.200"
+    },
+    "monthly_20_80_high": {
+      "available_cash": "9794.790",
+      "cash": "9794.790",
+      "date": "2026-11-30",
+      "equity": "100189.890",
+      "receivables": "0",
+      "units_510300": 4700,
+      "units_511010": 500,
+      "priorEquity": "100006.690",
+      "dayPnl": "183.200"
+    },
+    "monthly_50_50_low": {
+      "available_cash": "8615.200",
+      "cash": "8615.200",
+      "date": "2026-11-30",
+      "equity": "100833.900",
+      "receivables": "0",
+      "units_510300": 11900,
+      "units_511010": 300,
+      "priorEquity": "100533.300",
+      "dayPnl": "300.600"
+    },
+    "monthly_50_50_base": {
+      "available_cash": "8557.180",
+      "cash": "8557.180",
+      "date": "2026-11-30",
+      "equity": "100775.880",
+      "receivables": "0",
+      "units_510300": 11900,
+      "units_511010": 300,
+      "priorEquity": "100475.280",
+      "dayPnl": "300.600"
+    },
+    "monthly_50_50_high": {
+      "available_cash": "8448.040",
+      "cash": "8448.040",
+      "date": "2026-11-30",
+      "equity": "100666.740",
+      "receivables": "0",
+      "units_510300": 11900,
+      "units_511010": 300,
+      "priorEquity": "100366.140",
+      "dayPnl": "300.600"
+    },
+    "trend_120_low": {
+      "available_cash": "1014.300",
+      "cash": "1014.300",
+      "date": "2026-11-30",
+      "equity": "100043.300",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 700,
+      "priorEquity": "99925.000",
+      "dayPnl": "118.300"
+    },
+    "trend_120_base": {
+      "available_cash": "955.300",
+      "cash": "955.300",
+      "date": "2026-11-30",
+      "equity": "99984.300",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 700,
+      "priorEquity": "99866.000",
+      "dayPnl": "118.300"
+    },
+    "trend_120_high": {
+      "available_cash": "836.240",
+      "cash": "836.240",
+      "date": "2026-11-30",
+      "equity": "99865.240",
+      "receivables": "0",
+      "units_510300": 0,
+      "units_511010": 700,
+      "priorEquity": "99746.940",
+      "dayPnl": "118.300"
+    }
+  },
+  "summary": {
+    "valuationSessions": 18,
+    "returnIntervals": 17,
+    "base": {
+      "initialCny": "100000",
+      "endingCny": "100775.880",
+      "netPnlCny": "775.880",
+      "netReturn": 0.0077588,
+      "netAnnualized": null,
+      "atLeast4Pct": null,
+      "atLeast5Pct": null,
+      "maxCloseDrawdown": 0.022513512990987618,
+      "recovery": {
+        "peakOn": "2026-11-11",
+        "troughOn": "2026-11-26",
+        "recoveredOn": "2026-11-27",
+        "peakToTroughSessions": 11,
+        "peakToRecoverySessions": 12,
+        "troughToRecoverySessions": 1,
+        "underwaterCloses": 11
+      },
+      "trades": 2,
+      "commissionsCny": "27.42",
+      "taxCny": "0",
+      "slippageCny": "57.000",
+      "totalCostCny": "84.420",
+      "strategy": "monthly_50_50",
+      "scenario": "base",
+      "netReturnVsBond": 0.007915799999999999,
+      "netReturnVsCash": 0.0077588
+    }
+  }
+}

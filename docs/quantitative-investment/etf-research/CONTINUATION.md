@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[11 月 30 日前瞻账户](reports/2026-11-30-forward-publication/README.md)已在 17:10 定时核验后三源准入，18 户各增加 1 个估值日，0 笔模拟成交。共有 18 个估值日、17 个收益区间。
+
 [定时采集失败证据发布](reports/2026-11-30-forward-failure-publication/README.md)已复核 11 月 30 日前六次失败，支持按交易日独立暂存原始回执及行情，核对定时身份、账户指针和逐文件哈希。
 
 [工作台与 Agent 的采集窗口](reports/2026-11-30-observation-collection-window/README.md)已区分等候首轮、窗口内继续采集和过截止未见归档；下一交易日历未核验时显示截止未知。
