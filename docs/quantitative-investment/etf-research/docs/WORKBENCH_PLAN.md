@@ -1,6 +1,8 @@
 # 统一量化工作台
 
-11 月 24–26 日的 18 户前瞻账户已逐日重放并恢复，四只 ETF 的回测数据核验至 11 月 26 日。[审核、日报与回测准入](../reports/2026-11-27-admission/README.md)
+11 月 27 日四只 ETF 的行情、成交量与公告已核验，并在跨 UTC 日期登记复验后准入独立回测版。[准入和证据](../reports/2026-11-30-nov27-replay/README.md)
+
+11 月 24–26 日的 18 户前瞻账户已逐日重放并恢复，该阶段建立了 11 月 26 日版。[审核、日报与回测准入](../reports/2026-11-27-admission/README.md)
 
 2026-11-24 起，新建方案使用 11-23 核验版。数据版本选择、旧方案恢复和 Agent 接口详见[新版本验收记录](../reports/2026-11-24-admission/README.md)。
 
@@ -21,7 +23,7 @@
 
 ## 方案与Agent契约
 
-`frontend/src/domain.ts` 定义版本1方案。字段为 version/name/start/end/capital/fees/rebalance/model/installments/portfolios；配比顺序固定510300、513500、159920、511010。
+`frontend/src/domain.ts` 定义版本2方案。字段为 version/dataset/name/start/end/capital/fees/rebalance/model/installments/portfolios；配比顺序固定510300、513500、159920、511010。
 
 本机最多保存20个方案，同名更新，删除可撤销；JSON导入做类型、日期、数值、枚举和字段验证。保存只在浏览器localStorage，不自动上传到GitHub/服务器。跨设备使用JSON或复现链接；私密资料不应放入方案名称。
 

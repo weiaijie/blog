@@ -23,10 +23,10 @@ MODELS = {
 }
 
 
-def admit_volume(sessions, bars, official, sina):
+def admit_volume(sessions, bars, official, sina, *, symbols=(STOCK, BOND)):
     """Reject duplicates, missing days, inconsistent units, and nonpositive counts."""
     result, audit = {}, {}
-    for symbol in (STOCK, BOND):
+    for symbol in symbols:
         payload = official[symbol]
         if payload['code'] != symbol or payload['total'] != len(payload['kline']):
             raise ValueError('Incomplete official volume series')

@@ -8,9 +8,9 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ('2026-10-30', '2026-11-12', '2026-11-20', '2026-11-23', '2026-11-26')
-API = '/api/v5/backtest'
-STANDARD = dict(start='2026-11-23', end='2026-11-26', capital='100000',
+VERSIONS = ('2026-10-30', '2026-11-12', '2026-11-20', '2026-11-23', '2026-11-26', '2026-11-27')
+API = '/api/v6/backtest'
+STANDARD = dict(start='2026-11-23', end='2026-11-27', capital='100000',
                 fees='base', weights='1,0,0,1', rebalance='hold')
 D = Decimal
 
@@ -39,7 +39,7 @@ def check(base):
             require(opt['dataVersion'] == 'verified-' + through, f'v{v} identity drift')
         options[f'v{v}'] = through
 
-    market = get('/api/v5/market-data')
+    market = get('/api/v6/market-data')
     coverage = market['coverage']
     require(set(coverage) == {'510300','511010','513500','159920'}, 'Four tickers required')
     for symbol, item in coverage.items():
@@ -51,13 +51,15 @@ def check(base):
     require(market['sessions'] == len(market['curve']) and market['asOf'] == market['curve'][-1][0],
             'Forward curve identity')
     invalid = [
-        dict(STANDARD, end='2026-11-27'),
+        dict(STANDARD, end='2026-11-30'),
         dict(STANDARD, capital='0'),
         dict(STANDARD, weights='0,0,0,0'),
         dict(STANDARD, start='2022-03-28', end='2022-03-31', weights='0,1,0,1'),
     ]
     for params in invalid:
         require('error' in get(API, params, 400), 'Missing input rejection')
+
+    require('error' in get('/api/v5/backtest', STANDARD, 400), 'Old version must reject November 27')
 
     scenarios = {
         'allocation':'hold', 'installments':'hold', 'trend_120':'monthly',
@@ -72,7 +74,7 @@ def check(base):
         first = get(API+'/replay', dict(args,step='1'))
         all_days = get(API+'/replay', dict(args,step='all'))
         require(first['frames'] == all_days['frames'][:1], f'{model}: first frame depends on run mode')
-        require(len(all_days['frames']) == 4 and all_days['frames'][-1]['date'] == '2026-11-26',
+        require(len(all_days['frames']) == 5 and all_days['frames'][-1]['date'] == '2026-11-27',
                 f'{model}: replay date mismatch')
         count = 0
         for frame in all_days['frames']:
@@ -83,22 +85,22 @@ def check(base):
                 require(fill['signal'] < frame['date'] and not fill['filled'] % 100,
                         f'{model}: execution time or lot size')
                 count += bool(fill['filled'])
-        models[model] = dict(frames=4, fills=count, endingEquity=all_days['frames'][-1]['equity'])
+        models[model] = dict(frames=len(all_days['frames']), fills=count, endingEquity=all_days['frames'][-1]['equity'])
 
     halts = {}
-    for last_day, start in [('2026-11-24','2026-11-23'),('2026-11-25','2026-11-24'),('2026-11-26','2026-11-25')]:
+    for last_day, start in [('2026-11-24','2026-11-23'),('2026-11-25','2026-11-24'),('2026-11-26','2026-11-25'),('2026-11-27','2026-11-26')]:
         orders = get(API,dict(STANDARD,start=start,end=last_day,weights='0,1,0,1'))['orders']
         sp = next(o for o in orders if o['symbol']=='513500')
         treasury = next(o for o in orders if o['symbol']=='511010')
         require(treasury['filled'] > 0, 'Treasury leg should execute independently')
-        expected = last_day != '2026-11-26'
+        expected = last_day in ('2026-11-24', '2026-11-25')
         require((sp['reason']=='opening_halt' and sp['filled']==0) if expected else sp['filled']>0,
                 'Opening halt or primary redemption incorrectly applied')
         halts[last_day] = dict(sp500=sp['filled'],treasury=treasury['filled'],reason=sp['reason'])
 
     defaults = {}
     for filename, op in [('default-methods.json','method-windows'),('default-technical.json','technical-factors')]:
-        saved = json.loads((ROOT/'reports/2026-11-27-admission'/filename).read_bytes())
+        saved = json.loads((ROOT/'reports/2026-11-30-nov27-replay'/filename).read_bytes())
         result = get(API+'/'+op, saved['parameters'])
         require(result == saved, f'{op} archive differs')
         defaults[op] = {year:next(iter(rows.values()))['count'] for year,rows in result['periods'].items()}

@@ -64,7 +64,9 @@
 
 已核对模拟交易、前瞻、风控、回测与运维共 34 项。[功能清单与验收证据](reports/2026-11-27-system-audit/README.md)
 
-11 月 24–26 日的 18 户前瞻账户已逐日重放并恢复，四只 ETF 的回测数据核验至 11 月 26 日。[审核、日报与回测准入](reports/2026-11-27-admission/README.md)
+11 月 27 日四只 ETF 的行情、成交量与公告已核验，并在跨 UTC 日期登记复验后准入独立回测版。[准入和证据](reports/2026-11-30-nov27-replay/README.md)
+
+11 月 24–26 日的 18 户前瞻账户已逐日重放并恢复，该阶段建立了 11 月 26 日版。[审核、日报与回测准入](reports/2026-11-27-admission/README.md)
 
 11 月 23 日的四只 ETF 已准入独立回测版本，18 个前瞻账户完成第 13 个交易日。[11 月 24 日核验报告](reports/2026-11-24-admission/README.md)
 
@@ -80,7 +82,7 @@
 
 ## 当前事实
 
-- [当前进度](docs/CURRENT_STATUS.md)集中维护完成与缺口；[前瞻已至 2026-11-27](reports/daily/20261127T170315-58f85234/forward_checkpoint.json)，18 户共有 17 个收盘估值和 16 个收益区间。[6、12、24 个月复盘口径](reports/2026-11-27-forward-milestones/README.md)可在总览与 Agent 查看。回测新增 11-26 版，四个先前版本可复现。
+- [当前进度](docs/CURRENT_STATUS.md)集中维护完成与缺口；[前瞻已至 2026-11-27](reports/daily/20261127T170315-58f85234/forward_checkpoint.json)，18 户共有 17 个收盘估值和 16 个收益区间。[6、12、24 个月复盘口径](reports/2026-11-27-forward-milestones/README.md)可在总览与 Agent 查看。回测新增 11-27 版，五个先前版本可复现。
 - [新版工作台](docs/WORKBENCH_PLAN.md)使用Vue/TypeScript/Vite，人工和Agent共用参数。服务根路径及/workbench/为新版，/market.html与/backtest.html保留旧入口。内网地址http://10.1.1.120:18766，未确认公网部署。
 - [321个ADX落后窗口](reports/2026-11-12-adx-shortfall/README.md)已逐窗对账。270个短空档窗口只覆盖两次实际事件；事后取消诊断不能作为可执行规则。
 - 多源行情、公告、日历、分红核验继续阻断不合格更新，不覆盖旧快照，不使用真实资金。

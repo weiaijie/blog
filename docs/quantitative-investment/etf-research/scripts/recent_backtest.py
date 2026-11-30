@@ -8,7 +8,7 @@ import interactive_backtest as work
 import model_replay
 import method_windows
 import factor_lab
-from research_profile import RECENT, LATEST, NOV23, NOV26, API_VERSIONS, data_module, using
+from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, API_VERSIONS, data_module, using
 
 REPORT = Path(__file__).resolve().parents[1]/'reports/2026-11-13-recent-data'
 DEFAULT_ARCHIVES = {
@@ -41,6 +41,13 @@ NOV26_REPORT = REPORT.parent/'2026-11-27-admission'
 NOV26_ARCHIVES = {
     'method-windows': ('default-methods.json', '9eb3d56ae3b679f6403103fb6f95da25c4ebfaafce2b0b5f8da008f1b193ebd1'),
     'technical-factors': ('default-technical.json', 'd32143fc93ede6f2fe27bc70cb1cbf42ab9bda5d2f8e7448b7e2ea80d82e0658'),
+}
+
+
+NOV27_REPORT = REPORT.parent/'2026-11-30-nov27-replay'
+NOV27_ARCHIVES = {
+    'method-windows': ('default-methods.json', '557327cdcefdcb6890db563046141b9cd5b75eedd37a91567faabb49b653ef7c'),
+    'technical-factors': ('default-technical.json', 'bd71870342a6c79a4b473cbc856485861ffdb75abab89240eec01848a642bf29'),
 }
 
 
@@ -83,6 +90,7 @@ def calculate(operation, params, profile=RECENT):
         LATEST: (LATEST_ARCHIVES, LATEST_REPORT),
         NOV23: (NOV23_ARCHIVES, NOV23_REPORT),
         NOV26: (NOV26_ARCHIVES, NOV26_REPORT),
+        NOV27: (NOV27_ARCHIVES, NOV27_REPORT),
     }[profile]
     if profile != RECENT:
         provider.admitted()
