@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[11 月 30 日首次收盘采集](reports/2026-11-30-initial-forward-attempts/README.md)保留 16:10 至 16:14 的三次定时回执与缺日证据。该批次仍以 11 月 27 日的 18 户检查点为准。
+
 [从 GitHub 提交字节独立复验](reports/2026-11-30-github-only-replay/README.md)已恢复公开证据链和 18 户账本，记录 Windows 导出时的换行校验与正确命令。
 
 [前瞻发布证据打包](reports/2026-11-30-forward-publication-staging/README.md)可独立重放当前定时发布，逐文件核对原始行情、日报和 18 户检查点。
