@@ -70,6 +70,34 @@ class StudyCloseoutTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'protocol differs'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
 
+    def test_forward_target_is_shown_only_at_a_verified_anniversary(self):
+        account = 'monthly_50_50_base'
+        progress = dict(netReturn=.0047528, maxCloseDrawdown=.0225135, totalCostCny='84.420',
+                        netReturnVsBond=.0060928, netReturnVsCash=.0047528)
+        partial = dict(months=6, anniversary='2027-05-05', state='complete', endSession='2027-05-06',
+                       accounts={account: dict(netAnnualized=None, atLeast4Pct=None, atLeast5Pct=None,
+                                               maxCloseDrawdown=.037, recovery=None)})
+        unverified = dict(months=24, anniversary='2028-11-05', state='awaiting_publication',
+                          endSession='2028-11-06', accounts={account: dict(netAnnualized=.085)})
+        for rate, reached4, reached5, target in (
+            (.039, False, False, '低于 4% 门槛'),
+            (.04, True, False, '达到 4% 门槛'),
+            (.05, True, True, '达到 5% 门槛'),
+        ):
+            with self.subTest(rate=rate):
+                window = dict(months=12, anniversary='2027-11-05', state='complete', endSession='2027-11-05',
+                              accounts={account: dict(netAnnualized=rate, atLeast4Pct=reached4, atLeast5Pct=reached5,
+                                                      maxCloseDrawdown=.08, recovery={'recoveredOn': None})})
+                forward = dict(asOf='2027-11-05', returnIntervals=240, progress={account: progress},
+                               milestones=[partial, window, unverified])
+                evidence = '\n'.join(closeout.forward_evidence_lines(forward))
+                self.assertIn('84.42 元', evidence)
+                self.assertIn('+0.61 个百分点', evidence)
+                self.assertIn('观察未满一年', evidence)
+                self.assertIn(target + ' | 8.00% | 期末仍在回撤中', evidence)
+                self.assertIn('| 24 个月 | 2028-11-05 | 等待正式发布 | — | — | 待核验 |', evidence)
+                self.assertNotIn('8.50%', evidence)
+
     def test_output_is_only_created_when_evidence_is_ready(self):
         with TemporaryDirectory() as directory:
             output=Path(directory)/'report'

@@ -68,6 +68,49 @@ def percent(value):
     return '待核验' if value is None else f'{float(value):.2%}'
 
 
+def forward_evidence_lines(forward):
+    if forward is None:
+        return ['公开仓库在结题时点的账户发布证据待核验。']
+    account = 'monthly_50_50_base'
+    base = forward['progress'][account]
+    lines = [
+        f"可核验账户数据至 {forward['asOf']}，共 {forward['returnIntervals']} 个收益区间。"
+        f"基准费用月度 50/50 组合累计净收益 {percent(base['netReturn'])}，"
+        f"最大收盘回撤 {percent(base['maxCloseDrawdown'])}。",
+        f"累计佣金、税费和滑点合计 {float(base['totalCostCny']):,.2f} 元。"
+        f"同期净收益比纯债 {100 * base['netReturnVsBond']:+.2f} 个百分点，"
+        f"比现金 {100 * base['netReturnVsCash']:+.2f} 个百分点。",
+        '',
+        '| 观察期限 | 周年日 | 状态 | 核验期末 | 净年化 | 4%～5% 目标对照 | 最大收盘回撤 | 回到前高 |',
+        '| --- | --- | --- | --- | ---: | --- | ---: | --- |',
+    ]
+    for step in forward['milestones']:
+        months = step['months']
+        state = ACCOUNT_STATES[step['state']]
+        stats = step['accounts'] if step['state'] == 'complete' else None
+        value = stats[account] if stats else None
+        if value is None:
+            lines.append(f"| {months} 个月 | {step['anniversary']} | {state} | — | — | 待核验 | — | — |")
+            continue
+        annualized = value['netAnnualized']
+        if annualized is None:
+            target = '观察未满一年'
+        elif value['atLeast5Pct']:
+            target = '达到 5% 门槛'
+        elif value['atLeast4Pct']:
+            target = '达到 4% 门槛'
+        else:
+            target = '低于 4% 门槛'
+        recovery = value['recovery']
+        recovered = (recovery['recoveredOn'] or '期末仍在回撤中') if recovery else '无收盘回撤'
+        line = f"| {months} 个月 | {step['anniversary']} | {state} | {step['endSession']} | "
+        lines.append(line + f"{percent(annualized) if annualized is not None else '—'} | {target} | "
+                     f"{percent(value['maxCloseDrawdown'])} | {recovered} |")
+    lines.extend(['', '周年复盘使用固定策略、基准费用和期末收盘估值。12 个月和 24 个月窗口共享同一起点，'
+                      '长期表现的证据随观察期积累。'])
+    return lines
+
+
 def render(result):
     report = result['evaluation']
     lines = ['# ETF 独立前瞻研究 12 个月结题报告','',
@@ -108,21 +151,7 @@ def render(result):
                          f"{float(row['commission']):.2f} 元 | {float(row['slippage']):.2f} 元 | "
                          f"{row['windowsWithUnfilledOrders']} |")
     lines.extend(['','## 原 18 户模拟账户',''])
-    forward=result['forward']
-    if forward is None:
-        lines.append('公开仓库在结题时点的账户发布证据待核验。')
-    else:
-        base=forward['progress']['monthly_50_50_base']
-        lines.append(f"可核验账户数据至 {forward['asOf']}，共 {forward['returnIntervals']} 个收益区间。"
-                     f"基准费用月度 50/50 组合累计净收益 {percent(base['netReturn'])}，"
-                     f"最大收盘回撤 {percent(base['maxCloseDrawdown'])}。")
-        for step in forward['milestones']:
-            if step['months']>=12:
-                stats=step['accounts']
-                value = stats['monthly_50_50_base'] if stats else None
-                state = ACCOUNT_STATES[step['state']]
-                note = f"，基准费用月度 50/50 净年化 {percent(value['netAnnualized'])}" if value else ''
-                lines.append(f"- {step['months']} 个月复盘日 {step['anniversary']}，{state}{note}。")
+    lines.extend(forward_evidence_lines(result['forward']))
     lines.extend(['','[完整评估、逐日排除原因、各费用情景和 18 户原口径](result.json)',''])
     return '\n'.join(lines)
 
