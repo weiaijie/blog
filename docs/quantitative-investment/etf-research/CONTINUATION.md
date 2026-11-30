@@ -14,6 +14,8 @@
 
 [17:45 计划归档验收](reports/2026-11-28-scheduled-archive-acceptance/README.md)已完成。归档中的全部文件通过验证，已隔离恢复看板、健康回执和 11 月 27 日的前瞻账户检查点。接续核对 22:20 独立前瞻证据批次。
 
+[11 月 28–29 日证据批次和 30 日盘前实测](reports/2026-11-30-resumed-observation-publication/README.md)已核验。11 月 30 日的 10 项盘前输入和两份开盘取证已复验，随后核对当日收盘检查点、夜间导出和首个五日标签。
+
 工作台和 Agent 的运行健康已接入[交易日历巡检](reports/2026-11-28-calendar-watch-health/README.md)，可核对 08:05 与 21:35 的计划及实际退出。跨年准入以交易所原文为准。
 
 [采集尝试的时点和来源证据](reports/2026-11-28-attempt-qualification-evidence/README.md)已接入工作台与 Agent。最新手工复查的两融缺口和上一轮定时尝试的时钟缺证可追溯到原件。
