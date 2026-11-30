@@ -70,6 +70,8 @@
 
 11 月 27 日四只 ETF 的行情、成交量与公告已核验，并在跨 UTC 日期登记复验后准入独立回测版。[准入和证据](reports/2026-11-30-nov27-replay/README.md)
 
+[新版工作台和前瞻账本的整库恢复](reports/2026-11-30-workbench-forward-restore/README.md)已核对 18 户检查点、回测准入及线上页面文件。
+
 11 月 24–26 日的 18 户前瞻账户已逐日重放并恢复，该阶段建立了 11 月 26 日版。[审核、日报与回测准入](reports/2026-11-27-admission/README.md)
 
 11 月 23 日的四只 ETF 已准入独立回测版本，18 个前瞻账户完成第 13 个交易日。[11 月 24 日核验报告](reports/2026-11-24-admission/README.md)
