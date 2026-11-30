@@ -18,7 +18,8 @@ from seal_observation_decision import first_archive
 from etf_research.admission import completed_date, sessions_between
 from etf_research.evidence_archive import object_path
 from etf_research.exchange_calendar import calendar_at
-from etf_research.observation_slots import scheduled_slot, trigger_instant
+from etf_research.observation_decision_receipt import deadline
+from etf_research.observation_slots import POLL_TIMES, scheduled_slot, trigger_instant
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
 
@@ -246,6 +247,20 @@ def day_row(day, planned, entries, errors):
                 latest=latest, issues=issues)
 
 
+def missing_collection_window(day, next_session, observed):
+    first = datetime.combine(day, POLL_TIMES[-1], TZ)
+    cutoff = deadline(next_session) if next_session is not None else None
+    if observed < first:
+        state = 'awaiting_first_poll'
+    elif cutoff is None:
+        state = 'cutoff_unknown'
+    elif observed < cutoff:
+        state = 'awaiting_cutoff'
+    else:
+        state = 'missing_after_cutoff'
+    return dict(state=state, firstPollAt=first.isoformat(), cutoffAt=cutoff.isoformat() if cutoff else None)
+
+
 def add_months(start, months):
     total = start.month-1+months
     year,month = start.year+total//12,total%12+1
@@ -277,6 +292,8 @@ def report(root, store, *, day=None, before=None, observed=None):
 
     def with_decision(row):
         day = date.fromisoformat(row['day'])
+        if row['status'] == 'missing':
+            row['missingCollectionWindow'] = missing_windows[row['day']]
         decision = decisions.get(row['day'])
         if decision is None:
             forecast_calendar, unknown = expected_days(root,max(FIRST_DECISION,day),day,observed=observed)
@@ -301,6 +318,12 @@ def report(root, store, *, day=None, before=None, observed=None):
         return row
 
     entries,errors = archive_index(root,store,config,observed)
+    next_sessions, _ = expected_days(root,end+timedelta(days=1),end+timedelta(days=31),observed=observed)
+    following = dict(zip(sessions, sessions[1:] + next_sessions[:1]))
+    missing_windows = {
+        str(day): missing_collection_window(day, following.get(day), observed)
+        for day in sessions if str(day) not in entries and str(day) not in errors
+    }
     qualified = [r for d in expected for r,_ in entries.get(d,()) if r['forwardEligible']]
     milestone = None
     if origin is not None:
@@ -330,6 +353,10 @@ def report(root, store, *, day=None, before=None, observed=None):
                 nextDecision=next_decision,
                 counts=dict(expected=len(expected),archived=sum(d in entries for d in expected),
                             qualified=len({row['session'] for row in qualified}),
-                            missing=sum(d not in entries and d not in errors for d in expected)),
+                            missing=len(missing_windows)),
+                missingCollectionCounts=dict(
+                    awaiting=sum(w['state'] in ('awaiting_first_poll','awaiting_cutoff') for w in missing_windows.values()),
+                    afterCutoff=sum(w['state']=='missing_after_cutoff' for w in missing_windows.values()),
+                    cutoffUnknown=sum(w['state']=='cutoff_unknown' for w in missing_windows.values())),
                 nextBefore=displayed[MAX_ROWS] if len(displayed)>MAX_ROWS else None,
                 sessions=[with_decision(day_row(d,d in expected,entries,errors)) for d in visible])

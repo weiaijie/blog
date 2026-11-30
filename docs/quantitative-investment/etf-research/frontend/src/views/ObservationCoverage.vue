@@ -48,8 +48,13 @@ type EvidenceRequest = {
   rowCount:number|null; receivedAt:string|null; httpStatus:number|null;
 };
 type SourceEvidence = {archiveSha256:string; state:string; requests:EvidenceRequest[]};
+type MissingCollectionWindow = {
+  state:'awaiting_first_poll'|'awaiting_cutoff'|'missing_after_cutoff'|'cutoff_unknown';
+  firstPollAt:string; cutoffAt:string|null;
+};
 type Day = {
   day:string; expected:boolean; status:string; archivedAttempts:number; latest:Attempt|null;
+  missingCollectionWindow?:MissingCollectionWindow;
   issues:{id:string; status:string}[]; latestSourceEvidence?:SourceEvidence|null; decision:Decision; label:OutcomeLabel; forecast:Forecast; modelProgress?:ModelProgress;
 };
 type EvidenceGate = {pairs:number; folds:number;policyEvents:number};
@@ -71,6 +76,7 @@ type EvaluationProgress = {
 type Overview = {
   reportedAt:string; calendarUnknownYear:number|null; nextBefore:string|null;
   counts:{expected:number; archived:number; qualified:number; missing:number};
+  missingCollectionCounts?:{awaiting:number;afterCutoff:number;cutoffUnknown:number};
   firstQualifiedArchive:{session:string; date:string; midtermOn:string; finalOn:string}|null;
   sessions:Day[]; nextDecision:DecisionClock|null;
   decisionCounts:{expected:number; sealedOnTime:number; eligibleInputDays:number; gaps:number};
@@ -128,6 +134,15 @@ const phases:Record<string,string> = {
   pending_archive:'等待归档', not_scheduled:'非计划日', calendar_unknown:'日历待核验',
   awaiting_market_close:'等待收盘',
 };
+const missingCollectionStates:Record<MissingCollectionWindow['state'],string> = {
+  awaiting_first_poll:'等待首次定时采集', awaiting_cutoff:'采集窗口未结束',
+  missing_after_cutoff:'过截止未见归档', cutoff_unknown:'采集截止时间待核验',
+};
+function collectionStatus(day:Day) {
+  return day.missingCollectionWindow
+    ? missingCollectionStates[day.missingCollectionWindow.state]
+    : phases[day.status] ?? day.status;
+}
 const decisionStates:Record<string,string> = {
   prelaunch:'封存启动前', not_scheduled:'休市', calendar_unknown:'日历待核验',
   pending:'待封存', pending_archive:'封存进行中', missing:'未见封存', incomplete:'封存未完成',
@@ -312,7 +327,14 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         <div><dt>应采交易日</dt><dd>{{overview.counts.expected}}</dd></div>
         <div><dt>已有归档</dt><dd>{{overview.counts.archived}}</dd></div>
         <div><dt>合格归档</dt><dd>{{overview.counts.qualified}}</dd></div>
-        <div><dt>未见采集</dt><dd>{{overview.counts.missing}}</dd></div>
+        <template v-if="overview.missingCollectionCounts">
+          <div><dt>窗口内未见归档</dt><dd>{{overview.missingCollectionCounts.awaiting}}</dd></div>
+          <div><dt>过截止未见归档</dt><dd>{{overview.missingCollectionCounts.afterCutoff}}</dd></div>
+          <div v-if="overview.missingCollectionCounts.cutoffUnknown">
+            <dt>截止时间待核验</dt><dd>{{overview.missingCollectionCounts.cutoffUnknown}}</dd>
+          </div>
+        </template>
+        <div v-else><dt>未见采集</dt><dd>{{overview.counts.missing}}</dd></div>
       </dl>
       <section class="decision-summary" aria-labelledby="decision-title">
         <div class="section-head coverage-head">
@@ -486,7 +508,7 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
             <tr v-for="row in overview.sessions" :key="row.day" :class="{focused: row.day===selected}">
               <th scope="row"><button class="text-button date-button" :aria-pressed="row.day===selected"
                 @click="openDay(row.day)">{{row.day}}</button></th>
-              <td><strong>{{phases[row.status] ?? row.status}}</strong></td>
+              <td><strong>{{collectionStatus(row)}}</strong></td>
               <td>{{decisionStates[row.decision.status] ?? row.decision.status}}</td>
               <td>{{labelStates[row.label.status] ?? row.label.status}}</td>
               <td>{{forecastStates[row.forecast.status] ?? row.forecast.status}}</td>
@@ -510,6 +532,12 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
           <h3>{{detail.day}} · 决策与采集记录</h3>
           <a :href="apiUrl(endpoint,{day:detail.day})" target="_blank" rel="noopener">Agent 当日 JSON ↗</a>
         </div>
+        <p v-if="detail.missingCollectionWindow" class="muted">
+          {{collectionStatus(detail)}} · 首次定时采集 {{time(detail.missingCollectionWindow.firstPollAt)}}
+          <span v-if="detail.missingCollectionWindow.cutoffAt">
+            · 采集截止 {{time(detail.missingCollectionWindow.cutoffAt)}}
+          </span>
+        </p>
         <section class="decision-detail" aria-label="当日决策封存">
           <p><strong>决策封存 · {{decisionStates[detail.decision.status] ?? detail.decision.status}}</strong>
             <span v-if="detail.decision.deadline" class="muted">截止 {{time(detail.decision.deadline)}}</span>

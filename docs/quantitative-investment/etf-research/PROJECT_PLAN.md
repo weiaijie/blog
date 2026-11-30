@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[工作台与 Agent 的采集窗口](reports/2026-11-30-observation-collection-window/README.md)已区分等候首轮、窗口内继续采集和过截止未见归档；下一交易日历未核验时显示截止未知。
+
 [11 月 30 日首次收盘采集](reports/2026-11-30-initial-forward-attempts/README.md)保留 16:10 至 16:14 的三次定时回执与缺日证据。该批次仍以 11 月 27 日的 18 户检查点为准。
 
 [从 GitHub 提交字节独立复验](reports/2026-11-30-github-only-replay/README.md)已恢复公开证据链和 18 户账本，记录 Windows 导出时的换行校验与正确命令。

@@ -134,6 +134,33 @@ class ObservationStatusTests(unittest.TestCase):
                         observed=datetime.fromisoformat('2026-11-30T18:00:00+08:00'))['session']
         self.assertEqual(missing['status'],'missing')
 
+    def test_missing_collection_keeps_waiting_separate_from_past_cutoff(self):
+        day = '2026-11-30'
+        for at, state, awaiting, late in (
+            ('2026-11-30T19:39:59+08:00','awaiting_first_poll',1,0),
+            ('2026-11-30T19:40:00+08:00','awaiting_cutoff',1,0),
+            ('2026-12-01T08:54:59+08:00','awaiting_cutoff',1,0),
+            ('2026-12-01T08:55:00+08:00','missing_after_cutoff',0,1),
+        ):
+            with self.subTest(at=at):
+                observed = datetime.fromisoformat(at)
+                overview = report(ROOT,self.store,observed=observed)
+                self.assertEqual(overview['counts']['missing'],1)
+                self.assertEqual(overview['missingCollectionCounts'],
+                                 dict(awaiting=awaiting,afterCutoff=late,cutoffUnknown=0))
+                detail = report(ROOT,self.store,day=day,observed=observed)['session']
+                self.assertEqual(detail['status'],'missing')
+                self.assertEqual(detail['missingCollectionWindow'],dict(
+                    state=state,firstPollAt=day+'T19:40:00+08:00',
+                    cutoffAt='2026-12-01T08:55:00+08:00'))
+
+    def test_missing_collection_does_not_guess_next_year_cutoff(self):
+        day = '2026-12-31'
+        observed = datetime.fromisoformat('2027-01-04T10:00:00+08:00')
+        detail = report(ROOT,self.store,day=day,observed=observed)['session']
+        self.assertEqual(detail['missingCollectionWindow'],dict(
+            state='cutoff_unknown',firstPollAt=day+'T19:40:00+08:00',cutoffAt=None))
+
     def test_qualification_uses_first_archive_completion(self):
         stamp = '2026-12-01T02:30:00+00:00'
         rec = dict(id='first',forwardEligible=True,session='2026-11-27',
