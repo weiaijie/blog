@@ -1,0 +1,102 @@
+{
+  "validation": "production_evidence_isolated_restore",
+  "checkedBefore": {
+    "session": "2026-11-30",
+    "decision": null,
+    "opening": {
+      "quotes": {
+        "510300": [],
+        "511010": []
+      },
+      "receipts": [],
+      "issues": []
+    },
+    "status": "pending"
+  },
+  "checkedAfter": {
+    "session": "2026-11-30",
+    "decision": {
+      "schemaVersion": 1,
+      "decisionPath": "reports/research-decisions/2026-11-30/f5a99237e1d0422f8eb0edc86a31328c",
+      "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+      "archiveVerifiedAt": "2026-11-30T00:52:06.878292+00:00",
+      "recordManifestSha256": "aab5be143ea8aedda5412014faa9e72a7d48d516559daaea9ad11ad5884ecb89",
+      "status": "eligible_inputs",
+      "entryDay": "2026-11-30",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      },
+      "failure": null,
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "forecastProduced": false,
+      "reproducedAtCutoff": "2026-11-30T00:52:00.819318+00:00",
+      "reproducedFeatures": 10
+    },
+    "opening": {
+      "quotes": {
+        "510300": [
+          {
+            "status": "tradable",
+            "openingPrice": "4.1450",
+            "reference": "4.1620",
+            "phase": "T111    ",
+            "exchangeAt": "2026-11-30T09:28:00+08:00",
+            "requestedAt": "2026-11-30T09:28:00.690133+08:00"
+          },
+          {
+            "status": "tradable",
+            "openingPrice": "4.1450",
+            "reference": "4.1620",
+            "phase": "T111    ",
+            "exchangeAt": "2026-11-30T09:26:00+08:00",
+            "requestedAt": "2026-11-30T09:26:00.683095+08:00"
+          }
+        ],
+        "511010": [
+          {
+            "status": "tradable",
+            "openingPrice": "141.3590",
+            "reference": "141.3010",
+            "phase": "T111    ",
+            "exchangeAt": "2026-11-30T09:28:00+08:00",
+            "requestedAt": "2026-11-30T09:28:00.690010+08:00"
+          },
+          {
+            "status": "tradable",
+            "openingPrice": "141.3590",
+            "reference": "141.3010",
+            "phase": "T111    ",
+            "exchangeAt": "2026-11-30T09:26:00+08:00",
+            "requestedAt": "2026-11-30T09:26:00.683368+08:00"
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "readyAt": "2026-11-30T01:28:00.929357+00:00",
+          "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+          "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+          "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+        },
+        {
+          "readyAt": "2026-11-30T01:26:00.951479+00:00",
+          "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+          "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+          "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+        }
+      ],
+      "issues": []
+    },
+    "status": "eligible_inputs"
+  }
+}

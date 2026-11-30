@@ -1,11 +1,13 @@
 """Verify and restore the off-host record of scheduled ETF evidence exports."""
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 from shutil import copytree
+from tempfile import TemporaryDirectory
 
 from etf_research.evidence_archive import safe_path
-from etf_research.policy_events import instant
+from etf_research.policy_events import TZ, instant
 from etf_research.publication import read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
 from run_observation_export import BATCH, chain, verify_batch, verify_export_link
@@ -67,13 +69,57 @@ def audit(root, catalog, *, live_spool=None, destination=None):
     return result
 
 
+def verify_session(project, destination, day, through):
+    """Recompute a scheduled decision and read its opening evidence from a restored ledger."""
+    observed = instant(through)
+    result = dict(session=str(day), decision=None, opening=None)
+    if day > observed.astimezone(TZ).date():
+        return dict(result, status='after_publication_cutoff')
+
+    from observation_decision_status import FIRST_DECISION, SEALED_INPUT, decision_row
+    from observation_labels import check_opens
+    from seal_observation_decision import reproduce_decision
+    from etf_research.admission import sessions_between
+    from etf_research.exchange_calendar import calendar_at
+    from etf_research.observation_decision_receipt import DECISIONS
+
+    if day < FIRST_DECISION:
+        return dict(result, status='prelaunch')
+    root = destination / 'ledger'
+    store = destination / 'pack/archive'
+    calendar = calendar_at(root, observed)
+    if not sessions_between(calendar.ranges, day, day):
+        return dict(result, status='not_scheduled')
+    decision = decision_row(root, store, day, observed, planned=True)
+    if decision['status'] in SEALED_INPUT:
+        folder = root / DECISIONS / str(day) / decision['latest']['id']
+        result['decision'] = reproduce_decision(root, project, store, folder)
+    quotes, references, issues = check_opens(root, store, day, observed)
+    result['opening'] = dict(quotes=quotes, receipts=references, issues=issues)
+    return dict(result, status=decision['status'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live-spool',type=Path,help='Compare with the Ubuntu production export spool')
     parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
+    parser.add_argument('--decision-day', type=date.fromisoformat,
+                        help='Recompute one scheduled decision and verify opening receipts from public evidence')
     args = parser.parse_args()
-    result = audit(ROOT,read(ROOT/CATALOG),live_spool=args.live_spool,destination=args.restore_to)
-    print(json.dumps(result,ensure_ascii=False,allow_nan=False))
+    catalog = read(ROOT/CATALOG)
+
+    def run(destination):
+        result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination)
+        if args.decision_day is not None:
+            result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day, result['publishedThrough'])
+        return result
+
+    if args.decision_day is not None and args.restore_to is None:
+        with TemporaryDirectory(prefix='etf-session-evidence-') as working:
+            result = run(Path(working) / 'evidence')
+    else:
+        result = run(args.restore_to)
+    print(json.dumps(result, ensure_ascii=False, allow_nan=False))
 
 
 if __name__ == '__main__':
