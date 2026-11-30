@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[前瞻发布证据打包](reports/2026-11-30-forward-publication-staging/README.md)可独立重放当前定时发布，逐文件核对原始行情、日报和 18 户检查点。
+
 [4%～5% 净年化目标的账户证据](reports/2026-11-30-forward-return-evidence/README.md)已进入结题报告。用原 18 户的正式发布核对 6、12、24 个月周年结果、同期纯债和现金对照、回撤恢复及累计费用。
 
 [公开证据逐日复验](reports/2026-11-30-public-session-audit/README.md)可从已发布批次恢复指定交易日，按原时点复算盘前决策和开盘回执。

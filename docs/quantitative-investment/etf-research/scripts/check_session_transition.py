@@ -25,7 +25,8 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_bundle(folder):
+def check_bundle(folder, *, root=None):
+    root = ROOT if root is None else root
     started = read(folder/'started.json')
     if not (folder/'manifest.json').exists():
         status = 'blocked' if (folder/'failure.json').exists() else 'incomplete'
@@ -33,16 +34,16 @@ def check_bundle(folder):
     verify_bundle(folder)
     ready = read(folder/'ready.json')
     pointer = ready['pointer']
-    require(inside(ROOT, pointer['bundle']) == folder and
-            inside(ROOT, pointer['checkpoint']) == folder/'forward_checkpoint.json', 'Bundle path mismatch')
+    require(inside(root, pointer['bundle']) == folder and
+            inside(root, pointer['checkpoint']) == folder/'forward_checkpoint.json', 'Bundle path mismatch')
     state = read(folder/'forward_checkpoint.json')
-    previous_path = inside(ROOT, started['previous_checkpoint'])
+    previous_path = inside(root, started['previous_checkpoint'])
     previous = read(previous_path)
     require(sha(previous_path) == ready['input_sha256'][started['previous_checkpoint']], 'Previous checkpoint changed')
     day = date.fromisoformat(started['through'])
     require(str(day) == state['as_of'] == pointer['as_of'] and
             state['checkpoint_sha256'] == pointer['checkpoint_sha256'], 'Target day or digest mismatch')
-    snapshots = ROOT/'data/snapshots'
+    snapshots = root/'data/snapshots'
     admission = read(folder/'admission.json')
     prices = admission['snapshot']
     require(inside(snapshots, prices).parent == snapshots, 'Unexpected price snapshot')
@@ -53,8 +54,8 @@ def check_bundle(folder):
                if sha(m) == official['source_manifest_sha256']]
     require(len(matches) == 1, 'Missing or ambiguous official snapshot')
     for manifest in (snapshots/prices/'manifest.json', matches[0]):
-        require(ready['input_sha256'][manifest.relative_to(ROOT).as_posix()] == sha(manifest), 'Sealed source mismatch')
-    require(official_audit(matches[0].parent.name, prices, day) == official, 'Official quote mismatch')
+        require(ready['input_sha256'][manifest.relative_to(root).as_posix()] == sha(manifest), 'Sealed source mismatch')
+    require(official_audit(matches[0].parent.name, prices, day, snapshots=snapshots) == official, 'Official quote mismatch')
     now = datetime.fromisoformat(started['created_at_shanghai'])
     require(advance(data, previous, now=now) == state, 'Frozen ledger replay mismatch')
     accounts = list(state['portfolios'].values())
@@ -66,7 +67,7 @@ def check_bundle(folder):
                 'Missing exchange bar for an appended session')
     require(state['forward_sessions']-previous['forward_sessions'] == len(appended), 'Session delta mismatch')
     require(reconcile(data, previous, state) == read(folder/'reconciliation.json'), 'Journal reconciliation mismatch')
-    intent = read(ROOT/'reports/2026-11-06-intent/plan.json')
+    intent = read(root/'reports/2026-11-06-intent/plan.json')
     require(check_execution(intent,state) == read(folder/'intent_check.json'), 'First intent mismatch')
     return dict(status='replayed_extension' if appended else 'same_day_rebuild',
                 bundle=folder.name, target=str(day), old_through=previous['as_of'], sessions_appended=appended,
@@ -79,10 +80,11 @@ def check_bundle(folder):
                                        if t['kind']=='trade' and t['day'] in appended))
 
 
-def check_operation(folder):
+def check_operation(folder, *, root=None):
+    root = ROOT if root is None else root
     verify_bundle(folder)
     row = read(folder/'result.json')
-    require(inside(ROOT, row['operation'])==folder, 'Operation path mismatch')
+    require(inside(root, row['operation'])==folder, 'Operation path mismatch')
     started = read(folder/'started.json')
     require(all(row.get(k)==v for k,v in started.items()), 'Inconsistent start record')
     if row['phase']=='failed':
@@ -101,8 +103,8 @@ def check_operation(folder):
             report['systemd_trigger']=row['systemd_trigger']
         return report
     require(result['status']=='published', 'Unknown publication state')
-    bundle = inside(ROOT, result['bundle'])
-    report = check_bundle(bundle)
+    bundle = inside(root, result['bundle'])
+    report = check_bundle(bundle, root=root)
     require(report['target']==row['account_through']==result['as_of']
             and report['checkpoint']==row['checkpoint_sha256']
             and row['account_changed']==bool(report['sessions_appended']), 'Operation/ledger mismatch')
@@ -124,7 +126,7 @@ def check_operation(folder):
                 'Operation did not use its own captures')
         finished=datetime.fromisoformat(row['finished_at_utc'])
         for name in (report['prices'],report['official']):
-            requests=read(ROOT/'data/snapshots'/name/'requests.json')
+            requests=read(root/'data/snapshots'/name/'requests.json')
             require(requests and all(bundle_time<=datetime.fromisoformat(r['requested_at_utc'])<=finished
                     for r in requests), 'Capture timestamps outside the publication run')
         report['status']='timer_published_new_sessions'
