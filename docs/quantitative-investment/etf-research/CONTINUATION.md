@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[11 月 30 日 17:45 归档恢复](reports/2026-11-30-scheduled-forward-restore/README.md)已从定时快照恢复 19,012 个文件，核实最新 18 户检查点和前六次失败的原始证据。
+
 [每日触发时点复核](reports/2026-11-30-forward-timer-manager/README.md)已保存 systemd 管理器实际时点与本次服务调用身份，隔离验证陈旧环境时钟和自动重试。
 
 [11 月 30 日前瞻账户](reports/2026-11-30-forward-publication/README.md)已在 17:10 定时核验后三源准入，18 户各增加 1 个估值日，0 笔模拟成交。共有 18 个估值日、17 个收益区间。

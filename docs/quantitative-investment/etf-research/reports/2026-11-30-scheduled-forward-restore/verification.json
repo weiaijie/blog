@@ -1,0 +1,66 @@
+{
+  "snapshot": "149f717bf39731d7e58ccc012bfd6e44028c8aee743398820138e38af6a18049",
+  "archive": {
+    "snapshot": "149f717bf39731d7e58ccc012bfd6e44028c8aee743398820138e38af6a18049",
+    "files": 19012,
+    "new_objects": 232,
+    "new_bytes": 31509987,
+    "finished_at_utc": "2026-11-30T09:45:34.285526+00:00"
+  },
+  "timer": {
+    "systemd": {
+      "SubState": "dead",
+      "InvocationID": "f12356efb85b4783998399cd5222b77c",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-11-30 17:45:00 CST",
+      "ExecMainExitTimestamp": "Mon 2026-11-30 17:45:34 CST"
+    },
+    "timer": {
+      "Triggers": "etf-research-archive.service",
+      "ActiveState": "active",
+      "NextElapseUSecRealtime": "Tue 2026-12-01 17:45:00 CST",
+      "LastTriggerUSec": "Mon 2026-11-30 17:45:00 CST"
+    }
+  },
+  "restoration": {
+    "snapshot": "149f717bf39731d7e58ccc012bfd6e44028c8aee743398820138e38af6a18049",
+    "verified_files": 19012,
+    "destination_was_new": true,
+    "activates_services": false
+  },
+  "projectManifest": "PASS integrity: 359 source manifests / 6105 source files; 18000 immutable entries; account 2026-11-30 operation phase success",
+  "publications": {
+    "status": "timer_published_new_sessions",
+    "bundle": "20261130T171000-4eb67938",
+    "target": "2026-11-30",
+    "old_through": "2026-11-27",
+    "sessions_appended": [
+      "2026-11-30"
+    ],
+    "accounts": 18,
+    "prior_checkpoint": "cfb229188255d2cd87d8abf9d6a49565e0d121034433be3520d76f4ff0a0be2d",
+    "checkpoint": "def0b6c5ef58d215e8e79e4a515e7139b00c4ab65be35dbbf19fa9f323255bfa",
+    "offline": false,
+    "prices": "20261130T171000-4eb67938-prices",
+    "official": "20261130T171000-4eb67938-official",
+    "prior_daily_rows": 306,
+    "new_daily_rows": 324,
+    "added_model_trades": 0,
+    "operation": "20261130T091000Z-88dd15c5",
+    "mode": "scheduled",
+    "systemd_trigger": {
+      "daily_timer": true,
+      "invocation_id": "b6e16aa2d8bf4d4e94b2dbacbb2dcacd",
+      "trigger_unix_usec": 1795842360715399
+    }
+  },
+  "latestPublicationFiles": 253,
+  "failureEvidenceFiles": 240,
+  "activePointerSha256": "58c30f5b46ab0b53154424030a1b052ff03e58a8dd38bdc931c5bbd4bb8da65b",
+  "productionActivated": false,
+  "verifiedCode": [
+    "src/etf_research/forward_timer.py",
+    "scripts/run_scheduled.py",
+    "scripts/check_session_transition.py"
+  ]
+}
