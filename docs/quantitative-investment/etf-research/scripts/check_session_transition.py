@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT/'src'))
 from etf_research.admission import load_incremental
 from etf_research.first_session_plan import check_execution
 from etf_research.forward import advance
+from etf_research.forward_timer import confirmed_manager_activation
 from etf_research.official_history import parse_dayk
 from etf_research.publication import encoded, inside, read, sha, verify_bundle
 from audit_official_close import audit as official_audit
@@ -119,7 +120,9 @@ def check_operation(folder, *, root=None):
                 and before['checkpoint']==read(bundle/'started.json')['previous_checkpoint']
                 and after==dict(ready['pointer'],bundle_manifest_sha256=sha(bundle/'manifest.json')),
                 'Operation publication pointers differ')
-    if (row['mode']=='scheduled' and report['sessions_appended'] and not report['offline']
+    clock_confirmed = ('manager_clock' not in trigger
+                       or confirmed_manager_activation(trigger, row['started_at_utc']) is not None)
+    if (clock_confirmed and row['mode']=='scheduled' and report['sessions_appended'] and not report['offline']
         and before and after and trigger.get('daily_timer') is True and trigger.get('invocation_id')):
         # The normal live collector derives both snapshot names from the bundle id.
         require(report['prices']==bundle.name+'-prices' and report['official']==bundle.name+'-official',

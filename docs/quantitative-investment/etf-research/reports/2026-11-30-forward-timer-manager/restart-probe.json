@@ -1,0 +1,39 @@
+{
+  "test": "isolated_systemd_timer_retry",
+  "first": {
+    "startedAtUtc": "2026-11-30T09:26:38.802029+00:00",
+    "verifiedActivationUtc": "2026-11-30T09:26:38.715589+00:00",
+    "receipt": {
+      "daily_timer": true,
+      "invocation_id": "89c8c81295bb479c823e0422e8acd097",
+      "trigger_unix_usec": 1796030798715589,
+      "manager_clock": {
+        "timer": "etf-forward-clock-recur-probe-20261130.timer",
+        "service": "etf-forward-clock-recur-probe-20261130.service",
+        "invocation_id": "89c8c81295bb479c823e0422e8acd097",
+        "last_trigger_usec": 1796030798715589,
+        "start_limit_interval_usec": 1200000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-11-30T09:26:38.802017+00:00"
+    }
+  },
+  "retry": {
+    "startedAtUtc": "2026-11-30T09:26:41.044251+00:00",
+    "verifiedActivationUtc": "2026-11-30T09:26:38.715589+00:00",
+    "receipt": {
+      "daily_timer": true,
+      "invocation_id": "deb0e5f9a62d4c939f997796e6a27f8f",
+      "trigger_unix_usec": 1796030798715589,
+      "manager_clock": {
+        "timer": "etf-forward-clock-recur-probe-20261130.timer",
+        "service": "etf-forward-clock-recur-probe-20261130.service",
+        "invocation_id": "deb0e5f9a62d4c939f997796e6a27f8f",
+        "last_trigger_usec": 1796030798715589,
+        "start_limit_interval_usec": 1200000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-11-30T09:26:41.044239+00:00"
+    }
+  }
+}

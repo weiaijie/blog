@@ -5,6 +5,7 @@ import argparse,json,os,re,signal,subprocess,sys,uuid
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from etf_research.publication import read,sha,create,atomic,lock,seal
 from etf_research.http_capture import client_version,load_policy
+from etf_research.forward_timer import DAILY_TIMER, capture_manager_clock
 
 def timestamp():return datetime.now(timezone.utc).isoformat()
 
@@ -13,7 +14,7 @@ def timer_context(env):
     unit = env.get('TRIGGER_UNIT')
     invocation = env.get('INVOCATION_ID', '')
     usec = env.get('TRIGGER_TIMER_REALTIME_USEC', '')
-    return dict(daily_timer=unit == 'etf-research-daily.timer',
+    return dict(daily_timer=unit == DAILY_TIMER,
                 invocation_id=invocation if re.fullmatch('[0-9a-f]{32}', invocation) else None,
                 trigger_unix_usec=int(usec) if re.fullmatch('[0-9]{1,18}', usec) else None)
 def invoke(root,refresh,out,err,*,offline_args=()):
@@ -36,10 +37,14 @@ def supervise(root=ROOT,refresh=False,*,runner=invoke,offline_args=()):
         previous=read(status_path) if status_path.exists() else {}
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
         folder=root/'reports/operations'/run_id;folder.mkdir(parents=True,exist_ok=False)
-        relative=str(folder.relative_to(root));started=timestamp()
         mode='offline_recovery' if offline_args else 'validation_refresh' if refresh else 'scheduled'
+        trigger=timer_context(os.environ)
+        if mode=='scheduled':
+            trigger=capture_manager_clock(trigger)
+        relative=str(folder.relative_to(root));started=timestamp()
         unfinished=[str(p.parent.relative_to(root)) for p in (root/'reports/operations').glob('*/started.json') if not (p.parent/'result.json').exists()]
-        begin=dict(schema_version=1,started_at_utc=started,mode=mode,operation=relative,unfinished_prior_operations=unfinished)
+        begin=dict(schema_version=1,started_at_utc=started,mode=mode,operation=relative,
+                   unfinished_prior_operations=unfinished,systemd_trigger=trigger)
         create(folder/'started.json',begin)
         atomic(status_path,{**begin,'phase':'running','last_success':previous.get('last_success')})
         exit_code=1;result=None;error=None;before=None;after=None;transport=None
@@ -70,7 +75,6 @@ def supervise(root=ROOT,refresh=False,*,runner=invoke,offline_args=()):
             'account_changed':None if not before or not after else before['checkpoint_sha256']!=after['checkpoint_sha256'],
             'transport_version':transport,'scheduler':scheduler_state(),
             'last_success':dict(finished_at_utc=finished,operation=relative,mode=mode) if ok else previous.get('last_success')}
-        summary['systemd_trigger'] = timer_context(os.environ)
         summary['account_before'] = before
         summary['account_after'] = after
         create(folder/'result.json',summary);seal(folder);atomic(status_path,summary)
