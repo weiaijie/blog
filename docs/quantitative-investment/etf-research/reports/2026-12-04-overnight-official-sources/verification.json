@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "session": "2026-12-03",
+  "captureKind": "manual_source_check",
+  "forwardEligible": false,
+  "observedAt": "2026-12-03T16:59:35.980342+00:00",
+  "requests": {
+    "policyEtf": [
+      {
+        "name": "shares_20261202",
+        "receivedAt": "2026-12-03T16:59:35.003567+00:00",
+        "httpStatus": 200,
+        "sha256": "bf900cb2339d63b024cd4ae10cfc97c8bd2036c3ece04711f78c7907a9563e4d",
+        "error": null
+      },
+      {
+        "name": "shares_20261203",
+        "receivedAt": "2026-12-03T16:59:35.084952+00:00",
+        "httpStatus": 200,
+        "sha256": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+        "error": null
+      },
+      {
+        "name": "nav_510300",
+        "receivedAt": "2026-12-03T16:59:35.151478+00:00",
+        "httpStatus": 200,
+        "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+        "error": null
+      },
+      {
+        "name": "nav_511010_20261203",
+        "receivedAt": "2026-12-03T16:59:35.092124+00:00",
+        "httpStatus": 200,
+        "sha256": "a7415b4e9daac6b3211a25225def3389e0c87b493610e08d2c0530bd6797cbc9",
+        "error": null
+      },
+      {
+        "name": "nav_511010_20261204",
+        "receivedAt": "2026-12-03T16:59:35.186633+00:00",
+        "httpStatus": 200,
+        "sha256": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+        "error": null
+      }
+    ],
+    "sse": [
+      {
+        "name": "margin",
+        "receivedAt": "2026-12-03T16:59:34.947384+00:00",
+        "httpStatus": 200,
+        "sha256": "19d9aede1efcc0822c7b1d8ebbc2f9d4ae90edd463539b2cd27b130f5593027b",
+        "error": null
+      },
+      {
+        "name": "detail_20261203_1",
+        "receivedAt": "2026-12-03T16:59:35.152330+00:00",
+        "httpStatus": 200,
+        "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+        "error": null
+      }
+    ]
+  },
+  "comparisonToScheduled": {
+    "scheduledArchiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+    "scheduledStartedAt": "2026-12-03T11:40:00.770975+00:00",
+    "scheduledArchivedAt": "2026-12-03T11:40:09.755650+00:00",
+    "confirmedPolicyRevisionKeysMatch": true,
+    "policyCandidates": 11,
+    "sources": [
+      {
+        "request": "shares_20261203",
+        "prior": {
+          "httpStatus": 200,
+          "sha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543",
+          "returnedDates": [],
+          "rowCount": 0,
+          "state": "empty_response"
+        },
+        "manual": {
+          "name": "shares_20261203",
+          "receivedAt": "2026-12-03T16:59:35.084952+00:00",
+          "httpStatus": 200,
+          "sha256": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+          "error": null,
+          "sameBytesAsScheduled": false
+        }
+      },
+      {
+        "request": "nav_510300",
+        "prior": {
+          "httpStatus": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "returnedDates": [],
+          "rowCount": null,
+          "state": "response_unavailable"
+        },
+        "manual": {
+          "name": "nav_510300",
+          "receivedAt": "2026-12-03T16:59:35.151478+00:00",
+          "httpStatus": 200,
+          "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+          "error": null,
+          "sameBytesAsScheduled": false
+        }
+      },
+      {
+        "request": "nav_511010_20261204",
+        "prior": {
+          "httpStatus": 404,
+          "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded",
+          "returnedDates": [],
+          "rowCount": null,
+          "state": "response_unavailable"
+        },
+        "manual": {
+          "name": "nav_511010_20261204",
+          "receivedAt": "2026-12-03T16:59:35.186633+00:00",
+          "httpStatus": 200,
+          "sha256": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+          "error": null,
+          "sameBytesAsScheduled": false
+        }
+      },
+      {
+        "request": "margin",
+        "prior": {
+          "httpStatus": 200,
+          "sha256": "19d9aede1efcc0822c7b1d8ebbc2f9d4ae90edd463539b2cd27b130f5593027b",
+          "returnedDates": [
+            "2026-12-02"
+          ],
+          "rowCount": 1,
+          "state": "date_mismatch"
+        },
+        "manual": {
+          "name": "margin",
+          "receivedAt": "2026-12-03T16:59:34.947384+00:00",
+          "httpStatus": 200,
+          "sha256": "19d9aede1efcc0822c7b1d8ebbc2f9d4ae90edd463539b2cd27b130f5593027b",
+          "error": null,
+          "sameBytesAsScheduled": true
+        }
+      },
+      {
+        "request": "detail_20261203_1",
+        "prior": {
+          "httpStatus": 200,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "returnedDates": [],
+          "rowCount": 0,
+          "state": "empty_response"
+        },
+        "manual": {
+          "name": "detail_20261203_1",
+          "receivedAt": "2026-12-03T16:59:35.152330+00:00",
+          "httpStatus": 200,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "error": null,
+          "sameBytesAsScheduled": true
+        }
+      }
+    ]
+  }
+}

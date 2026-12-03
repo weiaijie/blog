@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[12 月 3 日夜间来源复查](reports/2026-12-04-overnight-official-sources/README.md)确认两只 ETF 的清算份额与净值在 12 月 4 日 00:59 已可核验，沪市两融仍缺 12 月 3 日，正式准入等待 08:25 定时回执。
+
 [前瞻证据的统一发布验收](reports/2026-12-04-combined-release-acceptance/README.md)已用 12 月 1–3 日实际封存增量复验。12 月 4 日夜间批次就绪后，在合并了账户原件和独立证据的待发布副本运行 `--verify-prepared`。
 
 [五日标签实际定时时点](reports/2026-12-04-label-timer-evidence/README.md)已同步到产出服务和 Agent。核验首份正式标签时，同时对照批次的 `timerEvidence`、系统服务日志和原计算证据截止。

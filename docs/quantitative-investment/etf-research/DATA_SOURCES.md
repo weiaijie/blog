@@ -1,5 +1,7 @@
 # 数据源与证据
 
+[12 月 3 日夜间来源复查](reports/2026-12-04-overnight-official-sources/README.md)确认两只 ETF 的清算份额与净值在 12 月 4 日 00:59 已可核验，沪市两融仍缺 12 月 3 日，正式准入等待 08:25 定时回执。
+
 [盘前 08:34 补采](reports/2026-11-28-predecision-retry/README.md)增加一次仅针对最新未合格日的取证。11 月 28 日 02:56 的人工原始归档仍缺 11 月 27 日两融。
 
 [年度休市公告自动发现](reports/2026-11-28-exchange-calendar-discovery/README.md)接上沪深交易所两条正式渠道。2026 正对照复算一致，2027 保留待核验状态。
