@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[证据盘七日余量](reports/2026-12-03-storage-capacity-history/README.md)已接入现有健康页与 Agent，可按封存回执核对连续的空间变化。
+
 [长期容量与两类归档恢复](reports/2026-12-03-storage-and-restore-preflight/README.md)已从 12 月 3 日定时整库及 GitHub 独立批次隔离恢复。下次恢复可先按目标文件系统核对实际容量。
 
 [合并准备夜间公开证据](reports/2026-12-03-combined-release-preparation/README.md)已用真实历史补发核验。12 月 4 日夜间核实实际标签与导出回执后，可一次准备独立证据、原 18 户账本和失败回执。

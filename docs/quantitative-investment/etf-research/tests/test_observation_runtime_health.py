@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 
 from etf_research.publication import create, seal
 from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES
-from observation_runtime_health import JOBS, configuration, health_view, job_status, observe, parse_units, storage_status
+from observation_runtime_health import JOBS, configuration, health_view, job_status, observe, parse_units, storage_history, storage_status
 
 NOW=datetime.fromisoformat('2026-11-28T09:00:00+08:00')
 UNIT='etf-research-observation'
@@ -112,6 +112,45 @@ class ObservationRuntimeHealthTests(unittest.TestCase):
             pointer.write_text('{"observation":"reports/health/example"}',encoding='utf-8')
             with self.assertRaisesRegex(ValueError,'differs from its seal'):
                 health_view(root,NOW)
+
+    def test_storage_history_replays_contiguous_sealed_slot_receipts_only(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            def sample(day, available, roles=('full-archive',), size=100):
+                path = f'reports/health/{day.replace("-", "")}T233001-{"a"*8}'
+                folder = root/path
+                payload = dict(observation=path, independent_study=dict(
+                    checkedAt=day+'T23:30:01+08:00',state='current',issues=[],jobs={},
+                    storage=dict(volumes=[dict(roles=list(roles),usedBytes=size-available,
+                                               availableBytes=available,availableInodes=20)],unavailable=[])))
+                create(folder/'result.json',payload)
+                seal(folder)
+                return folder,payload
+
+            legacy = 'reports/health/20261127T233001-bbbbbbbb'
+            create(root/legacy/'result.json',dict(observation=legacy,checked_at='2026-11-27T23:30:00+08:00'))
+            seal(root/legacy)
+            sample('2026-11-28',40)
+            sample('2026-11-29',35)
+            sample('2026-12-01',19)
+            _,pointer = sample('2026-12-02',18,roles=('full-archive','project'))
+            invalid,_ = sample('2026-12-03',10,roles=('full-archive','project'))
+            (invalid/'result.json').write_text('{}',encoding='utf-8')
+            create(root/'site/health_status.json',pointer)
+            cutoff = datetime.fromisoformat('2026-12-03T23:35:00+08:00')
+            daily = {row['date']:row for row in storage_history(root,cutoff)['days']}
+            self.assertEqual(len(daily),7)
+            self.assertEqual(daily['2026-11-27']['state'],'unavailable')
+            self.assertEqual(daily['2026-11-29']['volumes'][0]['changeBytes'],-5)
+            self.assertEqual(daily['2026-11-30']['state'],'missing')
+            self.assertIsNone(daily['2026-12-01']['volumes'][0]['changeBytes'])
+            self.assertIsNone(daily['2026-12-02']['volumes'][0]['changeBytes'])
+            self.assertEqual(daily['2026-12-03']['state'],'unverified')
+            view = health_view(root,cutoff)
+            self.assertEqual(view['state'],'stale')
+            self.assertEqual(view['storageHistory']['days'][-1]['date'],'2026-12-02')
+            before = storage_history(root,datetime.fromisoformat('2026-12-02T23:30:00.999999+08:00'))
+            self.assertEqual(before['days'][-1]['state'],'missing')
 
     def test_storage_uses_available_capacity_and_groups_directories_by_filesystem(self):
         paths = [('observation', 'runtime'), ('full-archive', 'archive'),

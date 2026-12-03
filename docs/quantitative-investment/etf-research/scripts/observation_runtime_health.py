@@ -7,7 +7,7 @@ import subprocess
 
 from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES
 from etf_research.policy_events import TZ, instant
-from etf_research.publication import inside, read, verify_bundle
+from etf_research.publication import inside, read, sha, verify_bundle
 
 JOBS = ('calendar-watch','observation','model','decision','forecast','opening','label','evaluation',
         'monthly-coverage','observation-export')
@@ -16,6 +16,8 @@ FIELDS = ('Id','LoadState','ActiveState','UnitFileState','ActiveEnterTimestamp',
           'ExecMainStartTimestamp','ExecMainExitTimestamp','ExecMainStatus')
 TRIGGER_GRACE = timedelta(minutes=1)
 STALE = timedelta(minutes=30)
+STORAGE_HISTORY_TIME = time(23,30)
+STORAGE_HISTORY_DAYS = 7
 
 
 def configuration(root, unit):
@@ -164,6 +166,52 @@ def observe(root, observed, *, query=read_units, storage_paths=()):
     return dict(report, state='attention' if issues else 'current')
 
 
+def storage_history(root, ceiling):
+    """Read one sealed storage observation per Beijing day without bridging gaps."""
+    current = ceiling.astimezone(TZ)
+    end = datetime.combine(current.date(),STORAGE_HISTORY_TIME,TZ)
+    if current < end:
+        end -= timedelta(days=1)
+    slots = [end-timedelta(days=older) for older in reversed(range(STORAGE_HISTORY_DAYS))]
+    keys = {slot.strftime('%Y%m%dT%H%M'):[] for slot in slots}
+    for folder in (root/'reports/health').glob('*'):
+        stamp = re.fullmatch(r'(\d{8}T\d{4})\d{2}-[a-f0-9]{8}',folder.name)
+        if stamp and stamp[1] in keys:
+            keys[stamp[1]].append(folder)
+
+    days, previous = [], {}
+    for slot in slots:
+        row = dict(date=slot.date().isoformat(),state='missing',checkedAt=None,manifestSha256=None,volumes=[])
+        candidates = keys[slot.strftime('%Y%m%dT%H%M')]
+        if candidates:
+            folder = max(candidates)
+            try:
+                if folder.is_symlink() or (folder/'result.json').is_symlink() or (folder/'manifest.json').is_symlink():
+                    raise ValueError('Storage history cannot use symlinked evidence')
+                verify_bundle(folder)
+                evidence = read(folder/'result.json')
+                checked = evidence.get('independent_study')
+                at = instant(evidence['checked_at'] if checked is None else checked['checkedAt'])
+                if (evidence['observation']!=folder.relative_to(root).as_posix()
+                        or not slot<=at<slot+timedelta(minutes=1)):
+                    raise ValueError('Storage history does not match its recorded slot')
+                if at<=ceiling:
+                    volumes = (checked or {}).get('storage',{}).get('volumes',[])
+                    for volume in volumes:
+                        identity=(tuple(sorted(volume['roles'])),volume['usedBytes']+volume['availableBytes'])
+                        available=volume['availableBytes']
+                        delta=available-previous[identity] if identity in previous else None
+                        row['volumes'].append(dict(roles=volume['roles'],availableBytes=available,
+                                                   changeBytes=delta,reportedCapacityBytes=identity[1]))
+                    row.update(state='verified' if volumes else 'unavailable',
+                               checkedAt=at.astimezone(TZ).isoformat(),manifestSha256=sha(folder/'manifest.json'))
+            except (OSError, ValueError, KeyError, TypeError):
+                row.update(state='unverified',volumes=[])
+        previous={(tuple(sorted(v['roles'])),v['reportedCapacityBytes']):v['availableBytes'] for v in row['volumes']}
+        days.append(row)
+    return dict(sampleTime=STORAGE_HISTORY_TIME.isoformat(),days=days)
+
+
 def health_view(root, observed):
     path=root/'site/health_status.json'
     if not path.is_file():
@@ -179,4 +227,7 @@ def health_view(root, observed):
     age=observed-instant(report['checkedAt'])
     if age < -TRIGGER_GRACE:
         raise ValueError('Independent health timestamp is ahead of the current time')
-    return dict(report,state='stale' if age>STALE else report['state'])
+    result = dict(report,state='stale' if age>STALE else report['state'])
+    if 'storage' in report:
+        result['storageHistory'] = storage_history(root,min(observed,instant(report['checkedAt'])))
+    return result

@@ -4,8 +4,11 @@ import { getJson } from '../state';
 
 type Job = {state:string;lastTriggerAt:string|null;finishedAt:string|null;nextAt:string|null};
 type Volume = {roles:string[];state:string;usedBytes:number;availableBytes:number;availableInodes:number|null};
+type CapacityDay = {date:string;state:string;checkedAt:string|null;
+  volumes:{roles:string[];availableBytes:number;changeBytes:number|null}[]};
 type RuntimeHealth = {state:string;checkedAt:string|null;issues:string[];jobs:Record<string,Job>;
-  storage?:{volumes:Volume[];unavailable:string[]}};
+  storage?:{volumes:Volume[];unavailable:string[]};
+  storageHistory?:{sampleTime:string;days:CapacityDay[]}};
 const endpoint='/api/v1/research/observation/runtime-health';
 const names:Record<string,string>={
   'calendar-watch':'交易日历巡检',observation:'来源采集',model:'分折训练',decision:'盘前封存',forecast:'预测封存',opening:'开盘取证',
@@ -24,6 +27,13 @@ const storageNames:Record<string,string>={
 };
 const storageRoles=(roles:string[])=>roles.map(role=>storageNames[role] ?? role).join('、');
 const number=new Intl.NumberFormat('zh-CN');
+const capacitySize=(bytes:number)=>bytes<1024**3
+  ? `${(bytes/1024**2).toFixed(0)} MiB` : `${(bytes/1024**3).toFixed(2)} GiB`;
+function capacityChange(bytes:number|null){
+  if (bytes===null) return '—';
+  return (bytes>0 ? '+' : bytes<0 ? '−' : '')+capacitySize(Math.abs(bytes));
+}
+const historyStates:Record<string,string>={missing:'缺该时点回执',unverified:'回执校验失败',unavailable:'该时点容量未知'};
 function capacity(volume:Volume){
   const {usedBytes,availableBytes,availableInodes}=volume;
   const used=usedBytes+availableBytes ? `，已用 ${Math.ceil(100*usedBytes/(usedBytes+availableBytes))}%` : '';
@@ -86,6 +96,30 @@ onBeforeUnmount(()=>pending?.abort());
         </li>
         <li v-if="report.storage.unavailable.length">容量未知（{{storageRoles(report.storage.unavailable)}}）</li>
       </ul>
+      <details v-if="report.storageHistory" class="capacity-history">
+        <summary>近 7 日可用空间</summary>
+        <p>每日 {{report.storageHistory.sampleTime.slice(0,5)}}（北京时间）。仅比较连续两天口径一致的归档。</p>
+        <div class="runtime-table" tabindex="0" aria-label="最近七天证据盘余量">
+          <table>
+            <thead><tr><th scope="col">日期</th><th scope="col">可用空间</th>
+              <th scope="col">比前一日</th></tr></thead>
+            <tbody>
+              <template v-for="day in report.storageHistory.days" :key="day.date">
+                <tr v-for="volume in day.volumes" :key="day.date+volume.roles.join(',')">
+                  <th scope="row">{{day.date}}
+                    <small v-if="day.volumes.length>1">{{storageRoles(volume.roles)}}</small>
+                  </th>
+                  <td>{{capacitySize(volume.availableBytes)}}</td>
+                  <td>{{capacityChange(volume.changeBytes)}}</td>
+                </tr>
+                <tr v-if="!day.volumes.length"><th scope="row">{{day.date}}</th>
+                  <td>{{historyStates[day.state] ?? day.state}}</td><td>—</td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
   </details>
 </template>
@@ -100,4 +134,7 @@ th,td{text-align:left;padding:7px;white-space:nowrap;border-bottom:1px solid #d8
 .storage h3{font-size:1rem;margin:16px 0 6px}
 .storage ul{margin:0;padding:0;list-style:none}
 .storage li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 0;font-variant-numeric:tabular-nums}
+.capacity-history{margin-top:12px}
+.capacity-history p{font-size:.9rem}
+.capacity-history small{display:block;white-space:normal}
 </style>

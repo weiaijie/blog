@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+[证据盘容量连续监测](../reports/2026-12-03-storage-capacity-history/README.md)可从看板和 Agent 共同查看近七日的原始读数和相邻日期变化。
+
 [归档容量和实际双恢复](../reports/2026-12-03-storage-and-restore-preflight/README.md)已完成，保留同一磁盘的连续观测及目标目录容量预检入口。
 
 [夜间公开增量的合并准备](../reports/2026-12-03-combined-release-preparation/README.md)可同时核对账户接续和独立归档链，保留逐文件哈希，支持两条研究线独立推进。

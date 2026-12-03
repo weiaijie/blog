@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[工作台与 Agent 的证据盘余量趋势](reports/2026-12-03-storage-capacity-history/README.md)已桌面和手机核验，在每次实际回执后继续显示滚动历史。
+
 [归档容量与恢复预检](reports/2026-12-03-storage-and-restore-preflight/README.md)已核对六天容量回执、17:45 全量归档和独立公开链。原 18 户检查点仍以实际定时发布证据为准。
 
 [合并准备账户和独立证据](reports/2026-12-03-combined-release-preparation/README.md)减少跨日补发的手工步骤，沿用原定时回执验证。实际旧基线重跑的 2,318 个文件与 GitHub 一致。
