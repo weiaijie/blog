@@ -61,6 +61,22 @@ class ObservationRepositoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'does not add up'):
             decompose(current, previous)
 
+    def test_batch_timeline_keeps_legacy_trigger_distinct_from_verified_activation(self):
+        catalog = read(ROOT/CATALOG)
+        catalog['batches'] = catalog['batches'][:4]
+        row = catalog['batches'][-1]
+        receipt = read(ROOT/row['receipt'])
+        catalog['head'] = dict(batchId=row['batchId'],manifestSha256=receipt['packManifestSha256'])
+        output = audit(ROOT,catalog,include_batch_timeline=True)
+        legacy, _, _, confirmed = output['batchTimeline']
+        self.assertEqual(legacy['clockState'],'legacy_unrecorded')
+        self.assertIsNone(legacy['managerActivatedAt'])
+        self.assertEqual(confirmed['clockState'],'manager_verified')
+        self.assertLessEqual(instant(confirmed['managerActivatedAt']),instant(confirmed['evidenceCutoffAt']))
+        self.assertEqual(confirmed['sealDelayUsec'],4_611_260)
+        self.assertEqual(confirmed['receipts']['opening'],2)
+        self.assertEqual(confirmed['receiptSha256'],row['receiptSha256'])
+
     def test_public_exports_match_live_prefix_and_restore_original_evidence(self):
         catalog = first_published_batch()
         row = catalog['batches'][0]
@@ -78,8 +94,11 @@ class ObservationRepositoryTests(unittest.TestCase):
             copytree(ROOT/row['pack'],batch/'pack')
             (batch/'receipt.json').write_bytes((ROOT/row['receipt']).read_bytes())
             create(batch/'started.json',{key:receipt[key] for key in ('asOf','after','trigger')})
+            (spool/'staging'/'retained-attempt').mkdir(parents=True)
             view = audit(ROOT,catalog,live_spool=spool)['liveComparison']
             self.assertEqual(view['unpublishedBatchIds'],[])
+            self.assertEqual(view['stagingEntries'],1)
+            self.assertEqual(view['registeredBatchCount'],0)
             next_export = seal_export(recovery/'ledger',recovery/'pack/archive',ROOT/catalog['seed']['pack'],
                                       catalog['seed']['manifestSha256'],spool,instant(receipt['asOf'])+timedelta(seconds=2),
                                       dict(unit=TIMER,invocationId='f'*32,timerRealtimeUsec=None))
@@ -87,6 +106,8 @@ class ObservationRepositoryTests(unittest.TestCase):
             self.assertEqual(result['publishedThrough'],receipt['asOf'])
             self.assertEqual(result['liveComparison']['unpublishedBatchIds'],[next_export['latest']['batchId']])
             self.assertEqual(result['liveComparison']['sealedBatchCount'],2)
+            self.assertEqual(result['liveComparison']['registeredBatchCount'],2)
+            self.assertEqual(result['liveComparison']['stagingEntries'],1)
 
     def test_requested_cutoff_after_publication_does_not_restore(self):
         catalog = first_published_batch()

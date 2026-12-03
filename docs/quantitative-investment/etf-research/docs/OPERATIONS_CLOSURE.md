@@ -1,5 +1,7 @@
 # 运行健康、归档恢复和公告审阅
 
+七个夜间批次的公开回执已与 Ubuntu 和服务日志逐项核对，隔离恢复 57 个证据快照。新增批次时间线可追查触发、证据截止和封存时刻。[夜间导出复核](../reports/2026-12-04-public-batch-timeline/README.md)
+
 [从 GitHub 提交字节独立复验](../reports/2026-11-30-github-only-replay/README.md)已恢复公开证据链和 18 户账本，记录 Windows 导出时的换行校验与正确命令。
 
 [前瞻发布证据打包](../reports/2026-11-30-forward-publication-staging/README.md)可独立重放当前定时发布，逐文件核对原始行情、日报和 18 户检查点。

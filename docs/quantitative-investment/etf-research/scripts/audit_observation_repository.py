@@ -7,10 +7,11 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 
 from etf_research.evidence_archive import restore, safe_path
+from etf_research.forward_timer import confirmed_service_activation
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
-from run_observation_export import BATCH, chain, verify_batch, verify_export_link
+from run_observation_export import BATCH, SERVICE, TIMER, chain, verify_batch, verify_export_link
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = 'reports/research-observation-publication/catalog.json'
@@ -26,7 +27,26 @@ def verified_cutoff(published, requested):
     return requested
 
 
-def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None):
+def batch_timeline_row(receipt, receipt_sha256):
+    trigger = receipt['trigger']
+    cutoff, sealed = map(instant, (receipt['asOf'], receipt['sealedAt']))
+    activation = confirmed_service_activation(trigger, trigger['invocationId'], receipt['asOf'],
+                                               timer=TIMER, service=SERVICE, checked_through=receipt['sealedAt'])
+    if activation is not None:
+        clock_state = 'manager_verified'
+    elif 'manager_clock' in trigger:
+        clock_state = 'manager_unverified'
+    else:
+        clock_state = 'legacy_unrecorded'
+    return dict(batchId=receipt['batchId'], receiptSha256=receipt_sha256, clockState=clock_state,
+                managerActivatedAt=activation.isoformat() if activation is not None else None,
+                previousCutoffAt=receipt['after'], evidenceCutoffAt=receipt['asOf'],
+                sealedAt=receipt['sealedAt'], sealDelayUsec=(sealed-cutoff)//timedelta(microseconds=1),
+                packManifestSha256=receipt['packManifestSha256'], receipts=receipt['receipts'],
+                archiveCount=receipt['archives'])
+
+
+def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None, include_batch_timeline=False):
     if catalog['schemaVersion'] != 1:
         raise ValueError('Unknown public observation catalog version')
     seed = safe_path(root,catalog['seed']['pack'])
@@ -36,6 +56,7 @@ def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None)
     ceiling = instant(verify(seed)['asOf'])
     previous = seed_sha
     exported = []
+    timeline = []
     packs = [seed]
     for row in catalog['batches']:
         batch = row['batchId']
@@ -50,12 +71,16 @@ def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None)
         previous,ceiling = verify_export_link(pack,receipt,batch,previous,ceiling)
         verify_batch(pack,receipt)
         exported.append((batch,checksum))
+        if include_batch_timeline:
+            timeline.append(batch_timeline_row(receipt, checksum))
         packs.append(pack)
     if catalog['head'] != dict(batchId=exported[-1][0] if exported else None,manifestSha256=previous):
         raise ValueError('Public catalog head does not match the verified chain')
     verified_cutoff(ceiling, audit_as_of)
     result = dict(schemaVersion=1,publishedBatchCount=len(exported),publishedThrough=ceiling.isoformat(),
                   publishedManifestSha256=previous,liveComparison=None)
+    if include_batch_timeline:
+        result['batchTimeline'] = timeline
     if live_spool is not None:
         live = chain(seed,seed_sha,live_spool,full=True)
         batches = live_spool/'batches'
@@ -64,7 +89,9 @@ def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None)
             raise ValueError('Production export spool advanced during audit; retry after sealing')
         if actual[:len(exported)] != exported:
             raise ValueError('Public evidence is not the exact prefix of the production export chain')
-        result['liveComparison'] = dict(sealedBatchCount=live['batchCount'],sealedThrough=live['through'],
+        result['liveComparison'] = dict(sealedBatchCount=live['batchCount'], sealedThrough=live['through'],
+                                        registeredBatchCount=live['registeredBatchCount'],
+                                        stagingEntries=live['stagedAttempts'],
                                         unpublishedBatchIds=[batch for batch,_ in actual[len(exported):]])
     if destination is not None:
         directory = destination.resolve()
@@ -456,6 +483,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live-spool',type=Path,help='Compare with the Ubuntu production export spool')
     parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
+    parser.add_argument('--batch-timeline',action='store_true',
+                        help='List verified public batches with activation, cutoff, seal time and receipt counts')
     checks = parser.add_mutually_exclusive_group()
     checks.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute a session decision and five-session outcome from public evidence')
@@ -503,7 +532,8 @@ def main():
     catalog = read(ROOT/CATALOG)
 
     def run(destination):
-        result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination, audit_as_of=args.as_of)
+        result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination, audit_as_of=args.as_of,
+                       include_batch_timeline=args.batch_timeline)
         if args.decision_day is not None:
             result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day,
                                                        result['publishedThrough'], as_of=args.as_of)
