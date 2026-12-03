@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 import tempfile
@@ -11,7 +11,8 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from etf_research.publication import create, read, seal
 from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES, capture
 from observation_runtime_health import (
-    JOBS, archive_mirror_view, configuration, health_view, job_status, observe, parse_units,
+    BACKUP_SERVICE, EXPORT_SERVICE, JOBS, archive_mirror_view, configuration, health_view,
+    independent_backup_view, job_status, observe, parse_units,
     storage_history, storage_status,
 )
 
@@ -44,6 +45,46 @@ class ObservationRuntimeHealthTests(unittest.TestCase):
             self.assertEqual(failed['state'],'mirror_failed')
             self.assertEqual(failed['primary'],awaiting['primary'])
             self.assertEqual(failed['mirror']['receiptSha256'],'1'*64)
+
+    @unittest.skipUnless(sys.platform=='linux','Ubuntu archive locks')
+    def test_independent_backup_requires_a_real_receipt_and_archive_manifest(self):
+        with tempfile.TemporaryDirectory() as work:
+            base=Path(work)
+            root, store=base/'staged',base/'recovery'
+            now=datetime.now(timezone.utc)
+            started=now-timedelta(seconds=5)
+            trigger=dict(unit=EXPORT_SERVICE,invocationId='1'*32,batchId='test-batch')
+            create(root/'recovery.json',dict(cutoff=started.isoformat(), exportTrigger=trigger))
+            archived=capture(root,store,['recovery.json'])
+            finished=datetime.now(timezone.utc)
+            times=dict(ExecMainStartTimestamp='@'+str(int(started.timestamp())),
+                       ExecMainExitTimestamp='@'+str(int(finished.timestamp())))
+            service=dict(LoadState='loaded',ActiveState='inactive',Result='success')
+            exporter=dict(OnSuccess=BACKUP_SERVICE)
+            job=dict(nextAt=NOW.isoformat())
+            self.assertEqual(independent_backup_view(service,exporter,job,store,finished,journal=lambda:[])['state'],
+                             'awaiting_first_backup')
+            self.assertEqual(independent_backup_view(dict(service,ActiveState='activating',**times),
+                                                     exporter,job,store,finished)['state'],'running')
+            self.assertEqual(independent_backup_view(dict(service,ActiveState='failed'),exporter,job,
+                                                     store,finished)['state'],'failed')
+            def journal():
+                received = datetime.now(timezone.utc)
+                return [(dict(__REALTIME_TIMESTAMP=int(received.timestamp()*1_000_000)),
+                         dict(archived,cutoff=started.isoformat(),exportTrigger=trigger))]
+            observed=finished+timedelta(seconds=1)
+            confirmed=independent_backup_view(dict(service,**times),exporter,job,store,observed,journal=journal)
+            self.assertEqual(confirmed['state'],'backup_verified')
+            self.assertEqual(confirmed['snapshot'],archived['snapshot'])
+            self.assertEqual(confirmed['batchId'],trigger['batchId'])
+            after_unload=independent_backup_view(service,exporter,job,store,observed,journal=journal)
+            self.assertEqual(after_unload['state'],'backup_verified')
+            self.assertEqual(after_unload['snapshot'],archived['snapshot'])
+            absent=independent_backup_view(dict(service,**times),exporter,job,store,observed,journal=lambda:[])
+            self.assertEqual(absent['state'],'backup_unverified')
+            awaiting=independent_backup_view(dict(service,**times),exporter,
+                        dict(job,finishedAt=observed.isoformat()),store,observed,journal=lambda:[])
+            self.assertEqual(awaiting['state'],'awaiting_backup')
 
     def setUp(self):
         self.spec=configuration(ROOT,UNIT)

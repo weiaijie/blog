@@ -9,8 +9,11 @@ type CapacityDay = {date:string;state:string;checkedAt:string|null;
 type ArchiveMirror = {state:string;
   primary:{snapshot:string;finishedAt:string;files:number;manifestSha256:string}|null;
   mirror:{snapshot:string;finishedAt:string;receiptSha256:string;files?:number}|null};
+type IndependentBackup = {state:string;nextExportAt:string|null;finishedAt:string|null;
+  snapshot:string|null;batchId:string|null;files:number|null};
 type RuntimeHealth = {state:string;checkedAt:string|null;issues:string[];jobs:Record<string,Job>;
   archiveMirror?:ArchiveMirror;
+  independentBackup?:IndependentBackup;
   storage?:{volumes:Volume[];unavailable:string[]};
   storageHistory?:{sampleTime:string;days:CapacityDay[]}};
 const endpoint='/api/v1/research/observation/runtime-health';
@@ -29,11 +32,17 @@ const storageNames:Record<string,string>={
   project:'前瞻模拟与工作台',observation:'独立采集',
   'observation-archive':'独立证据归档','export-spool':'导出批次','full-archive':'整库归档',
   'archive-mirror':'第二盘镜像',
+  'independent-backup':'独立研究备份',
 };
 const archiveStates:Record<string,string>={
   awaiting_primary:'等待主盘封存', primary_unverified:'主盘凭证待核验',
   awaiting_mirror_receipt:'等待镜像回执', mirror_failed:'镜像失败',
   mirror_unverified:'镜像凭证待核验', mirror_verified:'镜像回执已核验',
+};
+const backupStates:Record<string,string>={
+  awaiting_first_backup:'等待首个夜间批次', awaiting_backup:'等待该批次备份', awaiting_export:'等待导出成功',
+  running:'备份中', stalled:'备份超时', failed:'备份失败', backup_unlinked:'联动配置待核对',
+  backup_unverified:'备份回执待核验', backup_verified:'备份已核验',
 };
 const storageRoles=(roles:string[])=>roles.map(role=>storageNames[role] ?? role).join('、');
 const number=new Intl.NumberFormat('zh-CN');
@@ -112,6 +121,22 @@ onBeforeUnmount(()=>pending?.abort());
         <summary>快照 ID 和镜像回执校验值</summary>
         <p>快照 <code>{{report.archiveMirror.primary.snapshot}}</code></p>
         <p v-if="report.archiveMirror.mirror">镜像回执 <code>{{report.archiveMirror.mirror.receiptSha256}}</code></p>
+      </details>
+    </section>
+    <section v-if="report?.independentBackup && !failure" class="storage" aria-label="夜间独立研究备份">
+      <h3>夜间独立研究备份</h3>
+      <ul>
+        <li>
+          <strong>{{backupStates[report.independentBackup.state] ?? report.independentBackup.state}}</strong>
+          <span v-if="report.independentBackup.finishedAt">{{time(report.independentBackup.finishedAt)}}</span>
+          <span v-if="report.independentBackup.files!==null">{{number.format(report.independentBackup.files)}} 个文件</span>
+        </li>
+        <li v-if="report.independentBackup.nextExportAt">下次导出 {{time(report.independentBackup.nextExportAt)}}（北京时间）</li>
+      </ul>
+      <details v-if="report.independentBackup.snapshot" class="archive-proof">
+        <summary>对应批次和第二盘快照</summary>
+        <p>批次 <code>{{report.independentBackup.batchId}}</code></p>
+        <p>快照 <code>{{report.independentBackup.snapshot}}</code></p>
       </details>
     </section>
     <section v-if="report?.storage && !failure" aria-label="证据存储容量" class="storage">

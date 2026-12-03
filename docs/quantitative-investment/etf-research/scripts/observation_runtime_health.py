@@ -1,5 +1,6 @@
 """Observe independent research timers in the existing sealed health record."""
 from datetime import datetime, time, timedelta, timezone
+import json
 import os
 from pathlib import Path
 import re
@@ -7,7 +8,7 @@ import shlex
 import subprocess
 
 from archive_evidence import mirror_status
-from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES, read_archive_manifest
+from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES, object_path, read_archive_manifest
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import inside, read, sha, verify_bundle
 
@@ -15,7 +16,9 @@ JOBS = ('calendar-watch','observation','model','decision','forecast','opening','
         'monthly-coverage','observation-export')
 FIELDS = ('Id','LoadState','ActiveState','UnitFileState','ActiveEnterTimestamp','TimersCalendar',
           'TimersMonotonic','Persistent','LastTriggerUSec','NextElapseUSecRealtime','Result',
-          'ExecMainStartTimestamp','ExecMainExitTimestamp','ExecMainStatus')
+          'ExecMainStartTimestamp','ExecMainExitTimestamp','ExecMainStatus','OnSuccess')
+EXPORT_SERVICE = 'etf-research-observation-export.service'
+BACKUP_SERVICE = 'etf-research-independent-backup.service'
 TRIGGER_GRACE = timedelta(minutes=1)
 STALE = timedelta(minutes=30)
 STORAGE_HISTORY_TIME = time(23,30)
@@ -58,6 +61,7 @@ def parse_units(output):
 
 def read_units():
     units=[f'etf-research-{name}.{suffix}' for name in JOBS for suffix in ('timer','service')]
+    units.append(BACKUP_SERVICE)
     arguments=['systemctl','--user','--timestamp=unix','show',*('--property='+name for name in FIELDS),*units]
     return parse_units(subprocess.check_output(arguments,text=True,timeout=8))
 
@@ -202,6 +206,69 @@ def archive_mirror_view(root, store, destination, observed):
         return dict(result,state='mirror_unverified')
 
 
+def independent_recovery_store(root):
+    service = root/'deploy'/BACKUP_SERVICE
+    if not service.is_file():
+        return None
+    commands = [shlex.split(line.removeprefix('ExecStart=')) for line in service.read_text().splitlines()
+                if line.startswith('ExecStart=')]
+    args, = commands
+    return Path(args[args.index('--store')+1].replace('%h',str(Path.home())))
+
+
+def backup_journal():
+    lines = subprocess.check_output(['journalctl','--user','-u',BACKUP_SERVICE,'-n','20','-o','json','--no-pager'],
+                                    text=True,timeout=5)
+    for line in reversed(lines.splitlines()):
+        entry = json.loads(line)
+        message = entry.get('MESSAGE')
+        if isinstance(message,str) and message.startswith('{'):
+            yield entry,json.loads(message)
+
+
+def independent_backup_view(service, exporter, export_job, store, observed, *, journal=backup_journal):
+    started, done = stamp(service.get('ExecMainStartTimestamp')), stamp(service.get('ExecMainExitTimestamp'))
+    result = dict(nextExportAt=export_job.get('nextAt'), startedAt=started.isoformat() if started else None,
+                  finishedAt=done.isoformat() if done else None, snapshot=None, batchId=None, files=None)
+    if service.get('LoadState')!='loaded' or BACKUP_SERVICE not in exporter.get('OnSuccess','').split():
+        return dict(result,state='backup_unlinked')
+    if service.get('ActiveState') in ('activating','active'):
+        return dict(result,state='stalled' if started and observed-started>timedelta(minutes=15) else 'running')
+    if service.get('ActiveState')=='failed' or service.get('Result')!='success':
+        return dict(result,state='failed')
+    latest_export = export_job.get('finishedAt')
+    pending = 'awaiting_export' if export_job.get('state')=='failed' else 'awaiting_backup'
+    if started is not None and latest_export and instant(latest_export)>started:
+        return dict(result,state=pending)
+    if started is not None and (done is None or done<started):
+        return dict(result,state='backup_unverified')
+    try:
+        for entry,receipt in journal():
+            received = datetime(1970,1,1,tzinfo=timezone.utc) + timedelta(microseconds=int(entry['__REALTIME_TIMESTAMP']))
+            if received>observed or (started is not None and not started<=received<done+timedelta(seconds=1)):
+                continue
+            backup_at = instant(receipt['cutoff'])
+            if latest_export and instant(latest_export)>backup_at:
+                return dict(result,state=pending)
+            snapshot = receipt['snapshot']
+            _manifest,_,archive = read_archive_manifest(store,snapshot)
+            archived = archive['files']['recovery.json']
+            recovery = object_path(store,archived['sha256'])
+            if recovery.stat().st_size!=archived['bytes'] or sha(recovery)!=archived['sha256']:
+                raise ValueError('Independent backup receipt differs from the archived object')
+            binding = read(recovery)
+            trigger = binding['exportTrigger']
+            if (trigger['unit']!=EXPORT_SERVICE or trigger!=receipt['exportTrigger']
+                    or len(archive['files'])!=receipt['files'] or binding['cutoff']!=receipt['cutoff']
+                    or not (started or backup_at) <= backup_at <= instant(archive['created_at_utc']) <= received):
+                raise ValueError('Independent backup receipt does not match its run and snapshot')
+            return dict(result,state='backup_verified',snapshot=snapshot,batchId=trigger['batchId'],files=receipt['files'],
+                        startedAt=backup_at.astimezone(TZ).isoformat(),finishedAt=received.astimezone(TZ).isoformat())
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
+        return dict(result,state='backup_unverified')
+    return dict(result,state='awaiting_first_backup' if started is None else 'backup_unverified')
+
+
 def observe(root, observed, *, query=read_units, storage_paths=()):
     if observed.tzinfo is None:
         raise ValueError('Timezone-aware health time required')
@@ -233,6 +300,17 @@ def observe(root, observed, *, query=read_units, storage_paths=()):
             view = report['archiveMirror'] = archive_mirror_view(root,primary,mirror,observed)
             if view['state'] in ('primary_unverified','mirror_failed','mirror_unverified'):
                 issues.append('archive-mirror')
+        try:
+            recovery = independent_recovery_store(root)
+            if recovery is not None:
+                paths.append(('independent-backup',recovery))
+                backup = independent_backup_view(units.get(BACKUP_SERVICE,{}),units.get(EXPORT_SERVICE,{}),
+                                                 jobs['observation-export'],recovery,observed)
+                report['independentBackup'] = backup
+                if backup['state'] in ('backup_unlinked','backup_unverified','failed','stalled'):
+                    issues.append('independent-backup')
+        except (OSError,ValueError,KeyError,TypeError,IndexError):
+            issues.append('independent-backup')
         storage = report['storage'] = storage_status(paths)
         if storage['unavailable'] or any(row['state'] == 'low_capacity' for row in storage['volumes']):
             issues.append('storage')

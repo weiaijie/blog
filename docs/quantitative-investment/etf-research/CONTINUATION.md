@@ -1,5 +1,7 @@
 # 自主接续入口
 
+夜间独立研究备份已接入工作台与 Agent 的同源运行健康。生产当前等待 12 月 4 日 22:20 后的首次自动备份，隔离成功回执已与第二盘快照核对。[备份健康验收](reports/2026-12-04-independent-backup-health/README.md)
+
 独立研究跨盘备份已接入生产夜间导出成功联动。隔离环境核验真实 systemd 调用及恢复，生产首份自动回执待 12 月 4 日 22:20 定时导出后读回。[自动备份验收](reports/2026-12-04-scheduled-independent-recovery/README.md)
 
 独立研究台账已在第二盘单独封存并从新目录恢复。25 份采集回执、57 个证据快照、7 个原始夜间批次逐项核验。[独立研究跨盘恢复](reports/2026-12-04-independent-recovery/README.md)
