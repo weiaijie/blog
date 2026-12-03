@@ -12,16 +12,24 @@ from etf_research.publication import encoded, inside, read, sha, verify_bundle
 SYMBOLS = ('510300','511010')
 
 
-def admitted_operation(root, anchor, ceiling, *, require_account_binding=False, first=False):
-    """Find a publication known at the cutoff, optionally for one exact session."""
+def admitted_operation(root, anchor, ceiling, *, require_account_binding=False, first=False,
+                       covering_account_session=False):
+    """Find a publication known at the cutoff for an exact target or covered valuation."""
+    if covering_account_session and (anchor is None or not require_account_binding):
+        raise ValueError('Covered valuation lookup requires a session and bound account evidence')
+    session = str(anchor) if anchor is not None else None
     candidates = []
     for path in (root/'reports/operations').glob('*/result.json'):
         try:
             recorded = read(path)
             output = recorded.get('result') or {}
+            through = output.get('as_of')
+            matches = session is None or through == session
+            if covering_account_session:
+                prior = (recorded.get('account_before') or {}).get('as_of')
+                matches = isinstance(prior,str) and isinstance(through,str) and prior < session <= through
             if (recorded['phase']=='success' and recorded['exit_code']==0
-                    and output.get('status')=='published'
-                    and (anchor is None or output.get('as_of')==str(anchor))
+                    and output.get('status')=='published' and matches
                     and (not require_account_binding or recorded.get('account_after') is not None)):
                 finished = instant(recorded['finished_at_utc'])
                 if finished<=ceiling:

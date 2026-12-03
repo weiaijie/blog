@@ -1,5 +1,6 @@
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 import shutil
 import sys
@@ -12,8 +13,9 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from etf_research.admission import sessions_between
+from etf_research.exchange_calendar import BASE_PATH
 from etf_research.forward import START, digest
-from etf_research.publication import atomic, read, seal
+from etf_research.publication import atomic, encoded, read, seal, sha
 from forward_milestones import metric, prove_milestones, publication_report, report
 from observation_price_inputs import admitted_operation, published_account_bundle
 
@@ -170,3 +172,52 @@ class ForwardMilestonesTests(unittest.TestCase):
             inconsistent=prove_milestones(ROOT,state,OBSERVED,raw)['milestones'][0]
             self.assertEqual(inconsistent['state'],'ledger_conflict')
             self.assertIsNone(inconsistent['accounts'])
+
+    def test_milestone_uses_first_catchup_publication_without_advancing_valuation(self):
+        prior_day = date(2026,11,25)
+        due_day = date(2026,11,26)
+        last_day = date(2026,11,27)
+        previous,previous_log = admitted_operation(ROOT,prior_day,OBSERVED,require_account_binding=True)
+        _,previous_bundle,_,_ = published_account_bundle(ROOT,previous,OBSERVED)
+        catchup,catchup_log = admitted_operation(ROOT,last_day,OBSERVED,require_account_binding=True)
+        _,catchup_bundle,available,_ = published_account_bundle(ROOT,catchup,OBSERVED)
+        state = read(catchup_bundle/'forward_checkpoint.json')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            calendar=root/BASE_PATH
+            calendar.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT/BASE_PATH,calendar)
+            for path in (previous_log,previous_bundle,catchup_log,catchup_bundle):
+                shutil.copytree(path,root/path.relative_to(ROOT))
+
+            # The real closing ledgers are intact. Only the isolated publication groups two sessions.
+            bundle=root/catchup_bundle.relative_to(ROOT)
+            log=root/catchup_log.relative_to(ROOT)
+            before=previous['account_after']
+            atomic(bundle/'started.json',dict(read(bundle/'started.json'),previous_checkpoint=before['checkpoint']))
+            atomic(bundle/'ready.json',dict(read(bundle/'ready.json'),
+                       previous_pointer_sha256=sha256(encoded(before)).hexdigest()))
+            (bundle/'manifest.json').unlink()
+            seal(bundle)
+            after=dict(catchup['account_after'],bundle_manifest_sha256=sha(bundle/'manifest.json'))
+            atomic(log/'result.json',dict(catchup,account_before=before,account_after=after))
+            (log/'manifest.json').unlink()
+            seal(log)
+
+            with (patch('forward_milestones.WINDOWS',(6,)),
+                  patch('forward_milestones.anniversary',return_value=due_day)):
+                early=publication_report(root,available-timedelta(microseconds=1))['milestones'][0]
+                self.assertEqual(early['state'],'awaiting_valuation')
+                self.assertIsNone(early['accounts'])
+                self.assertIsNone(admitted_operation(root,due_day,available,require_account_binding=True))
+                result=publication_report(root,available)['milestones'][0]
+                expected=report(ROOT,state,available)['milestones'][0]
+                self.assertEqual(result['state'],'complete')
+                self.assertEqual(result['endSession'],str(due_day))
+                self.assertEqual(result['publication']['checkpointAsOf'],str(last_day))
+                self.assertEqual(datetime.fromisoformat(result['publication']['availableAt']),available)
+                self.assertEqual(result['publication']['checkpointSha256'],after['checkpoint_sha256'])
+                self.assertEqual(result['accounts'],expected['accounts'])
+                self.assertIsNone(result['accounts']['monthly_50_50_base']['recovery']['recoveredOn'])
+                self.assertEqual(report(ROOT,state,available)['progress']['monthly_50_50_base']['recovery']['recoveredOn'],
+                                 str(last_day))

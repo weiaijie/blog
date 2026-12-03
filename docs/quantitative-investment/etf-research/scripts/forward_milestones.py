@@ -156,7 +156,7 @@ def reconcile_milestone(current, original):
 
 
 def prove_milestones(root,state,observed,result):
-    """Attach each completed window to the first exact-day account publication."""
+    """Attach each completed window to the first publication covering its end session."""
     calendar = calendar_at(root,observed)
     as_of = date.fromisoformat(state['as_of'])
     local = observed.astimezone(TZ).date()
@@ -182,14 +182,16 @@ def prove_milestones(root,state,observed,result):
         prior, milestone['accounts'] = milestone['accounts'],None
         milestone['state'] = 'publication_unverified'
         try:
-            entry=admitted_operation(root,session,observed,require_account_binding=True,first=True)
+            entry=admitted_operation(root,session,observed,require_account_binding=True,first=True,
+                                     covering_account_session=True)
             if entry is None:
                 milestone['state'] = 'awaiting_publication'
                 continue
             operation,folder = entry
             pointer,bundle,available,_ = published_account_bundle(root,operation,observed)
             original=read(bundle/'forward_checkpoint.json')
-            if (original['as_of']!=session.isoformat() or original['as_of']!=pointer['as_of']
+            if (original['as_of']!=pointer['as_of']
+                    or not operation['account_before']['as_of'] < session.isoformat() <= original['as_of']
                     or original['checkpoint_sha256']!=pointer['checkpoint_sha256']):
                 continue
             checked=report(root,original,available)
@@ -197,7 +199,7 @@ def prove_milestones(root,state,observed,result):
             if exact['state']!='complete' or exact['endSession']!=session.isoformat():
                 continue
             milestone['publication'] = dict(availableAt=available.astimezone(TZ).isoformat(),
-                checkpointSha256=original['checkpoint_sha256'],
+                checkpointAsOf=original['as_of'],checkpointSha256=original['checkpoint_sha256'],
                 operation=folder.relative_to(root).as_posix(),operationManifestSha256=sha(folder/'manifest.json'),
                 bundleManifestSha256=pointer['bundle_manifest_sha256'],calendarSha256=checked['calendarSha256'])
             if prior!=exact['accounts'] or not reconcile_milestone(state,original):

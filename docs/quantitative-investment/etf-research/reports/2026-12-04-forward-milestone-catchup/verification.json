@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-12-03",
+  "anchorOn": "2026-11-05",
+  "valuationSessions": 21,
+  "returnIntervals": 20,
+  "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+  "publication": {
+    "observedAt": "2026-12-03T22:20:00.673760+08:00",
+    "availableAt": "2026-12-03T17:10:13.540973+08:00",
+    "mode": "scheduled",
+    "operation": "reports/operations/20261203T091000Z-241c4049",
+    "operationManifestSha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc",
+    "bundleManifestSha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+  },
+  "milestones": [
+    {
+      "months": 6,
+      "anniversary": "2027-05-05",
+      "state": "accumulating",
+      "endSession": null,
+      "valuationSessions": null,
+      "accounts": null
+    },
+    {
+      "months": 12,
+      "anniversary": "2027-11-05",
+      "state": "accumulating",
+      "endSession": null,
+      "valuationSessions": null,
+      "accounts": null
+    },
+    {
+      "months": 24,
+      "anniversary": "2028-11-05",
+      "state": "accumulating",
+      "endSession": null,
+      "valuationSessions": null,
+      "accounts": null
+    }
+  ],
+  "accounts": 18,
+  "principalAccount": {
+    "initialCny": "100000",
+    "endingCny": "100169.880",
+    "netPnlCny": "169.880",
+    "netReturn": 0.0016988,
+    "netAnnualized": null,
+    "atLeast4Pct": null,
+    "atLeast5Pct": null,
+    "maxCloseDrawdown": 0.022513512990987618,
+    "recovery": {
+      "peakOn": "2026-11-11",
+      "troughOn": "2026-11-26",
+      "recoveredOn": "2026-11-27",
+      "peakToTroughSessions": 11,
+      "peakToRecoverySessions": 12,
+      "troughToRecoverySessions": 1,
+      "underwaterCloses": 11
+    },
+    "trades": 3,
+    "commissionsCny": "32.42",
+    "taxCny": "0",
+    "slippageCny": "57.300",
+    "totalCostCny": "89.720",
+    "strategy": "monthly_50_50",
+    "scenario": "base",
+    "netReturnVsBond": 0.0008198000000000001,
+    "netReturnVsCash": 0.0016988
+  }
+}

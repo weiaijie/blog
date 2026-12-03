@@ -99,6 +99,11 @@ def forward_evidence_lines(forward):
         line = f"| {months} 个月 | {step['anniversary']} | {state} | {step['endSession']} | "
         lines.append(line + f"{percent(annualized) if annualized is not None else '—'} | {target} | "
                      f"{percent(value['maxCloseDrawdown'])} | {recovered} |")
+    for step in forward['milestones']:
+        proof = step.get('publication')
+        if step['state']=='complete' and proof and proof.get('checkpointAsOf',step['endSession'])!=step['endSession']:
+            lines.extend(['', f"{step['months']} 个月的 {step['endSession']} 估值随 "
+                               f"{proof['checkpointAsOf']} 检查点于 {proof['availableAt']} 发布。"])
     lines.extend(['', '周年复盘使用固定策略、基准费用和期末收盘估值。12 个月和 24 个月窗口共享同一起点，'
                       '长期表现的证据随观察期积累。'])
     return lines

@@ -212,7 +212,8 @@ class StudyCloseoutTests(unittest.TestCase):
             with self.subTest(rate=rate):
                 window = dict(months=12, anniversary='2027-11-05', state='complete', endSession='2027-11-05',
                               accounts={account: dict(netAnnualized=rate, atLeast4Pct=reached4, atLeast5Pct=reached5,
-                                                      maxCloseDrawdown=.08, recovery={'recoveredOn': None})})
+                                                      maxCloseDrawdown=.08, recovery={'recoveredOn': None})},
+                              publication=dict(checkpointAsOf='2027-11-08',availableAt='2027-11-08T17:10:00+08:00'))
                 forward = dict(asOf='2027-11-05', returnIntervals=240, progress={account: progress},
                                milestones=[partial, window, unverified])
                 evidence = '\n'.join(closeout.forward_evidence_lines(forward))
@@ -220,6 +221,7 @@ class StudyCloseoutTests(unittest.TestCase):
                 self.assertIn('+0.61 个百分点', evidence)
                 self.assertIn('观察未满一年', evidence)
                 self.assertIn(target + ' | 8.00% | 期末仍在回撤中', evidence)
+                self.assertIn('12 个月的 2027-11-05 估值随 2027-11-08 检查点于 2027-11-08T17:10:00+08:00 发布。',evidence)
                 self.assertIn('| 24 个月 | 2028-11-05 | 等待正式发布 | — | — | 待核验 |', evidence)
                 self.assertNotIn('8.50%', evidence)
 
