@@ -232,7 +232,7 @@
 
 ## 当前事实
 
-- [当前进度](docs/CURRENT_STATUS.md)集中维护完成与缺口；[前瞻已至 2026-11-27](reports/daily/20261127T170315-58f85234/forward_checkpoint.json)，18 户共有 17 个收盘估值和 16 个收益区间。[6、12、24 个月复盘口径](reports/2026-11-27-forward-milestones/README.md)可在总览与 Agent 查看。回测新增 11-27 版，五个先前版本可复现。
+- [当前进度](docs/CURRENT_STATUS.md)集中列出原 18 户、独立采集、五日标签和模型的最新核验及下一条正式证据。原 18 户按 [6、12、24 个月复盘口径](reports/2026-11-27-forward-milestones/README.md)独立观察。最新四 ETF 回测仍使用 [11 月 27 日版](reports/2026-11-30-nov27-replay/README.md)。
 - [新版工作台](docs/WORKBENCH_PLAN.md)使用Vue/TypeScript/Vite，人工和Agent共用参数。服务根路径及/workbench/为新版，/market.html与/backtest.html保留旧入口。内网地址http://10.1.1.120:18766，未确认公网部署。
 - [321个ADX落后窗口](reports/2026-11-12-adx-shortfall/README.md)已逐窗对账。270个短空档窗口只覆盖两次实际事件；事后取消诊断不能作为可执行规则。
 - 多源行情、公告、日历、分红核验继续阻断不合格更新，不覆盖旧快照，不使用真实资金。

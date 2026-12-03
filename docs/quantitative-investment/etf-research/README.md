@@ -1,6 +1,6 @@
 # 个人量化投资研究系统
 
-[18 户前瞻复盘](reports/2026-11-27-forward-milestones/README.md)已按同一检查点接入工作台和 Agent。截至 12 月 3 日，18 户各有 21 个估值日、20 个收益区间。独立研究已有 4 个合格采集日，首个五日标签等待 12 月 4 日收盘后的证据。[最新核验](reports/2026-12-03-forward-evidence-catchup/README.md)
+[当前进度](docs/CURRENT_STATUS.md)可查看原 18 户、独立采集、五日标签和样本外评估。工作台和 Agent 使用同一组归档与检查点。
 
 已核对模拟交易、前瞻、风控、回测与运维共 34 项。[功能清单与验收证据](reports/2026-11-27-system-audit/README.md)
 
