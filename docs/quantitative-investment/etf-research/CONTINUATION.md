@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[结题逐项复算引用标签](reports/2026-12-03-closeout-label-evidence/README.md)已接上公开评估，后续每次发布正式标签后可检查单日原始结果，结题再批量核对实际引用。
+
 [五日标签的 GitHub 按时点复算](reports/2026-12-03-public-five-session-label-replay/README.md)已用公开原件演练。12 月 4 日真实定时归档发布后，用 `--decision-day 2026-11-30` 重跑，并对照逐日资产标记、费用和缺口。
 
 [12 月 3 日公开批次、月结和 18 户账本复验](reports/2026-12-03-forward-evidence-catchup/README.md)已复算四份盘前决策。12 月 3 日独立采集仍缺份额净值和两融，等 12 月 4 日 08:25 复采。首个五日窗口同日收盘后到期，按 20:15 的实际回执续接。

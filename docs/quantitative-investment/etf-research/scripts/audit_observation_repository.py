@@ -135,6 +135,41 @@ def verify_session_label(project, root, store, day, observed, decision):
     return dict(state, receipt=receipt, reproducedPayload=replay)
 
 
+def reproduce_evaluation_labels(project, root, store, report):
+    """Replay each distinct label cited by the sealed coverage or economic results."""
+    from observation_decision_status import decision_row
+    from observation_labels import EVIDENCE_ERRORS
+
+    references = {}
+    for group in report['comparisons'].values():
+        citations = [*group['coverage'], *group['economics'].get('windows', ())]
+        for row in citations:
+            archive = row.get('labelArchiveSha256')
+            if archive is None:
+                continue
+            day = date.fromisoformat(row['entryDay'])
+            candidate = (archive, row.get('labelStatus', 'evidence_complete'))
+            if references.setdefault(day, candidate) != candidate:
+                raise ValueError(f'Conflicting evaluation label references for {day}')
+
+    cutoff = instant(report['asOf'])
+    verified = []
+    for day, (archive, expected_status) in sorted(references.items()):
+        try:
+            decision = decision_row(root, store, day, cutoff, planned=True)
+            proof = verify_session_label(project, root, store, day, cutoff, decision)
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Evaluation label could not be reproduced for {day} ({archive}): {error}') from error
+        replay, receipt = proof['reproducedPayload'], proof['receipt']
+        if (replay is None or receipt is None or receipt['archiveSha256'] != archive
+                or proof['status'] != expected_status):
+            raise ValueError(f'Evaluation label did not match the restored evidence for {day} ({archive})')
+        verified.append(dict(entryDay=str(day), archiveSha256=archive, status=expected_status,
+                             evidenceCutoff=replay['observedAt']))
+    return dict(reproduced=len(verified), complete=sum(row['status']=='evidence_complete' for row in verified),
+                missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
+
+
 def reproduce_evaluation(project, root, store, receipt, report):
     """Check the registered protocol and rebuild the sealed report at its original cutoff."""
     from observation_out_of_sample import evaluate, midterm_review
@@ -149,7 +184,7 @@ def reproduce_evaluation(project, root, store, receipt, report):
         replay['midtermReview'] = midterm_review(root, store, replay)
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
-    return protocol_hash
+    return dict(protocolSha256=protocol_hash, labelAudit=reproduce_evaluation_labels(project, root, store, report))
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None):
@@ -164,8 +199,8 @@ def verify_published_evaluation(project, destination, through, *, as_of=None, ar
     if selected is None:
         return dict(result, status='awaiting_evaluation', receipt=None, report=None)
     receipt, report = selected
-    protocol_hash = reproduce_evaluation(project, root, store, receipt, report)
-    return dict(result, status='reproduced', receipt=receipt, report=report, protocolSha256=protocol_hash)
+    replay = reproduce_evaluation(project, root, store, receipt, report)
+    return dict(result, status='reproduced', receipt=receipt, report=report, **replay)
 
 
 def main():

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[结题引用标签核验](reports/2026-12-03-closeout-label-evidence/README.md)已接入公开评估复算。同日引用去重，保留完整、缺证及引用不一致的实际处理。
+
 [五日标签按原时点复算](reports/2026-12-03-public-five-session-label-replay/README.md)已接上公开证据链，核对归档可见时间和原始会计结果。首个正式结果仍待收盘与定时归档。
 
 [暂停期间的独立证据和 18 户续接](reports/2026-12-03-forward-evidence-catchup/README.md)已复算。独立数据 5 个应采日有 4 日合格，完成首份 11 月月结。四份盘前决策均有 10 项有效输入，标签及成对评估仍在积累。

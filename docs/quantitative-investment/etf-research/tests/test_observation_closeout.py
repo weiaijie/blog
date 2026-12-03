@@ -70,6 +70,47 @@ class StudyCloseoutTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'protocol differs'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
 
+    def test_label_replay_is_required_once_per_cited_date_before_closeout(self):
+        sample = self.sample()
+        good = dict(entryDay='2026-04-02',labelStatus='evidence_complete',labelArchiveSha256='a'*64)
+        missing = dict(entryDay='2026-04-03',labelStatus='evidence_missing',labelArchiveSha256='b'*64)
+        for group in sample['comparisons'].values():
+            group['coverage'] = [good,missing]
+            group['economics']['windows'] = [dict(entryDay=good['entryDay'],
+                                                 labelArchiveSha256=good['labelArchiveSha256'])]
+        answers = {row['entryDay']:dict(reproducedPayload=dict(observedAt=STAMP),
+                   receipt=dict(archiveSha256=row['labelArchiveSha256']),status=row['labelStatus'])
+                   for row in (good,missing)}
+
+        def replay_label(project, root, store, day, cutoff, decision):
+            self.assertEqual(cutoff.isoformat(),STAMP)
+            return answers[str(day)]
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            packet = root/RECEIPT['path']/'records/evaluation.json'
+            create(packet,dict(codeSha256={'PROTOCOL_OBSERVATION_V1.md':sha(ROOT/'PROTOCOL_OBSERVATION_V1.md')}))
+            with (
+                patch.object(closeout,'first_archive',return_value=ORIGIN),
+                patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))),
+                patch('observation_out_of_sample.evaluate',return_value=sample),
+                patch('observation_decision_status.decision_row'),
+                patch('audit_observation_repository.verify_session_label',side_effect=replay_label) as verify,
+                patch.object(closeout,'publication_report',return_value=None),
+            ):
+                ready = closeout.from_evidence(ROOT,root,root,PUBLIC)
+                self.assertEqual(ready['status'],'ready')
+                self.assertEqual(ready['labelAudit']['reproduced'],2)
+                self.assertEqual(ready['labelAudit']['complete'],1)
+                self.assertEqual(ready['labelAudit']['missing'],1)
+                self.assertEqual(verify.call_count,2)
+                answers[missing['entryDay']]['receipt']['archiveSha256'] = 'c'*64
+                with self.assertRaisesRegex(ValueError, 'did not match.*2026-04-03'):
+                    closeout.from_evidence(ROOT,root,root,PUBLIC)
+                sample['comparisons']['combined']['economics']['windows'][0]['labelArchiveSha256'] = 'd'*64
+                with self.assertRaisesRegex(ValueError, 'Conflicting.*2026-04-02'):
+                    closeout.from_evidence(ROOT,root,root,PUBLIC)
+
     def test_forward_target_is_shown_only_at_a_verified_anniversary(self):
         account = 'monthly_50_50_base'
         progress = dict(netReturn=.0047528, maxCloseDrawdown=.0225135, totalCostCny='84.420',
@@ -102,7 +143,8 @@ class StudyCloseoutTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             output=Path(directory)/'report'
             ready=dict(status='ready',publishedThrough=STAMP,evaluation=self.sample(),evaluationReceipt=RECEIPT,
-                       publishedManifestSha256=PUBLIC['publishedManifestSha256'],forward=None)
+                       publishedManifestSha256=PUBLIC['publishedManifestSha256'],forward=None,
+                       labelAudit=dict(reproduced=0,complete=0,missing=0,windows=[]))
             with patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=dict(status='final_labels_pending')):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'final_labels_pending')
             self.assertFalse(output.exists())

@@ -49,10 +49,9 @@ def from_evidence(project, root, store, published, *, archive=None):
     if any(group['score']['status'] not in OUTCOMES for group in report['comparisons'].values()):
         raise ValueError('Closeout evaluation is missing a registered outcome')
 
-    protocol_hash = reproduce_evaluation(project, root, store, receipt, report)
+    replay = reproduce_evaluation(project, root, store, receipt, report)
     forward = publication_report(project, instant(report['asOf']))
-    return dict(result,status='ready',evaluationReceipt=receipt,evaluation=report,
-                protocolSha256=protocol_hash,forward=forward)
+    return dict(result,status='ready',evaluationReceipt=receipt,evaluation=report,forward=forward,**replay)
 
 
 def percent(value):
@@ -143,7 +142,11 @@ def render(result):
                          f"{row['windowsWithUnfilledOrders']} |")
     lines.extend(['','## 原 18 户模拟账户',''])
     lines.extend(forward_evidence_lines(result['forward']))
-    lines.extend(['','[完整评估、逐日排除原因、各费用情景和 18 户原口径](result.json)',''])
+    label_audit = result['labelAudit']
+    lines.extend(['','## 标签原件复算','',
+                  f"评估引用的 {label_audit['reproduced']} 个不同日期已按原时点复算，"
+                  f"其中 {label_audit['complete']} 份完整标签、{label_audit['missing']} 份缺证记录。",
+                  '', '[完整评估、逐日排除原因、复算清单、各费用情景和 18 户原口径](result.json)', ''])
     return '\n'.join(lines)
 
 
