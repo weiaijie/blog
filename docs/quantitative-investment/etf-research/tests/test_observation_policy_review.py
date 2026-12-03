@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 
 from observation_archive import open_attempt
 from observation_policy_inputs import assess, expected_slots, scheduled_slot
+from observation_policy_input_audit import interval_events
 from review_policy_observations import build_review, event_ledger, policy_ids, seal_review, summarize_reviews, verify_review
 from observation_inputs import assemble
 from pack_observation_evidence import restore_ledger
@@ -35,6 +36,28 @@ class ObservationPolicyReviewTests(unittest.TestCase):
         sealed = instant(review['sealedAt'])
         self.assertEqual(policy_ids(ledger, sealed-timedelta(microseconds=1)), set())
         self.assertEqual(policy_ids(ledger, sealed), {EVENT})
+
+    def test_interval_event_attribution_keeps_missing_distinct_from_zero(self):
+        review = verify_review(ROOT, STORE, REVIEW)
+        ledger = event_ledger([review])
+        sealed = instant(review['sealedAt'])
+        first = dict(startAt=(sealed-timedelta(minutes=1)).isoformat(),endAt=sealed.isoformat(),complete=False)
+        next_interval = dict(startAt=sealed.isoformat(),endAt=(sealed+timedelta(minutes=1)).isoformat(),complete=True)
+        scope = dict(intervals=[first,next_interval],observedReviewedEventIds=[EVENT],count=None)
+        result = interval_events(scope,ledger,instant(next_interval['endAt']))
+        self.assertEqual(result['alreadyAvailableEventIds'],[])
+        self.assertEqual(result['intervals'][0]['newlyAvailableEventIds'],[EVENT])
+        self.assertIsNone(result['intervals'][0]['coveredEventCount'])
+        self.assertEqual(result['intervals'][1]['coveredEventCount'],0)
+
+        rolled = dict(intervals=[next_interval],observedReviewedEventIds=[],count=0)
+        self.assertEqual(interval_events(rolled,ledger,instant(next_interval['endAt']))['alreadyAvailableEventIds'],[EVENT])
+
+        before_sealing = sealed-timedelta(microseconds=1)
+        waiting = dict(intervals=[first],observedReviewedEventIds=[],count=None)
+        self.assertEqual(interval_events(waiting,ledger,before_sealing)['intervals'][0]['newlyAvailableEventIds'],[])
+        with self.assertRaisesRegex(ValueError,'do not reconcile'):
+            interval_events(dict(rolled,count=1),ledger,instant(next_interval['endAt']))
 
     def test_linked_later_disclosure_keeps_parent_event_count_and_first_ready_clock(self):
         review = verify_review(ROOT, STORE, REVIEW)

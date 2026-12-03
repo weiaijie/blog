@@ -4,6 +4,7 @@ from observation_decision_status import SEALED_INPUT, decision_row
 from observation_inputs import date_context, feature
 from observation_policy_inputs import expected_slots, load_policy_context
 from observation_status import archive_index
+from review_policy_observations import event_ledger, policy_ids, reviews_as_of
 from etf_research.evidence_archive import safe_path
 from etf_research.observation_decision_receipt import DECISIONS, deadline
 from etf_research.observation_slots import TIMER, scheduled_slot, trigger_instant
@@ -61,6 +62,27 @@ def slot_rows(scope, ceiling, attempts):
     return rows
 
 
+def interval_events(scope, ledger, cutoff):
+    intervals = scope['intervals']
+    beginning = min(cutoff, instant(intervals[0]['startAt']))
+    at_start = active = policy_ids(ledger, beginning)
+    rows = []
+    for interval in intervals:
+        through = min(cutoff, instant(interval['endAt']))
+        visible = policy_ids(ledger, through)
+        added = sorted(visible-active)
+        rows.append(dict(startAt=interval['startAt'], endAt=interval['endAt'],
+                         checkedThrough=through.astimezone(TZ).isoformat(), complete=interval['complete'],
+                         newlyAvailableEventIds=added, coveredEventCount=len(added) if interval['complete'] else None))
+        active = visible
+    added_in_window = sorted({event for row in rows for event in row['newlyAvailableEventIds']})
+    if (added_in_window != scope['observedReviewedEventIds']
+            or (scope['count'] is not None and len(added_in_window) != scope['count'])):
+        raise ValueError('Policy interval events do not reconcile with the registered feature')
+    return dict(windowStartCheckedThrough=beginning.astimezone(TZ).isoformat(),
+                alreadyAvailableEventIds=sorted(at_start), intervals=rows)
+
+
 def compare_sealed(inputs, scope):
     cell = inputs['cells'].get('policyActiveCount')
     if cell is None:
@@ -109,7 +131,9 @@ def audit_policy_input(project, destination, entry, observed):
             key = instant(record['startedAt']).astimezone(TZ).replace(second=0,microsecond=0).isoformat()
             by_start[key].append(poll_evidence(receipt,record))
     rows = slot_rows(scope,cutoff,by_start)
+    ledger = event_ledger(review for _,review in reviews_as_of(root,store,cutoff))
     return dict(result, policyStatus='complete' if scope['count'] is not None else 'coverage_incomplete',
+                intervalEvents=interval_events(scope,ledger,cutoff),
                 eventCount=scope['count'],observedReviewedEventIds=scope['observedReviewedEventIds'],
                 coveredIntervals=scope['coveredIntervals'],expectedIntervals=scope['expectedIntervals'],
                 statusCounts=dict(Counter(row['status'] for row in rows)), slots=rows, archiveIssues=dict(issues))
