@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+[五日标签的公开归档复算](../reports/2026-12-03-public-five-session-label-replay/README.md)可从头核对正式标签和缺证，复算沿用登记规则及原始证据截止。
+
 [首份月结与连续采集复验](../reports/2026-12-03-forward-evidence-catchup/README.md)已验证 11 月两个应采日均按时合格。到 12 月 3 日有四份已封存的合格决策，首个五日标签等待 12 月 4 日收盘和实际证据。
 
 [公开评估按时点复算](../reports/2026-11-30-public-evaluation-replay/README.md)可指定评估归档或按公开链尾读取，验证观察期间的评估和后续中期复盘。

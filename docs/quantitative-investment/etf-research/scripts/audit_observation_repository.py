@@ -79,9 +79,9 @@ def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None)
 
 
 def verify_session(project, destination, day, through, *, as_of=None):
-    """Recompute a scheduled decision and verify opening receipts available by the cutoff."""
+    """Recompute the session's decision and outcome from evidence visible at the cutoff."""
     observed = verified_cutoff(instant(through), as_of)
-    result = dict(session=str(day), asOf=observed.isoformat(), decision=None, opening=None)
+    result = dict(session=str(day), asOf=observed.isoformat(), decision=None, opening=None, label=None)
     if day > observed.astimezone(TZ).date():
         status = 'after_requested_cutoff' if as_of is not None else 'after_publication_cutoff'
         return dict(result, status=status)
@@ -106,7 +106,33 @@ def verify_session(project, destination, day, through, *, as_of=None):
         result['decision'] = reproduce_decision(root, project, store, folder)
     quotes, references, issues = check_opens(root, store, day, observed)
     result['opening'] = dict(quotes=quotes, receipts=references, issues=issues)
+    result['label'] = verify_session_label(project, root, store, day, observed, decision)
     return dict(result, status=decision['status'])
+
+
+def verify_session_label(project, root, store, day, observed, decision):
+    """Rebuild the selected label's original payload from the admitted price evidence."""
+    from observation_label_status import label_row
+    from observation_labels import assemble_label
+    from seal_observation_labels import LOG, verified_label
+
+    state = label_row(root, store, day, observed, decision)
+    latest = state['latest']
+    if latest is None or 'archivedAt' not in latest:
+        return dict(state, receipt=None, reproducedPayload=None)
+
+    folder = safe_path(root, f"{LOG}/{day}/{latest['id']}")
+    receipt, saved = verified_label(root, store, folder, observed=observed)
+    record = read(folder/'records/label.json')
+    protocol = 'PROTOCOL_OBSERVATION_V1.md'
+    if record['codeSha256'].get(protocol) != sha(project/protocol):
+        raise ValueError('Research protocol differs from the sealed label')
+    decision_folder = safe_path(root, saved['decision']['path'])
+    replay = assemble_label(project, root, store, day, instant(saved['observedAt']),
+                            decision_folder=decision_folder)
+    if replay != saved:
+        raise ValueError('The published label does not reproduce at its original cutoff')
+    return dict(state, receipt=receipt, reproducedPayload=replay)
 
 
 def reproduce_evaluation(project, root, store, receipt, report):
@@ -148,7 +174,7 @@ def main():
     parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
     checks = parser.add_mutually_exclusive_group()
     checks.add_argument('--decision-day', type=date.fromisoformat,
-                        help='Recompute one scheduled decision and verify opening receipts from public evidence')
+                        help='Recompute a session decision and five-session outcome from public evidence')
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
