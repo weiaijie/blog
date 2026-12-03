@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "wholeProject": {
+    "verifiedAt": "2026-12-03T16:36:05.244622+00:00",
+    "snapshot": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+    "sourceReceipt": {
+      "snapshot": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+      "files": 21101,
+      "new_objects": 187,
+      "new_bytes": 3533018,
+      "finished_at_utc": "2026-12-03T09:45:35.160754+00:00"
+    },
+    "manifestSha256": "984d5eca6fb639b3c8bc81f5b5258998498aaa6ca1e7b2cde930bb2c819b3f72",
+    "mounts": {
+      "activeMount": "/dev/sdd1",
+      "recoveryMount": "/dev/sda2",
+      "before": {
+        "active": {
+          "availableBytes": 13542506496,
+          "availableInodes": 8661179
+        },
+        "recovery": {
+          "availableBytes": 30144606208,
+          "availableInodes": 6085071
+        }
+      },
+      "after": {
+        "active": {
+          "availableBytes": 13534629888,
+          "availableInodes": 8660729
+        },
+        "recovery": {
+          "availableBytes": 29360205824,
+          "availableInodes": 6070261
+        }
+      }
+    },
+    "mirror": {
+      "snapshot": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+      "verified_files": 21101,
+      "copied_objects": 11446,
+      "copied_bytes": 646947440,
+      "reused_objects": 0,
+      "manifest_written": true,
+      "activates_services": false,
+      "elapsedSeconds": 99.628
+    },
+    "repeat": {
+      "snapshot": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+      "verified_files": 21101,
+      "copied_objects": 0,
+      "copied_bytes": 0,
+      "reused_objects": 11446,
+      "manifest_written": false,
+      "activates_services": false,
+      "elapsedSeconds": 19.877
+    },
+    "restorePreflight": {
+      "snapshot": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+      "archived_at": "2026-12-03T09:45:35.008934+00:00",
+      "verified_files": 21101,
+      "logical_bytes": 1031758387,
+      "estimated_file_bytes": 1088761856,
+      "required_inodes": 25882,
+      "fits_reported_bytes": true,
+      "fits_reported_inodes": true,
+      "available_bytes": 29360209920,
+      "available_inodes": 6070260,
+      "block_bytes": 4096,
+      "writes_performed": 0,
+      "activates_services": false,
+      "elapsedSeconds": 10.327
+    },
+    "recovery": {
+      "snapshot": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+      "verified_files": 21101,
+      "destination_was_new": true,
+      "activates_services": false,
+      "elapsedSeconds": 91.125
+    },
+    "compare": {
+      "added": [],
+      "conflicts": [],
+      "identical": 21101,
+      "writes_performed": 0,
+      "elapsedSeconds": 20.026
+    },
+    "forward": {
+      "asOf": "2026-12-03",
+      "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+      "activePointerSha256": "ee2b4f6617855fe7ac216702fc8bd0e69cce28e527a9ba136bebc87583df8572"
+    },
+    "timersUnchanged": true,
+    "sourcePointersIntact": true,
+    "mountedOnSeparateDevice": true,
+    "offHost": false
+  },
+  "independent": {
+    "verifiedAt": "2026-12-03T16:33:07.978632+00:00",
+    "separateDevice": true,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "batches": 7,
+    "originalPackManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "mergedManifestSha256": "be9afd58cdbd6295c48bbaea2339d21cc9b46f2fea2f43ef4bac843aeb5527a3",
+    "archives": 57,
+    "restoredLedgerFiles": 1775,
+    "reproducedDecisionInputs": 10,
+    "openingReceipts": 2,
+    "firstWindowLabelStatus": "holding_period_incomplete"
+  },
+  "gitAccountPointerMatches": true,
+  "focusedPythonTests": 20
+}

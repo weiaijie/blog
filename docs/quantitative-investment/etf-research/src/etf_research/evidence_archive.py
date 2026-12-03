@@ -62,12 +62,10 @@ def object_path(store, value):
     if not re.fullmatch('[a-f0-9]{64}', value): raise ValueError('Invalid content digest')
     return safe_path(store, 'objects/' + value[:2] + '/' + value)
 
-def write_compressed_manifest(store, identity, body):
-    path = safe_path(store, f'snapshots/{identity}.json.gz')
-    path.parent.mkdir(parents=True,exist_ok=True)
-    body = gzip.compress(body,compresslevel=6,mtime=0)
+def publish_archive_bytes(path, body):
+    path.parent.mkdir(parents=True, exist_ok=True)
     # Commit the filename only after all bytes have reached the filesystem.
-    fd, temporary = tempfile.mkstemp(prefix='.manifest-',dir=path.parent)
+    fd, temporary = tempfile.mkstemp(prefix='.pending-', dir=path.parent)
     try:
         with os.fdopen(fd,'wb') as stream:
             stream.write(body)
@@ -77,6 +75,11 @@ def write_compressed_manifest(store, identity, body):
     finally:
         os.unlink(temporary)
     sync_dir(path.parent)
+
+
+def write_compressed_manifest(store, identity, body):
+    path = safe_path(store, f'snapshots/{identity}.json.gz')
+    publish_archive_bytes(path, gzip.compress(body, compresslevel=6, mtime=0))
 
 
 def capture(root, store, names=None, *, compress_manifest=False):
@@ -97,14 +100,9 @@ def capture(root, store, names=None, *, compress_manifest=False):
                 if sha(obj) != value: raise ValueError('Existing archive object is corrupt')
             else:
                 if shutil.disk_usage(store).free < len(body) + MIN_ARCHIVE_FREE_BYTES: raise ValueError('Insufficient archive free space')
-                fd, temporary = tempfile.mkstemp(prefix='.pending-', dir=obj.parent)
-                try:
-                    with os.fdopen(fd,'wb') as f: f.write(body); f.flush(); os.fsync(f.fileno())
-                    # Publish only complete objects; link fails if the hash already exists.
-                    os.link(temporary,obj)
-                finally:
-                    os.unlink(temporary)
-                sync_dir(obj.parent); new_objects += 1; new_bytes += len(body)
+                publish_archive_bytes(obj, body)
+                new_objects += 1
+                new_bytes += len(body)
             entries[name] = dict(sha256=value, bytes=len(body))
         # Guard concurrent/manual writers that do not participate in the locks.
         if any(sha(safe_path(root, name)) != e['sha256'] for name,e in entries.items()): raise ValueError('Source changed during archive')
@@ -123,26 +121,82 @@ def capture(root, store, names=None, *, compress_manifest=False):
         atomic(root/'.runtime/archive_status.json',dict(result,finished_at_utc=datetime.now(timezone.utc).isoformat()))
         return result
 
-def verify(store, identity):
+def read_archive_manifest(store, identity):
     if not re.fullmatch('[a-f0-9]{64}', identity): raise ValueError('Invalid snapshot identity')
     path = safe_path(store, f'snapshots/{identity}.json')
-    if path.exists():
-        body = path.read_bytes()
-    else:
-        compressed = safe_path(store, f'snapshots/{identity}.json.gz')
-        raw = compressed.read_bytes()
-        try:
-            body = gzip.decompress(raw)
-        except (OSError,EOFError,zlib.error) as error:
-            raise ValueError('Compressed archive manifest is unreadable') from error
+    if not path.exists():
+        path = safe_path(store, f'snapshots/{identity}.json.gz')
+    raw = path.read_bytes()
+    try:
+        body = gzip.decompress(raw) if path.suffix == '.gz' else raw
+    except (OSError, EOFError, zlib.error) as error:
+        raise ValueError('Compressed archive manifest is unreadable') from error
     if hashlib.sha256(body).hexdigest() != identity: raise ValueError('Archive manifest changed')
     snapshot = json.loads(body)
     if snapshot.get('schema_version') != 1 or not snapshot.get('files'): raise ValueError('Invalid archive format')
+    return path, raw, snapshot
+
+
+def verify(store, identity):
+    _, _, snapshot = read_archive_manifest(store, identity)
     for name,e in snapshot['files'].items():
         safe_path(Path(store) / 'validation-root', name)
         obj = object_path(store, e['sha256'])
         if obj.stat().st_size != e['bytes'] or sha(obj) != e['sha256']: raise ValueError('Archive content mismatch: ' + name)
     return snapshot
+
+def mirror_snapshot(store, identity, destination):
+    """Replicate one verified snapshot into a separate content-addressed store."""
+    store, destination = Path(store).resolve(), Path(destination)
+    if destination.is_symlink():
+        raise ValueError('Mirror store must not be a symlink')
+    destination = destination.resolve()
+    if (destination.is_relative_to(store) or store.is_relative_to(destination)
+            or (destination.exists() and destination.samefile(store))):
+        raise ValueError('Mirror store must be separate from source store')
+
+    snapshot = verify(store, identity)
+    manifest, manifest_bytes, _ = read_archive_manifest(store, identity)
+    objects = {row['sha256']: row['bytes'] for row in snapshot['files'].values()}
+    destination.mkdir(parents=True, exist_ok=True)
+    with lock(safe_path(destination, 'archive.lock')):
+        existing_manifest = any(safe_path(destination, f'snapshots/{identity}{extension}').exists()
+                                for extension in ('.json', '.json.gz'))
+        if existing_manifest:
+            verify(destination, identity)
+            return dict(snapshot=identity, verified_files=len(snapshot['files']), copied_objects=0,
+                        copied_bytes=0, reused_objects=len(objects), manifest_written=False, activates_services=False)
+
+        missing = {}
+        for digest, size in objects.items():
+            target = object_path(destination, digest)
+            if not target.exists():
+                missing[digest] = size
+            elif target.stat().st_size != size or sha(target) != digest:
+                raise ValueError(f'Mirror object is corrupt: {digest}')
+
+        copied_bytes = sum(missing.values())
+        capacity = target_capacity(destination)
+        block = capacity['block_bytes']
+        sizes = [*missing.values(), len(manifest_bytes)]
+        required = sum((size+block-1)//block*block for size in sizes) if block else sum(sizes)
+        if capacity['available_bytes'] < required + MIN_ARCHIVE_FREE_BYTES:
+            raise ValueError('Insufficient archive free space for mirror')
+        for digest, size in missing.items():
+            body = object_path(store, digest).read_bytes()
+            if len(body) != size or hashlib.sha256(body).hexdigest() != digest:
+                raise ValueError(f'Source archive object changed during mirror: {digest}')
+            target = object_path(destination, digest)
+            publish_archive_bytes(target, body)
+            if target.stat().st_size != size or sha(target) != digest:
+                raise ValueError(f'Mirror object did not verify after copying: {digest}')
+
+        publish_archive_bytes(safe_path(destination, f'snapshots/{manifest.name}'), manifest_bytes)
+        verify(destination, identity)
+        return dict(snapshot=identity, verified_files=len(snapshot['files']), copied_objects=len(missing),
+                    copied_bytes=copied_bytes, reused_objects=len(objects)-len(missing),
+                    manifest_written=True, activates_services=False)
+
 
 def restore_destination(store, destination):
     destination = Path(destination)

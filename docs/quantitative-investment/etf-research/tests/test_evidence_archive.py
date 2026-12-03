@@ -1,7 +1,7 @@
 from pathlib import Path
-import gzip, hashlib, shutil, subprocess, sys, tempfile, unittest
+import gzip, hashlib, os, shutil, subprocess, sys, tempfile, unittest
 from unittest.mock import patch
-from etf_research.evidence_archive import capture, verify, restore, restore_preflight, compare, object_path, safe_path, inventory
+from etf_research.evidence_archive import capture, verify, restore, restore_preflight, compare, mirror_snapshot, object_path, safe_path, inventory
 from etf_research.publication import create, read, encoded
 
 @unittest.skipUnless(sys.platform=='linux','Ubuntu archive locks')
@@ -73,6 +73,53 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual([path.name for path in (self.store/'snapshots').iterdir()],[previous+'.json'])
         self.assertEqual(read(self.root/'.runtime/archive_status.json')['snapshot'],previous)
         verify(self.store,previous)
+
+    def test_mirror_keeps_exact_manifest_and_reuses_objects_after_interruption(self):
+        identity = capture(self.root, self.store, ['evidence.json'], compress_manifest=True)['snapshot']
+        mirror = self.base/'mirror'
+        original = (self.store/'snapshots'/f'{identity}.json.gz').read_bytes()
+        publish = os.link
+
+        def interrupt_manifest(source, target):
+            if target.parent.name == 'snapshots':
+                raise InterruptedError('cannot seal yet')
+            return publish(source, target)
+
+        with patch('etf_research.evidence_archive.os.link', side_effect=interrupt_manifest):
+            with self.assertRaises(InterruptedError):
+                mirror_snapshot(self.store, identity, mirror)
+        mirrored_manifest = mirror/'snapshots'/f'{identity}.json.gz'
+        self.assertFalse(mirrored_manifest.exists())
+        resumed = mirror_snapshot(self.store, identity, mirror)
+        self.assertEqual(resumed['copied_objects'], 0)
+        self.assertEqual(resumed['reused_objects'], 1)
+        self.assertTrue(resumed['manifest_written'])
+        self.assertEqual(mirrored_manifest.read_bytes(), original)
+        self.assertFalse(mirror_snapshot(self.store, identity, mirror)['manifest_written'])
+
+        # The target can be restored using only its own manifest and content objects.
+        self.store.rename(self.base/'moved-source')
+        restored = self.base/'isolated-restore'
+        restore(mirror, identity, restored)
+        self.assertEqual(compare(mirror, identity, restored)['identical'], 1)
+
+    def test_mirror_rejects_corrupt_or_undersized_destination(self):
+        identity = self.snapshot()
+        mirror = self.base/'mirror'
+        capacity = dict(available_bytes=1, available_inodes=100, block_bytes=4096)
+        with patch('etf_research.evidence_archive.target_capacity', return_value=capacity):
+            with self.assertRaisesRegex(ValueError, 'Insufficient archive free space'):
+                mirror_snapshot(self.store, identity, mirror)
+        self.assertFalse((mirror/'objects').exists())
+        self.assertFalse((mirror/'snapshots').exists())
+        digest = verify(self.store, identity)['files']['evidence.json']['sha256']
+        object_file = object_path(mirror, digest)
+        object_file.parent.mkdir(parents=True)
+        object_file.write_bytes(b'corrupt')
+        with self.assertRaisesRegex(ValueError, 'Mirror object is corrupt'):
+            mirror_snapshot(self.store, identity, mirror)
+        self.assertEqual(object_file.read_bytes(), b'corrupt')
+        self.assertFalse((mirror/'snapshots').exists())
 
     def test_new_snapshot_formats_require_review_and_seal(self):
         directory = self.root/'data/snapshots/public'
