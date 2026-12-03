@@ -9,7 +9,7 @@ from etf_research.exchange_calendar import BASE_PATH
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from observation_evaluation_status import evaluation_view
+from observation_evaluation_status import evaluation_view, study_schedule
 import seal_observation_evaluation as publisher
 
 ORIGIN=dict(date='2026-11-27',archiveVerifiedAt='2026-11-27T18:42:03+08:00')
@@ -48,12 +48,35 @@ class EvaluationStatusTests(unittest.TestCase):
         self.assertEqual(no_origin['archiveState'],'waiting')
         self.assertIsNone(no_origin['report'])
         self.assertIsNone(no_origin['assessedAt'])
+        self.assertIsNone(no_origin['studySchedule'])
         self.assertEqual(no_origin['comparisons']['combined']['completedPairs'],0)
         self.assertEqual(no_origin['comparisons']['combined']['shortfall']['policyEvents'],20)
         self.assertIsNone(no_origin['comparisons']['etf']['policyEvents'])
         after_origin=evaluation_view(self.root,self.store,observed,ORIGIN)
         self.assertEqual(after_origin['status'],'awaiting_evaluation')
         self.assertIsNone(after_origin['comparisons']['combined']['completedPairs'])
+        planned=after_origin['studySchedule']
+        self.assertEqual(planned['phase'],'initial_training')
+        self.assertEqual(planned['firstHoldoutOn'],'2027-02-27')
+        self.assertIsNone(planned['calendarUpperBound'])
+        self.assertTrue(all(row['verifiedCalendarDays'] is None for row in planned['folds']))
+
+    def test_study_schedule_distinguishes_partial_calendar_from_a_known_upper_bound(self):
+        origin=dict(ORIGIN,date='2026-11-28')
+        dates=[('2027-02-28','2027-05-28'),('2027-05-28','2027-08-28'),('2027-08-28','2027-11-28')]
+        report={'studyOrigin':origin,'folds':[
+            dict(start=first,end=last,eligibleCalendarDays=count,missingCalendarYear=unknown)
+            for (first,last),count,unknown in zip(dates,[57,60,0],[None,None,2027],strict=True)
+        ]}
+        before=study_schedule(origin,report,instant('2027-02-27T23:59:59+08:00'))
+        self.assertEqual(before['phase'],'initial_training')
+        self.assertEqual(before['folds'][2]['missingCalendarYear'],2027)
+        self.assertIsNone(before['calendarUpperBound'])
+        report['folds'][2].update(eligibleCalendarDays=54,missingCalendarYear=None)
+        after=study_schedule(origin,report,instant('2027-02-28T00:00:00+08:00'))
+        self.assertEqual(after['phase'],'out_of_sample')
+        self.assertEqual(after['calendarUpperBound'],171)
+        self.assertEqual([(row['startOn'],row['endBefore']) for row in after['folds']],dates)
 
     def test_pinned_archive_identical_to_summary_and_immutable_after_corruption(self):
         early='2026-11-26T20:45:00+08:00'

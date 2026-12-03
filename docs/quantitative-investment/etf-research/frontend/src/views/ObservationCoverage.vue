@@ -78,10 +78,17 @@ type MidtermReview = {
   policy:{independentEventIds:string[]|null};
   comparisons:Record<string,{completedPairs:number;quarters:number;independentEvents:number}>;
 };
+type StudySchedule = {
+  originOn:string; phase:'initial_training'|'out_of_sample'|'observation_period_elapsed';
+  firstHoldoutOn:string; finalOn:string; calendarUpperBound:number|null;
+  folds:{startOn:string;endBefore:string;verifiedCalendarDays:number|null;calendarComplete:boolean;
+    missingCalendarYear:number|null}[];
+};
 type EvaluationProgress = {
   status:string; archiveState:string; assessedAt:string|null; verifiedAt:string|null; archiveSha256:string|null;
   archiveIssues:{unverified:number;pending:number}; originSinceArchive:boolean;
   thresholds:EvidenceGate; comparisons:Record<string,AssessmentGroup>; midtermReview?:MidtermReview|null;
+  studySchedule?:StudySchedule|null;
 };
 type Overview = {
   reportedAt:string; calendarUnknownYear:number|null; nextBefore:string|null;
@@ -439,6 +446,30 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         <p v-if="overview.evaluation.archiveIssues.unverified || overview.evaluation.archiveIssues.pending" class="muted">
           {{overview.evaluation.archiveIssues.unverified}} 份未通过核验 · {{overview.evaluation.archiveIssues.pending}} 份等待归档。
         </p>
+        <p v-if="overview.evaluation.studySchedule?.phase==='initial_training'">
+          {{overview.evaluation.studySchedule.originOn}} 起积累初期训练样本。
+          首个样本外区间从 {{overview.evaluation.studySchedule.firstHoldoutOn}} 起。
+        </p>
+        <details v-if="overview.evaluation.studySchedule" class="decision-summary">
+          <summary>样本外区间与交易日历</summary>
+          <div class="table-scroll" tabindex="0" aria-label="样本外区间与交易日历">
+            <table class="coverage-table">
+              <thead><tr><th scope="col">区间开始</th><th scope="col">区间截止日前</th><th scope="col">日历可用窗口</th></tr></thead>
+              <tbody><tr v-for="fold in overview.evaluation.studySchedule.folds" :key="fold.startOn">
+                <th scope="row">{{fold.startOn}}</th><td>{{fold.endBefore}}</td>
+                <td v-if="fold.calendarComplete">{{fold.verifiedCalendarDays}} 日</td>
+                <td v-else-if="fold.missingCalendarYear">
+                  {{fold.missingCalendarYear}} 年交易日历待核验
+                  <small v-if="fold.verifiedCalendarDays">已有 {{fold.verifiedCalendarDays}} 日可核验</small>
+                </td>
+                <td v-else>等待评估核验</td>
+              </tr></tbody>
+            </table>
+          </div>
+          <p class="muted" v-if="overview.evaluation.studySchedule.calendarUpperBound!==null">
+            日历最多容纳 {{overview.evaluation.studySchedule.calendarUpperBound}} 个可配对日期，实际数量以已封存配对为准。
+          </p>
+        </details>
         <details v-if="overview.evaluation.midtermReview" class="decision-summary">
           <summary>6 个月中期复盘</summary>
           <p>证据截止 {{time(overview.evaluation.midtermReview.cutoffAt)}}</p>

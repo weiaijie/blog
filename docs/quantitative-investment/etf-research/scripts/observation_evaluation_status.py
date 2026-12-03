@@ -4,11 +4,36 @@ import re
 
 from observation_labels import EVIDENCE_ERRORS
 from seal_observation_evaluation import LOG, verify_evaluation
-from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS
+from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS, holdouts
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
 
 ARCHIVE_ID=re.compile('[a-f0-9]{64}')
+
+
+def study_schedule(origin, report, observed):
+    if origin is None:
+        return None
+    start = date.fromisoformat(origin['date'])
+    intervals = holdouts(start)
+    first, final = intervals[0][0], intervals[-1][1]
+    day = observed.astimezone(TZ).date()
+    phase = ('initial_training' if day < first else 'out_of_sample' if day < final
+             else 'observation_period_elapsed')
+    same_origin = report is not None and report['studyOrigin'] == origin
+    coverage = {(row['start'], row['end']): row for row in report['folds']} if same_origin else {}
+    folds = []
+    for left, right in intervals:
+        row = coverage.get((str(left), str(right)), {})
+        verified_days = row.get('eligibleCalendarDays')
+        unknown_year = row.get('missingCalendarYear')
+        folds.append(dict(startOn=str(left), endBefore=str(right), verifiedCalendarDays=verified_days,
+                          calendarComplete=verified_days is not None and unknown_year is None,
+                          missingCalendarYear=unknown_year))
+    upper_bound = (sum(row['verifiedCalendarDays'] for row in folds)
+                   if all(row['calendarComplete'] for row in folds) else None)
+    return dict(originOn=str(start), phase=phase, firstHoldoutOn=str(first), finalOn=str(final),
+                calendarUpperBound=upper_bound, folds=folds)
 
 
 def latest_evaluation(root,store,observed,*,archive=None):
@@ -82,7 +107,7 @@ def evaluation_view(root,store,observed,origin,*,details=False,archive=None):
               verifiedAt=receipt['archiveVerifiedAt'] if receipt else None,
               archiveSha256=receipt['archiveSha256'] if receipt else None,
               archiveIssues=issues,originSinceArchive=bool(report and report['studyOrigin'] is None and origin),
-              thresholds=thresholds,comparisons=summary)
+              thresholds=thresholds,comparisons=summary,studySchedule=study_schedule(origin,report,observed))
     review = report.get('midtermReview') if report is not None else None
     view['midtermReview'] = review if review is not None and review['studyOrigin']==origin else None
     if details:
