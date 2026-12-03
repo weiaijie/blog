@@ -1,5 +1,7 @@
 # 自主接续入口
 
+第二盘已保有 12 月 1、2、3 日三个正式整库节点，12 月 2 日从第二盘隔离恢复并读回检查点。下次镜像可先以 `mirror-preflight` 核对增量字节和 inode。按原时点继续核对采集和标签。[历史节点验收](reports/2026-12-04-historical-archive-mirror/README.md)
+
 官方要闻分页的日期字符串和毫秒时间存在 8 小时差，正文披露又有自己的时间。已从公开归档逐篇复核冻结样本采用正文时间与实际审核时点，生产队列仍为 11 个已审版本、0 个待审。此次对照留作来源证据。[政策披露时间核验](reports/2026-12-04-policy-disclosure-time/README.md)
 
 夜间发布验收已加入标签到期覆盖。12 月 4 日 22:20 批次发布前，核对 `windowCoverage.dueWithoutVerifiedAttempt` 和 `unresolved`，分别追查缺归档与已封存的缺证。使用真实标签时点与同次服务回执判定原因。[到期窗口验收](reports/2026-12-04-label-maturity-audit/README.md)

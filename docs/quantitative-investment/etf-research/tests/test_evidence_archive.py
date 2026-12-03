@@ -1,7 +1,10 @@
 from pathlib import Path
 import gzip, hashlib, os, shutil, subprocess, sys, tempfile, unittest
 from unittest.mock import patch
-from etf_research.evidence_archive import capture, verify, restore, restore_preflight, compare, mirror_snapshot, object_path, safe_path, inventory
+from etf_research.evidence_archive import (
+    capture, verify, restore, restore_preflight, compare, mirror_snapshot, mirror_preflight,
+    object_path, safe_path, inventory,
+)
 from etf_research.publication import create, read, encoded
 
 @unittest.skipUnless(sys.platform=='linux','Ubuntu archive locks')
@@ -38,6 +41,19 @@ class ArchiveTests(unittest.TestCase):
         identity=self.snapshot();before=(self.root/'evidence.json').read_bytes()
         with self.assertRaises(ValueError):restore(self.store,identity,self.root)
         self.assertEqual((self.root/'evidence.json').read_bytes(),before)
+
+    def test_restore_checks_capacity_before_creating_destination(self):
+        identity = self.snapshot()
+        target = self.base/'restore'
+        capacity = dict(available_bytes=4095, available_inodes=100, block_bytes=4096)
+        with patch('etf_research.evidence_archive.target_capacity', return_value=capacity):
+            with self.assertRaisesRegex(ValueError, 'Insufficient free space for restore'):
+                restore(self.store, identity, target)
+            self.assertFalse(target.exists())
+            capacity.update(available_bytes=8192, available_inodes=1)
+            with self.assertRaisesRegex(ValueError, 'Insufficient free inodes for restore'):
+                restore(self.store, identity, target)
+            self.assertFalse(target.exists())
     def test_corrupt_object_rejected_before_destination_created(self):
         identity=self.snapshot();snap=verify(self.store,identity);obj=object_path(self.store,snap['files']['evidence.json']['sha256']);obj.write_bytes(b'bad')
         with self.assertRaises(ValueError):restore(self.store,identity,self.base/'restore')
@@ -90,12 +106,19 @@ class ArchiveTests(unittest.TestCase):
                 mirror_snapshot(self.store, identity, mirror)
         mirrored_manifest = mirror/'snapshots'/f'{identity}.json.gz'
         self.assertFalse(mirrored_manifest.exists())
+        plan = mirror_preflight(self.store, identity, mirror)
+        self.assertFalse(plan['mirror_sealed'])
+        self.assertEqual((plan['missing_objects'], plan['reused_objects']), (0, 1))
+        self.assertFalse(mirrored_manifest.exists())
         resumed = mirror_snapshot(self.store, identity, mirror)
         self.assertEqual(resumed['copied_objects'], 0)
         self.assertEqual(resumed['reused_objects'], 1)
         self.assertTrue(resumed['manifest_written'])
         self.assertEqual(mirrored_manifest.read_bytes(), original)
         self.assertFalse(mirror_snapshot(self.store, identity, mirror)['manifest_written'])
+        sealed = mirror_preflight(self.store, identity, mirror)
+        self.assertTrue(sealed['mirror_sealed'])
+        self.assertEqual((sealed['required_bytes'], sealed['required_inodes']), (0, 0))
 
         # The target can be restored using only its own manifest and content objects.
         self.store.rename(self.base/'moved-source')
@@ -119,6 +142,24 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Mirror object is corrupt'):
             mirror_snapshot(self.store, identity, mirror)
         self.assertEqual(object_file.read_bytes(), b'corrupt')
+        self.assertFalse((mirror/'snapshots').exists())
+
+    def test_mirror_preflight_counts_inodes_without_writing(self):
+        identity = self.snapshot()
+        mirror = self.base/'missing'/'mirror'
+        capacity = dict(available_bytes=1024**3, available_inodes=1, block_bytes=4096)
+        with patch('etf_research.evidence_archive.target_capacity', return_value=capacity) as measure:
+            plan = mirror_preflight(self.store, identity, mirror)
+            measure.assert_called_once_with(self.base.resolve())
+            self.assertEqual(plan['required_inodes'], 8)
+            self.assertEqual(plan['required_bytes'], 7*4096)
+            self.assertTrue(plan['fits_reported_bytes'])
+            self.assertEqual(plan['missing_objects'], 1)
+            self.assertFalse(plan['fits_reported_inodes'])
+            self.assertFalse(mirror.parent.exists())
+            with self.assertRaisesRegex(ValueError, 'Insufficient archive free inodes for mirror'):
+                mirror_snapshot(self.store, identity, mirror)
+        self.assertFalse((mirror/'objects').exists())
         self.assertFalse((mirror/'snapshots').exists())
 
     def test_new_snapshot_formats_require_review_and_seal(self):

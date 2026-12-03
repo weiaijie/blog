@@ -145,8 +145,7 @@ def verify(store, identity):
         if obj.stat().st_size != e['bytes'] or sha(obj) != e['sha256']: raise ValueError('Archive content mismatch: ' + name)
     return snapshot
 
-def mirror_snapshot(store, identity, destination):
-    """Replicate one verified snapshot into a separate content-addressed store."""
+def mirror_destination(store, destination):
     store, destination = Path(store).resolve(), Path(destination)
     if destination.is_symlink():
         raise ValueError('Mirror store must not be a symlink')
@@ -154,34 +153,85 @@ def mirror_snapshot(store, identity, destination):
     if (destination.is_relative_to(store) or store.is_relative_to(destination)
             or (destination.exists() and destination.samefile(store))):
         raise ValueError('Mirror store must be separate from source store')
+    return store, destination
 
-    snapshot = verify(store, identity)
-    manifest, manifest_bytes, _ = read_archive_manifest(store, identity)
+
+def existing_directory(path):
+    while not path.exists():
+        path = path.parent
+    if not path.is_dir():
+        raise ValueError('Archive destination has a parent that is not a directory')
+    return path
+
+
+def mirror_plan(store, identity, destination, snapshot, manifest, manifest_bytes):
+    parent = existing_directory(destination)
     objects = {row['sha256']: row['bytes'] for row in snapshot['files'].values()}
-    destination.mkdir(parents=True, exist_ok=True)
-    with lock(safe_path(destination, 'archive.lock')):
-        existing_manifest = any(safe_path(destination, f'snapshots/{identity}{extension}').exists()
-                                for extension in ('.json', '.json.gz'))
-        if existing_manifest:
-            verify(destination, identity)
-            return dict(snapshot=identity, verified_files=len(snapshot['files']), copied_objects=0,
-                        copied_bytes=0, reused_objects=len(objects), manifest_written=False, activates_services=False)
-
-        missing = {}
+    sealed = any(safe_path(destination, f'snapshots/{identity}{suffix}').exists()
+                 for suffix in ('.json', '.json.gz'))
+    missing, directories, sizes = {}, set(), []
+    if sealed:
+        verify(destination, identity)
+    else:
         for digest, size in objects.items():
             target = object_path(destination, digest)
             if not target.exists():
                 missing[digest] = size
             elif target.stat().st_size != size or sha(target) != digest:
                 raise ValueError(f'Mirror object is corrupt: {digest}')
-
-        copied_bytes = sum(missing.values())
-        capacity = target_capacity(destination)
-        block = capacity['block_bytes']
+        targets = [object_path(destination, digest) for digest in missing]
+        targets.append(safe_path(destination, f'snapshots/{manifest.name}'))
         sizes = [*missing.values(), len(manifest_bytes)]
-        required = sum((size+block-1)//block*block for size in sizes) if block else sum(sizes)
-        if capacity['available_bytes'] < required + MIN_ARCHIVE_FREE_BYTES:
+        lock_path = safe_path(destination, 'archive.lock')
+        if not lock_path.exists():
+            targets.append(lock_path)
+            sizes.append(0)
+        for target in targets:
+            directories.update(path for path in target.parents if not path.exists())
+
+    capacity = target_capacity(parent)
+    block = capacity['block_bytes']
+    required = (sum((size+block-1)//block*block for size in sizes) + len(directories)*block
+                if block else sum(sizes))
+    inodes = len(sizes) + len(directories)
+    available_inodes = capacity['available_inodes']
+    reserve = 0 if sealed else MIN_ARCHIVE_FREE_BYTES
+    plan = dict(snapshot=identity, archived_at=snapshot['created_at_utc'], verified_files=len(snapshot['files']),
+                mirror_sealed=sealed, different_filesystem=store.stat().st_dev!=parent.stat().st_dev,
+                missing_objects=len(missing), reused_objects=len(objects)-len(missing),
+                missing_content_bytes=sum(missing.values()), required_bytes=required,
+                required_inodes=inodes, reserved_free_bytes=reserve,
+                fits_reported_bytes=required+reserve<=capacity['available_bytes'],
+                fits_reported_inodes=None if available_inodes is None else inodes<=available_inodes,
+                **capacity, writes_performed=0, activates_services=False)
+    return plan, missing
+
+
+def mirror_preflight(store, identity, destination):
+    """Report the incremental space needed without writing to the mirror."""
+    store, destination = mirror_destination(store, destination)
+    snapshot = verify(store, identity)
+    manifest, manifest_bytes, _ = read_archive_manifest(store, identity)
+    plan, _ = mirror_plan(store, identity, destination, snapshot, manifest, manifest_bytes)
+    return plan
+
+
+def mirror_snapshot(store, identity, destination):
+    """Replicate one verified snapshot into a separate content-addressed store."""
+    store, destination = mirror_destination(store, destination)
+    snapshot = verify(store, identity)
+    manifest, manifest_bytes, _ = read_archive_manifest(store, identity)
+    destination.mkdir(parents=True, exist_ok=True)
+    with lock(safe_path(destination, 'archive.lock')):
+        plan, missing = mirror_plan(store, identity, destination, snapshot, manifest, manifest_bytes)
+        if plan['mirror_sealed']:
+            return dict(snapshot=identity, verified_files=len(snapshot['files']), copied_objects=0,
+                        copied_bytes=0, reused_objects=plan['reused_objects'],
+                        manifest_written=False, activates_services=False)
+        if not plan['fits_reported_bytes']:
             raise ValueError('Insufficient archive free space for mirror')
+        if plan['fits_reported_inodes'] is False:
+            raise ValueError('Insufficient archive free inodes for mirror')
         for digest, size in missing.items():
             body = object_path(store, digest).read_bytes()
             if len(body) != size or hashlib.sha256(body).hexdigest() != digest:
@@ -194,7 +244,7 @@ def mirror_snapshot(store, identity, destination):
         publish_archive_bytes(safe_path(destination, f'snapshots/{manifest.name}'), manifest_bytes)
         verify(destination, identity)
         return dict(snapshot=identity, verified_files=len(snapshot['files']), copied_objects=len(missing),
-                    copied_bytes=copied_bytes, reused_objects=len(objects)-len(missing),
+                    copied_bytes=plan['missing_content_bytes'], reused_objects=plan['reused_objects'],
                     manifest_written=True, activates_services=False)
 
 
@@ -217,12 +267,8 @@ def target_capacity(parent):
 def restore_preflight(store, identity, destination):
     """Verify the source and measure the proposed target without writing to it."""
     destination = restore_destination(store, destination).resolve()
-    parent, new_parents = destination, 0
-    while not parent.exists():
-        parent = parent.parent
-        new_parents += 1
-    if not parent.is_dir():
-        raise ValueError('Restore destination has a parent that is not a directory')
+    parent = existing_directory(destination)
+    new_parents = len(destination.relative_to(parent).parts)
     snapshot = verify(store, identity)
     files = snapshot['files']
     directories = {child for name in files for child in PurePosixPath(name).parents if child.parts}
@@ -242,7 +288,12 @@ def restore_preflight(store, identity, destination):
 
 def restore(store, identity, destination):
     destination = restore_destination(store, destination)
-    snapshot = verify(store, identity)  # Verify every object before writing anything.
+    plan = restore_preflight(store, identity, destination)
+    if not plan['fits_reported_bytes']:
+        raise ValueError('Insufficient free space for restore')
+    if plan['fits_reported_inodes'] is False:
+        raise ValueError('Insufficient free inodes for restore')
+    _, _, snapshot = read_archive_manifest(store, identity)
     destination.mkdir(parents=True, exist_ok=False)
     for name,e in snapshot['files'].items():
         target = safe_path(destination, name); target.parent.mkdir(parents=True, exist_ok=True)

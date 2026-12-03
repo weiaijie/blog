@@ -31,6 +31,8 @@ systemctl --user status etf-research-health.timer etf-research-health.service
 ```sh
 python scripts/archive_evidence.py capture --store /home/ubuntu/projects/etf-research-evidence-archive
 python scripts/archive_evidence.py verify --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <64位快照ID>
+python scripts/archive_evidence.py mirror-preflight --store "$ETF_PRIMARY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID" --destination "$ETF_RECOVERY_ARCHIVE"
+python scripts/archive_evidence.py mirror --store "$ETF_PRIMARY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID" --destination "$ETF_RECOVERY_ARCHIVE"
 python scripts/archive_evidence.py compare --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <待比较目录>
 python scripts/archive_evidence.py restore-preflight --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
 python scripts/archive_evidence.py restore --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
@@ -38,9 +40,11 @@ python scripts/archive_evidence.py restore --store /home/ubuntu/projects/etf-res
 
 capture顺序取得归档、调度、管线、审阅、健康锁；锁占用则本轮失败保留，由服务有限重试。逐文件读取并二次核验文件集合和内容；对象先写临时文件并fsync，再用独占硬链接发布完整对象；清单fsync后才回报成功，完成回执在同一组锁内写入。中断可能留下未引用对象，后续验证重用，不删除、不冒称完整快照。
 
-restore-preflight 先逐个核对归档对象，再读取目标文件系统当前的可用字节和 inode，报告文件逻辑大小、按分配单位取整估算及需要的文件和目录数。它不写入目标。实际占用还包括目录元数据，空间读数会随同卷上的其他任务变化。
+`mirror-preflight` 核对已存在的镜像对象、源与目标是否在不同文件系统、预计增量字节和 inode。对已经封存的镜像，核验全部对象后显示零新增。预检只读。实际镜像取得归档锁后重新读取容量，保留 100 MiB 余量，并在字节或 inode 不足时停止复制。旧清单和原始对象可继续查验。
 
-restore先校验清单自身哈希及全部对象，再写新目录，逐文件读回。已有目录一律拒绝，即使内容相同也不合并；compare仅列新增/冲突/相同，不写入。恢复中断保留不完整新目录，下次换另一个新目录。恢复不启动systemd、不切换生产账户、不复制锁状态。恢复后应执行verify_project.py、基础测试和离线复现，再人工安排接管；本轮只做隔离演练，没有接管现有服务。
+`restore-preflight` 先逐个核对归档对象，再读取目标文件系统当前的可用字节和 inode，报告文件逻辑大小、按分配单位取整估算及需要的文件和目录数。它不写入目标。空间读数会随同卷上的其他任务变化。
+
+`restore` 自动执行同一预检，字节或 inode 不足时在创建新目录前失败。容量通过后逐文件恢复并读回核对，已有目录一律拒绝。`compare` 可只读核对恢复结果。恢复中断留下未完成的新目录，下次使用另一个新目录。恢复后先执行 `verify_project.py`、基础测试和离线复现，再人工安排接管。
 
 同机归档不防整机磁盘损坏。跨主机取回时复制objects和snapshots至新的接收目录，使用verify命令核验指定ID，再比较/恢复；本轮实际做Windows副本核验。跨Windows/Linux传递对象清单时用文件保持LF字节，不使用会引入CR的文本管道；复制后必须运行verify，不能只信管道最后一个进程的退出码。未来取回不会自动发生，也无自动Git推送。公开GitHub只保存代码、运行证据和验收摘要，不重复提交整个内容寻址对象仓。
 
