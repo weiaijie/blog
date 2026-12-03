@@ -144,7 +144,8 @@ class StudyCloseoutTests(unittest.TestCase):
             output=Path(directory)/'report'
             ready=dict(status='ready',publishedThrough=STAMP,evaluation=self.sample(),evaluationReceipt=RECEIPT,
                        publishedManifestSha256=PUBLIC['publishedManifestSha256'],forward=None,
-                       labelAudit=dict(reproduced=0,complete=0,missing=0,windows=[]))
+                       labelAudit=dict(reproduced=0,complete=0,missing=0,windows=[]),
+                       forecastAudit=dict(reproducedForecasts=0,reproducedModels=0,forecasts=[],models=[]))
             with patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=dict(status='final_labels_pending')):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'final_labels_pending')
             self.assertFalse(output.exists())

@@ -143,7 +143,10 @@ def render(result):
     lines.extend(['','## 原 18 户模拟账户',''])
     lines.extend(forward_evidence_lines(result['forward']))
     label_audit = result['labelAudit']
-    lines.extend(['','## 标签原件复算','',
+    forecast_audit = result['forecastAudit']
+    lines.extend(['','## 模型、预测和标签复算','',
+                  f"复算 {forecast_audit['reproducedForecasts']} 份预测，"
+                  f"并从封存的决策和标签重建 {forecast_audit['reproducedModels']} 份模型的训练样本。",
                   f"评估引用的 {label_audit['reproduced']} 个不同日期已按原时点复算，"
                   f"其中 {label_audit['complete']} 份完整标签、{label_audit['missing']} 份缺证记录。",
                   '', '[完整评估、逐日排除原因、复算清单、各费用情景和 18 户原口径](result.json)', ''])

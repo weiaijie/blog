@@ -14,6 +14,7 @@ from run_observation_export import BATCH, chain, verify_batch, verify_export_lin
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = 'reports/research-observation-publication/catalog.json'
+PROTOCOL = 'PROTOCOL_OBSERVATION_V1.md'
 
 
 def verified_cutoff(published, requested):
@@ -127,8 +128,7 @@ def verify_session_label(project, root, store, day, observed, decision):
     folder = safe_path(root, f"{LOG}/{day}/{latest['id']}")
     receipt, saved = verified_label(root, store, folder, observed=observed)
     record = read(folder/'records/label.json')
-    protocol = 'PROTOCOL_OBSERVATION_V1.md'
-    if record['codeSha256'].get(protocol) != sha(project/protocol):
+    if record['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
         raise ValueError('Research protocol differs from the sealed label')
     decision_folder = safe_path(root, saved['decision']['path'])
     replay = assemble_label(project, root, store, day, instant(saved['observedAt']),
@@ -173,21 +173,96 @@ def reproduce_evaluation_labels(project, root, store, report):
                 missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
 
 
+def reproduce_model_cohort(project, root, store, model, observed):
+    from train_observation_models import build_cohort, verify_model
+
+    receipt, packet = verify_model(root, store, safe_path(root, model['path']), observed=observed)
+    if (receipt['archiveSha256'] != model['archiveSha256']
+            or receipt['modelSealedAt'] != model['sealedAt']):
+        raise ValueError('Forecast does not cite the restored model')
+    if packet['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
+        raise ValueError('Research protocol differs from the sealed model')
+    saved = packet['cohort']
+    start, end = (date.fromisoformat(saved['fold'][key]) for key in ('start', 'end'))
+    original_observed = instant(saved['observedAt'])
+    rebuilt = build_cohort(root, store, saved['studyOrigin'], start, end, original_observed)
+    if rebuilt != saved:
+        raise ValueError(f'Model cohort does not reproduce for the fold starting {start}')
+    return dict(archiveSha256=receipt['archiveSha256'], path=receipt['path'], fold=saved['fold'],
+                trainingCutoff=saved['trainingCutoff'], observedAt=saved['observedAt'],
+                admittedDays=len(rebuilt['rows']), excludedDays=len(rebuilt['exclusions']),
+                trainingDays={name: fit['trainingDays'] for name, fit in packet['comparisons'].items()})
+
+
+def reproduce_evaluation_forecasts(project, root, store, report):
+    """Verify cited predictions and rebuild each model from the restored pre-fold ledger."""
+    from observation_labels import EVIDENCE_ERRORS
+    from seal_observation_forecasts import LOG, reproduce_forecast
+
+    references = {}
+    for group in report['comparisons'].values():
+        for row in group['coverage']:
+            if 'forecastArchiveSha256' not in row:
+                continue
+            day = date.fromisoformat(row['entryDay'])
+            candidate = (row['forecastArchiveSha256'], row['forecastSealedAt'],
+                         row['modelArchiveSha256'], row['fold'])
+            if references.setdefault(day, candidate) != candidate:
+                raise ValueError(f'Conflicting evaluation forecast references for {day}')
+
+    cutoff = instant(report['asOf'])
+    protocol_hash = sha(project/PROTOCOL) if references else None
+    predictions, models = [], {}
+    for day, (archive, sealed_at, model_archive, fold) in sorted(references.items()):
+        try:
+            if instant(sealed_at) > cutoff:
+                raise ValueError('Forecast was sealed after the evaluation cutoff')
+            receipts = safe_path(root, f'{LOG}/{day}').glob('*/receipt.json')
+            matches = []
+            for path in receipts:
+                path = safe_path(root, path.relative_to(root).as_posix())
+                if read(path)['archiveSha256'] == archive:
+                    matches.append(path.parent)
+            if len(matches) != 1:
+                raise ValueError('Expected exactly one receipt for the forecast archive')
+            folder = matches[0]
+            receipt = reproduce_forecast(root, store, folder)
+            packet = read(folder/'records/forecast.json')
+            if packet['codeSha256'].get(PROTOCOL) != protocol_hash:
+                raise ValueError('Research protocol differs from the sealed forecast')
+            model = packet['model']
+            if (receipt['status'] != 'sealed_predictions' or receipt['archiveSha256'] != archive
+                    or receipt['forecastSealedAt'] != sealed_at or packet['fold']['start'] != fold
+                    or model['archiveSha256'] != model_archive):
+                raise ValueError('Restored forecast differs from its citation')
+            if model_archive not in models:
+                models[model_archive] = reproduce_model_cohort(
+                    project, root, store, model, instant(packet['computedAt']))
+            predictions.append(dict(entryDay=str(day), archiveSha256=archive,
+                                    sealedAt=sealed_at, modelArchiveSha256=model_archive))
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Evaluation forecast could not be reproduced for {day} ({archive}): {error}') from error
+    return dict(reproducedForecasts=len(predictions), reproducedModels=len(models),
+                forecasts=predictions, models=list(models.values()))
+
+
 def reproduce_evaluation(project, root, store, receipt, report):
     """Check the registered protocol and rebuild the sealed report at its original cutoff."""
     from observation_out_of_sample import evaluate, midterm_review
 
     folder = safe_path(root, receipt['path'])
     binding = read(safe_path(folder, 'records/evaluation.json'))
-    protocol_hash = sha(project/'PROTOCOL_OBSERVATION_V1.md')
-    if binding['codeSha256']['PROTOCOL_OBSERVATION_V1.md'] != protocol_hash:
+    protocol_hash = sha(project/PROTOCOL)
+    if binding['codeSha256'][PROTOCOL] != protocol_hash:
         raise ValueError('Research protocol differs from the sealed evaluation')
     replay = evaluate(root, store, instant(report['asOf']))
     if 'midtermReview' in report:
         replay['midtermReview'] = midterm_review(root, store, replay)
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
-    return dict(protocolSha256=protocol_hash, labelAudit=reproduce_evaluation_labels(project, root, store, report))
+    return dict(protocolSha256=protocol_hash,
+                labelAudit=reproduce_evaluation_labels(project, root, store, report),
+                forecastAudit=reproduce_evaluation_forecasts(project, root, store, report))
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None):

@@ -11,13 +11,15 @@ from etf_research.publication import create, read, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from audit_observation_repository import reproduce_evaluation_forecasts
 from observation_forecast_status import forecast_row, forecast_counts
+from pack_observation_evidence import export, merge_packs, restore_ledger
 import observation_status
 import seal_observation_decision as decision
 import seal_observation_forecasts as forecast
 import train_observation_models as trainer
 from observation_labels import label_window
-from test_train_observation_models import FIT_TIME, ORIGIN, fixture_cohort
+from test_train_observation_models import END, FIT_TIME, ORIGIN, START, fixture_cohort
 
 DAY=date(2026,11,2)
 
@@ -50,10 +52,23 @@ class SealObservationForecastsTests(unittest.TestCase):
             calendar=root/trainer.CALENDAR
             calendar.parent.mkdir(parents=True)
             shutil.copyfile(ROOT/trainer.CALENDAR,calendar)
-            with (patch.object(trainer,'now',return_value=FIT_TIME),patch.object(trainer,'CODE',()),
+            protocol = 'PROTOCOL_OBSERVATION_V1.md'
+            shutil.copyfile(ROOT/protocol, root/protocol)
+            create(root/'config/research_observation.json', {'observationEarliestDate': '2026-08-01'})
+            training_rows = {date.fromisoformat(row['entryDay']): row for row in fixture_cohort()['rows']}
+
+            def admission(root, store, entry, window, origin, cutoff, observed):
+                self.assertEqual(observed, FIT_TIME)
+                row = training_rows.get(entry)
+                return (row, None) if row else (None, {'reason': 'decision_missing'})
+
+            with (patch.object(trainer,'now',return_value=FIT_TIME),
+                  patch.object(trainer,'CODE',(protocol, trainer.CALENDAR)),
+                  patch.object(trainer,'admitted_row',side_effect=admission),
                   patch('etf_research.evidence_archive.datetime') as archive):
                 archive.now.return_value=FIT_TIME
-                trainer.archive_model(root,store,'a'*32,fixture_cohort())
+                cohort=trainer.build_cohort(root,store,ORIGIN,START,END,FIT_TIME)
+                trainer.archive_model(root,store,'a'*32,cohort)
 
             window=label_window(root,DAY)
             before=instant('2026-11-02T08:52:04+08:00')
@@ -76,7 +91,7 @@ class SealObservationForecastsTests(unittest.TestCase):
             self.assertEqual(verified['status'],'eligible_inputs')
 
             at=instant('2026-11-02T08:53:03+08:00')
-            with (patch.object(forecast,'now',return_value=at),patch.object(forecast,'CODE',()),
+            with (patch.object(forecast,'now',return_value=at),patch.object(forecast,'CODE',(protocol,)),
                   patch.object(trainer,'first_archive',return_value=ORIGIN),
                   patch.object(forecast,'with_manager_clock',side_effect=lambda trigger:source_clock(trigger,at,'08:53:00')),
                   patch('etf_research.evidence_archive.datetime') as archive,
@@ -92,7 +107,38 @@ class SealObservationForecastsTests(unittest.TestCase):
             self.assertEqual(forecast.reproduce_forecast(root,store,leaf),result)
             self.assertFalse((root/'reports/research-labels').exists())
 
-            create(root/'config/research_observation.json',{'observationEarliestDate':'2026-08-01'})
+            # Recover immutable receipts around both seal boundaries before replaying the citation.
+            base=Path(directory)
+            prior, tail, merged = (base/name for name in ('prior', 'tail', 'merged'))
+            before_model=FIT_TIME-timedelta(microseconds=1)
+            self.assertEqual(export(root,store,base/'before-model',before_model)['receipts'],{})
+            previous=at-timedelta(microseconds=1)
+            summary=export(root,store,prior,previous)
+            self.assertEqual(summary['receipts'],dict(models=1,decisions=1))
+            indexed=read(prior/'index.json')['receipts']
+            self.assertEqual(next(row['verifiedAt'] for row in indexed if row['kind']=='models'),FIT_TIME.isoformat())
+            summary=export(root,store,tail,at,after=previous)
+            self.assertEqual(summary['receipts'],dict(forecasts=1))
+            merge_packs([prior,tail],merged)
+            restored=base/'restored'
+            restore_ledger(merged,restored)
+            citation=dict(entryDay=str(DAY),fold=str(START),forecastSealedAt=result['forecastSealedAt'],
+                          forecastArchiveSha256=result['archiveSha256'],
+                          modelArchiveSha256=saved['model']['archiveSha256'])
+            report=dict(asOf=at.isoformat(),comparisons={'etf':{'coverage':[citation]},
+                                                       'combined':{'coverage':[dict(citation)]}})
+            with patch.object(trainer,'admitted_row',side_effect=admission):
+                proof=reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',report)
+                self.assertEqual((proof['reproducedForecasts'],proof['reproducedModels']), (1,1))
+                self.assertEqual(proof['models'][0]['admittedDays'],42)
+                self.assertEqual(proof['models'][0]['trainingDays']['etf'],42)
+                with self.assertRaisesRegex(ValueError,'after the evaluation cutoff'):
+                    replay_early=dict(report,asOf=previous.isoformat())
+                    reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',replay_early)
+                training_rows.pop(next(iter(training_rows)))
+                with self.assertRaisesRegex(ValueError,'cohort does not reproduce'):
+                    reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',report)
+
             (root/'reports/research-observation').mkdir(parents=True)
             observed=instant('2026-11-02T09:05:00+08:00')
             with (patch.object(observation_status,'FIRST_DECISION',DAY),

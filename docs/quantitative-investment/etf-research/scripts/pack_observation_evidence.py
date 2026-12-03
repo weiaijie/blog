@@ -52,9 +52,18 @@ def public_path(name):
     raise ValueError('Unexpected path in research archive: '+name)
 
 
+def receipt_ready(kind, receipt):
+    clock = {
+        'policy_review': 'sealedAt',
+        'models': 'modelSealedAt',
+        'forecasts': 'forecastSealedAt',
+    }.get(kind, 'archiveVerifiedAt')
+    return instant(receipt[clock])
+
+
 def bound_snapshot(store, name, receipt, cutoff):
     kind = receipt_kind(name)
-    ready = instant(receipt['sealedAt' if kind=='policy_review' else 'archiveVerifiedAt'])
+    ready = receipt_ready(kind, receipt)
     if ready > cutoff:
         raise ValueError('Receipt was published after the export cutoff')
     if kind == 'policy_review':
@@ -135,7 +144,7 @@ def export(root, store, pack, cutoff, after=None):
         kind=receipt_kind(name)
         source=safe_path(root,name)
         receipt=read(source)
-        ready=instant(receipt['sealedAt' if kind=='policy_review' else 'archiveVerifiedAt'])
+        ready=receipt_ready(kind, receipt)
         if ready>cutoff or (after is not None and ready<=after):
             continue
         if kind == 'observation' and receipt['forwardEligible'] and not registered:
@@ -180,7 +189,7 @@ def verify(pack):
         kind=receipt_kind(name)
         path=safe_path(pack,relative)
         receipt=read(path)
-        ready=instant(receipt['sealedAt' if kind=='policy_review' else 'archiveVerifiedAt'])
+        ready=receipt_ready(kind, receipt)
         if (relative in expected or kind!=row['kind'] or sha(path)!=row['sha256']
                 or ready!=instant(row['verifiedAt']) or (after is not None and ready<=after)):
             raise ValueError('Receipt index or time range differs from sealed evidence')
