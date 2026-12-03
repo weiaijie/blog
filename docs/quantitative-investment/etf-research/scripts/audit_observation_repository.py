@@ -448,6 +448,8 @@ def main():
     checks.add_argument('--label-batch', help='Recompute every label attempt in a verified export batch')
     checks.add_argument('--opening-audit', action='store_true',
                         help='Check archived opening receipts against admitted daily prices')
+    checks.add_argument('--baseline-audit', action='store_true',
+                        help='Independently recompute the frozen price and turnover decision inputs')
     checks.add_argument('--fund-flow-audit', action='store_true',
                         help='Reconcile sealed ETF shares, unit NAV and decision inputs')
     checks.add_argument('--margin-timing', action='store_true',
@@ -462,11 +464,11 @@ def main():
     args = parser.parse_args()
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
     wants_margin = args.margin_timing or args.margin_reconciliation
-    wants_restore = (args.decision_day is not None or args.label_batch is not None or args.opening_audit
+    wants_restore = (args.decision_day is not None or args.label_batch is not None or args.opening_audit or args.baseline_audit
                      or args.fund_flow_audit or wants_margin or wants_evaluation)
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
-    if args.as_of is not None and not (args.decision_day or args.opening_audit or args.fund_flow_audit
+    if args.as_of is not None and not (args.decision_day or args.opening_audit or args.baseline_audit or args.fund_flow_audit
                                        or wants_margin or wants_evaluation):
         parser.error('--as-of requires a decision or feature evidence query')
     if args.evaluation_archive is not None:
@@ -487,6 +489,10 @@ def main():
             from observation_opening_audit import audit_openings
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['openingAudit'] = audit_openings(ROOT, destination, observed)
+        if args.baseline_audit:
+            from observation_baseline_audit import audit_baseline
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['baselineAudit'] = audit_baseline(ROOT, destination, observed)
         if args.fund_flow_audit:
             from observation_fund_flow_audit import audit_fund_flows
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
