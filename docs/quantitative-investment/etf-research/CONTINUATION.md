@@ -1,5 +1,7 @@
 # 自主接续入口
 
+夜间发布验收已加入标签到期覆盖。12 月 4 日 22:20 批次发布前，核对 `windowCoverage.dueWithoutVerifiedAttempt` 和 `unresolved`，分别追查缺归档与已封存的缺证。使用真实标签时点与同次服务回执判定原因。[到期窗口验收](reports/2026-12-04-label-maturity-audit/README.md)
+
 已从封存原件复算沪市两融余额差额和 4 个盘前融资买入占比。12 月 1 日、2 日的余额差额集中在连续覆盖的证券，业务原因仍未知。12 月 3 日两融待 08:25 定时采集，五日标签待正式证据齐备后封存。[余额对账与复现](reports/2026-12-04-margin-balance-reconciliation/README.md)
 
 [两融披露口径与实际就绪时间](reports/2026-12-04-margin-disclosure-timing/README.md)已复算 4 个通过样本和 1 个待核验样本。晚间和次晨按实际收报时点登记，使用 `--margin-timing` 可复核盘前可用性。

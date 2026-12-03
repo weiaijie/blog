@@ -145,8 +145,49 @@ def verify_session_label(project, root, store, day, observed, decision):
     return dict(state, receipt=receipt, reproducedPayload=replay)
 
 
+def label_batch_coverage(root, store, cutoff, after, views):
+    from observation_decision_status import FIRST_DECISION, decision_row
+    from observation_label_status import label_counts, label_row
+    from observation_status import expected_days
+
+    through = cutoff.astimezone(TZ).date()
+    days, unknown = (expected_days(root, FIRST_DECISION, through, observed=cutoff)
+                     if through >= FIRST_DECISION else ([], None))
+    eligible = {}
+    for day in days:
+        view = views.get(day)
+        if view is None:
+            decision = decision_row(root, store, day, cutoff, planned=True)
+            if decision['status'] != 'eligible_inputs':
+                continue
+            view = label_row(root, store, day, cutoff, decision)
+        eligible[day] = view
+
+    unresolved, matured, no_attempt = [], [], []
+    for day, view in eligible.items():
+        if not view['notBefore']:
+            continue
+        floor = instant(view['notBefore'])
+        if floor > cutoff:
+            continue
+        entry = str(day)
+        if after is None or floor > after:
+            matured.append(entry)
+        if view['status'] == 'evidence_complete':
+            continue
+        latest = view['latest'] or {}
+        archive = latest.get('archiveSha256')
+        unresolved.append(dict(entryDay=entry, notBefore=view['notBefore'], status=view['status'],
+                               latestVerifiedArchiveSha256=archive))
+        if archive is None:
+            no_attempt.append(entry)
+    return dict(after=after.isoformat() if after else None, unknownEntryCalendarYear=unknown,
+                counts=label_counts(eligible.values(), cutoff), newlyMatured=matured,
+                dueWithoutVerifiedAttempt=no_attempt, unresolved=unresolved)
+
+
 def verify_label_batch(project, destination, catalog, batch_id):
-    """Replay every label receipt in a verified export, including unsuccessful attempts."""
+    """Replay exported attempts and audit label maturity at the batch cutoff."""
     from observation_decision_status import decision_row
     from observation_label_status import label_row
     from observation_labels import EVIDENCE_ERRORS, label_window
@@ -158,6 +199,7 @@ def verify_label_batch(project, destination, catalog, batch_id):
     pack = safe_path(project, batch['pack'])
     index = read(pack/'index.json')
     cutoff = instant(index['asOf'])
+    after = instant(index['after']) if index['after'] else None
     root, store = destination/'ledger', destination/'pack/archive'
     attempts, views = [], {}
     for row in index['receipts']:
@@ -196,6 +238,7 @@ def verify_label_batch(project, destination, catalog, batch_id):
     return dict(batchId=batch_id, exportCutoff=index['asOf'], packManifestSha256=sha(pack/'manifest.json'),
                 reproduced=len(attempts), complete=sum(a['status']=='evidence_complete' for a in attempts),
                 missing=sum(a['status']=='evidence_missing' for a in attempts), attempts=attempts,
+                windowCoverage=label_batch_coverage(root, store, cutoff, after, views),
                 visible=[dict(entryDay=str(day), status=view['status'], readyAt=view['readyAt'],
                               selectedArchiveSha256=view['latest']['archiveSha256'])
                          for day, view in sorted(views.items())])

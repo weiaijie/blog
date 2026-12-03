@@ -208,7 +208,14 @@ class ObservationRepositoryTests(unittest.TestCase):
             recovered=top/'recovered'
             pack=recovered/'pack'
             export(root, store, pack, complete_checked+seal_lag)
-            catalog={'batches':[dict(batchId=batch,pack='pack')]}
+            empty_batch='20261204T121500000000Z-cccccccc'
+            missing_batch='20261204T121501000000Z-dddddddd'
+            lower=instant('2026-12-03T22:20:00+08:00')
+            export(root, store, project/'empty', checked, after=lower)
+            export(root, store, project/'missing', checked+seal_lag, after=lower)
+            catalog={'batches':[dict(batchId=batch,pack='pack'),
+                                dict(batchId=empty_batch,pack='empty'),
+                                dict(batchId=missing_batch,pack='missing')]}
             copytree(pack,project/'pack')
             restored=recovered/'ledger'
             restore_ledger(pack,restored)
@@ -216,10 +223,26 @@ class ObservationRepositoryTests(unittest.TestCase):
                 self.assertEqual((entry,decision_folder), (day,restored/relative))
                 return missing if observed==checked else complete
 
-            with (patch('observation_decision_status.decision_row', return_value=decision),
+            def select(root, store, entry, observed, *, planned):
+                return decision if entry == day else {'status': 'missing'}
+
+            with (patch('observation_decision_status.decision_row', side_effect=select),
                   patch('observation_labels.assemble_label', side_effect=compute) as assemble):
+                empty=verify_label_batch(project,recovered,catalog,empty_batch)
+                self.assertEqual(empty['reproduced'], 0)
+                self.assertEqual(empty['windowCoverage']['newlyMatured'], [str(day)])
+                self.assertEqual(empty['windowCoverage']['dueWithoutVerifiedAttempt'], [str(day)])
+                self.assertEqual(empty['windowCoverage']['unresolved'][0]['status'], 'mature_unsealed')
+                assemble.assert_not_called()
+                incomplete=verify_label_batch(project,recovered,catalog,missing_batch)
+                self.assertEqual(incomplete['reproduced'], 1)
+                self.assertEqual(incomplete['windowCoverage']['dueWithoutVerifiedAttempt'], [])
+                self.assertEqual(incomplete['windowCoverage']['unresolved'][0]['status'], 'evidence_missing')
+                assemble.reset_mock()
                 proof=verify_label_batch(project,recovered,catalog,batch)
                 self.assertEqual((proof['reproduced'],proof['complete'],proof['missing']), (2,1,1))
+                self.assertEqual(proof['windowCoverage']['counts']['ready'], 1)
+                self.assertEqual(proof['windowCoverage']['unresolved'], [])
                 self.assertEqual(proof['attempts'][0]['gaps'], missing['gaps'])
                 visible=proof['visible'][0]
                 self.assertEqual(visible['selectedArchiveSha256'],proof['attempts'][1]['archiveSha256'])
