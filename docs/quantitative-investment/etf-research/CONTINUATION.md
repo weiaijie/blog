@@ -1,5 +1,7 @@
 # 自主接续入口
 
+政策因子的 4 份盘前封存已逐次对账。11 月 27 日晚间的 Ubuntu 服务日志和归档引用一致，旧环境触发时钟仍不符。12 月 7 日最早可覆盖完整窗口，先核对其前七次定时取证和审核，再判断可用性。[政策取证明细](reports/2026-12-04-policy-poll-provenance/README.md)
+
 已用 Backtrader 复现原 18 户并独立完成成交价范围敏感性。11 月 6 日的八笔和 12 月 1 日衍生的三笔均有逐日证据。后续可用 `compare_forward_fill_range.py --as-of` 按正式发布截止复核实际影响。[成交价敏感性](reports/2026-12-04-forward-fill-range-sensitivity/README.md)
 
 已从 GitHub 独立复算原 18 户 378 条账本和 24 笔模拟成交。11 月 6 日有 8 笔国债 ETF 模拟买入价高于当日最高，随账本复算保留。后续账户发布可用 `audit_forward_ledger.py --as-of` 继续按原时点核对。[十八户账本和成交复核](reports/2026-12-04-forward-accounting-audit/README.md)
