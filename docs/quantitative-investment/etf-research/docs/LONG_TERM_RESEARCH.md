@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+公开复算同时核对冻结实验实现和协议。评估所绑定的源码、配置与报告可从公开链恢复，结题结果列出各文件的归档和检出哈希。[评估源码与恢复验收](../reports/2026-12-04-evaluation-source-recovery/README.md)
+
 [证据盘容量连续监测](../reports/2026-12-03-storage-capacity-history/README.md)可从看板和 Agent 共同查看近七日的原始读数和相邻日期变化。
 
 [归档容量和实际双恢复](../reports/2026-12-03-storage-and-restore-preflight/README.md)已完成，保留同一磁盘的连续观测及目标目录容量预检入口。

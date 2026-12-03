@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
-from etf_research.publication import create, read, sha
+from audit_observation_repository import EXPERIMENT, PROTOCOL
+from etf_research.publication import create, encoded, read, sha
 
 ORIGIN = dict(date='2025-10-09',archiveVerifiedAt='2025-10-09T19:40:03+08:00')
 STAMP = '2026-10-10T20:45:00+08:00'
@@ -49,7 +50,7 @@ class StudyCloseoutTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root=Path(directory)
             packet=root/RECEIPT['path']/'records/evaluation.json'
-            create(packet,dict(codeSha256={'PROTOCOL_OBSERVATION_V1.md':sha(ROOT/'PROTOCOL_OBSERVATION_V1.md')}))
+            create(packet,dict(codeSha256={name:sha(ROOT/name) for name in (PROTOCOL,EXPERIMENT)}))
             with (
                 patch.object(closeout,'first_archive',return_value=ORIGIN),
                 patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))) as locate,
@@ -65,6 +66,10 @@ class StudyCloseoutTests(unittest.TestCase):
                 self.assertEqual(replay.call_args.args[2].isoformat(),STAMP)
                 replay.return_value=dict(sample,finalOn='2026-10-10')
                 with self.assertRaisesRegex(ValueError,'does not reproduce'):
+                    closeout.from_evidence(ROOT,root,root,PUBLIC)
+                replay.return_value=sample
+                packet.write_bytes(encoded(dict(codeSha256={PROTOCOL:sha(ROOT/PROTOCOL),EXPERIMENT:'0'*64})))
+                with self.assertRaisesRegex(ValueError,'Frozen experiment implementation differs'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
                 packet.write_text('{"codeSha256":{"PROTOCOL_OBSERVATION_V1.md":"different"}}',encoding='utf-8')
                 with self.assertRaisesRegex(ValueError,'protocol differs'):
@@ -89,7 +94,7 @@ class StudyCloseoutTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             packet = root/RECEIPT['path']/'records/evaluation.json'
-            create(packet,dict(codeSha256={'PROTOCOL_OBSERVATION_V1.md':sha(ROOT/'PROTOCOL_OBSERVATION_V1.md')}))
+            create(packet,dict(codeSha256={name:sha(ROOT/name) for name in (PROTOCOL,EXPERIMENT)}))
             with (
                 patch.object(closeout,'first_archive',return_value=ORIGIN),
                 patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))),

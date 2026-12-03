@@ -6,7 +6,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
-from etf_research.evidence_archive import safe_path
+from etf_research.evidence_archive import restore, safe_path
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
@@ -15,6 +15,7 @@ from run_observation_export import BATCH, chain, verify_batch, verify_export_lin
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = 'reports/research-observation-publication/catalog.json'
 PROTOCOL = 'PROTOCOL_OBSERVATION_V1.md'
+EXPERIMENT = 'src/etf_research/observation_experiment.py'
 
 
 def verified_cutoff(published, requested):
@@ -358,20 +359,31 @@ def reproduce_evaluation(project, root, store, receipt, report):
 
     folder = safe_path(root, receipt['path'])
     binding = read(safe_path(folder, 'records/evaluation.json'))
-    protocol_hash = sha(project/PROTOCOL)
-    if binding['codeSha256'][PROTOCOL] != protocol_hash:
+    source_hashes = binding['codeSha256']
+    sources = []
+    for name, archived in sorted(source_hashes.items()):
+        path = safe_path(project, name)
+        current = sha(path) if path.is_file() else None
+        sources.append(dict(path=name, archivedSha256=archived, checkoutSha256=current,
+                            matchesCheckout=archived == current))
+    matching = {row['path'] for row in sources if row['matchesCheckout']}
+    if PROTOCOL not in matching:
         raise ValueError('Research protocol differs from the sealed evaluation')
+    if EXPERIMENT not in matching:
+        raise ValueError('Frozen experiment implementation differs from the sealed evaluation')
     replay = evaluate(root, store, instant(report['asOf']))
     if 'midtermReview' in report:
         replay['midtermReview'] = midterm_review(root, store, replay)
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
-    return dict(protocolSha256=protocol_hash,
+    return dict(protocolSha256=source_hashes[PROTOCOL],
+                evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
+                                           changedOrMissingFiles=len(sources)-len(matching)),
                 labelAudit=reproduce_evaluation_labels(project, root, store, report),
                 forecastAudit=reproduce_evaluation_forecasts(project, root, store, report))
 
 
-def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None):
+def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):
     from observation_evaluation_status import latest_evaluation
 
     observed = verified_cutoff(instant(through), as_of)
@@ -383,6 +395,8 @@ def verify_published_evaluation(project, destination, through, *, as_of=None, ar
     if selected is None:
         return dict(result, status='awaiting_evaluation', receipt=None, report=None)
     receipt, report = selected
+    if restore_to is not None:
+        result['evaluationRestore'] = restore(store, receipt['archiveSha256'], restore_to)
     replay = reproduce_evaluation(project, root, store, receipt, report)
     return dict(result, status='reproduced', receipt=receipt, report=report, **replay)
 
@@ -463,10 +477,14 @@ def main():
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
+    parser.add_argument('--restore-evaluation-to', type=Path,
+                        help='Restore the selected sealed evaluation and its bound sources into a new directory')
     parser.add_argument('--as-of', type=instant,
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
+    if args.restore_evaluation_to is not None and not wants_evaluation:
+        parser.error('--restore-evaluation-to requires an evaluation query')
     wants_margin = args.margin_timing or args.margin_reconciliation
     wants_restore = (args.decision_day is not None or args.label_batch is not None or args.opening_audit
                      or args.baseline_audit or args.sample_ledger or args.policy_input_audit is not None
@@ -519,7 +537,8 @@ def main():
             result['marginReconciliation'] = margin_reconciliation(destination, observed)
         if wants_evaluation:
             result['evaluationEvidence'] = verify_published_evaluation(
-                ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive)
+                ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive,
+                restore_to=args.restore_evaluation_to)
         return result
 
     try:

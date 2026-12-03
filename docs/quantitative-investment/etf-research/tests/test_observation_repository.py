@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from audit_observation_repository import (
-    CATALOG, audit, margin_timing, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
+    CATALOG, EXPERIMENT, PROTOCOL, audit, margin_timing, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
 )
 from observation_margin_reconciliation import decompose
 from etf_research.policy_events import instant
@@ -113,9 +113,38 @@ class ObservationRepositoryTests(unittest.TestCase):
                                                 as_of=ready-timedelta(microseconds=1), archive=archive)
             self.assertEqual(before['status'], 'awaiting_evaluation')
             self.assertIsNone(before['report'])
-            at_ready = verify_published_evaluation(ROOT, recovery, through, as_of=ready, archive=archive)
+            original = Path(temp)/'evaluation'
+            at_ready = verify_published_evaluation(ROOT, recovery, through, as_of=ready, archive=archive,
+                                                    restore_to=original)
             self.assertEqual(at_ready['report'], latest['report'])
             self.assertEqual(at_ready['receipt'], receipt)
+            packet = read(original/receipt['path']/'records/evaluation.json')
+            self.assertEqual(packet['report'], latest['report'])
+            source_audit = at_ready['evaluationSourceAudit']
+            self.assertEqual({row['path']:row['archivedSha256'] for row in source_audit['files']},packet['codeSha256'])
+            for row in source_audit['files']:
+                name = row['path']
+                self.assertEqual(sha(original/name),row['archivedSha256'])
+                current = sha(ROOT/name) if (ROOT/name).is_file() else None
+                self.assertEqual(row['checkoutSha256'],current)
+                self.assertEqual(row['matchesCheckout'],current==row['archivedSha256'])
+            matching = {row['path'] for row in source_audit['files'] if row['matchesCheckout']}
+            self.assertTrue({PROTOCOL,EXPERIMENT}.issubset(matching))
+            self.assertEqual(source_audit['changedOrMissingFiles'],len(packet['codeSha256'])-len(matching))
+            self.assertFalse(at_ready['evaluationRestore']['activates_services'])
+            with self.assertRaisesRegex(ValueError,'destination must not exist'):
+                verify_published_evaluation(ROOT, recovery, through, as_of=ready, archive=archive,
+                                            restore_to=original)
+
+            drift = Path(temp)/'checkout-with-different-experiment'
+            (drift/EXPERIMENT).parent.mkdir(parents=True)
+            (drift/EXPERIMENT).write_text('# changed',encoding='utf-8')
+            (drift/PROTOCOL).write_bytes((ROOT/PROTOCOL).read_bytes())
+            exact = Path(temp)/'exact-evidence-after-replay-failure'
+            with self.assertRaisesRegex(ValueError,'Frozen experiment implementation differs'):
+                verify_published_evaluation(drift, recovery, through, as_of=ready, archive=archive,
+                                            restore_to=exact)
+            self.assertEqual(sha(exact/EXPERIMENT),sha(original/EXPERIMENT))
 
     def test_label_replay_uses_original_evidence_cutoff_after_verified_publication(self):
         from observation_labels import label_window
