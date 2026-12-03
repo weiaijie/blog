@@ -3,7 +3,7 @@ import gzip, hashlib, os, shutil, subprocess, sys, tempfile, unittest
 from unittest.mock import patch
 from etf_research.evidence_archive import (
     capture, verify, restore, restore_preflight, compare, mirror_snapshot, mirror_preflight,
-    object_path, safe_path, inventory,
+    object_path, safe_path, inventory, snapshot_delta,
 )
 from etf_research.publication import create, read, encoded
 
@@ -18,6 +18,31 @@ class ArchiveTests(unittest.TestCase):
         first=self.snapshot();second=capture(self.root,self.store,['evidence.json']);self.assertEqual(second['new_objects'],0)
         result=restore(self.store,first,self.base/'recovered');self.assertEqual(result['verified_files'],1)
         self.assertEqual((self.base/'recovered/evidence.json').read_bytes(),(self.root/'evidence.json').read_bytes())
+    def test_snapshot_delta_counts_reused_bytes_once_and_preserves_old_objects(self):
+        old_file = self.root/'evidence.json'
+        old_body = old_file.read_bytes()
+        baseline = self.snapshot()
+        duplicate = self.root/'reports/daily/older.body'
+        duplicate.parent.mkdir(parents=True)
+        duplicate.write_bytes(old_body)
+        added = duplicate.with_name('newer.body')
+        added.write_bytes(b'next')
+        old_file.write_bytes(b'next')
+        current = capture(self.root,self.store,['evidence.json','reports/daily/older.body',
+                                               'reports/daily/newer.body'],compress_manifest=True)['snapshot']
+        result = snapshot_delta(self.store,baseline,current)
+        self.assertEqual((result['added_paths'],result['changed_existing_paths'],result['removed_paths']), (2,1,0))
+        self.assertEqual(result['changed_path_logical_bytes'],len(old_body)+8)
+        self.assertEqual((result['newly_referenced_objects'],result['newly_referenced_object_bytes']),(1,4))
+        self.assertEqual(result['no_longer_referenced_objects'],0)
+        self.assertEqual(result['changed_paths_by_scope']['reports/daily'],dict(paths=2,logical_bytes=len(old_body)+4))
+        latest = capture(self.root,self.store,['evidence.json'])['snapshot']
+        old = snapshot_delta(self.store,baseline,latest)
+        self.assertEqual(old['no_longer_referenced_object_bytes'],len(old_body))
+        self.assertEqual(verify(self.store,baseline)['files']['evidence.json']['bytes'],len(old_body))
+        with self.assertRaisesRegex(ValueError,'Baseline archive is newer'):
+            snapshot_delta(self.store,latest,baseline)
+
     def test_restore_preflight_counts_output_files_and_missing_directories(self):
         payload = (self.root/'evidence.json').read_bytes()
         duplicate = self.root/'nested/duplicate.json'

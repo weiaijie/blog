@@ -145,6 +145,41 @@ def verify(store, identity):
         if obj.stat().st_size != e['bytes'] or sha(obj) != e['sha256']: raise ValueError('Archive content mismatch: ' + name)
     return snapshot
 
+def snapshot_delta(store, baseline, identity):
+    before, after = verify(store, baseline), verify(store, identity)
+    if datetime.fromisoformat(before['created_at_utc']) > datetime.fromisoformat(after['created_at_utc']):
+        raise ValueError('Baseline archive is newer than the compared snapshot')
+    old, new = before['files'], after['files']
+    changed = [name for name in new if new[name] != old.get(name)]
+    added_paths = sum(name not in old for name in changed)
+    previous_objects = {row['sha256']:row['bytes'] for row in old.values()}
+    current_objects = {row['sha256']:row['bytes'] for row in new.values()}
+    newly_referenced = current_objects.keys() - previous_objects.keys()
+    no_longer_referenced = previous_objects.keys() - current_objects.keys()
+    object_blocks = [getattr(object_path(store,digest).stat(),'st_blocks',None) for digest in newly_referenced]
+    manifest, manifest_bytes, _ = read_archive_manifest(store, identity)
+    manifest_blocks = getattr(manifest.stat(),'st_blocks',None)
+    scopes = {}
+    for name in changed:
+        parts = PurePosixPath(name).parts
+        scope = '/'.join(parts[:2]) if parts[0] in ('data','reports') else parts[0]
+        item = scopes.setdefault(scope,dict(paths=0,logical_bytes=0))
+        item['paths'] += 1
+        item['logical_bytes'] += new[name]['bytes']
+    return dict(baseline=baseline,snapshot=identity,baseline_at=before['created_at_utc'],
+                archived_at=after['created_at_utc'],baseline_files=len(old),snapshot_files=len(new),
+                added_paths=added_paths,changed_existing_paths=len(changed)-added_paths,
+                removed_paths=len(old.keys()-new.keys()),changed_path_logical_bytes=sum(new[name]['bytes'] for name in changed),
+                newly_referenced_objects=len(newly_referenced),
+                newly_referenced_object_bytes=sum(current_objects[digest] for digest in newly_referenced),
+                newly_referenced_object_allocated_bytes=(sum(object_blocks)*512 if None not in object_blocks else None),
+                no_longer_referenced_objects=len(no_longer_referenced),
+                no_longer_referenced_object_bytes=sum(previous_objects[digest] for digest in no_longer_referenced),
+                snapshot_manifest_bytes=len(manifest_bytes),
+                snapshot_manifest_allocated_bytes=manifest_blocks*512 if manifest_blocks is not None else None,
+                changed_paths_by_scope=dict(sorted(scopes.items())))
+
+
 def mirror_destination(store, destination):
     store, destination = Path(store).resolve(), Path(destination)
     if destination.is_symlink():

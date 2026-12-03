@@ -1,5 +1,7 @@
 # 自主接续入口
 
+双盘已逐文件复核两份正式归档的存储增量。12 月 4 日 07:14 复查上交所两融仍缺 12 月 3 日记录，保留原响应。[双盘增量及复查](reports/2026-12-04-archive-object-growth/README.md)
+
 五日标签可核验正式补发中的较早收盘，逐日比对三源并保留补发实际时点。旧回执沿用原版取证。[补发收盘证据](reports/2026-12-04-label-catchup-close-evidence/README.md)
 
 原 18 户周年复盘已能从首份覆盖到期估值日的合并补发账本中截取指标，保留实际发布出处。[周年估值与补发核验](reports/2026-12-04-forward-milestone-catchup/README.md)
