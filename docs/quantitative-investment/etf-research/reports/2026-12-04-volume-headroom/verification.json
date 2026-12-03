@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-03T22:18:23.767965+00:00",
+  "baseline": {
+    "checkedAt": "2026-12-03T23:30:00.669628+08:00",
+    "manifestSha256": "5a38c7a02c4568283651a3d84abba53fe3aedbec672f5fe045107486644d99f2",
+    "roles": [
+      "project",
+      "observation",
+      "observation-archive",
+      "export-spool",
+      "full-archive"
+    ],
+    "usedBytes": 231336689664,
+    "availableBytes": 13641723904,
+    "availableInodes": 8684291,
+    "state": "measured"
+  },
+  "currentVolumes": {
+    "primary": {
+      "available_bytes": 10434056192,
+      "available_inodes": 8188247,
+      "block_bytes": 4096
+    },
+    "second": {
+      "available_bytes": 27425976320,
+      "available_inodes": 6023793,
+      "block_bytes": 4096
+    }
+  },
+  "primaryChangeBytes": -3207667712,
+  "formalDirectories": {
+    "previous": {
+      "accountRuntime": 1190350848,
+      "independentRuntime": 87453696,
+      "independentArchive": 17661952,
+      "independentExports": 38776832,
+      "projectArchive": 870367232
+    },
+    "current": {
+      "independentRuntime": 87461888,
+      "independentExports": 38776832,
+      "independentArchive": 17661952,
+      "projectArchive": 883572736,
+      "accountRuntime": 1199824896
+    },
+    "changeBytes": 22687744
+  },
+  "archiveAdditions": [
+    {
+      "journalAt": "2026-12-03T19:55:30.138882+00:00",
+      "snapshot": "9cf9b4f845c03ae4d9baa3af4e9386d3c576b9fac28e8d74d5e692eb9bc15d32",
+      "files": 21204,
+      "newObjectBytes": 1432656,
+      "mirrorStatus": "verified"
+    },
+    {
+      "journalAt": "2026-12-03T20:47:19.260969+00:00",
+      "snapshot": "4384786efd8db10c7e01f07b96ce6b51ea7367f9dbaff6af5c98b036f6303b22",
+      "files": 21221,
+      "newObjectBytes": 1121353,
+      "mirrorStatus": "verified"
+    },
+    {
+      "journalAt": "2026-12-03T22:03:39.052157+00:00",
+      "snapshot": "ace9b5f6c5be36087f577da0a90ed78c656dbf4725cd0fa1ecfabe2b64b18d86",
+      "files": 21243,
+      "newObjectBytes": 2569902,
+      "mirrorStatus": "verified"
+    },
+    {
+      "journalAt": "2026-12-03T22:06:17.232161+00:00",
+      "snapshot": "0b52419dd5edd5619d93dc3261005e40a14510bee904f3527dd6249649a2b10a",
+      "files": 21250,
+      "newObjectBytes": 9659,
+      "mirrorStatus": "verified"
+    }
+  ],
+  "newArchiveObjectBytes": 5133570,
+  "validationCleanup": {
+    "checkedAt": "2026-12-03T22:16:57.287076+00:00",
+    "before": {
+      "availableBytes": 9986363392,
+      "availableInodes": 8173140
+    },
+    "after": {
+      "availableBytes": 10434064384,
+      "availableInodes": 8188249
+    },
+    "copies": [
+      {
+        "role": "candidate-restored",
+        "byteMatched": true,
+        "allocatedBytes": 146460672
+      },
+      {
+        "role": "recovered",
+        "byteMatched": true,
+        "allocatedBytes": 100413440
+      },
+      {
+        "role": "candidate-recovery",
+        "byteMatched": true,
+        "allocatedBytes": 100413440
+      },
+      {
+        "role": "nov30-heartbeat-restore",
+        "byteMatched": true,
+        "allocatedBytes": 100413440
+      }
+    ],
+    "checkedVolumeChangeBytes": 447700992
+  },
+  "recoveryPreflight": {
+    "currentMirror": {
+      "snapshot": "0b52419dd5edd5619d93dc3261005e40a14510bee904f3527dd6249649a2b10a",
+      "archived_at": "2026-12-03T22:05:51.162947+00:00",
+      "verified_files": 21250,
+      "mirror_sealed": true,
+      "different_filesystem": true,
+      "missing_objects": 0,
+      "reused_objects": 11597,
+      "missing_content_bytes": 0,
+      "required_bytes": 0,
+      "required_inodes": 0,
+      "reserved_free_bytes": 0,
+      "fits_reported_bytes": true,
+      "fits_reported_inodes": true,
+      "available_bytes": 27425984512,
+      "available_inodes": 6023793,
+      "block_bytes": 4096,
+      "writes_performed": 0,
+      "activates_services": false
+    },
+    "fullFromSecondToMain": {
+      "snapshot": "0b52419dd5edd5619d93dc3261005e40a14510bee904f3527dd6249649a2b10a",
+      "archived_at": "2026-12-03T22:05:51.162947+00:00",
+      "verified_files": 21250,
+      "logical_bytes": 1033177885,
+      "estimated_file_bytes": 1090678784,
+      "required_inodes": 26089,
+      "fits_reported_bytes": true,
+      "fits_reported_inodes": true,
+      "available_bytes": 10434056192,
+      "available_inodes": 8188247,
+      "block_bytes": 4096,
+      "writes_performed": 0,
+      "activates_services": false
+    },
+    "fullFromSecondToSecond": {
+      "snapshot": "0b52419dd5edd5619d93dc3261005e40a14510bee904f3527dd6249649a2b10a",
+      "archived_at": "2026-12-03T22:05:51.162947+00:00",
+      "verified_files": 21250,
+      "logical_bytes": 1033177885,
+      "estimated_file_bytes": 1090678784,
+      "required_inodes": 26089,
+      "fits_reported_bytes": true,
+      "fits_reported_inodes": true,
+      "available_bytes": 27425976320,
+      "available_inodes": 6023793,
+      "block_bytes": 4096,
+      "writes_performed": 0,
+      "activates_services": false
+    },
+    "independentFromSecondToMain": {
+      "snapshot": "d039165111c17dd02b07f5f0318bcc9b2c91c45447874720b20d9f6b683b3f5a",
+      "archived_at": "2026-12-03T21:55:44.447176+00:00",
+      "verified_files": 2288,
+      "logical_bytes": 52925832,
+      "estimated_file_bytes": 58441728,
+      "required_inodes": 3749,
+      "fits_reported_bytes": true,
+      "fits_reported_inodes": true,
+      "available_bytes": 10434056192,
+      "available_inodes": 8188247,
+      "block_bytes": 4096,
+      "writes_performed": 0,
+      "activates_services": false
+    }
+  }
+}
