@@ -2,10 +2,10 @@
 from datetime import date
 
 from observation_labels import EVIDENCE_ERRORS, label_window
-from seal_observation_forecasts import LOG, compare_model, verify_forecast
+from seal_observation_forecasts import LOG, forecast_comparisons, verify_forecast
 from train_observation_models import describe_fold, status as trained_status, verify_model
 from etf_research.observation_decision_receipt import DECISIONS, deadline
-from etf_research.observation_experiment import VARIANTS, feature_vector
+from etf_research.observation_experiment import VARIANTS
 from etf_research.policy_events import instant
 from etf_research.publication import inside, read
 
@@ -88,11 +88,10 @@ def forecast_row(root,store,day,observed,origin,decision,*,details=False,models=
                 for variant,prediction in packet['comparisons'].items():
                     if prediction['status']!='predicted':
                         continue
-                    trained=fit['comparisons'][variant]
-                    values=feature_vector(cells,VARIANTS[variant],window,sealed=instant(bound['sealedAt']))
-                    if (values is None or prediction['modelSha256']!=trained['modelSha256'] or
-                            compare_model(trained,variant,values)!={name:prediction[name] for name in ('baseline','expanded')}):
-                        raise ValueError('Forecast scores do not reproduce')
+                    trained = {variant: fit['comparisons'][variant]}
+                    expected = forecast_comparisons(trained,cells,window,instant(bound['sealedAt']),{})[variant]
+                    if prediction != expected:
+                        raise ValueError('Forecast scores or policy event IDs do not reproduce')
                     record['sealedVariants'].append(variant)
                 if not record['sealedVariants']:
                     raise ValueError('No verified comparisons in the sealed forecast')

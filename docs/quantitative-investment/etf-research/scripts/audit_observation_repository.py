@@ -338,8 +338,8 @@ def reproduce_evaluation_forecasts(project, root, store, report):
     from observation_labels import EVIDENCE_ERRORS
     from seal_observation_forecasts import LOG, reproduce_forecast
 
-    references = {}
-    for group in report['comparisons'].values():
+    references, variants_by_day = {}, {}
+    for variant, group in report['comparisons'].items():
         for row in group['coverage']:
             if 'forecastArchiveSha256' not in row:
                 continue
@@ -348,6 +348,10 @@ def reproduce_evaluation_forecasts(project, root, store, report):
                          row['modelArchiveSha256'], row['fold'])
             if references.setdefault(day, candidate) != candidate:
                 raise ValueError(f'Conflicting evaluation forecast references for {day}')
+            variants = variants_by_day.setdefault(day,{})
+            if variant in variants:
+                raise ValueError(f'Duplicate {variant} forecast citation for {day}')
+            variants[variant] = row['eventIds']
 
     cutoff = instant(report['asOf'])
     protocol_hash = sha(project/PROTOCOL) if references else None
@@ -374,11 +378,17 @@ def reproduce_evaluation_forecasts(project, root, store, report):
                     or receipt['forecastSealedAt'] != sealed_at or packet['fold']['start'] != fold
                     or model['archiveSha256'] != model_archive):
                 raise ValueError('Restored forecast differs from its citation')
+            variants = variants_by_day[day]
+            for variant, events in variants.items():
+                prediction = packet['comparisons'].get(variant,{})
+                if prediction.get('status') != 'predicted' or prediction['eventIds'] != events:
+                    raise ValueError(f'{variant} prediction or event IDs differ from the evaluation citation')
             if model_archive not in models:
                 models[model_archive] = reproduce_model_cohort(
                     project, root, store, model, instant(packet['computedAt']))
             predictions.append(dict(entryDay=str(day), archiveSha256=archive,
-                                    sealedAt=sealed_at, modelArchiveSha256=model_archive))
+                                    sealedAt=sealed_at, modelArchiveSha256=model_archive,
+                                    citedVariants=variants))
         except EVIDENCE_ERRORS as error:
             raise ValueError(f'Evaluation forecast could not be reproduced for {day} ({archive}): {error}') from error
     return dict(reproducedForecasts=len(predictions), reproducedModels=len(models),

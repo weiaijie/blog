@@ -55,7 +55,9 @@ class SealObservationForecastsTests(unittest.TestCase):
             protocol = 'PROTOCOL_OBSERVATION_V1.md'
             shutil.copyfile(ROOT/protocol, root/protocol)
             create(root/'config/research_observation.json', {'observationEarliestDate': '2026-08-01'})
-            training_rows = {date.fromisoformat(row['entryDay']): row for row in fixture_cohort()['rows']}
+            fixture = fixture_cohort()['rows']
+            fixture[39]['vectors']['margin'] = fixture[39]['vectors']['baseline']+[0.054]
+            training_rows = {date.fromisoformat(row['entryDay']): row for row in fixture}
 
             def admission(root, store, entry, window, origin, cutoff, observed):
                 self.assertEqual(observed, FIT_TIME)
@@ -124,14 +126,23 @@ class SealObservationForecastsTests(unittest.TestCase):
             restore_ledger(merged,restored)
             citation=dict(entryDay=str(DAY),fold=str(START),forecastSealedAt=result['forecastSealedAt'],
                           forecastArchiveSha256=result['archiveSha256'],
-                          modelArchiveSha256=saved['model']['archiveSha256'])
-            report=dict(asOf=at.isoformat(),comparisons={'etf':{'coverage':[citation]},
-                                                       'combined':{'coverage':[dict(citation)]}})
+                          modelArchiveSha256=saved['model']['archiveSha256'],eventIds=[])
+            report=dict(asOf=at.isoformat(),comparisons={
+                variant:{'coverage':[dict(citation)]} for variant in ('etf','margin')})
             with patch.object(trainer,'admitted_row',side_effect=admission):
                 proof=reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',report)
                 self.assertEqual((proof['reproducedForecasts'],proof['reproducedModels']), (1,1))
                 self.assertEqual(proof['models'][0]['admittedDays'],42)
                 self.assertEqual(proof['models'][0]['trainingDays']['etf'],42)
+                self.assertEqual(proof['forecasts'][0]['citedVariants'],{'etf':[],'margin':[]})
+                for variant in ('policy','combined'):
+                    with self.subTest(variant=variant):
+                        wrong_group = dict(report,comparisons={variant:{'coverage':[citation]}})
+                        with self.assertRaisesRegex(ValueError,f'{variant} prediction or event IDs differ'):
+                            reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',wrong_group)
+                wrong_event = dict(report,comparisons={'etf':{'coverage':[dict(citation,eventIds=['event-0'])]}})
+                with self.assertRaisesRegex(ValueError,'etf prediction or event IDs differ'):
+                    reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',wrong_event)
                 with self.assertRaisesRegex(ValueError,'after the evaluation cutoff'):
                     replay_early=dict(report,asOf=previous.isoformat())
                     reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',replay_early)
@@ -147,10 +158,15 @@ class SealObservationForecastsTests(unittest.TestCase):
                 overview=observation_status.report(root,store,observed=observed)
                 detail=observation_status.report(root,store,day=str(DAY),observed=observed)['session']
                 self.assertEqual(overview['forecastCounts']['due'],1)
-                self.assertEqual(overview['forecastCounts']['sealedPairs'],dict(policy=0,etf=1,margin=0,combined=0))
+                self.assertEqual(overview['forecastCounts']['sealedPairs'],dict(policy=0,etf=1,margin=1,combined=0))
                 self.assertEqual(detail['modelProgress']['comparisons']['etf']['trainingDays'],42)
                 self.assertEqual(detail['forecast']['readyAt'],at.isoformat())
                 self.assertEqual(detail['forecast']['attempts'][0]['comparisons']['etf'],saved['comparisons']['etf'])
+                wrong_prediction = dict(saved['comparisons']['etf'],eventIds=['event-0'])
+                wrong_packet = dict(saved,comparisons=dict(saved['comparisons'],etf=wrong_prediction))
+                with patch('observation_forecast_status.verify_forecast',return_value=(result,wrong_packet)):
+                    rejected = observation_status.report(root,store,day=str(DAY),observed=observed)
+                    self.assertEqual(rejected['session']['forecast']['status'],'unverified')
                 model=root/saved['model']['path']/'records/training.json'
                 model.write_bytes(b'{}')
                 damaged=observation_status.report(root,store,observed=observed)
