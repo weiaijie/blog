@@ -53,7 +53,7 @@ class StudyCloseoutTests(unittest.TestCase):
             with (
                 patch.object(closeout,'first_archive',return_value=ORIGIN),
                 patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))) as locate,
-                patch.object(closeout,'evaluate',return_value=sample) as replay,
+                patch('observation_out_of_sample.evaluate',return_value=sample) as replay,
                 patch.object(closeout,'publication_report',return_value=None),
             ):
                 result=closeout.from_evidence(ROOT,root,root,PUBLIC,archive=RECEIPT['archiveSha256'])

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[观察期评估公开复算](reports/2026-11-30-public-evaluation-replay/README.md)已验证。可按回执或时点恢复，并用评估原始时点重算四组覆盖。
+
 [11 月 30 日 19:40 独立研究定时归档](reports/2026-11-30-1940-independent-observation/README.md)已完成真实定时核验、部分归档恢复和接口时点复查，三项来源缺口继续保留。
 
 [跨年日历与五日窗口](reports/2026-11-30-calendar-cross-year-gates/README.md)已复查 2027 年官方公告入口，量化 12 月末四个跨年窗口及月末封存的日历缺口。

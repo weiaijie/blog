@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[公开评估按时点复算](reports/2026-11-30-public-evaluation-replay/README.md)已用 11 月 29 日真实晚间批次核验。接续可直接复算夜间发布中的观察期评估。
+
 [11 月 30 日 19:40 独立研究定时归档](reports/2026-11-30-1940-independent-observation/README.md)已完成真实定时核验、部分归档恢复和接口时点复查，三项来源缺口继续保留。
 
 [跨年日历与五日窗口](reports/2026-11-30-calendar-cross-year-gates/README.md)已复查 2027 年官方公告入口，量化 12 月末四个跨年窗口及月末封存的日历缺口。

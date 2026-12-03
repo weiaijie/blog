@@ -4,14 +4,14 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from audit_observation_repository import CATALOG, audit
+from audit_observation_repository import CATALOG, audit, reproduce_evaluation
 from forward_milestones import publication_report
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
-from observation_out_of_sample import VARIANT_NAMES, evaluate, midterm_review
+from observation_out_of_sample import VARIANT_NAMES
 from run_research_observation import first_archive
 from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST
 from etf_research.policy_events import instant
-from etf_research.publication import create, inside, read, sha
+from etf_research.publication import create, read
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = dict(policy='量价＋政策',etf='量价＋份额净值',margin='量价＋两融',combined='量价＋全部')
@@ -49,17 +49,8 @@ def from_evidence(project, root, store, published, *, archive=None):
     if any(group['score']['status'] not in OUTCOMES for group in report['comparisons'].values()):
         raise ValueError('Closeout evaluation is missing a registered outcome')
 
-    binding = read(inside(root,receipt['path'])/'records/evaluation.json')
-    protocol_hash = sha(project/'PROTOCOL_OBSERVATION_V1.md')
-    if binding['codeSha256']['PROTOCOL_OBSERVATION_V1.md'] != protocol_hash:
-        raise ValueError('Research protocol differs from the sealed evaluation')
-    observed = instant(report['asOf'])
-    replay = evaluate(root,store,observed)
-    if 'midtermReview' in report:
-        replay['midtermReview'] = midterm_review(root,store,replay)
-    if replay != report:
-        raise ValueError('The published evaluation does not reproduce at its original cutoff')
-    forward = publication_report(project,observed)
+    protocol_hash = reproduce_evaluation(project, root, store, receipt, report)
+    forward = publication_report(project, instant(report['asOf']))
     return dict(result,status='ready',evaluationReceipt=receipt,evaluation=report,
                 protocolSha256=protocol_hash,forward=forward)
 

@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from audit_observation_repository import CATALOG, audit, verify_session
+from audit_observation_repository import CATALOG, audit, verify_published_evaluation, verify_session
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 from run_observation_export import TIMER, seal_export
@@ -72,6 +72,26 @@ class ObservationRepositoryTests(unittest.TestCase):
             future = verify_session(ROOT,recovery,date(2026,11,30),at_cutoff['publishedThrough'])
             self.assertEqual(future['status'],'after_publication_cutoff')
             self.assertIsNone(future['opening'])
+
+    def test_public_evaluation_is_reproduced_only_when_its_archive_is_visible(self):
+        catalog = first_published_batch()
+        with TemporaryDirectory() as temp:
+            recovery = Path(temp)/'recovery'
+            published = audit(ROOT, catalog, destination=recovery)
+            through = published['publishedThrough']
+            latest = verify_published_evaluation(ROOT, recovery, through)
+            self.assertEqual(latest['status'], 'reproduced')
+            self.assertEqual(latest['report']['status'], 'observation_origin_pending')
+            receipt = latest['receipt']
+            ready = instant(receipt['archiveVerifiedAt'])
+            archive = receipt['archiveSha256']
+            before = verify_published_evaluation(ROOT, recovery, through,
+                                                as_of=ready-timedelta(microseconds=1), archive=archive)
+            self.assertEqual(before['status'], 'awaiting_evaluation')
+            self.assertIsNone(before['report'])
+            at_ready = verify_published_evaluation(ROOT, recovery, through, as_of=ready, archive=archive)
+            self.assertEqual(at_ready['report'], latest['report'])
+            self.assertEqual(at_ready['receipt'], receipt)
 
     def test_deleted_tail_and_changed_receipt_are_rejected(self):
         current = first_published_batch()

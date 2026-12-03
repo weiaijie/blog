@@ -109,17 +109,61 @@ def verify_session(project, destination, day, through, *, as_of=None):
     return dict(result, status=decision['status'])
 
 
+def reproduce_evaluation(project, root, store, receipt, report):
+    """Check the registered protocol and rebuild the sealed report at its original cutoff."""
+    from observation_out_of_sample import evaluate, midterm_review
+
+    folder = safe_path(root, receipt['path'])
+    binding = read(safe_path(folder, 'records/evaluation.json'))
+    protocol_hash = sha(project/'PROTOCOL_OBSERVATION_V1.md')
+    if binding['codeSha256']['PROTOCOL_OBSERVATION_V1.md'] != protocol_hash:
+        raise ValueError('Research protocol differs from the sealed evaluation')
+    replay = evaluate(root, store, instant(report['asOf']))
+    if 'midtermReview' in report:
+        replay['midtermReview'] = midterm_review(root, store, replay)
+    if replay != report:
+        raise ValueError('The published evaluation does not reproduce at its original cutoff')
+    return protocol_hash
+
+
+def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None):
+    from observation_evaluation_status import latest_evaluation
+
+    observed = verified_cutoff(instant(through), as_of)
+    root, store = destination/'ledger', destination/'pack/archive'
+    selected, issues = latest_evaluation(root, store, observed, archive=archive)
+    result = dict(asOf=observed.isoformat(), requestedArchiveSha256=archive, archiveIssues=issues)
+    if issues['unverified']:
+        raise ValueError('Published evaluation archive did not verify')
+    if selected is None:
+        return dict(result, status='awaiting_evaluation', receipt=None, report=None)
+    receipt, report = selected
+    protocol_hash = reproduce_evaluation(project, root, store, receipt, report)
+    return dict(result, status='reproduced', receipt=receipt, report=report, protocolSha256=protocol_hash)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live-spool',type=Path,help='Compare with the Ubuntu production export spool')
     parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
-    parser.add_argument('--decision-day', type=date.fromisoformat,
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute one scheduled decision and verify opening receipts from public evidence')
+    checks.add_argument('--evaluation', action='store_true',
+                        help='Recompute the latest published evaluation available at the requested cutoff')
+    checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
     parser.add_argument('--as-of', type=instant,
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
-    if args.as_of is not None and args.decision_day is None:
-        parser.error('--as-of requires --decision-day')
+    wants_evaluation = args.evaluation or args.evaluation_archive is not None
+    wants_restore = args.decision_day is not None or wants_evaluation
+    if args.as_of is not None and not wants_restore:
+        parser.error('--as-of requires a decision or evaluation request')
+    if args.evaluation_archive is not None:
+        from observation_evaluation_status import ARCHIVE_ID
+
+        if not ARCHIVE_ID.fullmatch(args.evaluation_archive):
+            parser.error('--evaluation-archive expects a 64-character evaluation SHA256')
     catalog = read(ROOT/CATALOG)
 
     def run(destination):
@@ -127,10 +171,13 @@ def main():
         if args.decision_day is not None:
             result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day,
                                                        result['publishedThrough'], as_of=args.as_of)
+        if wants_evaluation:
+            result['evaluationEvidence'] = verify_published_evaluation(
+                ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive)
         return result
 
     try:
-        if args.decision_day is not None and args.restore_to is None:
+        if wants_restore and args.restore_to is None:
             with TemporaryDirectory(prefix='etf-session-evidence-') as working:
                 result = run(Path(working) / 'evidence')
         else:
