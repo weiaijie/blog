@@ -180,7 +180,7 @@ class Handler(BaseHTTPRequestHandler):
                 except ValueError as exc:
                     raise interactive.InputError(str(exc)) from exc
                 body = interactive.encode(observation_status.report(
-                    *observation_status.production_paths(),observed=observed,**params))
+                    *observation_status.production_paths(),observed=observed,price_project=ROOT,**params))
             except interactive.InputError as exc:
                 status,body = 400,interactive.encode({'error':str(exc)})
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:

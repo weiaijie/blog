@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "deployment": {
+    "files": {
+      "scripts/observation_label_readiness.py": {
+        "previousSha256": null,
+        "sha256": "7dfcaf1adb933ffe45b6e159aed4d4d4f04fab12d5a68f71e36d2813ae6ee905"
+      },
+      "scripts/observation_status.py": {
+        "previousSha256": "295c5c6dcf2bd259e664278ae10ffe1ce7736b539648cacbd50df8591d1511c9",
+        "sha256": "30440955e63a1923b9b075e95744de436b63516048803f9a7d6c6e6847501518"
+      },
+      "scripts/serve_market.py": {
+        "previousSha256": "41e4d94204676071d73d1f40d4dc482617b7dab72df071712cc6f954116c6261",
+        "sha256": "6a9d9c8084df8c69d3b17f68d9673e4be8ab979ef79ce0d87e1501fd1a80c224"
+      },
+      "site/workbench/assets/AttributionTable-C4cF19Cs.js": {
+        "previousSha256": null,
+        "sha256": "dc29c6cc5c02288684d89883ab0d708b62fb84df4c3c49e8eddda3a592b263e8"
+      },
+      "site/workbench/assets/Catalog-Bd64j41K.js": {
+        "previousSha256": null,
+        "sha256": "f4b2652224945240304bce2ea183b6d7d7eb21f7245f1cc3ed03b821f0abea70"
+      },
+      "site/workbench/assets/Chart-KZ4aVa7T.js": {
+        "previousSha256": null,
+        "sha256": "0db39efcf83bdbb4d6039c52b9209bde4c9aa7f476bb113c9ac7ba6c05d2d75d"
+      },
+      "site/workbench/assets/Compare-Cxa_FV4b.js": {
+        "previousSha256": null,
+        "sha256": "cf1a36aa1a3da416304cf61c82a15adea8f8e5dbe22a4fd147e6ef19f7b6abf3"
+      },
+      "site/workbench/assets/DataChanges-BrjC54PP.js": {
+        "previousSha256": null,
+        "sha256": "786d25ebf614f287cd302b0a918ebf1c92b7eb4bea6aa100c780949e44853c9e"
+      },
+      "site/workbench/assets/DayDetail--a6WZlT5.js": {
+        "previousSha256": null,
+        "sha256": "dfd3ce5058ab2d934eaba5b51948134050e2a177e53807cba995ad5d15833e5b"
+      },
+      "site/workbench/assets/Market-Vr5vBavG.js": {
+        "previousSha256": null,
+        "sha256": "01e9e3deff6486886109687fc9294ae1c166c5b9ea7bdf59459977a8b096df2d"
+      },
+      "site/workbench/assets/NewWindows-KJyx_s7D.js": {
+        "previousSha256": null,
+        "sha256": "77c4d7ed0431da4dac9dc8bbeb0878576bb18d420d58bc46564aeda3331f7a8b"
+      },
+      "site/workbench/assets/Overview-rPZrWzCg.js": {
+        "previousSha256": null,
+        "sha256": "774f7939fa9e20ee044f7f6729dd35dad8d55d9ce7473f83ad7ec52788f50cf1"
+      },
+      "site/workbench/assets/PolicyResearch-BF4jwkaN.js": {
+        "previousSha256": null,
+        "sha256": "acc89e1af2550d42189ad4d7df432aab362b7f4dee60b5c3be7ea1392bbbdfdf"
+      },
+      "site/workbench/assets/PolicyResearch-CaPURsxz.css": {
+        "previousSha256": null,
+        "sha256": "d32e6cb766184253ff51e91f68bcccb9e984602572acb5899de565a4fded5164"
+      },
+      "site/workbench/assets/Reports-D43q3cNT.js": {
+        "previousSha256": null,
+        "sha256": "749a14c859131a25bbda0dbebdf800da33f57e3f07a19592c46fb30203c1eb32"
+      },
+      "site/workbench/assets/Research-CuKgr9V6.js": {
+        "previousSha256": null,
+        "sha256": "63e9a2bf4f72ff3d237bcb56ad21b91ffa79f2e676636a2826ea54cdb9db8452"
+      },
+      "site/workbench/assets/StrategyGraph-DzNnZrZa.js": {
+        "previousSha256": null,
+        "sha256": "9f2cb970109825879c39531def3ca40f7c311a444ab28f1c9ca3c7f5c0668476"
+      },
+      "site/workbench/assets/index-BPn1k0Xc.js": {
+        "previousSha256": null,
+        "sha256": "72fa58833a58e20542a8773c1249cecd2b4a079ed1fc1dedd394a27e9eedfc0a"
+      },
+      "site/workbench/.vite/manifest.json": {
+        "previousSha256": "f86bc1812866f43f86d568c516332021fea9246290f67cd37e6ec660108312f4",
+        "sha256": "accfe4189af7027351fe9e7ba7ae488419284abe3aee597b981ffcaacd78e9ed"
+      },
+      "site/workbench/index.html": {
+        "previousSha256": "8a1408919a43a4d47433c7687e8a5e116643005f880c862cfe954ba999a7322d",
+        "sha256": "0aa18e8876446858b049e7692b5afb5215421535e16b43d23730927adfb48bee"
+      }
+    },
+    "accountPointerSha256": "ee2b4f6617855fe7ac216702fc8bd0e69cce28e527a9ba136bebc87583df8572",
+    "evaluationArchiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da",
+    "verifiedAt": "2026-12-03T19:12:15.444593+00:00",
+    "deployed": 20,
+    "timers": {
+      "etf-research-daily.timer": "ActiveState=active\nNextElapseUSecRealtime=Fri 2026-12-04 16:10:00 CST",
+      "etf-research-observation.timer": "ActiveState=active\nNextElapseUSecRealtime=Fri 2026-12-04 08:25:00 CST",
+      "etf-research-label.timer": "ActiveState=active\nNextElapseUSecRealtime=Fri 2026-12-04 20:15:00 CST",
+      "etf-research-observation-export.timer": "ActiveState=active\nNextElapseUSecRealtime=Fri 2026-12-04 22:20:00 CST"
+    },
+    "startupRetry": {
+      "previous": "connection_refused_during_startup",
+      "rollbackVerified": true,
+      "reusedCandidateSha256": true
+    },
+    "live": {
+      "asOf": "2026-12-03T22:20:00.673760+08:00",
+      "labelStatus": "holding_period_incomplete",
+      "holdingClosesVerified": 4,
+      "opening": "opening_matched"
+    }
+  },
+  "historicalQueries": [
+    {
+      "asOf": "2026-11-30T08:52:06.878291+08:00",
+      "labelStatus": "decision_ineligible",
+      "prices": [],
+      "holdingClosesVerified": null,
+      "opening": null
+    },
+    {
+      "asOf": "2026-11-30T09:30:00+08:00",
+      "labelStatus": "holding_period_incomplete",
+      "prices": [
+        {
+          "day": "2026-11-27",
+          "role": "anchor",
+          "readyAt": "2026-11-27T09:03:26.900450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261127T090314Z-5d902b22/manifest.json",
+              "sha256": "f5ee47d6d1550c5445ed71634e8cfb488fa96dc5caa565a6671eddddfe099f14"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261127T170315-58f85234/manifest.json",
+              "sha256": "93a5ef78f1349ac62d13c965d919b801c8ae163bef9570d4aec77cbe98ab0443"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-prices/manifest.json",
+              "sha256": "0351719fe6ce15d4fec284cb6d180eae68e9a4c634ccccd896234f32d117dbaf"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-official/manifest.json",
+              "sha256": "a38f67bad96d20e9126d1268c79650ef158bd41ef26a4411df721ed7d8d22001"
+            }
+          ]
+        },
+        {
+          "day": "2026-11-30",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-01",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-02",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-03",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-04",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "holdingClosesVerified": 0,
+      "opening": {
+        "status": "awaiting_price_reconciliation",
+        "captured": {
+          "510300": 2,
+          "511010": 2
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-11-30T01:28:00.929357+00:00",
+            "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+            "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+            "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+          },
+          {
+            "readyAt": "2026-11-30T01:26:00.951479+00:00",
+            "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+            "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+            "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+          }
+        ],
+        "issues": [],
+        "matched": {},
+        "gaps": {}
+      }
+    },
+    {
+      "asOf": "2026-11-30T17:10:12.898302+08:00",
+      "labelStatus": "holding_period_incomplete",
+      "prices": [
+        {
+          "day": "2026-11-27",
+          "role": "anchor",
+          "readyAt": "2026-11-27T09:03:26.900450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261127T090314Z-5d902b22/manifest.json",
+              "sha256": "f5ee47d6d1550c5445ed71634e8cfb488fa96dc5caa565a6671eddddfe099f14"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261127T170315-58f85234/manifest.json",
+              "sha256": "93a5ef78f1349ac62d13c965d919b801c8ae163bef9570d4aec77cbe98ab0443"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-prices/manifest.json",
+              "sha256": "0351719fe6ce15d4fec284cb6d180eae68e9a4c634ccccd896234f32d117dbaf"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-official/manifest.json",
+              "sha256": "a38f67bad96d20e9126d1268c79650ef158bd41ef26a4411df721ed7d8d22001"
+            }
+          ]
+        },
+        {
+          "day": "2026-11-30",
+          "role": "holding",
+          "readyAt": null,
+          "status": "awaiting_publication"
+        },
+        {
+          "day": "2026-12-01",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-02",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-03",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-04",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "holdingClosesVerified": 0,
+      "opening": {
+        "status": "awaiting_price_reconciliation",
+        "captured": {
+          "510300": 2,
+          "511010": 2
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-11-30T01:28:00.929357+00:00",
+            "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+            "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+            "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+          },
+          {
+            "readyAt": "2026-11-30T01:26:00.951479+00:00",
+            "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+            "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+            "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+          }
+        ],
+        "issues": [],
+        "matched": {},
+        "gaps": {}
+      }
+    },
+    {
+      "asOf": "2026-11-30T17:10:12.898303+08:00",
+      "labelStatus": "holding_period_incomplete",
+      "prices": [
+        {
+          "day": "2026-11-27",
+          "role": "anchor",
+          "readyAt": "2026-11-27T09:03:26.900450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261127T090314Z-5d902b22/manifest.json",
+              "sha256": "f5ee47d6d1550c5445ed71634e8cfb488fa96dc5caa565a6671eddddfe099f14"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261127T170315-58f85234/manifest.json",
+              "sha256": "93a5ef78f1349ac62d13c965d919b801c8ae163bef9570d4aec77cbe98ab0443"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-prices/manifest.json",
+              "sha256": "0351719fe6ce15d4fec284cb6d180eae68e9a4c634ccccd896234f32d117dbaf"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-official/manifest.json",
+              "sha256": "a38f67bad96d20e9126d1268c79650ef158bd41ef26a4411df721ed7d8d22001"
+            }
+          ]
+        },
+        {
+          "day": "2026-11-30",
+          "role": "holding",
+          "readyAt": "2026-11-30T09:10:12.898303+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261130T091000Z-88dd15c5/manifest.json",
+              "sha256": "7c0e3c648a4af3881039d78f2e9b7725b3e1b2ed054375362bb6fec5559c585f"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261130T171000-4eb67938/manifest.json",
+              "sha256": "8e8618bff5fa22f2945f3b1cc8105d376b3e67f03d7041c0f1ca072e511c7aec"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261130T171000-4eb67938-prices/manifest.json",
+              "sha256": "e429aecf78509a271f5cc6a4210ae1c4479fb01bd8f3f2d9807508720fcc7911"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261130T171000-4eb67938-official/manifest.json",
+              "sha256": "50ce8b78f563ddaa17e3efafbc2c2bb082a9f98d5e245d9e8d422252dcb859c5"
+            }
+          ]
+        },
+        {
+          "day": "2026-12-01",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-02",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-03",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-04",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "holdingClosesVerified": 1,
+      "opening": {
+        "status": "opening_matched",
+        "captured": {
+          "510300": 2,
+          "511010": 2
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-11-30T01:28:00.929357+00:00",
+            "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+            "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+            "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+          },
+          {
+            "readyAt": "2026-11-30T01:26:00.951479+00:00",
+            "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+            "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+            "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+          }
+        ],
+        "issues": [],
+        "matched": {
+          "510300": "tradable",
+          "511010": "tradable"
+        },
+        "gaps": {}
+      }
+    },
+    {
+      "asOf": "2026-12-03T22:20:00.673760+08:00",
+      "labelStatus": "holding_period_incomplete",
+      "prices": [
+        {
+          "day": "2026-11-27",
+          "role": "anchor",
+          "readyAt": "2026-11-27T09:03:26.900450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261127T090314Z-5d902b22/manifest.json",
+              "sha256": "f5ee47d6d1550c5445ed71634e8cfb488fa96dc5caa565a6671eddddfe099f14"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261127T170315-58f85234/manifest.json",
+              "sha256": "93a5ef78f1349ac62d13c965d919b801c8ae163bef9570d4aec77cbe98ab0443"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-prices/manifest.json",
+              "sha256": "0351719fe6ce15d4fec284cb6d180eae68e9a4c634ccccd896234f32d117dbaf"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261127T170315-58f85234-official/manifest.json",
+              "sha256": "a38f67bad96d20e9126d1268c79650ef158bd41ef26a4411df721ed7d8d22001"
+            }
+          ]
+        },
+        {
+          "day": "2026-11-30",
+          "role": "holding",
+          "readyAt": "2026-11-30T09:10:12.898303+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261130T091000Z-88dd15c5/manifest.json",
+              "sha256": "7c0e3c648a4af3881039d78f2e9b7725b3e1b2ed054375362bb6fec5559c585f"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261130T171000-4eb67938/manifest.json",
+              "sha256": "8e8618bff5fa22f2945f3b1cc8105d376b3e67f03d7041c0f1ca072e511c7aec"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261130T171000-4eb67938-prices/manifest.json",
+              "sha256": "e429aecf78509a271f5cc6a4210ae1c4479fb01bd8f3f2d9807508720fcc7911"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261130T171000-4eb67938-official/manifest.json",
+              "sha256": "50ce8b78f563ddaa17e3efafbc2c2bb082a9f98d5e245d9e8d422252dcb859c5"
+            }
+          ]
+        },
+        {
+          "day": "2026-12-01",
+          "role": "holding",
+          "readyAt": "2026-12-01T09:10:13.130276+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261201T091000Z-b221e3de/manifest.json",
+              "sha256": "7256f58c45c1e4d7e01decc3323ff9d8c3cf4295ea929fa4b4adb79872901977"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261201T171001-a545325d/manifest.json",
+              "sha256": "47c9add419a53f854fa96bcad0e6bcbd914dec0a3229c48bce548432b68c3b05"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261201T171001-a545325d-prices/manifest.json",
+              "sha256": "67c0ddbbb4cc6ebb8acfb9b285c22caab9553454346835158f19ad885e4ac9b1"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261201T171001-a545325d-official/manifest.json",
+              "sha256": "53e4f21f367418aaf493148a29d201864c0534be832cc4d6ab584d63dd73308e"
+            }
+          ]
+        },
+        {
+          "day": "2026-12-02",
+          "role": "holding",
+          "readyAt": "2026-12-02T09:10:13.780811+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261202T091000Z-28803f79/manifest.json",
+              "sha256": "364d318fe5c21bd118561bee1b8f55a16fe23bbfa6e17a6b77ee48cf5e15ee10"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261202T171001-f55b608f/manifest.json",
+              "sha256": "9a776a06e2febd99d1239fb0c156b7b2459286f69f3ee9b523a552d268909335"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261202T171001-f55b608f-prices/manifest.json",
+              "sha256": "03605968f84e5092314f9c4a8544592a1460544a8294912b72e909a4adace8b6"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261202T171001-f55b608f-official/manifest.json",
+              "sha256": "871fdbfd0b0ca359700553485470ac21db3b5552b3786c8a3b3083f9978b443d"
+            }
+          ]
+        },
+        {
+          "day": "2026-12-03",
+          "role": "holding",
+          "readyAt": "2026-12-03T09:10:13.540973+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+              "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+              "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+              "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+              "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+            }
+          ]
+        },
+        {
+          "day": "2026-12-04",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "holdingClosesVerified": 4,
+      "opening": {
+        "status": "opening_matched",
+        "captured": {
+          "510300": 2,
+          "511010": 2
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-11-30T01:28:00.929357+00:00",
+            "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+            "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+            "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+          },
+          {
+            "readyAt": "2026-11-30T01:26:00.951479+00:00",
+            "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+            "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+            "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+          }
+        ],
+        "issues": [],
+        "matched": {
+          "510300": "tradable",
+          "511010": "tradable"
+        },
+        "gaps": {}
+      }
+    }
+  ],
+  "browser": {
+    "preview": [
+      {
+        "width": 1440,
+        "row": "2026-12-04\t未到收盘核验时点\t—",
+        "count": 7,
+        "opening": "开盘证据已对账",
+        "pageWidth": 1425,
+        "holdingClosesVerified": 4
+      },
+      {
+        "width": 390,
+        "row": "2026-12-04\t未到收盘核验时点\t—",
+        "count": 7,
+        "opening": "开盘证据已对账",
+        "pageWidth": 375,
+        "holdingClosesVerified": 4
+      }
+    ],
+    "live": [
+      {
+        "width": 1440,
+        "pageWidth": 1425,
+        "last": "2026-12-04\t未到收盘核验时点\t—",
+        "opening": "开盘证据已对账",
+        "rows": 7,
+        "labelStatus": "holding_period_incomplete",
+        "openingReceipts": 2,
+        "holdingClosesVerified": 4
+      },
+      {
+        "width": 390,
+        "pageWidth": 375,
+        "last": "2026-12-04\t未到收盘核验时点\t—",
+        "opening": "开盘证据已对账",
+        "rows": 7,
+        "labelStatus": "holding_period_incomplete",
+        "openingReceipts": 2,
+        "holdingClosesVerified": 4
+      }
+    ]
+  },
+  "tests": {
+    "python": 551,
+    "frontend": 6,
+    "vueBuildPassed": true,
+    "linuxBuildPassed": true
+  }
+}

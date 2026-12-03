@@ -44,7 +44,13 @@ type LabelAttempt = {
   id:string; status:string; archivedAt?:string; readyAt?:string|null; archiveSha256?:string;
   gaps?:Record<string,string|{reason:string}>; results?:LabelResults|null; evidence?:LabelEvidence;
 };
-type OutcomeLabel = {status:string; sessions:string[]; notBefore:string|null; readyAt:string|null; attempts?:LabelAttempt[]};
+type LabelReadiness = {
+  status:'checked'|'basis_unverified'; prices:{day:string;role:'anchor'|'holding';status:string;readyAt:string|null}[];
+  holdingClosesVerified?:number; holdingClosesExpected?:number;
+  opening?:{status:string; receipts:unknown[]; matched:Record<string,string>; gaps:Record<string,string>};
+};
+type OutcomeLabel = {status:string; sessions:string[]; notBefore:string|null; readyAt:string|null;
+  attempts?:LabelAttempt[]; inputReadiness?:LabelReadiness|null};
 type FitProgress = {status:string; trainingDays:number};
 type ModelProgress = {status:string; firstFoldStart?:string; fold:{start:string;end:string}|null;
   comparisons?:Record<string,FitProgress>; modelReceipt?:{modelSealedAt:string;archiveSha256:string}};
@@ -146,6 +152,17 @@ const evidenceNames:Record<string,string> = {
 const evidenceStates:Record<string,string> = {
   not_requested:'未发出请求', response_unavailable:'未取得可用响应', empty_response:'返回零行',
   date_mismatch:'返回日期不全或不符', dates_present:'响应包含所需日期', unverified:'响应待核验',
+};
+const inputPriceStates:Record<string,string> = {
+  before_close_check:'未到收盘核验时点', awaiting_publication:'等待核验发布', verified:'已核验发布',
+  price_evidence_invalid:'行情证据未通过核验', anchor_version_conflict:'前收版本与盘前封存不符',
+};
+const inputOpeningStates:Record<string,string> = {
+  waiting_opening_evidence:'等待开盘取证', awaiting_price_reconciliation:'已取证，等待行情对账',
+  opening_matched:'开盘证据已对账', opening_gaps:'开盘证据仍有缺口', opening_basis_unverified:'开盘对账依据待核验',
+};
+const openingMatches:Record<string,string> = {
+  tradable:'开盘价和前收一致', blocked:'开盘受限', known_ex_dividend_day:'已核验除息日',
 };
 const phases:Record<string,string> = {
   qualified:'合格归档', complete:'完整归档', partial:'部分可用', failed:'采集失败',
@@ -670,6 +687,31 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
             <span v-else-if="detail.label.notBefore" class="muted">到期 {{time(detail.label.notBefore)}}</span>
           </p>
           <p v-if="detail.label.sessions.length" class="muted">持有日 {{detail.label.sessions.join('、')}}</p>
+          <p v-if="detail.label.inputReadiness?.status==='basis_unverified'">窗口日历或盘前依据待核验。</p>
+          <details v-if="detail.label.inputReadiness?.status==='checked'" class="receipt" open>
+            <summary>逐日行情 · 已核验 {{detail.label.inputReadiness.holdingClosesVerified}} /
+              {{detail.label.inputReadiness.holdingClosesExpected}} 个持有日</summary>
+            <div class="table-scroll" tabindex="0" aria-label="窗口逐日行情">
+              <table class="coverage-table">
+                <thead><tr><th scope="col">交易日</th><th scope="col">行情状态</th><th scope="col">就绪时间</th></tr></thead>
+                <tbody>
+                  <tr v-for="price in detail.label.inputReadiness.prices" :key="price.day">
+                    <th scope="row">{{price.day}}{{price.role==='anchor' ? ' · 前收' : ''}}</th>
+                    <td>{{inputPriceStates[price.status] ?? price.status}}</td>
+                    <td>{{price.readyAt ? time(price.readyAt) : '—'}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <template v-if="detail.label.inputReadiness.opening">
+              <p><strong>{{inputOpeningStates[detail.label.inputReadiness.opening.status] ?? detail.label.inputReadiness.opening.status}}</strong>
+                · {{detail.label.inputReadiness.opening.receipts.length}} 份开盘回执</p>
+              <ul v-if="Object.keys(detail.label.inputReadiness.opening.matched).length || Object.keys(detail.label.inputReadiness.opening.gaps).length" class="decision-gaps">
+                <li v-for="(state,symbol) in detail.label.inputReadiness.opening.matched" :key="symbol">{{symbol}} · {{openingMatches[state] ?? state}}</li>
+                <li v-for="(gap,symbol) in detail.label.inputReadiness.opening.gaps" :key="symbol">{{symbol}} · {{labelGap(gap)}}</li>
+              </ul>
+            </template>
+          </details>
           <ol v-if="detail.label.attempts?.length" class="attempts">
             <li v-for="attempt in detail.label.attempts" :key="attempt.id">
               <p class="attempt-title"><strong>{{labelStates[attempt.status] ?? attempt.status}}</strong>

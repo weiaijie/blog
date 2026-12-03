@@ -267,7 +267,7 @@ def add_months(start, months):
     return date(year,month,min(start.day,monthrange(year,month)[1]))
 
 
-def report(root, store, *, day=None, before=None, observed=None):
+def report(root, store, *, day=None, before=None, observed=None, price_project=None):
     root,store = root.resolve(),store.resolve()
     config = read(root/'config/research_observation.json')
     start = parse_day(config['observationEarliestDate'])
@@ -305,6 +305,9 @@ def report(root, store, *, day=None, before=None, observed=None):
         if label is None:
             label = label_row(root,store,day,observed,decision,details=row['day']==requested_day)
         row['label'] = label if row['day']==requested_day else {k:v for k,v in label.items() if k!='attempts'}
+        if row['day']==requested_day and price_project is not None:
+            from observation_label_readiness import input_readiness
+            row['label']['inputReadiness'] = input_readiness(price_project,root,store,day,observed,decision,label)
         forecast = forecasts.get(row['day'])
         if forecast is None:
             forecast = forecast_row(root,store,day,observed,origin,decision,
