@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+  "fundFlowAudit": {
+    "asOf": "2026-12-03T22:20:00.673760+08:00",
+    "calendarUnknownYear": null,
+    "decisions": [
+      {
+        "entryDay": "2026-11-30",
+        "decisionStatus": "eligible_inputs",
+        "funds": [
+          {
+            "symbol": "510300",
+            "feature": "stockShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "56102887700.00",
+            "totalShares": "57637387700.00",
+            "shareChange": "1534500000.00",
+            "previousUnitNav": "3.9741",
+            "unitNav": "4.1397",
+            "previousAssetsCny": "222958486008.570000",
+            "estimatedNetSubscriptionCny": "6352369650.000000",
+            "relativeIntensity": "0.02849126653002043548967104516",
+            "navValuationOn": "2026-11-27",
+            "navPcfEffectiveOn": null,
+            "latestComponentReceivedAt": "2026-11-30T00:25:01.146969+00:00",
+            "decisionInputReceivedAt": "2026-11-30T00:25:02.319720+00:00",
+            "dependencyReadyAt": [
+              "2026-11-30T00:25:02.326406+00:00",
+              "2026-11-30T00:25:05.304559+00:00"
+            ],
+            "decisionInputReadyAt": "2026-11-30T00:52:06.762468+00:00",
+            "sourceArchive": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+            "sources": [
+              {
+                "name": "shares_20261127",
+                "sha256": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "receivedAt": "2026-11-30T00:25:00.951452+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/shares_20261127.body"
+              },
+              {
+                "name": "shares_20261126",
+                "sha256": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "receivedAt": "2026-11-30T00:25:00.888716+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/shares_20261126.body"
+              },
+              {
+                "name": "catalog_510300",
+                "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "receivedAt": "2026-11-30T00:25:01.146969+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/catalog_510300.body"
+              },
+              {
+                "name": "nav_510300",
+                "sha256": "7d80897a3fe4d826b6cddfef88d0cbc636f10740b9a2b271e32b3bc01b07226c",
+                "receivedAt": "2026-11-30T00:25:01.125386+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/nav_510300.body"
+              }
+            ]
+          },
+          {
+            "symbol": "511010",
+            "feature": "bondShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "71966300.00",
+            "totalShares": "71786300.00",
+            "shareChange": "-180000.00",
+            "previousUnitNav": "141.371",
+            "unitNav": "141.339",
+            "previousAssetsCny": "10173947797.30000",
+            "estimatedNetSubscriptionCny": "-25441020.00000",
+            "relativeIntensity": "-0.002500604534923172324934924993",
+            "navValuationOn": "2026-11-27",
+            "navPcfEffectiveOn": "2026-11-30",
+            "latestComponentReceivedAt": "2026-11-30T00:25:01.215852+00:00",
+            "decisionInputReceivedAt": "2026-11-30T00:25:02.319720+00:00",
+            "dependencyReadyAt": [
+              "2026-11-30T00:25:02.326406+00:00",
+              "2026-11-30T00:25:05.304559+00:00"
+            ],
+            "decisionInputReadyAt": "2026-11-30T00:52:06.762468+00:00",
+            "sourceArchive": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+            "sources": [
+              {
+                "name": "shares_20261127",
+                "sha256": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "receivedAt": "2026-11-30T00:25:00.951452+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/shares_20261127.body"
+              },
+              {
+                "name": "shares_20261126",
+                "sha256": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "receivedAt": "2026-11-30T00:25:00.888716+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/shares_20261126.body"
+              },
+              {
+                "name": "catalog_511010",
+                "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "receivedAt": "2026-11-30T00:25:01.215852+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/catalog_511010.body"
+              },
+              {
+                "name": "nav_511010_20261127",
+                "sha256": "c131ab194adc07989aa1d09461811666026924c96c33578f522cf100779c7cb8",
+                "receivedAt": "2026-11-30T00:25:01.009868+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/nav_511010_20261127.body"
+              },
+              {
+                "name": "nav_511010_20261130",
+                "sha256": "1eff3a61044964cc1908b5b0e25f11606811279a4148e033837416cfbb8863ee",
+                "receivedAt": "2026-11-30T00:25:01.076945+00:00",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/inputs/20261130T002500Z-c487b22c-policy-etf-day/nav_511010_20261130.body"
+              }
+            ]
+          }
+        ],
+        "anchorDay": "2026-11-27",
+        "cutoff": "2026-11-30T00:52:00.819318+00:00",
+        "decisionArchive": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2"
+      },
+      {
+        "entryDay": "2026-12-01",
+        "decisionStatus": "eligible_inputs",
+        "funds": [
+          {
+            "symbol": "510300",
+            "feature": "stockShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "57637387700.00",
+            "totalShares": "55663687700.00",
+            "shareChange": "-1973700000.00",
+            "previousUnitNav": "4.1397",
+            "unitNav": "4.1920",
+            "previousAssetsCny": "238601493861.690000",
+            "estimatedNetSubscriptionCny": "-8273750400.000000",
+            "relativeIntensity": "-0.03467602095063176954659755838",
+            "navValuationOn": "2026-11-30",
+            "navPcfEffectiveOn": null,
+            "latestComponentReceivedAt": "2026-12-01T00:25:01.167029+00:00",
+            "decisionInputReceivedAt": "2026-12-01T00:25:01.828096+00:00",
+            "dependencyReadyAt": [
+              "2026-12-01T00:25:01.837890+00:00",
+              "2026-12-01T00:25:05.048853+00:00"
+            ],
+            "decisionInputReadyAt": "2026-12-01T00:52:08.540559+00:00",
+            "sourceArchive": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "sources": [
+              {
+                "name": "shares_20261130",
+                "sha256": "7b383a0b7306065e9157502938ce7f216866a29244e31343db828e231d66928d",
+                "receivedAt": "2026-12-01T00:25:00.930928+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/shares_20261130.body"
+              },
+              {
+                "name": "shares_20261127",
+                "sha256": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "receivedAt": "2026-12-01T00:25:00.896092+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/shares_20261127.body"
+              },
+              {
+                "name": "catalog_510300",
+                "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "receivedAt": "2026-12-01T00:25:01.167029+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/catalog_510300.body"
+              },
+              {
+                "name": "nav_510300",
+                "sha256": "16d38e0b87cff519b11e6167be9b2caa2e380d09a3006509adcefa41f3f7c014",
+                "receivedAt": "2026-12-01T00:25:01.047473+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/nav_510300.body"
+              }
+            ]
+          },
+          {
+            "symbol": "511010",
+            "feature": "bondShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "71786300.00",
+            "totalShares": "71766300.00",
+            "shareChange": "-20000.00",
+            "previousUnitNav": "141.339",
+            "unitNav": "141.477",
+            "previousAssetsCny": "10146203855.70000",
+            "estimatedNetSubscriptionCny": "-2829540.00000",
+            "relativeIntensity": "-0.0002788767149016430145014910988",
+            "navValuationOn": "2026-11-30",
+            "navPcfEffectiveOn": "2026-12-01",
+            "latestComponentReceivedAt": "2026-12-01T00:25:01.192503+00:00",
+            "decisionInputReceivedAt": "2026-12-01T00:25:01.828096+00:00",
+            "dependencyReadyAt": [
+              "2026-12-01T00:25:01.837890+00:00",
+              "2026-12-01T00:25:05.048853+00:00"
+            ],
+            "decisionInputReadyAt": "2026-12-01T00:52:08.540559+00:00",
+            "sourceArchive": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "sources": [
+              {
+                "name": "shares_20261130",
+                "sha256": "7b383a0b7306065e9157502938ce7f216866a29244e31343db828e231d66928d",
+                "receivedAt": "2026-12-01T00:25:00.930928+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/shares_20261130.body"
+              },
+              {
+                "name": "shares_20261127",
+                "sha256": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "receivedAt": "2026-12-01T00:25:00.896092+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/shares_20261127.body"
+              },
+              {
+                "name": "catalog_511010",
+                "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "receivedAt": "2026-12-01T00:25:01.192503+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/catalog_511010.body"
+              },
+              {
+                "name": "nav_511010_20261130",
+                "sha256": "1eff3a61044964cc1908b5b0e25f11606811279a4148e033837416cfbb8863ee",
+                "receivedAt": "2026-12-01T00:25:01.071300+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/nav_511010_20261130.body"
+              },
+              {
+                "name": "nav_511010_20261201",
+                "sha256": "363d9ebdd516084abb3c23cc32e75c7ddbf2514beb4c3bbca1ca83260293a09b",
+                "receivedAt": "2026-12-01T00:25:01.093347+00:00",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/inputs/20261201T002500Z-8b1a1c75-policy-etf-day/nav_511010_20261201.body"
+              }
+            ]
+          }
+        ],
+        "anchorDay": "2026-11-30",
+        "cutoff": "2026-12-01T00:52:00.819271+00:00",
+        "decisionArchive": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd"
+      },
+      {
+        "entryDay": "2026-12-02",
+        "decisionStatus": "eligible_inputs",
+        "funds": [
+          {
+            "symbol": "510300",
+            "feature": "stockShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "55663687700.00",
+            "totalShares": "56102887700.00",
+            "shareChange": "439200000.00",
+            "previousUnitNav": "4.1920",
+            "unitNav": "4.1591",
+            "previousAssetsCny": "233342178838.400000",
+            "estimatedNetSubscriptionCny": "1826676720.000000",
+            "relativeIntensity": "0.007828317748181549929325629845",
+            "navValuationOn": "2026-12-01",
+            "navPcfEffectiveOn": null,
+            "latestComponentReceivedAt": "2026-12-02T00:25:01.982268+00:00",
+            "decisionInputReceivedAt": "2026-12-02T00:25:02.725775+00:00",
+            "dependencyReadyAt": [
+              "2026-12-02T00:25:02.729695+00:00",
+              "2026-12-02T00:25:05.895790+00:00"
+            ],
+            "decisionInputReadyAt": "2026-12-02T00:52:09.971653+00:00",
+            "sourceArchive": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "sources": [
+              {
+                "name": "shares_20261201",
+                "sha256": "b3680bbc9030d2482bb5dc322c162b41528b99738c6b7abac381daf4324c059f",
+                "receivedAt": "2026-12-02T00:25:01.982268+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/shares_20261201.body"
+              },
+              {
+                "name": "shares_20261130",
+                "sha256": "7b383a0b7306065e9157502938ce7f216866a29244e31343db828e231d66928d",
+                "receivedAt": "2026-12-02T00:25:00.903382+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/shares_20261130.body"
+              },
+              {
+                "name": "catalog_510300",
+                "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "receivedAt": "2026-12-02T00:25:01.229897+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/catalog_510300.body"
+              },
+              {
+                "name": "nav_510300",
+                "sha256": "4a67a3350e30e8cfb16e8a823392c5b24b1710152af9453772c48e26a6c0886c",
+                "receivedAt": "2026-12-02T00:25:01.154758+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/nav_510300.body"
+              }
+            ]
+          },
+          {
+            "symbol": "511010",
+            "feature": "bondShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "71766300.00",
+            "totalShares": "74016300.00",
+            "shareChange": "2250000.00",
+            "previousUnitNav": "141.477",
+            "unitNav": "141.573",
+            "previousAssetsCny": "10153280825.10000",
+            "estimatedNetSubscriptionCny": "318539250.00000",
+            "relativeIntensity": "0.03137303650781890949512056947",
+            "navValuationOn": "2026-12-01",
+            "navPcfEffectiveOn": "2026-12-02",
+            "latestComponentReceivedAt": "2026-12-02T00:25:01.982268+00:00",
+            "decisionInputReceivedAt": "2026-12-02T00:25:02.725775+00:00",
+            "dependencyReadyAt": [
+              "2026-12-02T00:25:02.729695+00:00",
+              "2026-12-02T00:25:05.895790+00:00"
+            ],
+            "decisionInputReadyAt": "2026-12-02T00:52:09.971653+00:00",
+            "sourceArchive": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "sources": [
+              {
+                "name": "shares_20261201",
+                "sha256": "b3680bbc9030d2482bb5dc322c162b41528b99738c6b7abac381daf4324c059f",
+                "receivedAt": "2026-12-02T00:25:01.982268+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/shares_20261201.body"
+              },
+              {
+                "name": "shares_20261130",
+                "sha256": "7b383a0b7306065e9157502938ce7f216866a29244e31343db828e231d66928d",
+                "receivedAt": "2026-12-02T00:25:00.903382+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/shares_20261130.body"
+              },
+              {
+                "name": "catalog_511010",
+                "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "receivedAt": "2026-12-02T00:25:01.289160+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/catalog_511010.body"
+              },
+              {
+                "name": "nav_511010_20261201",
+                "sha256": "363d9ebdd516084abb3c23cc32e75c7ddbf2514beb4c3bbca1ca83260293a09b",
+                "receivedAt": "2026-12-02T00:25:01.008664+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/nav_511010_20261201.body"
+              },
+              {
+                "name": "nav_511010_20261202",
+                "sha256": "d2125971fe6b69bbc2ff12a2dbdc7ef291fa3daa93510bc95d172ef4eb91b9da",
+                "receivedAt": "2026-12-02T00:25:01.099155+00:00",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day/nav_511010_20261202.body"
+              }
+            ]
+          }
+        ],
+        "anchorDay": "2026-12-01",
+        "cutoff": "2026-12-02T00:52:00.832416+00:00",
+        "decisionArchive": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b"
+      },
+      {
+        "entryDay": "2026-12-03",
+        "decisionStatus": "eligible_inputs",
+        "funds": [
+          {
+            "symbol": "510300",
+            "feature": "stockShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "56102887700.00",
+            "totalShares": "55624087700.00",
+            "shareChange": "-478800000.00",
+            "previousUnitNav": "4.1591",
+            "unitNav": "4.1529",
+            "previousAssetsCny": "233337520233.070000",
+            "estimatedNetSubscriptionCny": "-1988408520.000000",
+            "relativeIntensity": "-0.008521597889674456040561220204",
+            "navValuationOn": "2026-12-02",
+            "navPcfEffectiveOn": null,
+            "latestComponentReceivedAt": "2026-12-03T00:25:01.112046+00:00",
+            "decisionInputReceivedAt": "2026-12-03T00:25:01.790204+00:00",
+            "dependencyReadyAt": [
+              "2026-12-03T00:25:01.794942+00:00",
+              "2026-12-03T00:25:04.823721+00:00"
+            ],
+            "decisionInputReadyAt": "2026-12-03T00:52:11.606949+00:00",
+            "sourceArchive": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "sources": [
+              {
+                "name": "shares_20261202",
+                "sha256": "bf900cb2339d63b024cd4ae10cfc97c8bd2036c3ece04711f78c7907a9563e4d",
+                "receivedAt": "2026-12-03T00:25:00.936043+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/shares_20261202.body"
+              },
+              {
+                "name": "shares_20261201",
+                "sha256": "b3680bbc9030d2482bb5dc322c162b41528b99738c6b7abac381daf4324c059f",
+                "receivedAt": "2026-12-03T00:25:00.892002+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/shares_20261201.body"
+              },
+              {
+                "name": "catalog_510300",
+                "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "receivedAt": "2026-12-03T00:25:01.112046+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/catalog_510300.body"
+              },
+              {
+                "name": "nav_510300",
+                "sha256": "4ce3c7b55252e807a38043834328f5419f4e484b692be3ac2acb5eef8ad10d39",
+                "receivedAt": "2026-12-03T00:25:01.029351+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/nav_510300.body"
+              }
+            ]
+          },
+          {
+            "symbol": "511010",
+            "feature": "bondShareFlow",
+            "status": "reproduced",
+            "sourceMode": "direct",
+            "previousShares": "74016300.00",
+            "totalShares": "73986300.00",
+            "shareChange": "-30000.00",
+            "previousUnitNav": "141.573",
+            "unitNav": "141.581",
+            "previousAssetsCny": "10478709639.90000",
+            "estimatedNetSubscriptionCny": "-4247430.00000",
+            "relativeIntensity": "-0.0004053390298961021600546620563",
+            "navValuationOn": "2026-12-02",
+            "navPcfEffectiveOn": "2026-12-03",
+            "latestComponentReceivedAt": "2026-12-03T00:25:01.169290+00:00",
+            "decisionInputReceivedAt": "2026-12-03T00:25:01.790204+00:00",
+            "dependencyReadyAt": [
+              "2026-12-03T00:25:01.794942+00:00",
+              "2026-12-03T00:25:04.823721+00:00"
+            ],
+            "decisionInputReadyAt": "2026-12-03T00:52:11.606949+00:00",
+            "sourceArchive": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "sources": [
+              {
+                "name": "shares_20261202",
+                "sha256": "bf900cb2339d63b024cd4ae10cfc97c8bd2036c3ece04711f78c7907a9563e4d",
+                "receivedAt": "2026-12-03T00:25:00.936043+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/shares_20261202.body"
+              },
+              {
+                "name": "shares_20261201",
+                "sha256": "b3680bbc9030d2482bb5dc322c162b41528b99738c6b7abac381daf4324c059f",
+                "receivedAt": "2026-12-03T00:25:00.892002+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/shares_20261201.body"
+              },
+              {
+                "name": "catalog_511010",
+                "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "receivedAt": "2026-12-03T00:25:01.169290+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/catalog_511010.body"
+              },
+              {
+                "name": "nav_511010_20261202",
+                "sha256": "d2125971fe6b69bbc2ff12a2dbdc7ef291fa3daa93510bc95d172ef4eb91b9da",
+                "receivedAt": "2026-12-03T00:25:00.992453+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/nav_511010_20261202.body"
+              },
+              {
+                "name": "nav_511010_20261203",
+                "sha256": "a7415b4e9daac6b3211a25225def3389e0c87b493610e08d2c0530bd6797cbc9",
+                "receivedAt": "2026-12-03T00:25:01.021529+00:00",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/inputs/20261203T002500Z-9edcfc89-policy-etf-day/nav_511010_20261203.body"
+              }
+            ]
+          }
+        ],
+        "anchorDay": "2026-12-02",
+        "cutoff": "2026-12-03T00:52:00.828647+00:00",
+        "decisionArchive": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068"
+      }
+    ]
+  },
+  "consecutiveSourceChecks": [
+    {
+      "symbol": "510300",
+      "valuationDay": "2026-11-27",
+      "unitNav": "4.1397",
+      "totalShares": "57637387700.00"
+    },
+    {
+      "symbol": "511010",
+      "valuationDay": "2026-11-27",
+      "unitNav": "141.339",
+      "totalShares": "71786300.00"
+    },
+    {
+      "symbol": "510300",
+      "valuationDay": "2026-11-30",
+      "unitNav": "4.1920",
+      "totalShares": "55663687700.00"
+    },
+    {
+      "symbol": "511010",
+      "valuationDay": "2026-11-30",
+      "unitNav": "141.477",
+      "totalShares": "71766300.00"
+    },
+    {
+      "symbol": "510300",
+      "valuationDay": "2026-12-01",
+      "unitNav": "4.1591",
+      "totalShares": "56102887700.00"
+    },
+    {
+      "symbol": "511010",
+      "valuationDay": "2026-12-01",
+      "unitNav": "141.573",
+      "totalShares": "74016300.00"
+    }
+  ],
+  "firstDecisionVisibility": [
+    {
+      "asOf": "2026-11-30T00:52:06.878291+00:00",
+      "status": "pending_archive",
+      "funds": 0
+    },
+    {
+      "asOf": "2026-11-30T00:52:06.878292+00:00",
+      "status": "eligible_inputs",
+      "funds": 2
+    }
+  ],
+  "manualComparison": {
+    "forwardEligible": false,
+    "snapshot": "data/snapshots/20261203T180546Z-6d5c2861-pcf",
+    "manifestSha256": "454adc8b1ecd8639a6e6b4f2557e2cb6a5db2e00b9bb11bda651e9c64b88b6d5",
+    "result": {
+      "schemaVersion": 1,
+      "researchOnly": true,
+      "valuationOn": "2026-12-03",
+      "effectiveOn": "2026-12-04",
+      "checkedAt": "2026-12-03T18:05:46.679990+00:00",
+      "exchange": {
+        "state": "different_dates",
+        "valuationOn": "2026-12-02",
+        "effectiveOn": "2026-12-03",
+        "navCny": "141.5810",
+        "httpStatus": 200,
+        "sha256": "78a8141a9f1e0b7cd6e12e4e60f83d0fa7f49cb42bb930c4e7a8e3c4e2947881",
+        "receivedAt": "2026-12-03T18:05:46.567629+00:00"
+      },
+      "manager": {
+        "state": "exact_dates",
+        "navCny": "141.596",
+        "httpStatus": 200,
+        "sha256": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+        "receivedAt": "2026-12-03T18:05:46.676378+00:00"
+      },
+      "matched": null
+    },
+    "earlierManagerReceivedAt": "2026-12-03T16:59:35.186633+00:00",
+    "sameManagerBytes": true,
+    "publicPcfMatchesSealedDec02": true
+  }
+}
