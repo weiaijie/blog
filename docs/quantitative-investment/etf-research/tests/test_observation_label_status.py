@@ -90,8 +90,12 @@ class LabelCoverageTests(unittest.TestCase):
         self.assertEqual(binding['receiptSha256'],self.decision['latest']['receiptSha256'])
         self.assertEqual(binding['path'],f"{DECISIONS}/{DAY}/{self.decision['latest']['id']}")
         self.assertEqual(label_counts([brief],instant(now))['ready'],1)
-        self.assertEqual(label_queue({str(DAY):brief},instant(now)),
-                         dict(nextMaturity=None,oldestPending=None))
+        queue = label_queue({str(DAY):brief}, instant(now))
+        self.assertIsNone(queue['nextMaturity'])
+        self.assertIsNone(queue['oldestPending'])
+        self.assertEqual(queue['latestReady']['entryDay'], str(DAY))
+        self.assertEqual(queue['latestReady']['readyAt'], early)
+        self.assertIsNone(label_queue({str(DAY):brief},instant(before))['latestReady'])
         self.decision['latest']['receiptSha256']='d'*64
         rejected=self.row(now)
         self.assertEqual(rejected['status'],'unverified')

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { apiUrl } from '../domain';
 import { getJson } from '../state';
 import ObservationCalendar from './ObservationCalendar.vue';
 import ObservationMonthly from './ObservationMonthly.vue';
 import ObservationContinuity from './ObservationContinuity.vue';
+import ObservationLabelEvidence, { type LabelEvidence, type LabelResults } from './ObservationLabelEvidence.vue';
 
 type Issues = Record<string,string>;
 type Source = {status:string; readyAt?:string|null; featureReadyAt?:string|null; issues?:Issues};
@@ -39,10 +40,9 @@ type DecisionAttempt = {
   policyCoverage?:PolicyCoverage;
 };
 type Decision = DecisionClock & {status:string; latest?:DecisionAttempt|null; attempts?:DecisionAttempt[]};
-type LabelMetrics = {terminalReturn:string; maxDrawdown:string};
 type LabelAttempt = {
   id:string; status:string; archivedAt?:string; readyAt?:string|null; archiveSha256?:string;
-  gaps?:Record<string,string|{reason:string}>; results?:Record<string,Record<string,LabelMetrics>>|null;
+  gaps?:Record<string,string|{reason:string}>; results?:LabelResults|null; evidence?:LabelEvidence;
 };
 type OutcomeLabel = {status:string; sessions:string[]; notBefore:string|null; readyAt:string|null; attempts?:LabelAttempt[]};
 type FitProgress = {status:string; trainingDays:number};
@@ -91,7 +91,8 @@ type Overview = {
   sessions:Day[]; nextDecision:DecisionClock|null;
   decisionCounts:{expected:number; sealedOnTime:number; eligibleInputDays:number; gaps:number};
   labelCounts:{due:number; ready:number; gaps:number; holding:number; unknownCalendar:number};
-  labelQueue?:{nextMaturity:LabelQueueItem|null; oldestPending:LabelQueueItem|null};
+  labelQueue?:{nextMaturity:LabelQueueItem|null; oldestPending:LabelQueueItem|null;
+    latestReady?:(LabelQueueItem & {readyAt:string})|null};
   modelProgress:ModelProgress;
   evaluation:EvaluationProgress;
   forecastCounts:{due:number; sealedDays:number; gaps:number; sealedPairs:Record<string,number>;unknownCalendar:number};
@@ -289,6 +290,13 @@ async function load(before?:string) {
     loading.value = false;
   }
 }
+const labelDetail = ref<HTMLElement>();
+async function openLabelDay(day:string) {
+  await openDay(day);
+  await nextTick();
+  if (selected.value === day) labelDetail.value?.focus();
+}
+
 async function openDay(day:string) {
   detailRequest?.abort();
   const request = new AbortController();
@@ -373,11 +381,18 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         </dl>
         <p v-if="overview.labelQueue?.nextMaturity" class="muted">
           下一次到期 {{time(overview.labelQueue.nextMaturity.notBefore)}}（北京时间）
-          · 决策日 {{overview.labelQueue.nextMaturity.entryDay}}
+          · <button type="button" class="date-button" @click="openLabelDay(overview.labelQueue.nextMaturity.entryDay)">
+            {{overview.labelQueue.nextMaturity.entryDay}} 标签明细</button>
         </p>
         <p v-if="overview.labelQueue?.oldestPending" class="muted">
-          最早到期待核验 · 决策日 {{overview.labelQueue.oldestPending.entryDay}}
+          最早到期待核验 · <button type="button" class="date-button" @click="openLabelDay(overview.labelQueue.oldestPending.entryDay)">
+            {{overview.labelQueue.oldestPending.entryDay}} 标签明细</button>
           · {{labelStates[overview.labelQueue.oldestPending.status] ?? overview.labelQueue.oldestPending.status}}
+        </p>
+        <p v-if="overview.labelQueue?.latestReady" class="muted">
+          最近就绪 {{time(overview.labelQueue.latestReady.readyAt)}} ·
+          <button type="button" class="date-button" @click="openLabelDay(overview.labelQueue.latestReady.entryDay)">
+            {{overview.labelQueue.latestReady.entryDay}} 标签明细</button>
         </p>
         <p v-if="overview.labelCounts.unknownCalendar" class="muted">另有 {{overview.labelCounts.unknownCalendar}} 个候选窗口待核验交易日历。</p>
       </section>
@@ -618,7 +633,7 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
             </li>
           </ol>
         </section>
-        <section class="decision-detail" aria-label="当日五交易日标签">
+        <section ref="labelDetail" tabindex="-1" class="decision-detail" aria-label="当日五交易日标签">
           <p><strong>五交易日标签 · {{labelStates[detail.label.status] ?? detail.label.status}}</strong>
             <span v-if="detail.label.readyAt" class="muted">实际就绪 {{time(detail.label.readyAt)}}</span>
             <span v-else-if="detail.label.notBefore" class="muted">到期 {{time(detail.label.notBefore)}}</span>
@@ -635,6 +650,8 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
               <ul v-if="attempt.gaps && Object.keys(attempt.gaps).length" class="decision-gaps">
                 <li v-for="(gap,name) in attempt.gaps" :key="name">{{name}} · {{labelGap(gap)}}</li>
               </ul>
+              <ObservationLabelEvidence v-if="attempt.results || attempt.evidence"
+                :sessions="detail.label.sessions" :results="attempt.results" :evidence="attempt.evidence" />
               <details v-if="attempt.archiveSha256" class="receipt"><summary>标签归档校验值</summary>
                 <code>{{attempt.archiveSha256}}</code></details>
             </li>

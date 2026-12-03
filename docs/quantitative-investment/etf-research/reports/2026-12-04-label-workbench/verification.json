@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "browser": {
+    "verifiedAt": "2026-12-03T16:09:56.004641+00:00",
+    "productionLabelStatus": "holding_period_incomplete",
+    "cases": [
+      {
+        "width": 1440,
+        "case": "live_before_maturity",
+        "focus": true,
+        "horizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "width": 1440,
+        "case": "isolated_complete",
+        "focus": true,
+        "horizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "width": 1440,
+        "case": "isolated_missing",
+        "focus": true,
+        "horizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "width": 390,
+        "case": "live_before_maturity",
+        "focus": true,
+        "horizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "width": 390,
+        "case": "isolated_complete",
+        "focus": true,
+        "horizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "width": 390,
+        "case": "isolated_missing",
+        "focus": true,
+        "horizontalOverflow": false,
+        "pageErrors": []
+      }
+    ]
+  },
+  "deployment": {
+    "verifiedAt": "2026-12-03T16:11:42.770711+00:00",
+    "runtimePaths": 18,
+    "ready": 0,
+    "labelQueue": {
+      "nextMaturity": {
+        "entryDay": "2026-11-30",
+        "notBefore": "2026-12-04T16:00:00+08:00",
+        "sessions": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "status": "holding_period_incomplete"
+      },
+      "oldestPending": null,
+      "latestReady": null
+    },
+    "checkpoint": "2026-12-03",
+    "checkpointUnchanged": true,
+    "timersUnchanged": true,
+    "dashboardReopened": true,
+    "frontManifestSha256": "ebc65956342a2fc48888aab7b22b3a52bd490e7d9212b7ffed7f3e5df31d1d35"
+  },
+  "focusedPythonTests": 13,
+  "frontendTests": 6
+}

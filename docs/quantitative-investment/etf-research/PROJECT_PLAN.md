@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[工作台五日标签明细](reports/2026-12-04-label-workbench/README.md)已上线。可查看各配置和费用情景的收盘权益、开盘订单与证据来源。12 月 4 日正式标签封存后，对照同日 Agent 和归档回执核验。
+
 [模型与预测的公开证据链](reports/2026-12-04-model-forecast-evidence/README.md)已验证模型和预测按实际封存时点导出、恢复并复算。正式评估引用出现后，运行 `--evaluation` 核对原始训练时点及排除明细。
 
 [工作台与 Agent 的证据盘余量趋势](reports/2026-12-03-storage-capacity-history/README.md)已桌面和手机核验，在每次实际回执后继续显示滚动历史。

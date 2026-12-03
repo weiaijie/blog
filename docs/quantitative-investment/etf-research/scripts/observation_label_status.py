@@ -71,5 +71,10 @@ def label_queue(labels, observed):
         return dict(entryDay=day, notBefore=row['notBefore'], sessions=row['sessions'],
                     status=row['status'])
 
+    ready = max(((instant(row['readyAt']), day, row) for day, row in labels.items()
+                 if row['status'] == 'evidence_complete' and row['readyAt']
+                 and instant(row['readyAt']) <= observed), default=None)
+    latest_ready = dict(summary(ready), readyAt=ready[2]['readyAt']) if ready else None
     return dict(nextMaturity=summary(next((item for item in pending if item[0] > observed), None)),
-                oldestPending=summary(next((item for item in pending if item[0] <= observed), None)))
+                oldestPending=summary(next((item for item in pending if item[0] <= observed), None)),
+                latestReady=latest_ready)
