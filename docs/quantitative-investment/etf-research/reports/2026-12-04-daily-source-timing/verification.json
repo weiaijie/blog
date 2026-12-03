@@ -1,0 +1,3844 @@
+{
+  "schemaVersion": 1,
+  "summary": [
+    {
+      "day": "2026-11-30",
+      "absentSohuResponses": 12,
+      "otherOhlcMatches": 24,
+      "lastBlockedFinishedAt": "2026-11-30T08:44:11.575300+00:00",
+      "publishedAt": "2026-11-30T09:10:12.898303+00:00"
+    },
+    {
+      "day": "2026-12-01",
+      "absentSohuResponses": 12,
+      "otherOhlcMatches": 24,
+      "lastBlockedFinishedAt": "2026-12-01T08:44:12.004842+00:00",
+      "publishedAt": "2026-12-01T09:10:13.130276+00:00"
+    },
+    {
+      "day": "2026-12-02",
+      "absentSohuResponses": 12,
+      "otherOhlcMatches": 24,
+      "lastBlockedFinishedAt": "2026-12-02T08:44:12.961499+00:00",
+      "publishedAt": "2026-12-02T09:10:13.780811+00:00"
+    },
+    {
+      "day": "2026-12-03",
+      "absentSohuResponses": 12,
+      "otherOhlcMatches": 24,
+      "lastBlockedFinishedAt": "2026-12-03T08:44:12.012867+00:00",
+      "publishedAt": "2026-12-03T09:10:13.540973+00:00"
+    }
+  ],
+  "reported": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-03T22:20:00.673760+08:00",
+    "days": [
+      {
+        "day": "2026-11-30",
+        "scheduledPublishAt": "2026-11-30T09:10:12.898303+00:00",
+        "blockedAttempts": 6,
+        "attempts": [
+          {
+            "operation": "reports/operations/20261130T081000Z-191079a4",
+            "bundle": "reports/daily/20261130T161000-7b7e99be",
+            "finishedAt": "2026-11-30T08:10:03.672393+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "e5719650ea3680656e62c775c9ca96821b899fe3671ad7411c799bfe5c7bafbe",
+            "sourceManifests": {
+              "data/snapshots/20261130T161000-7b7e99be-prices/manifest.json": "f5a919b905e81cb6863ee9bf158103591b041f4637dff63320cf818acd8ad196",
+              "data/snapshots/20261130T161000-7b7e99be-official/manifest.json": "c79da1972e764e2585e06e0da9b8df16baba1a5be741300d4c1e9cc1221f7211"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:10:00.796989+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:10:00.798173+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "db71f72a703f3763d595925e757f3577aa649e11d987771dc4899ce93322c964",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:10:00.798745+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:10:02.972066+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "5f5c8ca1771be64933a88276451b74c591d769952869e48388e1ea5bce6bb99e",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:10:03.133704+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:10:03.134916+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261130T081204Z-62dbff49",
+            "bundle": "reports/daily/20261130T161204-c32ee405",
+            "finishedAt": "2026-11-30T08:12:07.588498+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "2314c2d9c63b5f6be2a36a2de79ddcac35ed639b84c856497997aafffd97c05b",
+            "sourceManifests": {
+              "data/snapshots/20261130T161204-c32ee405-prices/manifest.json": "0ed92259caf44bc959960936323b91726e4b80c1736e9052293d5cf58a1b77eb",
+              "data/snapshots/20261130T161204-c32ee405-official/manifest.json": "bdfb4f70bd782d6533908bcb23e90722ba60a3e5acfa1161c706579a77c55f58"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:12:04.755156+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:12:04.755504+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "db71f72a703f3763d595925e757f3577aa649e11d987771dc4899ce93322c964",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:12:04.755450+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:12:06.927733+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "5f5c8ca1771be64933a88276451b74c591d769952869e48388e1ea5bce6bb99e",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:12:07.057706+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:12:07.058401+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261130T081407Z-51bd0875",
+            "bundle": "reports/daily/20261130T161408-f6941e53",
+            "finishedAt": "2026-11-30T08:14:11.270689+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "70ccbec6647105fd7bcc21c39acb8486941372d5bae22eb29b5ef21e927559da",
+            "sourceManifests": {
+              "data/snapshots/20261130T161408-f6941e53-prices/manifest.json": "086642dc39e1921969b10e7a954a35111f229c38aefe04ae000f7f1aa23e9cff",
+              "data/snapshots/20261130T161408-f6941e53-official/manifest.json": "b75f2ed8d481914a2364953baa34e14da52a2fd24927a98228b282121210707e"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:14:08.483136+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:14:08.483058+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "db71f72a703f3763d595925e757f3577aa649e11d987771dc4899ce93322c964",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:14:08.483020+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:14:10.605158+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "5f5c8ca1771be64933a88276451b74c591d769952869e48388e1ea5bce6bb99e",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:14:10.742842+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:14:10.742967+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261130T084000Z-e2f0fb75",
+            "bundle": "reports/daily/20261130T164000-951e5aa9",
+            "finishedAt": "2026-11-30T08:40:03.799946+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "5148a575f1a58ca4305b80b712532ecccddeefdbbb23399ffe2704532b6acddc",
+            "sourceManifests": {
+              "data/snapshots/20261130T164000-951e5aa9-prices/manifest.json": "a951e991518115af7bb8575eded62426979cd5355dd3daf290f88974b462afd1",
+              "data/snapshots/20261130T164000-951e5aa9-official/manifest.json": "8f2dd511d9bec0165cc8472a81dd484dfde7b8df241c4695e2286dccebafa1a4"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:40:00.822585+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:40:00.823767+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "db71f72a703f3763d595925e757f3577aa649e11d987771dc4899ce93322c964",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:40:00.822833+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:40:02.993439+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "5f5c8ca1771be64933a88276451b74c591d769952869e48388e1ea5bce6bb99e",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:40:03.242994+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:40:03.243475+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261130T084204Z-f550615a",
+            "bundle": "reports/daily/20261130T164204-27362a7e",
+            "finishedAt": "2026-11-30T08:42:07.730464+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "45198726b09ceb203d9d9f7ec7497afa9abd8152afe2afdc552d92a7f36553e5",
+            "sourceManifests": {
+              "data/snapshots/20261130T164204-27362a7e-prices/manifest.json": "67445ede4ad9e218b18a797a6b3462f5f70bff97262e8702959db623cd731ef1",
+              "data/snapshots/20261130T164204-27362a7e-official/manifest.json": "c2f710a75773b09055b5087db1f70893d6060a4a0847dbbd67f25477b5b4cfa4"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:42:04.748810+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:42:04.748583+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "db71f72a703f3763d595925e757f3577aa649e11d987771dc4899ce93322c964",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:42:04.748380+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:42:06.903998+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "5f5c8ca1771be64933a88276451b74c591d769952869e48388e1ea5bce6bb99e",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:42:07.193145+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:42:07.194612+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261130T084408Z-4f5f5150",
+            "bundle": "reports/daily/20261130T164408-97e0b17a",
+            "finishedAt": "2026-11-30T08:44:11.575300+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "a52df7d4bbfdc5b12d3742dee0be0e764cbe016a0110bde6d6cbc5330e7e9f20",
+            "sourceManifests": {
+              "data/snapshots/20261130T164408-97e0b17a-prices/manifest.json": "8f8a870ee74fde86724492edeb3330bce4b23ca53432a9e42f3e3510d3677461",
+              "data/snapshots/20261130T164408-97e0b17a-official/manifest.json": "31839dadc33ec4befd0a4b5361e3c1dbf359152d58f5dbbeb8d52c59e6bd3821"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:44:08.739047+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:44:08.738636+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "db71f72a703f3763d595925e757f3577aa649e11d987771dc4899ce93322c964",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:44:08.738811+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:44:10.909363+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "5f5c8ca1771be64933a88276451b74c591d769952869e48388e1ea5bce6bb99e",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-27",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T08:44:11.038768+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T08:44:11.040614+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261130T091000Z-88dd15c5",
+            "bundle": "reports/daily/20261130T171000-4eb67938",
+            "finishedAt": "2026-11-30T09:10:12.898303+00:00",
+            "result": "published",
+            "error": null,
+            "operationManifestSha256": "7c0e3c648a4af3881039d78f2e9b7725b3e1b2ed054375362bb6fec5559c585f",
+            "sourceManifests": {
+              "data/snapshots/20261130T171000-4eb67938-prices/manifest.json": "e429aecf78509a271f5cc6a4210ae1c4479fb01bd8f3f2d9807508720fcc7911",
+              "data/snapshots/20261130T171000-4eb67938-official/manifest.json": "50ce8b78f563ddaa17e3efafbc2c2bb082a9f98d5e245d9e8d422252dcb859c5"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T09:10:00.879640+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "f500d8768a11b34df34f0c93b47f668c6db29f6476bd7b9fc0012127bc32d830",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T09:10:00.879176+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T09:10:00.879726+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "1e2d8cc4bb01906ac178015e8d3f791318444ef5ef8d5f7cc7f7c217f6bbbefc",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T09:10:03.025865+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261130&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-11-30T09:10:03.241576+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "5f52a9dbd9bb965ccbdbdf5ded6e2604bbab693a563d6a554215b0c5a1c2e9a6",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.145",
+                  "high": "4.195",
+                  "low": "4.103",
+                  "close": "4.183"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-11-30T09:10:03.240766+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "495038d7d588eab5d43a48914749ae0c350eddd9ac1ca031f736dedba0a051ff",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.359",
+                  "high": "141.47",
+                  "low": "141.323",
+                  "close": "141.47"
+                },
+                "lastDate": "2026-11-30",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": "2026-12-01",
+        "scheduledPublishAt": "2026-12-01T09:10:13.130276+00:00",
+        "blockedAttempts": 6,
+        "attempts": [
+          {
+            "operation": "reports/operations/20261201T081000Z-2cf57b2a",
+            "bundle": "reports/daily/20261201T161001-baf931b6",
+            "finishedAt": "2026-12-01T08:10:04.412164+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "be5c2f6c30ca7129e99006b70991bc458502fa5df987485d2f96e788cd9675b8",
+            "sourceManifests": {
+              "data/snapshots/20261201T161001-baf931b6-prices/manifest.json": "1882be8ec4cdacbae83effc9d4ec1fc8abde171c39c4cc87a28e7c8c795b145d",
+              "data/snapshots/20261201T161001-baf931b6-official/manifest.json": "60239cf76ddfe9cab326c636df4d087a53ac5038a2a575f40ba9fc4a1d468f5e"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:10:01.465622+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:10:01.465995+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:10:01.466043+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:10:03.662631+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:10:03.881975+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:10:03.882905+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261201T081204Z-dfc0f91b",
+            "bundle": "reports/daily/20261201T161205-ed316f15",
+            "finishedAt": "2026-12-01T08:12:08.257689+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "ab9727b728890aebea53cea7520c7cbea1ea2822b5d8c41a2d613a0bfd512af0",
+            "sourceManifests": {
+              "data/snapshots/20261201T161205-ed316f15-prices/manifest.json": "82acf33d427e1e9104e67ed4a01388a0d3cd8312a74d7bb26a1adb1ebe8232f2",
+              "data/snapshots/20261201T161205-ed316f15-official/manifest.json": "0a7929ff392e5016ba79578e9d309a903f3ba1ddf76b994708e877870a9b0504"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:12:05.303362+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:12:05.303034+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:12:05.303247+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:12:07.425660+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:12:07.725142+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:12:07.726340+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261201T081408Z-ca9295c3",
+            "bundle": "reports/daily/20261201T161409-98285ad9",
+            "finishedAt": "2026-12-01T08:14:12.104212+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "404b8feb403381497461c92bc90f08351d834b9d25ca9c4f495066d1cf4b0a11",
+            "sourceManifests": {
+              "data/snapshots/20261201T161409-98285ad9-prices/manifest.json": "e9b5e0986fee1393e48f426e7079217975ba2b2be14f5a4f7666d6634da9648f",
+              "data/snapshots/20261201T161409-98285ad9-official/manifest.json": "bdccfd4e0ff8af17679e3d945016304bac011d0d9f41ef62ef66d3b79c7b5621"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:14:09.293823+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:14:09.294186+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:14:09.294301+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:14:11.454292+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:14:11.583751+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:14:11.585368+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261201T084000Z-cc339a2f",
+            "bundle": "reports/daily/20261201T164001-28ad4439",
+            "finishedAt": "2026-12-01T08:40:04.303841+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "ded86cf1e51e77a4e2931cee8416b3749f530f065b96b86d63f155aa9360a276",
+            "sourceManifests": {
+              "data/snapshots/20261201T164001-28ad4439-prices/manifest.json": "0566723ddb075e7ec8c7c9e3d38e3a45c78f9e59e50c88b79c5405166334b29b",
+              "data/snapshots/20261201T164001-28ad4439-official/manifest.json": "61fbbac3e53b1cb58b02aa02396e907f0a63330b321b26f64a8c650aff6d7e49"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:40:01.442246+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:40:01.442609+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:40:01.442758+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:40:03.610731+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:40:03.729028+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:40:03.730222+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261201T084204Z-dd674faa",
+            "bundle": "reports/daily/20261201T164205-187dbfc5",
+            "finishedAt": "2026-12-01T08:42:08.101646+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "0c7eb7b445e5b483271ee1f757c4999e6b8639298fae6ae2ad708702ed1b05a1",
+            "sourceManifests": {
+              "data/snapshots/20261201T164205-187dbfc5-prices/manifest.json": "381d2912c74cef4904bbef456807574eb0989a6e5485c866a80c2b07e0fd335f",
+              "data/snapshots/20261201T164205-187dbfc5-official/manifest.json": "d1466ca4347f9fc278ff3a43eee97acfbfba16201c32df8d1f6c9f5e7c146d59"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:42:05.287585+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:42:05.287377+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:42:05.287709+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:42:07.423760+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:42:07.584627+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:42:07.584155+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261201T084408Z-9ab81237",
+            "bundle": "reports/daily/20261201T164408-9b201867",
+            "finishedAt": "2026-12-01T08:44:12.004842+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "cab16aab65695768a3278d9198ff0bf65f733eaca480e228d9afe491269d0313",
+            "sourceManifests": {
+              "data/snapshots/20261201T164408-9b201867-prices/manifest.json": "5b5c58f896f673758d04f4074d3c1bf4f72daea0611a3dde4bb5fd18f6095474",
+              "data/snapshots/20261201T164408-9b201867-official/manifest.json": "355cc8ca2edc111260f937054c51c88b8ca9a4ee132da16a46de032a7391f44c"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:44:09.038161+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:44:09.037960+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "f60effe3d5d93f2fa1a65e5fbfd917f285c509a8bc4c8e1d4084c7fe54eefd63",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:44:09.038017+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:44:11.190114+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "8f1a96b38de69729f4bae3374e34a7b463d7c2b646582e7d16178d2920b74952",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-11-30",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T08:44:11.459956+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T08:44:11.461297+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261201T091000Z-b221e3de",
+            "bundle": "reports/daily/20261201T171001-a545325d",
+            "finishedAt": "2026-12-01T09:10:13.130276+00:00",
+            "result": "published",
+            "error": null,
+            "operationManifestSha256": "7256f58c45c1e4d7e01decc3323ff9d8c3cf4295ea929fa4b4adb79872901977",
+            "sourceManifests": {
+              "data/snapshots/20261201T171001-a545325d-prices/manifest.json": "67c0ddbbb4cc6ebb8acfb9b285c22caab9553454346835158f19ad885e4ac9b1",
+              "data/snapshots/20261201T171001-a545325d-official/manifest.json": "53e4f21f367418aaf493148a29d201864c0534be832cc4d6ab584d63dd73308e"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T09:10:01.397912+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "baccd76ad2ed7289aab382e24f601b8a268f8b1efd9d1bcdf7940c37945fc9cf",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T09:10:01.398040+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T09:10:01.398521+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "d94a2bd5bc916e9fda480ef00959ee2df1608afbe1d5ddbf8ef70d082680a412",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T09:10:03.528603+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261201&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-01T09:10:03.707663+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "629cd7101182dbe7c262444f74f94a3a47089f727d73cec90d6e0a8c1f7b30e7",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.154",
+                  "high": "4.175",
+                  "low": "4.141",
+                  "close": "4.159"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-01T09:10:03.709171+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "e5e686bc770d6159f5fbe083307d2eee065b6aea9fc02ea6b75135acaa08ad6d",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.474",
+                  "high": "141.604",
+                  "low": "141.44",
+                  "close": "141.579"
+                },
+                "lastDate": "2026-12-01",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": "2026-12-02",
+        "scheduledPublishAt": "2026-12-02T09:10:13.780811+00:00",
+        "blockedAttempts": 6,
+        "attempts": [
+          {
+            "operation": "reports/operations/20261202T081000Z-fae3137e",
+            "bundle": "reports/daily/20261202T161001-6764534e",
+            "finishedAt": "2026-12-02T08:10:04.462885+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "4737f64d836e00489fcaacb4078be4c4316196ab2a2a555558df37229d4f2de4",
+            "sourceManifests": {
+              "data/snapshots/20261202T161001-6764534e-prices/manifest.json": "c32e68ce4f3a85fe25b9bc80f696f0a5f30059ce80c43e6523151a9c9a5626e0",
+              "data/snapshots/20261202T161001-6764534e-official/manifest.json": "87ebba1df01f0320870081fe0d52e604ca85aa26bf6cacc43e6dbe8dfaa0c525"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:10:01.493163+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:10:01.493429+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:10:01.493525+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:10:03.681531+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:10:03.927870+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:10:03.927740+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261202T081204Z-4495ee1b",
+            "bundle": "reports/daily/20261202T161205-afe40abd",
+            "finishedAt": "2026-12-02T08:12:08.395459+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "803e6e05a7791f1d66467b7597887795211441810eb85a08208c9e1667db7e93",
+            "sourceManifests": {
+              "data/snapshots/20261202T161205-afe40abd-prices/manifest.json": "435ce89b4da7df748fd4c346a693dda53962a0725db561ea8f4fff8cf9339b41",
+              "data/snapshots/20261202T161205-afe40abd-official/manifest.json": "fc30b570eaac50a900b9fbaca27e2de1fad6366b5806d7bca729e97addf8a142"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:12:05.518041+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:12:05.518359+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:12:05.518159+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:12:07.640685+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:12:07.871748+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:12:07.873343+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261202T081408Z-c66ea785",
+            "bundle": "reports/daily/20261202T161409-3a12f90f",
+            "finishedAt": "2026-12-02T08:14:12.307872+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "f4a245e00607ccc116a89a2b64fa234168e682515aae3fd58a0ab0e8053038c0",
+            "sourceManifests": {
+              "data/snapshots/20261202T161409-3a12f90f-prices/manifest.json": "d42d53cd6b86f896cd212d8ce595e71a5b7b4e78af1803c57aad5728fc04f7a7",
+              "data/snapshots/20261202T161409-3a12f90f-official/manifest.json": "62db2eb1275ce5c1db78d756d868ade0fba3a0ed6a3c0cde4b0f89ebe4b47c33"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:14:09.283362+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:14:09.283411+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:14:09.282968+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:14:11.439812+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:14:11.746420+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:14:11.747836+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261202T084000Z-f0ede407",
+            "bundle": "reports/daily/20261202T164001-281e90a5",
+            "finishedAt": "2026-12-02T08:40:04.301297+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "d203c24282dac5b61e777f76e3c703d38308696a57bb4948158a4fec76d93762",
+            "sourceManifests": {
+              "data/snapshots/20261202T164001-281e90a5-prices/manifest.json": "8276047f854bbe5289126c1ff48dd4c4dce0eb8f9476360616694b2924c5d98d",
+              "data/snapshots/20261202T164001-281e90a5-official/manifest.json": "799682d3d415dfc84a4aa82d534cf066c6cc343fc73d0cbd1ae53aa571ee7fe2"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:40:01.418924+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:40:01.419121+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:40:01.419057+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:40:03.588074+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:40:03.743856+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:40:03.744735+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261202T084204Z-85501c6c",
+            "bundle": "reports/daily/20261202T164205-3fcf4039",
+            "finishedAt": "2026-12-02T08:42:09.117366+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "71cbd957cc276490974ab4239711da3ac453be4b28c28c028fe4a0ab2e98396c",
+            "sourceManifests": {
+              "data/snapshots/20261202T164205-3fcf4039-prices/manifest.json": "b1b19f03660013cc2bd78562b154a1f185df490a9a5b2f3cb20fde12551fe6a4",
+              "data/snapshots/20261202T164205-3fcf4039-official/manifest.json": "91102a3f064d43e88b678b8032bfe53b484552952903daa82daebad68e056364"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:42:05.348961+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:42:05.348267+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:42:05.348499+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:42:07.470622+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:42:08.578695+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:42:08.579627+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261202T084409Z-adc3c0e0",
+            "bundle": "reports/daily/20261202T164409-e8136bdd",
+            "finishedAt": "2026-12-02T08:44:12.961499+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "54338265b3ae3c994dc66d63e5a5ba0fef539246595226b6e1204473a2d6a013",
+            "sourceManifests": {
+              "data/snapshots/20261202T164409-e8136bdd-prices/manifest.json": "73b19e3cd3576ffabfca48495c8dd680c4c22ff29f9a805024b889fbc664d55c",
+              "data/snapshots/20261202T164409-e8136bdd-official/manifest.json": "2bf56470d0f871cbbb9e4aab3bf962e98758ca29851eca566bd6ad1df5069ad8"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:44:10.063660+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:44:10.063529+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "562beea047d186a7b54c97364a8562653b7c4448f3ec432b4a9908214eb3bfec",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:44:10.063874+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:44:12.184249+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "084beb5c7e83b268d0d728b99ecd4fb754fb344e21e6e639125b886842236943",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-01",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T08:44:12.391458+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T08:44:12.392150+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261202T091000Z-28803f79",
+            "bundle": "reports/daily/20261202T171001-f55b608f",
+            "finishedAt": "2026-12-02T09:10:13.780811+00:00",
+            "result": "published",
+            "error": null,
+            "operationManifestSha256": "364d318fe5c21bd118561bee1b8f55a16fe23bbfa6e17a6b77ee48cf5e15ee10",
+            "sourceManifests": {
+              "data/snapshots/20261202T171001-f55b608f-prices/manifest.json": "03605968f84e5092314f9c4a8544592a1460544a8294912b72e909a4adace8b6",
+              "data/snapshots/20261202T171001-f55b608f-official/manifest.json": "871fdbfd0b0ca359700553485470ac21db3b5552b3786c8a3b3083f9978b443d"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T09:10:01.399629+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "7cbe67b6a5147822e4ad8c81d70da39949b8c45bd684031361a3ad3768476fa2",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T09:10:01.399859+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T09:10:01.399795+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "22d3c2f3fca9855179a1b3824b28f1c64e4110979d70103c56f7b0684433bfb9",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T09:10:03.543742+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261202&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-02T09:10:03.757590+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "dc04fac8f0640886e060b992264dcccb42d47607c8e9ecae6a94f1d49d5fb752",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.156",
+                  "high": "4.168",
+                  "low": "4.128",
+                  "close": "4.151"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-02T09:10:03.758773+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf2db7d317a4b160597012915785cd5e2192e92dc1c275c7bafdef0077b45337",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.579",
+                  "high": "141.622",
+                  "low": "141.518",
+                  "close": "141.602"
+                },
+                "lastDate": "2026-12-02",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": "2026-12-03",
+        "scheduledPublishAt": "2026-12-03T09:10:13.540973+00:00",
+        "blockedAttempts": 6,
+        "attempts": [
+          {
+            "operation": "reports/operations/20261203T081000Z-86bed08f",
+            "bundle": "reports/daily/20261203T161001-ca69c6a6",
+            "finishedAt": "2026-12-03T08:10:04.511308+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "bc08cf5ff69d02f63086836a4c8c275c30012539489425e4a0c15a6efc1175c0",
+            "sourceManifests": {
+              "data/snapshots/20261203T161001-ca69c6a6-prices/manifest.json": "0742a5a00e3a27ac421c2c569285c9d220ece71929168312577bfc7307a86822",
+              "data/snapshots/20261203T161001-ca69c6a6-official/manifest.json": "d294d8d5f7d6d3b5972d7c512213f42e6e57cf4c027c763c26ddfc939c9af869"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:10:01.481717+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:10:01.481996+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:10:01.481836+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:10:03.645607+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:10:03.970401+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:10:03.971872+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T081204Z-cabb0129",
+            "bundle": "reports/daily/20261203T161205-c8f5ba66",
+            "finishedAt": "2026-12-03T08:12:08.445408+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "24335aa37f8b4dbfa6031baae333f0c3c0ec2d2b257b2f7c1e14480b0d28963a",
+            "sourceManifests": {
+              "data/snapshots/20261203T161205-c8f5ba66-prices/manifest.json": "260e7b52cc9b93464ce69b2e06d0e90bafea80cbebb2989e646f16e3f303c8c2",
+              "data/snapshots/20261203T161205-c8f5ba66-official/manifest.json": "a03c6f00897716b595111423835bb7ae16421a236557911c0de57cfeb80f5da3"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:12:05.530482+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:12:05.531301+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:12:05.530932+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:12:07.694748+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:12:07.905973+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:12:07.905566+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T081408Z-7ca56d91",
+            "bundle": "reports/daily/20261203T161409-1f97b12f",
+            "finishedAt": "2026-12-03T08:14:12.605550+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "c7ab71b962cb57301b81a0699c03a021d6623d4456b4efea1063326f9850739a",
+            "sourceManifests": {
+              "data/snapshots/20261203T161409-1f97b12f-prices/manifest.json": "96fb9d1038819d5471edf7908a9d65485dfab3fce6f97b2a98c3ac660a3327a7",
+              "data/snapshots/20261203T161409-1f97b12f-official/manifest.json": "bdbaaa2860d05cd2854f532868420645529cbd99728559d44f980efdd95516e2"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:14:09.575450+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:14:09.575978+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:14:09.575838+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:14:11.761929+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:14:12.076802+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:14:12.078272+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T084000Z-8df46759",
+            "bundle": "reports/daily/20261203T164001-ec0d7da8",
+            "finishedAt": "2026-12-03T08:40:04.405970+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "cdf6128fdb71ac395867ae2d170572751aae9f71d57105b9b694185124392369",
+            "sourceManifests": {
+              "data/snapshots/20261203T164001-ec0d7da8-prices/manifest.json": "d64c25f01ff2004007df6c4c542ec0bbcf3ee2da556e90533b846046bca17d8e",
+              "data/snapshots/20261203T164001-ec0d7da8-official/manifest.json": "a8d53ea539755e26bafe76493be2b75a467adf78565661561b3b20291a1734d6"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:40:01.395583+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:40:01.396416+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:40:01.396054+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:40:03.563284+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:40:03.849740+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:40:03.852172+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T084204Z-d9eef796",
+            "bundle": "reports/daily/20261203T164205-1dd1bffb",
+            "finishedAt": "2026-12-03T08:42:08.149680+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "a97f83d5854a55a767d26ecc814c204c53161aa589e597d6f11e5ff4ba3f57ef",
+            "sourceManifests": {
+              "data/snapshots/20261203T164205-1dd1bffb-prices/manifest.json": "67691db4b1bc8413f060f91e0e645b18d4291fe82744f43ce09ca04d34eea3a8",
+              "data/snapshots/20261203T164205-1dd1bffb-official/manifest.json": "7941bf6fef88b65b8410b34dd69257cebe466a90cfb74d13cd07377cdaaa2d9b"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:42:05.288004+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:42:05.287278+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:42:05.287812+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:42:07.406466+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:42:07.636523+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:42:07.637977+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T084408Z-2d7f5bd1",
+            "bundle": "reports/daily/20261203T164408-6639005e",
+            "finishedAt": "2026-12-03T08:44:12.012867+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "2d565a4baf567346113de0e5dda2e74df218036c7edbb8db427d7c664ae87bed",
+            "sourceManifests": {
+              "data/snapshots/20261203T164408-6639005e-prices/manifest.json": "bd220a09b15fbede27eab66dba02cd24b0c41a910869cd5da5a125591a026358",
+              "data/snapshots/20261203T164408-6639005e-official/manifest.json": "2a6160b316bbb8f09062b449e707b0871acd48bd192e56f809cd3792c3dee004"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:44:09.043603+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:44:09.044089+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:44:09.043906+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:44:11.200991+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:44:11.461347+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:44:11.461038+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T091000Z-241c4049",
+            "bundle": "reports/daily/20261203T171001-f9b9e152",
+            "finishedAt": "2026-12-03T09:10:13.540973+00:00",
+            "result": "published",
+            "error": null,
+            "operationManifestSha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc",
+            "sourceManifests": {
+              "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7",
+              "data/snapshots/20261203T171001-f9b9e152-official/manifest.json": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T09:10:01.421076+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T09:10:01.421892+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "55157ad7229916f1165e87905f6b7b665a36a1138de578c3da20ee12633285dc",
+                "requestName": "sohu_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T09:10:01.421989+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T09:10:03.607866+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "73bb9ce21031ec37c65bc30c02184ab732d89962ce8eaf1c768a4fa28df31e04",
+                "requestName": "sohu_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T09:10:03.724411+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T09:10:03.726052+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present",
+                "matchesPublishedOhlc": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cutoffReplay": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-03T16:45:00+08:00",
+    "days": [
+      {
+        "day": "2026-12-03",
+        "scheduledPublishAt": null,
+        "blockedAttempts": 6,
+        "attempts": [
+          {
+            "operation": "reports/operations/20261203T081000Z-86bed08f",
+            "bundle": "reports/daily/20261203T161001-ca69c6a6",
+            "finishedAt": "2026-12-03T08:10:04.511308+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "bc08cf5ff69d02f63086836a4c8c275c30012539489425e4a0c15a6efc1175c0",
+            "sourceManifests": {
+              "data/snapshots/20261203T161001-ca69c6a6-prices/manifest.json": "0742a5a00e3a27ac421c2c569285c9d220ece71929168312577bfc7307a86822",
+              "data/snapshots/20261203T161001-ca69c6a6-official/manifest.json": "d294d8d5f7d6d3b5972d7c512213f42e6e57cf4c027c763c26ddfc939c9af869"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:10:01.481717+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:10:01.481996+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:10:01.481836+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:10:03.645607+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:10:03.970401+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:10:03.971872+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T081204Z-cabb0129",
+            "bundle": "reports/daily/20261203T161205-c8f5ba66",
+            "finishedAt": "2026-12-03T08:12:08.445408+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "24335aa37f8b4dbfa6031baae333f0c3c0ec2d2b257b2f7c1e14480b0d28963a",
+            "sourceManifests": {
+              "data/snapshots/20261203T161205-c8f5ba66-prices/manifest.json": "260e7b52cc9b93464ce69b2e06d0e90bafea80cbebb2989e646f16e3f303c8c2",
+              "data/snapshots/20261203T161205-c8f5ba66-official/manifest.json": "a03c6f00897716b595111423835bb7ae16421a236557911c0de57cfeb80f5da3"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:12:05.530482+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:12:05.531301+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:12:05.530932+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:12:07.694748+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:12:07.905973+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:12:07.905566+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T081408Z-7ca56d91",
+            "bundle": "reports/daily/20261203T161409-1f97b12f",
+            "finishedAt": "2026-12-03T08:14:12.605550+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "c7ab71b962cb57301b81a0699c03a021d6623d4456b4efea1063326f9850739a",
+            "sourceManifests": {
+              "data/snapshots/20261203T161409-1f97b12f-prices/manifest.json": "96fb9d1038819d5471edf7908a9d65485dfab3fce6f97b2a98c3ac660a3327a7",
+              "data/snapshots/20261203T161409-1f97b12f-official/manifest.json": "bdbaaa2860d05cd2854f532868420645529cbd99728559d44f980efdd95516e2"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:14:09.575450+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:14:09.575978+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:14:09.575838+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:14:11.761929+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:14:12.076802+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:14:12.078272+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T084000Z-8df46759",
+            "bundle": "reports/daily/20261203T164001-ec0d7da8",
+            "finishedAt": "2026-12-03T08:40:04.405970+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "cdf6128fdb71ac395867ae2d170572751aae9f71d57105b9b694185124392369",
+            "sourceManifests": {
+              "data/snapshots/20261203T164001-ec0d7da8-prices/manifest.json": "d64c25f01ff2004007df6c4c542ec0bbcf3ee2da556e90533b846046bca17d8e",
+              "data/snapshots/20261203T164001-ec0d7da8-official/manifest.json": "a8d53ea539755e26bafe76493be2b75a467adf78565661561b3b20291a1734d6"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:40:01.395583+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:40:01.396416+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:40:01.396054+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:40:03.563284+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:40:03.849740+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:40:03.852172+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T084204Z-d9eef796",
+            "bundle": "reports/daily/20261203T164205-1dd1bffb",
+            "finishedAt": "2026-12-03T08:42:08.149680+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "a97f83d5854a55a767d26ecc814c204c53161aa589e597d6f11e5ff4ba3f57ef",
+            "sourceManifests": {
+              "data/snapshots/20261203T164205-1dd1bffb-prices/manifest.json": "67691db4b1bc8413f060f91e0e645b18d4291fe82744f43ce09ca04d34eea3a8",
+              "data/snapshots/20261203T164205-1dd1bffb-official/manifest.json": "7941bf6fef88b65b8410b34dd69257cebe466a90cfb74d13cd07377cdaaa2d9b"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:42:05.288004+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:42:05.287278+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:42:05.287812+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:42:07.406466+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:42:07.636523+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:42:07.637977+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              }
+            ]
+          },
+          {
+            "operation": "reports/operations/20261203T084408Z-2d7f5bd1",
+            "bundle": "reports/daily/20261203T164408-6639005e",
+            "finishedAt": "2026-12-03T08:44:12.012867+00:00",
+            "result": "blocked",
+            "error": "New source has missing/extra exchange dates",
+            "operationManifestSha256": "2d565a4baf567346113de0e5dda2e74df218036c7edbb8db427d7c664ae87bed",
+            "sourceManifests": {
+              "data/snapshots/20261203T164408-6639005e-prices/manifest.json": "bd220a09b15fbede27eab66dba02cd24b0c41a910869cd5da5a125591a026358",
+              "data/snapshots/20261203T164408-6639005e-official/manifest.json": "2a6160b316bbb8f09062b449e707b0871acd48bd192e56f809cd3792c3dee004"
+            },
+            "sources": [
+              {
+                "provider": "sina",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:44:09.043603+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+                "responseSha256": "6100364f8a1dc731857d206a44b1da60ccda5d2f72ddf18711687167b7eda66f",
+                "requestName": "sina_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:44:09.044089+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "98b12b100b2809a3b8dfb9103765e6a6f32eb3d361ec5d4861e28ff07924b7ee",
+                "requestName": "sohu_510300",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sina",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:44:09.043906+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+                "responseSha256": "93f5e44cf5206a83b2a58dcb165c0435d3909e416f6d1d7809cbeab75a89bfe1",
+                "requestName": "sina_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sohu",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:44:11.200991+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261203&stat=1&order=D&period=d&rt=json",
+                "responseSha256": "27b662d17750001ac6103a6e35b71ae6c6a7d213dabed7ace7b9ce3d8f57292f",
+                "requestName": "sohu_511010",
+                "targetOhlc": null,
+                "lastDate": "2026-12-02",
+                "status": "target_date_absent"
+              },
+              {
+                "provider": "sse",
+                "symbol": "510300",
+                "requestedAt": "2026-12-03T08:44:11.461347+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+                "responseSha256": "e341e287915bd96bc60c726f1895fd6ff18cc75cd357744dbbf8f5c5024b7299",
+                "requestName": "sse_dayk_510300",
+                "targetOhlc": {
+                  "open": "4.137",
+                  "high": "4.153",
+                  "low": "4.123",
+                  "close": "4.129"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              },
+              {
+                "provider": "sse",
+                "symbol": "511010",
+                "requestedAt": "2026-12-03T08:44:11.461038+00:00",
+                "httpStatus": 200,
+                "requestUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+                "responseSha256": "cf9b307428d93286bc09582d9973616d41a0f035cf37d357277691ba3fdd9838",
+                "requestName": "sse_dayk_511010",
+                "targetOhlc": {
+                  "open": "141.587",
+                  "high": "141.632",
+                  "low": "141.58",
+                  "close": "141.618"
+                },
+                "lastDate": "2026-12-03",
+                "status": "target_date_present"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
