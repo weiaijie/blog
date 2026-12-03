@@ -4,6 +4,7 @@ import { getJson } from '../state';
 import { apiUrl } from '../domain';
 import ObservationCoverage from './ObservationCoverage.vue';
 import ObservationRuntimeHealth from './ObservationRuntimeHealth.vue';
+import ObservationBreadthCoverage from './ObservationBreadthCoverage.vue';
 
 interface Source {
   url: string;
@@ -128,6 +129,7 @@ onBeforeUnmount(() => lifecycle.abort());
     <a :href="endpoint" class="primary-link" target="_blank" rel="noopener">Agent 数据 JSON ↗</a>
   </div>
   <ObservationRuntimeHealth />
+  <ObservationBreadthCoverage />
   <ObservationCoverage />
   <el-alert v-if="loadError" type="error" :title="loadError" :closable="false"/>
   <el-button v-if="loadError" @click="load">重新加载</el-button>

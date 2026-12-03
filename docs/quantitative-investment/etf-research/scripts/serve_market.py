@@ -252,6 +252,29 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:
                 self.log_error('Calendar evidence unavailable: %s',exc)
                 status,body = 503,interactive.encode({'error':'年度交易日历证据暂无法核验。'})
+        elif path == '/api/v1/research/observation/breadth':
+            kind = 'application/json'
+            try:
+                from observation_breadth_status import breadth_view, production_paths as breadth_paths
+                from observation_status import parse_day
+                from etf_research.policy_events import TZ, instant
+                params = interactive.request_params(url.query, (), ('day','asOf'))
+                now = datetime.now(timezone.utc)
+                try:
+                    observed = instant(params['asOf']) if 'asOf' in params else now
+                    if observed>now:
+                        raise ValueError('核查时点须早于或等于当前时间。')
+                    day = parse_day(params['day']) if 'day' in params else observed.astimezone(TZ).date()
+                    if day>observed.astimezone(TZ).date():
+                        raise ValueError('交易日须早于或等于核查日。')
+                except ValueError as exc:
+                    raise interactive.InputError(str(exc)) from exc
+                body = interactive.encode(breadth_view(ROOT,*breadth_paths(),day,observed))
+            except interactive.InputError as exc:
+                status,body = 400,interactive.encode({'error':str(exc)})
+            except (OSError,ValueError,KeyError,TypeError,ArithmeticError,ImportError) as exc:
+                self.log_error('Market breadth unavailable: %s',exc)
+                status,body = 503,interactive.encode({'error':'沪市广度试点回执暂无法核验。'})
         elif path == '/api/v1/research/observation/runtime-health':
             kind = 'application/json'
             try:

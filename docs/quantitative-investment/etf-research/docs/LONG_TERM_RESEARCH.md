@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+沪市广度试点可在工作台与 Agent 同查按日进度、来源和镜像回执。[广度进度验收](../reports/2026-12-04-breadth-coverage-workbench/README.md)
+
 沪市广度已安排连续的独立收盘取证，按交易日积累原始证据。数据覆盖达标后按单独协议登记研究。[收盘取证试点](../reports/2026-12-04-scheduled-sse-breadth-pilot/README.md)
 
 沪市市场广度已完成一个真实收盘取证样例。候选输入的口径包含主板 A 股与科创板股票，连续采集及新实验登记另行验证。[沪市市场广度试点](../reports/2026-12-04-sse-market-breadth-pilot/README.md)

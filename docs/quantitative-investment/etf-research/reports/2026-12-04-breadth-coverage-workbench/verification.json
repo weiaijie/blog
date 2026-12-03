@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "candidateReadback": {
+    "current": {
+      "day": "2026-12-04",
+      "asOf": "2026-12-03T20:55:24.690040+00:00",
+      "pilotStartedOn": "2026-12-04",
+      "attempts": [],
+      "scheduledSample": null,
+      "referenceSample": {
+        "day": "2026-12-03",
+        "quoteAt": "2026-12-03T16:29:03+08:00",
+        "eligibleStocks": 2314,
+        "movement": {
+          "up": 1533,
+          "down": 707,
+          "flat": 74
+        },
+        "advancingShare": "0.6624891961970613656006914434",
+        "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+        "mode": "manual"
+      },
+      "slots": [
+        "2026-12-04T18:10:00+08:00",
+        "2026-12-04T18:35:00+08:00"
+      ],
+      "nextSlot": "2026-12-04T18:10:00+08:00",
+      "state": "awaiting_close"
+    },
+    "referenceBeforeCutoff": {
+      "day": "2026-12-03",
+      "asOf": "2026-12-04T04:50:21.999999+08:00",
+      "pilotStartedOn": "2026-12-04",
+      "attempts": [],
+      "scheduledSample": null,
+      "referenceSample": null,
+      "slots": [],
+      "nextSlot": null,
+      "state": "before_pilot"
+    },
+    "manualBeforeReceipt": {
+      "day": "2026-12-03",
+      "asOf": "2026-12-03T20:44:35.009164+00:00",
+      "pilotStartedOn": "2026-12-04",
+      "attempts": [
+        {
+          "run": "993545f68930429f83a6823a7fd3e015",
+          "mode": "manual",
+          "startedAt": "2026-12-03T20:44:29.842837+00:00",
+          "slot": null,
+          "state": "pending_receipt",
+          "readyAt": null,
+          "snapshot": null,
+          "sample": null
+        }
+      ],
+      "scheduledSample": null,
+      "referenceSample": null,
+      "slots": [],
+      "nextSlot": null,
+      "state": "before_pilot"
+    },
+    "manualAtReceipt": {
+      "day": "2026-12-03",
+      "asOf": "2026-12-03T20:44:35.009165+00:00",
+      "pilotStartedOn": "2026-12-04",
+      "attempts": [
+        {
+          "run": "993545f68930429f83a6823a7fd3e015",
+          "mode": "manual",
+          "startedAt": "2026-12-03T20:44:29.842837+00:00",
+          "slot": null,
+          "state": "verified",
+          "readyAt": "2026-12-03T20:44:35.009165+00:00",
+          "snapshot": "23754ed7de3eabb26119c392649139c243c4113729158fd9a1b2071c045e1d2e",
+          "sample": {
+            "day": "2026-12-03",
+            "quoteAt": "2026-12-03T16:29:03+08:00",
+            "eligibleStocks": 2314,
+            "movement": {
+              "up": 1533,
+              "down": 707,
+              "flat": 74
+            },
+            "advancingShare": "0.6624891961970613656006914434"
+          },
+          "mirrorVerified": true
+        }
+      ],
+      "scheduledSample": null,
+      "referenceSample": null,
+      "slots": [],
+      "nextSlot": null,
+      "state": "before_pilot"
+    }
+  },
+  "candidateBrowser": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "today": "awaiting_close",
+      "reference": 2314,
+      "history": "before_pilot",
+      "agentMatched": true,
+      "futureStatus": 400,
+      "earlierReferenceHidden": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "today": "awaiting_close",
+      "reference": 2314,
+      "history": "before_pilot",
+      "agentMatched": true,
+      "futureStatus": 400,
+      "earlierReferenceHidden": true
+    }
+  ],
+  "production": {
+    "files": {
+      "scripts/observation_breadth_status.py": "d2fde68bcab86dee9bb9ccfe8024a9ad28b43b427fdb47016977e56825bc8d51",
+      "scripts/serve_market.py": "8e326f10d1713767470f6f7b4a2a5da86ce389d94ace4f4f838c0e12faf9a3e5",
+      "site/workbench/assets/AttributionTable-CLLSFygb.js": "fb3f678465650af571a83a4b0c7878df09df63538eb8989de86f549384c427e0",
+      "site/workbench/assets/Catalog-BKh0hYrs.js": "4d15716d49e01c1ba5e4855b2cb2b11dc24f9e97fb60f9d3d193e898c1f4110b",
+      "site/workbench/assets/Chart-TxHYY4j0.js": "692c6afd5a41725d39de46051713fff2f265e7dd03f449e442c4d9f434f3cf85",
+      "site/workbench/assets/Compare-xMMmhwe5.js": "30a8900e92614356f2748d917194b5daa1f7db583af5adc89d03a9f5b488f528",
+      "site/workbench/assets/DataChanges-BQR2RgFo.js": "56591c54e5ffc955e52d9fb2edd51a6a723f1b58cc60dc259f69c4e067e99535",
+      "site/workbench/assets/DayDetail-CRQKLmVW.js": "a8a4813552ac518b17dd1fd692b4c027517a65588e6cf2f6ae0ad1c03250efbd",
+      "site/workbench/assets/Market-BqHXC4C4.js": "d8bbdc8e2453617c9744408e8f5da76f163e02c7772281d66a5b20f7f0568df1",
+      "site/workbench/assets/NewWindows-Dw9Af3Zi.js": "3c9f03fa0956645bbfb3f672ea77a5f64bd0884df0e93b5862c7f6ed61bbaae2",
+      "site/workbench/assets/Overview-CD6TlVwB.js": "cdca551d012e5966271295a305bc666df8a2dc39bf5d9baa504ad1b29342c237",
+      "site/workbench/assets/PolicyResearch-CkRfeODO.js": "f76271deb11123ff10c90031432091257c7a65540646153c3275e0f524f31c6d",
+      "site/workbench/assets/PolicyResearch-CtyHNLdx.css": "75a9b6cabd86f48f9047e0189c5b2669bdc43736aee1604fbad52b4b4ead0e3d",
+      "site/workbench/assets/Reports-9XLocdYP.js": "b45603ae9dd503b294c55aee07c3081780d22378469deee05db3697975da166f",
+      "site/workbench/assets/Research-Ctbi0HdO.js": "1422c3ae1b43dbbb713f59b458b2ebb13821fd6fc355a9f49480bfc1ad25ddb8",
+      "site/workbench/assets/StrategyGraph-CA-Op05P.js": "564298abd890860c4fc295cac670a849938cbf6ab298bd9c36273ba906cb6ff7",
+      "site/workbench/assets/index-UJ6XdKLT.js": "e59cf09b298d9ebb74bea8119d7348843b3650eba20ab6f30ec4266fefa049d3",
+      "site/workbench/.vite/manifest.json": "e24076401d032e8853b727a379a834dd6dac36429b6bd5a73377d0f71907204f",
+      "site/workbench/index.html": "c95b99ff022905d8849cd69cfe239e249b9e78bb5d3dab5e261b83cd4306e71b"
+    },
+    "addedRuntimeArchivePaths": [
+      "deploy/etf-research-breadth-pilot.service",
+      "deploy/etf-research-breadth-pilot.timer",
+      "scripts/audit_sse_market_breadth.py",
+      "scripts/observation_breadth_status.py",
+      "scripts/run_sse_market_breadth_pilot.py"
+    ],
+    "activeArchivePaths": 21226,
+    "productionInventorySha256": "359d91747cc917fc1121a6904e6561d7c17616c3f796247264cde4a0a2219811",
+    "api": {
+      "day": "2026-12-04",
+      "asOf": "2026-12-03T20:59:42.283081+00:00",
+      "pilotStartedOn": "2026-12-04",
+      "attempts": [],
+      "scheduledSample": null,
+      "referenceSample": {
+        "day": "2026-12-03",
+        "quoteAt": "2026-12-03T16:29:03+08:00",
+        "eligibleStocks": 2314,
+        "movement": {
+          "up": 1533,
+          "down": 707,
+          "flat": 74
+        },
+        "advancingShare": "0.6624891961970613656006914434",
+        "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+        "mode": "manual"
+      },
+      "slots": [
+        "2026-12-04T18:10:00+08:00",
+        "2026-12-04T18:35:00+08:00"
+      ],
+      "nextSlot": "2026-12-04T18:10:00+08:00",
+      "state": "awaiting_close"
+    },
+    "browser": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "errors": [],
+        "today": "awaiting_close",
+        "reference": 2314,
+        "history": "before_pilot",
+        "agentMatched": true,
+        "futureStatus": 400,
+        "earlierReferenceHidden": true
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "errors": [],
+        "today": "awaiting_close",
+        "reference": 2314,
+        "history": "before_pilot",
+        "agentMatched": true,
+        "futureStatus": 400,
+        "earlierReferenceHidden": true
+      }
+    ],
+    "accountArchiveAndFrozenProtocolsMatched": true,
+    "timerStatesAndClockValuesMatched": true,
+    "marketDataHttpStatus": 200
+  },
+  "tests": {
+    "python": 565,
+    "frontend": 6,
+    "repeatedBuildIdentical": true,
+    "buildManifestSha256": "e24076401d032e8853b727a379a834dd6dac36429b6bd5a73377d0f71907204f"
+  }
+}

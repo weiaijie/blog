@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+工作台与 Agent 已同源显示广度试点的收盘、补采、缺证和双盘回执状态。12 月 3 日的 66.25% 保留为人工参考。[广度进度验收](reports/2026-12-04-breadth-coverage-workbench/README.md)
+
 沪市市场广度已设独立试点日更，按交易所日历和实际定时时钟验收。试点每次保留原始回执与镜像结果，观察期继续积累样本。[收盘取证试点](reports/2026-12-04-scheduled-sse-breadth-pilot/README.md)
 
 沪市市场广度已有一个可复算试点日。12 月 3 日主板 A 股和科创板共 2,314 只合格股票，上涨 1,533 只。完整证据已做跨盘恢复验证。[沪市市场广度试点](reports/2026-12-04-sse-market-breadth-pilot/README.md)
