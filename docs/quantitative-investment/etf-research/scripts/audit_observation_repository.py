@@ -536,6 +536,8 @@ def main():
                         help='Rebuild when archived exchange financing data first became verifiable')
     checks.add_argument('--margin-reconciliation', action='store_true',
                         help='Reconcile financing balances and verify the frozen buy-share input')
+    checks.add_argument('--source-versions', action='store_true',
+                        help='Compare same-date numeric versions across verified source receipts')
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
@@ -551,12 +553,12 @@ def main():
     wants_restore = (args.decision_day is not None or args.label_batch is not None or args.label_accounting
                      or args.opening_audit
                      or args.baseline_audit or args.sample_ledger or args.policy_input_audit is not None
-                     or args.fund_flow_audit or wants_margin or wants_evaluation)
+                     or args.fund_flow_audit or args.source_versions or wants_margin or wants_evaluation)
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
     if args.as_of is not None and not (args.decision_day or args.label_accounting or args.opening_audit or args.baseline_audit
                                        or args.sample_ledger or args.policy_input_audit is not None or args.fund_flow_audit
-                                       or wants_margin or wants_evaluation):
+                                       or args.source_versions or wants_margin or wants_evaluation):
         parser.error('--as-of requires a decision or feature evidence query')
     if args.evaluation_archive is not None:
         from observation_evaluation_status import ARCHIVE_ID
@@ -609,6 +611,10 @@ def main():
             from observation_margin_reconciliation import margin_reconciliation
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['marginReconciliation'] = margin_reconciliation(destination, observed)
+        if args.source_versions:
+            from observation_source_versions import audit_source_versions
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['sourceVersions'] = audit_source_versions(destination, observed)
         if wants_evaluation:
             result['evaluationEvidence'] = verify_published_evaluation(
                 ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive,
