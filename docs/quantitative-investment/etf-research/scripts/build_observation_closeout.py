@@ -8,6 +8,7 @@ from audit_observation_repository import CATALOG, audit, reproduce_evaluation
 from forward_milestones import publication_report
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
 from observation_out_of_sample import VARIANT_NAMES
+from observation_sample_ledger import sample_ledger
 from run_research_observation import first_archive
 from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST
 from etf_research.policy_events import instant
@@ -149,7 +150,7 @@ def render(result):
                   f"并从封存的决策和标签重建 {forecast_audit['reproducedModels']} 份模型的训练样本。",
                   f"评估引用的 {label_audit['reproduced']} 个不同日期已按原时点复算，"
                   f"其中 {label_audit['complete']} 份完整标签、{label_audit['missing']} 份缺证记录。",
-                  '', '[完整评估、逐日排除原因、复算清单、各费用情景和 18 户原口径](result.json)', ''])
+                  '', '[完整评估、各日采集与入样证据、复算清单、各费用情景和 18 户原口径](result.json)', ''])
     return '\n'.join(lines)
 
 
@@ -158,6 +159,10 @@ def run(project, destination, *, archive=None):
         evidence = Path(temp)/'evidence'
         provenance = audit(project,read(project/CATALOG),destination=evidence)
         result=from_evidence(project,evidence/'ledger',evidence/'pack/archive',provenance,archive=archive)
+        if result['status']=='ready':
+            report = result['evaluation']
+            result['sampleLedger'] = sample_ledger(evidence/'ledger', evidence/'pack/archive',
+                instant(report['asOf']), assessment=(result['evaluationReceipt'], report))
     if result['status']!='ready':
         return result
     document=render(result)

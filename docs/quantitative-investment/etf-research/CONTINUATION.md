@@ -1,5 +1,7 @@
 # 自主接续入口
 
+已从 GitHub 对上四个交易日的独立采集、盘前引用、五日窗口及封存评估。夜间正式批次入库后，用 `--sample-ledger` 补查 12 月 4 日的实际补采、标签及评估引用。[逐日样本对账](reports/2026-12-04-study-sample-ledger/README.md)
+
 公开证据已独立复算四份盘前决策的 28 项量价输入。后续批次可用 `--baseline-audit` 按真实截止核对 21 个收盘、除息金额、二十日成交额分母及实际封存时点。[量价基线复算](reports/2026-12-04-baseline-input-audit/README.md)
 
 工作台首页及 Agent 已同查原 18 户逐源收盘回执。12 月 3 日显示六次搜狐缺日及 17:10 的三源发布，12 月 4 日收盘前显示等待。继续按实际回执核对后续日期。[收盘行情面板](reports/2026-12-04-daily-source-workbench/README.md)

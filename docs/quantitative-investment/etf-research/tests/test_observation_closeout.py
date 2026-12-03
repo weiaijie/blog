@@ -149,7 +149,12 @@ class StudyCloseoutTests(unittest.TestCase):
             with patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=dict(status='final_labels_pending')):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'final_labels_pending')
             self.assertFalse(output.exists())
-            with patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=ready):
+            ledger = dict(rows=[], status='verified')
+            with (patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=ready),
+                  patch.object(closeout,'sample_ledger',return_value=ledger) as samples):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'ready')
+            self.assertEqual(samples.call_args.args[2].isoformat(), STAMP)
+            self.assertEqual(samples.call_args.kwargs['assessment'][0], RECEIPT)
+            self.assertEqual(read(output/'result.json')['sampleLedger'], ledger)
             self.assertEqual(read(output/'result.json'),ready)
             self.assertIn(RECEIPT['archiveSha256'],(output/'README.md').read_text(encoding='utf-8'))

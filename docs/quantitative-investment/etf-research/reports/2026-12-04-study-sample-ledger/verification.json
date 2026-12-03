@@ -1,0 +1,3313 @@
+{
+  "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+  "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+  "sampleLedger": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-03T22:20:00.673760+08:00",
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "status": "verified",
+    "finalOn": "2027-11-28",
+    "calendarUnknownYear": null,
+    "openingAnchor": {
+      "day": "2026-11-27",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 17,
+      "latest": {
+        "id": "20261130T002500Z-05c12c1d",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-11-30T00:25:00.759324+00:00",
+        "finishedAt": "2026-11-30T00:25:04.982760+00:00",
+        "archivedAt": "2026-11-30T00:25:05.304559+00:00",
+        "qualified": true,
+        "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+        "resultSha256": "58036a6a1a8b5e069af8af69c84e93b632c5602bd6d9a95bdd25f8bdc5491eee",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-11-30T00:25:05.304559+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "6352369650.000000",
+              "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-25441020.00000",
+              "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "930379000000.00",
+              "readyAt": "2026-11-30T00:25:04.308941+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1106187770001",
+                "residualCny": "26"
+              },
+              "readyAt": "2026-11-30T00:25:04.308941+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-11-30T08:25:00+08:00",
+            "recordedTriggerAt": "2026-11-30T08:25:00.573088+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": [],
+      "attempts": [
+        {
+          "id": "20261127T090329Z-f6cbc152",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T09:03:29.877227+00:00",
+          "finishedAt": "2026-11-27T09:03:32.690773+00:00",
+          "archivedAt": "2026-11-27T09:03:33.003911+00:00",
+          "qualified": false,
+          "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+          "resultSha256": "1bc1a6c48e7fa0fba711595b289a8b2d2d84d9c5cf43aac8e68a7e17bc9a8e06",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 10,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T09:03:33.003911+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T09:03:32.182076+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T090437Z-549300f6",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T09:04:37.883035+00:00",
+          "finishedAt": "2026-11-27T09:04:40.478056+00:00",
+          "archivedAt": "2026-11-27T09:04:40.809820+00:00",
+          "qualified": false,
+          "archiveSha256": "753df205e22f425adf24b9ee58986432121500b46e8da72b14e6a69bfbff7afe",
+          "resultSha256": "af4e9c59c673fb51896e114e04e429e35e6ce8f037daac9bf3ea2b860655007e",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 10,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T09:04:40.809820+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T09:04:39.910809+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T092054Z-465a8da5",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T09:20:54.881219+00:00",
+          "finishedAt": "2026-11-27T09:20:59.019537+00:00",
+          "archivedAt": "2026-11-27T09:20:59.334219+00:00",
+          "qualified": false,
+          "archiveSha256": "edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495",
+          "resultSha256": "17330d616013a12b430a372d0eee17adb3aa7c6c45eb3a6530971e66e128269a",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 10,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T09:20:59.334219+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T09:20:58.439113+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T101550Z-256804c5",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T10:15:50.890959+00:00",
+          "finishedAt": "2026-11-27T10:15:56.993529+00:00",
+          "archivedAt": "2026-11-27T10:15:57.390969+00:00",
+          "qualified": false,
+          "archiveSha256": "017e0acc24e5fd79e9a99656f8c8d5c7625cac9aa9bfab2ae9982a033f915455",
+          "resultSha256": "e833f77a07264672b124bfb510250121b8c8adbf4cfb29a667cc4ef2c04ed14e",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 10,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T10:15:57.390969+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T10:15:56.511958+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T104227Z-9666b266",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T10:42:27.880666+00:00",
+          "finishedAt": "2026-11-27T10:42:31.412289+00:00",
+          "archivedAt": "2026-11-27T10:42:31.751817+00:00",
+          "qualified": false,
+          "archiveSha256": "23675205778886ec1f1634e3fcfe6c853e989bb85dd7287b2e84b51efe6ed50d",
+          "resultSha256": "0ddaf3e04cfcdd64a202af6c71aaf434ff01a3ec22d685105438a5e4ca4a425b",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 10,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T10:42:31.751817+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T10:42:30.914647+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T110404Z-2db2bafa",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T11:04:04.879897+00:00",
+          "finishedAt": "2026-11-27T11:04:07.696165+00:00",
+          "archivedAt": "2026-11-27T11:04:07.990746+00:00",
+          "qualified": false,
+          "archiveSha256": "ddeb5c617ef5e7307030c19b77f66afd51dc300d2b435e66b75c5e476d6a9db5",
+          "resultSha256": "9c9eeae28a5ce5c758efeff7337862149efc1eeb7871787e42331529f240bdf6",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 10,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T11:04:07.990746+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T11:04:07.194257+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T112424Z-6c1c8aab",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T11:24:24.883072+00:00",
+          "finishedAt": "2026-11-27T11:24:28.929057+00:00",
+          "archivedAt": "2026-11-27T11:24:29.341397+00:00",
+          "qualified": false,
+          "archiveSha256": "0ae51d184a37aa56a590bbfa759e33d3b46d185f81ca30e3f121c21964045a84",
+          "resultSha256": "b9da098bf5e54433348059f2bf59222223838b01d0d269f6cec54ac832ddf104",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T11:24:29.341397+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T11:24:28.358741+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T114000Z-18f4f01f",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T11:40:00.749987+00:00",
+          "finishedAt": "2026-11-27T11:40:03.900148+00:00",
+          "archivedAt": "2026-11-27T11:40:04.205928+00:00",
+          "qualified": false,
+          "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+          "resultSha256": "6c44ee559cf26e7b10599b0e72c5f33d5811a26cf587ad2560f1087148995c69",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T11:40:04.205928+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T11:40:03.401501+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T115450Z-c4c154d1",
+          "phase": "partial",
+          "scheduled": true,
+          "startedAt": "2026-11-27T11:54:50.896659+00:00",
+          "finishedAt": "2026-11-27T11:54:53.727831+00:00",
+          "archivedAt": "2026-11-27T11:54:54.077784+00:00",
+          "qualified": false,
+          "archiveSha256": "f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746",
+          "resultSha256": "8370310f0290257ba5154bb88592b5a403fdb84e3437cfcb324c4ef19e0e2e32",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T11:54:54.077784+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete",
+                  "nav_2026-11-27": "Same-valuation-date manager NAV is absent or unverified"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T11:54:53.191396+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manager_clock_unavailable",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T140500Z-8f740eb6",
+          "phase": "partial",
+          "scheduled": false,
+          "startedAt": "2026-11-27T14:05:00.740466+00:00",
+          "finishedAt": "2026-11-27T14:05:04.299145+00:00",
+          "archivedAt": "2026-11-27T14:05:04.775344+00:00",
+          "qualified": false,
+          "archiveSha256": "b137196606639612ec674efcd3dde9853412af3b7319f7659fcfe174c1f68292",
+          "resultSha256": "f41b7bd9da651750970683b303a679989c8d22b7c326e0ceb6bb0bff3bd06334",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T14:05:04.775344+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              },
+              "511010": {
+                "status": "unknown",
+                "issues": {
+                  "shares_20261127": "Cleared units absent or incomplete"
+                },
+                "estimatedNetSubscriptionCny": null,
+                "featureReadyAt": null
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T14:05:03.733884+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manual",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "510300",
+              "511010",
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T142348Z-eb3c721f",
+          "phase": "partial",
+          "scheduled": false,
+          "startedAt": "2026-11-27T14:23:48.059783+00:00",
+          "finishedAt": "2026-11-27T14:23:50.760206+00:00",
+          "archivedAt": "2026-11-27T14:23:51.063656+00:00",
+          "qualified": false,
+          "archiveSha256": "ad2e807dd76ea96dc62364198051b0d970537db0f3926c144ef3219953c1e02d",
+          "resultSha256": "cce7e2224066a7d4575cbd88bddc57877f33e7372edca9417726d0092f5a8292",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T14:23:51.063656+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-27T14:23:48.890703+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-27T14:23:48.890703+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T14:23:50.200929+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manual",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261127T185612Z-23c82eeb",
+          "phase": "partial",
+          "scheduled": false,
+          "startedAt": "2026-11-27T18:56:12.068659+00:00",
+          "finishedAt": "2026-11-27T18:56:15.207648+00:00",
+          "archivedAt": "2026-11-27T18:56:15.760359+00:00",
+          "qualified": false,
+          "archiveSha256": "d10bc860babb7b106c346d2bdf3647499c4fcf152fce942a232d935597576d55",
+          "resultSha256": "30d81211dcd00683e610a51d0fc82788661e7f162681cf7967ca0fde94878f0d",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-27T18:56:15.760359+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-27T18:56:13.145263+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-27T18:56:13.145263+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-27T18:56:14.616871+00:00"
+              },
+              "margin": {
+                "status": "unknown",
+                "balanceIdentity": null,
+                "readyAt": null,
+                "issues": {
+                  "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                }
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "manual",
+              "plannedAt": null,
+              "recordedTriggerAt": null
+            },
+            "missingSources": [
+              "margin"
+            ]
+          }
+        },
+        {
+          "id": "20261128T002500Z-0c6cf3d5",
+          "phase": "complete",
+          "scheduled": true,
+          "startedAt": "2026-11-28T00:25:00.764426+00:00",
+          "finishedAt": "2026-11-28T00:25:04.583557+00:00",
+          "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+          "qualified": true,
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "resultSha256": "c71112f6652049efb0bf0b9fb51dc730f3ae491b3157cae7a1244df3fcbec4ae",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-28T00:25:04.935958+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-28T00:25:02.003063+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-28T00:25:02.003063+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-28T00:25:03.944663+00:00"
+              },
+              "margin": {
+                "status": "verified",
+                "balanceIdentity": {
+                  "status": "mismatch",
+                  "expectedBalanceCny": "1106187770001",
+                  "residualCny": "26"
+                },
+                "readyAt": "2026-11-28T00:25:03.944663+00:00",
+                "issues": {}
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "scheduled_slot_verified",
+              "plannedAt": "2026-11-28T08:25:00+08:00",
+              "recordedTriggerAt": "2026-11-28T08:25:00.573230+08:00"
+            },
+            "missingSources": []
+          }
+        },
+        {
+          "id": "20261128T114000Z-1d4a771b",
+          "phase": "complete",
+          "scheduled": true,
+          "startedAt": "2026-11-28T11:40:00.770078+00:00",
+          "finishedAt": "2026-11-28T11:40:06.361706+00:00",
+          "archivedAt": "2026-11-28T11:40:06.686039+00:00",
+          "qualified": true,
+          "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+          "resultSha256": "d593cb08ade0f46058e598851694ff56a2b55246c13d50c85fcd9926a7c8e8e9",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-28T11:40:06.686039+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-28T11:40:03.742065+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-28T11:40:03.742065+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-28T11:40:05.664178+00:00"
+              },
+              "margin": {
+                "status": "verified",
+                "balanceIdentity": {
+                  "status": "mismatch",
+                  "expectedBalanceCny": "1106187770001",
+                  "residualCny": "26"
+                },
+                "readyAt": "2026-11-28T11:40:05.664178+00:00",
+                "issues": {}
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "scheduled_slot_verified",
+              "plannedAt": "2026-11-28T19:40:00+08:00",
+              "recordedTriggerAt": "2026-11-28T19:40:00.573428+08:00"
+            },
+            "missingSources": []
+          }
+        },
+        {
+          "id": "20261129T002500Z-d3a47cdc",
+          "phase": "complete",
+          "scheduled": true,
+          "startedAt": "2026-11-29T00:25:00.765722+00:00",
+          "finishedAt": "2026-11-29T00:25:04.557796+00:00",
+          "archivedAt": "2026-11-29T00:25:04.900981+00:00",
+          "qualified": true,
+          "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+          "resultSha256": "74eac186a25f11926257832e95435ba93bf75ceb5c3bb2fc25ef7f011d7cbfcf",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-29T00:25:04.900981+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-29T00:25:01.959826+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-29T00:25:01.959826+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-29T00:25:03.882451+00:00"
+              },
+              "margin": {
+                "status": "verified",
+                "balanceIdentity": {
+                  "status": "mismatch",
+                  "expectedBalanceCny": "1106187770001",
+                  "residualCny": "26"
+                },
+                "readyAt": "2026-11-29T00:25:03.882451+00:00",
+                "issues": {}
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "scheduled_slot_verified",
+              "plannedAt": "2026-11-29T08:25:00+08:00",
+              "recordedTriggerAt": "2026-11-29T08:25:00.573217+08:00"
+            },
+            "missingSources": []
+          }
+        },
+        {
+          "id": "20261129T114000Z-d3053850",
+          "phase": "complete",
+          "scheduled": true,
+          "startedAt": "2026-11-29T11:40:00.778965+00:00",
+          "finishedAt": "2026-11-29T11:40:04.571831+00:00",
+          "archivedAt": "2026-11-29T11:40:04.926279+00:00",
+          "qualified": true,
+          "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+          "resultSha256": "c1e70230fc9b83a9b2f7d0124e526ff0d207d9e3f28336c960664d30b95478fe",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-29T11:40:04.926279+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-29T11:40:01.865866+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-29T11:40:01.865866+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-29T11:40:03.876150+00:00"
+              },
+              "margin": {
+                "status": "verified",
+                "balanceIdentity": {
+                  "status": "mismatch",
+                  "expectedBalanceCny": "1106187770001",
+                  "residualCny": "26"
+                },
+                "readyAt": "2026-11-29T11:40:03.876150+00:00",
+                "issues": {}
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "scheduled_slot_verified",
+              "plannedAt": "2026-11-29T19:40:00+08:00",
+              "recordedTriggerAt": "2026-11-29T19:40:00.573199+08:00"
+            },
+            "missingSources": []
+          }
+        },
+        {
+          "id": "20261130T002500Z-05c12c1d",
+          "phase": "complete",
+          "scheduled": true,
+          "startedAt": "2026-11-30T00:25:00.759324+00:00",
+          "finishedAt": "2026-11-30T00:25:04.982760+00:00",
+          "archivedAt": "2026-11-30T00:25:05.304559+00:00",
+          "qualified": true,
+          "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+          "resultSha256": "58036a6a1a8b5e069af8af69c84e93b632c5602bd6d9a95bdd25f8bdc5491eee",
+          "sources": {
+            "policy": {
+              "status": "archived",
+              "candidateCount": 11,
+              "reviewedCount": 0,
+              "issues": {},
+              "readyAt": "2026-11-30T00:25:05.304559+00:00"
+            },
+            "etf": {
+              "510300": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "6352369650.000000",
+                "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+              },
+              "511010": {
+                "status": "verified_estimate",
+                "issues": {},
+                "estimatedNetSubscriptionCny": "-25441020.00000",
+                "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+              }
+            },
+            "market": {
+              "turnover": {
+                "status": "verified",
+                "cny": "930379000000.00",
+                "readyAt": "2026-11-30T00:25:04.308941+00:00"
+              },
+              "margin": {
+                "status": "verified",
+                "balanceIdentity": {
+                  "status": "mismatch",
+                  "expectedBalanceCny": "1106187770001",
+                  "residualCny": "26"
+                },
+                "readyAt": "2026-11-30T00:25:04.308941+00:00",
+                "issues": {}
+              }
+            }
+          },
+          "failedSources": [],
+          "qualificationEvidence": {
+            "timer": {
+              "state": "scheduled_slot_verified",
+              "plannedAt": "2026-11-30T08:25:00+08:00",
+              "recordedTriggerAt": "2026-11-30T08:25:00.573088+08:00"
+            },
+            "missingSources": []
+          }
+        }
+      ],
+      "firstQualified": {
+        "id": "20261128T002500Z-0c6cf3d5",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-11-28T00:25:00.764426+00:00",
+        "finishedAt": "2026-11-28T00:25:04.583557+00:00",
+        "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+        "qualified": true,
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+        "resultSha256": "c71112f6652049efb0bf0b9fb51dc730f3ae491b3157cae7a1244df3fcbec4ae",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-11-28T00:25:04.935958+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "6352369650.000000",
+              "featureReadyAt": "2026-11-28T00:25:02.003063+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-25441020.00000",
+              "featureReadyAt": "2026-11-28T00:25:02.003063+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "930379000000.00",
+              "readyAt": "2026-11-28T00:25:03.944663+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1106187770001",
+                "residualCny": "26"
+              },
+              "readyAt": "2026-11-28T00:25:03.944663+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-11-28T08:25:00+08:00",
+            "recordedTriggerAt": "2026-11-28T08:25:00.573230+08:00"
+          },
+          "missingSources": []
+        }
+      }
+    },
+    "phases": {
+      "initial_training": 4
+    },
+    "assessments": {
+      "policy": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "etf": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "margin": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "combined": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      }
+    },
+    "assessmentArchive": {
+      "archiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da",
+      "archivedAt": "2026-12-03T12:45:01.005617+00:00",
+      "cutoffAt": "2026-12-03T12:45:00.880430+00:00",
+      "status": "observation_in_progress"
+    },
+    "assessmentIssues": {
+      "unverified": 0,
+      "pending": 0
+    },
+    "rows": [
+      {
+        "day": "2026-11-30",
+        "phase": "initial_training",
+        "fold": null,
+        "collection": {
+          "day": "2026-11-30",
+          "expected": true,
+          "status": "qualified",
+          "archivedAttempts": 2,
+          "latest": {
+            "id": "20261201T002500Z-f1f8da7a",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-01T00:25:00.762825+00:00",
+            "finishedAt": "2026-12-01T00:25:04.616233+00:00",
+            "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+            "qualified": true,
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-01T00:25:05.048853+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-8273750400.000000",
+                  "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-2829540.00000",
+                  "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "1095533000000.00",
+                  "readyAt": "2026-12-01T00:25:03.931171+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1135798371242",
+                    "residualCny": "-23"
+                  },
+                  "readyAt": "2026-12-01T00:25:03.931171+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-01T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-01T08:25:00.573293+08:00"
+              },
+              "missingSources": []
+            }
+          },
+          "issues": [],
+          "attempts": [
+            {
+              "id": "20261130T114000Z-0f90cff3",
+              "phase": "partial",
+              "scheduled": true,
+              "startedAt": "2026-11-30T11:40:00.226829+00:00",
+              "finishedAt": "2026-11-30T11:40:03.029916+00:00",
+              "archivedAt": "2026-11-30T11:40:03.367502+00:00",
+              "qualified": false,
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "resultSha256": "7f5c7c2273a8a0af1c5b144c63c70261cc0921b9f30bb09eef4ceecc4c980302",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-11-30T11:40:03.367502+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261130": "Cleared units absent or incomplete",
+                      "nav_2026-11-30": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  },
+                  "511010": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261130": "Cleared units absent or incomplete",
+                      "nav_2026-11-30": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "1095533000000.00",
+                    "readyAt": "2026-11-30T11:40:02.512277+00:00"
+                  },
+                  "margin": {
+                    "status": "unknown",
+                    "balanceIdentity": null,
+                    "readyAt": null,
+                    "issues": {
+                      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                    }
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-11-30T19:40:00+08:00",
+                  "recordedTriggerAt": "2026-11-30T19:40:00.019602+08:00"
+                },
+                "missingSources": [
+                  "510300",
+                  "511010",
+                  "margin"
+                ]
+              }
+            },
+            {
+              "id": "20261201T002500Z-f1f8da7a",
+              "phase": "complete",
+              "scheduled": true,
+              "startedAt": "2026-12-01T00:25:00.762825+00:00",
+              "finishedAt": "2026-12-01T00:25:04.616233+00:00",
+              "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+              "qualified": true,
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-12-01T00:25:05.048853+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "verified_estimate",
+                    "issues": {},
+                    "estimatedNetSubscriptionCny": "-8273750400.000000",
+                    "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                  },
+                  "511010": {
+                    "status": "verified_estimate",
+                    "issues": {},
+                    "estimatedNetSubscriptionCny": "-2829540.00000",
+                    "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "1095533000000.00",
+                    "readyAt": "2026-12-01T00:25:03.931171+00:00"
+                  },
+                  "margin": {
+                    "status": "verified",
+                    "balanceIdentity": {
+                      "status": "mismatch",
+                      "expectedBalanceCny": "1135798371242",
+                      "residualCny": "-23"
+                    },
+                    "readyAt": "2026-12-01T00:25:03.931171+00:00",
+                    "issues": {}
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-12-01T08:25:00+08:00",
+                  "recordedTriggerAt": "2026-12-01T08:25:00.573293+08:00"
+                },
+                "missingSources": []
+              }
+            }
+          ],
+          "firstQualified": {
+            "id": "20261201T002500Z-f1f8da7a",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-01T00:25:00.762825+00:00",
+            "finishedAt": "2026-12-01T00:25:04.616233+00:00",
+            "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+            "qualified": true,
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-01T00:25:05.048853+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-8273750400.000000",
+                  "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-2829540.00000",
+                  "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "1095533000000.00",
+                  "readyAt": "2026-12-01T00:25:03.931171+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1135798371242",
+                    "residualCny": "-23"
+                  },
+                  "readyAt": "2026-12-01T00:25:03.931171+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-01T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-01T08:25:00.573293+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "decision": {
+          "status": "eligible_inputs",
+          "scheduledAt": "2026-11-30T08:52:00+08:00",
+          "deadline": "2026-11-30T08:55:00+08:00",
+          "latest": {
+            "id": "f5a99237e1d0422f8eb0edc86a31328c",
+            "status": "eligible_inputs",
+            "startedAt": "2026-11-30T00:52:00.819318+00:00",
+            "archivedAt": "2026-11-30T00:52:06.878292+00:00",
+            "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+            "receiptSha256": "a4354aa057d5ac3bf2a95dc2797c9cc86951da57f4ed1cb54698ee029dffd6fd",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "featureGaps": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "forecastProduced": false,
+            "policyCoverage": {
+              "eventCount": null,
+              "coveredIntervals": 0,
+              "expectedIntervals": 5,
+              "intervals": [
+                {
+                  "startAt": "2026-11-23T08:55:00+08:00",
+                  "endAt": "2026-11-24T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-23T19:40:00+08:00",
+                    "2026-11-24T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-24T08:55:00+08:00",
+                  "endAt": "2026-11-25T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-24T19:40:00+08:00",
+                    "2026-11-25T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-25T08:55:00+08:00",
+                  "endAt": "2026-11-26T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-25T19:40:00+08:00",
+                    "2026-11-26T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-26T08:55:00+08:00",
+                  "endAt": "2026-11-27T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-26T19:40:00+08:00",
+                    "2026-11-27T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-27T08:55:00+08:00",
+                  "endAt": "2026-11-30T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-27T19:40:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                }
+              ],
+              "observedReviewedEventIds": [
+                "state-council-2026-11-27-stabilization"
+              ]
+            }
+          },
+          "attempts": [
+            {
+              "id": "f5a99237e1d0422f8eb0edc86a31328c",
+              "status": "eligible_inputs",
+              "startedAt": "2026-11-30T00:52:00.819318+00:00",
+              "archivedAt": "2026-11-30T00:52:06.878292+00:00",
+              "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+              "receiptSha256": "a4354aa057d5ac3bf2a95dc2797c9cc86951da57f4ed1cb54698ee029dffd6fd",
+              "availableVariants": {
+                "baseline": true,
+                "policy": false,
+                "etf": true,
+                "margin": true,
+                "combined": false
+              },
+              "featureGaps": {
+                "policyActiveCount": "five_decision_intervals_without_certified_review"
+              },
+              "forecastProduced": false,
+              "policyCoverage": {
+                "eventCount": null,
+                "coveredIntervals": 0,
+                "expectedIntervals": 5,
+                "intervals": [
+                  {
+                    "startAt": "2026-11-23T08:55:00+08:00",
+                    "endAt": "2026-11-24T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-23T19:40:00+08:00",
+                      "2026-11-24T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-24T08:55:00+08:00",
+                    "endAt": "2026-11-25T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-24T19:40:00+08:00",
+                      "2026-11-25T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-25T08:55:00+08:00",
+                    "endAt": "2026-11-26T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-25T19:40:00+08:00",
+                      "2026-11-26T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-26T08:55:00+08:00",
+                    "endAt": "2026-11-27T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-26T19:40:00+08:00",
+                      "2026-11-27T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-27T08:55:00+08:00",
+                    "endAt": "2026-11-30T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-27T19:40:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  }
+                ],
+                "observedReviewedEventIds": [
+                  "state-council-2026-11-27-stabilization"
+                ]
+              }
+            }
+          ]
+        },
+        "inputClock": {
+          "anchorDay": "2026-11-27",
+          "evidenceCutoff": "2026-11-30T00:52:00.819318+00:00",
+          "computedAt": "2026-11-30T00:52:06.762468+00:00"
+        },
+        "anchorDay": "2026-11-27",
+        "anchorQualification": {
+          "qualifiedByReferenceTime": true,
+          "referenceAt": "2026-11-30T00:52:00.819318+00:00",
+          "firstQualified": {
+            "id": "20261128T002500Z-0c6cf3d5",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-11-28T00:25:00.764426+00:00",
+            "finishedAt": "2026-11-28T00:25:04.583557+00:00",
+            "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+            "qualified": true,
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+            "resultSha256": "c71112f6652049efb0bf0b9fb51dc730f3ae491b3157cae7a1244df3fcbec4ae",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-11-28T00:25:04.935958+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "6352369650.000000",
+                  "featureReadyAt": "2026-11-28T00:25:02.003063+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-25441020.00000",
+                  "featureReadyAt": "2026-11-28T00:25:02.003063+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "930379000000.00",
+                  "readyAt": "2026-11-28T00:25:03.944663+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1106187770001",
+                    "residualCny": "26"
+                  },
+                  "readyAt": "2026-11-28T00:25:03.944663+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-11-28T08:25:00+08:00",
+                "recordedTriggerAt": "2026-11-28T08:25:00.573230+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "label": {
+          "sessions": [
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04"
+          ],
+          "notBefore": "2026-12-04T16:00:00+08:00",
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "status": "holding_period_incomplete"
+        },
+        "forecast": {
+          "status": "training_accumulation",
+          "fold": null,
+          "deadline": null,
+          "sessions": [],
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "sealedVariants": []
+        },
+        "assessment": {}
+      },
+      {
+        "day": "2026-12-01",
+        "phase": "initial_training",
+        "fold": null,
+        "collection": {
+          "day": "2026-12-01",
+          "expected": true,
+          "status": "qualified",
+          "archivedAttempts": 2,
+          "latest": {
+            "id": "20261202T002500Z-4bb083ad",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-02T00:25:00.774135+00:00",
+            "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+            "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+            "qualified": true,
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-02T00:25:05.895790+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "1826676720.000000",
+                  "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "318539250.00000",
+                  "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "888083000000.00",
+                  "readyAt": "2026-12-02T00:25:04.787801+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1142769086521",
+                    "residualCny": "567123418"
+                  },
+                  "readyAt": "2026-12-02T00:25:04.787801+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-02T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-02T08:25:00.573226+08:00"
+              },
+              "missingSources": []
+            }
+          },
+          "issues": [],
+          "attempts": [
+            {
+              "id": "20261201T114000Z-58bbe080",
+              "phase": "partial",
+              "scheduled": true,
+              "startedAt": "2026-12-01T11:40:00.774678+00:00",
+              "finishedAt": "2026-12-01T11:40:03.830762+00:00",
+              "archivedAt": "2026-12-01T11:40:04.141120+00:00",
+              "qualified": false,
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "resultSha256": "828735718aba5d0ed7f77a741c3dd31c83ebb5cabf6f7ad30b97746dcaff845a",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-12-01T11:40:04.141120+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261201": "Cleared units absent or incomplete",
+                      "nav_2026-12-01": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  },
+                  "511010": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261201": "Cleared units absent or incomplete",
+                      "nav_2026-12-01": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "888083000000.00",
+                    "readyAt": "2026-12-01T11:40:03.333360+00:00"
+                  },
+                  "margin": {
+                    "status": "unknown",
+                    "balanceIdentity": null,
+                    "readyAt": null,
+                    "issues": {
+                      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                    }
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-12-01T19:40:00+08:00",
+                  "recordedTriggerAt": "2026-12-01T19:40:00.573246+08:00"
+                },
+                "missingSources": [
+                  "510300",
+                  "511010",
+                  "margin"
+                ]
+              }
+            },
+            {
+              "id": "20261202T002500Z-4bb083ad",
+              "phase": "complete",
+              "scheduled": true,
+              "startedAt": "2026-12-02T00:25:00.774135+00:00",
+              "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+              "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+              "qualified": true,
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-12-02T00:25:05.895790+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "verified_estimate",
+                    "issues": {},
+                    "estimatedNetSubscriptionCny": "1826676720.000000",
+                    "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                  },
+                  "511010": {
+                    "status": "verified_estimate",
+                    "issues": {},
+                    "estimatedNetSubscriptionCny": "318539250.00000",
+                    "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "888083000000.00",
+                    "readyAt": "2026-12-02T00:25:04.787801+00:00"
+                  },
+                  "margin": {
+                    "status": "verified",
+                    "balanceIdentity": {
+                      "status": "mismatch",
+                      "expectedBalanceCny": "1142769086521",
+                      "residualCny": "567123418"
+                    },
+                    "readyAt": "2026-12-02T00:25:04.787801+00:00",
+                    "issues": {}
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-12-02T08:25:00+08:00",
+                  "recordedTriggerAt": "2026-12-02T08:25:00.573226+08:00"
+                },
+                "missingSources": []
+              }
+            }
+          ],
+          "firstQualified": {
+            "id": "20261202T002500Z-4bb083ad",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-02T00:25:00.774135+00:00",
+            "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+            "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+            "qualified": true,
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-02T00:25:05.895790+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "1826676720.000000",
+                  "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "318539250.00000",
+                  "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "888083000000.00",
+                  "readyAt": "2026-12-02T00:25:04.787801+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1142769086521",
+                    "residualCny": "567123418"
+                  },
+                  "readyAt": "2026-12-02T00:25:04.787801+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-02T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-02T08:25:00.573226+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "decision": {
+          "status": "eligible_inputs",
+          "scheduledAt": "2026-12-01T08:52:00+08:00",
+          "deadline": "2026-12-01T08:55:00+08:00",
+          "latest": {
+            "id": "683f11070fcd4976863e60916800b04b",
+            "status": "eligible_inputs",
+            "startedAt": "2026-12-01T00:52:00.819271+00:00",
+            "archivedAt": "2026-12-01T00:52:08.656688+00:00",
+            "archiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+            "receiptSha256": "6f2451f4367b78399e8c860f16a0e6d524299caf6cb9acba28b943bd3c39df17",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "featureGaps": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "forecastProduced": false,
+            "policyCoverage": {
+              "eventCount": null,
+              "coveredIntervals": 1,
+              "expectedIntervals": 5,
+              "intervals": [
+                {
+                  "startAt": "2026-11-24T08:55:00+08:00",
+                  "endAt": "2026-11-25T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-24T19:40:00+08:00",
+                    "2026-11-25T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-25T08:55:00+08:00",
+                  "endAt": "2026-11-26T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-25T19:40:00+08:00",
+                    "2026-11-26T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-26T08:55:00+08:00",
+                  "endAt": "2026-11-27T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-26T19:40:00+08:00",
+                    "2026-11-27T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-27T08:55:00+08:00",
+                  "endAt": "2026-11-30T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-27T19:40:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-30T08:55:00+08:00",
+                  "endAt": "2026-12-01T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": true,
+                  "missingPolls": [],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                }
+              ],
+              "observedReviewedEventIds": [
+                "state-council-2026-11-27-stabilization"
+              ]
+            }
+          },
+          "attempts": [
+            {
+              "id": "683f11070fcd4976863e60916800b04b",
+              "status": "eligible_inputs",
+              "startedAt": "2026-12-01T00:52:00.819271+00:00",
+              "archivedAt": "2026-12-01T00:52:08.656688+00:00",
+              "archiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+              "receiptSha256": "6f2451f4367b78399e8c860f16a0e6d524299caf6cb9acba28b943bd3c39df17",
+              "availableVariants": {
+                "baseline": true,
+                "policy": false,
+                "etf": true,
+                "margin": true,
+                "combined": false
+              },
+              "featureGaps": {
+                "policyActiveCount": "five_decision_intervals_without_certified_review"
+              },
+              "forecastProduced": false,
+              "policyCoverage": {
+                "eventCount": null,
+                "coveredIntervals": 1,
+                "expectedIntervals": 5,
+                "intervals": [
+                  {
+                    "startAt": "2026-11-24T08:55:00+08:00",
+                    "endAt": "2026-11-25T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-24T19:40:00+08:00",
+                      "2026-11-25T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-25T08:55:00+08:00",
+                    "endAt": "2026-11-26T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-25T19:40:00+08:00",
+                      "2026-11-26T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-26T08:55:00+08:00",
+                    "endAt": "2026-11-27T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-26T19:40:00+08:00",
+                      "2026-11-27T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-27T08:55:00+08:00",
+                    "endAt": "2026-11-30T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-27T19:40:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-30T08:55:00+08:00",
+                    "endAt": "2026-12-01T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": true,
+                    "missingPolls": [],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  }
+                ],
+                "observedReviewedEventIds": [
+                  "state-council-2026-11-27-stabilization"
+                ]
+              }
+            }
+          ]
+        },
+        "inputClock": {
+          "anchorDay": "2026-11-30",
+          "evidenceCutoff": "2026-12-01T00:52:00.819271+00:00",
+          "computedAt": "2026-12-01T00:52:08.540559+00:00"
+        },
+        "anchorDay": "2026-11-30",
+        "anchorQualification": {
+          "qualifiedByReferenceTime": true,
+          "referenceAt": "2026-12-01T00:52:00.819271+00:00",
+          "firstQualified": {
+            "id": "20261201T002500Z-f1f8da7a",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-01T00:25:00.762825+00:00",
+            "finishedAt": "2026-12-01T00:25:04.616233+00:00",
+            "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+            "qualified": true,
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-01T00:25:05.048853+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-8273750400.000000",
+                  "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-2829540.00000",
+                  "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "1095533000000.00",
+                  "readyAt": "2026-12-01T00:25:03.931171+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1135798371242",
+                    "residualCny": "-23"
+                  },
+                  "readyAt": "2026-12-01T00:25:03.931171+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-01T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-01T08:25:00.573293+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "label": {
+          "sessions": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07"
+          ],
+          "notBefore": "2026-12-07T16:00:00+08:00",
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "status": "holding_period_incomplete"
+        },
+        "forecast": {
+          "status": "training_accumulation",
+          "fold": null,
+          "deadline": null,
+          "sessions": [],
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "sealedVariants": []
+        },
+        "assessment": {}
+      },
+      {
+        "day": "2026-12-02",
+        "phase": "initial_training",
+        "fold": null,
+        "collection": {
+          "day": "2026-12-02",
+          "expected": true,
+          "status": "qualified",
+          "archivedAttempts": 2,
+          "latest": {
+            "id": "20261203T002500Z-fca95fde",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-03T00:25:00.769656+00:00",
+            "finishedAt": "2026-12-03T00:25:04.442644+00:00",
+            "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+            "qualified": true,
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-03T00:25:04.823721+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-1988408520.000000",
+                  "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-4247430.00000",
+                  "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "836453000000.00",
+                  "readyAt": "2026-12-03T00:25:03.746663+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1149830314310",
+                    "residualCny": "413026187"
+                  },
+                  "readyAt": "2026-12-03T00:25:03.746663+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-03T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-03T08:25:00.573215+08:00"
+              },
+              "missingSources": []
+            }
+          },
+          "issues": [],
+          "attempts": [
+            {
+              "id": "20261202T114000Z-d88787d0",
+              "phase": "partial",
+              "scheduled": true,
+              "startedAt": "2026-12-02T11:40:00.769720+00:00",
+              "finishedAt": "2026-12-02T11:40:03.587674+00:00",
+              "archivedAt": "2026-12-02T11:40:03.917218+00:00",
+              "qualified": false,
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "resultSha256": "d5f5643b6a670a1b57ccaf320498d76c665dab27e2bb074902a2de6598c460a0",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-12-02T11:40:03.917218+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261202": "Cleared units absent or incomplete"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  },
+                  "511010": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261202": "Cleared units absent or incomplete",
+                      "nav_2026-12-02": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "836453000000.00",
+                    "readyAt": "2026-12-02T11:40:03.122211+00:00"
+                  },
+                  "margin": {
+                    "status": "unknown",
+                    "balanceIdentity": null,
+                    "readyAt": null,
+                    "issues": {
+                      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                    }
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-12-02T19:40:00+08:00",
+                  "recordedTriggerAt": "2026-12-02T19:40:00.573170+08:00"
+                },
+                "missingSources": [
+                  "510300",
+                  "511010",
+                  "margin"
+                ]
+              }
+            },
+            {
+              "id": "20261203T002500Z-fca95fde",
+              "phase": "complete",
+              "scheduled": true,
+              "startedAt": "2026-12-03T00:25:00.769656+00:00",
+              "finishedAt": "2026-12-03T00:25:04.442644+00:00",
+              "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+              "qualified": true,
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-12-03T00:25:04.823721+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "verified_estimate",
+                    "issues": {},
+                    "estimatedNetSubscriptionCny": "-1988408520.000000",
+                    "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                  },
+                  "511010": {
+                    "status": "verified_estimate",
+                    "issues": {},
+                    "estimatedNetSubscriptionCny": "-4247430.00000",
+                    "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "836453000000.00",
+                    "readyAt": "2026-12-03T00:25:03.746663+00:00"
+                  },
+                  "margin": {
+                    "status": "verified",
+                    "balanceIdentity": {
+                      "status": "mismatch",
+                      "expectedBalanceCny": "1149830314310",
+                      "residualCny": "413026187"
+                    },
+                    "readyAt": "2026-12-03T00:25:03.746663+00:00",
+                    "issues": {}
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-12-03T08:25:00+08:00",
+                  "recordedTriggerAt": "2026-12-03T08:25:00.573215+08:00"
+                },
+                "missingSources": []
+              }
+            }
+          ],
+          "firstQualified": {
+            "id": "20261203T002500Z-fca95fde",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-03T00:25:00.769656+00:00",
+            "finishedAt": "2026-12-03T00:25:04.442644+00:00",
+            "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+            "qualified": true,
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-03T00:25:04.823721+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-1988408520.000000",
+                  "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-4247430.00000",
+                  "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "836453000000.00",
+                  "readyAt": "2026-12-03T00:25:03.746663+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1149830314310",
+                    "residualCny": "413026187"
+                  },
+                  "readyAt": "2026-12-03T00:25:03.746663+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-03T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-03T08:25:00.573215+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "decision": {
+          "status": "eligible_inputs",
+          "scheduledAt": "2026-12-02T08:52:00+08:00",
+          "deadline": "2026-12-02T08:55:00+08:00",
+          "latest": {
+            "id": "87242dc5e1634cf5a272bcd5d3dbf32b",
+            "status": "eligible_inputs",
+            "startedAt": "2026-12-02T00:52:00.832416+00:00",
+            "archivedAt": "2026-12-02T00:52:10.058714+00:00",
+            "archiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+            "receiptSha256": "5b66f53c3d3350ecb3ae1234e878089a5762afc9ee2ae847455c57c1bfd9565e",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "featureGaps": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "forecastProduced": false,
+            "policyCoverage": {
+              "eventCount": null,
+              "coveredIntervals": 2,
+              "expectedIntervals": 5,
+              "intervals": [
+                {
+                  "startAt": "2026-11-25T08:55:00+08:00",
+                  "endAt": "2026-11-26T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-25T19:40:00+08:00",
+                    "2026-11-26T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-26T08:55:00+08:00",
+                  "endAt": "2026-11-27T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-26T19:40:00+08:00",
+                    "2026-11-27T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-27T08:55:00+08:00",
+                  "endAt": "2026-11-30T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-27T19:40:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-30T08:55:00+08:00",
+                  "endAt": "2026-12-01T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": true,
+                  "missingPolls": [],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-12-01T08:55:00+08:00",
+                  "endAt": "2026-12-02T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": true,
+                  "missingPolls": [],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                }
+              ],
+              "observedReviewedEventIds": [
+                "state-council-2026-11-27-stabilization"
+              ]
+            }
+          },
+          "attempts": [
+            {
+              "id": "87242dc5e1634cf5a272bcd5d3dbf32b",
+              "status": "eligible_inputs",
+              "startedAt": "2026-12-02T00:52:00.832416+00:00",
+              "archivedAt": "2026-12-02T00:52:10.058714+00:00",
+              "archiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+              "receiptSha256": "5b66f53c3d3350ecb3ae1234e878089a5762afc9ee2ae847455c57c1bfd9565e",
+              "availableVariants": {
+                "baseline": true,
+                "policy": false,
+                "etf": true,
+                "margin": true,
+                "combined": false
+              },
+              "featureGaps": {
+                "policyActiveCount": "five_decision_intervals_without_certified_review"
+              },
+              "forecastProduced": false,
+              "policyCoverage": {
+                "eventCount": null,
+                "coveredIntervals": 2,
+                "expectedIntervals": 5,
+                "intervals": [
+                  {
+                    "startAt": "2026-11-25T08:55:00+08:00",
+                    "endAt": "2026-11-26T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-25T19:40:00+08:00",
+                      "2026-11-26T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-26T08:55:00+08:00",
+                    "endAt": "2026-11-27T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-26T19:40:00+08:00",
+                      "2026-11-27T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-27T08:55:00+08:00",
+                    "endAt": "2026-11-30T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-27T19:40:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-30T08:55:00+08:00",
+                    "endAt": "2026-12-01T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": true,
+                    "missingPolls": [],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-12-01T08:55:00+08:00",
+                    "endAt": "2026-12-02T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": true,
+                    "missingPolls": [],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  }
+                ],
+                "observedReviewedEventIds": [
+                  "state-council-2026-11-27-stabilization"
+                ]
+              }
+            }
+          ]
+        },
+        "inputClock": {
+          "anchorDay": "2026-12-01",
+          "evidenceCutoff": "2026-12-02T00:52:00.832416+00:00",
+          "computedAt": "2026-12-02T00:52:09.971653+00:00"
+        },
+        "anchorDay": "2026-12-01",
+        "anchorQualification": {
+          "qualifiedByReferenceTime": true,
+          "referenceAt": "2026-12-02T00:52:00.832416+00:00",
+          "firstQualified": {
+            "id": "20261202T002500Z-4bb083ad",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-02T00:25:00.774135+00:00",
+            "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+            "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+            "qualified": true,
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-02T00:25:05.895790+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "1826676720.000000",
+                  "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "318539250.00000",
+                  "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "888083000000.00",
+                  "readyAt": "2026-12-02T00:25:04.787801+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1142769086521",
+                    "residualCny": "567123418"
+                  },
+                  "readyAt": "2026-12-02T00:25:04.787801+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-02T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-02T08:25:00.573226+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "label": {
+          "sessions": [
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08"
+          ],
+          "notBefore": "2026-12-08T16:00:00+08:00",
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "status": "holding_period_incomplete"
+        },
+        "forecast": {
+          "status": "training_accumulation",
+          "fold": null,
+          "deadline": null,
+          "sessions": [],
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "sealedVariants": []
+        },
+        "assessment": {}
+      },
+      {
+        "day": "2026-12-03",
+        "phase": "initial_training",
+        "fold": null,
+        "collection": {
+          "day": "2026-12-03",
+          "expected": true,
+          "status": "partial",
+          "archivedAttempts": 1,
+          "latest": {
+            "id": "20261203T114000Z-fdee18d1",
+            "phase": "partial",
+            "scheduled": true,
+            "startedAt": "2026-12-03T11:40:00.770975+00:00",
+            "finishedAt": "2026-12-03T11:40:09.436993+00:00",
+            "archivedAt": "2026-12-03T11:40:09.755650+00:00",
+            "qualified": false,
+            "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+            "resultSha256": "cdadd23fc49dcddbb5e6fcf348f4d6bb539caaec52a0724f4b6dd54eaba88260",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-03T11:40:09.755650+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "unknown",
+                  "issues": {
+                    "shares_20261203": "Cleared units absent or incomplete",
+                    "nav_510300": "Manager NAV series is unavailable or invalid",
+                    "nav_2026-12-02": "Same-valuation-date manager NAV is absent or unverified",
+                    "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+                  },
+                  "estimatedNetSubscriptionCny": null,
+                  "featureReadyAt": null
+                },
+                "511010": {
+                  "status": "unknown",
+                  "issues": {
+                    "shares_20261203": "Cleared units absent or incomplete",
+                    "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+                  },
+                  "estimatedNetSubscriptionCny": null,
+                  "featureReadyAt": null
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "729269000000.00",
+                  "readyAt": "2026-12-03T11:40:08.942486+00:00"
+                },
+                "margin": {
+                  "status": "unknown",
+                  "balanceIdentity": null,
+                  "readyAt": null,
+                  "issues": {
+                    "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                  }
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-03T19:40:00+08:00",
+                "recordedTriggerAt": "2026-12-03T19:40:00.573146+08:00"
+              },
+              "missingSources": [
+                "510300",
+                "511010",
+                "margin"
+              ]
+            }
+          },
+          "issues": [],
+          "attempts": [
+            {
+              "id": "20261203T114000Z-fdee18d1",
+              "phase": "partial",
+              "scheduled": true,
+              "startedAt": "2026-12-03T11:40:00.770975+00:00",
+              "finishedAt": "2026-12-03T11:40:09.436993+00:00",
+              "archivedAt": "2026-12-03T11:40:09.755650+00:00",
+              "qualified": false,
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "resultSha256": "cdadd23fc49dcddbb5e6fcf348f4d6bb539caaec52a0724f4b6dd54eaba88260",
+              "sources": {
+                "policy": {
+                  "status": "archived",
+                  "candidateCount": 11,
+                  "reviewedCount": 0,
+                  "issues": {},
+                  "readyAt": "2026-12-03T11:40:09.755650+00:00"
+                },
+                "etf": {
+                  "510300": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261203": "Cleared units absent or incomplete",
+                      "nav_510300": "Manager NAV series is unavailable or invalid",
+                      "nav_2026-12-02": "Same-valuation-date manager NAV is absent or unverified",
+                      "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  },
+                  "511010": {
+                    "status": "unknown",
+                    "issues": {
+                      "shares_20261203": "Cleared units absent or incomplete",
+                      "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+                    },
+                    "estimatedNetSubscriptionCny": null,
+                    "featureReadyAt": null
+                  }
+                },
+                "market": {
+                  "turnover": {
+                    "status": "verified",
+                    "cny": "729269000000.00",
+                    "readyAt": "2026-12-03T11:40:08.942486+00:00"
+                  },
+                  "margin": {
+                    "status": "unknown",
+                    "balanceIdentity": null,
+                    "readyAt": null,
+                    "issues": {
+                      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+                    }
+                  }
+                }
+              },
+              "failedSources": [],
+              "qualificationEvidence": {
+                "timer": {
+                  "state": "scheduled_slot_verified",
+                  "plannedAt": "2026-12-03T19:40:00+08:00",
+                  "recordedTriggerAt": "2026-12-03T19:40:00.573146+08:00"
+                },
+                "missingSources": [
+                  "510300",
+                  "511010",
+                  "margin"
+                ]
+              }
+            }
+          ],
+          "firstQualified": null
+        },
+        "decision": {
+          "status": "eligible_inputs",
+          "scheduledAt": "2026-12-03T08:52:00+08:00",
+          "deadline": "2026-12-03T08:55:00+08:00",
+          "latest": {
+            "id": "b5c244770fce417b8e655565bbf89fe1",
+            "status": "eligible_inputs",
+            "startedAt": "2026-12-03T00:52:00.828647+00:00",
+            "archivedAt": "2026-12-03T00:52:11.676383+00:00",
+            "archiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+            "receiptSha256": "0d6b7db9a9291d91e64cf3a887de8b3695b6b8604c6117367cbce434849797ff",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "featureGaps": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "forecastProduced": false,
+            "policyCoverage": {
+              "eventCount": null,
+              "coveredIntervals": 3,
+              "expectedIntervals": 5,
+              "intervals": [
+                {
+                  "startAt": "2026-11-26T08:55:00+08:00",
+                  "endAt": "2026-11-27T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-26T19:40:00+08:00",
+                    "2026-11-27T08:25:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-27T08:55:00+08:00",
+                  "endAt": "2026-11-30T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": false,
+                  "missingPolls": [
+                    "2026-11-27T19:40:00+08:00"
+                  ],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-11-30T08:55:00+08:00",
+                  "endAt": "2026-12-01T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": true,
+                  "missingPolls": [],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-12-01T08:55:00+08:00",
+                  "endAt": "2026-12-02T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": true,
+                  "missingPolls": [],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                },
+                {
+                  "startAt": "2026-12-02T08:55:00+08:00",
+                  "endAt": "2026-12-03T08:55:00+08:00",
+                  "sourceScope": "gov-list-csrc-home",
+                  "complete": true,
+                  "missingPolls": [],
+                  "upcomingPolls": [],
+                  "pendingReviews": []
+                }
+              ],
+              "observedReviewedEventIds": [
+                "state-council-2026-11-27-stabilization"
+              ]
+            }
+          },
+          "attempts": [
+            {
+              "id": "b5c244770fce417b8e655565bbf89fe1",
+              "status": "eligible_inputs",
+              "startedAt": "2026-12-03T00:52:00.828647+00:00",
+              "archivedAt": "2026-12-03T00:52:11.676383+00:00",
+              "archiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+              "receiptSha256": "0d6b7db9a9291d91e64cf3a887de8b3695b6b8604c6117367cbce434849797ff",
+              "availableVariants": {
+                "baseline": true,
+                "policy": false,
+                "etf": true,
+                "margin": true,
+                "combined": false
+              },
+              "featureGaps": {
+                "policyActiveCount": "five_decision_intervals_without_certified_review"
+              },
+              "forecastProduced": false,
+              "policyCoverage": {
+                "eventCount": null,
+                "coveredIntervals": 3,
+                "expectedIntervals": 5,
+                "intervals": [
+                  {
+                    "startAt": "2026-11-26T08:55:00+08:00",
+                    "endAt": "2026-11-27T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-26T19:40:00+08:00",
+                      "2026-11-27T08:25:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-27T08:55:00+08:00",
+                    "endAt": "2026-11-30T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": false,
+                    "missingPolls": [
+                      "2026-11-27T19:40:00+08:00"
+                    ],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-11-30T08:55:00+08:00",
+                    "endAt": "2026-12-01T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": true,
+                    "missingPolls": [],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-12-01T08:55:00+08:00",
+                    "endAt": "2026-12-02T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": true,
+                    "missingPolls": [],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  },
+                  {
+                    "startAt": "2026-12-02T08:55:00+08:00",
+                    "endAt": "2026-12-03T08:55:00+08:00",
+                    "sourceScope": "gov-list-csrc-home",
+                    "complete": true,
+                    "missingPolls": [],
+                    "upcomingPolls": [],
+                    "pendingReviews": []
+                  }
+                ],
+                "observedReviewedEventIds": [
+                  "state-council-2026-11-27-stabilization"
+                ]
+              }
+            }
+          ]
+        },
+        "inputClock": {
+          "anchorDay": "2026-12-02",
+          "evidenceCutoff": "2026-12-03T00:52:00.828647+00:00",
+          "computedAt": "2026-12-03T00:52:11.606949+00:00"
+        },
+        "anchorDay": "2026-12-02",
+        "anchorQualification": {
+          "qualifiedByReferenceTime": true,
+          "referenceAt": "2026-12-03T00:52:00.828647+00:00",
+          "firstQualified": {
+            "id": "20261203T002500Z-fca95fde",
+            "phase": "complete",
+            "scheduled": true,
+            "startedAt": "2026-12-03T00:25:00.769656+00:00",
+            "finishedAt": "2026-12-03T00:25:04.442644+00:00",
+            "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+            "qualified": true,
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+            "sources": {
+              "policy": {
+                "status": "archived",
+                "candidateCount": 11,
+                "reviewedCount": 0,
+                "issues": {},
+                "readyAt": "2026-12-03T00:25:04.823721+00:00"
+              },
+              "etf": {
+                "510300": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-1988408520.000000",
+                  "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                },
+                "511010": {
+                  "status": "verified_estimate",
+                  "issues": {},
+                  "estimatedNetSubscriptionCny": "-4247430.00000",
+                  "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+                }
+              },
+              "market": {
+                "turnover": {
+                  "status": "verified",
+                  "cny": "836453000000.00",
+                  "readyAt": "2026-12-03T00:25:03.746663+00:00"
+                },
+                "margin": {
+                  "status": "verified",
+                  "balanceIdentity": {
+                    "status": "mismatch",
+                    "expectedBalanceCny": "1149830314310",
+                    "residualCny": "413026187"
+                  },
+                  "readyAt": "2026-12-03T00:25:03.746663+00:00",
+                  "issues": {}
+                }
+              }
+            },
+            "failedSources": [],
+            "qualificationEvidence": {
+              "timer": {
+                "state": "scheduled_slot_verified",
+                "plannedAt": "2026-12-03T08:25:00+08:00",
+                "recordedTriggerAt": "2026-12-03T08:25:00.573215+08:00"
+              },
+              "missingSources": []
+            }
+          }
+        },
+        "label": {
+          "sessions": [
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09"
+          ],
+          "notBefore": "2026-12-09T16:00:00+08:00",
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "status": "holding_period_incomplete"
+        },
+        "forecast": {
+          "status": "training_accumulation",
+          "fold": null,
+          "deadline": null,
+          "sessions": [],
+          "readyAt": null,
+          "latest": null,
+          "attempts": [],
+          "sealedVariants": []
+        },
+        "assessment": {}
+      }
+    ]
+  },
+  "collectionBoundary": [
+    {
+      "asOf": "2026-12-01T00:25:05.048852+00:00",
+      "entryDay": "2026-11-30",
+      "collectionStatus": "partial",
+      "firstQualifiedArchive": null,
+      "decisionArchive": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2"
+    },
+    {
+      "asOf": "2026-12-01T00:25:05.048853+00:00",
+      "entryDay": "2026-11-30",
+      "collectionStatus": "qualified",
+      "firstQualifiedArchive": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+      "decisionArchive": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2"
+    }
+  ]
+}
