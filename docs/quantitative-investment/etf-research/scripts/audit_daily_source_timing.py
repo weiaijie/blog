@@ -1,6 +1,6 @@
 """Reproduce source availability from the original scheduled daily capture receipts."""
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -101,6 +101,29 @@ def day_view(root, day, observed):
     ordered = sorted(attempts, key=lambda attempt: instant(attempt['finishedAt']))
     return dict(day=str(day), scheduledPublishAt=accepted['finishedAt'] if accepted else None,
                 blockedAttempts=len(attempts)-int(accepted is not None), attempts=ordered)
+
+
+def daily_source_view(root, observed, day=None):
+    session_cutoff = completed_date(observed)
+    calendar = calendar_at(root, observed).ranges
+    if day is None:
+        first = session_cutoff-timedelta(days=31)
+        if any(str(year) not in calendar for year in range(first.year, session_cutoff.year+1)):
+            return dict(asOf=observed.isoformat(), status='calendar_unverified', day=None, attempts=[])
+        days = sessions_between(calendar, first, session_cutoff)
+        if not days:
+            return dict(asOf=observed.isoformat(), status='calendar_unverified', day=None, attempts=[])
+        day = days[-1]
+    base = dict(asOf=observed.isoformat(), day=str(day))
+    if str(day.year) not in calendar:
+        return dict(base, status='calendar_unverified', attempts=[])
+    if not sessions_between(calendar, day, day):
+        return dict(base, status='market_closed', attempts=[])
+    if day > session_cutoff:
+        return dict(base, status='waiting_close', attempts=[])
+    view = day_view(root, day, observed)
+    status = ('published' if view['scheduledPublishAt'] else 'blocked' if view['attempts'] else 'no_receipts')
+    return dict(view, asOf=base['asOf'], status=status)
 
 
 def main():

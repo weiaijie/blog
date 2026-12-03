@@ -211,6 +211,26 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError,ValueError,KeyError,TypeError,ArithmeticError,ImportError) as exc:
                 self.log_error('Forward milestone report unavailable: %s',exc)
                 status,body = 503,interactive.encode({'error':'前瞻模拟账户的检查点暂无法核验。'})
+        elif path == '/api/v1/research/daily-source-timing':
+            kind = 'application/json'
+            try:
+                from audit_daily_source_timing import daily_source_view
+                from etf_research.policy_events import TZ, instant
+                params = interactive.request_params(url.query, (), ('day','asOf'))
+                now = datetime.now(timezone.utc)
+                try:
+                    observed = instant(params['asOf']) if 'asOf' in params else now.astimezone(TZ)
+                    day = date.fromisoformat(params['day']) if 'day' in params else None
+                    if observed>now or (day and (day.isoformat()!=params['day'] or day>observed.astimezone(TZ).date())):
+                        raise ValueError('请使用 YYYY-MM-DD 日期，且日期与核查时点均须已到。')
+                except ValueError as exc:
+                    raise interactive.InputError(str(exc)) from exc
+                body = interactive.encode(daily_source_view(ROOT, observed, day))
+            except interactive.InputError as exc:
+                status,body = 400,interactive.encode({'error':str(exc)})
+            except (OSError,ValueError,KeyError,TypeError,ArithmeticError,ImportError) as exc:
+                self.log_error('Daily source audit unavailable: %s',exc)
+                status,body = 503,interactive.encode({'error':'收盘行情原件暂无法核验。'})
         elif path == '/api/v1/research/observation/calendar-watch':
             kind = 'application/json'
             try:
