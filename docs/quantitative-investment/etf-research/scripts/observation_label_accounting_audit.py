@@ -108,8 +108,10 @@ def reconcile_complete_payload(project, payload):
     ready_at = instant(bound['readyAt'])
     if ready_at > instant(payload['observedAt']):
         raise ValueError('Final close became available after the original label cutoff')
-    final = admitted_prices(project, sessions[-1], ready_at)
+    final = admitted_prices(project, sessions[-1], ready_at,
+                            allow_catchup=payload.get('priceEvidenceVersion')==2)
     if (final is None or final['evidence'] != bound['evidence']
+            or final.get('publicationThrough') != bound.get('publicationThrough')
             or instant(final['availableAt']) != ready_at):
         raise ValueError('Independent accounting could not bind the final close to the sealed label')
     cases = accounting_cases(final['data'], anchor, sessions, payload['opening'])
@@ -121,7 +123,9 @@ def audit_label_accounting(project, root, store, entry, observed, decision, labe
     cutoff = instant(sealed['observedAt']) if sealed is not None else observed
     result = dict(entryDay=str(entry), asOf=observed.isoformat(), accountingCutoff=cutoff.isoformat(),
                   labelStatus=label['status'], labelArchiveSha256=(label['receipt'] or {}).get('archiveSha256'))
-    readiness = input_readiness(project, root, store, entry, cutoff, decision, label)
+    allow_catchup = sealed is None or sealed.get('priceEvidenceVersion')==2
+    readiness = input_readiness(project, root, store, entry, cutoff, decision, label,
+                                allow_catchup=allow_catchup)
     complete = sealed is not None and sealed['labels'] is not None
     if not readiness or readiness.get('opening', {}).get('status') != 'opening_matched':
         if complete:
@@ -135,7 +139,8 @@ def audit_label_accounting(project, root, store, entry, observed, decision, labe
         if source['status'] != 'verified':
             break
         day = date.fromisoformat(source['day'])
-        found = admitted_prices(project, day, instant(source['readyAt']))
+        found = admitted_prices(project, day, instant(source['readyAt']),
+                                allow_catchup=allow_catchup and source['role']=='holding')
         if found is None or found['evidence'] != source['evidence']:
             raise ValueError(f'Price evidence changed during the label accounting audit for {day}')
         datasets[day] = found['data']

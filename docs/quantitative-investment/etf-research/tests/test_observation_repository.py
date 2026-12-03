@@ -263,7 +263,7 @@ class ObservationRepositoryTests(unittest.TestCase):
                            observedAt=checked.isoformat(), labels=None, gaps={'2026-12-04':'missing'},
                            decision=dict(path=relative, archiveSha256='3'*64, receiptSha256='4'*64))
             complete = dict(missing, status='evidence_complete', observedAt=complete_checked.isoformat(),
-                            labels={'fixture': ['100000', '100001']}, gaps={})
+                            priceEvidenceVersion=2, labels={'fixture': ['100000', '100001']}, gaps={})
             for attempt, payload, at in (('a'*32, missing, checked), ('b'*32, complete, complete_checked)):
                 ready = at + seal_lag
                 with (patch('seal_observation_labels.BINDINGS', (protocol, BASE_PATH)),
@@ -287,8 +287,9 @@ class ObservationRepositoryTests(unittest.TestCase):
             copytree(pack,project/'pack')
             restored=recovered/'ledger'
             restore_ledger(pack,restored)
-            def compute(project, root, store, entry, observed, *, decision_folder):
+            def compute(project, root, store, entry, observed, *, decision_folder, allow_catchup=False):
                 self.assertEqual((entry,decision_folder), (day,restored/relative))
+                self.assertEqual(allow_catchup,observed==complete_checked)
                 return missing if observed==checked else complete
 
             def select(root, store, entry, observed, *, planned):

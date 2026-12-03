@@ -152,8 +152,12 @@ def reproduce_label_attempt(project, root, store, folder, observed):
     if record['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
         raise ValueError('Research protocol differs from the sealed label')
     decision_folder = safe_path(root, saved['decision']['path'])
+    version = saved.get('priceEvidenceVersion')
+    if version not in (None, 2):
+        raise ValueError('Unknown sealed label price evidence version')
+    options = {'allow_catchup': True} if version == 2 else {}
     replay = assemble_label(project, root, store, date.fromisoformat(saved['entryDay']),
-                            instant(saved['observedAt']), decision_folder=decision_folder)
+                            instant(saved['observedAt']), decision_folder=decision_folder, **options)
     if replay != saved:
         raise ValueError('The published label does not reproduce at its original cutoff')
     accounting = None

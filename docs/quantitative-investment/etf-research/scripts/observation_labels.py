@@ -105,13 +105,15 @@ def serial_results(data, window, opening):
     return comparisons
 
 
-def assemble_label(project, observations, store, entry, observed, *, decision_folder=None):
+def assemble_label(project, observations, store, entry, observed, *, decision_folder=None, allow_catchup=False):
     window = label_window(project,entry,observed)
     base = dict(schemaVersion=1,mode='scheduled_candidate' if decision_folder else 'validation',
                 entryDay=str(entry),anchorDay=str(window.anchor),
                 sessions=[str(day) for day in window.sessions],lastSession=str(window.last),
                 observedAt=observed.isoformat(),notBefore=label_floor(window).isoformat(),
                 decision=None,prices={},openingEvidence=[],openingIssues=[],opening={},gaps={},labels=None)
+    if allow_catchup:
+        base['priceEvidenceVersion'] = 2
     data_ceiling = deadline(entry)
     anchor_refs = None
     if decision_folder:
@@ -131,7 +133,9 @@ def assemble_label(project, observations, store, entry, observed, *, decision_fo
     gaps = base['gaps']
     for day in (window.anchor,*window.sessions):
         try:
-            found = admitted_prices(project,day,data_ceiling if day==window.anchor else observed)
+            is_anchor = day==window.anchor
+            found = admitted_prices(project,day,data_ceiling if is_anchor else observed,
+                                    allow_catchup=allow_catchup and not is_anchor)
         except EVIDENCE_ERRORS as error:
             gaps[str(day)] = dict(reason='price_evidence_invalid',error=str(error)[:240])
             continue
@@ -143,7 +147,10 @@ def assemble_label(project, observations, store, entry, observed, *, decision_fo
             gaps[str(day)] = dict(reason='anchor_price_version_differs_from_sealed_decision')
             continue
         checked[day] = found['data']
-        base['prices'][str(day)] = dict(readyAt=found['availableAt'],evidence=found['evidence'])
+        proof = dict(readyAt=found['availableAt'],evidence=found['evidence'])
+        if 'publicationThrough' in found:
+            proof['publicationThrough'] = found['publicationThrough']
+        base['prices'][str(day)] = proof
     quotes,base['openingEvidence'],base['openingIssues'] = check_opens(observations,store,entry,observed)
     if not gaps:
         last = checked[window.last]

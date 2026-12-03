@@ -8,7 +8,7 @@ from etf_research.policy_events import instant
 from etf_research.publication import read
 
 
-def input_readiness(project, root, store, entry, observed, decision, label):
+def input_readiness(project, root, store, entry, observed, decision, label, *, allow_catchup=True):
     if decision['status'] != 'eligible_inputs' or not label['sessions']:
         return None
     try:
@@ -34,7 +34,8 @@ def input_readiness(project, root, store, entry, observed, decision, label):
             row['status'] = 'before_close_check'
             continue
         try:
-            found = admitted_prices(project, day, cutoff if anchor else observed)
+            found = admitted_prices(project, day, cutoff if anchor else observed,
+                                    allow_catchup=allow_catchup and not anchor)
         except EVIDENCE_ERRORS:
             row['status'] = 'price_evidence_invalid'
             continue
@@ -45,6 +46,8 @@ def input_readiness(project, root, store, entry, observed, decision, label):
             row['status'] = 'anchor_version_conflict'
             continue
         row.update(status='verified', readyAt=found['availableAt'], evidence=found['evidence'])
+        if 'publicationThrough' in found:
+            row['publicationThrough'] = found['publicationThrough']
         data[day] = found['data']
 
     quotes, receipts, issues = check_opens(root, store, entry, observed)

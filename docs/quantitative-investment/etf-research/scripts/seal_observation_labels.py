@@ -199,7 +199,7 @@ def run(root, prices, store):
         results=[]
         for _,entry,folder in waiting[:MAX_PER_RUN]:
             try:
-                payload=assemble_label(prices,root,store,entry,now(),decision_folder=folder)
+                payload=assemble_label(prices,root,store,entry,now(),decision_folder=folder,allow_catchup=True)
                 results.append(archive_label(root,store,invocation,payload,
                                              trigger=trigger,price_project=prices))
             except EVIDENCE_ERRORS as error:

@@ -29,8 +29,9 @@ class LabelReadinessTests(unittest.TestCase):
         label = dict(status='mature_unsealed', sessions=list(map(str, window.sessions)))
         data = SimpleNamespace(bars={'510300':{anchor:'original anchor'}, '511010':{anchor:'other close'}})
 
-        def evidence(_project, day, as_of):
+        def evidence(_project, day, as_of, *, allow_catchup):
             self.assertEqual(as_of, instant(cutoff) if day == anchor else observed)
+            self.assertEqual(allow_catchup,day != anchor)
             return (dict(data=data, availableAt=cutoff, evidence=refs)
                     if day != window.last else None)
 

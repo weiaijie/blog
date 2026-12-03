@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+五日标签可核验正式补发中的较早收盘，逐日比对三源并保留补发实际时点。旧回执沿用原版取证。[补发收盘证据](reports/2026-12-04-label-catchup-close-evidence/README.md)
+
 原 18 户周年复盘已能从首份覆盖到期估值日的合并补发账本中截取指标，保留实际发布出处。[周年估值与补发核验](reports/2026-12-04-forward-milestone-catchup/README.md)
 
 同日的清算份额、净值、成交额和沪市融资可按收报及归档时点逐版核对。已复算 25 次采集的 226 条数值记录。[来源版本核验](reports/2026-12-04-same-date-source-versions/README.md)

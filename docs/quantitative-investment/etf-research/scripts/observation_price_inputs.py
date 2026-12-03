@@ -1,4 +1,6 @@
 """Read admitted close inputs from the existing publication ledger."""
+from dataclasses import replace
+from datetime import date
 from decimal import Decimal as D
 from hashlib import sha256
 
@@ -68,12 +70,16 @@ def published_account_bundle(root, record, ceiling):
     return after,bundle,received,ready['input_sha256']
 
 
-def admitted_prices(root, anchor, ceiling):
+def admitted_prices(root, anchor, ceiling, *, allow_catchup=False):
     selected = admitted_operation(root,anchor,ceiling)
+    if selected is None and allow_catchup:
+        selected = admitted_operation(root,anchor,ceiling,require_account_binding=True,first=True,
+                                      covering_account_session=True)
     if selected is None:
         return None
     record, operation = selected
-    _,bundle,received,inputs = published_account_bundle(root,record,ceiling)
+    pointer,bundle,received,inputs = published_account_bundle(root,record,ceiling)
+    endpoint = date.fromisoformat(pointer['as_of'])
     snaps = root/'data/snapshots'
     intake = read(bundle/'admission.json')
     prices = inside(snaps,intake['snapshot'])
@@ -86,14 +92,27 @@ def admitted_prices(root, anchor, ceiling):
     if any(inputs.get(p.relative_to(root).as_posix())!=sha(p) for p in manifests):
         raise ValueError('Price snapshot differs from sealed publication')
     data, computed = load_incremental(snaps,prices.name)
-    if computed!=intake or data.sessions[-1]!=anchor:
+    if computed!=intake or data.sessions[-1]!=endpoint or anchor not in data.sessions:
         raise ValueError('Price admission did not reproduce')
-    if audit(official.name,prices.name,anchor,snapshots=snaps)!=official_audit:
+    if audit(official.name,prices.name,endpoint,snapshots=snaps)!=official_audit:
         raise ValueError('Exchange OHLC audit did not reproduce')
+    if endpoint != anchor:
+        for symbol in SYMBOLS:
+            bars = parse_dayk((official/('sse_dayk_'+symbol+'.body')).read_text(),symbol)
+            if anchor not in bars or any(getattr(data.bars[symbol][anchor],name) != value
+                                         for name,value in bars[anchor].items()):
+                raise ValueError('Missing or conflicting exchange daily bar for the catch-up session')
+        data = replace(data,sessions=tuple(day for day in data.sessions if day<=anchor),
+                       bars={symbol:{day:bar for day,bar in series.items() if day<=anchor}
+                             for symbol,series in data.bars.items()},
+                       dividends=tuple(event for event in data.dividends if event.announcement_date<=anchor))
 
     proofs = [operation/'manifest.json',bundle/'manifest.json',*manifests]
-    return dict(data=data, official=official, availableAt=received.isoformat(),
-                evidence=[dict(root='prices',path=p.relative_to(root).as_posix(),sha256=sha(p)) for p in proofs])
+    source = dict(data=data, official=official, availableAt=received.isoformat(),
+                  evidence=[dict(root='prices',path=p.relative_to(root).as_posix(),sha256=sha(p)) for p in proofs])
+    if endpoint != anchor:
+        source['publicationThrough'] = str(endpoint)
+    return source
 
 
 def establish_price_source(root, anchor, dates, ceiling):
