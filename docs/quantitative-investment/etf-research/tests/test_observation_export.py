@@ -8,6 +8,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
+from backup_independent_observations import backup, recover
 from etf_research.publication import atomic, lock, read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
 from run_observation_export import PUBLISHED, SERVICE, TIMER, capture_export_clock, chain, register_existing, seal_export
@@ -33,6 +34,29 @@ class ObservationExportTests(unittest.TestCase):
 
     def publish(self,spool,cutoff=CUTOFF):
         return seal_export(self.ledger,self.store,SEED,self.seed_sha,spool,cutoff,TRIGGER)
+
+    def test_recovery_capture_includes_live_receipts_ahead_of_the_night_export(self):
+        with TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            spool, target = base/'spool', base/'backup'
+            before = datetime.fromisoformat(verify(SEED)['asOf'])+timedelta(seconds=1)
+            night = self.publish(spool, before)
+            self.assertEqual(night['latest']['receipts'],{})
+            with self.assertRaisesRegex(ValueError, 'different filesystem'):
+                backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
+            self.assertFalse(target.exists())
+
+            # The isolated test models a separate volume without mounting another filesystem.
+            with patch('backup_independent_observations.require_separate_volume'):
+                saved = backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
+                repeated = backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
+            self.assertEqual(repeated['new_objects'],0)
+            self.assertEqual(saved['nightExports']['manifestSha256'],night['manifestSha256'])
+            self.assertGreater(saved['livePack']['receipts']['observation'],verify(SEED)['receipts']['observation'])
+            recovered = recover(target,saved['snapshot'],base/'restored')
+            self.assertEqual(recovered['nightExports'],saved['nightExports'])
+            self.assertEqual(recovered['restored']['receipts'],saved['livePack']['receipts'])
+            self.assertFalse(recovered['restored']['activates_services'])
 
     def test_single_batch_is_verified_and_same_invocation_cannot_append(self):
         with TemporaryDirectory() as temporary:
