@@ -1,5 +1,7 @@
 # 数据源与证据
 
+沪市融资余额可用汇总与明细逐券对账。12 月 1 日、2 日人工复查的八份响应与定时快照字节一致，研究输入使用可逐份复算的股票融资买入占比，核对净融资额留空。[余额对账与复查原件](reports/2026-12-04-margin-balance-reconciliation/README.md)
+
 [两融披露口径与实际就绪时间](reports/2026-12-04-margin-disclosure-timing/README.md)已复算 4 个通过样本和 1 个待核验样本。晚间和次晨按实际收报时点登记，使用 `--margin-timing` 可复核盘前可用性。
 
 [12 月 3 日夜间来源复查](reports/2026-12-04-overnight-official-sources/README.md)确认两只 ETF 的清算份额与净值在 12 月 4 日 00:59 已可核验，沪市两融仍缺 12 月 3 日，正式准入等待 08:25 定时回执。

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "publishedBatchCount": 7,
+  "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+  "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+  "liveComparison": {
+    "sealedBatchCount": 7,
+    "sealedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "unpublishedBatchIds": []
+  },
+  "restored": {
+    "asOf": "2026-12-03T14:20:00.673760+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 12,
+      "decisions": 4,
+      "evaluation": 7,
+      "monthly": 1,
+      "observation": 25,
+      "origin": 1,
+      "opening": 8,
+      "policy_review": 2
+    },
+    "archives": 57,
+    "files": 745,
+    "restoredArchiveFiles": 1775,
+    "activates_services": false
+  },
+  "marginReconciliation": {
+    "asOf": "2026-12-03T14:20:00.673760+00:00",
+    "calendarUnknownYear": 2027,
+    "days": [
+      {
+        "day": "2026-11-27",
+        "prior": "2026-11-26",
+        "status": "verified_source",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+        "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+        "detailRows": 2019,
+        "summaryMinusDetailCny": {
+          "rzye": 8529665531,
+          "rzmre": 0,
+          "rzche": 28113852
+        },
+        "priorSummaryBalanceCny": 1101070420322,
+        "summaryBalanceCny": 1106187770027,
+        "balanceResidualCny": 26,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 69852849086,
+        "turnoverCny": "930379000000.00",
+        "financingBuyShare": "0.07507999329950482545285308460",
+        "decomposition": null,
+        "decision": {
+          "entryDay": "2026-11-30",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.07507999329950482545285308460",
+          "readyAt": "2026-11-30T00:52:06.762468+00:00",
+          "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+          "referencedArchives": [
+            "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+          ],
+          "matchedArchives": [
+            "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+          ]
+        }
+      },
+      {
+        "day": "2026-11-30",
+        "prior": "2026-11-27",
+        "status": "verified_source",
+        "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+        "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+        "detailRows": 2019,
+        "summaryMinusDetailCny": {
+          "rzye": 8446017921,
+          "rzmre": 0,
+          "rzche": 83647611
+        },
+        "priorSummaryBalanceCny": 1106187770027,
+        "summaryBalanceCny": 1135798371219,
+        "balanceResidualCny": -23,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 110292801479,
+        "turnoverCny": "1095533000000.00",
+        "financingBuyShare": "0.1006750152473727400270005559",
+        "decomposition": {
+          "sharedSymbols": 2019,
+          "sharedResidualCny": -24,
+          "sharedSymbolsWithNonzeroResidual": 930,
+          "addedSymbols": [],
+          "addedResidualCny": 0,
+          "removedSymbols": [],
+          "removedResidualCny": 0,
+          "changeInSummaryMinusDetailCny": 1,
+          "priorSummaryRevisionCny": 0,
+          "largestShared": [
+            {
+              "symbol": "688507",
+              "residualCny": -5
+            },
+            {
+              "symbol": "513090",
+              "residualCny": -4
+            },
+            {
+              "symbol": "600276",
+              "residualCny": -4
+            },
+            {
+              "symbol": "601179",
+              "residualCny": -4
+            },
+            {
+              "symbol": "562800",
+              "residualCny": 3
+            },
+            {
+              "symbol": "588000",
+              "residualCny": 3
+            }
+          ]
+        },
+        "decision": {
+          "entryDay": "2026-12-01",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.1006750152473727400270005559",
+          "readyAt": "2026-12-01T00:52:08.540559+00:00",
+          "decisionArchiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+          "referencedArchives": [
+            "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+          ],
+          "matchedArchives": [
+            "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+          ]
+        }
+      },
+      {
+        "day": "2026-12-01",
+        "prior": "2026-11-30",
+        "status": "verified_source",
+        "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+        "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+        "detailRows": 2019,
+        "summaryMinusDetailCny": {
+          "rzye": 8438599492,
+          "rzmre": 0,
+          "rzche": 7295511
+        },
+        "priorSummaryBalanceCny": 1135798371219,
+        "summaryBalanceCny": 1143336209939,
+        "balanceResidualCny": 567123418,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 81350625769,
+        "turnoverCny": "888083000000.00",
+        "financingBuyShare": "0.09160250310950665647242431169",
+        "decomposition": {
+          "sharedSymbols": 2019,
+          "sharedResidualCny": 567246336,
+          "sharedSymbolsWithNonzeroResidual": 1886,
+          "addedSymbols": [],
+          "addedResidualCny": 0,
+          "removedSymbols": [],
+          "removedResidualCny": 0,
+          "changeInSummaryMinusDetailCny": -122918,
+          "priorSummaryRevisionCny": 0,
+          "largestShared": [
+            {
+              "symbol": "600036",
+              "residualCny": 27147988
+            },
+            {
+              "symbol": "601318",
+              "residualCny": 26058768
+            },
+            {
+              "symbol": "600519",
+              "residualCny": 25827121
+            },
+            {
+              "symbol": "600206",
+              "residualCny": 24792706
+            },
+            {
+              "symbol": "688629",
+              "residualCny": 18832572
+            },
+            {
+              "symbol": "600839",
+              "residualCny": -17118537
+            }
+          ]
+        },
+        "decision": {
+          "entryDay": "2026-12-02",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.09160250310950665647242431169",
+          "readyAt": "2026-12-02T00:52:09.971653+00:00",
+          "decisionArchiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+          "referencedArchives": [
+            "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+          ],
+          "matchedArchives": [
+            "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+          ]
+        }
+      },
+      {
+        "day": "2026-12-02",
+        "prior": "2026-12-01",
+        "status": "verified_source",
+        "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+        "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+        "detailRows": 2020,
+        "summaryMinusDetailCny": {
+          "rzye": 8421727818,
+          "rzmre": 0,
+          "rzche": 16810344
+        },
+        "priorSummaryBalanceCny": 1143336209939,
+        "summaryBalanceCny": 1150243340497,
+        "balanceResidualCny": 413026187,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 80874131825,
+        "turnoverCny": "836453000000.00",
+        "financingBuyShare": "0.09668700073405200292186171847",
+        "decomposition": {
+          "sharedSymbols": 2019,
+          "sharedResidualCny": 413087517,
+          "sharedSymbolsWithNonzeroResidual": 1980,
+          "addedSymbols": [
+            "688845"
+          ],
+          "addedResidualCny": 0,
+          "removedSymbols": [],
+          "removedResidualCny": 0,
+          "changeInSummaryMinusDetailCny": -61330,
+          "priorSummaryRevisionCny": 0,
+          "largestShared": [
+            {
+              "symbol": "600595",
+              "residualCny": 66271555
+            },
+            {
+              "symbol": "688766",
+              "residualCny": 31824419
+            },
+            {
+              "symbol": "601100",
+              "residualCny": -26739785
+            },
+            {
+              "symbol": "600487",
+              "residualCny": 24738862
+            },
+            {
+              "symbol": "600825",
+              "residualCny": -22182516
+            },
+            {
+              "symbol": "600549",
+              "residualCny": 19162730
+            }
+          ]
+        },
+        "decision": {
+          "entryDay": "2026-12-03",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.09668700073405200292186171847",
+          "readyAt": "2026-12-03T00:52:11.606949+00:00",
+          "decisionArchiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+          "referencedArchives": [
+            "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+          ],
+          "matchedArchives": [
+            "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+          ]
+        }
+      },
+      {
+        "day": "2026-12-03",
+        "status": "no_verified_scheduled_margin",
+        "decision": {
+          "entryDay": "2026-12-04",
+          "status": "pending"
+        },
+        "archiveIssues": []
+      }
+    ]
+  },
+  "historicalRecheck": {
+    "captureKind": "manual_recheck",
+    "forwardEligible": false,
+    "sources": [
+      {
+        "day": "2026-12-01",
+        "id": "20261203T171632Z-ad72132b-sse-research-day",
+        "manifestSha256": "e79a1c82b0e7cd9dfdfe9ded8dc8e631d12dd45aba7ad8062123bc387b164b3a",
+        "readAt": "2026-12-03T17:16:33.445562+00:00",
+        "sameResponses": [
+          "detail_20261201_1",
+          "detail_20261201_2",
+          "margin",
+          "market_20261201"
+        ],
+        "revisedResponses": [],
+        "sameMargin": true,
+        "responseHashes": {
+          "margin": {
+            "archivedSha256": "0030fd4e2dde2daeff517eed1af18ce5112819a4275581b387866ed733f42311",
+            "recheckedSha256": "0030fd4e2dde2daeff517eed1af18ce5112819a4275581b387866ed733f42311"
+          },
+          "market_20261201": {
+            "archivedSha256": "8bfb6b61be200ad0ce1abd7218482daaafd3f69407d612e1b634dd5de300f1f4",
+            "recheckedSha256": "8bfb6b61be200ad0ce1abd7218482daaafd3f69407d612e1b634dd5de300f1f4"
+          },
+          "detail_20261201_1": {
+            "archivedSha256": "5b14a6bf7c8a87def89ba4c3612403cad23db9e3c40f663a5f9a638f5ea18f5b",
+            "recheckedSha256": "5b14a6bf7c8a87def89ba4c3612403cad23db9e3c40f663a5f9a638f5ea18f5b"
+          },
+          "detail_20261201_2": {
+            "archivedSha256": "32a509754dc9514f15d9d446e8ae30557c8eb112afeb23493f48791e09a01f91",
+            "recheckedSha256": "32a509754dc9514f15d9d446e8ae30557c8eb112afeb23493f48791e09a01f91"
+          }
+        }
+      },
+      {
+        "day": "2026-12-02",
+        "id": "20261203T171632Z-d3062d64-sse-research-day",
+        "manifestSha256": "abec7d4510cad9a1b6a627d01169049512663b169638cc33fdf740a43a2f3176",
+        "readAt": "2026-12-03T17:16:33.383606+00:00",
+        "sameResponses": [
+          "detail_20261202_1",
+          "detail_20261202_2",
+          "margin",
+          "market_20261202"
+        ],
+        "revisedResponses": [],
+        "sameMargin": true,
+        "responseHashes": {
+          "margin": {
+            "archivedSha256": "4fac91a951b9337460bf60cc1e071726536d403068c8d49010f71f3cd4f990bf",
+            "recheckedSha256": "4fac91a951b9337460bf60cc1e071726536d403068c8d49010f71f3cd4f990bf"
+          },
+          "market_20261202": {
+            "archivedSha256": "e33928be00a891386397419ad7fbf45dc3477447b0d17f81798fd53591e2cbd3",
+            "recheckedSha256": "e33928be00a891386397419ad7fbf45dc3477447b0d17f81798fd53591e2cbd3"
+          },
+          "detail_20261202_1": {
+            "archivedSha256": "5e90987f57a5ff38f7e4c9986d4afed0154855fa84a8f2f1dfad24d4da804388",
+            "recheckedSha256": "5e90987f57a5ff38f7e4c9986d4afed0154855fa84a8f2f1dfad24d4da804388"
+          },
+          "detail_20261202_2": {
+            "archivedSha256": "22905965c14fe57b93d06736b410968e2a2e3e60fc55212ca08a14582a57c648",
+            "recheckedSha256": "22905965c14fe57b93d06736b410968e2a2e3e60fc55212ca08a14582a57c648"
+          }
+        }
+      }
+    ]
+  }
+}

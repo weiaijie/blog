@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from audit_observation_repository import (
     CATALOG, audit, margin_timing, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
 )
+from observation_margin_reconciliation import decompose
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 from run_observation_export import TIMER, seal_export
@@ -28,6 +29,26 @@ def first_published_batch():
 
 
 class ObservationRepositoryTests(unittest.TestCase):
+    def test_financing_components_reconcile_with_revised_prior_summary(self):
+        previous = dict(detail={'600000': {'rzye': 100}, '600001': {'rzye': 20}},
+                        summary={'rzye': 140}, totals={'rzye': 120})
+        current = dict(day='2026-12-02', previousSummary={'rzye': 141},
+                       detail={'600000': {'rzye': 115, 'rzmre': 20, 'rzche': 6},
+                               '600002': {'rzye': 12, 'rzmre': 0, 'rzche': 0}},
+                       summaryGap={'rzye': 19, 'rzmre': 0, 'rzche': 3},
+                       margin={'balanceIdentity': {'residualCny': '-6'}})
+        parts = decompose(current, previous)
+        self.assertEqual(parts['sharedResidualCny'], 1)
+        self.assertEqual(parts['addedSymbols'], ['600002'])
+        self.assertEqual(parts['addedResidualCny'], 12)
+        self.assertEqual(parts['removedSymbols'], ['600001'])
+        self.assertEqual(parts['removedResidualCny'], -20)
+        self.assertEqual(parts['changeInSummaryMinusDetailCny'], 1)
+        self.assertEqual(parts['priorSummaryRevisionCny'], 1)
+        current['margin']['balanceIdentity']['residualCny'] = '0'
+        with self.assertRaisesRegex(ValueError, 'does not add up'):
+            decompose(current, previous)
+
     def test_public_exports_match_live_prefix_and_restore_original_evidence(self):
         catalog = first_published_batch()
         row = catalog['batches'][0]

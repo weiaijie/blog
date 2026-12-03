@@ -405,6 +405,8 @@ def main():
     checks.add_argument('--label-batch', help='Recompute every label attempt in a verified export batch')
     checks.add_argument('--margin-timing', action='store_true',
                         help='Rebuild when archived exchange financing data first became verifiable')
+    checks.add_argument('--margin-reconciliation', action='store_true',
+                        help='Reconcile financing balances and verify the frozen buy-share input')
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
@@ -412,11 +414,12 @@ def main():
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
-    wants_restore = args.decision_day is not None or args.label_batch is not None or args.margin_timing or wants_evaluation
+    wants_margin = args.margin_timing or args.margin_reconciliation
+    wants_restore = args.decision_day is not None or args.label_batch is not None or wants_margin or wants_evaluation
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
-    if args.as_of is not None and not (args.decision_day or args.margin_timing or wants_evaluation):
-        parser.error('--as-of requires a decision, financing timing, or evaluation request')
+    if args.as_of is not None and not (args.decision_day or wants_margin or wants_evaluation):
+        parser.error('--as-of requires a decision, financing, or evaluation request')
     if args.evaluation_archive is not None:
         from observation_evaluation_status import ARCHIVE_ID
 
@@ -433,6 +436,10 @@ def main():
             result['labelBatchEvidence'] = verify_label_batch(ROOT, destination, catalog, args.label_batch)
         if args.margin_timing:
             result['marginTiming'] = margin_timing(destination, result['publishedThrough'], as_of=args.as_of)
+        if args.margin_reconciliation:
+            from observation_margin_reconciliation import margin_reconciliation
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['marginReconciliation'] = margin_reconciliation(destination, observed)
         if wants_evaluation:
             result['evaluationEvidence'] = verify_published_evaluation(
                 ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive)
