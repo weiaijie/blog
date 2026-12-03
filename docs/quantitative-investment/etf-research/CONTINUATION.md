@@ -1,5 +1,7 @@
 # 自主接续入口
 
+17:45 的整库服务已配置跨盘镜像，第二盘有 11 月 27 日至 12 月 3 日七份定时快照。12 月 4 日首轮自动镜像完成后，用 `mirror-status` 对照同一快照 ID 和镜像哈希。[生产配置与隔离恢复](reports/2026-12-04-scheduled-cross-volume-mirror/README.md)
+
 政策因子的 4 份盘前封存已逐次对账。11 月 27 日晚间的 Ubuntu 服务日志和归档引用一致，旧环境触发时钟仍不符。12 月 7 日最早可覆盖完整窗口，先核对其前七次定时取证和审核，再判断可用性。[政策取证明细](reports/2026-12-04-policy-poll-provenance/README.md)
 
 已用 Backtrader 复现原 18 户并独立完成成交价范围敏感性。11 月 6 日的八笔和 12 月 1 日衍生的三笔均有逐日证据。后续可用 `compare_forward_fill_range.py --as-of` 按正式发布截止复核实际影响。[成交价敏感性](reports/2026-12-04-forward-fill-range-sensitivity/README.md)

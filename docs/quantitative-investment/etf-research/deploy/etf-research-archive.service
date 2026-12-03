@@ -6,7 +6,7 @@ StartLimitBurst=3
 [Service]
 Type=oneshot
 WorkingDirectory=%h/projects/etf-research-git-snapshot/docs/quantitative-investment/etf-research
-ExecStart=%h/projects/etf-research-py312/bin/python scripts/archive_evidence.py capture --compress-manifest --store %h/projects/etf-research-evidence-archive
+ExecStart=%h/projects/etf-research-py312/bin/python scripts/archive_evidence.py capture --compress-manifest --store %h/projects/etf-research-evidence-archive --mirror-store %h/.local/share/etf-research-recovery/archive
 Environment=PYTHONUTF8=1
 Environment=PYTHONDONTWRITEBYTECODE=1
 TimeoutStartSec=5min
@@ -15,3 +15,4 @@ PrivateTmp=yes
 UMask=0022
 Restart=on-failure
 RestartSec=120s
+RestartPreventExitStatus=3

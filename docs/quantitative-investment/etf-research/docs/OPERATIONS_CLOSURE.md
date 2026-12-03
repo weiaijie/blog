@@ -28,11 +28,14 @@ systemctl --user status etf-research-health.timer etf-research-health.service
 
 定时整库归档用 `--compress-manifest` 把新清单保存为 `<ID>.json.gz`，历史 `<ID>.json` 仍可直接读取。验证、恢复和比对命令按解压后原始字节核对 SHA256。跨主机复制保留原文件名和字节。
 
+17:45 的归档服务先封存主盘，再用 `--mirror-store` 将同一个快照 ID 镜像到第二个文件系统。服务回执分别记录主盘快照和镜像结果，镜像记录通过回执自身 SHA256 和源压缩清单 SHA256 绑定。镜像失败返回状态码 3，保留已完成的主盘快照及失败回执。此状态结束本轮任务，避免反复创建主盘快照。需要补镜像时，按该 ID 运行 `mirror-preflight` 和 `mirror`。
+
 ```sh
 python scripts/archive_evidence.py capture --store /home/ubuntu/projects/etf-research-evidence-archive
 python scripts/archive_evidence.py verify --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <64位快照ID>
 python scripts/archive_evidence.py mirror-preflight --store "$ETF_PRIMARY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID" --destination "$ETF_RECOVERY_ARCHIVE"
 python scripts/archive_evidence.py mirror --store "$ETF_PRIMARY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID" --destination "$ETF_RECOVERY_ARCHIVE"
+python scripts/archive_evidence.py mirror-status --store "$ETF_PRIMARY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID"
 python scripts/archive_evidence.py compare --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <待比较目录>
 python scripts/archive_evidence.py restore-preflight --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
 python scripts/archive_evidence.py restore --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
