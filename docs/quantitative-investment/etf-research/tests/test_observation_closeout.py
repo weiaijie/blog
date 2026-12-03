@@ -158,3 +158,15 @@ class StudyCloseoutTests(unittest.TestCase):
             self.assertEqual(read(output/'result.json')['sampleLedger'], ledger)
             self.assertEqual(read(output/'result.json'),ready)
             self.assertIn(RECEIPT['archiveSha256'],(output/'README.md').read_text(encoding='utf-8'))
+            with_accounts = dict(ready, forward=dict(checkpointSha256='a'*64))
+            accounting = dict(checkpointSha256='a'*64, verifiedValuations=378)
+            full_output = Path(directory)/'report-with-forward-accounts'
+            with (patch.object(closeout,'audit'), patch.object(closeout,'from_evidence',return_value=with_accounts),
+                  patch.object(closeout,'sample_ledger',return_value=ledger), patch.object(closeout,'render',return_value='report'),
+                  patch.object(closeout,'audit_forward_accounts',return_value=accounting) as audit_accounts):
+                self.assertEqual(closeout.run(ROOT,full_output)['status'],'ready')
+                self.assertEqual(read(full_output/'result.json')['forwardAccounting'], accounting)
+                self.assertEqual(audit_accounts.call_args.args[1].isoformat(), STAMP)
+                audit_accounts.return_value = dict(accounting, checkpointSha256='b'*64)
+                with self.assertRaisesRegex(ValueError, 'different published checkpoint'):
+                    closeout.run(ROOT,Path(directory)/'mismatched-report')

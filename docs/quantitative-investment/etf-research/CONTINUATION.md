@@ -1,5 +1,7 @@
 # 自主接续入口
 
+已从 GitHub 独立复算原 18 户 378 条账本和 24 笔模拟成交。11 月 6 日有 8 笔国债 ETF 模拟买入价高于当日最高，随账本复算保留。后续账户发布可用 `audit_forward_ledger.py --as-of` 继续按原时点核对。[十八户账本和成交复核](reports/2026-12-04-forward-accounting-audit/README.md)
+
 首个五日窗口已能在工作台和 Agent 查看逐日行情。盘前前收、4 个已核验持有日及两只 ETF 开盘对账均有原件；第 5 日及正式标签按 12 月 4 日实际发布和封存时点接续。[五日证据进度](reports/2026-12-04-label-input-readiness/README.md)
 
 已从 GitHub 对上四个交易日的独立采集、盘前引用、五日窗口及封存评估。夜间正式批次入库后，用 `--sample-ledger` 补查 12 月 4 日的实际补采、标签及评估引用。[逐日样本对账](reports/2026-12-04-study-sample-ledger/README.md)

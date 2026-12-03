@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from audit_observation_repository import CATALOG, audit, reproduce_evaluation
+from audit_forward_ledger import audit_forward_accounts
 from forward_milestones import publication_report
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
 from observation_out_of_sample import VARIANT_NAMES
@@ -143,6 +144,13 @@ def render(result):
                          f"{row['windowsWithUnfilledOrders']} |")
     lines.extend(['','## 原 18 户模拟账户',''])
     lines.extend(forward_evidence_lines(result['forward']))
+    if 'forwardAccounting' in result:
+        accounting = result['forwardAccounting']
+        lines.extend(['', f"逐户复算 {accounting['verifiedValuations']} 条收盘账本，"
+                      "逐日对账价格损益、分红、费用、现金和应收。"])
+        if accounting['fillsOutsideDailyRange']:
+            lines.append(f"有 {accounting['fillsOutsideDailyRange']} 笔场景成交价超出对应 ETF 当日价格范围。"
+                         "逐笔价格及超出金额见账本复算明细。")
     label_audit = result['labelAudit']
     forecast_audit = result['forecastAudit']
     lines.extend(['','## 模型、预测和标签复算','',
@@ -163,6 +171,11 @@ def run(project, destination, *, archive=None):
             report = result['evaluation']
             result['sampleLedger'] = sample_ledger(evidence/'ledger', evidence/'pack/archive',
                 instant(report['asOf']), assessment=(result['evaluationReceipt'], report))
+            if result['forward'] is not None:
+                accounting = audit_forward_accounts(project, instant(report['asOf']))
+                if accounting.get('checkpointSha256') != result['forward']['checkpointSha256']:
+                    raise ValueError('Forward accounting audit uses a different published checkpoint')
+                result['forwardAccounting'] = accounting
     if result['status']!='ready':
         return result
     document=render(result)
