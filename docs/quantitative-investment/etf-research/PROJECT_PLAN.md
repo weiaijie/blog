@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+沪市市场广度已有一个可复算试点日。12 月 3 日主板 A 股和科创板共 2,314 只合格股票，上涨 1,533 只。完整证据已做跨盘恢复验证。[沪市市场广度试点](reports/2026-12-04-sse-market-breadth-pilot/README.md)
+
 公开评估复算已对照实际封存的源码。七份归档均可恢复，冻结协议和实验实现一致。正式统计继续按观察期和数据准入门槛判断。[评估源码与恢复验收](reports/2026-12-04-evaluation-source-recovery/README.md)
 
 整库归档的跨盘镜像已在生产执行一次，两盘各核对 21,204 个文件。工作台和 Agent 显示主盘封存、镜像回执和两个文件系统的容量。11 月 27 日的整库及账户检查点已独立恢复核验。[生产镜像验收](reports/2026-12-04-live-archive-mirror-health/README.md)
@@ -190,7 +192,7 @@ ETF 份额净值已按实际决策引用复算 8 项输入，并保留单项收�
 
 [12 个月模型研究](docs/LONG_TERM_RESEARCH.md)已完成[真实归档特征回算](reports/2026-11-27-observation-inputs/README.md)和[首批政策审核及覆盖判定](reports/2026-11-27-policy-review/README.md)。[08:55 前自动封存](reports/2026-11-27-decision-seal/README.md)已通过真实证据的试跑和恢复。[看板和 Agent 同查决策进度](reports/2026-11-27-decision-coverage/README.md)。[开盘取证与五交易日标签](reports/2026-11-27-five-session-labels/README.md)已实测真实行情缺口和会计复算。[标签进度](reports/2026-11-27-label-coverage/README.md)已接到看板和 Agent。[训练与预测封存](reports/2026-11-27-model-forecast/README.md)已验证可按原时点重放。[训练和预测进度](reports/2026-11-27-forecast-coverage/README.md)已接到看板和 Agent。[样本外误差统计和经济对照](reports/2026-11-27-oos-evaluation/README.md)已核对时间和样本门槛。[样本外评估进度](reports/2026-11-27-evaluation-coverage/README.md)已接入看板与 Agent。[月度覆盖](reports/2026-11-27-monthly-coverage/README.md)增加连续缺口和月结归档。[跨年日历接续](reports/2026-11-27-calendar-handoff/README.md)已接到独立生产链路及原模拟账户数据准入。[晚间政策审核与定时证据](reports/2026-11-27-policy-runtime/README.md)覆盖关联事件和首批标签例行检查。[晚间审核生产回读](reports/2026-11-27-policy-followup-verified/README.md)已核对审核前后两个时点。[盘前和开盘时点](reports/2026-11-27-morning-clock/README.md)已通过双触发取证与错过窗口演练。[首次例行评估](reports/2026-11-27-first-live-evaluation/README.md)已实际封存并复算起算前的状态。观察期从 2026-11-28 起算。接续核对正式交易日的盘前和开盘窗口、首份月结及 2027 年交易所原文。
 
-第 35–42 项已逐项对照[补充验收清单](reports/2026-11-27-policy-data-plan/README.md)和[当前进度](docs/CURRENT_STATUS.md#政策与市场数据验收)。第 40 项的实验协议和复算入口已验证，正式样本外结果随观察期积累。市场广度和公开情绪各待独立取证与登记。
+第 35–42 项已逐项对照[补充验收清单](reports/2026-11-27-policy-data-plan/README.md)和[当前进度](docs/CURRENT_STATUS.md#政策与市场数据验收)。第 40 项的实验协议和复算入口已验证，正式样本外结果随观察期积累。市场广度已完成一个独立试点日，连续取证与独立实验登记待验证。公开情绪待独立取证与登记。
 
 已核对模拟交易、前瞻、风控、回测与运维共 34 项。[功能清单与验收证据](reports/2026-11-27-system-audit/README.md)
 

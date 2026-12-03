@@ -1,0 +1,1339 @@
+{
+  "pilots": {
+    "day": "2026-12-03",
+    "startedAt": "2026-12-03T20:28:20.240509+00:00",
+    "checkedAt": "2026-12-03T20:28:24.673662+00:00",
+    "researchOnly": true,
+    "status": "verified_pilot",
+    "breadth": {
+      "exchangeSnapshotAt": "2026-12-03T16:29:03+08:00",
+      "exchangeSecurityCounts": {
+        "股票": 2361,
+        "主板": 1741,
+        "科创板": 620
+      },
+      "excludedBShare": 41,
+      "boards": {
+        "ashare": {
+          "quoted": 1700,
+          "listedStocks": 1700,
+          "movement": {
+            "up": 1139,
+            "down": 490,
+            "flat": 69
+          },
+          "excluded": {
+            "depositaryReceipts": [],
+            "suspended": [
+              "600180",
+              "603030"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {}
+        },
+        "kshare": {
+          "quoted": 620,
+          "listedStocks": 619,
+          "movement": {
+            "up": 394,
+            "down": 217,
+            "flat": 5
+          },
+          "excluded": {
+            "depositaryReceipts": [
+              "689009"
+            ],
+            "suspended": [
+              "688059",
+              "688121",
+              "688496"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {
+            "688121": "20261204"
+          }
+        }
+      },
+      "movement": {
+        "up": 1533,
+        "down": 707,
+        "flat": 74
+      },
+      "eligibleStocks": 2314,
+      "advancingShare": "0.6624891961970613656006914434"
+    }
+  },
+  "independentCountCheck": {
+    "counts": {
+      "up": 1533,
+      "down": 707,
+      "flat": 74
+    },
+    "denominator": 2314
+  },
+  "dailyQuoteControls": {
+    "600000": {
+      "closeAndVolumeMatched": true,
+      "previousCloseMatched": true,
+      "hadTrade": true,
+      "bodySha256": "82a10020f457aec3c68d16dd58f7820221bcb20b39a78d7db6a2459ccf7f63c3",
+      "receivedAt": "2026-12-03T20:29:09.777427+00:00",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600000?begin=-6&end=-1&period=day"
+    },
+    "600008": {
+      "closeAndVolumeMatched": true,
+      "previousCloseMatched": true,
+      "hadTrade": true,
+      "bodySha256": "923944f5c5fc739792a481eeb350035a0cbc57b5ff97d6a26c13d10e95529310",
+      "receivedAt": "2026-12-03T20:29:09.778323+00:00",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600008?begin=-6&end=-1&period=day"
+    },
+    "600011": {
+      "closeAndVolumeMatched": true,
+      "previousCloseMatched": true,
+      "hadTrade": true,
+      "bodySha256": "da07d69b1af6b7eff96995785619e6b6fea4feb3d9c8cbeb22e82636d475971d",
+      "receivedAt": "2026-12-03T20:29:09.778650+00:00",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600011?begin=-6&end=-1&period=day"
+    },
+    "688845": {
+      "closeAndVolumeMatched": true,
+      "previousCloseMatched": true,
+      "hadTrade": true,
+      "bodySha256": "535ac9a2859d34ea0234f40065f5d517700dcc3b2523359160c10fae13182ec2",
+      "receivedAt": "2026-12-03T20:29:09.909416+00:00",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/688845?begin=-6&end=-1&period=day"
+    },
+    "688121": {
+      "closeAndVolumeMatched": true,
+      "previousCloseMatched": false,
+      "hadTrade": false,
+      "bodySha256": "8bb8a84fc36e5b606fc1afcce8fd6bc79828c41bf05338d80f72bd894333b9c6",
+      "receivedAt": "2026-12-03T20:29:09.913091+00:00",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/688121?begin=-6&end=-1&period=day"
+    },
+    "600180": {
+      "closeAndVolumeMatched": true,
+      "previousCloseMatched": false,
+      "hadTrade": false,
+      "bodySha256": "cb0c70afe4d0e19e396ec54f1c623d1889f0f68e3f2b6d1499e99109f172d466",
+      "receivedAt": "2026-12-03T20:29:09.913380+00:00",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600180?begin=-6&end=-1&period=day"
+    }
+  },
+  "initialFailure": {
+    "checkedAt": "2026-12-03T20:26:39.995026+00:00",
+    "failure": "ValueError: Reviewed depositary receipt classification has changed"
+  },
+  "historicalProbe": {
+    "requested": "2026-12-02",
+    "returned": "20261203",
+    "receipt": {
+      "name": "prior_date_probe",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cprev_close%2Clast%2Cvolume%2Ctradephase&order=code%2Case&begin=0&end=25&date=20261202",
+      "requested_at_utc": "2026-12-03T20:27:37.869807+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cprev_close%2Clast%2Cvolume%2Ctradephase&order=code%2Case&begin=0&end=25&date=20261202",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.028106,
+        "time_appconnect": 0.086299,
+        "time_starttransfer": 0.116152,
+        "time_total": 0.11628
+      },
+      "bytes": 1213,
+      "sha256": "c58b721242f652ca7fe1badb04d8a55c7a485606b334b9f44f591ed2c26fd8b2",
+      "elapsed_seconds": 0.132,
+      "receivedAt": "2026-12-03T20:27:38.001681+00:00"
+    }
+  },
+  "privateArchive": {
+    "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+    "primaryFiles": 205,
+    "mirrorVerifiedFiles": 205,
+    "separateFilesystems": true,
+    "activatedServices": false,
+    "reconciledManifestSha256": "121a41a2906dea1b466ec7cbd6be83828fed75271983fb7688cca19128c2b268",
+    "blockedManifestSha256": "2f1ec93b9986ecced7adcd0298e2027a1141da142b9e31e7267c30ae2d4fd132"
+  },
+  "receiptSummary": {
+    "cdr_listing_notice": {
+      "name": "cdr_listing_notice",
+      "url": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20201027_5242851.shtml",
+      "requested_at_utc": "2026-12-03T20:28:24.365158+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20201027_5242851.shtml",
+      "content_type": "text/html",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.73",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.007218,
+        "time_appconnect": 0.030813,
+        "time_starttransfer": 0.113198,
+        "time_total": 0.113395
+      },
+      "bytes": 26345,
+      "sha256": "626ee10f230b0f00394ca433e55a2d7fbfedb3630008b864652725d60205fef4",
+      "elapsed_seconds": 0.126,
+      "retry_delay_seconds": null,
+      "selected_attempt": "cdr_listing_notice_attempt_01",
+      "attempts": [
+        {
+          "name": "cdr_listing_notice_attempt_01",
+          "url": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20201027_5242851.shtml",
+          "requested_at_utc": "2026-12-03T20:28:24.365158+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20201027_5242851.shtml",
+          "content_type": "text/html",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.73",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.007218,
+            "time_appconnect": 0.030813,
+            "time_starttransfer": 0.113198,
+            "time_total": 0.113395
+          },
+          "bytes": 26345,
+          "sha256": "626ee10f230b0f00394ca433e55a2d7fbfedb3630008b864652725d60205fef4",
+          "elapsed_seconds": 0.126,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:24.491067+00:00"
+    },
+    "quotes_ashare_01": {
+      "name": "quotes_ashare_01",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "requested_at_utc": "2026-12-03T20:28:20.259643+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.03024,
+        "time_appconnect": 0.093217,
+        "time_starttransfer": 0.157544,
+        "time_total": 0.158123
+      },
+      "bytes": 34554,
+      "sha256": "53e91cd1454f43757a39131d1b9979629124f099ae56f9cad532e15d3e8713c8",
+      "elapsed_seconds": 0.169,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_01_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_01_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+          "requested_at_utc": "2026-12-03T20:28:20.259643+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.03024,
+            "time_appconnect": 0.093217,
+            "time_starttransfer": 0.157544,
+            "time_total": 0.158123
+          },
+          "bytes": 34554,
+          "sha256": "53e91cd1454f43757a39131d1b9979629124f099ae56f9cad532e15d3e8713c8",
+          "elapsed_seconds": 0.169,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:20.428530+00:00"
+    },
+    "quotes_ashare_02": {
+      "name": "quotes_ashare_02",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+      "requested_at_utc": "2026-12-03T20:28:20.439771+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.027284,
+        "time_appconnect": 0.084621,
+        "time_starttransfer": 0.146957,
+        "time_total": 0.14711
+      },
+      "bytes": 34646,
+      "sha256": "67c2af2bb610595b53bdbf4cf62c410f3cce29f5ad7a26cd68d192bff7bc94fa",
+      "elapsed_seconds": 0.159,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_02_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_02_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+          "requested_at_utc": "2026-12-03T20:28:20.439771+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.027284,
+            "time_appconnect": 0.084621,
+            "time_starttransfer": 0.146957,
+            "time_total": 0.14711
+          },
+          "bytes": 34646,
+          "sha256": "67c2af2bb610595b53bdbf4cf62c410f3cce29f5ad7a26cd68d192bff7bc94fa",
+          "elapsed_seconds": 0.159,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:20.599044+00:00"
+    },
+    "quotes_ashare_03": {
+      "name": "quotes_ashare_03",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+      "requested_at_utc": "2026-12-03T20:28:20.607751+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.030416,
+        "time_appconnect": 0.09468,
+        "time_starttransfer": 0.28195,
+        "time_total": 0.282405
+      },
+      "bytes": 34611,
+      "sha256": "9700cdc3b893556d239de569c1cb10641e3d6b13b541f5769b4ab2def5062d44",
+      "elapsed_seconds": 0.301,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_03_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_03_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+          "requested_at_utc": "2026-12-03T20:28:20.607751+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.030416,
+            "time_appconnect": 0.09468,
+            "time_starttransfer": 0.28195,
+            "time_total": 0.282405
+          },
+          "bytes": 34611,
+          "sha256": "9700cdc3b893556d239de569c1cb10641e3d6b13b541f5769b4ab2def5062d44",
+          "elapsed_seconds": 0.301,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:20.909431+00:00"
+    },
+    "quotes_ashare_04": {
+      "name": "quotes_ashare_04",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=750&end=1000",
+      "requested_at_utc": "2026-12-03T20:28:20.924453+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=750&end=1000",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.027258,
+        "time_appconnect": 0.084415,
+        "time_starttransfer": 0.140979,
+        "time_total": 0.141392
+      },
+      "bytes": 34778,
+      "sha256": "51ded62041e1b9eeed9fb1651de8040eb2c90809abde9904fd55826ac5e17250",
+      "elapsed_seconds": 0.16,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_04_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_04_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=750&end=1000",
+          "requested_at_utc": "2026-12-03T20:28:20.924453+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=750&end=1000",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.027258,
+            "time_appconnect": 0.084415,
+            "time_starttransfer": 0.140979,
+            "time_total": 0.141392
+          },
+          "bytes": 34778,
+          "sha256": "51ded62041e1b9eeed9fb1651de8040eb2c90809abde9904fd55826ac5e17250",
+          "elapsed_seconds": 0.16,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:21.084415+00:00"
+    },
+    "quotes_ashare_05": {
+      "name": "quotes_ashare_05",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1000&end=1250",
+      "requested_at_utc": "2026-12-03T20:28:21.098472+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1000&end=1250",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.026019,
+        "time_appconnect": 0.081029,
+        "time_starttransfer": 0.136971,
+        "time_total": 0.137286
+      },
+      "bytes": 34979,
+      "sha256": "ef860b94dac9a50c1a8f0beaedf690d1f4e3e86f882243807bdd356535ed6323",
+      "elapsed_seconds": 0.157,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_05_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_05_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1000&end=1250",
+          "requested_at_utc": "2026-12-03T20:28:21.098472+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1000&end=1250",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.026019,
+            "time_appconnect": 0.081029,
+            "time_starttransfer": 0.136971,
+            "time_total": 0.137286
+          },
+          "bytes": 34979,
+          "sha256": "ef860b94dac9a50c1a8f0beaedf690d1f4e3e86f882243807bdd356535ed6323",
+          "elapsed_seconds": 0.157,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:21.255699+00:00"
+    },
+    "quotes_ashare_06": {
+      "name": "quotes_ashare_06",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+      "requested_at_utc": "2026-12-03T20:28:21.270731+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.028941,
+        "time_appconnect": 0.090681,
+        "time_starttransfer": 0.152767,
+        "time_total": 0.153008
+      },
+      "bytes": 34805,
+      "sha256": "241761a5f335848472016b5de44927ccb712739fe3b9fed997750abf11c3bfce",
+      "elapsed_seconds": 0.17,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_06_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_06_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+          "requested_at_utc": "2026-12-03T20:28:21.270731+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.028941,
+            "time_appconnect": 0.090681,
+            "time_starttransfer": 0.152767,
+            "time_total": 0.153008
+          },
+          "bytes": 34805,
+          "sha256": "241761a5f335848472016b5de44927ccb712739fe3b9fed997750abf11c3bfce",
+          "elapsed_seconds": 0.17,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:21.440939+00:00"
+    },
+    "quotes_ashare_07": {
+      "name": "quotes_ashare_07",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1500&end=1750",
+      "requested_at_utc": "2026-12-03T20:28:21.452361+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1500&end=1750",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.02944,
+        "time_appconnect": 0.090376,
+        "time_starttransfer": 0.150236,
+        "time_total": 0.150361
+      },
+      "bytes": 27976,
+      "sha256": "f4c763c00527071718e2e01399bdadbedf49bc12d4b9de5ac347decf9e883e25",
+      "elapsed_seconds": 0.163,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_ashare_07_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_ashare_07_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1500&end=1750",
+          "requested_at_utc": "2026-12-03T20:28:21.452361+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1500&end=1750",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.02944,
+            "time_appconnect": 0.090376,
+            "time_starttransfer": 0.150236,
+            "time_total": 0.150361
+          },
+          "bytes": 27976,
+          "sha256": "f4c763c00527071718e2e01399bdadbedf49bc12d4b9de5ac347decf9e883e25",
+          "elapsed_seconds": 0.163,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:21.615013+00:00"
+    },
+    "quotes_bshare_01": {
+      "name": "quotes_bshare_01",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/bshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "requested_at_utc": "2026-12-03T20:28:22.157207+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/bshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.031189,
+        "time_appconnect": 0.098646,
+        "time_starttransfer": 0.13024,
+        "time_total": 0.130387
+      },
+      "bytes": 5455,
+      "sha256": "ef7b08d56e76dae8a9d8514a7b8e091f5f02329c51b743bad6e2329216ef7f69",
+      "elapsed_seconds": 0.146,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_bshare_01_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_bshare_01_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/bshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+          "requested_at_utc": "2026-12-03T20:28:22.157207+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/bshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.031189,
+            "time_appconnect": 0.098646,
+            "time_starttransfer": 0.13024,
+            "time_total": 0.130387
+          },
+          "bytes": 5455,
+          "sha256": "ef7b08d56e76dae8a9d8514a7b8e091f5f02329c51b743bad6e2329216ef7f69",
+          "elapsed_seconds": 0.146,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:22.303707+00:00"
+    },
+    "quotes_kshare_01": {
+      "name": "quotes_kshare_01",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "requested_at_utc": "2026-12-03T20:28:21.626323+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.028311,
+        "time_appconnect": 0.088165,
+        "time_starttransfer": 0.145713,
+        "time_total": 0.146021
+      },
+      "bytes": 35326,
+      "sha256": "05ab6fbc1800c1cf1848f7ccc7f74fbd7441851a6b5f902f0f4fad36c863e9ac",
+      "elapsed_seconds": 0.163,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_kshare_01_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_kshare_01_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+          "requested_at_utc": "2026-12-03T20:28:21.626323+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.028311,
+            "time_appconnect": 0.088165,
+            "time_starttransfer": 0.145713,
+            "time_total": 0.146021
+          },
+          "bytes": 35326,
+          "sha256": "05ab6fbc1800c1cf1848f7ccc7f74fbd7441851a6b5f902f0f4fad36c863e9ac",
+          "elapsed_seconds": 0.163,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:21.789740+00:00"
+    },
+    "quotes_kshare_02": {
+      "name": "quotes_kshare_02",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+      "requested_at_utc": "2026-12-03T20:28:21.800925+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.02812,
+        "time_appconnect": 0.088255,
+        "time_starttransfer": 0.147017,
+        "time_total": 0.147391
+      },
+      "bytes": 35257,
+      "sha256": "cd5ecc34ed716ca16f2710e087b6c0170b11b05afb1232ccbd8bacda2739a075",
+      "elapsed_seconds": 0.166,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_kshare_02_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_kshare_02_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+          "requested_at_utc": "2026-12-03T20:28:21.800925+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.02812,
+            "time_appconnect": 0.088255,
+            "time_starttransfer": 0.147017,
+            "time_total": 0.147391
+          },
+          "bytes": 35257,
+          "sha256": "cd5ecc34ed716ca16f2710e087b6c0170b11b05afb1232ccbd8bacda2739a075",
+          "elapsed_seconds": 0.166,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:21.967319+00:00"
+    },
+    "quotes_kshare_03": {
+      "name": "quotes_kshare_03",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+      "requested_at_utc": "2026-12-03T20:28:21.978785+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "58.63.252.133",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.027878,
+        "time_appconnect": 0.090402,
+        "time_starttransfer": 0.151237,
+        "time_total": 0.151468
+      },
+      "bytes": 17113,
+      "sha256": "af0e44f8b6fdaca66b6a38be23cccd1ca6ab44fbe95d73413b8706124b74be03",
+      "elapsed_seconds": 0.166,
+      "retry_delay_seconds": null,
+      "selected_attempt": "quotes_kshare_03_attempt_01",
+      "attempts": [
+        {
+          "name": "quotes_kshare_03_attempt_01",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+          "requested_at_utc": "2026-12-03T20:28:21.978785+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.027878,
+            "time_appconnect": 0.090402,
+            "time_starttransfer": 0.151237,
+            "time_total": 0.151468
+          },
+          "bytes": 17113,
+          "sha256": "af0e44f8b6fdaca66b6a38be23cccd1ca6ab44fbe95d73413b8706124b74be03",
+          "elapsed_seconds": 0.166,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:22.144983+00:00"
+    },
+    "roster_ashare_01": {
+      "name": "roster_ashare_01",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-03T20:28:22.312510+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.007021,
+        "time_appconnect": 0.030717,
+        "time_starttransfer": 0.19197,
+        "time_total": 0.284966
+      },
+      "bytes": 571249,
+      "sha256": "35672113d1f99778917b6879b82161feb02fbb6833ecd987a6d4e6f4223d62cc",
+      "elapsed_seconds": 0.301,
+      "retry_delay_seconds": null,
+      "selected_attempt": "roster_ashare_01_attempt_01",
+      "attempts": [
+        {
+          "name": "roster_ashare_01_attempt_01",
+          "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+          "requested_at_utc": "2026-12-03T20:28:22.312510+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.007021,
+            "time_appconnect": 0.030717,
+            "time_starttransfer": 0.19197,
+            "time_total": 0.284966
+          },
+          "bytes": 571249,
+          "sha256": "35672113d1f99778917b6879b82161feb02fbb6833ecd987a6d4e6f4223d62cc",
+          "elapsed_seconds": 0.301,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:22.614120+00:00"
+    },
+    "roster_ashare_02": {
+      "name": "roster_ashare_02",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-03T20:28:22.636660+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.006787,
+        "time_appconnect": 0.028916,
+        "time_starttransfer": 0.194677,
+        "time_total": 0.281122
+      },
+      "bytes": 571913,
+      "sha256": "f3449fdd486a329afa9dd4cf7bf7f3b9558d369c15239b1aa3eca090deda4243",
+      "elapsed_seconds": 0.308,
+      "retry_delay_seconds": null,
+      "selected_attempt": "roster_ashare_02_attempt_01",
+      "attempts": [
+        {
+          "name": "roster_ashare_02_attempt_01",
+          "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+          "requested_at_utc": "2026-12-03T20:28:22.636660+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.006787,
+            "time_appconnect": 0.028916,
+            "time_starttransfer": 0.194677,
+            "time_total": 0.281122
+          },
+          "bytes": 571913,
+          "sha256": "f3449fdd486a329afa9dd4cf7bf7f3b9558d369c15239b1aa3eca090deda4243",
+          "elapsed_seconds": 0.308,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:22.945361+00:00"
+    },
+    "roster_ashare_03": {
+      "name": "roster_ashare_03",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=3&pageHelp.pageNo=3&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-03T20:28:22.988733+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=3&pageHelp.pageNo=3&pageHelp.pageSize=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.00686,
+        "time_appconnect": 0.028978,
+        "time_starttransfer": 0.200989,
+        "time_total": 0.303793
+      },
+      "bytes": 573327,
+      "sha256": "aefc8555c5decde3577062bae1504d1c74e3668e97fa85e75d04671aa08c86d4",
+      "elapsed_seconds": 0.332,
+      "retry_delay_seconds": null,
+      "selected_attempt": "roster_ashare_03_attempt_01",
+      "attempts": [
+        {
+          "name": "roster_ashare_03_attempt_01",
+          "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=3&pageHelp.pageNo=3&pageHelp.pageSize=500",
+          "requested_at_utc": "2026-12-03T20:28:22.988733+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=3&pageHelp.pageNo=3&pageHelp.pageSize=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.00686,
+            "time_appconnect": 0.028978,
+            "time_starttransfer": 0.200989,
+            "time_total": 0.303793
+          },
+          "bytes": 573327,
+          "sha256": "aefc8555c5decde3577062bae1504d1c74e3668e97fa85e75d04671aa08c86d4",
+          "elapsed_seconds": 0.332,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:23.322101+00:00"
+    },
+    "roster_ashare_04": {
+      "name": "roster_ashare_04",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=4&pageHelp.pageNo=4&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-03T20:28:23.365461+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=4&pageHelp.pageNo=4&pageHelp.pageSize=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.006501,
+        "time_appconnect": 0.029669,
+        "time_starttransfer": 0.192067,
+        "time_total": 0.231656
+      },
+      "bytes": 229491,
+      "sha256": "b43f70298f3e081721a17a0e3a0d8a1bf052931777e41767047f2c2534caf726",
+      "elapsed_seconds": 0.248,
+      "retry_delay_seconds": null,
+      "selected_attempt": "roster_ashare_04_attempt_01",
+      "attempts": [
+        {
+          "name": "roster_ashare_04_attempt_01",
+          "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=4&pageHelp.pageNo=4&pageHelp.pageSize=500",
+          "requested_at_utc": "2026-12-03T20:28:23.365461+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=4&pageHelp.pageNo=4&pageHelp.pageSize=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.006501,
+            "time_appconnect": 0.029669,
+            "time_starttransfer": 0.192067,
+            "time_total": 0.231656
+          },
+          "bytes": 229491,
+          "sha256": "b43f70298f3e081721a17a0e3a0d8a1bf052931777e41767047f2c2534caf726",
+          "elapsed_seconds": 0.248,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:23.613394+00:00"
+    },
+    "roster_kshare_01": {
+      "name": "roster_kshare_01",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-03T20:28:23.624035+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.006297,
+        "time_appconnect": 0.029904,
+        "time_starttransfer": 0.186708,
+        "time_total": 0.284801
+      },
+      "bytes": 579232,
+      "sha256": "a13e7c3ba3ebbbdebb62cc0c9132b660b2c750b7a6dfdfd5832b4ae85e564766",
+      "elapsed_seconds": 0.313,
+      "retry_delay_seconds": null,
+      "selected_attempt": "roster_kshare_01_attempt_01",
+      "attempts": [
+        {
+          "name": "roster_kshare_01_attempt_01",
+          "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+          "requested_at_utc": "2026-12-03T20:28:23.624035+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.006297,
+            "time_appconnect": 0.029904,
+            "time_starttransfer": 0.186708,
+            "time_total": 0.284801
+          },
+          "bytes": 579232,
+          "sha256": "a13e7c3ba3ebbbdebb62cc0c9132b660b2c750b7a6dfdfd5832b4ae85e564766",
+          "elapsed_seconds": 0.313,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:23.937586+00:00"
+    },
+    "roster_kshare_02": {
+      "name": "roster_kshare_02",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-03T20:28:23.977084+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.006517,
+        "time_appconnect": 0.030013,
+        "time_starttransfer": 0.161535,
+        "time_total": 0.184249
+      },
+      "bytes": 137646,
+      "sha256": "4cba7f16ad4072f8bfb9cccc01c071e8542bb2911271d0f5f9c937acb3839ead",
+      "elapsed_seconds": 0.208,
+      "retry_delay_seconds": null,
+      "selected_attempt": "roster_kshare_02_attempt_01",
+      "attempts": [
+        {
+          "name": "roster_kshare_02_attempt_01",
+          "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+          "requested_at_utc": "2026-12-03T20:28:23.977084+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.006517,
+            "time_appconnect": 0.030013,
+            "time_starttransfer": 0.161535,
+            "time_total": 0.184249
+          },
+          "bytes": 137646,
+          "sha256": "4cba7f16ad4072f8bfb9cccc01c071e8542bb2911271d0f5f9c937acb3839ead",
+          "elapsed_seconds": 0.208,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:24.185628+00:00"
+    },
+    "stock_statistics": {
+      "name": "stock_statistics",
+      "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_GPSJ_GPSJZM_TJSJ_L&PRODUCT_NAME=%E8%82%A1%E7%A5%A8%2C%E4%B8%BB%E6%9D%BF%2C%E7%A7%91%E5%88%9B%E6%9D%BF&type=inParams&TRADE_DATE=2026-12-03",
+      "requested_at_utc": "2026-12-03T20:28:24.198223+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_GPSJ_GPSJZM_TJSJ_L&PRODUCT_NAME=%E8%82%A1%E7%A5%A8%2C%E4%B8%BB%E6%9D%BF%2C%E7%A7%91%E5%88%9B%E6%9D%BF&type=inParams&TRADE_DATE=2026-12-03",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.007582,
+        "time_appconnect": 0.025892,
+        "time_starttransfer": 0.038375,
+        "time_total": 0.038454
+      },
+      "bytes": 1267,
+      "sha256": "4475090879cbc5679fd0532b02c8aa32f01b6dae6ae0fc7f4dcece750dce948c",
+      "elapsed_seconds": 0.05,
+      "retry_delay_seconds": null,
+      "selected_attempt": "stock_statistics_attempt_01",
+      "attempts": [
+        {
+          "name": "stock_statistics_attempt_01",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_GPSJ_GPSJZM_TJSJ_L&PRODUCT_NAME=%E8%82%A1%E7%A5%A8%2C%E4%B8%BB%E6%9D%BF%2C%E7%A7%91%E5%88%9B%E6%9D%BF&type=inParams&TRADE_DATE=2026-12-03",
+          "requested_at_utc": "2026-12-03T20:28:24.198223+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_GPSJ_GPSJZM_TJSJ_L&PRODUCT_NAME=%E8%82%A1%E7%A5%A8%2C%E4%B8%BB%E6%9D%BF%2C%E7%A7%91%E5%88%9B%E6%9D%BF&type=inParams&TRADE_DATE=2026-12-03",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.007582,
+            "time_appconnect": 0.025892,
+            "time_starttransfer": 0.038375,
+            "time_total": 0.038454
+          },
+          "bytes": 1267,
+          "sha256": "4475090879cbc5679fd0532b02c8aa32f01b6dae6ae0fc7f4dcece750dce948c",
+          "elapsed_seconds": 0.05,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:24.248377+00:00"
+    },
+    "suspensions": {
+      "name": "suspensions",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261203&endStopDate=20261203&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+      "requested_at_utc": "2026-12-03T20:28:24.258818+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261203&endStopDate=20261203&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.007143,
+        "time_appconnect": 0.03116,
+        "time_starttransfer": 0.084524,
+        "time_total": 0.084609
+      },
+      "bytes": 3935,
+      "sha256": "7c10d326d27b188cf7ab2b2774dce189ae5602be242614d219540f87d722c95e",
+      "elapsed_seconds": 0.096,
+      "retry_delay_seconds": null,
+      "selected_attempt": "suspensions_attempt_01",
+      "attempts": [
+        {
+          "name": "suspensions_attempt_01",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261203&endStopDate=20261203&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "requested_at_utc": "2026-12-03T20:28:24.258818+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261203&endStopDate=20261203&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.007143,
+            "time_appconnect": 0.03116,
+            "time_starttransfer": 0.084524,
+            "time_total": 0.084609
+          },
+          "bytes": 3935,
+          "sha256": "7c10d326d27b188cf7ab2b2774dce189ae5602be242614d219540f87d722c95e",
+          "elapsed_seconds": 0.096,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:24.354942+00:00"
+    },
+    "terminated_688121": {
+      "name": "terminated_688121",
+      "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&isPagination=true&STOCK_CODE=688121&CSRC_CODE=&REG_PROVINCE=&STOCK_TYPE=8&COMPANY_STATUS=3&type=inParams&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+      "requested_at_utc": "2026-12-03T20:28:24.506431+00:00",
+      "status": 200,
+      "curl_exit": 0,
+      "final_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&isPagination=true&STOCK_CODE=688121&CSRC_CODE=&REG_PROVINCE=&STOCK_TYPE=8&COMPANY_STATUS=3&type=inParams&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+      "content_type": "application/json;charset=UTF-8",
+      "address_family": "ipv4",
+      "certificate_verification_enabled": true,
+      "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+      "metrics": {
+        "remote_ip": "202.122.113.77",
+        "http_version": "1.1",
+        "ssl_verify_result": 0,
+        "time_connect": 0.006693,
+        "time_appconnect": 0.030324,
+        "time_starttransfer": 0.139087,
+        "time_total": 0.139181
+      },
+      "bytes": 1672,
+      "sha256": "b2f0bb1a715004885262d8c64d9edc3bd84b80f7c9897637509b0e243f55950c",
+      "elapsed_seconds": 0.151,
+      "retry_delay_seconds": null,
+      "selected_attempt": "terminated_688121_attempt_01",
+      "attempts": [
+        {
+          "name": "terminated_688121_attempt_01",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&isPagination=true&STOCK_CODE=688121&CSRC_CODE=&REG_PROVINCE=&STOCK_TYPE=8&COMPANY_STATUS=3&type=inParams&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "requested_at_utc": "2026-12-03T20:28:24.506431+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&isPagination=true&STOCK_CODE=688121&CSRC_CODE=&REG_PROVINCE=&STOCK_TYPE=8&COMPANY_STATUS=3&type=inParams&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.006693,
+            "time_appconnect": 0.030324,
+            "time_starttransfer": 0.139087,
+            "time_total": 0.139181
+          },
+          "bytes": 1672,
+          "sha256": "b2f0bb1a715004885262d8c64d9edc3bd84b80f7c9897637509b0e243f55950c",
+          "elapsed_seconds": 0.151,
+          "retry_delay_seconds": null
+        }
+      ],
+      "actual_requests": 1,
+      "receivedAt": "2026-12-03T20:28:24.657606+00:00"
+    }
+  },
+  "archiveRestore": {
+    "receipt": {
+      "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+      "verified_files": 205,
+      "destination_was_new": true,
+      "activates_services": false
+    },
+    "restoredBreadthMatches": true,
+    "restoredBlockedCaptureMatches": true,
+    "replaySha256": "79edb139f50fe95e524bfb55a0243e8cc135a7b3a5f4f334fc9d4ca0393f5dca",
+    "archivedAuditScriptSha256": "45d194939f28202274cc465a10c45b41a330c7e160527b274eade5492aeee3a1"
+  }
+}
