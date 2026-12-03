@@ -10,7 +10,9 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from audit_observation_repository import CATALOG, audit, verify_published_evaluation, verify_session, verify_session_label
+from audit_observation_repository import (
+    CATALOG, audit, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
+)
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 from run_observation_export import TIMER, seal_export
@@ -138,6 +140,75 @@ class ObservationRepositoryTests(unittest.TestCase):
                 assemble.return_value = dict(saved, labels={'example': ['100000', '100501']})
                 with self.assertRaisesRegex(ValueError, 'label does not reproduce'):
                     verify_session_label(ROOT, root, store, day, ready, decision)
+
+    def test_batch_replays_both_missing_and_complete_attempts_before_selecting_visible_label(self):
+        from observation_labels import label_window
+        from pack_observation_evidence import export, restore_ledger
+        from seal_observation_labels import archive_label
+        from etf_research.exchange_calendar import BASE_PATH
+
+        day = date(2026, 11, 30)
+        checked = instant('2026-12-04T20:15:00+08:00')
+        complete_checked = checked + timedelta(minutes=1)
+        seal_lag = timedelta(seconds=1)
+        protocol = 'PROTOCOL_OBSERVATION_V1.md'
+        decision_id = '1'*32
+        relative = f'reports/research-decisions/{day}/{decision_id}'
+        decision = dict(status='eligible_inputs', latest=dict(id=decision_id,
+                        archiveSha256='3'*64, receiptSha256='4'*64))
+        with TemporaryDirectory() as temp:
+            top = Path(temp)
+            root, store, project = top/'source', top/'store', top/'project'
+            root.mkdir()
+            project.mkdir()
+            for name in (BASE_PATH, protocol):
+                dest = root/name
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                dest.write_bytes((ROOT/name).read_bytes())
+            (project/protocol).write_bytes((ROOT/protocol).read_bytes())
+            create(root/'config/research_observation.json', {})
+            window = label_window(root, day, checked)
+            missing = dict(mode='scheduled_candidate', status='evidence_missing', entryDay=str(day),
+                           sessions=[str(item) for item in window.sessions], anchorDay=str(window.anchor),
+                           lastSession=str(window.last), notBefore='2026-12-04T16:00:00+08:00',
+                           observedAt=checked.isoformat(), labels=None, gaps={'2026-12-04':'missing'},
+                           decision=dict(path=relative, archiveSha256='3'*64, receiptSha256='4'*64))
+            complete = dict(missing, status='evidence_complete', observedAt=complete_checked.isoformat(),
+                            labels={'fixture': ['100000', '100001']}, gaps={})
+            for attempt, payload, at in (('a'*32, missing, checked), ('b'*32, complete, complete_checked)):
+                ready = at + seal_lag
+                with (patch('seal_observation_labels.BINDINGS', (protocol, BASE_PATH)),
+                      patch('seal_observation_labels.now', return_value=ready),
+                      patch('etf_research.evidence_archive.datetime') as clock):
+                    clock.now.return_value = ready
+                    archive_label(root, store, attempt, payload)
+
+            batch='20261204T142000000000Z-aaaaaaaa'
+            recovered=top/'recovered'
+            pack=recovered/'pack'
+            export(root, store, pack, complete_checked+seal_lag)
+            catalog={'batches':[dict(batchId=batch,pack='pack')]}
+            copytree(pack,project/'pack')
+            restored=recovered/'ledger'
+            restore_ledger(pack,restored)
+            def compute(project, root, store, entry, observed, *, decision_folder):
+                self.assertEqual((entry,decision_folder), (day,restored/relative))
+                return missing if observed==checked else complete
+
+            with (patch('observation_decision_status.decision_row', return_value=decision),
+                  patch('observation_labels.assemble_label', side_effect=compute) as assemble):
+                proof=verify_label_batch(project,recovered,catalog,batch)
+                self.assertEqual((proof['reproduced'],proof['complete'],proof['missing']), (2,1,1))
+                self.assertEqual(proof['attempts'][0]['gaps'], missing['gaps'])
+                visible=proof['visible'][0]
+                self.assertEqual(visible['selectedArchiveSha256'],proof['attempts'][1]['archiveSha256'])
+                self.assertEqual(visible['readyAt'], (complete_checked+seal_lag).isoformat())
+                self.assertEqual([args.args[4] for args in assemble.call_args_list], [checked,complete_checked])
+                assemble.side_effect=lambda *_args, **_kwargs: dict(missing,gaps={})
+                with self.assertRaisesRegex(ValueError,'does not reproduce at its original cutoff'):
+                    verify_label_batch(project,recovered,catalog,batch)
+            with self.assertRaisesRegex(ValueError,'not present in the verified catalog'):
+                verify_label_batch(project,recovered,catalog,'20261204T142000000000Z-bbbbbbbb')
 
     def test_deleted_tail_and_changed_receipt_are_rejected(self):
         current = first_published_batch()

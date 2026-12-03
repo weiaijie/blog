@@ -114,11 +114,26 @@ def verify_session(project, destination, day, through, *, as_of=None):
     return dict(result, status=decision['status'])
 
 
-def verify_session_label(project, root, store, day, observed, decision):
-    """Rebuild the selected label's original payload from the admitted price evidence."""
-    from observation_label_status import label_row
+def reproduce_label_attempt(project, root, store, folder, observed):
+    """Rebuild this exact attempt from its admitted price and opening evidence."""
     from observation_labels import assemble_label
-    from seal_observation_labels import LOG, verified_label
+    from seal_observation_labels import verified_label
+
+    receipt, saved = verified_label(root, store, folder, observed=observed)
+    record = read(folder/'records/label.json')
+    if record['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
+        raise ValueError('Research protocol differs from the sealed label')
+    decision_folder = safe_path(root, saved['decision']['path'])
+    replay = assemble_label(project, root, store, date.fromisoformat(saved['entryDay']),
+                            instant(saved['observedAt']), decision_folder=decision_folder)
+    if replay != saved:
+        raise ValueError('The published label does not reproduce at its original cutoff')
+    return receipt, replay
+
+
+def verify_session_label(project, root, store, day, observed, decision):
+    from observation_label_status import label_row
+    from seal_observation_labels import LOG
 
     state = label_row(root, store, day, observed, decision)
     latest = state['latest']
@@ -126,16 +141,63 @@ def verify_session_label(project, root, store, day, observed, decision):
         return dict(state, receipt=None, reproducedPayload=None)
 
     folder = safe_path(root, f"{LOG}/{day}/{latest['id']}")
-    receipt, saved = verified_label(root, store, folder, observed=observed)
-    record = read(folder/'records/label.json')
-    if record['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
-        raise ValueError('Research protocol differs from the sealed label')
-    decision_folder = safe_path(root, saved['decision']['path'])
-    replay = assemble_label(project, root, store, day, instant(saved['observedAt']),
-                            decision_folder=decision_folder)
-    if replay != saved:
-        raise ValueError('The published label does not reproduce at its original cutoff')
+    receipt, replay = reproduce_label_attempt(project, root, store, folder, observed)
     return dict(state, receipt=receipt, reproducedPayload=replay)
+
+
+def verify_label_batch(project, destination, catalog, batch_id):
+    """Replay every label receipt in a verified export, including unsuccessful attempts."""
+    from observation_decision_status import decision_row
+    from observation_label_status import label_row
+    from observation_labels import EVIDENCE_ERRORS, label_window
+    from seal_observation_labels import check_label_binding
+
+    batch = next((item for item in catalog['batches'] if item['batchId'] == batch_id), None)
+    if batch is None:
+        raise ValueError(f'Label export batch is not present in the verified catalog: {batch_id}')
+    pack = safe_path(project, batch['pack'])
+    index = read(pack/'index.json')
+    cutoff = instant(index['asOf'])
+    root, store = destination/'ledger', destination/'pack/archive'
+    attempts, views = [], {}
+    for row in index['receipts']:
+        if row['kind'] != 'labels':
+            continue
+        name = row['receipt']
+        try:
+            path = safe_path(root, name)
+            if sha(path) != row['sha256']:
+                raise ValueError('Restored label receipt differs from the export index')
+            receipt, payload = reproduce_label_attempt(project, root, store, path.parent, cutoff)
+            if (receipt['archiveSha256'] != row['archive']
+                    or instant(receipt['archiveVerifiedAt']) != instant(row['verifiedAt'])):
+                raise ValueError('Label archive or ready time differs from the export index')
+            day = date.fromisoformat(receipt['entryDay'])
+            seen = instant(payload['observedAt'])
+            original = decision_row(root, store, day, seen, planned=True)
+            if original['status'] != 'eligible_inputs':
+                raise ValueError('Label did not have an eligible decision at its original cutoff')
+            check_label_binding(payload, label_window(root, day, seen), original['latest'])
+            if day not in views:
+                selected = decision_row(root, store, day, cutoff, planned=True)
+                views[day] = label_row(root, store, day, cutoff, selected)
+            view = views[day]
+            matching = next((a for a in view['attempts'] if a['id'] == path.parent.name), None)
+            if (not matching or matching['status'] != receipt['status']
+                    or matching.get('archiveSha256') != receipt['archiveSha256']):
+                raise ValueError('Label attempt does not match the observation status at export time')
+            attempts.append(dict(entryDay=str(day), receipt=name, receiptSha256=row['sha256'],
+                                 archiveSha256=receipt['archiveSha256'], status=receipt['status'],
+                                 archivedAt=receipt['archiveVerifiedAt'],
+                                 evidenceCutoff=payload['observedAt'], gaps=payload['gaps']))
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Label batch attempt did not reproduce ({name}): {error}') from error
+    return dict(batchId=batch_id, exportCutoff=index['asOf'], packManifestSha256=sha(pack/'manifest.json'),
+                reproduced=len(attempts), complete=sum(a['status']=='evidence_complete' for a in attempts),
+                missing=sum(a['status']=='evidence_missing' for a in attempts), attempts=attempts,
+                visible=[dict(entryDay=str(day), status=view['status'], readyAt=view['readyAt'],
+                              selectedArchiveSha256=view['latest']['archiveSha256'])
+                         for day, view in sorted(views.items())])
 
 
 def reproduce_evaluation_labels(project, root, store, report):
@@ -288,6 +350,7 @@ def main():
     checks = parser.add_mutually_exclusive_group()
     checks.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute a session decision and five-session outcome from public evidence')
+    checks.add_argument('--label-batch', help='Recompute every label attempt in a verified export batch')
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
@@ -295,8 +358,10 @@ def main():
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
-    wants_restore = args.decision_day is not None or wants_evaluation
-    if args.as_of is not None and not wants_restore:
+    wants_restore = args.decision_day is not None or args.label_batch is not None or wants_evaluation
+    if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
+        parser.error('--label-batch expects a scheduled export batch ID')
+    if args.as_of is not None and not (args.decision_day or wants_evaluation):
         parser.error('--as-of requires a decision or evaluation request')
     if args.evaluation_archive is not None:
         from observation_evaluation_status import ARCHIVE_ID
@@ -310,6 +375,8 @@ def main():
         if args.decision_day is not None:
             result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day,
                                                        result['publishedThrough'], as_of=args.as_of)
+        if args.label_batch is not None:
+            result['labelBatchEvidence'] = verify_label_batch(ROOT, destination, catalog, args.label_batch)
         if wants_evaluation:
             result['evaluationEvidence'] = verify_published_evaluation(
                 ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive)
