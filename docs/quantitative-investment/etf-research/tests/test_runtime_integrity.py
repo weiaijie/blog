@@ -1,15 +1,16 @@
 """Live status may advance, but it must still point to sealed verified records."""
 from pathlib import Path
 from unittest.mock import patch
-import contextlib,hashlib,io,json,sys,tempfile,unittest
+import contextlib,io,json,shutil,sys,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 import verify_project
+from etf_research.evidence_archive import capture, restore
 from etf_research.publication import create,read,sha,seal
 
 @unittest.skipUnless(sys.platform=='linux','Ubuntu runtime integrity')
 class RuntimeIntegrityTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)/'project'
         create(self.root/'data/snapshots/example/body.json',{'source':'fixture'})
         create(self.root/'data/snapshots/example/manifest.json',{'body.json':sha(self.root/'data/snapshots/example/body.json')})
         create(self.root/'immutable.json',{'code':'fixture'})
@@ -39,4 +40,39 @@ class RuntimeIntegrityTests(unittest.TestCase):
         create(self.root/observation/'result.json',result);seal(self.root/observation)
         create(self.root/'site/health_status.json',dict(result,state='market_closed'))
         with self.assertRaisesRegex(ValueError,'Health status'):self.verify()
+    def test_recovered_project_checks_archive_and_frozen_engine(self):
+        engine = self.root/'src/etf_research'
+        engine.mkdir(parents=True)
+        for filename in ('forward.py', 'baselines.py', 'accounting.py', 'data.py'):
+            shutil.copyfile(ROOT/'src/etf_research'/filename, engine/filename)
+        self.status('restored')
+        reported = self.root/verify_project.IMMUTABLE_MANIFEST
+        reported.write_text(json.dumps({'immutable.json': '0'*64}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Hash mismatch'):
+            self.verify()
+        base = Path(self.tmp.name)
+        recovered = base/'recovered'
+        store = base/'archive'
+        files = [file.relative_to(self.root).as_posix() for file in self.root.rglob('*') if file.is_file()]
+        identity = capture(self.root, store, files)['snapshot']
+        restore(store, identity, recovered)
+        info = verify_project.verify_recovered(recovered, store, identity)
+        self.assertEqual(info['restoredFiles'], len(files))
+        self.assertEqual(info['operationPhase'], 'success')
+        extra = recovered/'unrecorded.py'
+        extra.write_bytes(b'')
+        with self.assertRaisesRegex(ValueError, 'file set'):
+            verify_project.verify_recovered(recovered, store, identity)
+        extra.unlink()
+        (recovered/'immutable.json').write_bytes(b'bad')
+        with self.assertRaisesRegex(ValueError, 'file contents'):
+            verify_project.verify_recovered(recovered, store, identity)
+
+        (engine/'forward.py').write_bytes(b'changed engine')
+        altered_identity = capture(self.root, store, files)['snapshot']
+        altered_root = base/'altered'
+        restore(store, altered_identity, altered_root)
+        with self.assertRaisesRegex(ValueError, 'frozen account engine'):
+            verify_project.verify_recovered(altered_root, store, altered_identity)
+
 if __name__=='__main__':unittest.main()

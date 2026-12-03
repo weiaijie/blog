@@ -53,6 +53,13 @@ python scripts/archive_evidence.py restore-preflight --store /home/ubuntu/projec
 python scripts/archive_evidence.py restore --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
 ```
 
+验证 Git 版本时，在检出的项目目录运行 `python scripts/verify_project.py`，检查该提交的静态清单。恢复整库快照后，用同一个可信检出目录运行以下命令，核对恢复文件、来源清单、冻结会计引擎和活动回执。[实际恢复验收](../reports/2026-12-04-runtime-archive-integrity/README.md)
+
+```sh
+python scripts/verify_project.py --recovered-root "$ETF_RESTORE_DEST" \
+  --archive-store "$ETF_RECOVERY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID"
+```
+
 capture顺序取得归档、调度、管线、审阅、健康锁；锁占用则本轮失败保留，由服务有限重试。逐文件读取并二次核验文件集合和内容；对象先写临时文件并fsync，再用独占硬链接发布完整对象；清单fsync后才回报成功，完成回执在同一组锁内写入。中断可能留下未引用对象，后续验证重用，不删除、不冒称完整快照。
 
 `mirror-preflight` 核对已存在的镜像对象、源与目标是否在不同文件系统、预计增量字节和 inode。对已经封存的镜像，核验全部对象后显示零新增。预检只读。实际镜像取得归档锁后重新读取容量，保留 100 MiB 余量，并在字节或 inode 不足时停止复制。旧清单和原始对象可继续查验。

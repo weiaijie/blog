@@ -1,39 +1,122 @@
-"""Verify all immutable inputs and the latest report/code manifest; no network."""
+"""Verify a Git release or an isolated project restored from a named archive."""
+import argparse
+import json
 from pathlib import Path
-import hashlib,json,sys
-ROOT=Path(__file__).resolve().parents[1]
-IMMUTABLE_MANIFEST='reports/2026-12-04-archive-verification-scaling/manifest.json'
-sys.path.insert(0,str(ROOT/'src'))
-from etf_research.publication import inside,read,sha,verify_bundle
-from etf_research.forward import digest,engine_digest
-def verify(manifest,base):
- items=json.loads(manifest.read_text())
- for name,expected in items.items():
-  p=base/name
-  if not p.resolve().is_relative_to(base.resolve()):raise ValueError('Unsafe manifest path')
-  if hashlib.sha256(p.read_bytes()).hexdigest()!=expected:raise ValueError('Hash mismatch: '+str(p))
- return len(items)
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+IMMUTABLE_MANIFEST = 'reports/2026-12-04-runtime-archive-integrity/manifest.json'
+sys.path.insert(0, str(ROOT/'src'))
+
+from etf_research.evidence_archive import compare, read_archive_manifest
+from etf_research.forward import PROTOCOL, digest, engine_digest
+from etf_research.publication import inside, read, sha, verify_bundle
+
+
+def verify(manifest, base):
+    items = json.loads(manifest.read_text())
+    for name, expected in items.items():
+        path = base/name
+        if not path.resolve().is_relative_to(base.resolve()):
+            raise ValueError('Unsafe manifest path')
+        if sha(path) != expected:
+            raise ValueError('Hash mismatch: '+str(path))
+    return len(items)
+
+
+def verify_sources(root):
+    snapshots = list((root/'data/snapshots').glob('*/manifest.json'))
+    if not snapshots:
+        raise ValueError('No source manifests')
+    return len(snapshots), sum(verify(manifest, manifest.parent) for manifest in snapshots)
+
+
+def verify_runtime_records(root):
+    active = read(root/'config/active_run.json')
+    state = read(inside(root, active['checkpoint']))
+    signed = {key: value for key,value in state.items() if key != 'checkpoint_sha256'}
+    if (digest(signed) != state['checkpoint_sha256'] or state['engine_sha256'] != engine_digest()
+            or state['protocol_commit'] != PROTOCOL or state['real_money'] is not False):
+        raise ValueError('Active checkpoint integrity failed')
+    if active['checkpoint_sha256'] != state['checkpoint_sha256'] or active['as_of'] != state['as_of']:
+        raise ValueError('Active pointer mismatch')
+    bundle = inside(root, active['bundle'])
+    verify_bundle(bundle)
+    if sha(bundle/'manifest.json') != active['bundle_manifest_sha256']:
+        raise ValueError('Active bundle mismatch')
+
+    phase = 'not_recorded'
+    operation_pointer = root/'site/operation_status.json'
+    if operation_pointer.exists():
+        status = read(operation_pointer)
+        phase = status['phase']
+        operation = inside(root, status['operation'])
+        if phase == 'running':
+            read(operation/'started.json')
+        elif phase in ('success', 'failed'):
+            verify_bundle(operation)
+            if read(operation/'result.json') != status:
+                raise ValueError('Live operation status differs from sealed record')
+        else:
+            raise ValueError('Unknown operation phase')
+    health_pointer = root/'site/health_status.json'
+    if health_pointer.exists():
+        health = read(health_pointer)
+        observation = inside(root, health['observation'])
+        verify_bundle(observation)
+        if read(observation/'result.json') != health:
+            raise ValueError('Health status differs from sealed observation')
+    return dict(accountThrough=active['as_of'], checkpointSha256=active['checkpoint_sha256'], operationPhase=phase)
+
+
+def verify_recovered(root, store, snapshot):
+    if not root.is_dir() or root.is_symlink():
+        raise ValueError('Expected a real restored project directory')
+    _, _, manifest = read_archive_manifest(store, snapshot)
+    expected = manifest['files']
+    files = set()
+    for path in root.rglob('*'):
+        if path.is_symlink():
+            raise ValueError('Restored project contains a symbolic link')
+        if path.is_file():
+            files.add(path.relative_to(root).as_posix())
+        elif not path.is_dir():
+            raise ValueError('Restored project contains an unsupported path type')
+    if files != expected.keys():
+        raise ValueError('Restored file set differs from sealed archive')
+    check = compare(store, snapshot, root)
+    if check['identical'] != len(expected) or check['added'] or check['conflicts']:
+        raise ValueError('Restored file contents differ from sealed archive')
+
+    # The checkpoint and the recovered implementation must both bind the frozen engine.
+    engine = {name: expected[f'src/etf_research/{name}']['sha256']
+              for name in ('forward.py', 'baselines.py', 'accounting.py', 'data.py')}
+    if digest(engine) != engine_digest():
+        raise ValueError('Restored source differs from the frozen account engine')
+    manifests, sources = verify_sources(root)
+    return dict(snapshot=snapshot, restoredFiles=len(expected), sourceManifests=manifests,
+                sourceFiles=sources, **verify_runtime_records(root))
+
+
 def main():
- count=0;snapshots=list((ROOT/'data/snapshots').glob('*/manifest.json'))
- if not snapshots:raise ValueError('No source manifests')
- for m in snapshots:count+=verify(m,m.parent)
- report=ROOT/IMMUTABLE_MANIFEST;n=verify(report,ROOT)
- # These two live pointers are validated against immutable records, not an obsolete Git hash.
- active=read(ROOT/'config/active_run.json');state=read(inside(ROOT,active['checkpoint']))
- if digest({k:v for k,v in state.items() if k!='checkpoint_sha256'})!=state['checkpoint_sha256'] or state['engine_sha256']!=engine_digest() or state['real_money'] is not False:raise ValueError('Active checkpoint integrity failed')
- if active['checkpoint_sha256']!=state['checkpoint_sha256'] or active['as_of']!=state['as_of']:raise ValueError('Active pointer mismatch')
- bundle=inside(ROOT,active['bundle']);verify_bundle(bundle)
- if sha(bundle/'manifest.json')!=active['bundle_manifest_sha256']:raise ValueError('Active bundle mismatch')
- phase='not_recorded'
- if (ROOT/'site/operation_status.json').exists():
-  status=read(ROOT/'site/operation_status.json');phase=status['phase'];operation=inside(ROOT,status['operation'])
-  if phase=='running':read(operation/'started.json')
-  elif phase in ('success','failed'):
-   verify_bundle(operation)
-   if read(operation/'result.json')!=status:raise ValueError('Live operation status differs from sealed record')
-  else:raise ValueError('Unknown operation phase')
- if (ROOT/'site/health_status.json').exists():
-  health=read(ROOT/'site/health_status.json');observation=inside(ROOT,health['observation']);verify_bundle(observation)
-  if read(observation/'result.json')!=health:raise ValueError('Health status differs from sealed observation')
- print('PASS integrity:',len(snapshots),'source manifests /',count,'source files;',n,'immutable entries; account',active['as_of'],'operation phase',phase)
-if __name__=='__main__':main()
+    manifests, sources = verify_sources(ROOT)
+    entries = verify(ROOT/IMMUTABLE_MANIFEST, ROOT)
+    runtime = verify_runtime_records(ROOT)
+    print('PASS integrity:', manifests, 'source manifests /', sources, 'source files;',
+          entries, 'immutable entries; account', runtime['accountThrough'],
+          'operation phase', runtime['operationPhase'])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--recovered-root', type=Path)
+    parser.add_argument('--archive-store', type=Path)
+    parser.add_argument('--snapshot')
+    args = parser.parse_args()
+    recovered = (args.recovered_root, args.archive_store, args.snapshot)
+    if all(value is not None for value in recovered):
+        print(json.dumps(verify_recovered(*recovered), sort_keys=True))
+    elif any(value is not None for value in recovered):
+        parser.error('--recovered-root, --archive-store and --snapshot must be used together')
+    else:
+        main()
