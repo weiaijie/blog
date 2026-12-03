@@ -106,14 +106,22 @@ def check_label(root, store, folder):
     return receipt
 
 
-def archive_label(root, store, invocation, payload, *, trigger=None):
+def shared_calendar(root, prices, observed):
+    archived = calendar_at(root, observed)
+    if prices != root and calendar_at(prices, observed).digest != archived.digest:
+        raise ValueError('Price project and label archive have different verified exchange calendars')
+    return archived
+
+
+def archive_label(root, store, invocation, payload, *, trigger=None, price_project=None):
+    observed = instant(payload['observedAt'])
     if trigger is not None:
-        verified_label_clock(trigger, invocation, instant(payload['observedAt']))
+        verified_label_clock(trigger, invocation, observed)
+    available = shared_calendar(root, root if price_project is None else price_project, observed)
+    bindings={name:sha(root/name) for name in (*BINDINGS,*available.extensions)}
     folder=root/LOG/payload['entryDay']/invocation
     records=folder/'records'
     records.mkdir(parents=True,exist_ok=False)
-    available = calendar_at(root,instant(payload['observedAt']))
-    bindings={name:sha(root/name) for name in (*BINDINGS,*available.extensions)}
     packet = dict(schemaVersion=1,invocation=invocation,timer=TIMER,
                   computedAt=now().isoformat(),codeSha256=bindings,payload=payload)
     if trigger is not None:
@@ -186,12 +194,14 @@ def run(root, prices, store):
     trigger = capture_label_clock(trigger, now())
     with lock(root/'.runtime/research-label.lock'):
         asof=now()
+        shared_calendar(root, prices, asof)
         waiting,issues=pending_windows(root,prices,store,asof)
         results=[]
         for _,entry,folder in waiting[:MAX_PER_RUN]:
             try:
                 payload=assemble_label(prices,root,store,entry,now(),decision_folder=folder)
-                results.append(archive_label(root,store,invocation,payload,trigger=trigger))
+                results.append(archive_label(root,store,invocation,payload,
+                                             trigger=trigger,price_project=prices))
             except EVIDENCE_ERRORS as error:
                 issues.append(dict(entryDay=str(entry),reason=str(error)[:350]))
         return dict(observedAt=asof.isoformat(),due=len(waiting),results=results,issues=issues,

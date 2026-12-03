@@ -16,9 +16,10 @@ from observation_calendar_status import calendar_report
 from observation_inputs import date_context
 from observation_labels import label_window
 from observation_status import expected_days
+from seal_observation_labels import LOG, archive_label, shared_calendar
 from etf_research.admission import sessions_between
 from etf_research.exchange_calendar import BASE_PATH, BASE_SHA, REGISTRY, calendar_at, inspect_annual, parse_notice, verify_annual
-from etf_research.publication import create, seal, sha
+from etf_research.publication import create, read, seal, sha
 
 PROBE = ROOT/'data/snapshots/20261127T115806Z-calendar-annual-rehearsal'
 CHECKED = datetime.fromisoformat('2026-12-22T16:50:00+08:00')
@@ -137,3 +138,48 @@ class ExchangeCalendarTests(unittest.TestCase):
         self.assertEqual(date_context(self.root,next_day,AVAILABLE)[-1],last)
         self.assertEqual(label_window(self.root,last,AVAILABLE).sessions,
                          (last,next_day,date(2027,1,5),date(2027,1,6),date(2027,1,7)))
+
+    def test_label_archive_requires_same_admitted_calendar_in_both_projects(self):
+        self.admit()
+        prices = self.root
+        archive_root = prices/'label-project'
+        base = archive_root/BASE_PATH
+        base.parent.mkdir(parents=True)
+        shutil.copyfile(prices/BASE_PATH,base)
+
+        before = AVAILABLE-timedelta(microseconds=1)
+        self.assertEqual(shared_calendar(archive_root,prices,before).digest,BASE_SHA)
+
+        entry = date(2026,12,31)
+        observed = datetime.fromisoformat('2027-01-07T20:15:00+08:00')
+        window = label_window(prices,entry,observed)
+        payload = dict(mode='scheduled_candidate',entryDay=str(entry),status='evidence_missing',
+                       observedAt=observed.isoformat(),notBefore='2027-01-07T16:00:00+08:00',
+                       sessions=[str(day) for day in window.sessions],labels=None,gaps={'fixture':'missing'},
+                       decision={'path':'isolated cross-year test'})
+        test_store = prices/'archive-store'
+        with self.assertRaisesRegex(ValueError,'different verified exchange calendars'):
+            archive_label(archive_root,test_store,'a'*32,payload,price_project=prices)
+        self.assertFalse((archive_root/LOG).exists())
+        self.assertFalse(test_store.exists())
+        with self.assertRaisesRegex(ValueError,'different verified exchange calendars'):
+            shared_calendar(prices,archive_root,observed)
+
+        calendar = calendar_at(prices,observed)
+        for name in calendar.extensions:
+            binding = archive_root/name
+            binding.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(prices/name,binding)
+        self.assertEqual(shared_calendar(archive_root,prices,observed),calendar)
+
+        ready = observed+timedelta(seconds=2)
+        with (patch('seal_observation_labels.BINDINGS', (BASE_PATH,)),
+              patch('seal_observation_labels.now',return_value=ready),
+              patch('etf_research.evidence_archive.datetime') as clock):
+            clock.now.return_value = ready
+            receipt = archive_label(archive_root,test_store,'a'*32,payload,price_project=prices)
+        self.assertIsNone(receipt['labelReadyAt'])
+        packet = read(archive_root/receipt['path']/'records/label.json')
+        self.assertEqual(packet['codeSha256'],{name:sha(prices/name) for name in calendar.files})
+        self.assertEqual(packet['payload']['sessions'],['2026-12-31','2027-01-04','2027-01-05',
+                                                        '2027-01-06','2027-01-07'])
