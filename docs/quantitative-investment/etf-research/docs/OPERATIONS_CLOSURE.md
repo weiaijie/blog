@@ -32,10 +32,13 @@ systemctl --user status etf-research-health.timer etf-research-health.service
 python scripts/archive_evidence.py capture --store /home/ubuntu/projects/etf-research-evidence-archive
 python scripts/archive_evidence.py verify --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <64位快照ID>
 python scripts/archive_evidence.py compare --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <待比较目录>
+python scripts/archive_evidence.py restore-preflight --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
 python scripts/archive_evidence.py restore --store /home/ubuntu/projects/etf-research-evidence-archive --snapshot <ID> --destination <不存在的新目录>
 ```
 
 capture顺序取得归档、调度、管线、审阅、健康锁；锁占用则本轮失败保留，由服务有限重试。逐文件读取并二次核验文件集合和内容；对象先写临时文件并fsync，再用独占硬链接发布完整对象；清单fsync后才回报成功，完成回执在同一组锁内写入。中断可能留下未引用对象，后续验证重用，不删除、不冒称完整快照。
+
+restore-preflight 先逐个核对归档对象，再读取目标文件系统当前的可用字节和 inode，报告文件逻辑大小、按分配单位取整估算及需要的文件和目录数。它不写入目标。实际占用还包括目录元数据，空间读数会随同卷上的其他任务变化。
 
 restore先校验清单自身哈希及全部对象，再写新目录，逐文件读回。已有目录一律拒绝，即使内容相同也不合并；compare仅列新增/冲突/相同，不写入。恢复中断保留不完整新目录，下次换另一个新目录。恢复不启动systemd、不切换生产账户、不复制锁状态。恢复后应执行verify_project.py、基础测试和离线复现，再人工安排接管；本轮只做隔离演练，没有接管现有服务。
 

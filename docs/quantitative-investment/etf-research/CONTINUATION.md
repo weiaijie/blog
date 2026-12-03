@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[长期容量与两类归档恢复](reports/2026-12-03-storage-and-restore-preflight/README.md)已从 12 月 3 日定时整库及 GitHub 独立批次隔离恢复。下次恢复可先按目标文件系统核对实际容量。
+
 [合并准备夜间公开证据](reports/2026-12-03-combined-release-preparation/README.md)已用真实历史补发核验。12 月 4 日夜间核实实际标签与导出回执后，可一次准备独立证据、原 18 户账本和失败回执。
 
 [工作台与 Agent 的逐日政策覆盖](reports/2026-12-03-policy-interval-coverage/README.md)已核验 11 月 30 日至 12 月 3 日。12 月 4 日仍包含 11 月 27 日晚间缺口。12 月 7 日归档后按原口径核对周末及盘前实际取证。

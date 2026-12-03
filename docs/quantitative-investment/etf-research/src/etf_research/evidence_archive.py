@@ -144,10 +144,50 @@ def verify(store, identity):
         if obj.stat().st_size != e['bytes'] or sha(obj) != e['sha256']: raise ValueError('Archive content mismatch: ' + name)
     return snapshot
 
-def restore(store, identity, destination):
+def restore_destination(store, destination):
     destination = Path(destination)
     if destination.exists() or destination.is_symlink(): raise ValueError('Restore destination must not exist')
     if destination.resolve().is_relative_to(Path(store).resolve()): raise ValueError('Cannot restore inside archive store')
+    return destination
+
+
+def target_capacity(parent):
+    if not hasattr(os, 'statvfs'):
+        return dict(available_bytes=shutil.disk_usage(parent).free, available_inodes=None, block_bytes=None)
+    stats = os.statvfs(parent)
+    block = stats.f_frsize or stats.f_bsize
+    return dict(available_bytes=stats.f_bavail * block,
+                available_inodes=stats.f_favail if stats.f_files else None, block_bytes=block)
+
+
+def restore_preflight(store, identity, destination):
+    """Verify the source and measure the proposed target without writing to it."""
+    destination = restore_destination(store, destination).resolve()
+    parent, new_parents = destination, 0
+    while not parent.exists():
+        parent = parent.parent
+        new_parents += 1
+    if not parent.is_dir():
+        raise ValueError('Restore destination has a parent that is not a directory')
+    snapshot = verify(store, identity)
+    files = snapshot['files']
+    directories = {child for name in files for child in PurePosixPath(name).parents if child.parts}
+    capacity = target_capacity(parent)
+    block = capacity['block_bytes']
+    sizes = [row['bytes'] for row in files.values()]
+    logical_bytes = sum(sizes)
+    allocated = sum((size+block-1)//block*block for size in sizes) if block else None
+    required_inodes = len(files)+len(directories)+new_parents
+    available_inodes = capacity['available_inodes']
+    return dict(snapshot=identity, archived_at=snapshot['created_at_utc'], verified_files=len(files),
+                logical_bytes=logical_bytes, estimated_file_bytes=allocated, required_inodes=required_inodes,
+                fits_reported_bytes=(logical_bytes if allocated is None else allocated)<=capacity['available_bytes'],
+                fits_reported_inodes=None if available_inodes is None else required_inodes<=available_inodes,
+                **capacity, writes_performed=0, activates_services=False)
+
+
+def restore(store, identity, destination):
+    destination = restore_destination(store, destination)
     snapshot = verify(store, identity)  # Verify every object before writing anything.
     destination.mkdir(parents=True, exist_ok=False)
     for name,e in snapshot['files'].items():

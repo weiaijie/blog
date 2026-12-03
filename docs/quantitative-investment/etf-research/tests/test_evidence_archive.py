@@ -1,7 +1,7 @@
 from pathlib import Path
 import gzip, hashlib, shutil, subprocess, sys, tempfile, unittest
 from unittest.mock import patch
-from etf_research.evidence_archive import capture, verify, restore, compare, object_path, safe_path, inventory
+from etf_research.evidence_archive import capture, verify, restore, restore_preflight, compare, object_path, safe_path, inventory
 from etf_research.publication import create, read, encoded
 
 @unittest.skipUnless(sys.platform=='linux','Ubuntu archive locks')
@@ -15,6 +15,25 @@ class ArchiveTests(unittest.TestCase):
         first=self.snapshot();second=capture(self.root,self.store,['evidence.json']);self.assertEqual(second['new_objects'],0)
         result=restore(self.store,first,self.base/'recovered');self.assertEqual(result['verified_files'],1)
         self.assertEqual((self.base/'recovered/evidence.json').read_bytes(),(self.root/'evidence.json').read_bytes())
+    def test_restore_preflight_counts_output_files_and_missing_directories(self):
+        payload = (self.root/'evidence.json').read_bytes()
+        duplicate = self.root/'nested/duplicate.json'
+        duplicate.parent.mkdir()
+        duplicate.write_bytes(payload)
+        snapshot = capture(self.root, self.store, ['evidence.json', 'nested/duplicate.json'])
+        self.assertEqual(snapshot['new_objects'],1)
+        target = self.base/'missing/recovery'
+        with patch('etf_research.evidence_archive.target_capacity',
+                   return_value=dict(available_bytes=4096,available_inodes=5,block_bytes=4096)) as measure:
+            result = restore_preflight(self.store,snapshot['snapshot'],target)
+        measure.assert_called_once_with(self.base.resolve())
+        self.assertEqual(result['logical_bytes'],2*len(payload))
+        self.assertEqual(result['estimated_file_bytes'],8192)
+        self.assertEqual(result['required_inodes'],5)
+        self.assertFalse(result['fits_reported_bytes'])
+        self.assertTrue(result['fits_reported_inodes'])
+        self.assertFalse((self.base/'missing').exists())
+
     def test_destination_conflict_no_overwrite(self):
         identity=self.snapshot();before=(self.root/'evidence.json').read_bytes()
         with self.assertRaises(ValueError):restore(self.store,identity,self.root)

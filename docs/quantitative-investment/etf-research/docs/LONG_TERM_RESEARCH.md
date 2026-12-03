@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+[归档容量和实际双恢复](../reports/2026-12-03-storage-and-restore-preflight/README.md)已完成，保留同一磁盘的连续观测及目标目录容量预检入口。
+
 [夜间公开增量的合并准备](../reports/2026-12-03-combined-release-preparation/README.md)可同时核对账户接续和独立归档链，保留逐文件哈希，支持两条研究线独立推进。
 
 [政策五区间逐日覆盖](../reports/2026-12-03-policy-interval-coverage/README.md)可从看板、Agent 与公开归档同查。12 月 3 日已核验 3/5，按封存时点继续累计证据。
