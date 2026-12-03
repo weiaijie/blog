@@ -1,0 +1,73 @@
+{
+  "archiveComparison": {
+    "baseline": "168aefe07b19ad403e06440bb4f2c12851f950e87331b31b50e44d243091e5a8",
+    "referenceCommit": "e7c7a954d3150a719843c6d9e1be497a7fcee377",
+    "snapshot": "042b2f3422ec639bb625228306cafc1e6b754ff138e0544139981bdf0adff3a9",
+    "resultEqualOnBothStores": true
+  },
+  "measurement": {
+    "primary": {
+      "before": {
+        "objectHashCalls": 42388,
+        "objectHashBytes": 2065108335,
+        "elapsedSeconds": 24.439
+      },
+      "after": {
+        "objectHashCalls": 11629,
+        "objectHashBytes": 650038350,
+        "elapsedSeconds": 10.484
+      }
+    },
+    "mirror": {
+      "after": {
+        "objectHashCalls": 11629,
+        "objectHashBytes": 650038350,
+        "elapsedSeconds": 14.294
+      },
+      "before": {
+        "objectHashCalls": 42388,
+        "objectHashBytes": 2065108335,
+        "elapsedSeconds": 20.916
+      }
+    }
+  },
+  "restore": {
+    "startedAt": "2026-12-04T07:27:49.75897+08:00",
+    "snapshot": "042b2f3422ec639bb625228306cafc1e6b754ff138e0544139981bdf0adff3a9",
+    "store": "mirror",
+    "targetSeparateFilesystem": true,
+    "restore": {
+      "snapshot": "042b2f3422ec639bb625228306cafc1e6b754ff138e0544139981bdf0adff3a9",
+      "verified_files": 21287,
+      "destination_was_new": true,
+      "activates_services": false
+    },
+    "comparison": {
+      "added": [],
+      "conflicts": [],
+      "identical": 21287,
+      "writes_performed": 0
+    },
+    "temporaryDirectoryCleaned": true,
+    "finishedAt": "2026-12-04T07:28:20.985565+08:00"
+  },
+  "tests": {
+    "passed": 46,
+    "modules": [
+      "test_evidence_archive",
+      "test_observation_runtime_health",
+      "test_observation_export",
+      "test_runtime_integrity"
+    ]
+  },
+  "filesystemSample": {
+    "secondAvailableBytes": 27394060288,
+    "primaryAvailableBytes": 10024562688,
+    "sampledAt": "2026-12-04T07:28:05+08:00"
+  },
+  "scratchAllocated": {
+    "bytes": 10392821760,
+    "method": "one du process, xdev, deduplicated hard links, sampled during current verification",
+    "directoryCount": 107
+  }
+}

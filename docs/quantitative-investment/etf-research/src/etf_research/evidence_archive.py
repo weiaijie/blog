@@ -139,14 +139,31 @@ def read_archive_manifest(store, identity):
 
 def verify(store, identity):
     _, _, snapshot = read_archive_manifest(store, identity)
-    for name,e in snapshot['files'].items():
-        safe_path(Path(store) / 'validation-root', name)
-        obj = object_path(store, e['sha256'])
-        if obj.stat().st_size != e['bytes'] or sha(obj) != e['sha256']: raise ValueError('Archive content mismatch: ' + name)
+    verify_snapshot_files(store, snapshot, {})
     return snapshot
 
+
+def verify_snapshot_files(store, snapshot, verified_sizes):
+    validation_root = Path(store) / 'validation-root'
+    for name, entry in snapshot['files'].items():
+        safe_path(validation_root, name)
+        digest = entry['sha256']
+        if digest not in verified_sizes:
+            obj = object_path(store, digest)
+            actual_size = obj.stat().st_size
+            if actual_size != entry['bytes'] or sha(obj) != digest:
+                raise ValueError('Archive content mismatch: ' + name)
+            verified_sizes[digest] = actual_size
+        elif verified_sizes[digest] != entry['bytes']:
+            raise ValueError('Archive content mismatch: ' + name)
+
+
 def snapshot_delta(store, baseline, identity):
-    before, after = verify(store, baseline), verify(store, identity)
+    _, _, before = read_archive_manifest(store, baseline)
+    manifest, manifest_bytes, after = read_archive_manifest(store, identity)
+    verified_sizes = {}
+    verify_snapshot_files(store, before, verified_sizes)
+    verify_snapshot_files(store, after, verified_sizes)
     if datetime.fromisoformat(before['created_at_utc']) > datetime.fromisoformat(after['created_at_utc']):
         raise ValueError('Baseline archive is newer than the compared snapshot')
     old, new = before['files'], after['files']
@@ -157,7 +174,6 @@ def snapshot_delta(store, baseline, identity):
     newly_referenced = current_objects.keys() - previous_objects.keys()
     no_longer_referenced = previous_objects.keys() - current_objects.keys()
     object_blocks = [getattr(object_path(store,digest).stat(),'st_blocks',None) for digest in newly_referenced]
-    manifest, manifest_bytes, _ = read_archive_manifest(store, identity)
     manifest_blocks = getattr(manifest.stat(),'st_blocks',None)
     scopes = {}
     for name in changed:

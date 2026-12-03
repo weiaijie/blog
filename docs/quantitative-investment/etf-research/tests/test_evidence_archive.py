@@ -5,7 +5,7 @@ from etf_research.evidence_archive import (
     capture, verify, restore, restore_preflight, compare, mirror_snapshot, mirror_preflight,
     object_path, safe_path, inventory, snapshot_delta,
 )
-from etf_research.publication import create, read, encoded
+from etf_research.publication import create, read, encoded, sha
 
 @unittest.skipUnless(sys.platform=='linux','Ubuntu archive locks')
 class ArchiveTests(unittest.TestCase):
@@ -42,6 +42,29 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(verify(self.store,baseline)['files']['evidence.json']['bytes'],len(old_body))
         with self.assertRaisesRegex(ValueError,'Baseline archive is newer'):
             snapshot_delta(self.store,latest,baseline)
+
+    def test_delta_hashes_shared_objects_once_and_checks_all_path_sizes(self):
+        original = self.root/'evidence.json'
+        duplicate = self.root/'duplicate.json'
+        duplicate.write_bytes(original.read_bytes())
+        baseline = self.snapshot()
+        names = ['evidence.json', 'duplicate.json']
+        snapshot = capture(self.root, self.store, names)['snapshot']
+        with patch('etf_research.evidence_archive.sha', wraps=sha) as hashed:
+            snapshot_delta(self.store, baseline, snapshot)
+            hashed.assert_called_once_with(object_path(self.store, sha(original)))
+
+        manifest = verify(self.store, snapshot)
+        manifest['files']['evidence.json']['bytes'] += 1
+        changed = hashlib.sha256(encoded(manifest)).hexdigest()
+        create(self.store/'snapshots'/f'{changed}.json', manifest)
+        for check in (lambda: verify(self.store, changed),
+                      lambda: snapshot_delta(self.store, baseline, changed)):
+            with self.assertRaisesRegex(ValueError,'Archive content mismatch: evidence.json'):
+                check()
+        object_path(self.store, sha(original)).write_bytes(b'x'*original.stat().st_size)
+        with self.assertRaisesRegex(ValueError,'Archive content mismatch'):
+            snapshot_delta(self.store, baseline, snapshot)
 
     def test_restore_preflight_counts_output_files_and_missing_directories(self):
         payload = (self.root/'evidence.json').read_bytes()

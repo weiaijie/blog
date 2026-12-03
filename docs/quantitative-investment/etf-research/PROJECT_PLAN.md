@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+两份正式快照的双盘复验按内容去重读取，逐盘校验字节降约 69%，第二盘已独立恢复 21,287 个文件。主盘隔离验证目录占用已合并盘点。[核验明细](reports/2026-12-04-archive-verification-scaling/README.md)
+
 双盘已逐文件复核两份正式归档的存储增量。12 月 4 日 07:14 复查上交所两融仍缺 12 月 3 日记录，保留原响应。[双盘增量及复查](reports/2026-12-04-archive-object-growth/README.md)
 
 五日标签可核验正式补发中的较早收盘，逐日比对三源并保留补发实际时点。旧回执沿用原版取证。[补发收盘证据](reports/2026-12-04-label-catchup-close-evidence/README.md)
