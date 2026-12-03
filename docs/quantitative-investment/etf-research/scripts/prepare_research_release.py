@@ -124,7 +124,7 @@ def prepare(project, source, spool, output, observed):
                 include_file(project, delta, safe_path(source_tree, name), name, digest, files)
 
         independent = stage/'independent'
-        batches = prepare_observations(project, spool, independent)
+        batches = prepare_observations(project, spool, independent, observed=observed)
         if batches['status'] == 'prepared':
             for path in sorted((independent/'reports').rglob('*')):
                 if path.is_file():
@@ -188,14 +188,16 @@ def verify_prepared(project, report, *, spool=None):
         if not path.is_file() or sha(path) != digest:
             raise ValueError(f'Candidate file differs from the prepared delta: {name}')
 
+    observed = instant(report['observedAt'])
     accounts = verify_prepared_accounts(project, report)
     failed = []
     for failure in report['failedAttempts']:
         folder = safe_path(project, failure['operation'])
         replay = check_operation(folder, root=project)
         receipt = read(folder/'result.json')
-        if (replay['status'] != 'failed' or instant(receipt['finished_at_utc']) != instant(failure['finishedAt'])
-                or receipt['account_through'] != failure['accountThrough']):
+        finished = instant(receipt['finished_at_utc'])
+        if (replay['status'] != 'failed' or finished != instant(failure['finishedAt'])
+                or finished > observed or receipt['account_through'] != failure['accountThrough']):
             raise ValueError(f"Prepared failure receipt does not match: {failure['operation']}")
         for name, digest in failure['manifestSha256'].items():
             if sha(safe_path(project, name)) != digest:
@@ -212,7 +214,10 @@ def verify_prepared(project, report, *, spool=None):
         raise ValueError('Candidate independent catalog does not match preparation')
     with TemporaryDirectory(prefix='etf-release-check-') as temporary:
         destination = Path(temporary)/'evidence' if pending else None
-        checked = audit(project, catalog, live_spool=spool, destination=destination)
+        checked = audit(project, catalog, live_spool=spool, destination=destination, include_batch_timeline=True)
+        if (instant(checked['publishedThrough']) > observed or
+                any(instant(batch['sealedAt']) > observed for batch in checked['batchTimeline'])):
+            raise ValueError('Candidate includes independent evidence sealed after the release observation time')
         expected_cutoff = observation.get('preparedThrough', observation['currentlyPublishedThrough'])
         if (instant(checked['publishedThrough']) != instant(expected_cutoff)
                 or (pending and checked['publishedManifestSha256'] != observation['preparedManifestSha256'])):
@@ -243,7 +248,9 @@ def main():
             result = prepare(args.project, args.source, args.spool, args.output, datetime.now(timezone.utc))
             summary = dict(status=result['status'], accountPreparedThrough=result['accountPreparedThrough'],
                            accountDays=len(result['accountDays']), failedAttempts=len(result['failedAttempts']),
-                           batches=result['observations']['unpublishedBatchIds'], files=len(result['fileSha256']))
+                           batches=result['observations']['unpublishedBatchIds'],
+                           deferredBatches=result['observations']['deferredBatchIds'],
+                           files=len(result['fileSha256']))
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, str(error)+'\n')
     print(json.dumps(summary, ensure_ascii=False, allow_nan=False))

@@ -1,5 +1,7 @@
 # 自主接续入口
 
+统一发布已按实际封存时点截取夜间批次顺序前缀。提前启动时把晚封存批次留给下一次，候选验收会复查这条边界。[发布时点验收](reports/2026-12-04-release-observation-clock/README.md)
+
 公开评估逐日引用已核对实际模型组和政策事件 ID。12 月 4 日 06:33 人工复查仍缺 12 月 3 日两融，原件已封存。[预测引用和盘前两融核验](reports/2026-12-04-forecast-citation-audit/README.md)
 
 沪深官方查询未找到 2027 年公告。五日标签已加入两处日历按时点比对，并演练单边部署阻断。[跨年标签和日历核验](reports/2026-12-04-cross-year-label-calendar/README.md)

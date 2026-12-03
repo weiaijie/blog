@@ -1,5 +1,6 @@
 """Prepare an append-only public release from verified scheduled evidence batches."""
 import argparse
+from datetime import datetime, timezone
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -16,7 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RELEASE_FOLDER = Path(CATALOG).parent
 
 
-def prepare(project, spool, output, *, catalog_path=None):
+def prepare(project, spool, output, *, catalog_path=None, observed=None):
+    observed = datetime.now(timezone.utc) if observed is None else observed
+    if observed.utcoffset() is None:
+        raise ValueError('Independent release requires an offset-aware observation clock')
     if not spool.is_dir() or spool.is_symlink():
         raise ValueError('Use the actual scheduled export spool directory')
     output = output.resolve()
@@ -27,10 +31,21 @@ def prepare(project, spool, output, *, catalog_path=None):
     catalog = json.loads(source_bytes)
     base_hash = sha256(source_bytes).hexdigest()
     with lock(spool/'export.lock'):
-        status = audit(project,catalog,live_spool=spool)
-        comparison = status['liveComparison']
-        pending = comparison['unpublishedBatchIds']
+        status = audit(project,catalog,live_spool=spool,include_batch_timeline=True)
+        if (instant(status['publishedThrough']) > observed or
+                any(instant(row['sealedAt']) > observed for row in status['batchTimeline'])):
+            raise ValueError('Public evidence baseline was not sealed at the release observation time')
+        available = status['liveComparison']['unpublishedBatchIds']
+        pending = []
+        prepared_cutoff = instant(status['publishedThrough'])
+        for batch_id in available:
+            receipt = read(safe_path(spool,f'batches/{batch_id}/receipt.json'))
+            if instant(receipt['sealedAt']) > observed:
+                break
+            pending.append(batch_id)
+            prepared_cutoff = instant(receipt['asOf'])
         outcome = dict(schemaVersion=1,baseCatalogSha256=base_hash,unpublishedBatchIds=pending,
+                       deferredBatchIds=available[len(pending):],
                        currentlyPublishedThrough=status['publishedThrough'])
         if not pending:
             return dict(outcome,status='up_to_date')
@@ -53,10 +68,12 @@ def prepare(project, spool, output, *, catalog_path=None):
             copyfile(safe_path(batch,'receipt.json'),target/'receipt.json')
             record = read(target/'receipt.json')
             latest,through = verify_export_link(target/'pack',record,batch_id,latest,through)
+            if instant(record['sealedAt']) > observed:
+                raise ValueError('Export receipt changed after the release cutoff: '+batch_id)
             verify_batch(target/'pack',record)
             rows.append(dict(batchId=batch_id,pack=(relative/'pack').as_posix(),
                              receipt=(relative/'receipt.json').as_posix(),receiptSha256=sha(target/'receipt.json')))
-        if through != instant(comparison['sealedThrough']) or sha(source_catalog) != base_hash:
+        if through != prepared_cutoff or sha(source_catalog) != base_hash:
             raise ValueError('Verified preparation differs from the selected publication boundary')
         prepared = dict(catalog,batches=rows,head=dict(batchId=pending[-1],manifestSha256=latest))
         create(output/CATALOG,prepared)

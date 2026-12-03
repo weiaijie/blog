@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -46,7 +46,8 @@ class CombinedResearchReleaseTests(unittest.TestCase):
             create(project/leaf, {'body':'original'})
             spool.mkdir()
 
-            def prepare_observations(project, spool, independent):
+            def prepare_observations(project, spool, independent, *, observed):
+                self.assertEqual(observed,OBSERVED)
                 create(independent/release.CATALOG, {'old': False})
                 create(independent/leaf, {'body':'original'})
                 return dict(status='prepared', baseCatalogSha256=sha(project/release.CATALOG),
@@ -86,7 +87,8 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                                           preparedCatalogSha256=sha(catalog),preparedThrough=OBSERVED.isoformat(),
                                           currentlyPublishedThrough='2026-12-01T22:20:00+08:00',
                                           preparedManifestSha256='2'*64))
-            audited=dict(publishedThrough=OBSERVED.isoformat(),publishedManifestSha256='2'*64)
+            audited=dict(publishedThrough=OBSERVED.isoformat(),publishedManifestSha256='2'*64,
+                         batchTimeline=[dict(batchId=batch,sealedAt=OBSERVED.isoformat()) for batch in batch_ids])
             with (patch.object(release,'audit',return_value=audited) as check,
                   patch.object(release,'verify_label_batch',side_effect=lambda *args:{'batchId':args[-1]}) as labels):
                 verified=release.verify_prepared(project,report)
@@ -94,6 +96,13 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                 self.assertEqual(verified['labelBatches'],[{'batchId':batch} for batch in batch_ids])
                 self.assertEqual([call.args[-1] for call in labels.call_args_list],batch_ids)
                 self.assertEqual(check.call_count,1)
+                late = dict(audited['batchTimeline'][-1],
+                            sealedAt=(OBSERVED+timedelta(microseconds=1)).isoformat())
+                audited['batchTimeline'][-1] = late
+                labels.reset_mock()
+                with self.assertRaisesRegex(ValueError,'sealed after the release observation time'):
+                    release.verify_prepared(project,report)
+                labels.assert_not_called()
                 check.reset_mock()
                 evidence.write_bytes(b'changed')
                 with self.assertRaisesRegex(ValueError,'Candidate file differs from the prepared delta'):

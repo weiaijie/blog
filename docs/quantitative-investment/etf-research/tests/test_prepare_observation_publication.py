@@ -1,3 +1,4 @@
+from datetime import timedelta
 from pathlib import Path
 from shutil import copytree
 import sys
@@ -8,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from audit_observation_repository import CATALOG, audit
+from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 from prepare_observation_publication import prepare
 
@@ -48,6 +50,41 @@ class PrepareObservationPublicationTests(unittest.TestCase):
         checked=audit(stage,patched,live_spool=self.spool,destination=self.work/'restored')
         self.assertEqual(checked['liveComparison']['unpublishedBatchIds'],[])
         self.assertEqual(checked['restored']['receipts']['observation'],11)
+
+    def test_release_uses_seal_time_and_selects_only_the_ready_prefix(self):
+        catalog = self.work/'before.json'
+        create(catalog,self.before)
+        second = read(ROOT/CATALOG)['batches'][1]
+        next_receipt = read(ROOT/second['receipt'])
+        batch = self.spool/'batches'/second['batchId']
+        copytree(ROOT/second['pack'],batch/'pack')
+        (batch/'receipt.json').write_bytes((ROOT/second['receipt']).read_bytes())
+        create(batch/'started.json',{key:next_receipt[key] for key in ('asOf','after','trigger')})
+        seal = instant(self.receipt['sealedAt'])
+        before = seal-timedelta(microseconds=1)
+        self.assertLess(instant(self.receipt['asOf']),before)
+
+        stage = self.work/'absent'
+        unavailable = prepare(ROOT,self.spool,stage,catalog_path=catalog,observed=before)
+        self.assertEqual(unavailable['status'],'up_to_date')
+        self.assertEqual(unavailable['unpublishedBatchIds'],[])
+        self.assertEqual(unavailable['deferredBatchIds'],[self.row['batchId'],second['batchId']])
+        self.assertFalse(stage.exists())
+
+        stage = self.work/'first-only'
+        result = prepare(ROOT,self.spool,stage,catalog_path=catalog,observed=seal)
+        self.assertEqual(result['unpublishedBatchIds'],[self.row['batchId']])
+        self.assertEqual(result['deferredBatchIds'],[second['batchId']])
+        staged = read(stage/CATALOG)
+        self.assertEqual(staged['head'],self.after['head'])
+        self.assertEqual([row['batchId'] for row in staged['batches']],[self.row['batchId']])
+        self.assertEqual((stage/staged['batches'][0]['receipt']).read_bytes(),self.original.read_bytes())
+        self.assertEqual(instant(result['preparedThrough']),instant(self.receipt['asOf']))
+
+        baseline = self.work/'after.json'
+        create(baseline,self.after)
+        with self.assertRaisesRegex(ValueError,'baseline was not sealed'):
+            prepare(ROOT,self.spool,self.work/'premature',catalog_path=baseline,observed=before)
 
     def test_no_new_batch_creates_no_output_and_divergent_history_is_rejected(self):
         catalog=self.work/'after.json'
