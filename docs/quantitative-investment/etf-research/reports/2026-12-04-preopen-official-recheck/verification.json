@@ -1,0 +1,720 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "mode": "manual_validation",
+  "forwardEligible": false,
+  "snapshots": {
+    "policyEtf": {
+      "path": "data/snapshots/20261203T210230Z-0d3ac744-policy-etf-day",
+      "manifestSha256": "3917a536c325591e6f12304d09a7b23984620d93843723d0fe209255079b618c"
+    },
+    "market": {
+      "path": "data/snapshots/20261203T210230Z-d06065e4-sse-research-day",
+      "manifestSha256": "9335167cf433df1b00c7b5bdc8ba71944341c74d7a530e2a5ce531bf0fdbad1e"
+    },
+    "pcf": {
+      "path": "data/snapshots/20261203T210230Z-7e7c3592-pcf",
+      "manifestSha256": "91752770dad5d722e953f8c0735206cfe0dbbe57933936a61b2fd4d84ca0bfb3"
+    },
+    "510300": {
+      "path": "data/snapshots/20261203T210621Z-9f351cb7-pcf",
+      "manifestSha256": "ec4bb9026020d880679d632e249db3a1d46968680e2181a481b46cad3017fa48"
+    },
+    "511010": {
+      "path": "data/snapshots/20261203T210621Z-1364198c-pcf",
+      "manifestSha256": "e90bd710270b6f935701291e40e6894a4356f9ceca48921aaa48417201fa21a6"
+    },
+    "transport": {
+      "path": "data/snapshots/20261203T210410Z-adlDueXj-fund-nav-transport",
+      "manifestSha256": "1ae23102966bfecd9361b6ae8097995d55c65ecbd3b57e6dccb89bd37648ded1"
+    }
+  },
+  "beforePolicyVerification": {
+    "schemaVersion": 1,
+    "date": "2026-12-03",
+    "decisionAt": "2026-12-03T21:02:37.013560+00:00",
+    "runKind": "validation",
+    "researchOnly": true,
+    "forwardEligible": false,
+    "policy": {
+      "status": "unknown_at_cutoff",
+      "candidateCount": null,
+      "signalEligibleCount": null
+    },
+    "etf": {
+      "510300": {
+        "status": "unknown_at_cutoff"
+      },
+      "511010": {
+        "status": "unknown_at_cutoff"
+      }
+    },
+    "market": {
+      "status": "partial_capture",
+      "turnoverCny": "729269000000.00",
+      "margin": null,
+      "featureReadyAt": "2026-12-03T21:02:30.477057+00:00",
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    },
+    "evidence": {
+      "policyEtf": {
+        "path": "data/snapshots/20261203T210230Z-0d3ac744-policy-etf-day",
+        "manifestSha256": "3917a536c325591e6f12304d09a7b23984620d93843723d0fe209255079b618c"
+      },
+      "sse": {
+        "path": "data/snapshots/20261203T210230Z-d06065e4-sse-research-day",
+        "manifestSha256": "9335167cf433df1b00c7b5bdc8ba71944341c74d7a530e2a5ce531bf0fdbad1e"
+      }
+    }
+  },
+  "marketComparison": [
+    {
+      "before": {
+        "name": "margin",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261202&endDate=20261203&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+        "receivedAt": "2026-12-03T16:59:34.947384+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "19d9aede1efcc0822c7b1d8ebbc2f9d4ae90edd463539b2cd27b130f5593027b",
+        "error": null
+      },
+      "after": {
+        "name": "margin",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261202&endDate=20261203&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+        "receivedAt": "2026-12-03T21:02:30.247844+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "19d9aede1efcc0822c7b1d8ebbc2f9d4ae90edd463539b2cd27b130f5593027b",
+        "error": null
+      },
+      "dates": [
+        "20261202"
+      ]
+    },
+    {
+      "before": {
+        "name": "detail_20261203_1",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261203&endDate=20261203&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+        "receivedAt": "2026-12-03T16:59:35.152330+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+        "error": null
+      },
+      "after": {
+        "name": "detail_20261203_1",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261203&endDate=20261203&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+        "receivedAt": "2026-12-03T21:02:30.469854+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+        "error": null
+      },
+      "dates": []
+    }
+  ],
+  "nav510300": {
+    "previouslyVerified": {
+      "name": "nav_510300",
+      "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-02&to=2026-12-03&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+      "receivedAt": "2026-12-03T16:59:35.151478+00:00",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+      "error": null
+    },
+    "initialFailed": {
+      "name": "nav_510300",
+      "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-02&to=2026-12-03&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+      "receivedAt": "2026-12-03T21:02:36.403239+00:00",
+      "httpStatus": 0,
+      "curlExit": 52,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "curl: (52) Empty reply from server"
+    },
+    "failedAttempts": [
+      {
+        "name": "nav_510300_attempt_01",
+        "requestStartedAt": "2026-12-03T21:02:30.280577+00:00",
+        "elapsedSeconds": 0.043,
+        "httpStatus": 0,
+        "curlExit": 52,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error": "curl: (52) Empty reply from server"
+      },
+      {
+        "name": "nav_510300_attempt_02",
+        "requestStartedAt": "2026-12-03T21:02:32.323648+00:00",
+        "elapsedSeconds": 0.042,
+        "httpStatus": 0,
+        "curlExit": 52,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error": "curl: (52) Empty reply from server"
+      },
+      {
+        "name": "nav_510300_attempt_03",
+        "requestStartedAt": "2026-12-03T21:02:36.366274+00:00",
+        "elapsedSeconds": 0.037,
+        "httpStatus": 0,
+        "curlExit": 52,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error": "curl: (52) Empty reply from server"
+      }
+    ],
+    "recovered": [
+      {
+        "name": "primary_default_1",
+        "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-02&to=2026-12-03&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+        "receivedAt": "2026-12-03T21:04:10.936449+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+        "error": null,
+        "explicitReferer": null
+      },
+      {
+        "name": "primary_manager_ref_1",
+        "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-02&to=2026-12-03&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+        "receivedAt": "2026-12-03T21:04:11.084391+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+        "error": null,
+        "explicitReferer": "https://www.huatai-pb.com/"
+      },
+      {
+        "name": "primary_manager_ref_2",
+        "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-02&to=2026-12-03&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+        "receivedAt": "2026-12-03T21:04:11.281978+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+        "error": null,
+        "explicitReferer": "https://www.huatai-pb.com/"
+      },
+      {
+        "name": "primary_default_2",
+        "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-02&to=2026-12-03&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+        "receivedAt": "2026-12-03T21:04:11.425794+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+        "error": null,
+        "explicitReferer": null
+      }
+    ]
+  },
+  "exchangeComparisons": {
+    "510300": {
+      "folder": "20261203T210621Z-9f351cb7-pcf",
+      "report": {
+        "schemaVersion": 1,
+        "researchOnly": true,
+        "valuationOn": "2026-12-03",
+        "effectiveOn": "2026-12-04",
+        "checkedAt": "2026-12-03T21:06:21.530824+00:00",
+        "exchange": {
+          "state": "different_dates",
+          "valuationOn": "2026-12-02",
+          "effectiveOn": "2026-12-03",
+          "navCny": "4.1529",
+          "httpStatus": 200,
+          "sha256": "92ac9c7f270838472d3b3dd13ee57caaaf60a50c4296c5662abe11f582251bca",
+          "receivedAt": "2026-12-03T21:06:21.391476+00:00"
+        },
+        "manager": {
+          "state": "exact_valuation",
+          "valuationOn": "2026-12-03",
+          "navCny": "4.1366",
+          "httpStatus": 200,
+          "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+          "receivedAt": "2026-12-03T21:06:21.529041+00:00"
+        },
+        "matched": null,
+        "symbol": "510300"
+      }
+    },
+    "511010": {
+      "folder": "20261203T210621Z-1364198c-pcf",
+      "report": {
+        "schemaVersion": 1,
+        "researchOnly": true,
+        "valuationOn": "2026-12-03",
+        "effectiveOn": "2026-12-04",
+        "checkedAt": "2026-12-03T21:06:21.473240+00:00",
+        "exchange": {
+          "state": "different_dates",
+          "valuationOn": "2026-12-02",
+          "effectiveOn": "2026-12-03",
+          "navCny": "141.5810",
+          "httpStatus": 200,
+          "sha256": "78a8141a9f1e0b7cd6e12e4e60f83d0fa7f49cb42bb930c4e7a8e3c4e2947881",
+          "receivedAt": "2026-12-03T21:06:21.391784+00:00"
+        },
+        "manager": {
+          "state": "exact_dates",
+          "navCny": "141.596",
+          "httpStatus": 200,
+          "sha256": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+          "receivedAt": "2026-12-03T21:06:21.471317+00:00"
+        },
+        "matched": null,
+        "symbol": "511010"
+      }
+    }
+  },
+  "matchingPriorValuations": {
+    "510300": {
+      "valuationOn": "2026-12-02",
+      "navCny": "4.1529",
+      "publicPriorAgrees": true
+    },
+    "511010": {
+      "valuationOn": "2026-12-02",
+      "navCny": "141.581",
+      "publicPriorAgrees": true
+    }
+  },
+  "productionContinuity": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-04T05:08:20.407257+08:00",
+    "targetSessions": 20,
+    "trackedSessions": 5,
+    "completedWindows": 4,
+    "collecting": true,
+    "calendarUnknownYear": null,
+    "daysWithScheduledArchive": 5,
+    "daysWithVerifiedTimer": 5,
+    "qualifiedOnTime": 4,
+    "missedCutoffRuns": [],
+    "notOnTimeBySource": {
+      "policy": 0,
+      "510300": 0,
+      "511010": 0,
+      "turnover": 0,
+      "margin": 0
+    },
+    "days": [
+      {
+        "day": "2026-11-27",
+        "cutoffAt": "2026-11-30T08:55:00+08:00",
+        "cutoffPassed": true,
+        "qualification": "on_time",
+        "scheduledAttempts": 14,
+        "manualAttempts": 3,
+        "verifiedSlots": 5,
+        "slots": [
+          {
+            "at": "2026-11-27T19:40:00+08:00",
+            "state": "unconfirmed_clock",
+            "verified": [],
+            "unconfirmed": [
+              {
+                "id": "20261127T114000Z-18f4f01f",
+                "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+                "startedAt": "2026-11-27T11:40:00.749987+00:00",
+                "archiveVerifiedAt": "2026-11-27T11:40:04.205928+00:00",
+                "phase": "partial"
+              }
+            ]
+          },
+          {
+            "at": "2026-11-28T08:25:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261128T002500Z-0c6cf3d5",
+                "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+                "startedAt": "2026-11-28T00:25:00.764426+00:00",
+                "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-11-28T19:40:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261128T114000Z-1d4a771b",
+                "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+                "startedAt": "2026-11-28T11:40:00.770078+00:00",
+                "archiveVerifiedAt": "2026-11-28T11:40:06.686039+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-11-29T08:25:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261129T002500Z-d3a47cdc",
+                "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+                "startedAt": "2026-11-29T00:25:00.765722+00:00",
+                "archiveVerifiedAt": "2026-11-29T00:25:04.900981+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-11-29T19:40:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261129T114000Z-d3053850",
+                "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+                "startedAt": "2026-11-29T11:40:00.778965+00:00",
+                "archiveVerifiedAt": "2026-11-29T11:40:04.926279+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-11-30T08:25:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261130T002500Z-05c12c1d",
+                "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+                "startedAt": "2026-11-30T00:25:00.759324+00:00",
+                "archiveVerifiedAt": "2026-11-30T00:25:05.304559+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          }
+        ],
+        "sources": {
+          "policy": {
+            "status": "on_time",
+            "readyAt": "2026-11-27T09:03:33.003911+00:00",
+            "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+            "issues": {}
+          },
+          "510300": {
+            "status": "on_time",
+            "readyAt": "2026-11-28T00:25:04.935958+00:00",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+            "issues": {}
+          },
+          "511010": {
+            "status": "on_time",
+            "readyAt": "2026-11-28T00:25:04.935958+00:00",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+            "issues": {}
+          },
+          "turnover": {
+            "status": "on_time",
+            "readyAt": "2026-11-27T09:03:33.003911+00:00",
+            "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+            "issues": {}
+          },
+          "margin": {
+            "status": "on_time",
+            "readyAt": "2026-11-28T00:25:04.935958+00:00",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+            "issues": {}
+          }
+        },
+        "archiveIssues": []
+      },
+      {
+        "day": "2026-11-30",
+        "cutoffAt": "2026-12-01T08:55:00+08:00",
+        "cutoffPassed": true,
+        "qualification": "on_time",
+        "scheduledAttempts": 2,
+        "manualAttempts": 0,
+        "verifiedSlots": 2,
+        "slots": [
+          {
+            "at": "2026-11-30T19:40:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261130T114000Z-0f90cff3",
+                "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+                "startedAt": "2026-11-30T11:40:00.226829+00:00",
+                "archiveVerifiedAt": "2026-11-30T11:40:03.367502+00:00",
+                "phase": "partial"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-12-01T08:25:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261201T002500Z-f1f8da7a",
+                "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+                "startedAt": "2026-12-01T00:25:00.762825+00:00",
+                "archiveVerifiedAt": "2026-12-01T00:25:05.048853+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          }
+        ],
+        "sources": {
+          "policy": {
+            "status": "on_time",
+            "readyAt": "2026-11-30T11:40:03.367502+00:00",
+            "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+            "issues": {}
+          },
+          "510300": {
+            "status": "on_time",
+            "readyAt": "2026-12-01T00:25:05.048853+00:00",
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "issues": {}
+          },
+          "511010": {
+            "status": "on_time",
+            "readyAt": "2026-12-01T00:25:05.048853+00:00",
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "issues": {}
+          },
+          "turnover": {
+            "status": "on_time",
+            "readyAt": "2026-11-30T11:40:03.367502+00:00",
+            "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+            "issues": {}
+          },
+          "margin": {
+            "status": "on_time",
+            "readyAt": "2026-12-01T00:25:05.048853+00:00",
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "issues": {}
+          }
+        },
+        "archiveIssues": []
+      },
+      {
+        "day": "2026-12-01",
+        "cutoffAt": "2026-12-02T08:55:00+08:00",
+        "cutoffPassed": true,
+        "qualification": "on_time",
+        "scheduledAttempts": 2,
+        "manualAttempts": 0,
+        "verifiedSlots": 2,
+        "slots": [
+          {
+            "at": "2026-12-01T19:40:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261201T114000Z-58bbe080",
+                "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+                "startedAt": "2026-12-01T11:40:00.774678+00:00",
+                "archiveVerifiedAt": "2026-12-01T11:40:04.141120+00:00",
+                "phase": "partial"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-12-02T08:25:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261202T002500Z-4bb083ad",
+                "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+                "startedAt": "2026-12-02T00:25:00.774135+00:00",
+                "archiveVerifiedAt": "2026-12-02T00:25:05.895790+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          }
+        ],
+        "sources": {
+          "policy": {
+            "status": "on_time",
+            "readyAt": "2026-12-01T11:40:04.141120+00:00",
+            "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+            "issues": {}
+          },
+          "510300": {
+            "status": "on_time",
+            "readyAt": "2026-12-02T00:25:05.895790+00:00",
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "issues": {}
+          },
+          "511010": {
+            "status": "on_time",
+            "readyAt": "2026-12-02T00:25:05.895790+00:00",
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "issues": {}
+          },
+          "turnover": {
+            "status": "on_time",
+            "readyAt": "2026-12-01T11:40:04.141120+00:00",
+            "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+            "issues": {}
+          },
+          "margin": {
+            "status": "on_time",
+            "readyAt": "2026-12-02T00:25:05.895790+00:00",
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "issues": {}
+          }
+        },
+        "archiveIssues": []
+      },
+      {
+        "day": "2026-12-02",
+        "cutoffAt": "2026-12-03T08:55:00+08:00",
+        "cutoffPassed": true,
+        "qualification": "on_time",
+        "scheduledAttempts": 2,
+        "manualAttempts": 0,
+        "verifiedSlots": 2,
+        "slots": [
+          {
+            "at": "2026-12-02T19:40:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261202T114000Z-d88787d0",
+                "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+                "startedAt": "2026-12-02T11:40:00.769720+00:00",
+                "archiveVerifiedAt": "2026-12-02T11:40:03.917218+00:00",
+                "phase": "partial"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-12-03T08:25:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261203T002500Z-fca95fde",
+                "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+                "startedAt": "2026-12-03T00:25:00.769656+00:00",
+                "archiveVerifiedAt": "2026-12-03T00:25:04.823721+00:00",
+                "phase": "complete"
+              }
+            ],
+            "unconfirmed": []
+          }
+        ],
+        "sources": {
+          "policy": {
+            "status": "on_time",
+            "readyAt": "2026-12-02T11:40:03.917218+00:00",
+            "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+            "issues": {}
+          },
+          "510300": {
+            "status": "on_time",
+            "readyAt": "2026-12-03T00:25:04.823721+00:00",
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "issues": {}
+          },
+          "511010": {
+            "status": "on_time",
+            "readyAt": "2026-12-03T00:25:04.823721+00:00",
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "issues": {}
+          },
+          "turnover": {
+            "status": "on_time",
+            "readyAt": "2026-12-02T11:40:03.917218+00:00",
+            "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+            "issues": {}
+          },
+          "margin": {
+            "status": "on_time",
+            "readyAt": "2026-12-03T00:25:04.823721+00:00",
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "issues": {}
+          }
+        },
+        "archiveIssues": []
+      },
+      {
+        "day": "2026-12-03",
+        "cutoffAt": "2026-12-04T08:55:00+08:00",
+        "cutoffPassed": false,
+        "qualification": "awaiting_cutoff",
+        "scheduledAttempts": 1,
+        "manualAttempts": 0,
+        "verifiedSlots": 1,
+        "slots": [
+          {
+            "at": "2026-12-03T19:40:00+08:00",
+            "state": "verified",
+            "verified": [
+              {
+                "id": "20261203T114000Z-fdee18d1",
+                "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+                "startedAt": "2026-12-03T11:40:00.770975+00:00",
+                "archiveVerifiedAt": "2026-12-03T11:40:09.755650+00:00",
+                "phase": "partial"
+              }
+            ],
+            "unconfirmed": []
+          },
+          {
+            "at": "2026-12-04T08:25:00+08:00",
+            "state": "upcoming",
+            "verified": [],
+            "unconfirmed": []
+          }
+        ],
+        "sources": {
+          "policy": {
+            "status": "on_time",
+            "readyAt": "2026-12-03T11:40:09.755650+00:00",
+            "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+            "issues": {}
+          },
+          "510300": {
+            "status": "missing",
+            "readyAt": null,
+            "archiveSha256": null,
+            "issues": {
+              "shares_20261203": "Cleared units absent or incomplete",
+              "nav_510300": "Manager NAV series is unavailable or invalid",
+              "nav_2026-12-02": "Same-valuation-date manager NAV is absent or unverified",
+              "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+            }
+          },
+          "511010": {
+            "status": "missing",
+            "readyAt": null,
+            "archiveSha256": null,
+            "issues": {
+              "shares_20261203": "Cleared units absent or incomplete",
+              "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+            }
+          },
+          "turnover": {
+            "status": "on_time",
+            "readyAt": "2026-12-03T11:40:09.755650+00:00",
+            "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+            "issues": {}
+          },
+          "margin": {
+            "status": "missing",
+            "readyAt": null,
+            "archiveSha256": null,
+            "issues": {
+              "margin": "Incomplete or inconsistent adjacent-session financing summary"
+            }
+          }
+        },
+        "archiveIssues": []
+      }
+    ]
+  }
+}
