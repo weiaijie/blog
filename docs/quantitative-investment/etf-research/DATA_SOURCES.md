@@ -1,5 +1,7 @@
 # 数据源与证据
 
+证监会要闻分页的显示字符串、毫秒时间和正文公布时间需各自留证。入样时点继续按正文公布、实际收报及审核封存核验。[政策原件与跨字段时点](reports/2026-12-04-policy-disclosure-time/README.md)
+
 沪市融资余额可用汇总与明细逐券对账。12 月 1 日、2 日人工复查的八份响应与定时快照字节一致，研究输入使用可逐份复算的股票融资买入占比，核对净融资额留空。[余额对账与复查原件](reports/2026-12-04-margin-balance-reconciliation/README.md)
 
 [两融披露口径与实际就绪时间](reports/2026-12-04-margin-disclosure-timing/README.md)已复算 4 个通过样本和 1 个待核验样本。晚间和次晨按实际收报时点登记，使用 `--margin-timing` 可复核盘前可用性。

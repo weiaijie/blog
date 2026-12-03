@@ -1,0 +1,174 @@
+$(function(){
+	$("#page_div").bindEvent({});    
+    table_ajax();
+ 	var url = window.location.href;
+	var codeNameLen=url.split('/').length;
+   	var codeName=url.split('/')[codeNameLen-2];
+   	//var li = $('.nav a');
+	var li = $('.sidebar li a');
+	var zx2 = []
+	for(var i = 0 ; i<li.length;i++){
+		var zx =  $('.sidebar li a').eq(i).attr('href');
+		var zx1=zx.split('/').length;
+		zx2.push(zx.split('/')[zx1-2]);
+			if(codeName === zx2[i]){
+				$('.sidebar li').eq(i).addClass('active').siblings().removeClass('active');
+		}
+		if(zx.indexOf('https') >= 0 || zx.indexOf('http') >= 0){
+			$('.sidebar li a').eq(i).attr('href',zx.split('?')[0]);
+		}else if(zx.indexOf('zfxxgk_zdgk.shtml') > 0){
+			var  _arr = zx.split('?');
+			if(_arr[0].indexOf('c101969') > 0){
+				var channelArr = zx.split('=');
+				channelArr[channelArr.length - 1] = '98bd7ef159a34d46808efde0bb5e6dee';
+				$('.sidebar li a').eq(i).attr('href',channelArr.join('='));
+			}else{
+				var _newArr = _arr.slice(0,2);
+				$('.sidebar li a').eq(i).attr('href',_newArr.join('?'));
+			}
+		}
+	}
+	//请求面包屑
+	//rendChannel(codeName);
+
+});
+function GetQueryString(name) {
+	var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)')
+	var r = window.location.search.substr(1).match(reg)
+	if(r != null) return decodeURI(r[2])
+	return null
+}
+function table_page(totalHits) {
+	var totalHits = parseInt(totalHits);
+	
+	var pageSize = parseInt($("#pageSize").val());
+    var page = parseInt($("#page").val());
+	var pageNum = Math.floor((totalHits + pageSize - 1) / pageSize);
+	var options = {
+		pageNum: pageNum,
+		current: page,
+		backfun: function(e) {
+			console.log(e.current);
+			$("#page").val(e.current);
+			table_ajax();
+		}
+	}
+	$("#page_div").createPage(options);
+}
+
+var channelid = $('meta[name="channelid"]').attr('content');//GetQueryString('channelid')
+function table_ajax() {
+	$.ajax({
+		url: '/searchList/'+channelid+'?_isAgg=true&_isJson=true&_pageSize='+$("#pageSize").val()+'&_template=index&_rangeTimeGte=&_channelName=&page=' + $("#page").val(),
+		type: 'get',
+		success: function(data) {
+			table_page(data.data.total);
+			table_each("list", ajax_success(data));
+                        //$('#channelName').empty().html(data.channelName);
+                        //cName = data.channelName;//赋值当前的栏目;
+                       // $('title').html(cName);
+			//requestParent();//渲染面包屑
+		},
+		error: function(err) {
+			console.log(err)
+		}
+	})
+}
+
+function ajax_success(json) {
+	var list = [];
+	var resutList = json.data.results;
+        var _channelId = json.data.channelId 
+	if(json.data.total <= 18) {
+		$("#page_div").css("display", "none")
+	} else {
+		$("#page_div").css("display", "block")
+	}
+	$.each(resutList, function(name, val) {
+		var myValues = val;
+		var json = {
+			"title": myValues.title,
+			"url": myValues.url,
+			"publishedTimeStr": val.publishedTimeStr,
+                        "bmjg": ''
+		}
+                if( _channelId == '625e0ed8a45842c28751458bfcacb422'){
+                  $.each(val.domainMetaList,function(name,val2){
+                    if(val2.domainMetadataName == '基本元数据集'){
+                      $.each(val2.resultList,function(name,val3){
+                          if(val3.name == '部门'){
+                             json.bmjg = (val3.value == '' || val3.value == 'null' ? '' : val3.value);
+                           }
+                      })
+                    }
+                  })
+                }
+                
+		list.push(json);
+	});
+	return list;
+}
+
+function table_each(id, json) {
+	var tab = $("#" + id);
+	tab.empty();
+	$.each(json, function(name, val) {
+		var _li = '';
+		_li += '<li><span>'+((val.bmjg == '' || val.bmjg.indexOf('局') < 0) ? '' :  '【' + val.bmjg + '】')+'</span><a href="' + val.url + '" target="_blank" title="' + val.title + '" >' +
+			val.title + '</a><span class="date">' + (val.publishedTimeStr).substr(0, 10) + '</span></li>'
+		tab.append(_li);
+	});
+	$('#list li').each(function(i){
+		if((i + 1) % 6 == 0){
+			$(this).css({
+                'border-bottom' : '1px dashed #dbdbdb',
+                'padding-bottom' : '25px',
+                'margin-bottom' : '15px'
+            });
+		}
+	});
+       $('#list li span:first-child').each(function(){
+	if($(this).text().indexOf('1') > 0){
+		var _arr = $(this).text().split('1');
+		$(this).text(_arr.join(''))
+	}
+})
+}
+//请求面包屑
+function rendChannel(code) {
+  $.ajax({
+    url: '/getLocalList?channelCode=' + code,
+    type: 'get',
+    async: false,
+    success: function(data){
+      var _nav = '',_url = '';
+      if(data.code == '200'){
+        _nav = '<img src="/csrc/xhtml/images/public/location.png" alt="">当前位置：<a href="/csrc/index.shtml">首页</a> > '
+        for(var i = 0; i < data.results.channelLevel.length; i++){
+          //处理返回两个url
+          if(data.results.channelLevel[i].staticUrl.indexOf(',') > 0){
+            var _arr = data.results.channelLevel[i].staticUrl.split(',');
+            for(var j = 0; j < _arr.length; j++){
+              if(_arr[j].indexOf('common_list') > 0){
+                _url = _arr[j];
+              }
+            }
+          }else{
+               _url = data.results.channelLevel[i].staticUrl === '' ? data.results.channelLevel[i].redirectUrl : data.results.channelLevel[i].staticUrl;
+          }
+          if(i == 0){
+            _nav += '<a href="'+ data.results.channelLevel[i].staticUrl+'">'+data.results.channelLevel[i].channelName+'</a> > ';
+          }else if(i != data.results.channelLevel.length -1){
+            _nav += '<a href="'+ _url +'?channelid='+data.results.channelLevel[i].channelId+'">'+data.results.channelLevel[i].channelName+'</a> > ';
+          }else{
+            _nav += '<a href="'+ _url +'?channelid='+data.results.channelLevel[i].channelId+'">'+data.results.channelLevel[i].channelName+'</a>';
+          }
+        }
+      }
+      $('.BreadcrumbNav').empty().html( _nav);
+    },
+    error: function(err){
+      console.log(err);
+    }
+  })
+};
