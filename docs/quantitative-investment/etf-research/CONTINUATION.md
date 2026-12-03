@@ -1,5 +1,7 @@
 # 自主接续入口
 
+已用 Backtrader 复现原 18 户并独立完成成交价范围敏感性。11 月 6 日的八笔和 12 月 1 日衍生的三笔均有逐日证据。后续可用 `compare_forward_fill_range.py --as-of` 按正式发布截止复核实际影响。[成交价敏感性](reports/2026-12-04-forward-fill-range-sensitivity/README.md)
+
 已从 GitHub 独立复算原 18 户 378 条账本和 24 笔模拟成交。11 月 6 日有 8 笔国债 ETF 模拟买入价高于当日最高，随账本复算保留。后续账户发布可用 `audit_forward_ledger.py --as-of` 继续按原时点核对。[十八户账本和成交复核](reports/2026-12-04-forward-accounting-audit/README.md)
 
 首个五日窗口已能在工作台和 Agent 查看逐日行情。盘前前收、4 个已核验持有日及两只 ETF 开盘对账均有原件；第 5 日及正式标签按 12 月 4 日实际发布和封存时点接续。[五日证据进度](reports/2026-12-04-label-input-readiness/README.md)

@@ -157,10 +157,10 @@ def reconcile_account(data, days, portfolio, metrics):
                 fillsOutsideDailyRange=outside_range)
 
 
-def audit_forward_accounts(root, observed):
+def published_forward_inputs(root, observed):
     selected = admitted_operation(root, None, observed, require_account_binding=True)
     if selected is None:
-        return dict(status='no_verified_publication', asOf=observed.astimezone(TZ).isoformat())
+        return None
     operation, folder = selected
     pointer, bundle, available, _ = published_account_bundle(root, operation, observed)
     state = read(bundle/'forward_checkpoint.json')
@@ -177,6 +177,15 @@ def audit_forward_accounts(root, observed):
     days = [day for day in data.sessions if START <= day <= last]
     if len(days) != metrics['valuationSessions']:
         raise ValueError('Forward journal and verified price dates differ')
+    return state, metrics, prices, days, folder
+
+
+def audit_forward_accounts(root, observed):
+    selected = published_forward_inputs(root, observed)
+    if selected is None:
+        return dict(status='no_verified_publication', asOf=observed.astimezone(TZ).isoformat())
+    state, metrics, prices, days, folder = selected
+    data = prices['data']
     reported_trade_days = {symbol:set() for symbol in SYMBOLS}
     for portfolio in state['portfolios'].values():
         for trade in portfolio['journal']:
@@ -195,11 +204,11 @@ def audit_forward_accounts(root, observed):
         except ValueError as error:
             raise ValueError(f'{key}: {error}') from error
     return dict(schemaVersion=1, status='verified', asOf=observed.astimezone(TZ).isoformat(),
-                through=str(last), valuationSessions=len(days), returnIntervals=len(days)-1,
+                through=state['as_of'], valuationSessions=len(days), returnIntervals=len(days)-1,
                 verifiedValuations=len(days)*len(accounts), checkpointSha256=state['checkpoint_sha256'],
                 simulatedTrades=sum(row['trades'] for row in metrics['progress'].values()),
                 fillsOutsideDailyRange=sum(len(row['fillsOutsideDailyRange']) for row in accounts.values()),
-                publicationAvailableAt=available.astimezone(TZ).isoformat(),
+                publicationAvailableAt=instant(prices['availableAt']).astimezone(TZ).isoformat(),
                 operation=folder.relative_to(root).as_posix(), sourceEvidence=prices['evidence'], accounts=accounts)
 
 

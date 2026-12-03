@@ -1,6 +1,6 @@
-"""Independent native BackBroker execution of explicit, previously frozen targets.
+"""Independent native BackBroker execution from explicit targets or fixed weights.
 
-No import of Ledger, baseline execution, guard, sizing or fee helpers. Backtrader
+No import of Ledger or frozen execution helpers. Backtrader
 owns trade cash/positions; the extension owns ETF events and order restrictions.
 This does not independently validate the strategy which produced the targets.
 """
@@ -29,7 +29,7 @@ class ETFCommission(bt.CommInfoBase):
 
 class ETFBroker(bt.brokers.BackBroker):
     params=(('dataset',None),('bps',D(5)),('enforce_guards',True),
-            ('same_day_resale',None))
+            ('same_day_resale',None),('reject_outside_daily_range',False))
 
     def __init__(self):
         super().__init__()
@@ -86,6 +86,10 @@ class ETFBroker(bt.brokers.BackBroker):
                 return self._reject(order,decision,'known_ex_dividend_day')
             if max(abs(raw/previous-1),abs(fill/previous-1))>=D('.09'):
                 return self._reject(order,decision,'conservative_9pct_buffer')
+        if self.p.reject_outside_daily_range and not D(str(plow)) <= fill <= D(str(phigh)):
+            # This post-close sensitivity uses the full daily bar, never as a strategy input.
+            decision.update(modeled_fill=fill, day_low=D(str(plow)), day_high=D(str(phigh)))
+            return self._reject(order,decision,'modeled_fill_outside_daily_range')
         n=wanted;scheme=self.getcommissioninfo(order.data)
         if side=='sell':
             same_day=self.p.same_day_resale or {'510300':False,'511010':True}
@@ -132,11 +136,12 @@ class ETFBroker(bt.brokers.BackBroker):
 
 
 def replay_targets(dataset, targets, *, initial=D(100000), rate=D('.0003'), minimum=D(5),
-                   bps=D(5), sell_tax=D(0), enforce_guards=True, direct_orders=None):
+                   bps=D(5), sell_tax=D(0), enforce_guards=True, direct_orders=None,
+                   target_weights=None, reject_outside_daily_range=False):
     """Targets: {execution_date: [(symbol, target_units, signal_date), ...]}.
 
-    Feeds contain admitted unadjusted prices only. next_open reads fixed targets,
-    never computes a signal from the current OHLC. Orders use native execution.
+    Optional target_weights map a date to (previous trading day, prechosen weights).
+    Each of those targets uses that book's prior close equity and prior ETF marks.
     """
     for value in (initial,rate,minimum,bps,sell_tax):
         if not isinstance(value,D) or not value.is_finite() or value<0:raise ValueError('Invalid decimal cost/cash')
@@ -159,6 +164,17 @@ def replay_targets(dataset, targets, *, initial=D(100000), rate=D('.0003'), mini
         if day not in dataset.sessions:raise ValueError('Target execution day absent')
         for symbol,n,signal in orders:
             if symbol not in SYMBOLS or type(n) is not int:raise ValueError('Invalid target')
+    if target_weights is not None:
+        if targets or direct_orders:
+            raise ValueError('Choose fixed targets or weights')
+        prior = dict(zip(dataset.sessions[1:], dataset.sessions))
+        for day, (signal, weights) in target_weights.items():
+            if (day not in prior or prior[day] != signal or set(weights) != set(SYMBOLS)
+                    or any(not isinstance(value,D) or not value.is_finite() or value<0 for value in weights.values())
+                    or sum(weights.values()) > 1):
+                raise ValueError('Weights require approved assets and the immediate prior session')
+    smallest = min([-3, *(e.per_share.normalize().as_tuple().exponent for e in dataset.dividends)])
+    equity_quantum = D(1).scaleb(smallest)
     for day,orders in (direct_orders or {}).items():
         if day not in dataset.sessions:raise ValueError('Order execution day absent')
         for symbol,side,n,signal in orders:
@@ -172,6 +188,12 @@ def replay_targets(dataset, targets, *, initial=D(100000), rate=D('.0003'), mini
                 (self.buy if side=='buy' else self.sell)(data=feed,size=n,signal_date=signal,
                     target_units=self.getposition(feed).size+(n if side=='buy' else -n))
             planned=targets.get(day,[])
+            if target_weights is not None and day in target_weights:
+                signal, weights = target_weights[day]
+                # Normalize only BackBroker's floating representation of the prior mark.
+                equity = self.rows[-1]['equity'].quantize(equity_quantum)
+                planned = [(symbol, int(equity*weights[symbol]/dataset.bars[symbol][signal].close/100)*100, signal)
+                           for symbol in SYMBOLS]
             # Position-dependent delta is independently evaluated; never consume old fill sizes.
             for side in ('sell','buy'):
                 for symbol,target,signal in planned:
@@ -182,7 +204,8 @@ def replay_targets(dataset, targets, *, initial=D(100000), rate=D('.0003'), mini
         def prenext_open(self):self.next_open()
         def next(self):self.rows.append(self.broker.snapshot())
     cerebro=bt.Cerebro(stdstats=False,cheat_on_open=True)
-    broker=ETFBroker(dataset=dataset,bps=bps,enforce_guards=enforce_guards)
+    broker=ETFBroker(dataset=dataset,bps=bps,enforce_guards=enforce_guards,
+                     reject_outside_daily_range=reject_outside_daily_range)
     cerebro.setbroker(broker);broker.setcash(float(initial));broker.set_coo(True)
     broker.addcommissioninfo(ETFCommission(rate=rate,minimum=minimum,sell_tax=sell_tax))
     for symbol in SYMBOLS:
