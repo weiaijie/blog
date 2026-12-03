@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[合并准备夜间公开证据](reports/2026-12-03-combined-release-preparation/README.md)已用真实历史补发核验。12 月 4 日夜间核实实际标签与导出回执后，可一次准备独立证据、原 18 户账本和失败回执。
+
 [工作台与 Agent 的逐日政策覆盖](reports/2026-12-03-policy-interval-coverage/README.md)已核验 11 月 30 日至 12 月 3 日。12 月 4 日仍包含 11 月 27 日晚间缺口。12 月 7 日归档后按原口径核对周末及盘前实际取证。
 
 [结题逐项复算引用标签](reports/2026-12-03-closeout-label-evidence/README.md)已接上公开评估，后续每次发布正式标签后可检查单日原始结果，结题再批量核对实际引用。

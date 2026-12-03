@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+[夜间公开增量的合并准备](../reports/2026-12-03-combined-release-preparation/README.md)可同时核对账户接续和独立归档链，保留逐文件哈希，支持两条研究线独立推进。
+
 [政策五区间逐日覆盖](../reports/2026-12-03-policy-interval-coverage/README.md)可从看板、Agent 与公开归档同查。12 月 3 日已核验 3/5，按封存时点继续累计证据。
 
 [结题引用标签的原件复算](../reports/2026-12-03-closeout-label-evidence/README.md)已接入。评估及经济对照引用的五日标签按原证据截止重新计算，逐日期列出结果。

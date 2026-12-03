@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[合并准备账户和独立证据](reports/2026-12-03-combined-release-preparation/README.md)减少跨日补发的手工步骤，沿用原定时回执验证。实际旧基线重跑的 2,318 个文件与 GitHub 一致。
+
 [政策覆盖与存储实测](reports/2026-12-03-policy-interval-coverage/README.md)已在只读工作台和 Agent 展示按时点的区间、缺证和独立事件数。长期归档继续跟踪共享卷余量。
 
 [结题引用标签核验](reports/2026-12-03-closeout-label-evidence/README.md)已接入公开评估复算。同日引用去重，保留完整、缺证及引用不一致的实际处理。
