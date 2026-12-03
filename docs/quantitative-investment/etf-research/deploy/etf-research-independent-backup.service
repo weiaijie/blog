@@ -1,0 +1,14 @@
+[Unit]
+Description=Back up the verified independent ETF ledger and sealed exports on the recovery disk
+After=etf-research-observation-export.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/etf-research-observation
+ExecStart=%h/projects/etf-research-py312/bin/python scripts/backup_independent_observations.py backup --root %h/projects/etf-research-observation --archive %h/projects/etf-research-observation-archive --spool %h/projects/etf-research-observation-exports --seed %h/projects/etf-research-git-snapshot/docs/quantitative-investment/etf-research/reports/2026-11-27-portable-observation/pack --seed-manifest-sha256 a9a3076a7140b7b67bd1d0bf0a22f654cd27924b13d557b7d716cfeb42beb22d --store %h/.local/share/etf-research-recovery/independent-archive --after-export-unit etf-research-observation-export.service
+Environment=PYTHONPATH=src
+Environment=PYTHONDONTWRITEBYTECODE=1
+TimeoutStartSec=15min
+NoNewPrivileges=yes
+PrivateTmp=yes
+UMask=0077

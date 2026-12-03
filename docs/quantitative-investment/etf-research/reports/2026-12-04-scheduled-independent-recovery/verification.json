@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-03T22:04:31.200791+00:00",
+  "systemdVersion": "systemd 259 (259.5-0ubuntu3.4)",
+  "isolatedOnSuccess": {
+    "failedExporterAt": "2026-12-03T22:01:31.019274+00:00",
+    "backupsFromFailedExporter": 0,
+    "exporterFinishedAt": "2026-12-03T22:01:36.032337+00:00",
+    "backupStartedAt": "2026-12-03T22:01:36.034572+00:00",
+    "backupFinishedAt": "2026-12-03T22:02:02.480911+00:00",
+    "backup": {
+      "snapshot": "569717035f29ff3245944a54ae35f692d6517d5ae2768b68ee5288d5f453235a",
+      "files": 2293,
+      "new_objects": 761,
+      "new_bytes": 15433525,
+      "schemaVersion": 1,
+      "cutoff": "2026-12-03T22:01:36.105046+00:00",
+      "seedManifestSha256": "a9a3076a7140b7b67bd1d0bf0a22f654cd27924b13d557b7d716cfeb42beb22d",
+      "livePackManifestSha256": "1a749c6525b562b5168e39e2233dd42990445ec92bede6fdb8afb973a7b04a2a",
+      "livePack": {
+        "asOf": "2026-12-03T22:01:36.105046+00:00",
+        "after": null,
+        "receipts": {
+          "calendar-watch": 12,
+          "decisions": 4,
+          "evaluation": 7,
+          "monthly": 1,
+          "observation": 25,
+          "origin": 1,
+          "opening": 8,
+          "policy_review": 2
+        },
+        "archives": 57,
+        "files": 745
+      },
+      "nightExports": {
+        "batchCount": 8,
+        "registeredBatchCount": 8,
+        "through": "2026-12-03T22:01:31.103643+00:00",
+        "manifestSha256": "ee3cb4579eb4ffec10af923ee6c0c09d13190d57f92380a4387278fce2a1188b"
+      },
+      "exportTrigger": {
+        "unit": "etf-backup-test-jcrdelsw-export.service",
+        "invocationId": "f8bc07ee2e654884a1f60e6dc448aab1",
+        "batchId": "20261203T220131103643Z-f8bc07ee"
+      }
+    },
+    "restored": {
+      "snapshot": "569717035f29ff3245944a54ae35f692d6517d5ae2768b68ee5288d5f453235a",
+      "cutoff": "2026-12-03T22:01:36.105046+00:00",
+      "nightExports": {
+        "batchCount": 8,
+        "registeredBatchCount": 8,
+        "through": "2026-12-03T22:01:31.103643+00:00",
+        "manifestSha256": "ee3cb4579eb4ffec10af923ee6c0c09d13190d57f92380a4387278fce2a1188b"
+      },
+      "restored": {
+        "asOf": "2026-12-03T22:01:36.105046+00:00",
+        "after": null,
+        "receipts": {
+          "calendar-watch": 12,
+          "decisions": 4,
+          "evaluation": 7,
+          "monthly": 1,
+          "observation": 25,
+          "origin": 1,
+          "opening": 8,
+          "policy_review": 2
+        },
+        "archives": 57,
+        "files": 745,
+        "restoredArchiveFiles": 1775,
+        "activates_services": false
+      },
+      "exportTrigger": {
+        "unit": "etf-backup-test-jcrdelsw-export.service",
+        "invocationId": "f8bc07ee2e654884a1f60e6dc448aab1",
+        "batchId": "20261203T220131103643Z-f8bc07ee"
+      }
+    }
+  },
+  "production": {
+    "appliedAt": "2026-12-03T22:04:09.908673+00:00",
+    "beforeExporter": {
+      "OnSuccess": "",
+      "ActiveState": "inactive",
+      "DropInPaths": ""
+    },
+    "exporter": {
+      "OnSuccess": "etf-research-independent-backup.service",
+      "LoadState": "loaded",
+      "ActiveState": "inactive"
+    },
+    "backupService": {
+      "After": "-.mount home-ubuntu-projects.mount basic.target app.slice etf-research-observation-export.service",
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "UnitFileState": "static",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0"
+    },
+    "timerBefore": {
+      "ActiveState": "active",
+      "UnitFileState": "enabled",
+      "NextElapseUSecRealtime": "Fri 2026-12-04 22:20:00 CST"
+    },
+    "timerAfter": {
+      "ActiveState": "active",
+      "UnitFileState": "enabled",
+      "NextElapseUSecRealtime": "Fri 2026-12-04 22:20:00 CST"
+    },
+    "previousExporterSha256": "af42ac289d90d69dae24fe46a7115bf8f1b210b62b79858db34ca5604c91fb81",
+    "fileSha256": {
+      "deploy/etf-research-observation-export.service": "8c64d3bd4c5608616f9d48e91ca6393c3a761fd8cc13a7e78d03e9fb39202a8c",
+      "deploy/etf-research-independent-backup.service": "7fca6ae24ddc8ccf0527dff2cdf40a29d60138f089679396e02d041dad691f34",
+      "deploy/etf-research-observation-export.timer": "b135d76aa71bb6b059d95056b0fd1f5b7fb23052189681e2907efe2746e75ec4",
+      "scripts/backup_independent_observations.py": "65b4e684ce54ab2429717e5652fb482bb3303741517e860afb1bdf146c239f23"
+    }
+  },
+  "verificationMethod": "systemd_journal_and_restored_snapshot",
+  "focusedTestsPassed": 1
+}

@@ -1,5 +1,6 @@
 [Unit]
 Description=Seal an incremental package of independent ETF evidence
+OnSuccess=etf-research-independent-backup.service
 
 [Service]
 Type=oneshot

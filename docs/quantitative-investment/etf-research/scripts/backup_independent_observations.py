@@ -2,7 +2,9 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from etf_research.evidence_archive import capture, existing_directory, mirror_destination, restore, safe_path, verify
@@ -26,9 +28,24 @@ def copy_pack(source, target):
     put(manifest, target/'manifest.json', sha(manifest))
 
 
-def copy_exports(seed, seed_hash, spool, staging):
+def export_completion(unit, environ):
+    invocation = environ.get('MONITOR_INVOCATION_ID', '')
+    if (environ.get('MONITOR_UNIT') != unit or environ.get('MONITOR_SERVICE_RESULT') != 'success'
+            or environ.get('MONITOR_EXIT_CODE') != 'exited' or environ.get('MONITOR_EXIT_STATUS') != '0'
+            or not re.fullmatch('[a-f0-9]{32}', invocation)):
+        raise ValueError('Backup requires a successful systemd export invocation')
+    return dict(unit=unit, invocationId=invocation)
+
+
+def copy_exports(seed, seed_hash, spool, staging, trigger):
     with lock(spool/'export.lock'):
         source = chain(seed, seed_hash, spool, full=True)
+        linked = None
+        if trigger is not None:
+            latest = source['latest']
+            if latest is None or latest['trigger']['invocationId'] != trigger['invocationId']:
+                raise ValueError('The successful export invocation did not seal the current batch')
+            linked = dict(trigger, batchId=latest['batchId'])
         copy_pack(seed, staging/'seed')
         for batch in sorted((spool/'batches').glob('*')):
             target = staging/'exports/batches'/batch.name
@@ -42,10 +59,10 @@ def copy_exports(seed, seed_hash, spool, staging):
         keys = ('batchCount','registeredBatchCount','through','manifestSha256')
         if any(copied[key] != source[key] for key in keys):
             raise ValueError('Recovery copy differs from the verified night export chain')
-        return {key:copied[key] for key in keys}
+        return {key:copied[key] for key in keys}, linked
 
 
-def backup(project, archive, spool, seed, seed_hash, target, observed):
+def backup(project, archive, spool, seed, seed_hash, target, observed, *, trigger=None):
     if observed.tzinfo is None or observed > datetime.now(timezone.utc):
         raise ValueError('Backup cutoff requires a current or past explicit time')
     require_separate_volume(target, (project,archive,spool,seed))
@@ -53,13 +70,15 @@ def backup(project, archive, spool, seed, seed_hash, target, observed):
     target.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(prefix='.etf-independent-stage-', dir=target.parent) as temporary:
         stage = Path(temporary)
-        exports = copy_exports(seed, seed_hash, spool, stage)
+        exports, linked = copy_exports(seed, seed_hash, spool, stage, trigger)
         if instant(exports['through']) > observed:
             raise ValueError('The copied export chain extends past the backup cutoff')
         current = export(project, archive, stage/'live-pack', observed)
         receipt = dict(schemaVersion=1, cutoff=observed.isoformat(), seedManifestSha256=seed_hash,
                        livePackManifestSha256=sha(stage/'live-pack/manifest.json'), livePack=current,
                        nightExports=exports)
+        if linked is not None:
+            receipt['exportTrigger'] = linked
         create(stage/'recovery.json',receipt)
         files = sorted(path.relative_to(stage).as_posix() for path in stage.rglob('*') if path.is_file())
         archived = capture(stage, target, files, compress_manifest=True)
@@ -80,8 +99,15 @@ def recover(store, snapshot, destination):
     exports = chain(destination/'seed', summary['seedManifestSha256'], destination/'exports', full=True)
     if any(exports[key] != value for key,value in summary['nightExports'].items()):
         raise ValueError('Restored night exports differ from the backup receipt')
+    trigger = summary.get('exportTrigger')
+    if trigger is not None and (exports['latest'] is None or exports['latest']['batchId'] != trigger['batchId']
+                               or exports['latest']['trigger']['invocationId'] != trigger['invocationId']):
+        raise ValueError('Restored export invocation differs from the backup receipt')
     restored = restore_ledger(pack, destination/'ledger')
-    return dict(snapshot=snapshot, cutoff=summary['cutoff'], nightExports=summary['nightExports'], restored=restored)
+    result = dict(snapshot=snapshot, cutoff=summary['cutoff'], nightExports=summary['nightExports'], restored=restored)
+    if trigger is not None:
+        result['exportTrigger'] = trigger
+    return result
 
 
 def main():
@@ -92,6 +118,7 @@ def main():
         writer.add_argument('--'+flag, required=True, type=Path)
     writer.add_argument('--seed-manifest-sha256', required=True)
     writer.add_argument('--as-of', type=instant)
+    writer.add_argument('--after-export-unit', help='Require this successful systemd exporter and its exact batch')
     reader = commands.add_parser('restore',help='Recover the live ledger and original sealed exports')
     reader.add_argument('--store',required=True,type=Path)
     reader.add_argument('--snapshot',required=True)
@@ -99,8 +126,9 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == 'backup':
+            trigger = export_completion(args.after_export_unit, os.environ) if args.after_export_unit else None
             result = backup(args.root,args.archive,args.spool,args.seed,args.seed_manifest_sha256,args.store,
-                            args.as_of or datetime.now(timezone.utc))
+                            args.as_of or datetime.now(timezone.utc), trigger=trigger)
         else:
             result = recover(args.store,args.snapshot,args.destination)
     except (OSError,ValueError,TypeError,KeyError) as error:

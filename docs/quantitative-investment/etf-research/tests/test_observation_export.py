@@ -8,7 +8,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from backup_independent_observations import backup, recover
+from backup_independent_observations import backup, export_completion, recover
 from etf_research.publication import atomic, lock, read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
 from run_observation_export import PUBLISHED, SERVICE, TIMER, capture_export_clock, chain, register_existing, seal_export
@@ -46,15 +46,24 @@ class ObservationExportTests(unittest.TestCase):
                 backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
             self.assertFalse(target.exists())
 
+            env = dict(MONITOR_UNIT=SERVICE, MONITOR_SERVICE_RESULT='success', MONITOR_EXIT_CODE='exited',
+                       MONITOR_EXIT_STATUS='0', MONITOR_INVOCATION_ID=TRIGGER['invocationId'])
+            trigger = export_completion(SERVICE,env)
+            with self.assertRaisesRegex(ValueError,'successful systemd export'):
+                export_completion(SERVICE,dict(env,MONITOR_EXIT_STATUS='1'))
             # The isolated test models a separate volume without mounting another filesystem.
             with patch('backup_independent_observations.require_separate_volume'):
-                saved = backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
-                repeated = backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
+                with self.assertRaisesRegex(ValueError,'did not seal the current batch'):
+                    backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF,
+                           trigger=dict(trigger,invocationId='a'*32))
+                saved = backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF,trigger=trigger)
+                repeated = backup(self.ledger,self.store,spool,SEED,self.seed_sha,target,CUTOFF,trigger=trigger)
             self.assertEqual(repeated['new_objects'],0)
             self.assertEqual(saved['nightExports']['manifestSha256'],night['manifestSha256'])
             self.assertGreater(saved['livePack']['receipts']['observation'],verify(SEED)['receipts']['observation'])
             recovered = recover(target,saved['snapshot'],base/'restored')
             self.assertEqual(recovered['nightExports'],saved['nightExports'])
+            self.assertEqual(recovered['exportTrigger'],dict(trigger,batchId=night['latest']['batchId']))
             self.assertEqual(recovered['restored']['receipts'],saved['livePack']['receipts'])
             self.assertFalse(recovered['restored']['activates_services'])
 
