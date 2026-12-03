@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
-from audit_observation_repository import EXPERIMENT, PROTOCOL
+from audit_observation_repository import EXPERIMENT, PROTOCOL, reproduce_evaluation
+from observation_fold_errors import audit_fold_errors
 from etf_research.publication import create, encoded, read, sha
 
 ORIGIN = dict(date='2025-10-09',archiveVerifiedAt='2025-10-09T19:40:03+08:00')
@@ -132,6 +133,67 @@ class StudyCloseoutTests(unittest.TestCase):
                 sample['comparisons']['combined']['economics']['windows'][0]['labelArchiveSha256'] = 'd'*64
                 with self.assertRaisesRegex(ValueError, 'Conflicting.*2026-04-02'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
+
+    def test_fold_mae_reconciles_weighted_totals_and_keeps_an_empty_fold(self):
+        report = self.sample()
+        starts = ['2026-01-09','2026-04-09','2026-07-09']
+        days = ['2026-01-12','2026-01-13','2026-04-13']
+        report['folds'] = [
+            dict(start=start,end=end,eligibleCalendarDays=50)
+            for start,end in zip(starts,[*starts[1:],'2026-10-09'],strict=True)
+        ]
+        group = report['comparisons']['combined']
+        group['score'] = dict(status='not_established',completedPairs=3,quarters=2,independentEvents=0,
+                              baselineMae=[0.0625,0.0625],expandedMae=[0.03125,0.046875],
+                              pairedImprovementInterval=[[-0.01,0.08],[-0.01,0.06]])
+        group['foldCoverage'] = {
+            start:dict(completedPairs=count) for start,count in zip(starts,[2,1,0],strict=True)
+        }
+        group['coverage'] = [
+            dict(entryDay=day,fold=fold,reason=None)
+            for day,fold in zip(days,[starts[0],starts[0],starts[1]],strict=True)
+        ]+[dict(entryDay='2026-04-14',fold=starts[1],reason='label_evidence_missing')]
+        labels = dict(windows=[dict(entryDay=day,outcome=['0','0.125']) for day in days],
+                      reproduced=3,complete=3,missing=0)
+        values = [
+            ([0.03125,0.09375],[0.015625,0.109375]),
+            ([0.03125,0.09375],[0.015625,0.109375]),
+            ([0.125,0],[0.0625,0.015625]),
+        ]
+        forecasts = dict(forecasts=[
+            dict(entryDay=day,predictions={'combined':dict(baseline=base,expanded=added)})
+            for day,(base,added) in zip(days,values,strict=True)
+        ],reproducedForecasts=3,reproducedModels=2)
+        audit = audit_fold_errors(report,labels,forecasts)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            create(root/RECEIPT['path']/'records/evaluation.json',
+                   dict(codeSha256={name:sha(ROOT/name) for name in (PROTOCOL,EXPERIMENT)}))
+            with (patch('observation_out_of_sample.evaluate',return_value=report),
+                  patch('audit_observation_repository.reproduce_evaluation_labels',return_value=labels) as label_replay,
+                  patch('audit_observation_repository.reproduce_evaluation_forecasts',
+                        return_value=forecasts) as forecast_replay):
+                checked = reproduce_evaluation(ROOT,root,root,RECEIPT,report)
+            self.assertEqual(checked['foldErrorAudit'],audit)
+            label_replay.assert_called_once_with(ROOT,root,root,report,include_outcomes=True)
+            forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True)
+        rows = audit['reconciledComparisons']['combined']
+        self.assertEqual([row['pairedDays'] for row in rows],[2,1,0])
+        self.assertEqual(rows[0]['meanPairedImprovement'],[0.015625,0.015625])
+        self.assertEqual(rows[1]['meanPairedImprovement'],[0.0625,0.015625])
+        self.assertIsNone(rows[2]['baselineMae'])
+        self.assertIsNone(rows[2]['meanPairedImprovement'])
+        result = dict(evaluation=report,evaluationReceipt=RECEIPT,publishedManifestSha256='1'*64,
+                      forward=None,labelAudit=labels,forecastAudit=forecasts,foldErrorAudit=audit)
+        rendered = closeout.render(result)
+        self.assertIn('| 量价＋全部 | 2026-07-09 至 2026-10-09 | 0 / 50 | — | — | — | — |',rendered)
+        self.assertIn('| 量价＋全部 | 2026-01-09 至 2026-04-09 | 2 / 50 | 3.12% / 1.56% | +1.562',rendered)
+        group['score']['baselineMae'][0] = 0.5
+        with self.assertRaisesRegex(ValueError,'Fold-weighted baselineMae'):
+            audit_fold_errors(report,labels,forecasts)
+        labels['windows'].pop()
+        with self.assertRaisesRegex(ValueError,'Missing reproduced forecast, outcome or fold'):
+            audit_fold_errors(report,labels,forecasts)
 
     def test_forward_target_is_shown_only_at_a_verified_anniversary(self):
         account = 'monthly_50_50_base'

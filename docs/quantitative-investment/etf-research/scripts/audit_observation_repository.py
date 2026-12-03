@@ -277,7 +277,7 @@ def verify_label_batch(project, destination, catalog, batch_id):
                          for day, view in sorted(views.items())])
 
 
-def reproduce_evaluation_labels(project, root, store, report):
+def reproduce_evaluation_labels(project, root, store, report, *, include_outcomes=False):
     """Replay each distinct label cited by the sealed coverage or economic results."""
     from observation_decision_status import decision_row
     from observation_labels import EVIDENCE_ERRORS
@@ -306,8 +306,12 @@ def reproduce_evaluation_labels(project, root, store, report):
         if (replay is None or receipt is None or receipt['archiveSha256'] != archive
                 or proof['status'] != expected_status):
             raise ValueError(f'Evaluation label did not match the restored evidence for {day} ({archive})')
-        verified.append(dict(entryDay=str(day), archiveSha256=archive, status=expected_status,
-                             evidenceCutoff=replay['observedAt'], accountingAudit=proof.get('accountingAudit')))
+        summary = dict(entryDay=str(day), archiveSha256=archive, status=expected_status,
+                       evidenceCutoff=replay['observedAt'], accountingAudit=proof.get('accountingAudit'))
+        if include_outcomes and expected_status == 'evidence_complete':
+            outcome = replay['labels']['stock_bond_50_50']['base']
+            summary['outcome'] = [outcome['terminalReturn'], outcome['maxDrawdown']]
+        verified.append(summary)
     return dict(reproduced=len(verified), complete=sum(row['status']=='evidence_complete' for row in verified),
                 missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
 
@@ -333,7 +337,7 @@ def reproduce_model_cohort(project, root, store, model, observed):
                 trainingDays={name: fit['trainingDays'] for name, fit in packet['comparisons'].items()})
 
 
-def reproduce_evaluation_forecasts(project, root, store, report):
+def reproduce_evaluation_forecasts(project, root, store, report, *, include_predictions=False):
     """Verify cited predictions and rebuild each model from the restored pre-fold ledger."""
     from observation_labels import EVIDENCE_ERRORS
     from seal_observation_forecasts import LOG, reproduce_forecast
@@ -386,9 +390,14 @@ def reproduce_evaluation_forecasts(project, root, store, report):
             if model_archive not in models:
                 models[model_archive] = reproduce_model_cohort(
                     project, root, store, model, instant(packet['computedAt']))
-            predictions.append(dict(entryDay=str(day), archiveSha256=archive,
-                                    sealedAt=sealed_at, modelArchiveSha256=model_archive,
-                                    citedVariants=variants))
+            summary = dict(entryDay=str(day), archiveSha256=archive, sealedAt=sealed_at,
+                           modelArchiveSha256=model_archive, citedVariants=variants)
+            if include_predictions:
+                summary['predictions'] = {
+                    variant: {name: packet['comparisons'][variant][name] for name in ('baseline','expanded')}
+                    for variant in variants if 'baselineMae' in report['comparisons'][variant]['score']
+                }
+            predictions.append(summary)
         except EVIDENCE_ERRORS as error:
             raise ValueError(f'Evaluation forecast could not be reproduced for {day} ({archive}): {error}') from error
     return dict(reproducedForecasts=len(predictions), reproducedModels=len(models),
@@ -418,11 +427,18 @@ def reproduce_evaluation(project, root, store, receipt, report):
         replay['midtermReview'] = midterm_review(root, store, replay)
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
-    return dict(protocolSha256=source_hashes[PROTOCOL],
-                evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
-                                           changedOrMissingFiles=len(sources)-len(matching)),
-                labelAudit=reproduce_evaluation_labels(project, root, store, report),
-                forecastAudit=reproduce_evaluation_forecasts(project, root, store, report))
+    include_errors = any('baselineMae' in group['score'] for group in report['comparisons'].values())
+    labels = reproduce_evaluation_labels(project, root, store, report, include_outcomes=include_errors)
+    forecasts = reproduce_evaluation_forecasts(project, root, store, report, include_predictions=include_errors)
+    result = dict(protocolSha256=source_hashes[PROTOCOL],
+                  evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
+                                             changedOrMissingFiles=len(sources)-len(matching)),
+                  labelAudit=labels, forecastAudit=forecasts)
+    if include_errors:
+        from observation_fold_errors import audit_fold_errors
+
+        result['foldErrorAudit'] = audit_fold_errors(report, labels, forecasts)
+    return result
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):

@@ -129,6 +129,25 @@ def render(result):
             interval=score['pairedImprovementInterval']
             limits='区间待核验' if interval is None else '至'.join(f'{100*value:.3f} 个百分点' for value in interval[index])
             lines.append(f'- {label}平均绝对误差为 {base} 和 {expanded}，配对改善区间为 {limits}。')
+    fold_audit = result.get('foldErrorAudit')
+    if fold_audit:
+        lines.extend(['','## 各样本外季度的配对误差','',
+                      '正差值表示扩展模型误差较低，单位为百分点。空白季度保留在表中。',
+                      '', '| 比较 | 季度起止（不含末日） | 成对日 / 可用窗口 | 收益 MAE（基线 / 扩展） | 收益差值 | 回撤 MAE（基线 / 扩展） | 回撤差值 |',
+                      '| --- | --- | ---: | ---: | ---: | ---: | ---: |'])
+        for variant, folds in fold_audit['reconciledComparisons'].items():
+            for fold in folds:
+                values = []
+                for index in range(2):
+                    if fold['pairedDays']:
+                        left, right = percent(fold['baselineMae'][index]), percent(fold['expandedMae'][index])
+                        diff = 100*fold['meanPairedImprovement'][index]
+                        values.extend([f'{left} / {right}',f'{diff:+.3f}'])
+                    else:
+                        values.extend(['—','—'])
+                lines.append(f"| {VARIANTS[variant]} | {fold['start']} 至 {fold['end']} | "
+                             f"{fold['pairedDays']} / {fold['eligibleCalendarDays']} | "
+                             + ' | '.join(values) + ' |')
     costs = main['economics']
     lines.extend(['','## 非重叠窗口经济对照','',
                   f"按预登记日历选了 {costs['selectedWindows']} 个窗口，其中 {costs['matchedWindows']} 个可同日核对。"])
