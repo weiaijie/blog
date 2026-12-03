@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "validation": {
+    "blocked": {
+      "run": {
+        "day": "2026-12-02",
+        "run": "7efb0c9789f445098487e1527d2b3c13",
+        "mode": "manual",
+        "status": "blocked",
+        "delivery": {
+          "snapshot": "86099d8e527ad847ec8f0fabf7084121678629891897be6e2295fecf9333c596",
+          "checkedAt": "2026-12-03T20:44:29.688579+00:00",
+          "trigger": null,
+          "evidenceManifestSha256": "aa52d7097c5ef52a377e673d00fd31eaeea6180379ab789d5fa5d9f5d2551413",
+          "mirrorStatus": "verified",
+          "mirrorReceiptSha256": "f48210c3ddf3ccffac4279c2db07943f9e437fb28d8a54bfc407810dcfa4bf0c"
+        }
+      },
+      "mirrorRestore": {
+        "snapshot": "86099d8e527ad847ec8f0fabf7084121678629891897be6e2295fecf9333c596",
+        "verified_files": 11,
+        "destination_was_new": true,
+        "activates_services": false
+      },
+      "replayed": "blocked",
+      "failure": "ValueError: Quote dates or publication clocks differ for ashare",
+      "eligibleStocks": null
+    },
+    "verified": {
+      "run": {
+        "day": "2026-12-03",
+        "run": "993545f68930429f83a6823a7fd3e015",
+        "mode": "manual",
+        "status": "verified_pilot",
+        "delivery": {
+          "snapshot": "23754ed7de3eabb26119c392649139c243c4113729158fd9a1b2071c045e1d2e",
+          "checkedAt": "2026-12-03T20:44:35.009165+00:00",
+          "trigger": null,
+          "evidenceManifestSha256": "fb1d46bb9d69ddbe75ef8f02258a2245741d6ab5660db7277ea27ea72ec309af",
+          "mirrorStatus": "verified",
+          "mirrorReceiptSha256": "68be3212466c46c497c5a51581fbc4dba74aaf451ab8f3b6e44cf18fb6d97da9"
+        }
+      },
+      "mirrorRestore": {
+        "snapshot": "23754ed7de3eabb26119c392649139c243c4113729158fd9a1b2071c045e1d2e",
+        "verified_files": 71,
+        "destination_was_new": true,
+        "activates_services": false
+      },
+      "replayed": "verified_pilot",
+      "failure": null,
+      "eligibleStocks": 2314
+    }
+  },
+  "isolatedTimer": {
+    "day": "2026-12-04",
+    "startedAt": "2026-12-03T20:45:00.687021+00:00",
+    "trigger": {
+      "unit": "etf-breadth-validation-clock-final-1204.timer",
+      "invocationId": "a378ebeb45b64edaae0c3c8077089799",
+      "timerRealtimeUsec": 1796330700574097,
+      "manager_clock": {
+        "timer": "etf-breadth-validation-clock-final-1204.timer",
+        "service": "etf-breadth-validation-clock-final-1204.service",
+        "invocation_id": "a378ebeb45b64edaae0c3c8077089799",
+        "last_trigger_usec": 1796330700574097,
+        "start_limit_interval_usec": 60000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-12-03T20:45:00.687009+00:00",
+      "activatedAt": "2026-12-03T20:45:00.574097+00:00"
+    }
+  },
+  "preCorrectionProbe": {
+    "status": "rejected",
+    "reason": "Wrapper used datetime instead of an explicit offset-bearing ISO timestamp"
+  },
+  "production": {
+    "timer": {
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled",
+      "Unit": "etf-research-breadth-pilot.service",
+      "TimersCalendar": [
+        "{ OnCalendar=Mon..Fri *-*-* 18:35:00 Asia/Shanghai ; next_elapse=Fri 2026-12-04 18:35:00 CST }",
+        "{ OnCalendar=Mon..Fri *-*-* 18:10:00 Asia/Shanghai ; next_elapse=Fri 2026-12-04 18:10:00 CST }"
+      ],
+      "NextElapseUSecRealtime": "Fri 2026-12-04 18:10:00 CST",
+      "LastTriggerUSec": "",
+      "Persistent": "no"
+    },
+    "service": {
+      "ActiveState": "inactive",
+      "MainPID": "0",
+      "Result": "success",
+      "NRestarts": "0"
+    },
+    "observedAt": "2026-12-03T20:48:23.809682+00:00",
+    "unchangedExistingTimerDefinitionsAndCalendarNextTimes": true,
+    "unchangedAccountPublicationAndProtocols": true,
+    "recalculatedMonotonicDisplay": true,
+    "existingJobCount": 13,
+    "deployedFiles": {
+      "scripts/audit_sse_market_breadth.py": "30754fd9a62ecc999b9a7f3ca04a9b41e7726fcddf7fbd33776260c575b10a81",
+      "scripts/run_sse_market_breadth_pilot.py": "7c1d6c3ac49018d7072e7dbf7faddfc874f65079f99ff71e9fa207e8f087135c",
+      "deploy/etf-research-breadth-pilot.timer": "1f863b983502412fb779ac3d2631a500468c6e62abd94e4dfb103f332d741d66",
+      "deploy/etf-research-breadth-pilot.service": "fe0a34da2bf2cf219074613d62364ea13755244296964818fee7800a65aaaa70"
+    },
+    "additionalRunsAfterReload": {
+      "account": {
+        "startedAt": "2026-12-03T20:45:45.801990+00:00",
+        "finishedAt": "2026-12-03T20:45:46.640567+00:00",
+        "accountDate": "2026-12-03",
+        "accountChanged": false,
+        "marketRequests": 0,
+        "receiptSha256": "baffb23b862557eeb58210aa293647fd4508f4605b46d2ca4d63457614819dc9",
+        "timer": {
+          "NextElapseUSecRealtime": "Fri 2026-12-04 16:10:00 CST",
+          "LastTriggerUSec": "Fri 2026-12-04 04:45:45 CST"
+        }
+      },
+      "archive": {
+        "snapshot": "4384786efd8db10c7e01f07b96ce6b51ea7367f9dbaff6af5c98b036f6303b22",
+        "files": 21221,
+        "receipt": "4e92104bee1bc3b589e5ac11e0cdbde1959c03a42936695a40a4d5593d607623",
+        "manifestSha256": "37ebd7ce6b45f65c15b98fd9e4951512f16243c2a9b2c11f2fc10798e7db15ff",
+        "dualVerify": true,
+        "finishedAt": "2026-12-03T20:47:19.243569+00:00",
+        "timer": {
+          "NextElapseUSecRealtime": "Fri 2026-12-04 17:45:00 CST",
+          "LastTriggerUSec": "Fri 2026-12-04 04:46:15 CST"
+        }
+      }
+    }
+  },
+  "verification": {
+    "fullSuiteBeforeClockFix": 561,
+    "focusedTestsAfterClockFix": 5,
+    "firstScheduledBreadthAttemptObserved": false
+  }
+}

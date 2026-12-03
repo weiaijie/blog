@@ -96,14 +96,7 @@ def query_day(day, request):
                   '科创板':len(quotes['kshare'])}:
         raise ValueError('Quoted inventory differs from daily exchange statistics')
 
-    suspensions = request('suspensions', QUERY+'commonSoaQuery.do?'+urlencode(dict(isPagination='true',sqlId=SUSPENSION,
-        productCode='',keyWords='',startStopDate=key,endStopDate=key,**pages(25,1))))
-    pagination = suspensions['pageHelp']
-    if (suspensions.get('success') in (False,'false') or pagination['pageNo']!=1 or pagination['pageSize']!=25
-            or pagination['total']!=len(suspensions['result']) or pagination['pageCount'] not in (0,1)):
-        raise ValueError('Stock suspension result is incomplete or rejected')
-    halted = {row['productCode'] for row in suspensions['result'] if row['type']=='LXTP'
-              and row['startStopDate']<=key and (not row['endStopDate'] or key<=row['endStopDate'])}
+    halted = session_suspensions(key, request)
     depositary_receipts = {code for code in quotes['kshare'] if code.startswith('689')}
     if depositary_receipts:
         cdr = request('cdr_listing_notice',CDR_NOTICE)
@@ -142,6 +135,33 @@ def query_day(day, request):
     return dict(exchangeSnapshotAt=stamp.isoformat(),exchangeSecurityCounts=counts,
                 excludedBShare=len(quotes['bshare']),boards=boards,movement=dict(counts_by_move),
                 eligibleStocks=denom,advancingShare=str(Decimal(counts_by_move['up'])/denom))
+
+
+def session_suspensions(key, request):
+    records, total, page = [], None, 1
+    while total is None or len(records)<total:
+        url = QUERY+'commonSoaQuery.do?'+urlencode(dict(isPagination='true',sqlId=SUSPENSION,
+            productCode='',keyWords='',startStopDate=key,endStopDate=key,**pages(25,page)))
+        name = 'suspensions' if page==1 else f'suspensions_{page:02d}'
+        response = request(name,url)
+        pagination = response['pageHelp']
+        incoming = pagination['total']
+        if type(incoming) is not int or not 0<=incoming<=5000 or (total is not None and incoming!=total):
+            raise ValueError('Suspension inventory changed during paging')
+        total = incoming
+        rows = response['result']
+        page_count = (total+24)//25
+        expected_counts = (page_count,) if total else (0,1)
+        if (response.get('success') in (False,'false') or pagination['pageNo']!=page
+                or pagination['pageSize']!=25 or pagination['pageCount'] not in expected_counts
+                or len(rows)!=min(25,total-(page-1)*25)):
+            raise ValueError('Stock suspension result is incomplete or rejected')
+        records.extend(rows)
+        page += 1
+    if len({json.dumps(row,sort_keys=True) for row in records})!=total:
+        raise ValueError('Duplicate stock suspension records across pages')
+    return {row['productCode'] for row in records if row['type']=='LXTP' and row['startStopDate']<=key
+            and (not row['endStopDate'] or key<=row['endStopDate'])}
 
 
 def summarize_board(day, quotes, roster, halted, *, excluded):

@@ -1,0 +1,16 @@
+[Unit]
+Description=Collect and mirror the independent Shanghai stock breadth pilot
+After=network-online.target
+StartLimitIntervalSec=1min
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/etf-research-git-snapshot/docs/quantitative-investment/etf-research
+ExecStart=%h/projects/etf-research-py312/bin/python scripts/run_sse_market_breadth_pilot.py --root %h/projects/etf-research-breadth-pilot --store %h/projects/etf-research-evidence-archive --mirror-store %h/.local/share/etf-research-recovery/archive
+Environment=PYTHONPATH=src:scripts
+Environment=PYTHONUTF8=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+TimeoutStartSec=12min
+NoNewPrivileges=yes
+PrivateTmp=yes
+UMask=0077

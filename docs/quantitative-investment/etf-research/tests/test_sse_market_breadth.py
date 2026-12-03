@@ -1,11 +1,16 @@
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from audit_sse_market_breadth import query_day, summarize_board
+from audit_sse_market_breadth import query_day, session_suspensions, summarize_board
+from etf_research.policy_events import instant
+from etf_research.publication import read
+import run_sse_market_breadth_pilot as pilot
 
 DAY = date(2026,12,3)
 
@@ -42,3 +47,63 @@ class ShanghaiBreadthTests(unittest.TestCase):
         response['end']=0
         with self.assertRaisesRegex(ValueError,'Incomplete quote page'):
             query_day(DAY,lambda name,url:response)
+
+    def test_suspension_pagination_requires_every_distinct_row(self):
+        rows = [dict(productCode=f'600{offset:03d}',type='LXTP',startStopDate='20261201',endStopDate='')
+                for offset in range(26)]
+        first = dict(result=rows[:25],pageHelp=dict(total=26,pageNo=1,pageSize=25,pageCount=2))
+        last = dict(result=rows[25:],pageHelp=dict(total=26,pageNo=2,pageSize=25,pageCount=2))
+        seen=[]
+        def request(name,url):
+            seen.append(name)
+            return first if len(seen)==1 else last
+        self.assertEqual(len(session_suspensions('20261203',request)),26)
+        self.assertEqual(seen,['suspensions','suspensions_02'])
+        last['result']=[rows[0]]
+        with self.assertRaisesRegex(ValueError,'Duplicate stock suspension'):
+            session_suspensions('20261203',lambda name,url:first if name=='suspensions' else last)
+        last['result']=[]
+        with self.assertRaisesRegex(ValueError,'incomplete'):
+            session_suspensions('20261203',lambda name,url:first if name=='suspensions' else last)
+
+    def test_retry_reuses_sealed_success_but_manual_run_never_fills_the_schedule(self):
+        stamp = instant('2026-12-03T18:10:01+08:00')
+        followup = instant('2026-12-03T18:35:01+08:00')
+        first = dict(invocationId='1'*32,activatedAt=stamp.isoformat())
+        second = dict(invocationId='2'*32,activatedAt=followup.isoformat())
+        complete = dict(status='verified_pilot',checkedAt=stamp.isoformat(),breadth={'eligibleStocks':2314})
+        with TemporaryDirectory() as directory:
+            root=Path(directory)/'pilot'
+            last=dict(mirrorStatus='verified',snapshot='a'*64)
+            with patch.object(pilot,'collect',return_value=complete) as collect_sample, patch.object(pilot,'deliver',return_value=last) as archive:
+                manual = pilot.run(root,None,None,DAY,stamp)
+                verified = pilot.run(root,None,None,DAY,stamp,first)
+                retry = pilot.run(root,None,None,DAY,followup,second)
+            self.assertEqual(collect_sample.call_count,2)
+            self.assertEqual(archive.call_count,3)
+            self.assertEqual(manual['mode'],'manual')
+            self.assertEqual(verified['run'],retry['run'])
+            self.assertEqual(retry['status'],'retained_existing_sample')
+            self.assertEqual(retry['trigger'],second)
+            proof=read(root/'runs'/str(DAY)/verified['run']/'evidence/started.json')
+            self.assertEqual(proof['trigger'],first)
+
+    def test_timer_uses_current_manager_invocation_and_explicit_iso_cutoff(self):
+        activated = instant('2026-12-03T18:10:01.125+08:00')
+        checked = activated + timedelta(milliseconds=20)
+        started = checked + timedelta(milliseconds=30)
+        micros = (activated-instant('1970-01-01T00:00:00+00:00'))//timedelta(microseconds=1)
+        invocation = '3'*32
+        clock = dict(manager_clock=dict(timer=pilot.TIMER,service=pilot.SERVICE,invocation_id=invocation,
+                                       last_trigger_usec=micros,start_limit_interval_usec=60_000_000),
+                     manager_clock_error=None,manager_clock_checked_at=checked.isoformat())
+        env = {'TRIGGER_UNIT':pilot.TIMER,'INVOCATION_ID':invocation,'TRIGGER_TIMER_REALTIME_USEC':'1'}
+        with patch.object(pilot,'capture_service_clock',return_value=clock), patch.object(pilot,'datetime') as runtime:
+            runtime.now.return_value = started
+            day, cutoff, evidence = pilot.scheduled_activation(env)
+            self.assertEqual(day,DAY)
+            self.assertEqual(cutoff,started)
+            self.assertEqual(instant(evidence['activatedAt']),activated)
+            clock['manager_clock']['invocation_id'] = '4'*32
+            with self.assertRaisesRegex(ValueError,'clock could not be verified'):
+                pilot.scheduled_activation(env)

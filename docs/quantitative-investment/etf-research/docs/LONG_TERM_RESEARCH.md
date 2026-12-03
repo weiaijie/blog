@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+沪市广度已安排连续的独立收盘取证，按交易日积累原始证据。数据覆盖达标后按单独协议登记研究。[收盘取证试点](../reports/2026-12-04-scheduled-sse-breadth-pilot/README.md)
+
 沪市市场广度已完成一个真实收盘取证样例。候选输入的口径包含主板 A 股与科创板股票，连续采集及新实验登记另行验证。[沪市市场广度试点](../reports/2026-12-04-sse-market-breadth-pilot/README.md)
 
 公开复算同时核对冻结实验实现和协议。评估所绑定的源码、配置与报告可从公开链恢复，结题结果列出各文件的归档和检出哈希。[评估源码与恢复验收](../reports/2026-12-04-evaluation-source-recovery/README.md)
