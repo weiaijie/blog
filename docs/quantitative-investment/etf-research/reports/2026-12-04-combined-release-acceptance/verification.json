@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "historicalRelease": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "candidateFiles": 2318,
+    "accountThrough": "2026-12-03",
+    "verifiedAccountDays": [
+      {
+        "session": "2026-12-01",
+        "checkpointSha256": "4590f0bf0f39b881588ea471ef428d0630de90e5bef3088b7750e8ccbd81d3fd",
+        "finishedAt": "2026-12-01T09:10:13.130276+00:00",
+        "operation": "20261201T091000Z-b221e3de",
+        "accounts": 18
+      },
+      {
+        "session": "2026-12-02",
+        "checkpointSha256": "535107be954bd6218171ebd9dc36835c6029c0cbb16e7369de14058ebd784e83",
+        "finishedAt": "2026-12-02T09:10:13.780811+00:00",
+        "operation": "20261202T091000Z-28803f79",
+        "accounts": 18
+      },
+      {
+        "session": "2026-12-03",
+        "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+        "finishedAt": "2026-12-03T09:10:13.540973+00:00",
+        "operation": "20261203T091000Z-241c4049",
+        "accounts": 18
+      }
+    ],
+    "verifiedFailedOperations": [
+      "20261201T081000Z-2cf57b2a",
+      "20261201T081204Z-dfc0f91b",
+      "20261201T081408Z-ca9295c3",
+      "20261201T084000Z-cc339a2f",
+      "20261201T084204Z-dd674faa",
+      "20261201T084408Z-9ab81237",
+      "20261202T081000Z-fae3137e",
+      "20261202T081204Z-4495ee1b",
+      "20261202T081408Z-c66ea785",
+      "20261202T084000Z-f0ede407",
+      "20261202T084204Z-85501c6c",
+      "20261202T084409Z-adc3c0e0",
+      "20261203T081000Z-86bed08f",
+      "20261203T081204Z-cabb0129",
+      "20261203T081408Z-7ca56d91",
+      "20261203T084000Z-8df46759",
+      "20261203T084204Z-d9eef796",
+      "20261203T084408Z-2d7f5bd1"
+    ],
+    "publishedEvidence": {
+      "schemaVersion": 1,
+      "publishedBatchCount": 7,
+      "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+      "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+      "liveComparison": {
+        "sealedBatchCount": 7,
+        "sealedThrough": "2026-12-03T14:20:00.673760+00:00",
+        "unpublishedBatchIds": []
+      },
+      "restored": {
+        "asOf": "2026-12-03T14:20:00.673760+00:00",
+        "after": null,
+        "receipts": {
+          "calendar-watch": 12,
+          "decisions": 4,
+          "evaluation": 7,
+          "monthly": 1,
+          "observation": 25,
+          "origin": 1,
+          "opening": 8,
+          "policy_review": 2
+        },
+        "archives": 57,
+        "files": 745,
+        "restoredArchiveFiles": 1775,
+        "activates_services": false
+      }
+    },
+    "labelBatches": [
+      {
+        "batchId": "20261130T142000650615Z-d18208b9",
+        "exportCutoff": "2026-11-30T14:20:00.650615+00:00",
+        "packManifestSha256": "b3224daa35275ad4c7ec320fef695bc242687e2f0b65ee6348aaa121dca5897b",
+        "reproduced": 0,
+        "complete": 0,
+        "missing": 0,
+        "attempts": [],
+        "visible": []
+      },
+      {
+        "batchId": "20261201T142000660542Z-d13ebcb6",
+        "exportCutoff": "2026-12-01T14:20:00.660542+00:00",
+        "packManifestSha256": "260f7c77a786d5a81cb8adeeb277d9bee4a556cfa534f21dbb4b00cb94bb7512",
+        "reproduced": 0,
+        "complete": 0,
+        "missing": 0,
+        "attempts": [],
+        "visible": []
+      },
+      {
+        "batchId": "20261202T142000650816Z-583f5a79",
+        "exportCutoff": "2026-12-02T14:20:00.650816+00:00",
+        "packManifestSha256": "59782b9e7905f0af106ee7b8e60783bd3b77c41c0d4b8c069080187b2f118e0c",
+        "reproduced": 0,
+        "complete": 0,
+        "missing": 0,
+        "attempts": [],
+        "visible": []
+      },
+      {
+        "batchId": "20261203T142000673760Z-61741d07",
+        "exportCutoff": "2026-12-03T14:20:00.673760+00:00",
+        "packManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+        "reproduced": 0,
+        "complete": 0,
+        "missing": 0,
+        "attempts": [],
+        "visible": []
+      }
+    ]
+  },
+  "currentPreparation": {
+    "status": "up_to_date",
+    "accountPreparedThrough": "2026-12-03",
+    "accountDays": 0,
+    "failedAttempts": 0,
+    "batches": [],
+    "files": 0
+  },
+  "isolatedChangedOriginal": {
+    "isolated": true,
+    "file": "data/snapshots/20261201T171001-a545325d-prices/catalog_510300.body",
+    "expectedSha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+    "exitCode": 2,
+    "changedEvidenceRejected": true,
+    "originalSha256Intact": true
+  },
+  "focusedPythonTests": 3,
+  "isolatedReleaseMissingLabel": {
+    "isolated": true,
+    "candidateFiles": 29,
+    "isolatedLabel": {
+      "batchId": "20261204T142000000000Z-6d1aa0ee",
+      "exportCutoff": "2026-12-04T22:20:00+08:00",
+      "packManifestSha256": "75e739dea532e480dda913d7a1b39d042c8a08d33b00d575c20c3ced4615a25c",
+      "reproduced": 1,
+      "complete": 0,
+      "missing": 1,
+      "attempts": [
+        {
+          "entryDay": "2026-11-30",
+          "receipt": "reports/research-labels/2026-11-30/6d1aa0ee6d1aa0ee6d1aa0ee6d1aa0ee/receipt.json",
+          "receiptSha256": "5e0478a8f77200dcbca90cf68bccd025909e72d8cb1b8d2205c7a619d17cf77f",
+          "archiveSha256": "546a443e58a0fa010153931a4785d0957d6628a31ed5b30344d2ff4986273d8b",
+          "status": "evidence_missing",
+          "archivedAt": "2026-12-04T20:15:02+08:00",
+          "evidenceCutoff": "2026-12-04T20:15:00+08:00",
+          "gaps": {
+            "2026-12-04": {
+              "reason": "price_evidence_not_ready"
+            }
+          },
+          "timerEvidence": null
+        }
+      ],
+      "visible": [
+        {
+          "entryDay": "2026-11-30",
+          "status": "evidence_missing",
+          "readyAt": null,
+          "selectedArchiveSha256": "546a443e58a0fa010153931a4785d0957d6628a31ed5b30344d2ff4986273d8b"
+        }
+      ]
+    },
+    "officialCatalogUnchanged": true
+  }
+}

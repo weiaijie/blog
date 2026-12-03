@@ -67,3 +67,35 @@ class CombinedResearchReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Published immutable evidence differs'):
                 release.include_file(project, output/'project', root/'different.json', 'existing.json',
                                      sha(root/'different.json'), {})
+
+    def test_overlaid_candidate_checks_bytes_before_replaying_each_new_label_batch(self):
+        with TemporaryDirectory() as temp:
+            project = Path(temp)
+            batch_ids = ['20261202T142000000000Z-aaaaaaaa', '20261203T142000000000Z-bbbbbbbb']
+            pointer = project/release.ACTIVE
+            catalog = project/release.CATALOG
+            evidence = project/'reports/prepared.json'
+            create(pointer, {'as_of':'2026-12-03'})
+            create(catalog, {'batches':[{'batchId':'previous'}, *[{'batchId':batch} for batch in batch_ids]]})
+            create(evidence, {'preserved':'raw receipt'})
+            report=dict(schemaVersion=1,status='prepared',observedAt=OBSERVED.isoformat(),
+                        baseSha256={release.ACTIVE:sha(pointer),release.CATALOG:'1'*64},
+                        accountPublishedThrough='2026-12-03',accountPreparedThrough='2026-12-03',
+                        accountDays=[],failedAttempts=[],fileSha256={'reports/prepared.json':sha(evidence)},
+                        observations=dict(unpublishedBatchIds=batch_ids,baseCatalogSha256='1'*64,
+                                          preparedCatalogSha256=sha(catalog),preparedThrough=OBSERVED.isoformat(),
+                                          currentlyPublishedThrough='2026-12-01T22:20:00+08:00',
+                                          preparedManifestSha256='2'*64))
+            audited=dict(publishedThrough=OBSERVED.isoformat(),publishedManifestSha256='2'*64)
+            with (patch.object(release,'audit',return_value=audited) as check,
+                  patch.object(release,'verify_label_batch',side_effect=lambda *args:{'batchId':args[-1]}) as labels):
+                verified=release.verify_prepared(project,report)
+                self.assertEqual(verified['status'],'verified')
+                self.assertEqual(verified['labelBatches'],[{'batchId':batch} for batch in batch_ids])
+                self.assertEqual([call.args[-1] for call in labels.call_args_list],batch_ids)
+                self.assertEqual(check.call_count,1)
+                check.reset_mock()
+                evidence.write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError,'Candidate file differs from the prepared delta'):
+                    release.verify_prepared(project,report)
+                check.assert_not_called()

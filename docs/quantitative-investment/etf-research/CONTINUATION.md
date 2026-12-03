@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[前瞻证据的统一发布验收](reports/2026-12-04-combined-release-acceptance/README.md)已用 12 月 1–3 日实际封存增量复验。12 月 4 日夜间批次就绪后，在合并了账户原件和独立证据的待发布副本运行 `--verify-prepared`。
+
 [五日标签实际定时时点](reports/2026-12-04-label-timer-evidence/README.md)已同步到产出服务和 Agent。核验首份正式标签时，同时对照批次的 `timerEvidence`、系统服务日志和原计算证据截止。
 
 [第二文件系统的归档镜像](reports/2026-12-04-cross-volume-recovery/README.md)已核验 12 月 3 日正式整库和公开独立链。归档盘空间紧张时，可按正式快照 ID 在独立恢复存储执行镜像和恢复预检。
