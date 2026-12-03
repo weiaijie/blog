@@ -5,7 +5,7 @@ from decimal import Decimal
 from observation_label_readiness import input_readiness
 from observation_price_inputs import admitted_prices
 from etf_research.baselines import RULES, SCENARIOS, SYMBOLS, debit, fill_price, guard_reason, targets
-from etf_research.observation_experiment import CAPITAL
+from etf_research.observation_experiment import CAPITAL, HORIZON
 from etf_research.policy_events import instant
 
 
@@ -81,6 +81,41 @@ def match_sealed_book(book, expected):
         raise ValueError('Independent cash and price marks disagree with the sealed label')
 
 
+def accounting_cases(dataset, anchor, sessions, opening):
+    return {name:{scenario:audit_book(dataset, anchor, sessions, opening, weight, cost)
+                  for scenario,cost in SCENARIOS.items()}
+            for name,weight in (('stock_bond_50_50', Decimal('.5')), ('bond_100', Decimal(0)))}
+
+
+def match_sealed_cases(cases, sealed):
+    if set(cases) != set(sealed):
+        raise ValueError('Independent accounting and the label use different allocations')
+    for name, books in cases.items():
+        if set(books) != set(sealed[name]):
+            raise ValueError('Independent accounting and the label use different fee scenarios')
+        for scenario,book in books.items():
+            match_sealed_book(book, sealed[name][scenario])
+    return dict(matchedCases=sum(map(len,cases.values())), marksPerCase=HORIZON+1)
+
+
+def reconcile_complete_payload(project, payload):
+    """Cross-audit a complete label after the original-cutoff engine replay has passed."""
+    sessions = tuple(map(date.fromisoformat, payload['sessions']))
+    anchor = date.fromisoformat(payload['anchorDay'])
+    if len(sessions) != HORIZON or str(sessions[-1]) != payload['lastSession']:
+        raise ValueError('Independent accounting requires the full recorded window')
+    bound = payload['prices'][payload['lastSession']]
+    ready_at = instant(bound['readyAt'])
+    if ready_at > instant(payload['observedAt']):
+        raise ValueError('Final close became available after the original label cutoff')
+    final = admitted_prices(project, sessions[-1], ready_at)
+    if (final is None or final['evidence'] != bound['evidence']
+            or instant(final['availableAt']) != ready_at):
+        raise ValueError('Independent accounting could not bind the final close to the sealed label')
+    cases = accounting_cases(final['data'], anchor, sessions, payload['opening'])
+    return dict(match_sealed_cases(cases, payload['labels']), verifiedAtCutoff=payload['observedAt'])
+
+
 def audit_label_accounting(project, root, store, entry, observed, decision, label):
     sealed = label['reproducedPayload']
     cutoff = instant(sealed['observedAt']) if sealed is not None else observed
@@ -126,12 +161,8 @@ def audit_label_accounting(project, root, store, entry, observed, decision, labe
         return dict(result, status='dividend_versions_conflict', cases={})
 
     opening = readiness['opening']['matched']
-    cases = {name:{scenario:audit_book(dataset, anchor, sessions, opening, weight, cost)
-                   for scenario,cost in SCENARIOS.items()}
-             for name,weight in (('stock_bond_50_50', Decimal('.5')), ('bond_100', Decimal(0)))}
+    cases = accounting_cases(dataset, anchor, sessions, opening)
     if not complete:
         return dict(result, status='diagnostic_marks_only', cases=cases)
-    for name, scenario_books in cases.items():
-        for scenario,book in scenario_books.items():
-            match_sealed_book(book, sealed['labels'][name][scenario])
+    match_sealed_cases(cases, sealed['labels'])
     return dict(result, status='sealed_label_reconciled', cases=cases)

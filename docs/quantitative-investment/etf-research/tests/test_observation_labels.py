@@ -12,7 +12,7 @@ from etf_research.publication import create, read, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from observation_label_accounting_audit import audit_book, match_sealed_book
+from observation_label_accounting_audit import audit_book, match_sealed_book, reconcile_complete_payload
 from observation_labels import assemble_label, check_opens, label_window, match_opening, serial_results
 from etf_research.baselines import SCENARIOS
 from etf_research.accounting import Dividend
@@ -138,6 +138,26 @@ class OpeningAndLabelTests(unittest.TestCase):
         self.assertEqual(D(base['terminalReturn']),marks[-1]/marks[0]-1)
         self.assertEqual(D(base['maxDrawdown']),max(1-mark/max(marks[:i+1]) for i,mark in enumerate(marks)))
         self.assertTrue(all(set(variants)=={'low','base','high'} for variants in curves.values()))
+
+    def test_complete_payload_is_bound_to_final_price_evidence_before_publish(self):
+        window=label_window(ROOT,DAY)
+        observed=instant(read(PROOF)['observedAt'])
+        source=admitted_prices(ROOT,window.last,observed)
+        openings={'510300':'tradable','511010':'tradable'}
+        source_proof=dict(readyAt=source['availableAt'],evidence=source['evidence'])
+        payload=dict(sessions=list(map(str,window.sessions)),anchorDay=str(window.anchor),
+                     lastSession=str(window.last),opening=openings,observedAt=observed.isoformat(),
+                     prices={str(window.last):source_proof},labels=serial_results(source['data'],window,openings))
+        expected=dict(matchedCases=6,marksPerCase=6,verifiedAtCutoff=observed.isoformat())
+        self.assertEqual(reconcile_complete_payload(ROOT,payload),expected)
+        final_price=payload['prices'][str(window.last)]
+        final_price['readyAt']=(observed+timedelta(microseconds=1)).isoformat()
+        with self.assertRaisesRegex(ValueError,'after the original label cutoff'):
+            reconcile_complete_payload(ROOT,payload)
+        final_price['readyAt']=source['availableAt']
+        final_price['evidence']=[]
+        with self.assertRaisesRegex(ValueError,'could not bind the final close'):
+            reconcile_complete_payload(ROOT,payload)
 
     def test_independent_marks_reconcile_all_fee_scenarios_and_dividend_cash(self):
         window=label_window(ROOT,DAY)

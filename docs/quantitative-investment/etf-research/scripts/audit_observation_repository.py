@@ -156,7 +156,12 @@ def reproduce_label_attempt(project, root, store, folder, observed):
                             instant(saved['observedAt']), decision_folder=decision_folder)
     if replay != saved:
         raise ValueError('The published label does not reproduce at its original cutoff')
-    return receipt, replay
+    accounting = None
+    if receipt['status'] == 'evidence_complete':
+        from observation_label_accounting_audit import reconcile_complete_payload
+
+        accounting = reconcile_complete_payload(project, replay)
+    return receipt, replay, accounting
 
 
 def verify_session_label(project, root, store, day, observed, decision):
@@ -169,8 +174,8 @@ def verify_session_label(project, root, store, day, observed, decision):
         return dict(state, receipt=None, reproducedPayload=None)
 
     folder = safe_path(root, f"{LOG}/{day}/{latest['id']}")
-    receipt, replay = reproduce_label_attempt(project, root, store, folder, observed)
-    return dict(state, receipt=receipt, reproducedPayload=replay)
+    receipt, replay, accounting = reproduce_label_attempt(project, root, store, folder, observed)
+    return dict(state, receipt=receipt, reproducedPayload=replay, accountingAudit=accounting)
 
 
 def label_batch_coverage(root, store, cutoff, after, views):
@@ -238,7 +243,7 @@ def verify_label_batch(project, destination, catalog, batch_id):
             path = safe_path(root, name)
             if sha(path) != row['sha256']:
                 raise ValueError('Restored label receipt differs from the export index')
-            receipt, payload = reproduce_label_attempt(project, root, store, path.parent, cutoff)
+            receipt, payload, accounting = reproduce_label_attempt(project, root, store, path.parent, cutoff)
             if (receipt['archiveSha256'] != row['archive']
                     or instant(receipt['archiveVerifiedAt']) != instant(row['verifiedAt'])):
                 raise ValueError('Label archive or ready time differs from the export index')
@@ -260,7 +265,7 @@ def verify_label_batch(project, destination, catalog, batch_id):
                                  archiveSha256=receipt['archiveSha256'], status=receipt['status'],
                                  archivedAt=receipt['archiveVerifiedAt'],
                                  evidenceCutoff=payload['observedAt'], gaps=payload['gaps'],
-                                 timerEvidence=receipt.get('timerEvidence')))
+                                 timerEvidence=receipt.get('timerEvidence'), accountingAudit=accounting))
         except EVIDENCE_ERRORS as error:
             raise ValueError(f'Label batch attempt did not reproduce ({name}): {error}') from error
     return dict(batchId=batch_id, exportCutoff=index['asOf'], packManifestSha256=sha(pack/'manifest.json'),
@@ -302,7 +307,7 @@ def reproduce_evaluation_labels(project, root, store, report):
                 or proof['status'] != expected_status):
             raise ValueError(f'Evaluation label did not match the restored evidence for {day} ({archive})')
         verified.append(dict(entryDay=str(day), archiveSha256=archive, status=expected_status,
-                             evidenceCutoff=replay['observedAt']))
+                             evidenceCutoff=replay['observedAt'], accountingAudit=proof.get('accountingAudit')))
     return dict(reproduced=len(verified), complete=sum(row['status']=='evidence_complete' for row in verified),
                 missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
 

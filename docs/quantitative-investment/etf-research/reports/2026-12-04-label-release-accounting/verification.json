@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-03T21:48:25.459167+00:00",
+  "publication": {
+    "status": "up_to_date",
+    "accountPreparedThrough": "2026-12-03",
+    "accountDays": 0,
+    "failedAttempts": 0,
+    "batches": [],
+    "files": 0
+  },
+  "latestPublishedBatch": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 7,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "liveComparison": null,
+    "restored": {
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 12,
+        "decisions": 4,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 25,
+        "origin": 1,
+        "opening": 8,
+        "policy_review": 2
+      },
+      "archives": 57,
+      "files": 745,
+      "restoredArchiveFiles": 1775,
+      "activates_services": false
+    },
+    "labelBatchEvidence": {
+      "batchId": "20261203T142000673760Z-61741d07",
+      "exportCutoff": "2026-12-03T14:20:00.673760+00:00",
+      "packManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+      "reproduced": 0,
+      "complete": 0,
+      "missing": 0,
+      "attempts": [],
+      "windowCoverage": {
+        "after": "2026-12-02T14:20:00.650816+00:00",
+        "unknownEntryCalendarYear": null,
+        "counts": {
+          "due": 0,
+          "ready": 0,
+          "gaps": 0,
+          "holding": 4,
+          "unknownCalendar": 0
+        },
+        "newlyMatured": [],
+        "dueWithoutVerifiedAttempt": [],
+        "unresolved": []
+      },
+      "visible": []
+    }
+  },
+  "testCount": 28,
+  "keyRegressionCases": [
+    "test_complete_payload_is_bound_to_final_price_evidence_before_publish",
+    "test_batch_replays_both_missing_and_complete_attempts_before_selecting_visible_label",
+    "test_label_replay_uses_original_evidence_cutoff_after_verified_publication",
+    "test_requested_cutoff_after_publication_does_not_restore",
+    "test_cutoff_replay_and_protocol_pin_are_required_before_reporting_sample_shortfall"
+  ]
+}

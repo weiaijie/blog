@@ -210,15 +210,21 @@ class ObservationRepositoryTests(unittest.TestCase):
                   patch('etf_research.evidence_archive.datetime') as clock):
                 clock.now.return_value = ready
                 original_receipt = archive_label(root, store, label_id, saved)
-            with patch('observation_labels.assemble_label', return_value=saved) as assemble:
+            accounting = dict(matchedCases=6, marksPerCase=6, verifiedAtCutoff=observed.isoformat())
+            with (patch('observation_labels.assemble_label', return_value=saved) as assemble,
+                  patch('observation_label_accounting_audit.reconcile_complete_payload',
+                        return_value=accounting) as reconcile):
                 before = verify_session_label(ROOT, root, store, day, ready-timedelta(microseconds=1), decision)
                 self.assertEqual(before['status'], 'mature_unsealed')
                 self.assertIsNone(before['reproducedPayload'])
                 assemble.assert_not_called()
+                reconcile.assert_not_called()
                 at = verify_session_label(ROOT, root, store, day, ready+timedelta(days=1), decision)
                 self.assertEqual(at['status'], 'evidence_complete')
                 self.assertEqual(at['receipt']['archiveSha256'], original_receipt['archiveSha256'])
                 self.assertEqual(at['reproducedPayload'], saved)
+                self.assertEqual(at['accountingAudit'], accounting)
+                reconcile.assert_called_once_with(ROOT,saved)
                 assemble.assert_called_once_with(ROOT, root, store, day, observed, decision_folder=root/relative)
                 assemble.return_value = dict(saved, labels={'example': ['100000', '100501']})
                 with self.assertRaisesRegex(ValueError, 'label does not reproduce'):
@@ -288,8 +294,11 @@ class ObservationRepositoryTests(unittest.TestCase):
             def select(root, store, entry, observed, *, planned):
                 return decision if entry == day else {'status': 'missing'}
 
+            accounting = dict(matchedCases=6, marksPerCase=6, verifiedAtCutoff=complete_checked.isoformat())
             with (patch('observation_decision_status.decision_row', side_effect=select),
-                  patch('observation_labels.assemble_label', side_effect=compute) as assemble):
+                  patch('observation_labels.assemble_label', side_effect=compute) as assemble,
+                  patch('observation_label_accounting_audit.reconcile_complete_payload',
+                        return_value=accounting) as reconcile):
                 empty=verify_label_batch(project,recovered,catalog,empty_batch)
                 self.assertEqual(empty['reproduced'], 0)
                 self.assertEqual(empty['windowCoverage']['newlyMatured'], [str(day)])
@@ -300,16 +309,24 @@ class ObservationRepositoryTests(unittest.TestCase):
                 self.assertEqual(incomplete['reproduced'], 1)
                 self.assertEqual(incomplete['windowCoverage']['dueWithoutVerifiedAttempt'], [])
                 self.assertEqual(incomplete['windowCoverage']['unresolved'][0]['status'], 'evidence_missing')
+                self.assertIsNone(incomplete['attempts'][0]['accountingAudit'])
+                reconcile.assert_not_called()
                 assemble.reset_mock()
                 proof=verify_label_batch(project,recovered,catalog,batch)
                 self.assertEqual((proof['reproduced'],proof['complete'],proof['missing']), (2,1,1))
                 self.assertEqual(proof['windowCoverage']['counts']['ready'], 1)
                 self.assertEqual(proof['windowCoverage']['unresolved'], [])
                 self.assertEqual(proof['attempts'][0]['gaps'], missing['gaps'])
+                self.assertIsNone(proof['attempts'][0]['accountingAudit'])
+                self.assertEqual(proof['attempts'][1]['accountingAudit'],accounting)
+                reconcile.assert_called_once_with(project,complete)
                 visible=proof['visible'][0]
                 self.assertEqual(visible['selectedArchiveSha256'],proof['attempts'][1]['archiveSha256'])
                 self.assertEqual(visible['readyAt'], (complete_checked+seal_lag).isoformat())
                 self.assertEqual([args.args[4] for args in assemble.call_args_list], [checked,complete_checked])
+                reconcile.side_effect = ValueError('Independent cash and price marks disagree with the sealed label')
+                with self.assertRaisesRegex(ValueError,'Label batch attempt did not reproduce .*Independent cash'):
+                    verify_label_batch(project,recovered,catalog,batch)
                 assemble.side_effect=lambda *_args, **_kwargs: dict(missing,gaps={})
                 with self.assertRaisesRegex(ValueError,'does not reproduce at its original cutoff'):
                     verify_label_batch(project,recovered,catalog,batch)
