@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from audit_observation_repository import (
-    CATALOG, audit, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
+    CATALOG, audit, margin_timing, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
 )
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
@@ -209,6 +209,44 @@ class ObservationRepositoryTests(unittest.TestCase):
                     verify_label_batch(project,recovered,catalog,batch)
             with self.assertRaisesRegex(ValueError,'not present in the verified catalog'):
                 verify_label_batch(project,recovered,catalog,'20261204T142000000000Z-bbbbbbbb')
+
+    def test_financing_timing_uses_dated_responses_and_excludes_later_absence(self):
+        day = date(2026,11,30)
+        records, replies = [], {}
+
+        def attempt(start, finish, response, *, identity, status, http, scheduled, verified=False):
+            receipt = dict(archive=identity, archiveVerifiedAt=finish)
+            view = dict(archiveSha256=identity, archivedAt=finish, scheduled=scheduled,
+                        qualificationEvidence={'timer':{'state':'scheduled_slot_verified' if scheduled else 'manual',
+                                                        'plannedAt':start if scheduled else None}},
+                        sources={'etf':{}, 'market':{'margin':{'status':'verified' if verified else 'unknown',
+                                                              'readyAt':finish if verified else None}}})
+            records.append((receipt,dict(startedAt=start,view=view)))
+            replies[identity]=dict(requests=[dict(source='margin',httpStatus=http,state=status,
+                                                   expectedDates=['2026-11-27',str(day)],
+                                                   returnedDates=['2026-11-27'],receivedAt=response,
+                                                   request='margin',rowCount=1,sha256='0'*64)])
+
+        attempt('2026-11-30T19:40:00+08:00','2026-11-30T19:40:10+08:00','2026-11-30T19:40:05+08:00',
+                identity='evening',status='date_mismatch',http=200,scheduled=True)
+        attempt('2026-12-01T07:30:00+08:00','2026-12-01T07:30:10+08:00','2026-12-01T07:30:05+08:00',
+                identity='timeout',status='response_unavailable',http=0,scheduled=False)
+        attempt('2026-12-01T08:25:00+08:00','2026-12-01T08:25:10+08:00','2026-12-01T08:25:05+08:00',
+                identity='morning',status='dates_present',http=200,scheduled=True,verified=True)
+        attempt('2026-12-01T08:30:00+08:00','2026-12-01T08:30:10+08:00','2026-12-01T08:30:05+08:00',
+                identity='after',status='date_mismatch',http=200,scheduled=False)
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            create(root/'ledger/config/research_observation.json', {'observationEarliestDate':str(day)})
+            with (patch('observation_status.expected_days',return_value=((day,date(2026,12,1)),None)),
+                  patch('observation_status.archive_index',return_value=({str(day):records},{})),
+                  patch('observation_status.view_attempt',side_effect=lambda receipt, record: record['view']),
+                  patch('observation_status.latest_source_evidence',side_effect=lambda store, receipt: replies[receipt['archive']])):
+                result=margin_timing(root,'2026-12-01T09:00:00+08:00')['days'][0]
+            self.assertEqual(result['firstScheduledVerified']['archiveSha256'],'morning')
+            self.assertEqual(result['firstScheduledVerified']['status'],'on_time')
+            self.assertEqual(result['lastResponseMissingDate']['margin']['archiveSha256'],'evening')
 
     def test_deleted_tail_and_changed_receipt_are_rejected(self):
         current = first_published_batch()

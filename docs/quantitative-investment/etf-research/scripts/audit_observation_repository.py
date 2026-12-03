@@ -1,6 +1,6 @@
 """Verify and restore the off-host record of scheduled ETF evidence exports."""
 import argparse
-from datetime import date
+from datetime import date, timedelta
 import json
 from pathlib import Path
 from shutil import copytree
@@ -344,6 +344,57 @@ def verify_published_evaluation(project, destination, through, *, as_of=None, ar
     return dict(result, status='reproduced', receipt=receipt, report=report, **replay)
 
 
+def margin_timing(destination, through, *, as_of=None):
+    """Rebuild the observed financing-data window for each exchange session."""
+    from observation_monthly import availability
+    from observation_status import archive_index, expected_days, latest_source_evidence, view_attempt
+    from etf_research.admission import completed_date
+    from etf_research.observation_decision_receipt import deadline
+
+    observed = verified_cutoff(instant(through), as_of)
+    root, store = destination/'ledger', destination/'pack/archive'
+    config = read(root/'config/research_observation.json')
+    start = date.fromisoformat(config['observationEarliestDate'])
+    completed = completed_date(observed)
+    calendar, unknown = expected_days(root, start, completed+timedelta(days=31), observed=observed)
+    days = [day for day in calendar if day<=completed]
+    following = dict(zip(calendar, calendar[1:]))
+    entries, issues = archive_index(root, store, config, observed, days=days) if days else ({}, {})
+    results = []
+    for day in days:
+        key = day.isoformat()
+        records = entries.get(key, ())
+        attempts = [view_attempt(receipt, record) for receipt, record in records]
+        scheduled = [attempt for attempt in attempts
+                     if attempt['qualificationEvidence']['timer']['state']=='scheduled_slot_verified']
+        cutoff = deadline(following[day]) if day in following else None
+        first = availability(scheduled, 'margin', cutoff, observed)
+        if first['readyAt'] is not None:
+            matched = next(attempt for attempt in scheduled if attempt['archiveSha256']==first['archiveSha256'])
+            first['plannedAt'] = matched['qualificationEvidence']['timer']['plannedAt']
+        first_time = instant(first['readyAt']) if first['readyAt'] else None
+        missing = {}
+        for (receipt, original), view in zip(records, attempts):
+            for row in latest_source_evidence(store, receipt)['requests']:
+                family = row['source']
+                if family not in ('margin','margin_detail') or row['httpStatus']!=200 or row['state'] not in (
+                        'empty_response','date_mismatch') or key not in row['expectedDates'] or key in row['returnedDates']:
+                    continue
+                response = instant(row['receivedAt'])
+                if (not instant(original['startedAt'])<=response<=instant(receipt['archiveVerifiedAt'])
+                        or (first_time is not None and response>=first_time)):
+                    continue
+                if family not in missing or response>instant(missing[family]['receivedAt']):
+                    missing[family] = dict(request=row['request'], receivedAt=row['receivedAt'],
+                                           returnedDates=row['returnedDates'], rowCount=row['rowCount'],
+                                           sha256=row['sha256'], archiveSha256=receipt['archive'],
+                                           scheduled=view['scheduled'])
+        results.append(dict(day=key, firstScheduledVerified=first, lastResponseMissingDate=missing,
+                            nextDecisionCutoffAt=cutoff.isoformat() if cutoff else None,
+                            archiveIssues=issues.get(key,[])))
+    return dict(asOf=observed.isoformat(), calendarUnknownYear=unknown, days=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live-spool',type=Path,help='Compare with the Ubuntu production export spool')
@@ -352,6 +403,8 @@ def main():
     checks.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute a session decision and five-session outcome from public evidence')
     checks.add_argument('--label-batch', help='Recompute every label attempt in a verified export batch')
+    checks.add_argument('--margin-timing', action='store_true',
+                        help='Rebuild when archived exchange financing data first became verifiable')
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
@@ -359,11 +412,11 @@ def main():
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
-    wants_restore = args.decision_day is not None or args.label_batch is not None or wants_evaluation
+    wants_restore = args.decision_day is not None or args.label_batch is not None or args.margin_timing or wants_evaluation
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
-    if args.as_of is not None and not (args.decision_day or wants_evaluation):
-        parser.error('--as-of requires a decision or evaluation request')
+    if args.as_of is not None and not (args.decision_day or args.margin_timing or wants_evaluation):
+        parser.error('--as-of requires a decision, financing timing, or evaluation request')
     if args.evaluation_archive is not None:
         from observation_evaluation_status import ARCHIVE_ID
 
@@ -378,6 +431,8 @@ def main():
                                                        result['publishedThrough'], as_of=args.as_of)
         if args.label_batch is not None:
             result['labelBatchEvidence'] = verify_label_batch(ROOT, destination, catalog, args.label_batch)
+        if args.margin_timing:
+            result['marginTiming'] = margin_timing(destination, result['publishedThrough'], as_of=args.as_of)
         if wants_evaluation:
             result['evaluationEvidence'] = verify_published_evaluation(
                 ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive)
