@@ -1,6 +1,6 @@
 # 个人量化投资研究系统
 
-[18 户前瞻复盘](reports/2026-11-27-forward-milestones/README.md)已按同一检查点接入工作台和 Agent。当前显示 17 个估值日、16 个收益区间以及 6、12、24 个月的到期进度。
+[18 户前瞻复盘](reports/2026-11-27-forward-milestones/README.md)已按同一检查点接入工作台和 Agent。截至 12 月 3 日，18 户各有 21 个估值日、20 个收益区间。独立研究已有 4 个合格采集日，首个五日标签等待 12 月 4 日收盘后的证据。[最新核验](reports/2026-12-03-forward-evidence-catchup/README.md)
 
 已核对模拟交易、前瞻、风控、回测与运维共 34 项。[功能清单与验收证据](reports/2026-11-27-system-audit/README.md)
 
@@ -26,7 +26,7 @@
 - [长期研究计划与 GitHub 结题复算](docs/LONG_TERM_RESEARCH.md)。
 - [数据来源](DATA_SOURCES.md)、[冻结协议](PROTOCOL_V1.md)、[运行与恢复](docs/OPERATIONS_CLOSURE.md)。
 
-18 个前瞻账户已核验至 2026-11-27，共 17 个收盘估值日、16 个收益区间。[11 月 27 日前瞻检查点与收盘输入复验](reports/2026-11-27-forward-publication/README.md)已确认 GitHub 默认检查点与生产发布一致。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的数据版本。最新运行状态见 Ubuntu 活动检查点及健康观察记录。
+18 个前瞻账户已核验至 2026-12-03。[11 月 27 日前瞻检查点与收盘输入复验](reports/2026-11-27-forward-publication/README.md)已确认 GitHub 默认检查点与生产发布一致。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的数据版本。最新运行状态见 Ubuntu 活动检查点及健康观察记录。
 
 ## 使用方式
 

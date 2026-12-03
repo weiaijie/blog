@@ -1,0 +1,1800 @@
+{
+  "schemaVersion": 1,
+  "through": "2026-12-03T14:20:00.673760+00:00",
+  "publicAudit": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 7,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "liveComparison": {
+      "sealedBatchCount": 7,
+      "sealedThrough": "2026-12-03T14:20:00.673760+00:00",
+      "unpublishedBatchIds": []
+    },
+    "restored": {
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 12,
+        "decisions": 4,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 25,
+        "origin": 1,
+        "opening": 8,
+        "policy_review": 2
+      },
+      "archives": 57,
+      "files": 745,
+      "restoredArchiveFiles": 1775,
+      "activates_services": false
+    }
+  },
+  "exports": [
+    {
+      "id": "20261130T142000650615Z-d18208b9",
+      "receiptSha256": "9b1d9ee8d83bf0198619c5f0f59292352676912f9c364f115d069d659dd56557",
+      "receipt": {
+        "schemaVersion": 1,
+        "batchId": "20261130T142000650615Z-d18208b9",
+        "after": "2026-11-29T14:20:00.654734+00:00",
+        "asOf": "2026-11-30T14:20:00.650615+00:00",
+        "sealedAt": "2026-11-30T14:20:05.261875+00:00",
+        "trigger": {
+          "unit": "etf-research-observation-export.timer",
+          "invocationId": "d18208b9ce984c6d8b6ba2c8db202c3f",
+          "timerRealtimeUsec": 1795875600573482,
+          "manager_clock": {
+            "timer": "etf-research-observation-export.timer",
+            "service": "etf-research-observation-export.service",
+            "invocation_id": "d18208b9ce984c6d8b6ba2c8db202c3f",
+            "last_trigger_usec": 1796048400573422,
+            "start_limit_interval_usec": 10000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-11-30T14:20:00.668084+00:00"
+        },
+        "previousManifestSha256": "eafae6a983222990198230a6e22eee6873b033361774751b450e65659987cc2e",
+        "packManifestSha256": "b3224daa35275ad4c7ec320fef695bc242687e2f0b65ee6348aaa121dca5897b",
+        "receipts": {
+          "calendar-watch": 2,
+          "decisions": 1,
+          "evaluation": 1,
+          "observation": 2,
+          "opening": 2
+        },
+        "archives": 8
+      }
+    },
+    {
+      "id": "20261201T142000660542Z-d13ebcb6",
+      "receiptSha256": "eae3b6c1ae7e4bf1bab318107e8bb306743ffb640c9a24d83b6b036449085a8f",
+      "receipt": {
+        "schemaVersion": 1,
+        "batchId": "20261201T142000660542Z-d13ebcb6",
+        "after": "2026-11-30T14:20:00.650615+00:00",
+        "asOf": "2026-12-01T14:20:00.660542+00:00",
+        "sealedAt": "2026-12-01T14:20:05.308530+00:00",
+        "trigger": {
+          "unit": "etf-research-observation-export.timer",
+          "invocationId": "d13ebcb68b224bb2bbd8ef72ab92253b",
+          "timerRealtimeUsec": 1795875600573482,
+          "manager_clock": {
+            "timer": "etf-research-observation-export.timer",
+            "service": "etf-research-observation-export.service",
+            "invocation_id": "d13ebcb68b224bb2bbd8ef72ab92253b",
+            "last_trigger_usec": 1796134800573257,
+            "start_limit_interval_usec": 10000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-01T14:20:00.677985+00:00"
+        },
+        "previousManifestSha256": "b3224daa35275ad4c7ec320fef695bc242687e2f0b65ee6348aaa121dca5897b",
+        "packManifestSha256": "260f7c77a786d5a81cb8adeeb277d9bee4a556cfa534f21dbb4b00cb94bb7512",
+        "receipts": {
+          "calendar-watch": 2,
+          "decisions": 1,
+          "evaluation": 1,
+          "monthly": 1,
+          "observation": 2,
+          "opening": 2
+        },
+        "archives": 9
+      }
+    },
+    {
+      "id": "20261202T142000650816Z-583f5a79",
+      "receiptSha256": "7d348e097af4b5b1a1021ce85cef65ec3fb4f3d31e0286964b06b3e4b70480ec",
+      "receipt": {
+        "schemaVersion": 1,
+        "batchId": "20261202T142000650816Z-583f5a79",
+        "after": "2026-12-01T14:20:00.660542+00:00",
+        "asOf": "2026-12-02T14:20:00.650816+00:00",
+        "sealedAt": "2026-12-02T14:20:05.566476+00:00",
+        "trigger": {
+          "unit": "etf-research-observation-export.timer",
+          "invocationId": "583f5a7943cb46c88dc27090da488e49",
+          "timerRealtimeUsec": 1795875600573482,
+          "manager_clock": {
+            "timer": "etf-research-observation-export.timer",
+            "service": "etf-research-observation-export.service",
+            "invocation_id": "583f5a7943cb46c88dc27090da488e49",
+            "last_trigger_usec": 1796221200573290,
+            "start_limit_interval_usec": 10000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-02T14:20:00.667096+00:00"
+        },
+        "previousManifestSha256": "260f7c77a786d5a81cb8adeeb277d9bee4a556cfa534f21dbb4b00cb94bb7512",
+        "packManifestSha256": "59782b9e7905f0af106ee7b8e60783bd3b77c41c0d4b8c069080187b2f118e0c",
+        "receipts": {
+          "calendar-watch": 2,
+          "decisions": 1,
+          "evaluation": 1,
+          "observation": 2,
+          "opening": 2
+        },
+        "archives": 8
+      }
+    },
+    {
+      "id": "20261203T142000673760Z-61741d07",
+      "receiptSha256": "767db8393da97fd0eaf035c5ea328d63044922eb2f133a4ec17724d32af19ba6",
+      "receipt": {
+        "schemaVersion": 1,
+        "batchId": "20261203T142000673760Z-61741d07",
+        "after": "2026-12-02T14:20:00.650816+00:00",
+        "asOf": "2026-12-03T14:20:00.673760+00:00",
+        "sealedAt": "2026-12-03T14:20:05.904848+00:00",
+        "trigger": {
+          "unit": "etf-research-observation-export.timer",
+          "invocationId": "61741d070ed64f9a9942f30ab1dc43ee",
+          "timerRealtimeUsec": 1796307600573223,
+          "manager_clock": {
+            "timer": "etf-research-observation-export.timer",
+            "service": "etf-research-observation-export.service",
+            "invocation_id": "61741d070ed64f9a9942f30ab1dc43ee",
+            "last_trigger_usec": 1796307600573223,
+            "start_limit_interval_usec": 10000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-03T14:20:00.691500+00:00"
+        },
+        "previousManifestSha256": "59782b9e7905f0af106ee7b8e60783bd3b77c41c0d4b8c069080187b2f118e0c",
+        "packManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+        "receipts": {
+          "calendar-watch": 2,
+          "decisions": 1,
+          "evaluation": 1,
+          "observation": 2,
+          "opening": 2
+        },
+        "archives": 8
+      }
+    }
+  ],
+  "decisions": {
+    "2026-11-30": {
+      "session": "2026-11-30",
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "decision": {
+        "schemaVersion": 1,
+        "decisionPath": "reports/research-decisions/2026-11-30/f5a99237e1d0422f8eb0edc86a31328c",
+        "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "archiveVerifiedAt": "2026-11-30T00:52:06.878292+00:00",
+        "recordManifestSha256": "aab5be143ea8aedda5412014faa9e72a7d48d516559daaea9ad11ad5884ecb89",
+        "status": "eligible_inputs",
+        "entryDay": "2026-11-30",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "failure": null,
+        "studyOrigin": {
+          "date": "2026-11-28",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+        },
+        "forecastProduced": false,
+        "reproducedAtCutoff": "2026-11-30T00:52:00.819318+00:00",
+        "reproducedFeatures": 10
+      },
+      "opening": {
+        "quotes": {
+          "510300": [
+            {
+              "status": "tradable",
+              "openingPrice": "4.1450",
+              "reference": "4.1620",
+              "phase": "T111    ",
+              "exchangeAt": "2026-11-30T09:28:00+08:00",
+              "requestedAt": "2026-11-30T09:28:00.690133+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "4.1450",
+              "reference": "4.1620",
+              "phase": "T111    ",
+              "exchangeAt": "2026-11-30T09:26:00+08:00",
+              "requestedAt": "2026-11-30T09:26:00.683095+08:00"
+            }
+          ],
+          "511010": [
+            {
+              "status": "tradable",
+              "openingPrice": "141.3590",
+              "reference": "141.3010",
+              "phase": "T111    ",
+              "exchangeAt": "2026-11-30T09:28:00+08:00",
+              "requestedAt": "2026-11-30T09:28:00.690010+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "141.3590",
+              "reference": "141.3010",
+              "phase": "T111    ",
+              "exchangeAt": "2026-11-30T09:26:00+08:00",
+              "requestedAt": "2026-11-30T09:26:00.683368+08:00"
+            }
+          ]
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-11-30T01:28:00.929357+00:00",
+            "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+            "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+            "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+          },
+          {
+            "readyAt": "2026-11-30T01:26:00.951479+00:00",
+            "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+            "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+            "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+          }
+        ],
+        "issues": []
+      },
+      "status": "eligible_inputs",
+      "openingBoundaryChecks": [
+        {
+          "receipt": {
+            "readyAt": "2026-11-30T01:28:00.929357+00:00",
+            "receipt": "reports/research-opening/2026-11-30/4de6139c55464a4e86903a72a764478b/receipt.json",
+            "receiptSha256": "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+            "archiveSha256": "670bf4c0517fbccc426812d0311c26c7c40b524ba4c07943813335242ccc4ea6"
+          },
+          "countBefore": 1,
+          "countAt": 2
+        },
+        {
+          "receipt": {
+            "readyAt": "2026-11-30T01:26:00.951479+00:00",
+            "receipt": "reports/research-opening/2026-11-30/9c061d0f10044925889e1778b0b6d5be/receipt.json",
+            "receiptSha256": "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da",
+            "archiveSha256": "d4cbf1255932cfd7a3e14475a7d5748788c9362349bfbb3df0fbd0ca74109c3b"
+          },
+          "countBefore": 0,
+          "countAt": 1
+        }
+      ],
+      "decisionBoundaryCheck": {
+        "before": "pending_archive",
+        "at": "reproduced",
+        "readyAt": "2026-11-30T00:52:06.878292+00:00"
+      }
+    },
+    "2026-12-01": {
+      "session": "2026-12-01",
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "decision": {
+        "schemaVersion": 1,
+        "decisionPath": "reports/research-decisions/2026-12-01/683f11070fcd4976863e60916800b04b",
+        "archiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "archiveVerifiedAt": "2026-12-01T00:52:08.656688+00:00",
+        "recordManifestSha256": "b4007a743ce079366128f2309b7eb258fc8d54aa5d256a37dfdeda2b35c720ed",
+        "status": "eligible_inputs",
+        "entryDay": "2026-12-01",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "failure": null,
+        "studyOrigin": {
+          "date": "2026-11-28",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+        },
+        "forecastProduced": false,
+        "reproducedAtCutoff": "2026-12-01T00:52:00.819271+00:00",
+        "reproducedFeatures": 10
+      },
+      "opening": {
+        "quotes": {
+          "510300": [
+            {
+              "status": "tradable",
+              "openingPrice": "4.1540",
+              "reference": "4.1830",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-01T09:26:00+08:00",
+              "requestedAt": "2026-12-01T09:26:00.692093+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "4.1540",
+              "reference": "4.1830",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-01T09:28:00+08:00",
+              "requestedAt": "2026-12-01T09:28:00.689741+08:00"
+            }
+          ],
+          "511010": [
+            {
+              "status": "tradable",
+              "openingPrice": "141.4740",
+              "reference": "141.4700",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-01T09:26:00+08:00",
+              "requestedAt": "2026-12-01T09:26:00.691876+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "141.4740",
+              "reference": "141.4700",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-01T09:28:00+08:00",
+              "requestedAt": "2026-12-01T09:28:00.689513+08:00"
+            }
+          ]
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-12-01T01:26:00.931307+00:00",
+            "receipt": "reports/research-opening/2026-12-01/301c6085ca484749aff4e29c770eaca7/receipt.json",
+            "receiptSha256": "296d54a12d633b1e2a95eee2f70e736588692497a5c2a3c7480932e3f00461a2",
+            "archiveSha256": "0509e2fab69d618ae521777c0b2b0a9275b2b582838d56ee48e03e0a6611e447"
+          },
+          {
+            "readyAt": "2026-12-01T01:28:00.906226+00:00",
+            "receipt": "reports/research-opening/2026-12-01/b969e74c99644e6d840e98bf9b812248/receipt.json",
+            "receiptSha256": "e8ab05a48f2ce313ffa8bad590eb6f1bc95d3646db20ffbf8df173251e11cd75",
+            "archiveSha256": "8ff0ea5cc34285e2af264b28f8322dbb70cf616bb76105ced1e5bb0b6c8e6318"
+          }
+        ],
+        "issues": []
+      },
+      "status": "eligible_inputs"
+    },
+    "2026-12-02": {
+      "session": "2026-12-02",
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "decision": {
+        "schemaVersion": 1,
+        "decisionPath": "reports/research-decisions/2026-12-02/87242dc5e1634cf5a272bcd5d3dbf32b",
+        "archiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+        "archiveVerifiedAt": "2026-12-02T00:52:10.058714+00:00",
+        "recordManifestSha256": "79966d802e73efc1c982707583e2840ab70dea1613e681773df8d4992c183e0c",
+        "status": "eligible_inputs",
+        "entryDay": "2026-12-02",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "failure": null,
+        "studyOrigin": {
+          "date": "2026-11-28",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+        },
+        "forecastProduced": false,
+        "reproducedAtCutoff": "2026-12-02T00:52:00.832416+00:00",
+        "reproducedFeatures": 10
+      },
+      "opening": {
+        "quotes": {
+          "510300": [
+            {
+              "status": "tradable",
+              "openingPrice": "4.1560",
+              "reference": "4.1590",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-02T09:28:00+08:00",
+              "requestedAt": "2026-12-02T09:28:00.688167+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "4.1560",
+              "reference": "4.1590",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-02T09:26:00+08:00",
+              "requestedAt": "2026-12-02T09:26:00.685319+08:00"
+            }
+          ],
+          "511010": [
+            {
+              "status": "tradable",
+              "openingPrice": "141.5790",
+              "reference": "141.5790",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-02T09:28:00+08:00",
+              "requestedAt": "2026-12-02T09:28:00.688680+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "141.5790",
+              "reference": "141.5790",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-02T09:26:00+08:00",
+              "requestedAt": "2026-12-02T09:26:00.685562+08:00"
+            }
+          ]
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-12-02T01:28:00.886775+00:00",
+            "receipt": "reports/research-opening/2026-12-02/070f131499da48548a80b93c64c837c4/receipt.json",
+            "receiptSha256": "ae7babc5e2fe7ef04afd54b000e6bf0a5d5bcfebc5de4778e63284419cd5c0ee",
+            "archiveSha256": "0457eadc91d6d5b54012538d7276c1efe2e647e3e5d6ea575064111fac50eac5"
+          },
+          {
+            "readyAt": "2026-12-02T01:26:00.901542+00:00",
+            "receipt": "reports/research-opening/2026-12-02/31388322be9a4178b95d680d28ce2db6/receipt.json",
+            "receiptSha256": "b1dbb2bc552ff4260d8a8136cc1d08823b7669633a21f5d02ba12db750d316cc",
+            "archiveSha256": "4e0794bd26e366999200b60fcbf1b8b1f9cad175aba0903742e2750e17b8f606"
+          }
+        ],
+        "issues": []
+      },
+      "status": "eligible_inputs"
+    },
+    "2026-12-03": {
+      "session": "2026-12-03",
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "decision": {
+        "schemaVersion": 1,
+        "decisionPath": "reports/research-decisions/2026-12-03/b5c244770fce417b8e655565bbf89fe1",
+        "archiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+        "archiveVerifiedAt": "2026-12-03T00:52:11.676383+00:00",
+        "recordManifestSha256": "d423be1b1d267d60879af95237f12be3bbaab4183af1afc9e6481913ab91a7c9",
+        "status": "eligible_inputs",
+        "entryDay": "2026-12-03",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "failure": null,
+        "studyOrigin": {
+          "date": "2026-11-28",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+        },
+        "forecastProduced": false,
+        "reproducedAtCutoff": "2026-12-03T00:52:00.828647+00:00",
+        "reproducedFeatures": 10
+      },
+      "opening": {
+        "quotes": {
+          "510300": [
+            {
+              "status": "tradable",
+              "openingPrice": "4.1370",
+              "reference": "4.1510",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-03T09:26:00+08:00",
+              "requestedAt": "2026-12-03T09:26:00.696921+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "4.1370",
+              "reference": "4.1510",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-03T09:28:00+08:00",
+              "requestedAt": "2026-12-03T09:28:00.698002+08:00"
+            }
+          ],
+          "511010": [
+            {
+              "status": "tradable",
+              "openingPrice": "141.5870",
+              "reference": "141.6020",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-03T09:26:00+08:00",
+              "requestedAt": "2026-12-03T09:26:00.696687+08:00"
+            },
+            {
+              "status": "tradable",
+              "openingPrice": "141.5870",
+              "reference": "141.6020",
+              "phase": "T111    ",
+              "exchangeAt": "2026-12-03T09:28:00+08:00",
+              "requestedAt": "2026-12-03T09:28:00.697831+08:00"
+            }
+          ]
+        },
+        "receipts": [
+          {
+            "readyAt": "2026-12-03T01:26:00.973772+00:00",
+            "receipt": "reports/research-opening/2026-12-03/2421eb161ee54a4e8eed116cbf53945e/receipt.json",
+            "receiptSha256": "1aface878f668d44b1a84f3068550af6007ea7193c286c79517004fab5369fd2",
+            "archiveSha256": "ad8c5cdeeba9f9995fdbb6812257a5c8dc520f47af93dab94085ff0abcf06ee1"
+          },
+          {
+            "readyAt": "2026-12-03T01:28:00.926021+00:00",
+            "receipt": "reports/research-opening/2026-12-03/8459207cd2b04d3e92c3b8f73b6cb323/receipt.json",
+            "receiptSha256": "4c0fed1d8dc77c6d9aaf7060c587a3e002da8633b2550826e3e52fea5b041485",
+            "archiveSha256": "39cad967103b0cbbdbb420bc0bf6887e6bec4a19e55195e150674f9137cf7811"
+          }
+        ],
+        "issues": []
+      },
+      "status": "eligible_inputs"
+    }
+  },
+  "monthly": {
+    "receipt": {
+      "month": "2026-11",
+      "path": "reports/research-monthly-coverage/2026-11/d81f959350a84a2cb2b8eba54572ed8e",
+      "archiveSha256": "6afe068020c69715dcd58face207c4993e80c67d03d83ff470182bfb357e885c",
+      "manifestSha256": "c7dd9d40156844fc73ca7ab4c89b4c9361efd4618c2d44c79e7c065ae476c77d",
+      "archiveVerifiedAt": "2026-12-01T13:05:02.618744+00:00"
+    },
+    "report": {
+      "schemaVersion": 1,
+      "month": "2026-11",
+      "asOf": "2026-12-01T21:05:00.831956+08:00",
+      "state": "ready_to_archive",
+      "calendarUnknownYear": null,
+      "sealAfter": "2026-12-01T08:55:00+08:00",
+      "expected": 2,
+      "archived": 2,
+      "qualified": 2,
+      "noScheduledArchive": 0,
+      "qualificationGaps": [],
+      "sources": {
+        "policy": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "510300": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "511010": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "turnover": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "margin": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        }
+      },
+      "days": [
+        {
+          "day": "2026-11-27",
+          "cutoffAt": "2026-11-30T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261127T090329Z-f6cbc152",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T09:03:33.003911+00:00",
+              "qualified": false,
+              "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+              "resultSha256": "1bc1a6c48e7fa0fba711595b289a8b2d2d84d9c5cf43aac8e68a7e17bc9a8e06",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T090437Z-549300f6",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T09:04:40.809820+00:00",
+              "qualified": false,
+              "archiveSha256": "753df205e22f425adf24b9ee58986432121500b46e8da72b14e6a69bfbff7afe",
+              "resultSha256": "af4e9c59c673fb51896e114e04e429e35e6ce8f037daac9bf3ea2b860655007e",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T092054Z-465a8da5",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T09:20:59.334219+00:00",
+              "qualified": false,
+              "archiveSha256": "edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495",
+              "resultSha256": "17330d616013a12b430a372d0eee17adb3aa7c6c45eb3a6530971e66e128269a",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T101550Z-256804c5",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T10:15:57.390969+00:00",
+              "qualified": false,
+              "archiveSha256": "017e0acc24e5fd79e9a99656f8c8d5c7625cac9aa9bfab2ae9982a033f915455",
+              "resultSha256": "e833f77a07264672b124bfb510250121b8c8adbf4cfb29a667cc4ef2c04ed14e",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T104227Z-9666b266",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T10:42:31.751817+00:00",
+              "qualified": false,
+              "archiveSha256": "23675205778886ec1f1634e3fcfe6c853e989bb85dd7287b2e84b51efe6ed50d",
+              "resultSha256": "0ddaf3e04cfcdd64a202af6c71aaf434ff01a3ec22d685105438a5e4ca4a425b",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T110404Z-2db2bafa",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:04:07.990746+00:00",
+              "qualified": false,
+              "archiveSha256": "ddeb5c617ef5e7307030c19b77f66afd51dc300d2b435e66b75c5e476d6a9db5",
+              "resultSha256": "9c9eeae28a5ce5c758efeff7337862149efc1eeb7871787e42331529f240bdf6",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T112424Z-6c1c8aab",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:24:29.341397+00:00",
+              "qualified": false,
+              "archiveSha256": "0ae51d184a37aa56a590bbfa759e33d3b46d185f81ca30e3f121c21964045a84",
+              "resultSha256": "b9da098bf5e54433348059f2bf59222223838b01d0d269f6cec54ac832ddf104",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T114000Z-18f4f01f",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:40:04.205928+00:00",
+              "qualified": false,
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "resultSha256": "6c44ee559cf26e7b10599b0e72c5f33d5811a26cf587ad2560f1087148995c69",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T115450Z-c4c154d1",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:54:54.077784+00:00",
+              "qualified": false,
+              "archiveSha256": "f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746",
+              "resultSha256": "8370310f0290257ba5154bb88592b5a403fdb84e3437cfcb324c4ef19e0e2e32",
+              "failedSources": []
+            },
+            {
+              "id": "20261128T002500Z-0c6cf3d5",
+              "phase": "complete",
+              "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+              "qualified": true,
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "resultSha256": "c71112f6652049efb0bf0b9fb51dc730f3ae491b3157cae7a1244df3fcbec4ae",
+              "failedSources": []
+            },
+            {
+              "id": "20261128T114000Z-1d4a771b",
+              "phase": "complete",
+              "archivedAt": "2026-11-28T11:40:06.686039+00:00",
+              "qualified": true,
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "resultSha256": "d593cb08ade0f46058e598851694ff56a2b55246c13d50c85fcd9926a7c8e8e9",
+              "failedSources": []
+            },
+            {
+              "id": "20261129T002500Z-d3a47cdc",
+              "phase": "complete",
+              "archivedAt": "2026-11-29T00:25:04.900981+00:00",
+              "qualified": true,
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "resultSha256": "74eac186a25f11926257832e95435ba93bf75ceb5c3bb2fc25ef7f011d7cbfcf",
+              "failedSources": []
+            },
+            {
+              "id": "20261129T114000Z-d3053850",
+              "phase": "complete",
+              "archivedAt": "2026-11-29T11:40:04.926279+00:00",
+              "qualified": true,
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "resultSha256": "c1e70230fc9b83a9b2f7d0124e526ff0d207d9e3f28336c960664d30b95478fe",
+              "failedSources": []
+            },
+            {
+              "id": "20261130T002500Z-05c12c1d",
+              "phase": "complete",
+              "archivedAt": "2026-11-30T00:25:05.304559+00:00",
+              "qualified": true,
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "resultSha256": "58036a6a1a8b5e069af8af69c84e93b632c5602bd6d9a95bdd25f8bdc5491eee",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [
+            {
+              "id": "20261127T140500Z-8f740eb6",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T14:05:04.775344+00:00",
+              "qualified": false,
+              "archiveSha256": "b137196606639612ec674efcd3dde9853412af3b7319f7659fcfe174c1f68292",
+              "resultSha256": "f41b7bd9da651750970683b303a679989c8d22b7c326e0ceb6bb0bff3bd06334",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T142348Z-eb3c721f",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T14:23:51.063656+00:00",
+              "qualified": false,
+              "archiveSha256": "ad2e807dd76ea96dc62364198051b0d970537db0f3926c144ef3219953c1e02d",
+              "resultSha256": "cce7e2224066a7d4575cbd88bddc57877f33e7372edca9417726d0092f5a8292",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T185612Z-23c82eeb",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T18:56:15.760359+00:00",
+              "qualified": false,
+              "archiveSha256": "d10bc860babb7b106c346d2bdf3647499c4fcf152fce942a232d935597576d55",
+              "resultSha256": "30d81211dcd00683e610a51d0fc82788661e7f162681cf7967ca0fde94878f0d",
+              "failedSources": []
+            }
+          ],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-11-27T09:03:33.003911+00:00",
+              "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-11-28T00:25:04.935958+00:00",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-11-28T00:25:04.935958+00:00",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-11-27T09:03:33.003911+00:00",
+              "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-11-28T00:25:04.935958+00:00",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-11-30",
+          "cutoffAt": "2026-12-01T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261130T114000Z-0f90cff3",
+              "phase": "partial",
+              "archivedAt": "2026-11-30T11:40:03.367502+00:00",
+              "qualified": false,
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "resultSha256": "7f5c7c2273a8a0af1c5b144c63c70261cc0921b9f30bb09eef4ceecc4c980302",
+              "failedSources": []
+            },
+            {
+              "id": "20261201T002500Z-f1f8da7a",
+              "phase": "complete",
+              "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+              "qualified": true,
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-11-30T11:40:03.367502+00:00",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T00:25:05.048853+00:00",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T00:25:05.048853+00:00",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-11-30T11:40:03.367502+00:00",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T00:25:05.048853+00:00",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "issues": {}
+            }
+          }
+        }
+      ]
+    },
+    "exactReplay": true
+  },
+  "observation": {
+    "counts": {
+      "expected": 5,
+      "archived": 5,
+      "qualified": 4,
+      "missing": 0
+    },
+    "labelCounts": {
+      "due": 0,
+      "ready": 0,
+      "gaps": 0,
+      "holding": 4,
+      "unknownCalendar": 0
+    },
+    "labelQueue": {
+      "nextMaturity": {
+        "entryDay": "2026-11-30",
+        "notBefore": "2026-12-04T16:00:00+08:00",
+        "sessions": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "status": "holding_period_incomplete"
+      },
+      "oldestPending": null
+    },
+    "decisionCounts": {
+      "expected": 4,
+      "sealedOnTime": 4,
+      "eligibleInputDays": 4,
+      "gaps": 0
+    },
+    "forecastCounts": {
+      "due": 0,
+      "sealedDays": 0,
+      "gaps": 0,
+      "sealedPairs": {
+        "policy": 0,
+        "etf": 0,
+        "margin": 0,
+        "combined": 0
+      },
+      "unknownCalendar": 0
+    }
+  },
+  "sessions": [
+    {
+      "day": "2026-12-03",
+      "status": "partial",
+      "latest": {
+        "id": "20261203T114000Z-fdee18d1",
+        "phase": "partial",
+        "scheduled": true,
+        "startedAt": "2026-12-03T11:40:00.770975+00:00",
+        "finishedAt": "2026-12-03T11:40:09.436993+00:00",
+        "archivedAt": "2026-12-03T11:40:09.755650+00:00",
+        "qualified": false,
+        "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+        "resultSha256": "cdadd23fc49dcddbb5e6fcf348f4d6bb539caaec52a0724f4b6dd54eaba88260",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-03T11:40:09.755650+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "unknown",
+              "issues": {
+                "shares_20261203": "Cleared units absent or incomplete",
+                "nav_510300": "Manager NAV series is unavailable or invalid",
+                "nav_2026-12-02": "Same-valuation-date manager NAV is absent or unverified",
+                "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+              },
+              "estimatedNetSubscriptionCny": null,
+              "featureReadyAt": null
+            },
+            "511010": {
+              "status": "unknown",
+              "issues": {
+                "shares_20261203": "Cleared units absent or incomplete",
+                "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+              },
+              "estimatedNetSubscriptionCny": null,
+              "featureReadyAt": null
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "729269000000.00",
+              "readyAt": "2026-12-03T11:40:08.942486+00:00"
+            },
+            "margin": {
+              "status": "unknown",
+              "balanceIdentity": null,
+              "readyAt": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-03T19:40:00+08:00",
+            "recordedTriggerAt": "2026-12-03T19:40:00.573146+08:00"
+          },
+          "missingSources": [
+            "510300",
+            "511010",
+            "margin"
+          ]
+        }
+      }
+    },
+    {
+      "day": "2026-12-02",
+      "status": "qualified",
+      "latest": {
+        "id": "20261203T002500Z-fca95fde",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-03T00:25:00.769656+00:00",
+        "finishedAt": "2026-12-03T00:25:04.442644+00:00",
+        "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+        "qualified": true,
+        "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+        "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-03T00:25:04.823721+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-1988408520.000000",
+              "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-4247430.00000",
+              "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "836453000000.00",
+              "readyAt": "2026-12-03T00:25:03.746663+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1149830314310",
+                "residualCny": "413026187"
+              },
+              "readyAt": "2026-12-03T00:25:03.746663+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-03T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-03T08:25:00.573215+08:00"
+          },
+          "missingSources": []
+        }
+      }
+    },
+    {
+      "day": "2026-12-01",
+      "status": "qualified",
+      "latest": {
+        "id": "20261202T002500Z-4bb083ad",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-02T00:25:00.774135+00:00",
+        "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+        "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+        "qualified": true,
+        "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+        "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-02T00:25:05.895790+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "1826676720.000000",
+              "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "318539250.00000",
+              "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "888083000000.00",
+              "readyAt": "2026-12-02T00:25:04.787801+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1142769086521",
+                "residualCny": "567123418"
+              },
+              "readyAt": "2026-12-02T00:25:04.787801+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-02T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-02T08:25:00.573226+08:00"
+          },
+          "missingSources": []
+        }
+      }
+    },
+    {
+      "day": "2026-11-30",
+      "status": "qualified",
+      "latest": {
+        "id": "20261201T002500Z-f1f8da7a",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-01T00:25:00.762825+00:00",
+        "finishedAt": "2026-12-01T00:25:04.616233+00:00",
+        "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+        "qualified": true,
+        "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+        "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-01T00:25:05.048853+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-8273750400.000000",
+              "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-2829540.00000",
+              "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "1095533000000.00",
+              "readyAt": "2026-12-01T00:25:03.931171+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1135798371242",
+                "residualCny": "-23"
+              },
+              "readyAt": "2026-12-01T00:25:03.931171+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-01T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-01T08:25:00.573293+08:00"
+          },
+          "missingSources": []
+        }
+      }
+    },
+    {
+      "day": "2026-11-27",
+      "status": "qualified",
+      "latest": {
+        "id": "20261130T002500Z-05c12c1d",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-11-30T00:25:00.759324+00:00",
+        "finishedAt": "2026-11-30T00:25:04.982760+00:00",
+        "archivedAt": "2026-11-30T00:25:05.304559+00:00",
+        "qualified": true,
+        "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+        "resultSha256": "58036a6a1a8b5e069af8af69c84e93b632c5602bd6d9a95bdd25f8bdc5491eee",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-11-30T00:25:05.304559+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "6352369650.000000",
+              "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-25441020.00000",
+              "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "930379000000.00",
+              "readyAt": "2026-11-30T00:25:04.308941+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1106187770001",
+                "residualCny": "26"
+              },
+              "readyAt": "2026-11-30T00:25:04.308941+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-11-30T08:25:00+08:00",
+            "recordedTriggerAt": "2026-11-30T08:25:00.573088+08:00"
+          },
+          "missingSources": []
+        }
+      }
+    }
+  ],
+  "policy": {
+    "asOf": "2026-12-03T14:20:00.673760+00:00",
+    "observedRevisions": 11,
+    "reviewedRevisions": 11,
+    "reviewSummary": {
+      "schemaVersion": 1,
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "reviewedRevisions": 11,
+      "independentEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "independentEvents": [
+        {
+          "eventId": "state-council-2026-11-27-stabilization",
+          "themeId": "capital-market-stabilization",
+          "stage": "deployment",
+          "revision": 1,
+          "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+          "sources": [
+            {
+              "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+              "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+              "role": "government_reprint",
+              "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
+              "capturedAt": "2026-11-27T09:20:55.448229+00:00",
+              "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/inputs/20261127T092054Z-2aa2539c-policy-etf-day/policy_23de8e25a8bddb15adf5.body"
+            },
+            {
+              "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+              "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+              "role": "government_reprint",
+              "title": "国务院常务会议：促进资本市场平稳健康发展",
+              "capturedAt": "2026-11-27T09:20:55.486213+00:00",
+              "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/inputs/20261127T092054Z-2aa2539c-policy-etf-day/policy_4869f30d88225000de28.body"
+            }
+          ]
+        }
+      ],
+      "followups": [
+        {
+          "parentEventId": "state-council-2026-11-27-stabilization",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+          "publishedAt": "2026-11-27T19:10:03+08:00",
+          "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+          "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+          "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/inputs/20261127T115450Z-562e98af-policy-etf-day/policy_054d847ad3b60d82979c.body"
+        }
+      ],
+      "lastReviewAt": "2026-11-27T12:25:15.443387+00:00"
+    }
+  },
+  "continuity": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-03T22:20:00.673760+08:00",
+    "targetSessions": 20,
+    "trackedSessions": 5,
+    "completedWindows": 4,
+    "collecting": true,
+    "calendarUnknownYear": null,
+    "daysWithScheduledArchive": 5,
+    "daysWithVerifiedTimer": 5,
+    "qualifiedOnTime": 4,
+    "missedCutoffRuns": [],
+    "notOnTimeBySource": {
+      "policy": 0,
+      "510300": 0,
+      "511010": 0,
+      "turnover": 0,
+      "margin": 0
+    }
+  },
+  "forward": {
+    "2026-12-01": {
+      "publishedAt": "2026-12-01T09:10:13.130276+00:00",
+      "checkpointSha256": "4590f0bf0f39b881588ea471ef428d0630de90e5bef3088b7750e8ccbd81d3fd",
+      "previousPointerSha256": "58c30f5b46ab0b53154424030a1b052ff03e58a8dd38bdc931c5bbd4bb8da65b",
+      "publication": {
+        "status": "timer_published_new_sessions",
+        "bundle": "20261201T171001-a545325d",
+        "target": "2026-12-01",
+        "old_through": "2026-11-30",
+        "sessions_appended": [
+          "2026-12-01"
+        ],
+        "accounts": 18,
+        "prior_checkpoint": "def0b6c5ef58d215e8e79e4a515e7139b00c4ab65be35dbbf19fa9f323255bfa",
+        "checkpoint": "4590f0bf0f39b881588ea471ef428d0630de90e5bef3088b7750e8ccbd81d3fd",
+        "offline": false,
+        "prices": "20261201T171001-a545325d-prices",
+        "official": "20261201T171001-a545325d-official",
+        "prior_daily_rows": 324,
+        "new_daily_rows": 342,
+        "added_model_trades": 3,
+        "operation": "20261201T091000Z-b221e3de",
+        "mode": "scheduled",
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "91fb16fbebcf49ee9c5459508c4ab5fa",
+          "trigger_unix_usec": 1795842360715399,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "91fb16fbebcf49ee9c5459508c4ab5fa",
+            "last_trigger_usec": 1796116200573309,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-01T09:10:00.664147+00:00"
+        }
+      },
+      "failures": [
+        {
+          "operation": "reports/operations/20261201T081000Z-2cf57b2a",
+          "bundle": "reports/daily/20261201T161001-baf931b6",
+          "finishedAt": "2026-12-01T08:10:04.412164+00:00",
+          "accountThrough": "2026-11-30",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261201T081000Z-2cf57b2a/manifest.json": "be5c2f6c30ca7129e99006b70991bc458502fa5df987485d2f96e788cd9675b8",
+            "data/snapshots/20261201T161001-baf931b6-prices/manifest.json": "1882be8ec4cdacbae83effc9d4ec1fc8abde171c39c4cc87a28e7c8c795b145d",
+            "data/snapshots/20261201T161001-baf931b6-official/manifest.json": "60239cf76ddfe9cab326c636df4d087a53ac5038a2a575f40ba9fc4a1d468f5e"
+          }
+        },
+        {
+          "operation": "reports/operations/20261201T081204Z-dfc0f91b",
+          "bundle": "reports/daily/20261201T161205-ed316f15",
+          "finishedAt": "2026-12-01T08:12:08.257689+00:00",
+          "accountThrough": "2026-11-30",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261201T081204Z-dfc0f91b/manifest.json": "ab9727b728890aebea53cea7520c7cbea1ea2822b5d8c41a2d613a0bfd512af0",
+            "data/snapshots/20261201T161205-ed316f15-prices/manifest.json": "82acf33d427e1e9104e67ed4a01388a0d3cd8312a74d7bb26a1adb1ebe8232f2",
+            "data/snapshots/20261201T161205-ed316f15-official/manifest.json": "0a7929ff392e5016ba79578e9d309a903f3ba1ddf76b994708e877870a9b0504"
+          }
+        },
+        {
+          "operation": "reports/operations/20261201T081408Z-ca9295c3",
+          "bundle": "reports/daily/20261201T161409-98285ad9",
+          "finishedAt": "2026-12-01T08:14:12.104212+00:00",
+          "accountThrough": "2026-11-30",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261201T081408Z-ca9295c3/manifest.json": "404b8feb403381497461c92bc90f08351d834b9d25ca9c4f495066d1cf4b0a11",
+            "data/snapshots/20261201T161409-98285ad9-prices/manifest.json": "e9b5e0986fee1393e48f426e7079217975ba2b2be14f5a4f7666d6634da9648f",
+            "data/snapshots/20261201T161409-98285ad9-official/manifest.json": "bdccfd4e0ff8af17679e3d945016304bac011d0d9f41ef62ef66d3b79c7b5621"
+          }
+        },
+        {
+          "operation": "reports/operations/20261201T084000Z-cc339a2f",
+          "bundle": "reports/daily/20261201T164001-28ad4439",
+          "finishedAt": "2026-12-01T08:40:04.303841+00:00",
+          "accountThrough": "2026-11-30",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261201T084000Z-cc339a2f/manifest.json": "ded86cf1e51e77a4e2931cee8416b3749f530f065b96b86d63f155aa9360a276",
+            "data/snapshots/20261201T164001-28ad4439-prices/manifest.json": "0566723ddb075e7ec8c7c9e3d38e3a45c78f9e59e50c88b79c5405166334b29b",
+            "data/snapshots/20261201T164001-28ad4439-official/manifest.json": "61fbbac3e53b1cb58b02aa02396e907f0a63330b321b26f64a8c650aff6d7e49"
+          }
+        },
+        {
+          "operation": "reports/operations/20261201T084204Z-dd674faa",
+          "bundle": "reports/daily/20261201T164205-187dbfc5",
+          "finishedAt": "2026-12-01T08:42:08.101646+00:00",
+          "accountThrough": "2026-11-30",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261201T084204Z-dd674faa/manifest.json": "0c7eb7b445e5b483271ee1f757c4999e6b8639298fae6ae2ad708702ed1b05a1",
+            "data/snapshots/20261201T164205-187dbfc5-prices/manifest.json": "381d2912c74cef4904bbef456807574eb0989a6e5485c866a80c2b07e0fd335f",
+            "data/snapshots/20261201T164205-187dbfc5-official/manifest.json": "d1466ca4347f9fc278ff3a43eee97acfbfba16201c32df8d1f6c9f5e7c146d59"
+          }
+        },
+        {
+          "operation": "reports/operations/20261201T084408Z-9ab81237",
+          "bundle": "reports/daily/20261201T164408-9b201867",
+          "finishedAt": "2026-12-01T08:44:12.004842+00:00",
+          "accountThrough": "2026-11-30",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261201T084408Z-9ab81237/manifest.json": "cab16aab65695768a3278d9198ff0bf65f733eaca480e228d9afe491269d0313",
+            "data/snapshots/20261201T164408-9b201867-prices/manifest.json": "5b5c58f896f673758d04f4074d3c1bf4f72daea0611a3dde4bb5fd18f6095474",
+            "data/snapshots/20261201T164408-9b201867-official/manifest.json": "355cc8ca2edc111260f937054c51c88b8ca9a4ee132da16a46de032a7391f44c"
+          }
+        }
+      ],
+      "availableBefore": "2026-11-30",
+      "availableAt": "2026-12-01",
+      "cumulativeReturnIntervals": 18,
+      "baseAccount": {
+        "initialCny": "100000",
+        "endingCny": "100518.180",
+        "netPnlCny": "518.180",
+        "netReturn": 0.0051818,
+        "netAnnualized": null,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "maxCloseDrawdown": 0.022513512990987618,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 3,
+        "commissionsCny": "32.42",
+        "taxCny": "0",
+        "slippageCny": "57.300",
+        "totalCostCny": "89.720",
+        "strategy": "monthly_50_50",
+        "scenario": "base",
+        "netReturnVsBond": 0.0045758000000000005,
+        "netReturnVsCash": 0.0051818
+      },
+      "failureCount": 6
+    },
+    "2026-12-02": {
+      "publishedAt": "2026-12-02T09:10:13.780811+00:00",
+      "checkpointSha256": "535107be954bd6218171ebd9dc36835c6029c0cbb16e7369de14058ebd784e83",
+      "previousPointerSha256": "7b85cf406de589d810563fa1d025c9375de8b26e06ea8e1f4c2efe4f49373010",
+      "publication": {
+        "status": "timer_published_new_sessions",
+        "bundle": "20261202T171001-f55b608f",
+        "target": "2026-12-02",
+        "old_through": "2026-12-01",
+        "sessions_appended": [
+          "2026-12-02"
+        ],
+        "accounts": 18,
+        "prior_checkpoint": "4590f0bf0f39b881588ea471ef428d0630de90e5bef3088b7750e8ccbd81d3fd",
+        "checkpoint": "535107be954bd6218171ebd9dc36835c6029c0cbb16e7369de14058ebd784e83",
+        "offline": false,
+        "prices": "20261202T171001-f55b608f-prices",
+        "official": "20261202T171001-f55b608f-official",
+        "prior_daily_rows": 342,
+        "new_daily_rows": 360,
+        "added_model_trades": 0,
+        "operation": "20261202T091000Z-28803f79",
+        "mode": "scheduled",
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "452d86c9521b4f1783a78038efd296b1",
+          "trigger_unix_usec": 1795842360715399,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "452d86c9521b4f1783a78038efd296b1",
+            "last_trigger_usec": 1796202600573406,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-02T09:10:00.663302+00:00"
+        }
+      },
+      "failures": [
+        {
+          "operation": "reports/operations/20261202T081000Z-fae3137e",
+          "bundle": "reports/daily/20261202T161001-6764534e",
+          "finishedAt": "2026-12-02T08:10:04.462885+00:00",
+          "accountThrough": "2026-12-01",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261202T081000Z-fae3137e/manifest.json": "4737f64d836e00489fcaacb4078be4c4316196ab2a2a555558df37229d4f2de4",
+            "data/snapshots/20261202T161001-6764534e-prices/manifest.json": "c32e68ce4f3a85fe25b9bc80f696f0a5f30059ce80c43e6523151a9c9a5626e0",
+            "data/snapshots/20261202T161001-6764534e-official/manifest.json": "87ebba1df01f0320870081fe0d52e604ca85aa26bf6cacc43e6dbe8dfaa0c525"
+          }
+        },
+        {
+          "operation": "reports/operations/20261202T081204Z-4495ee1b",
+          "bundle": "reports/daily/20261202T161205-afe40abd",
+          "finishedAt": "2026-12-02T08:12:08.395459+00:00",
+          "accountThrough": "2026-12-01",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261202T081204Z-4495ee1b/manifest.json": "803e6e05a7791f1d66467b7597887795211441810eb85a08208c9e1667db7e93",
+            "data/snapshots/20261202T161205-afe40abd-prices/manifest.json": "435ce89b4da7df748fd4c346a693dda53962a0725db561ea8f4fff8cf9339b41",
+            "data/snapshots/20261202T161205-afe40abd-official/manifest.json": "fc30b570eaac50a900b9fbaca27e2de1fad6366b5806d7bca729e97addf8a142"
+          }
+        },
+        {
+          "operation": "reports/operations/20261202T081408Z-c66ea785",
+          "bundle": "reports/daily/20261202T161409-3a12f90f",
+          "finishedAt": "2026-12-02T08:14:12.307872+00:00",
+          "accountThrough": "2026-12-01",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261202T081408Z-c66ea785/manifest.json": "f4a245e00607ccc116a89a2b64fa234168e682515aae3fd58a0ab0e8053038c0",
+            "data/snapshots/20261202T161409-3a12f90f-prices/manifest.json": "d42d53cd6b86f896cd212d8ce595e71a5b7b4e78af1803c57aad5728fc04f7a7",
+            "data/snapshots/20261202T161409-3a12f90f-official/manifest.json": "62db2eb1275ce5c1db78d756d868ade0fba3a0ed6a3c0cde4b0f89ebe4b47c33"
+          }
+        },
+        {
+          "operation": "reports/operations/20261202T084000Z-f0ede407",
+          "bundle": "reports/daily/20261202T164001-281e90a5",
+          "finishedAt": "2026-12-02T08:40:04.301297+00:00",
+          "accountThrough": "2026-12-01",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261202T084000Z-f0ede407/manifest.json": "d203c24282dac5b61e777f76e3c703d38308696a57bb4948158a4fec76d93762",
+            "data/snapshots/20261202T164001-281e90a5-prices/manifest.json": "8276047f854bbe5289126c1ff48dd4c4dce0eb8f9476360616694b2924c5d98d",
+            "data/snapshots/20261202T164001-281e90a5-official/manifest.json": "799682d3d415dfc84a4aa82d534cf066c6cc343fc73d0cbd1ae53aa571ee7fe2"
+          }
+        },
+        {
+          "operation": "reports/operations/20261202T084204Z-85501c6c",
+          "bundle": "reports/daily/20261202T164205-3fcf4039",
+          "finishedAt": "2026-12-02T08:42:09.117366+00:00",
+          "accountThrough": "2026-12-01",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261202T084204Z-85501c6c/manifest.json": "71cbd957cc276490974ab4239711da3ac453be4b28c28c028fe4a0ab2e98396c",
+            "data/snapshots/20261202T164205-3fcf4039-prices/manifest.json": "b1b19f03660013cc2bd78562b154a1f185df490a9a5b2f3cb20fde12551fe6a4",
+            "data/snapshots/20261202T164205-3fcf4039-official/manifest.json": "91102a3f064d43e88b678b8032bfe53b484552952903daa82daebad68e056364"
+          }
+        },
+        {
+          "operation": "reports/operations/20261202T084409Z-adc3c0e0",
+          "bundle": "reports/daily/20261202T164409-e8136bdd",
+          "finishedAt": "2026-12-02T08:44:12.961499+00:00",
+          "accountThrough": "2026-12-01",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261202T084409Z-adc3c0e0/manifest.json": "54338265b3ae3c994dc66d63e5a5ba0fef539246595226b6e1204473a2d6a013",
+            "data/snapshots/20261202T164409-e8136bdd-prices/manifest.json": "73b19e3cd3576ffabfca48495c8dd680c4c22ff29f9a805024b889fbc664d55c",
+            "data/snapshots/20261202T164409-e8136bdd-official/manifest.json": "2bf56470d0f871cbbb9e4aab3bf962e98758ca29851eca566bd6ad1df5069ad8"
+          }
+        }
+      ],
+      "availableBefore": "2026-12-01",
+      "availableAt": "2026-12-02",
+      "cumulativeReturnIntervals": 19,
+      "baseAccount": {
+        "initialCny": "100000",
+        "endingCny": "100429.080",
+        "netPnlCny": "429.080",
+        "netReturn": 0.0042908,
+        "netAnnualized": null,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "maxCloseDrawdown": 0.022513512990987618,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 3,
+        "commissionsCny": "32.42",
+        "taxCny": "0",
+        "slippageCny": "57.300",
+        "totalCostCny": "89.720",
+        "strategy": "monthly_50_50",
+        "scenario": "base",
+        "netReturnVsBond": 0.0035238,
+        "netReturnVsCash": 0.0042908
+      },
+      "failureCount": 6
+    },
+    "2026-12-03": {
+      "publishedAt": "2026-12-03T09:10:13.540973+00:00",
+      "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+      "previousPointerSha256": "13b0b7a87b52730e4c482141cc4c02eb17adc56fc763c69b2283c65077e2c16c",
+      "publication": {
+        "status": "timer_published_new_sessions",
+        "bundle": "20261203T171001-f9b9e152",
+        "target": "2026-12-03",
+        "old_through": "2026-12-02",
+        "sessions_appended": [
+          "2026-12-03"
+        ],
+        "accounts": 18,
+        "prior_checkpoint": "535107be954bd6218171ebd9dc36835c6029c0cbb16e7369de14058ebd784e83",
+        "checkpoint": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+        "offline": false,
+        "prices": "20261203T171001-f9b9e152-prices",
+        "official": "20261203T171001-f9b9e152-official",
+        "prior_daily_rows": 360,
+        "new_daily_rows": 378,
+        "added_model_trades": 0,
+        "operation": "20261203T091000Z-241c4049",
+        "mode": "scheduled",
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "222972a1998f46fb9e54b2c074bd70bd",
+          "trigger_unix_usec": 1796251767715877,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "222972a1998f46fb9e54b2c074bd70bd",
+            "last_trigger_usec": 1796289000573274,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-03T09:10:00.666000+00:00"
+        }
+      },
+      "failures": [
+        {
+          "operation": "reports/operations/20261203T081000Z-86bed08f",
+          "bundle": "reports/daily/20261203T161001-ca69c6a6",
+          "finishedAt": "2026-12-03T08:10:04.511308+00:00",
+          "accountThrough": "2026-12-02",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261203T081000Z-86bed08f/manifest.json": "bc08cf5ff69d02f63086836a4c8c275c30012539489425e4a0c15a6efc1175c0",
+            "data/snapshots/20261203T161001-ca69c6a6-prices/manifest.json": "0742a5a00e3a27ac421c2c569285c9d220ece71929168312577bfc7307a86822",
+            "data/snapshots/20261203T161001-ca69c6a6-official/manifest.json": "d294d8d5f7d6d3b5972d7c512213f42e6e57cf4c027c763c26ddfc939c9af869"
+          }
+        },
+        {
+          "operation": "reports/operations/20261203T081204Z-cabb0129",
+          "bundle": "reports/daily/20261203T161205-c8f5ba66",
+          "finishedAt": "2026-12-03T08:12:08.445408+00:00",
+          "accountThrough": "2026-12-02",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261203T081204Z-cabb0129/manifest.json": "24335aa37f8b4dbfa6031baae333f0c3c0ec2d2b257b2f7c1e14480b0d28963a",
+            "data/snapshots/20261203T161205-c8f5ba66-prices/manifest.json": "260e7b52cc9b93464ce69b2e06d0e90bafea80cbebb2989e646f16e3f303c8c2",
+            "data/snapshots/20261203T161205-c8f5ba66-official/manifest.json": "a03c6f00897716b595111423835bb7ae16421a236557911c0de57cfeb80f5da3"
+          }
+        },
+        {
+          "operation": "reports/operations/20261203T081408Z-7ca56d91",
+          "bundle": "reports/daily/20261203T161409-1f97b12f",
+          "finishedAt": "2026-12-03T08:14:12.605550+00:00",
+          "accountThrough": "2026-12-02",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261203T081408Z-7ca56d91/manifest.json": "c7ab71b962cb57301b81a0699c03a021d6623d4456b4efea1063326f9850739a",
+            "data/snapshots/20261203T161409-1f97b12f-prices/manifest.json": "96fb9d1038819d5471edf7908a9d65485dfab3fce6f97b2a98c3ac660a3327a7",
+            "data/snapshots/20261203T161409-1f97b12f-official/manifest.json": "bdbaaa2860d05cd2854f532868420645529cbd99728559d44f980efdd95516e2"
+          }
+        },
+        {
+          "operation": "reports/operations/20261203T084000Z-8df46759",
+          "bundle": "reports/daily/20261203T164001-ec0d7da8",
+          "finishedAt": "2026-12-03T08:40:04.405970+00:00",
+          "accountThrough": "2026-12-02",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261203T084000Z-8df46759/manifest.json": "cdf6128fdb71ac395867ae2d170572751aae9f71d57105b9b694185124392369",
+            "data/snapshots/20261203T164001-ec0d7da8-prices/manifest.json": "d64c25f01ff2004007df6c4c542ec0bbcf3ee2da556e90533b846046bca17d8e",
+            "data/snapshots/20261203T164001-ec0d7da8-official/manifest.json": "a8d53ea539755e26bafe76493be2b75a467adf78565661561b3b20291a1734d6"
+          }
+        },
+        {
+          "operation": "reports/operations/20261203T084204Z-d9eef796",
+          "bundle": "reports/daily/20261203T164205-1dd1bffb",
+          "finishedAt": "2026-12-03T08:42:08.149680+00:00",
+          "accountThrough": "2026-12-02",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261203T084204Z-d9eef796/manifest.json": "a97f83d5854a55a767d26ecc814c204c53161aa589e597d6f11e5ff4ba3f57ef",
+            "data/snapshots/20261203T164205-1dd1bffb-prices/manifest.json": "67691db4b1bc8413f060f91e0e645b18d4291fe82744f43ce09ca04d34eea3a8",
+            "data/snapshots/20261203T164205-1dd1bffb-official/manifest.json": "7941bf6fef88b65b8410b34dd69257cebe466a90cfb74d13cd07377cdaaa2d9b"
+          }
+        },
+        {
+          "operation": "reports/operations/20261203T084408Z-2d7f5bd1",
+          "bundle": "reports/daily/20261203T164408-6639005e",
+          "finishedAt": "2026-12-03T08:44:12.012867+00:00",
+          "accountThrough": "2026-12-02",
+          "error": "New source has missing/extra exchange dates",
+          "manifestSha256": {
+            "reports/operations/20261203T084408Z-2d7f5bd1/manifest.json": "2d565a4baf567346113de0e5dda2e74df218036c7edbb8db427d7c664ae87bed",
+            "data/snapshots/20261203T164408-6639005e-prices/manifest.json": "bd220a09b15fbede27eab66dba02cd24b0c41a910869cd5da5a125591a026358",
+            "data/snapshots/20261203T164408-6639005e-official/manifest.json": "2a6160b316bbb8f09062b449e707b0871acd48bd192e56f809cd3792c3dee004"
+          }
+        }
+      ],
+      "availableBefore": "2026-12-02",
+      "availableAt": "2026-12-03",
+      "cumulativeReturnIntervals": 20,
+      "baseAccount": {
+        "initialCny": "100000",
+        "endingCny": "100169.880",
+        "netPnlCny": "169.880",
+        "netReturn": 0.0016988,
+        "netAnnualized": null,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "maxCloseDrawdown": 0.022513512990987618,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 3,
+        "commissionsCny": "32.42",
+        "taxCny": "0",
+        "slippageCny": "57.300",
+        "totalCostCny": "89.720",
+        "strategy": "monthly_50_50",
+        "scenario": "base",
+        "netReturnVsBond": 0.0008198000000000001,
+        "netReturnVsCash": 0.0016988
+      },
+      "failureCount": 6
+    }
+  },
+  "evaluation": {
+    "receipt": {
+      "path": "reports/research-evaluation/2026-12-03/7f8d16b70bbb4aeab1f4f954de525f35",
+      "archiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da",
+      "manifestSha256": "3de71e03e43ed97c0a04c8a65fdd3d30be188a16f0fc9ae737772ebc6056fa07",
+      "archiveVerifiedAt": "2026-12-03T12:45:01.005617+00:00",
+      "status": "observation_in_progress"
+    },
+    "status": "reproduced",
+    "comparisons": {
+      "policy": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0,
+        "status": "observation_in_progress"
+      },
+      "etf": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0,
+        "status": "observation_in_progress"
+      },
+      "margin": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0,
+        "status": "observation_in_progress"
+      },
+      "combined": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0,
+        "status": "observation_in_progress"
+      }
+    }
+  }
+}

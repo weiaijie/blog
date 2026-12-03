@@ -35,7 +35,7 @@ def copy_bundle(root, destination, folder, manifest_digest):
     return {f'{folder_name}/{name}': digest for name, digest in snapshot.items()}
 
 
-def prepare(root, output, session, observed):
+def prepare(root, output, session, observed, *, historical=False):
     root, output = root.resolve(), output.resolve()
     if output.is_relative_to(root) or root.is_relative_to(output):
         raise ValueError('Stage into a new directory separate from the live project')
@@ -45,22 +45,25 @@ def prepare(root, output, session, observed):
     active = date.fromisoformat(pointer['as_of'])
     if active < session:
         return dict(status='awaiting_publication', session=str(session), activeThrough=str(active))
-    if active != session:
+    if active > session and not historical:
         raise ValueError('The requested session is older than the active checkpoint')
+    is_current = active == session
     selected = admitted_operation(root, session, observed, require_account_binding=True, first=True)
     if selected is None:
         return dict(status='awaiting_publication_receipt', session=str(session), activeThrough=str(active))
     record, operation = selected
     operation_digest = sha(operation / 'manifest.json')
     transition = check_operation(operation, root=root)
+    published_pointer = record['account_after']
     if (transition['status'] != 'timer_published_new_sessions'
-            or pointer != record['account_after'] or str(session) not in transition['sessions_appended']):
-        raise ValueError('Active checkpoint lacks a matching scheduled extension')
-    bundle = inside(root, pointer['bundle'])
+            or (is_current and pointer != published_pointer)
+            or str(session) not in transition['sessions_appended']):
+        raise ValueError('Checkpoint lacks a matching scheduled extension')
+    bundle = inside(root, published_pointer['bundle'])
     snapshots = root / 'data/snapshots'
     ready = read(bundle / 'ready.json')
     source_manifests = ready['input_sha256']
-    folders = {operation: operation_digest, bundle: pointer['bundle_manifest_sha256']}
+    folders = {operation: operation_digest, bundle: published_pointer['bundle_manifest_sha256']}
     for kind in ('prices', 'official'):
         snapshot = snapshots / transition[kind]
         manifest = (snapshot / 'manifest.json').relative_to(root).as_posix()
@@ -73,13 +76,14 @@ def prepare(root, output, session, observed):
         files.update(copy_bundle(root, project, folder, digest))
     if pointer_path.read_bytes() != pointer_bytes:
         raise ValueError('Active checkpoint advanced during staging')
-    target = project / ACTIVE
-    target.parent.mkdir()
-    with target.open('xb') as stream:
-        stream.write(pointer_bytes)
-    files[ACTIVE] = sha(target)
+    if is_current:
+        target = project / ACTIVE
+        target.parent.mkdir()
+        with target.open('xb') as stream:
+            stream.write(pointer_bytes)
+        files[ACTIVE] = sha(target)
     report = dict(status='prepared', session=str(session), previousPointerSha256=ready['previous_pointer_sha256'],
-                  checkpointSha256=pointer['checkpoint_sha256'], publication=transition,
+                  checkpointSha256=published_pointer['checkpoint_sha256'], publication=transition,
                   finishedAtUtc=record['finished_at_utc'], fileSha256=files)
     create(output / 'preparation.json', report)
     return report
@@ -90,8 +94,11 @@ def main():
     parser.add_argument('--source', type=Path, default=ROOT, help='Ubuntu production daily project')
     parser.add_argument('--session', type=date.fromisoformat, required=True)
     parser.add_argument('--output', type=Path, required=True, help='A new staging directory')
+    parser.add_argument('--historical', action='store_true',
+                        help='Allow an older receipt and stage its evidence without an active pointer')
     args = parser.parse_args()
-    result = prepare(args.source, args.output, args.session, datetime.now(timezone.utc))
+    result = prepare(args.source, args.output, args.session, datetime.now(timezone.utc),
+                     historical=args.historical)
     print(json.dumps({key: value for key, value in result.items() if key != 'fileSha256'}, ensure_ascii=False))
 
 

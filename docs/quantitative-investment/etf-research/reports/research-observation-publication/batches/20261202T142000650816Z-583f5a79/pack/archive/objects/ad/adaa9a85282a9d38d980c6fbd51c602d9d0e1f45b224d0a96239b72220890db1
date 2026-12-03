@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "startedAt": "2026-12-02T00:25:00.774135+00:00",
+  "trigger": {
+    "unit": "etf-research-observation.timer",
+    "invocationId": "f1fbc66f92c84457b06a3638fe3242d8",
+    "timerRealtimeUsec": 1795866000573428,
+    "managerTimer": {
+      "lastTriggerUsec": 1796171100573226,
+      "calendar": [
+        "*-*-* 08:25:00 Asia/Shanghai",
+        "*-*-* 08:34:00 Asia/Shanghai",
+        "*-*-* 19:40:00 Asia/Shanghai"
+      ]
+    },
+    "managerTimerCheckedAt": "2026-12-02T00:25:00.754772+00:00",
+    "managerTimerError": null
+  },
+  "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+  "phase": "complete",
+  "errors": {},
+  "coverage": {
+    "schemaVersion": 1,
+    "date": "2026-12-01",
+    "decisionAt": "2026-12-02T00:25:04.950258+00:00",
+    "runKind": "validation",
+    "researchOnly": true,
+    "forwardEligible": false,
+    "policy": {
+      "status": "archived",
+      "candidateCount": 11,
+      "uniqueRevisionKeys": [
+        "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+        "2631ff8dd8e9ab43751c1597783a304524e27b1fe1e92360f225c8ea2745b9aa",
+        "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+        "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+        "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+        "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+        "8dd8a976175c15d0e0512e6486c59928aa7592ea6ca0c1859b0776e5ef8cdf5e",
+        "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+        "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+        "da58f9a8c4ba90d83c7439efee4734cbd31c3d306b30fde1dbe9fd14db3d7baa",
+        "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa"
+      ],
+      "signalEligibleCount": 0,
+      "issues": {}
+    },
+    "etf": {
+      "510300": {
+        "status": "verified_estimate",
+        "issues": {},
+        "estimatedNetSubscriptionCny": "1826676720.000000",
+        "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+      },
+      "511010": {
+        "status": "verified_estimate",
+        "issues": {},
+        "estimatedNetSubscriptionCny": "318539250.00000",
+        "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+      }
+    },
+    "market": {
+      "status": "full_capture",
+      "turnoverCny": "888083000000.00",
+      "margin": {
+        "financingBalanceCny": 1143336209939,
+        "financingBuyCny": 98088970126,
+        "financingRepaymentCny": 91118254824,
+        "balanceIdentity": {
+          "status": "mismatch",
+          "expectedBalanceCny": "1142769086521",
+          "residualCny": "567123418"
+        },
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 81350625769,
+        "financingBuyShare": "0.09160250310950665647242431169"
+      },
+      "featureReadyAt": "2026-12-02T00:25:04.787801+00:00",
+      "issues": {}
+    },
+    "evidence": {
+      "policyEtf": {
+        "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002500Z-1716a52a-policy-etf-day",
+        "manifestSha256": "f07186d5f00145f862836cae9b510c54062a296fc9ffde318abe66697fc7f3d0"
+      },
+      "sse": {
+        "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/inputs/20261202T002503Z-23aff6b0-sse-research-day",
+        "manifestSha256": "71f25ff191cf4dbb9ed3bc7a1a7b3b9bbaada04ce146cd29bcff15069cf545ec"
+      }
+    }
+  }
+}

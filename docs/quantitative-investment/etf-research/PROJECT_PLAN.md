@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[暂停期间的独立证据和 18 户续接](reports/2026-12-03-forward-evidence-catchup/README.md)已复算。独立数据 5 个应采日有 4 日合格，完成首份 11 月月结。四份盘前决策均有 10 项有效输入，标签及成对评估仍在积累。
+
 [观察期评估公开复算](reports/2026-11-30-public-evaluation-replay/README.md)已验证。可按回执或时点恢复，并用评估原始时点重算四组覆盖。
 
 [11 月 30 日 19:40 独立研究定时归档](reports/2026-11-30-1940-independent-observation/README.md)已完成真实定时核验、部分归档恢复和接口时点复查，三项来源缺口继续保留。
