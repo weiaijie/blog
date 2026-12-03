@@ -12,7 +12,11 @@ from etf_research.publication import create, read, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from observation_label_accounting_audit import audit_book, match_sealed_book
 from observation_labels import assemble_label, check_opens, label_window, match_opening, serial_results
+from etf_research.baselines import SCENARIOS
+from etf_research.accounting import Dividend
+from etf_research.data import Dataset
 from observation_price_inputs import admitted_prices
 import observe_opening_quotes as opening
 import seal_observation_labels as sealer
@@ -134,6 +138,28 @@ class OpeningAndLabelTests(unittest.TestCase):
         self.assertEqual(D(base['terminalReturn']),marks[-1]/marks[0]-1)
         self.assertEqual(D(base['maxDrawdown']),max(1-mark/max(marks[:i+1]) for i,mark in enumerate(marks)))
         self.assertTrue(all(set(variants)=={'low','base','high'} for variants in curves.values()))
+
+    def test_independent_marks_reconcile_all_fee_scenarios_and_dividend_cash(self):
+        window=label_window(ROOT,DAY)
+        data=admitted_prices(ROOT,window.last,instant(read(PROOF)['observedAt']))['data']
+        record,ex,pay=window.sessions[1:4]
+        event=Dividend('510300',window.entry,record,ex,pay,D('.01'))
+        original=Dataset(data.sessions,data.bars,(event,),{})
+        tradable={'510300':'tradable','511010':'tradable'}
+        sealed=serial_results(original,window,tradable)
+        for allocation,weight in (('stock_bond_50_50', D('.5')), ('bond_100', D(0))):
+            for scenario,cost in SCENARIOS.items():
+                with self.subTest(allocation=allocation,scenario=scenario):
+                    book=audit_book(original,window.anchor,window.sessions,tradable,weight,cost)
+                    match_sealed_book(book,sealed[allocation][scenario])
+                    dividend=D(book['orders'].get('510300',{}).get('filled',0))*event.per_share
+                    self.assertEqual(D(book['daily'][2]['dividendReceivableCny']),dividend)
+                    payment=book['daily'][3]
+                    self.assertEqual(D(payment['cashCny'])-D(payment['availableCashCny']),dividend)
+                    self.assertEqual(D(book['daily'][4]['cashCny']),D(book['daily'][4]['availableCashCny']))
+                    sealed[allocation][scenario]['marks'][4] = '1'
+                    with self.assertRaisesRegex(ValueError,'disagree with the sealed label'):
+                        match_sealed_book(book,sealed[allocation][scenario])
 
     def test_scheduled_archive_retains_actual_ready_clock_and_rejects_damage(self):
         with tempfile.TemporaryDirectory() as directory:

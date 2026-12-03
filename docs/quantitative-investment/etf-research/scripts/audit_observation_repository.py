@@ -489,6 +489,8 @@ def main():
     checks.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute a session decision and five-session outcome from public evidence')
     checks.add_argument('--label-batch', help='Recompute every label attempt in a verified export batch')
+    checks.add_argument('--label-accounting', type=date.fromisoformat,
+                        help='Independently reconcile entry orders and available close marks for a label window')
     checks.add_argument('--opening-audit', action='store_true',
                         help='Check archived opening receipts against admitted daily prices')
     checks.add_argument('--baseline-audit', action='store_true',
@@ -515,12 +517,13 @@ def main():
     if args.restore_evaluation_to is not None and not wants_evaluation:
         parser.error('--restore-evaluation-to requires an evaluation query')
     wants_margin = args.margin_timing or args.margin_reconciliation
-    wants_restore = (args.decision_day is not None or args.label_batch is not None or args.opening_audit
+    wants_restore = (args.decision_day is not None or args.label_batch is not None or args.label_accounting
+                     or args.opening_audit
                      or args.baseline_audit or args.sample_ledger or args.policy_input_audit is not None
                      or args.fund_flow_audit or wants_margin or wants_evaluation)
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
-    if args.as_of is not None and not (args.decision_day or args.opening_audit or args.baseline_audit
+    if args.as_of is not None and not (args.decision_day or args.label_accounting or args.opening_audit or args.baseline_audit
                                        or args.sample_ledger or args.policy_input_audit is not None or args.fund_flow_audit
                                        or wants_margin or wants_evaluation):
         parser.error('--as-of requires a decision or feature evidence query')
@@ -539,6 +542,16 @@ def main():
                                                        result['publishedThrough'], as_of=args.as_of)
         if args.label_batch is not None:
             result['labelBatchEvidence'] = verify_label_batch(ROOT, destination, catalog, args.label_batch)
+        if args.label_accounting is not None:
+            from observation_decision_status import decision_row
+            from observation_label_accounting_audit import audit_label_accounting
+
+            entry = args.label_accounting
+            root, store = destination/'ledger', destination/'pack/archive'
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            decision = decision_row(root, store, entry, observed, planned=True)
+            label = verify_session_label(ROOT, root, store, entry, observed, decision)
+            result['labelAccounting'] = audit_label_accounting(ROOT, root, store, entry, observed, decision, label)
         if args.opening_audit:
             from observation_opening_audit import audit_openings
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
