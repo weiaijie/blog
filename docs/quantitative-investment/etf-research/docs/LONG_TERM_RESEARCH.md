@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+[政策五区间逐日覆盖](../reports/2026-12-03-policy-interval-coverage/README.md)可从看板、Agent 与公开归档同查。12 月 3 日已核验 3/5，按封存时点继续累计证据。
+
 [结题引用标签的原件复算](../reports/2026-12-03-closeout-label-evidence/README.md)已接入。评估及经济对照引用的五日标签按原证据截止重新计算，逐日期列出结果。
 
 [五日标签的公开归档复算](../reports/2026-12-03-public-five-session-label-replay/README.md)可从头核对正式标签和缺证，复算沿用登记规则及原始证据截止。

@@ -1,5 +1,7 @@
 # 自主接续入口
 
+[工作台与 Agent 的逐日政策覆盖](reports/2026-12-03-policy-interval-coverage/README.md)已核验 11 月 30 日至 12 月 3 日。12 月 4 日仍包含 11 月 27 日晚间缺口。12 月 7 日归档后按原口径核对周末及盘前实际取证。
+
 [结题逐项复算引用标签](reports/2026-12-03-closeout-label-evidence/README.md)已接上公开评估，后续每次发布正式标签后可检查单日原始结果，结题再批量核对实际引用。
 
 [五日标签的 GitHub 按时点复算](reports/2026-12-03-public-five-session-label-replay/README.md)已用公开原件演练。12 月 4 日真实定时归档发布后，用 `--decision-day 2026-11-30` 重跑，并对照逐日资产标记、费用和缺口。

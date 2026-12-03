@@ -100,10 +100,13 @@ def verify_session(project, destination, day, through, *, as_of=None):
     calendar = calendar_at(root, observed)
     if not sessions_between(calendar.ranges, day, day):
         return dict(result, status='not_scheduled')
-    decision = decision_row(root, store, day, observed, planned=True)
+    decision = decision_row(root, store, day, observed, planned=True, details=True)
     if decision['status'] in SEALED_INPUT:
-        folder = root / DECISIONS / str(day) / decision['latest']['id']
+        latest = decision['latest']
+        folder = root / DECISIONS / str(day) / latest['id']
         result['decision'] = reproduce_decision(root, project, store, folder)
+        if 'policyCoverage' in latest:
+            result['policyCoverage'] = latest['policyCoverage']
     quotes, references, issues = check_opens(root, store, day, observed)
     result['opening'] = dict(quotes=quotes, receipts=references, issues=issues)
     result['label'] = verify_session_label(project, root, store, day, observed, decision)

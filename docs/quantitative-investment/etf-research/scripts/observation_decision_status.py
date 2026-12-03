@@ -13,7 +13,19 @@ def schedule(day):
     return dict(scheduledAt=datetime.combine(day,START,TZ).isoformat(),deadline=deadline(day).isoformat())
 
 
-def decision_row(root, store, day, observed, *, planned, calendar_unknown=False):
+def policy_coverage(inputs):
+    cell = inputs.get('cells', {}).get('policyActiveCount')
+    if cell is not None:
+        return dict(eventCount=cell['value'], eventIds=cell['eventIds'])
+    gap = inputs.get('gaps', {}).get('policyActiveCount')
+    scope = gap.get('reviewedScope') if isinstance(gap, dict) else None
+    if scope is None:
+        return None
+    fields = ('coveredIntervals', 'expectedIntervals', 'intervals', 'observedReviewedEventIds')
+    return dict(eventCount=None, **{field: scope[field] for field in fields})
+
+
+def decision_row(root, store, day, observed, *, planned, calendar_unknown=False, details=False):
     if not planned:
         state = 'calendar_unknown' if calendar_unknown else 'prelaunch' if day<FIRST_DECISION else 'not_scheduled'
         return dict(status=state, scheduledAt=None, deadline=None, attempts=[])
@@ -46,6 +58,8 @@ def decision_row(root, store, day, observed, *, planned, calendar_unknown=False)
                        forecastProduced=verified['forecastProduced'])
             if 'transportRecoveries' in inputs:
                 row['transportRecoveries'] = inputs['transportRecoveries']
+            if details and (policy := policy_coverage(inputs)) is not None:
+                row['policyCoverage'] = policy
             attempts.append(row)
         except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
             attempts.append(dict(id=folder.name,status='unverified'))

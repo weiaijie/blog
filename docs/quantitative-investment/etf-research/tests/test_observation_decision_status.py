@@ -13,6 +13,7 @@ from etf_research.publication import create, sha
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 import seal_observation_decision as seal
+from observation_decision_status import policy_coverage
 from observation_status import report
 from seal_observation_labels import pending_windows
 
@@ -65,6 +66,11 @@ class DecisionStatusTests(unittest.TestCase):
         self.assertEqual(self.status(now,str(DAY))['session']['decision']['status'],'unverified')
         self.assertEqual(self.status(now)['decisionCounts']['sealedOnTime'],0)
 
+    def test_verified_policy_zero_is_distinct_from_unknown(self):
+        self.assertEqual(policy_coverage({'cells':{'policyActiveCount':{'value':0,'eventIds':[]}}}),
+                         {'eventCount':0,'eventIds':[]})
+        self.assertIsNone(policy_coverage({'cells':{'policyActiveCount':None}}))
+
     def test_actual_receipt_verification_drives_both_api_views(self):
         start = instant('2026-11-30T08:52:05+08:00')
         environment = dict(TRIGGER_UNIT=seal.TIMER, INVOCATION_ID='2'*32,
@@ -78,10 +84,17 @@ class DecisionStatusTests(unittest.TestCase):
         recovered = {'2026-11-27':{'turnover':dict(usedAttempt='original',retryAttempt='retry',
                                                    failedRequests=['market_20261127'],
                                                    dependencyReadyAt=[start.isoformat()])}}
+        scope = dict(coveredIntervals=3,expectedIntervals=5,
+                     intervals=[dict(endAt='2026-11-30T08:55:00+08:00',complete=False,
+                                     missingPolls=['2026-11-27T19:40:00+08:00'],
+                                     upcomingPolls=[],pendingReviews=[])],
+                     observedReviewedEventIds=['example-reviewed-event'])
         payload = dict(entryDay=str(DAY),anchorDay='2026-11-27',computedAt=start.isoformat(),
                        evidenceCutoff=start.isoformat(),cells={key:available if key in BASE else None for key in seal.FEATURES},
                        transportRecoveries=recovered,
-                       gaps={'stockFinancingBuyShare':dict(reason='matched_margin_basis_missing')})
+                       gaps={'stockFinancingBuyShare':dict(reason='matched_margin_basis_missing'),
+                             'policyActiveCount':dict(reason='five_decision_intervals_without_certified_review',
+                                                      reviewedScope=scope)})
         origin = dict(date='2026-11-27',archiveVerifiedAt='2026-11-27T19:40:25+08:00')
         with (patch.object(seal,'CODE',(seal.CALENDAR,)), patch.object(seal,'now',return_value=start),
               patch.object(seal,'assemble',return_value=payload), patch.object(seal,'first_archive',return_value=origin),
@@ -119,11 +132,15 @@ class DecisionStatusTests(unittest.TestCase):
             self.assertEqual(overview['labelCounts']['holding'],1)
             self.assertEqual(overview['labelCounts']['due'],0)
             self.assertEqual(overview['decisionCounts'],dict(expected=1,sealedOnTime=1,eligibleInputDays=1,gaps=0))
-            self.assertEqual(summary['latest'],detail['attempts'][1])
+            self.assertEqual(summary['latest'],{key:value for key,value in detail['attempts'][1].items()
+                                                if key!='policyCoverage'})
+            self.assertEqual(detail['latest']['policyCoverage'],dict(eventCount=None,**scope))
             self.assertEqual(summary['latest']['archiveSha256'],result['archiveSha256'])
             self.assertEqual(summary['latest']['transportRecoveries'],recovered)
             self.assertEqual(summary['status'],'eligible_inputs')
-            self.assertEqual(summary['latest']['featureGaps'],{'stockFinancingBuyShare':'matched_margin_basis_missing'})
+            self.assertEqual(summary['latest']['featureGaps'],{
+                'stockFinancingBuyShare':'matched_margin_basis_missing',
+                'policyActiveCount':'five_decision_intervals_without_certified_review'})
             (self.root/result['decisionPath']/'records/inputs.json').write_bytes(b'{}')
             rechecked = self.status(now,str(DAY))['session']['decision']
             self.assertEqual(rechecked['attempts'][1]['status'],'unverified')

@@ -279,7 +279,7 @@ def report(root, store, *, day=None, before=None, observed=None):
     origin = first_archive(root,store,observed)
     requested_day = day
     planned, decision_unknown_year = expected_days(root,FIRST_DECISION,today,observed=observed)
-    decisions = {day.isoformat(): decision_row(root,store,day,observed,planned=True)
+    decisions = {day.isoformat(): decision_row(root,store,day,observed,planned=True,details=requested_day is not None)
                  for day in planned if day.isoformat()==requested_day or requested_day is None}
     labels = {key: label_row(root,store,date.fromisoformat(key),observed,decision,details=key==requested_day)
               for key,decision in decisions.items() if decision['status']=='eligible_inputs'}

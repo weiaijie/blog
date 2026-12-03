@@ -24,10 +24,19 @@ type Attempt = {
 };
 type DecisionClock = {scheduledAt:string|null; deadline:string|null};
 type TransportRecovery = {usedAttempt:string; retryAttempt:string; failedRequests:string[]; dependencyReadyAt:string[]};
+type PolicyInterval = {
+  endAt:string; complete:boolean; missingPolls:string[]; upcomingPolls:string[];
+  pendingReviews:{slot:string; unreviewedRevisions:string[]; emptyCaptureUnchecked:boolean}[];
+};
+type PolicyCoverage = {
+  eventCount:number|null; eventIds?:string[];
+  coveredIntervals?:number; expectedIntervals?:number; intervals?:PolicyInterval[]; observedReviewedEventIds?:string[];
+};
 type DecisionAttempt = {
   id:string; status:string; startedAt?:string; archivedAt?:string; archiveSha256?:string;
   availableVariants?:Record<string,boolean>; featureGaps?:Record<string,string|null>; forecastProduced?:boolean;
   transportRecoveries?:Record<string,Record<string,TransportRecovery>>;
+  policyCoverage?:PolicyCoverage;
 };
 type Decision = DecisionClock & {status:string; latest?:DecisionAttempt|null; attempts?:DecisionAttempt[]};
 type LabelMetrics = {terminalReturn:string; maxDrawdown:string};
@@ -566,6 +575,33 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
                   {{featureNames[name] ?? name}} · {{gap ? gapReasons[gap] ?? gap : '证据待核验'}}
                 </li>
               </ul>
+              <details v-if="attempt.policyCoverage" class="receipt">
+                <summary>
+                  <template v-if="attempt.policyCoverage.eventCount!==null">
+                    政策输入已核验 · {{attempt.policyCoverage.eventCount}} 个独立事件
+                  </template>
+                  <template v-else>
+                    政策区间覆盖 {{attempt.policyCoverage.coveredIntervals}} / {{attempt.policyCoverage.expectedIntervals}}
+                  </template>
+                </summary>
+                <p v-if="attempt.policyCoverage.eventIds?.length">
+                  入模事件 {{attempt.policyCoverage.eventIds.join('、')}}
+                </p>
+                <template v-if="attempt.policyCoverage.intervals">
+                  <p>当时已审核的候选独立事件 {{attempt.policyCoverage.observedReviewedEventIds?.length ?? 0}} 个</p>
+                  <ul class="decision-gaps">
+                    <li v-for="interval in attempt.policyCoverage.intervals" :key="interval.endAt">
+                      <strong>{{time(interval.endAt)}} 截止</strong>
+                      <span v-if="interval.complete"> · 证据齐备</span>
+                      <p v-for="slot in interval.missingPolls" :key="slot">缺定时取证 {{time(slot)}}</p>
+                      <p v-for="slot in interval.upcomingPolls" :key="slot">当时尚未到采集时点 {{time(slot)}}</p>
+                      <p v-for="item in interval.pendingReviews" :key="item.slot">
+                        {{time(item.slot)}} · {{item.emptyCaptureUnchecked ? '空列表待审核' : item.unreviewedRevisions.length+' 个版本待审核'}}
+                      </p>
+                    </li>
+                  </ul>
+                </template>
+              </details>
               <details v-if="attempt.transportRecoveries" class="receipt">
                 <summary>重试无响应时沿用的已核验输入</summary>
                 <ul v-for="(recoveries,day) in attempt.transportRecoveries" :key="day" class="decision-gaps">

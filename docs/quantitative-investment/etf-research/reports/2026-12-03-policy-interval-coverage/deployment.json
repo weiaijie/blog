@@ -1,0 +1,149 @@
+{
+  "verifiedAt": "2026-12-03T15:17:57.344769+00:00",
+  "files": {
+    "frontend/src/views/ObservationCoverage.vue": {
+      "before": "77a3c1316b5069f23fdf8838c3de08b009870fa0aa663e0af8d55de7dea82e24",
+      "new": "e8e950cd1d7e61194c3539ba0e30d130e9abc9104a47b59e398f33d55ea0a1f6"
+    },
+    "scripts/observation_decision_status.py": {
+      "before": "9d03d08de07981d21b98e6b32ec2dd340edb9d06c07a71d44b842301de7675d1",
+      "new": "cc39f04d53ad9cdbf4709d3d4c98599d93f94071c2a11317cdec5d78c327211f"
+    },
+    "scripts/observation_status.py": {
+      "before": "4be3bfbeedacd5a2fa76fa3e1a100dbb9016bd72d1d8f025a12cc5365379b73d",
+      "new": "295c5c6dcf2bd259e664278ae10ffe1ce7736b539648cacbd50df8591d1511c9"
+    },
+    "site/workbench/.vite/manifest.json": {
+      "before": "a3b6dc4935a470f3567676cbba4d71d99a5895a1bfb67931c961346fbf1f4678",
+      "new": "6740cd8ae2a1e8d03b8dda1ed8968f490025dcdfb2fb011421f4507202ea4c80"
+    },
+    "site/workbench/assets/AttributionTable-tRy_kjSn.js": {
+      "before": null,
+      "new": "aad5686c119435c3be6d6c225880e3aec02d53d48b027e6ba03a9b8924fb1359"
+    },
+    "site/workbench/assets/Catalog-C9tuMpqi.js": {
+      "before": null,
+      "new": "4f392f19a640f816d605db6a3f608362a6b3300987e51a5f7adcc94d89867f0c"
+    },
+    "site/workbench/assets/Chart-DCmM415m.js": {
+      "before": null,
+      "new": "e76174bf5ba1623efd40e7543da0ce78374981f520b90de510618eae5d26d27f"
+    },
+    "site/workbench/assets/Compare-wSMvtUMj.js": {
+      "before": null,
+      "new": "9303ae0a2cd103c4d98c9545ececd09174ff72ece4bbba115729484571240294"
+    },
+    "site/workbench/assets/DataChanges-BO5-0e0N.js": {
+      "before": null,
+      "new": "33405a015f598859424051842b09266664b332f72235bedf7d13b047c1472a39"
+    },
+    "site/workbench/assets/DayDetail-CrUl3qOb.js": {
+      "before": null,
+      "new": "e4c0407afc2b5413746446df97191b029b891cb00d062ea87acc826444b4f955"
+    },
+    "site/workbench/assets/Market-CdVBJRb1.js": {
+      "before": null,
+      "new": "2f8d9e8b2bf3a72da4a1084fb6ec8581a87c240b1b9a0576a50a949cc04d65a8"
+    },
+    "site/workbench/assets/NewWindows-B8ikeaLu.js": {
+      "before": null,
+      "new": "b6ed4499b4e3d03a0cb21594f2b607951ecadafe029fad14331cc59a9e62bc35"
+    },
+    "site/workbench/assets/Overview-CG28c9sL.js": {
+      "before": null,
+      "new": "f788238407f30c7f22c29018b76e1f28de17c60d3c478f2debe28a999f4b0148"
+    },
+    "site/workbench/assets/PolicyResearch-bk4SSNnx.css": {
+      "before": null,
+      "new": "8dfdb68381083e348aebfdc2dd0adabb6df3e868ba6f8c40deac41d4bd18269d"
+    },
+    "site/workbench/assets/PolicyResearch-rHjaLtmS.js": {
+      "before": null,
+      "new": "4b0b430d05f6011c52618ef3ed170d18aa24d8bd4db46575bb27102deff086ff"
+    },
+    "site/workbench/assets/Reports-C3-Zzjfg.js": {
+      "before": null,
+      "new": "591f2dd3c5849822af186a20a0e192a248eefe28786311a128b9fff11e0fc303"
+    },
+    "site/workbench/assets/Research-oPODpoPB.js": {
+      "before": null,
+      "new": "99ba5c69d0faed2406caf39dd046e30b820a96f1064215b35e799b9ea563ea80"
+    },
+    "site/workbench/assets/StrategyGraph-BXB1O2A4.js": {
+      "before": null,
+      "new": "4d3ce68f9d6f0c982a267545ab7d0f019bbcd60a0f1d33cc65cd08bb72adb426"
+    },
+    "site/workbench/assets/index-BXdEoWSw.js": {
+      "before": null,
+      "new": "abffc1862ff93415c573af6c5bb7bf7eb7912af5ea5e35a2c1e03142b6bc9461"
+    },
+    "site/workbench/index.html": {
+      "before": "a533c72ea7992fc8ef21ca7d8bd6fdc95b5e3b7168c3c8c659121cb29d48e100",
+      "new": "fbe47e4b08787e56eea92ff9409d56ccfdc71c975f1b687fa04b51cb4dfba3e9"
+    }
+  },
+  "policyCoverage": {
+    "eventCount": null,
+    "coveredIntervals": 3,
+    "expectedIntervals": 5,
+    "intervals": [
+      {
+        "startAt": "2026-11-26T08:55:00+08:00",
+        "endAt": "2026-11-27T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": false,
+        "missingPolls": [
+          "2026-11-26T19:40:00+08:00",
+          "2026-11-27T08:25:00+08:00"
+        ],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-11-27T08:55:00+08:00",
+        "endAt": "2026-11-30T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": false,
+        "missingPolls": [
+          "2026-11-27T19:40:00+08:00"
+        ],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-11-30T08:55:00+08:00",
+        "endAt": "2026-12-01T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-01T08:55:00+08:00",
+        "endAt": "2026-12-02T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-02T08:55:00+08:00",
+        "endAt": "2026-12-03T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      }
+    ],
+    "observedReviewedEventIds": [
+      "state-council-2026-11-27-stabilization"
+    ]
+  },
+  "readOnlyServiceActive": true,
+  "pidChanged": true,
+  "accountPointersMatch": true,
+  "manifestSha256": "6740cd8ae2a1e8d03b8dda1ed8968f490025dcdfb2fb011421f4507202ea4c80"
+}
