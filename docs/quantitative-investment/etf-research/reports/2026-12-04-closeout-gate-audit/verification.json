@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-03T21:25:32.517392+00:00",
+  "publishedBatchCount": 7,
+  "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+  "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+  "closeout": {
+    "schemaVersion": 1,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "status": "observation_in_progress",
+    "evaluationArchiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da"
+  },
+  "closeoutWritten": false,
+  "studyOrigin": {
+    "date": "2026-11-28",
+    "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+    "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+    "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+    "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+  },
+  "finalOn": "2027-11-28",
+  "assessments": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  },
+  "assessmentArchive": {
+    "archiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da",
+    "archivedAt": "2026-12-03T12:45:01.005617+00:00",
+    "cutoffAt": "2026-12-03T12:45:00.880430+00:00",
+    "status": "observation_in_progress"
+  },
+  "registeredDecisions": [
+    {
+      "day": "2026-11-30",
+      "labelStatus": "holding_period_incomplete",
+      "labelNotBefore": "2026-12-04T16:00:00+08:00"
+    },
+    {
+      "day": "2026-12-01",
+      "labelStatus": "holding_period_incomplete",
+      "labelNotBefore": "2026-12-07T16:00:00+08:00"
+    },
+    {
+      "day": "2026-12-02",
+      "labelStatus": "holding_period_incomplete",
+      "labelNotBefore": "2026-12-08T16:00:00+08:00"
+    },
+    {
+      "day": "2026-12-03",
+      "labelStatus": "holding_period_incomplete",
+      "labelNotBefore": "2026-12-09T16:00:00+08:00"
+    }
+  ],
+  "regressionCases": [
+    "test_counts_distinguish_paired_dates_from_deduplicated_events_and_waiting_labels",
+    "test_reject_duplicate_date_mismatched_counts_or_missing_proof",
+    "test_cutoff_replay_and_protocol_pin_are_required_before_reporting_sample_shortfall",
+    "test_economic_report_keeps_three_fee_scenarios_and_marks_unknown_cash",
+    "test_forward_target_is_shown_only_at_a_verified_anniversary",
+    "test_held_labels_and_economic_evidence_have_separate_states",
+    "test_label_replay_is_required_once_per_cited_date_before_closeout",
+    "test_no_origin_or_unverified_evaluation_cannot_be_exported_as_result",
+    "test_output_is_only_created_when_evidence_is_ready",
+    "test_missing_archive_never_claims_measured_progress",
+    "test_pinned_archive_identical_to_summary_and_immutable_after_corruption",
+    "test_study_schedule_distinguishes_partial_calendar_from_a_known_upper_bound",
+    "test_actual_timing_and_dependency_chain",
+    "test_confirmatory_gates_and_paired_block_intervals",
+    "test_expanding_fold_purges_crossing_labels_and_reused_policy",
+    "test_five_closes_costs_and_dividend_entitlement"
+  ]
+}

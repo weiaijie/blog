@@ -11,8 +11,8 @@ from observation_status import archive_index, day_row, expected_days, view_attem
 from seal_observation_decision import first_archive
 from etf_research.admission import completed_date
 from etf_research.evidence_archive import safe_path
-from etf_research.observation_decision_receipt import DECISIONS
-from etf_research.observation_experiment import shifted_month
+from etf_research.observation_decision_receipt import DECISIONS, deadline
+from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS, shifted_month
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
 
@@ -25,6 +25,7 @@ def assessment_by_day(report):
         return indexed, counts
     if set(report['comparisons']) != set(VARIANT_NAMES):
         raise ValueError('Assessment does not cover the registered comparisons')
+    assessed_at = instant(report['asOf'])
     for variant, group in report['comparisons'].items():
         seen = set()
         included = []
@@ -37,12 +38,22 @@ def assessment_by_day(report):
                 if (item['labelStatus'] != 'evidence_complete' or not item.get('labelArchiveSha256')
                         or item['forecastStatus'] != 'sealed_predictions' or not item.get('forecastArchiveSha256')):
                     raise ValueError(f'Missing pair evidence for {variant} on {day}')
+                forecast_at = instant(item['forecastSealedAt'])
+                ready_at = instant(item['labelReadyAt'])
+                if not forecast_at <= deadline(date.fromisoformat(day)) < ready_at <= assessed_at:
+                    raise ValueError(f'Pair evidence falls outside the assessment clock for {variant} on {day}')
                 included.append(item)
             indexed.setdefault(day, {})[variant] = item
         actual = dict(completedPairs=len(included), quarters=len({item['fold'] for item in included}),
                       independentEvents=len({event for item in included for event in item['eventIds']}))
         if any(group['score'][key] != value for key, value in actual.items()):
             raise ValueError(f'Daily assessment rows do not reconcile with the {variant} counts')
+        uses_policy = 'policyActiveCount' in VARIANTS[variant]
+        shortfall = dict(pairs=max(0, MIN_TEST-actual['completedPairs']),
+                         folds=max(0, MIN_QUARTERS-actual['quarters']),
+                         policyEvents=max(0, MIN_EVENTS-actual['independentEvents']) if uses_policy else 0)
+        if group['shortfall'] != shortfall:
+            raise ValueError(f'Daily assessment rows do not reconcile with the {variant} shortfall')
         counts[variant] = actual
     return indexed, counts
 
@@ -130,8 +141,16 @@ def sample_ledger(root, store, observed, *, assessment=None):
         if row is None:
             raise ValueError(f'Assessment date outside the verified study calendar: {day}')
         for variant, item in comparisons.items():
-            if item['reason'] is None and (item['labelArchiveSha256'] != (row['label']['latest'] or {}).get('archiveSha256')
-                    or item['forecastArchiveSha256'] != (row['forecast']['latest'] or {}).get('archiveSha256')):
+            if item['reason'] is not None:
+                continue
+            label, forecast = row['label'], row['forecast']
+            if (row['phase'] != 'out_of_sample' or item['fold'] != row['fold']
+                    or label['status'] != 'evidence_complete' or forecast['status'] != 'sealed_predictions'
+                    or item['lastSession'] != label['sessions'][-1]
+                    or item['labelArchiveSha256'] != label['latest']['archiveSha256']
+                    or item['forecastArchiveSha256'] != forecast['latest']['archiveSha256']
+                    or instant(item['labelReadyAt']) != instant(label['readyAt'])
+                    or instant(item['forecastSealedAt']) != instant(forecast['readyAt'])):
                 raise ValueError(f'Qualified pair proof differs for {variant} on {day}')
     return dict(result, status='verified', finalOn=str(end), calendarUnknownYear=unknown,
                 openingAnchor=collections.get(before[-1]) if before else None,

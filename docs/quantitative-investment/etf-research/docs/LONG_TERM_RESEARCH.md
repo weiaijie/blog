@@ -1,5 +1,7 @@
 # ETF 前瞻研究长期目标
 
+结题逐日对账已独立复核每组门槛缺口及预测、标签的实际时间。结题表同时列出四组缺口和三档费用。最新公开证据仍在初期训练阶段。[结题门槛复核](../reports/2026-12-04-closeout-gate-audit/README.md)
+
 沪市广度试点可在工作台与 Agent 同查按日进度、来源和镜像回执。[广度进度验收](../reports/2026-12-04-breadth-coverage-workbench/README.md)
 
 沪市广度已安排连续的独立收盘取证，按交易日积累原始证据。数据覆盖达标后按单独协议登记研究。[收盘取证试点](../reports/2026-12-04-scheduled-sse-breadth-pilot/README.md)

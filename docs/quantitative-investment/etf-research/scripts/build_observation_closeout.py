@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = dict(policy='量价＋政策',etf='量价＋份额净值',margin='量价＋两融',combined='量价＋全部')
 OUTCOMES = dict(insufficient_samples='样本不足',improved='有样本外改善证据',not_established='未证实改善',
                 uncertain='区间估计不足',exploratory='分组探索结果')
+FEE_NAMES = dict(low='低费',base='基准费',high='高费')
 ACCOUNT_STATES = dict(accumulating='积累中',calendar_unverified='日历待核验',awaiting_valuation='等待到期估值',
                       awaiting_publication='等待正式发布',publication_unverified='发布证据待核验',
                       ledger_conflict='账本待对齐',complete='已核验')
@@ -111,37 +112,38 @@ def render(result):
              f"评估归档 SHA256 `{result['evaluationReceipt']['archiveSha256']}`。"
              f"公开证据链末端清单 SHA256 `{result['publishedManifestSha256']}`。",'',
              f'正式比较每组至少需要 {MIN_TEST} 个成对日期、{MIN_QUARTERS} 个样本外季度，含政策组另需 {MIN_EVENTS} 个独立事件。','',
-             '| 比较 | 成对日期 | 样本外季度 | 独立政策事件 | 结果 |','| --- | ---: | ---: | ---: | --- |']
+             '| 比较 | 成对日期 | 尚缺日期 | 样本外季度 | 尚缺季度 | 独立政策事件 | 尚缺事件 | 结果 |',
+             '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |']
     for name,group in report['comparisons'].items():
-        row = group['score']
-        events = row['independentEvents'] if name in ('policy','combined') else '—'
-        lines.append(f"| {VARIANTS[name]} | {row['completedPairs']} | {row['quarters']} | {events} | {OUTCOMES[row['status']]} |")
+        row, missing = group['score'], group['shortfall']
+        events = f"{row['independentEvents']} | {missing['policyEvents']}" if name in ('policy','combined') else '— | —'
+        lines.append(f"| {VARIANTS[name]} | {row['completedPairs']} | {missing['pairs']} | "
+                     f"{row['quarters']} | {missing['folds']} | {events} | {OUTCOMES[row['status']]} |")
 
     main = report['comparisons']['combined']
     score = main['score']
-    lines.extend(['','## 主要比较',''])
     if 'baselineMae' in score:
+        lines.extend(['','## 主要比较',''])
         for index,label in enumerate(('五日净收益','五日最大回撤')):
             base,expanded=percent(score['baselineMae'][index]),percent(score['expandedMae'][index])
             interval=score['pairedImprovementInterval']
             limits='区间待核验' if interval is None else '至'.join(f'{100*value:.3f} 个百分点' for value in interval[index])
             lines.append(f'- {label}平均绝对误差为 {base} 和 {expanded}，配对改善区间为 {limits}。')
-    else:
-        shortfall = main['shortfall']
-        lines.append(f"含全部数据的主比较还差 {shortfall['pairs']} 个日期、{shortfall['folds']} 个季度和 "
-                     f"{shortfall['policyEvents']} 个独立政策事件。")
     costs = main['economics']
     lines.extend(['','## 非重叠窗口经济对照','',
                   f"按预登记日历选了 {costs['selectedWindows']} 个窗口，其中 {costs['matchedWindows']} 个可同日核对。"])
     if costs.get('averages'):
-        lines.extend(['','| 基准费用情景 | 平均五日净收益 | 平均最大回撤 | 平均佣金 | 平均滑点 | 有未成交窗口 |',
-                      '| --- | ---: | ---: | ---: | ---: | ---: |'])
+        lines.extend(['','| 配置 | 费用情景 | 平均五日净收益 | 平均最大回撤 | 平均佣金 | 平均滑点 | 平均期末可用现金 | 有未成交窗口 |',
+                      '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'])
         names=dict(fixed_50_50='固定 50/50',bond_only='只持国债',baseline='量价基线配置',expanded='全数据配置')
         for key,scenarios in costs['averages'].items():
-            row=scenarios['base']
-            lines.append(f"| {names[key]} | {percent(row['terminalReturn'])} | {percent(row['maxDrawdown'])} | "
-                         f"{float(row['commission']):.2f} 元 | {float(row['slippage']):.2f} 元 | "
-                         f"{row['windowsWithUnfilledOrders']} |")
+            for scenario, label in FEE_NAMES.items():
+                row = scenarios[scenario]
+                available = row['availableCash']
+                cash = '待核验' if available is None else f"{float(available):,.2f} 元（{row['availableCashKnownWindows']} 期）"
+                lines.append(f"| {names[key]} | {label} | {percent(row['terminalReturn'])} | {percent(row['maxDrawdown'])} | "
+                             f"{float(row['commission']):.2f} 元 | {float(row['slippage']):.2f} 元 | "
+                             f"{cash} | {row['windowsWithUnfilledOrders']} |")
     lines.extend(['','## 原 18 户模拟账户',''])
     lines.extend(forward_evidence_lines(result['forward']))
     if 'forwardAccounting' in result:

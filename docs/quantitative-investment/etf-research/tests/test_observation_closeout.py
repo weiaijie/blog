@@ -60,7 +60,8 @@ class StudyCloseoutTests(unittest.TestCase):
                 result=closeout.from_evidence(ROOT,root,root,PUBLIC,archive=RECEIPT['archiveSha256'])
                 report=closeout.render(result)
                 self.assertIn('样本不足',report)
-                self.assertIn('还差 96 个日期',report)
+                self.assertIn('| 量价＋全部 | 24 | 96 | 1 | 1 | 0 | 20 | 样本不足 |',report)
+                self.assertIn('| 量价＋两融 | 24 | 96 | 1 | 1 | — | — | 样本不足 |',report)
                 self.assertIn('账户发布证据待核验',report)
                 self.assertEqual(locate.call_args.kwargs['archive'],RECEIPT['archiveSha256'])
                 self.assertEqual(replay.call_args.args[2].isoformat(),STAMP)
@@ -74,6 +75,22 @@ class StudyCloseoutTests(unittest.TestCase):
                 packet.write_text('{"codeSha256":{"PROTOCOL_OBSERVATION_V1.md":"different"}}',encoding='utf-8')
                 with self.assertRaisesRegex(ValueError,'protocol differs'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
+
+    def test_economic_report_keeps_three_fee_scenarios_and_marks_unknown_cash(self):
+        evaluation = self.sample()
+        def scenario(commission, cash, known):
+            return dict(terminalReturn='0.01', maxDrawdown='0.02', commission=commission, slippage='2.00',
+                        availableCash=cash, availableCashKnownWindows=known, windowsWithUnfilledOrders=1)
+        evaluation['comparisons']['combined']['economics']['averages'] = {
+            'fixed_50_50': dict(low=scenario('5', '300', 3), base=scenario('10', '100', 2),
+                              high=scenario('20', None, 0))}
+        result = dict(evaluation=evaluation, evaluationReceipt=RECEIPT, publishedManifestSha256='1'*64,
+                      forward=None, labelAudit=dict(reproduced=0, complete=0, missing=0),
+                      forecastAudit=dict(reproducedForecasts=0, reproducedModels=0))
+        report = closeout.render(result)
+        self.assertIn('| 固定 50/50 | 低费 | 1.00% | 2.00% | 5.00 元 | 2.00 元 | 300.00 元（3 期） | 1 |',report)
+        self.assertIn('| 固定 50/50 | 基准费 | 1.00% | 2.00% | 10.00 元 | 2.00 元 | 100.00 元（2 期） | 1 |',report)
+        self.assertIn('| 固定 50/50 | 高费 | 1.00% | 2.00% | 20.00 元 | 2.00 元 | 待核验 | 1 |',report)
 
     def test_label_replay_is_required_once_per_cited_date_before_closeout(self):
         sample = self.sample()
