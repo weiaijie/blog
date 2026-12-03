@@ -3,9 +3,11 @@ from datetime import datetime, time, timedelta, timezone
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 
-from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES
+from archive_evidence import mirror_status
+from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES, read_archive_manifest
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import inside, read, sha, verify_bundle
 
@@ -134,11 +136,70 @@ def storage_status(paths, *, query=read_filesystem):
         volume = volumes.setdefault(device, dict(roles=[], **counters))
         volume['roles'].append(role)
     for volume in volumes.values():
-        floor = MIN_ARCHIVE_FREE_BYTES if 'full-archive' in volume['roles'] else 1
+        floor = MIN_ARCHIVE_FREE_BYTES if {'full-archive','archive-mirror'}.intersection(volume['roles']) else 1
         volume['state'] = 'low_capacity' if (
             volume['availableBytes'] < floor or volume['availableInodes'] == 0
         ) else 'measured'
     return dict(volumes=list(volumes.values()), unavailable=unavailable)
+
+
+def configured_mirror(root):
+    try:
+        text = (root/'deploy/etf-research-archive.service').read_text()
+    except FileNotFoundError:
+        return None
+    commands = [shlex.split(line.removeprefix('ExecStart=')) for line in text.splitlines()
+                if line.startswith('ExecStart=')]
+    for command in commands:
+        if '--mirror-store' in command:
+            value = command[command.index('--mirror-store')+1]
+            return Path(value.replace('%h',str(Path.home())))
+    return None
+
+
+def archive_mirror_view(root, store, destination, observed):
+    result = dict(state='awaiting_primary', primary=None, mirror=None)
+    pointer = root/'.runtime/archive_status.json'
+    if not pointer.is_file():
+        return result
+    try:
+        if pointer.is_symlink():
+            raise ValueError('Archive pointer is symlinked')
+        raw = read(pointer)
+        ready = instant(raw['finished_at_utc'])
+        if ready > observed:
+            return result
+        snapshot = raw['snapshot']
+        manifest, _, archived = read_archive_manifest(store,snapshot)
+        if len(archived['files']) != raw['files'] or instant(archived['created_at_utc']) > ready:
+            raise ValueError('Archive receipt file count differs from snapshot')
+        result['primary'] = dict(snapshot=snapshot, finishedAt=ready.astimezone(TZ).isoformat(),
+                                 files=raw['files'], manifestSha256=sha(manifest))
+    except (OSError,ValueError,KeyError,TypeError):
+        return dict(result,state='primary_unverified')
+
+    try:
+        receipt = mirror_status(store,snapshot)
+        if receipt['status']=='no_scheduled_mirror_receipt':
+            return dict(result,state='awaiting_mirror_receipt')
+        started, finished = map(instant,(receipt['started_at_utc'],receipt['finished_at_utc']))
+        if finished > observed:
+            return dict(result,state='awaiting_mirror_receipt')
+        if not ready <= started <= finished:
+            raise ValueError('Mirror receipt chronologies differ')
+        result['mirror'] = dict(snapshot=snapshot, finishedAt=finished.astimezone(TZ).isoformat(),
+                                receiptSha256=receipt['receipt_sha256'])
+        if receipt['status']=='failed':
+            result['mirror']['errorType'] = receipt['error_type']
+            return dict(result,state='mirror_failed')
+        copied, _, other = read_archive_manifest(destination,snapshot)
+        if (Path(store).stat().st_dev == Path(destination).stat().st_dev or sha(copied) != sha(manifest)
+                or len(other['files']) != raw['files'] or receipt['result']['verified_files'] != raw['files']):
+            raise ValueError('Mirror manifest differs from the primary archive')
+        result['mirror'].update(files=raw['files'], manifestSha256=sha(copied))
+        return dict(result,state='mirror_verified')
+    except (OSError,ValueError,KeyError,TypeError):
+        return dict(result,state='mirror_unverified')
 
 
 def observe(root, observed, *, query=read_units, storage_paths=()):
@@ -160,7 +221,19 @@ def observe(root, observed, *, query=read_units, storage_paths=()):
     issues=[name for name,row in jobs.items() if row['state'] not in ('completed','waiting','running')]
     report = dict(checkedAt=observed.isoformat(), issues=issues, jobs=jobs)
     if storage_paths:
-        storage = report['storage'] = storage_status(storage_paths)
+        paths = list(storage_paths)
+        primary = next((path for role,path in paths if role=='full-archive'),None)
+        try:
+            mirror = configured_mirror(root) if primary is not None else None
+        except (OSError,ValueError,IndexError):
+            mirror = None
+            issues.append('archive-mirror')
+        if mirror is not None:
+            paths.append(('archive-mirror',mirror))
+            view = report['archiveMirror'] = archive_mirror_view(root,primary,mirror,observed)
+            if view['state'] in ('primary_unverified','mirror_failed','mirror_unverified'):
+                issues.append('archive-mirror')
+        storage = report['storage'] = storage_status(paths)
         if storage['unavailable'] or any(row['state'] == 'low_capacity' for row in storage['volumes']):
             issues.append('storage')
     return dict(report, state='attention' if issues else 'current')

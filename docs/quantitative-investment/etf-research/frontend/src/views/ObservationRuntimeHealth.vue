@@ -6,7 +6,11 @@ type Job = {state:string;lastTriggerAt:string|null;finishedAt:string|null;nextAt
 type Volume = {roles:string[];state:string;usedBytes:number;availableBytes:number;availableInodes:number|null};
 type CapacityDay = {date:string;state:string;checkedAt:string|null;
   volumes:{roles:string[];availableBytes:number;changeBytes:number|null}[]};
+type ArchiveMirror = {state:string;
+  primary:{snapshot:string;finishedAt:string;files:number;manifestSha256:string}|null;
+  mirror:{snapshot:string;finishedAt:string;receiptSha256:string;files?:number}|null};
 type RuntimeHealth = {state:string;checkedAt:string|null;issues:string[];jobs:Record<string,Job>;
+  archiveMirror?:ArchiveMirror;
   storage?:{volumes:Volume[];unavailable:string[]};
   storageHistory?:{sampleTime:string;days:CapacityDay[]}};
 const endpoint='/api/v1/research/observation/runtime-health';
@@ -24,6 +28,12 @@ const states:Record<string,string>={
 const storageNames:Record<string,string>={
   project:'前瞻模拟与工作台',observation:'独立采集',
   'observation-archive':'独立证据归档','export-spool':'导出批次','full-archive':'整库归档',
+  'archive-mirror':'第二盘镜像',
+};
+const archiveStates:Record<string,string>={
+  awaiting_primary:'等待主盘封存', primary_unverified:'主盘凭证待核验',
+  awaiting_mirror_receipt:'等待镜像回执', mirror_failed:'镜像失败',
+  mirror_unverified:'镜像凭证待核验', mirror_verified:'镜像回执已核验',
 };
 const storageRoles=(roles:string[])=>roles.map(role=>storageNames[role] ?? role).join('、');
 const number=new Intl.NumberFormat('zh-CN');
@@ -86,6 +96,24 @@ onBeforeUnmount(()=>pending?.abort());
         </tr></tbody>
       </table>
     </div>
+    <section v-if="report?.archiveMirror && !failure" class="storage" aria-label="整库跨盘归档">
+      <h3>整库跨盘归档</h3>
+      <ul>
+        <li v-if="report.archiveMirror.primary">
+          <strong>主盘已封存</strong>
+          <span>{{time(report.archiveMirror.primary.finishedAt)}} · {{number.format(report.archiveMirror.primary.files)}} 个文件</span>
+        </li>
+        <li>
+          <strong>{{archiveStates[report.archiveMirror.state] ?? report.archiveMirror.state}}</strong>
+          <span v-if="report.archiveMirror.mirror">{{time(report.archiveMirror.mirror.finishedAt)}}</span>
+        </li>
+      </ul>
+      <details v-if="report.archiveMirror.primary" class="archive-proof">
+        <summary>快照 ID 和镜像回执校验值</summary>
+        <p>快照 <code>{{report.archiveMirror.primary.snapshot}}</code></p>
+        <p v-if="report.archiveMirror.mirror">镜像回执 <code>{{report.archiveMirror.mirror.receiptSha256}}</code></p>
+      </details>
+    </section>
     <section v-if="report?.storage && !failure" aria-label="证据存储容量" class="storage">
       <h3>证据存储容量</h3>
       <ul>
@@ -134,6 +162,7 @@ th,td{text-align:left;padding:7px;white-space:nowrap;border-bottom:1px solid #d8
 .storage h3{font-size:1rem;margin:16px 0 6px}
 .storage ul{margin:0;padding:0;list-style:none}
 .storage li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 0;font-variant-numeric:tabular-nums}
+.archive-proof code{overflow-wrap:anywhere}
 .capacity-history{margin-top:12px}
 .capacity-history p{font-size:.9rem}
 .capacity-history small{display:block;white-space:normal}

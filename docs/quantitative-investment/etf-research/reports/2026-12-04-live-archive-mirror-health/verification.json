@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "archiveSchedule": {
+    "triggeredAt": "2026-12-04T03:54:22+08:00",
+    "nextRegularRun": "2026-12-04T17:45:00+08:00",
+    "result": "success",
+    "exitStatus": 0,
+    "automaticRestarts": 0
+  },
+  "primary": {
+    "snapshot": "9cf9b4f845c03ae4d9baa3af4e9386d3c576b9fac28e8d74d5e692eb9bc15d32",
+    "files": 21204,
+    "new_objects": 116,
+    "new_bytes": 1432656,
+    "finished_at_utc": "2026-12-03T19:55:05.175921+00:00"
+  },
+  "mirror": {
+    "schema_version": 1,
+    "snapshot": "9cf9b4f845c03ae4d9baa3af4e9386d3c576b9fac28e8d74d5e692eb9bc15d32",
+    "source_manifest_sha256": "442ee87f74b347156d152ebe0841dea9a3d7d00166417788e5572c736e613a71",
+    "started_at_utc": "2026-12-03T19:55:05.236409+00:00",
+    "status": "verified",
+    "result": {
+      "snapshot": "9cf9b4f845c03ae4d9baa3af4e9386d3c576b9fac28e8d74d5e692eb9bc15d32",
+      "verified_files": 21204,
+      "copied_objects": 116,
+      "copied_bytes": 1432656,
+      "reused_objects": 11441,
+      "manifest_written": true,
+      "activates_services": false
+    },
+    "finished_at_utc": "2026-12-03T19:55:30.125710+00:00",
+    "receipt_sha256": "12ddbd451756096949655af34ead758fcad36143ce3771000057b7d2d80dd9f3"
+  },
+  "independent": {
+    "verifiedFilesBoth": 21204,
+    "manifestSha256": "442ee87f74b347156d152ebe0841dea9a3d7d00166417788e5572c736e613a71",
+    "distinctFilesystem": true
+  },
+  "accountPointerSha256": "ee2b4f6617855fe7ac216702fc8bd0e69cce28e527a9ba136bebc87583df8572",
+  "restoredAccountObjects": {
+    "asOf": "2026-12-03",
+    "pointerSha256": "ee2b4f6617855fe7ac216702fc8bd0e69cce28e527a9ba136bebc87583df8572",
+    "checkpointObjectSha256": "de3b0a9f4e130e8f8d5af3390f54c65eae6100e5640665611793c6195b210586",
+    "accounts": 18,
+    "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50"
+  },
+  "candidateBrowser": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "errors": []
+    }
+  ],
+  "isolatedBrowserScenarios": [
+    {
+      "state": "awaiting_mirror_receipt",
+      "width": 390,
+      "primaryVisible": true
+    },
+    {
+      "state": "mirror_failed",
+      "width": 390,
+      "primaryVisible": true
+    }
+  ],
+  "frontend": {
+    "tests": 6,
+    "buildManifestSha256": "e2127734c0c9138b513f6fc5efdd094988802a88aade4f428a8c2199f15bb2a2",
+    "byteIdenticalSecondBuild": true
+  },
+  "production": {
+    "checkedAt": "2026-12-04T04:08:45.062949+08:00",
+    "archiveMirror": {
+      "state": "mirror_verified",
+      "primary": {
+        "snapshot": "9cf9b4f845c03ae4d9baa3af4e9386d3c576b9fac28e8d74d5e692eb9bc15d32",
+        "finishedAt": "2026-12-04T03:55:05.175921+08:00",
+        "files": 21204,
+        "manifestSha256": "442ee87f74b347156d152ebe0841dea9a3d7d00166417788e5572c736e613a71"
+      },
+      "mirror": {
+        "snapshot": "9cf9b4f845c03ae4d9baa3af4e9386d3c576b9fac28e8d74d5e692eb9bc15d32",
+        "finishedAt": "2026-12-04T03:55:30.125710+08:00",
+        "receiptSha256": "12ddbd451756096949655af34ead758fcad36143ce3771000057b7d2d80dd9f3",
+        "files": 21204,
+        "manifestSha256": "442ee87f74b347156d152ebe0841dea9a3d7d00166417788e5572c736e613a71"
+      }
+    },
+    "volumes": [
+      {
+        "roles": [
+          "project",
+          "observation",
+          "observation-archive",
+          "export-spool",
+          "full-archive"
+        ],
+        "usedBytes": 233086566400,
+        "availableBytes": 11891847168,
+        "availableInodes": 8385935,
+        "state": "measured"
+      },
+      {
+        "roles": [
+          "archive-mirror"
+        ],
+        "usedBytes": 82998001664,
+        "availableBytes": 27478290432,
+        "availableInodes": 6026169,
+        "state": "measured"
+      }
+    ],
+    "verifiedBundle": {
+      "checkedAt": "2026-12-04T04:08:45.062949+08:00",
+      "resultSha256": "0984b67a99b4039d183bee1278b99fab5c50ad33246ddb0ccfe1f1b43703d2cf",
+      "manifestSha256": "b387236d777d324d675388799cd1cc697662256af3c6cfe5618d8e3a392ce528"
+    },
+    "browser": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "errors": []
+      }
+    ],
+    "accountPointerUnchanged": true,
+    "archivePointerUnchanged": true,
+    "publicCatalogUnchanged": true,
+    "timerSchedulesUnchanged": true,
+    "deployedFiles": {
+      "scripts/observation_runtime_health.py": "41b8ba4649fc23060e2e9aac5bdbfb6f2904c9b4ccf9c1cf9d38b988d591a0d8",
+      "site/workbench/.vite/manifest.json": "e2127734c0c9138b513f6fc5efdd094988802a88aade4f428a8c2199f15bb2a2",
+      "site/workbench/assets/AttributionTable-D8g06wAV.js": "6134142ad804b942a828810a282db3622d2931a4b1f928f9f13a77f0a15dbc40",
+      "site/workbench/assets/Catalog-CtPZ5T09.js": "17decc8870443f963e93c002d5e160f33583605680d91534077347f2cc97c838",
+      "site/workbench/assets/Chart-DLKM3Xzu.js": "df14e828ab9c6c4247225665331aaebf6601851a9c603d7fa0cbea8967554b19",
+      "site/workbench/assets/Compare-Cvja4pxf.js": "1deae846dbbcb6e76f1cebb083695b72f0a7a8cb22f9fb1af96175b42900afcf",
+      "site/workbench/assets/DataChanges-CloedUVL.js": "565f9d89ecdbcbbbea062e7d4963df734a5d44e197b3d9a6dfb7f810ed4555df",
+      "site/workbench/assets/DayDetail-B8_eEtz-.js": "d2114f316e9e9d02dff46d88dbda4e290a77504b94500ecbe510bf11e190eefa",
+      "site/workbench/assets/Market-Bi9e-FSb.js": "ae4043aa78ee1018fec5b5d619aaa13fc3bf603eff896df55be57472c1683f01",
+      "site/workbench/assets/NewWindows-BbsqURsc.js": "6667cb41cd178dc96cd2b598bcd9e3a7d1d53591abdfbfe4c4e20864bab59058",
+      "site/workbench/assets/Overview-CvQ2pUAF.js": "17164446020ee3ed7ec8908565a8fd0d133ebee87abc9d87d1ccc836d21cfe29",
+      "site/workbench/assets/PolicyResearch-BhyhLEio.js": "6c5eeaf50b36dfb3318b3db8604acc70ddf59002d209a8634a7d0d996d760481",
+      "site/workbench/assets/PolicyResearch-CIH1Ynj7.css": "67f68f6b4c27b6ced06f4d5b8f55fd27c1c0b27899753b4502dc9d360fe5b4a7",
+      "site/workbench/assets/Reports-CNYVhDWz.js": "cf8586a15458505d8f512f25698e8b416b2d4521dd200f007853b853f42cbed2",
+      "site/workbench/assets/Research-Hc98MNqz.js": "02bfb940aba495cc2336ae7d21985a0b2fac2f726167444af5e381f7cd19a304",
+      "site/workbench/assets/StrategyGraph-bOm5Sd8B.js": "97fa38c3907e1b6ab15c7430b7e5c902cd9afe047564b01f341c3f6456f95aa6",
+      "site/workbench/assets/index-CqGniv2t.js": "9b66f3053a0f28adb055660403d039ff5e415412fb93fe2e9df59b45dbc029d0",
+      "site/workbench/index.html": "3ffe2833f959cc71aa7ab403249eec011c614db2e7f24b08aa4f9d4d8cd0f6ad"
+    }
+  },
+  "python": {
+    "tests": 557,
+    "elapsedSeconds": 264.209
+  }
+}

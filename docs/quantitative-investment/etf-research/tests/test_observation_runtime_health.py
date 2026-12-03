@@ -8,9 +8,12 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from etf_research.publication import create, seal
-from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES
-from observation_runtime_health import JOBS, configuration, health_view, job_status, observe, parse_units, storage_history, storage_status
+from etf_research.publication import create, read, seal
+from etf_research.evidence_archive import MIN_ARCHIVE_FREE_BYTES, capture
+from observation_runtime_health import (
+    JOBS, archive_mirror_view, configuration, health_view, job_status, observe, parse_units,
+    storage_history, storage_status,
+)
 
 NOW=datetime.fromisoformat('2026-11-28T09:00:00+08:00')
 UNIT='etf-research-observation'
@@ -21,6 +24,27 @@ def clock(local):
 
 
 class ObservationRuntimeHealthTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform=='linux','Ubuntu archive locks')
+    def test_primary_receipt_remains_visible_when_matching_mirror_is_delayed_or_failed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory)
+            root, store, target=(base/name for name in ('project','source','mirror'))
+            create(root/'public.json',{'public':'evidence'})
+            snapshot=capture(root,store,['public.json'])['snapshot']
+            primary=read(root/'.runtime/archive_status.json')
+            sealed=datetime.fromisoformat(primary['finished_at_utc'])
+            awaiting=archive_mirror_view(root,store,target,sealed)
+            self.assertEqual(awaiting['state'],'awaiting_mirror_receipt')
+            self.assertEqual(awaiting['primary']['snapshot'],snapshot)
+            failure=dict(status='failed',error_type='ValueError',receipt_sha256='1'*64,
+                         started_at_utc=sealed.isoformat(),finished_at_utc=(sealed+timedelta(seconds=1)).isoformat())
+            with patch('observation_runtime_health.mirror_status',return_value=failure):
+                self.assertEqual(archive_mirror_view(root,store,target,sealed)['state'],'awaiting_mirror_receipt')
+                failed=archive_mirror_view(root,store,target,sealed+timedelta(seconds=1))
+            self.assertEqual(failed['state'],'mirror_failed')
+            self.assertEqual(failed['primary'],awaiting['primary'])
+            self.assertEqual(failed['mirror']['receiptSha256'],'1'*64)
+
     def setUp(self):
         self.spec=configuration(ROOT,UNIT)
         self.timer=dict(LoadState='loaded',ActiveState='active',UnitFileState='enabled',
