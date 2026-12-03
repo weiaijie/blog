@@ -39,6 +39,8 @@ def label_row(root, store, entry, observed, decision, *, details=False):
                               evidence=dict(decision=payload['decision'],prices=payload.get('prices',{}),
                                             openingReceipts=payload.get('openingEvidence',[]),
                                             openingIssues=payload.get('openingIssues',[])))
+                if 'timerEvidence' in receipt:
+                    record['timerEvidence'] = receipt['timerEvidence']
             attempts.append(record)
         except EVIDENCE_ERRORS:
             attempts.append(dict(id=folder.name,status='unverified'))

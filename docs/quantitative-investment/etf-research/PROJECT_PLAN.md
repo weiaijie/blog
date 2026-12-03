@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+[五日标签实际定时时点](reports/2026-12-04-label-timer-evidence/README.md)已同步到产出服务和 Agent。核验首份正式标签时，同时对照批次的 `timerEvidence`、系统服务日志和原计算证据截止。
+
 [第二文件系统的归档镜像](reports/2026-12-04-cross-volume-recovery/README.md)已核验 12 月 3 日正式整库和公开独立链。归档盘空间紧张时，可按正式快照 ID 在独立恢复存储执行镜像和恢复预检。
 
 [夜间标签批次核验](reports/2026-12-04-label-batch-audit/README.md)已接到发布验收。12 月 4 日正式回执出来后，在合并了正式账户行情和独立证据的待发布副本运行 `--label-batch`，同批缺证和补齐回执都逐份核对。

@@ -30,7 +30,7 @@ class LabelCoverageTests(unittest.TestCase):
         shutil.copyfile(ROOT/CALENDAR,path)
         self.decision=dict(status='eligible_inputs',latest=dict(id='a'*32,archiveSha256='b'*64,receiptSha256='c'*64))
 
-    def build(self, stamp, attempt, *, complete, binding=None):
+    def build(self, stamp, attempt, *, complete, binding=None, trigger=None):
         source=self.decision['latest']
         window=label_window(self.root,DAY)
         payload=dict(
@@ -46,7 +46,7 @@ class LabelCoverageTests(unittest.TestCase):
         with (patch.object(sealer,'now',return_value=clock),patch.object(sealer,'BINDINGS',()),
               patch('etf_research.evidence_archive.datetime') as archived):
             archived.now.return_value=clock
-            return sealer.archive_label(self.root,self.store,attempt,payload)
+            return sealer.archive_label(self.root,self.store,attempt,payload,trigger=trigger)
 
     def row(self, observed, details=True):
         return label_row(self.root,self.store,DAY,instant(observed),self.decision,details=details)
@@ -101,6 +101,36 @@ class LabelCoverageTests(unittest.TestCase):
         self.assertEqual(rejected['status'],'unverified')
         self.assertIsNone(rejected['readyAt'])
 
+
+    def test_manager_activation_is_archived_with_the_label_and_shared_in_the_daily_view(self):
+        invocation='6'*32
+        activated=instant('2026-12-04T20:15:00.010000+08:00')
+        started=instant('2026-12-04T20:15:00.500000+08:00')
+        stale=instant('2026-12-03T20:15:00+08:00')
+        trigger=dict(unit=sealer.TIMER,invocationId=invocation,timerRealtimeUsec=int(stale.timestamp()*1_000_000))
+        manager=dict(timer=sealer.TIMER,service=sealer.SERVICE,invocation_id=invocation,
+                     last_trigger_usec=int(activated.timestamp()*1_000_000),start_limit_interval_usec=10_000_000)
+        fields=dict(manager_clock=manager,manager_clock_error=None,
+                    manager_clock_checked_at='2026-12-04T20:15:00.600000+08:00')
+        with patch.object(sealer,'capture_service_clock',return_value=fields):
+            captured=sealer.capture_label_clock(trigger,started)
+        sealed=self.build('2026-12-04T20:15:01+08:00',invocation,complete=True,trigger=captured)
+        proof=sealed['timerEvidence']
+        self.assertEqual(proof['status'],'manager_clock_verified')
+        self.assertEqual(instant(proof['activatedAt']),activated)
+        self.assertEqual(proof['timerRealtimeUsec'],trigger['timerRealtimeUsec'])
+        self.assertEqual(self.row('2026-12-04T20:15:03+08:00')['latest']['timerEvidence'],proof)
+        with self.assertRaisesRegex(ValueError,'does not match the sealed invocation'):
+            sealer.verified_label_clock(captured,'7'*32,instant('2026-12-04T20:16:00+08:00'))
+
+        stale_fields=dict(fields,manager_clock=dict(manager,last_trigger_usec=trigger['timerRealtimeUsec']))
+        with patch.object(sealer,'capture_service_clock',return_value=stale_fields):
+            unconfirmed=sealer.capture_label_clock(trigger,started)
+        result=sealer.verified_label_clock(unconfirmed,invocation,instant('2026-12-04T20:15:01+08:00'))
+        self.assertEqual(result['status'],'manager_clock_unavailable')
+        self.assertEqual(result['manager_clock_error'],'UnconfirmedActivation')
+        self.assertEqual(result['unconfirmed_manager_clock'],stale_fields['manager_clock'])
+        self.assertIsNone(result['activatedAt'])
 
     def test_pending_retries_bind_to_the_selected_decision_and_visible_labels(self):
         original = self.root/DECISIONS/str(DAY)/self.decision['latest']['id']

@@ -189,7 +189,8 @@ def verify_label_batch(project, destination, catalog, batch_id):
             attempts.append(dict(entryDay=str(day), receipt=name, receiptSha256=row['sha256'],
                                  archiveSha256=receipt['archiveSha256'], status=receipt['status'],
                                  archivedAt=receipt['archiveVerifiedAt'],
-                                 evidenceCutoff=payload['observedAt'], gaps=payload['gaps']))
+                                 evidenceCutoff=payload['observedAt'], gaps=payload['gaps'],
+                                 timerEvidence=receipt.get('timerEvidence')))
         except EVIDENCE_ERRORS as error:
             raise ValueError(f'Label batch attempt did not reproduce ({name}): {error}') from error
     return dict(batchId=batch_id, exportCutoff=index['asOf'], packManifestSha256=sha(pack/'manifest.json'),

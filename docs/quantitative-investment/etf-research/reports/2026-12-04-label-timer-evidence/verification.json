@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "isolatedTimer": {
+    "verifiedAt": "2026-12-03T16:42:45.062380+00:00",
+    "isolated": true,
+    "activatedAt": "2026-12-03T16:42:44.715056+00:00",
+    "journalInvocationMatched": true,
+    "proof": {
+      "status": "manager_clock_verified",
+      "activatedAt": "2026-12-03T16:42:44.715056+00:00",
+      "unit": "etf-label-clock-test-a73e20d86ac5.timer",
+      "invocationId": "fcf522c2517a429da0dd783132eff730",
+      "timerRealtimeUsec": 1796316164715056,
+      "startedAt": "2026-12-03T16:42:44.898412+00:00",
+      "manager_clock": {
+        "timer": "etf-label-clock-test-a73e20d86ac5.timer",
+        "service": "etf-label-clock-test-a73e20d86ac5.service",
+        "invocation_id": "fcf522c2517a429da0dd783132eff730",
+        "last_trigger_usec": 1796316164715056,
+        "start_limit_interval_usec": 10000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-12-03T16:42:44.923565+00:00"
+    }
+  },
+  "productionPreflight": {
+    "verifiedAt": "2026-12-03T16:43:44.711461+00:00",
+    "files": [
+      {
+        "role": "collector",
+        "file": "scripts/seal_observation_labels.py",
+        "previousSha256": "397564f960e5518875916b49682b6340c8f22442cd672d441ff52afdbb0180c4",
+        "installedSha256": "d28b9579d0cd291092f6dc512653ae69eaa595d1ffc661c8c866ca3f5a822110"
+      },
+      {
+        "role": "dashboard",
+        "file": "scripts/seal_observation_labels.py",
+        "previousSha256": "397564f960e5518875916b49682b6340c8f22442cd672d441ff52afdbb0180c4",
+        "installedSha256": "d28b9579d0cd291092f6dc512653ae69eaa595d1ffc661c8c866ca3f5a822110"
+      },
+      {
+        "role": "dashboard",
+        "file": "scripts/observation_label_status.py",
+        "previousSha256": "623c74d75204a7783c16aa8b251cea3c6b90fcdb8cb639328aa00c646b1f52c9",
+        "installedSha256": "482a9da427d4d3705f22052df419d4ecccdd44f50714c2830478efa9d7fc613c"
+      }
+    ],
+    "expectedBindings": 21,
+    "labelStatus": "holding_period_incomplete",
+    "readyAt": null,
+    "nextLabelTimer": "Fri 2026-12-04 20:15:00 CST",
+    "timersIntact": true,
+    "activityCheckpointAsOf": "2026-12-03",
+    "checkpointIntact": true
+  },
+  "focusedPythonTests": 16
+}

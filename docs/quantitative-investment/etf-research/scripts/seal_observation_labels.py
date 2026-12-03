@@ -9,15 +9,18 @@ import re
 from observation_decision_status import decision_row
 from observation_labels import EVIDENCE_ERRORS, assemble_label, label_window
 from etf_research.exchange_calendar import LOADER, calendar_at
+from etf_research.forward_timer import capture_service_clock, confirmed_service_activation
 from etf_research.evidence_archive import capture, verify as verify_archive
 from etf_research.observation_decision_receipt import DECISIONS
 from etf_research.observation_experiment import label_floor
+from etf_research.observation_slots import timer_identity
 from etf_research.policy_events import instant
 from etf_research.publication import create, lock, read, seal, sha, sync_dir, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = 'reports/research-labels'
 TIMER = 'etf-research-label.timer'
+SERVICE = 'etf-research-label.service'
 MAX_PER_RUN = 5
 BINDINGS = (
     LOADER,
@@ -29,6 +32,7 @@ BINDINGS = (
     'src/etf_research/observation_decision_receipt.py','src/etf_research/admission.py',
     'src/etf_research/data.py','src/etf_research/official_history.py',
     'src/etf_research/accounting.py','src/etf_research/baselines.py',
+    'src/etf_research/forward_timer.py','src/etf_research/observation_slots.py','src/etf_research/policy_events.py',
     'data/snapshots/2026-11-04-calendar-08/calendar.json',
 )
 
@@ -37,11 +41,32 @@ def now():
     return datetime.now(timezone.utc)
 
 
-def live_identity(env):
-    invocation=env.get('INVOCATION_ID','')
-    if env.get('TRIGGER_UNIT')!=TIMER or not re.fullmatch('[a-f0-9]{32}',invocation):
-        raise ValueError('Label production requires the independent systemd timer')
-    return invocation
+def capture_label_clock(trigger, started):
+    invocation = trigger['invocationId']
+    fields = capture_service_clock(TIMER, SERVICE, invocation)
+    if (fields['manager_clock'] is not None
+            and confirmed_service_activation(fields, invocation, started.isoformat(), timer=TIMER, service=SERVICE,
+                                             checked_through=fields['manager_clock_checked_at']) is None):
+        fields = dict(fields, unconfirmed_manager_clock=fields['manager_clock'],
+                      manager_clock=None, manager_clock_error='UnconfirmedActivation')
+    return dict(trigger, startedAt=started.isoformat(), **fields)
+
+
+def verified_label_clock(clock, invocation, observed):
+    checked = instant(clock['manager_clock_checked_at'])
+    if (clock['unit'] != TIMER or clock['invocationId'] != invocation
+            or not instant(clock['startedAt']) <= checked <= observed):
+        raise ValueError('Label manager clock does not match the sealed invocation')
+    if clock['manager_clock'] is None:
+        error = clock['manager_clock_error']
+        if not isinstance(error, str) or not error:
+            raise ValueError('Missing label manager clock error')
+        return dict(status='manager_clock_unavailable', activatedAt=None, **clock)
+    activated = confirmed_service_activation(clock, invocation, clock['startedAt'], timer=TIMER, service=SERVICE,
+                                               checked_through=observed.isoformat())
+    if activated is None:
+        raise ValueError('Label manager activation does not prove this invocation')
+    return dict(status='manager_clock_verified', activatedAt=activated.isoformat(), **clock)
 
 
 def verified_label(root, store, folder, *, observed=None):
@@ -70,7 +95,10 @@ def verified_label(root, store, folder, *, observed=None):
             or set(archived['files'])!=set(hashes)
             or any(archived['files'][name]['sha256']!=digest for name,digest in hashes.items())):
         raise ValueError('Label receipt or archived record does not match')
-    return dict(receipt,entryDay=payload['entryDay'],gaps=payload['gaps']),payload
+    result = dict(receipt, entryDay=payload['entryDay'], gaps=payload['gaps'])
+    if 'trigger' in packet:
+        result['timerEvidence'] = verified_label_clock(packet['trigger'], folder.name, instant(payload['observedAt']))
+    return result, payload
 
 
 def check_label(root, store, folder):
@@ -78,14 +106,19 @@ def check_label(root, store, folder):
     return receipt
 
 
-def archive_label(root, store, invocation, payload):
+def archive_label(root, store, invocation, payload, *, trigger=None):
+    if trigger is not None:
+        verified_label_clock(trigger, invocation, instant(payload['observedAt']))
     folder=root/LOG/payload['entryDay']/invocation
     records=folder/'records'
     records.mkdir(parents=True,exist_ok=False)
     available = calendar_at(root,instant(payload['observedAt']))
     bindings={name:sha(root/name) for name in (*BINDINGS,*available.extensions)}
-    create(records/'label.json',dict(schemaVersion=1,invocation=invocation,timer=TIMER,
-                                    computedAt=now().isoformat(),codeSha256=bindings,payload=payload))
+    packet = dict(schemaVersion=1,invocation=invocation,timer=TIMER,
+                  computedAt=now().isoformat(),codeSha256=bindings,payload=payload)
+    if trigger is not None:
+        packet['trigger'] = trigger
+    create(records/'label.json', packet)
     seal(records)
     names=[p.relative_to(root).as_posix() for p in records.iterdir()] + list(bindings)
     archive=capture(root,store,names)
@@ -146,7 +179,11 @@ def pending_windows(root, prices, store, checked_at):
 
 
 def run(root, prices, store):
-    invocation=live_identity(os.environ)
+    trigger = timer_identity(os.environ, TIMER)
+    if trigger is None:
+        raise ValueError('Label production requires the independent systemd timer')
+    invocation = trigger['invocationId']
+    trigger = capture_label_clock(trigger, now())
     with lock(root/'.runtime/research-label.lock'):
         asof=now()
         waiting,issues=pending_windows(root,prices,store,asof)
@@ -154,10 +191,11 @@ def run(root, prices, store):
         for _,entry,folder in waiting[:MAX_PER_RUN]:
             try:
                 payload=assemble_label(prices,root,store,entry,now(),decision_folder=folder)
-                results.append(archive_label(root,store,invocation,payload))
+                results.append(archive_label(root,store,invocation,payload,trigger=trigger))
             except EVIDENCE_ERRORS as error:
                 issues.append(dict(entryDay=str(entry),reason=str(error)[:350]))
-        return dict(observedAt=asof.isoformat(),due=len(waiting),results=results,issues=issues)
+        return dict(observedAt=asof.isoformat(),due=len(waiting),results=results,issues=issues,
+                    timerEvidence=verified_label_clock(trigger, invocation, asof))
 
 
 if __name__=='__main__':
