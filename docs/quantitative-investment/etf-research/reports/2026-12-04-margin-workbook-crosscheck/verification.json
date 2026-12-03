@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-03T21:18:18.654413+00:00",
+  "sourceSnapshot": {
+    "path": "data/snapshots/20261203T211630Z-12ed7565-sse-margin-workbook",
+    "manifestSha256": "cbb573fa01b798a61b536f01c8b1a1a110c1e239c03a5ba67f25a4f12152fa15",
+    "receivedThrough": "2026-12-03T21:16:31.009593+00:00",
+    "forwardEligible": false
+  },
+  "publicReconciliation": {
+    "asOf": "2026-12-03T22:20:00.673760+08:00",
+    "calendarUnknownYear": 2027,
+    "days": [
+      {
+        "day": "2026-11-27",
+        "prior": "2026-11-26",
+        "status": "verified_source",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+        "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+        "detailRows": 2019,
+        "summaryMinusDetailCny": {
+          "rzye": 8529665531,
+          "rzmre": 0,
+          "rzche": 28113852
+        },
+        "priorSummaryBalanceCny": 1101070420322,
+        "summaryBalanceCny": 1106187770027,
+        "balanceResidualCny": 26,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 69852849086,
+        "turnoverCny": "930379000000.00",
+        "financingBuyShare": "0.07507999329950482545285308460",
+        "decomposition": null,
+        "decision": {
+          "entryDay": "2026-11-30",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.07507999329950482545285308460",
+          "readyAt": "2026-11-30T00:52:06.762468+00:00",
+          "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+          "referencedArchives": [
+            "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+          ],
+          "matchedArchives": [
+            "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+          ]
+        }
+      },
+      {
+        "day": "2026-11-30",
+        "prior": "2026-11-27",
+        "status": "verified_source",
+        "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+        "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+        "detailRows": 2019,
+        "summaryMinusDetailCny": {
+          "rzye": 8446017921,
+          "rzmre": 0,
+          "rzche": 83647611
+        },
+        "priorSummaryBalanceCny": 1106187770027,
+        "summaryBalanceCny": 1135798371219,
+        "balanceResidualCny": -23,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 110292801479,
+        "turnoverCny": "1095533000000.00",
+        "financingBuyShare": "0.1006750152473727400270005559",
+        "decomposition": {
+          "sharedSymbols": 2019,
+          "sharedResidualCny": -24,
+          "sharedSymbolsWithNonzeroResidual": 930,
+          "addedSymbols": [],
+          "addedResidualCny": 0,
+          "removedSymbols": [],
+          "removedResidualCny": 0,
+          "changeInSummaryMinusDetailCny": 1,
+          "priorSummaryRevisionCny": 0,
+          "sharedScopeResiduals": {
+            "stockCodes": {
+              "symbols": 1681,
+              "positiveSymbols": 409,
+              "negativeSymbols": 420,
+              "zeroSymbols": 852,
+              "positiveCny": 510,
+              "negativeCny": -518,
+              "netCny": -8
+            },
+            "otherCodes": {
+              "symbols": 338,
+              "positiveSymbols": 43,
+              "negativeSymbols": 58,
+              "zeroSymbols": 237,
+              "positiveCny": 50,
+              "negativeCny": -66,
+              "netCny": -16
+            }
+          },
+          "largestShared": [
+            {
+              "symbol": "688507",
+              "residualCny": -5,
+              "priorBalanceCny": 713061255,
+              "balanceCny": 872304002,
+              "buyCny": 436698672,
+              "reportedRepaymentCny": 277455920,
+              "impliedRepaymentCny": 277455925
+            },
+            {
+              "symbol": "513090",
+              "residualCny": -4,
+              "priorBalanceCny": 2085435017,
+              "balanceCny": 2062866444,
+              "buyCny": 693681218,
+              "reportedRepaymentCny": 716249787,
+              "impliedRepaymentCny": 716249791
+            },
+            {
+              "symbol": "600276",
+              "residualCny": -4,
+              "priorBalanceCny": 4136258946,
+              "balanceCny": 4152994140,
+              "buyCny": 198358758,
+              "reportedRepaymentCny": 181623560,
+              "impliedRepaymentCny": 181623564
+            },
+            {
+              "symbol": "601179",
+              "residualCny": -4,
+              "priorBalanceCny": 1143269294,
+              "balanceCny": 1181651021,
+              "buyCny": 114346109,
+              "reportedRepaymentCny": 75964378,
+              "impliedRepaymentCny": 75964382
+            },
+            {
+              "symbol": "562800",
+              "residualCny": 3,
+              "priorBalanceCny": 86420166,
+              "balanceCny": 74019863,
+              "buyCny": 25759658,
+              "reportedRepaymentCny": 38159964,
+              "impliedRepaymentCny": 38159961
+            },
+            {
+              "symbol": "588000",
+              "residualCny": 3,
+              "priorBalanceCny": 4187023147,
+              "balanceCny": 4432570959,
+              "buyCny": 1646220960,
+              "reportedRepaymentCny": 1400673151,
+              "impliedRepaymentCny": 1400673148
+            }
+          ]
+        },
+        "decision": {
+          "entryDay": "2026-12-01",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.1006750152473727400270005559",
+          "readyAt": "2026-12-01T00:52:08.540559+00:00",
+          "decisionArchiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+          "referencedArchives": [
+            "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+          ],
+          "matchedArchives": [
+            "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+          ]
+        }
+      },
+      {
+        "day": "2026-12-01",
+        "prior": "2026-11-30",
+        "status": "verified_source",
+        "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+        "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+        "detailRows": 2019,
+        "summaryMinusDetailCny": {
+          "rzye": 8438599492,
+          "rzmre": 0,
+          "rzche": 7295511
+        },
+        "priorSummaryBalanceCny": 1135798371219,
+        "summaryBalanceCny": 1143336209939,
+        "balanceResidualCny": 567123418,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 81350625769,
+        "turnoverCny": "888083000000.00",
+        "financingBuyShare": "0.09160250310950665647242431169",
+        "decomposition": {
+          "sharedSymbols": 2019,
+          "sharedResidualCny": 567246336,
+          "sharedSymbolsWithNonzeroResidual": 1886,
+          "addedSymbols": [],
+          "addedResidualCny": 0,
+          "removedSymbols": [],
+          "removedResidualCny": 0,
+          "changeInSummaryMinusDetailCny": -122918,
+          "priorSummaryRevisionCny": 0,
+          "sharedScopeResiduals": {
+            "stockCodes": {
+              "symbols": 1681,
+              "positiveSymbols": 890,
+              "negativeSymbols": 769,
+              "zeroSymbols": 22,
+              "positiveCny": 957118987,
+              "negativeCny": -432415867,
+              "netCny": 524703120
+            },
+            "otherCodes": {
+              "symbols": 338,
+              "positiveSymbols": 124,
+              "negativeSymbols": 103,
+              "zeroSymbols": 111,
+              "positiveCny": 75168179,
+              "negativeCny": -32624963,
+              "netCny": 42543216
+            }
+          },
+          "largestShared": [
+            {
+              "symbol": "600036",
+              "residualCny": 27147988,
+              "priorBalanceCny": 9232233142,
+              "balanceCny": 9368765816,
+              "buyCny": 432629552,
+              "reportedRepaymentCny": 323244866,
+              "impliedRepaymentCny": 296096878
+            },
+            {
+              "symbol": "601318",
+              "residualCny": 26058768,
+              "priorBalanceCny": 33158718319,
+              "balanceCny": 33349728249,
+              "buyCny": 492598486,
+              "reportedRepaymentCny": 327647324,
+              "impliedRepaymentCny": 301588556
+            },
+            {
+              "symbol": "600519",
+              "residualCny": 25827121,
+              "priorBalanceCny": 14383726018,
+              "balanceCny": 14451232459,
+              "buyCny": 416162660,
+              "reportedRepaymentCny": 374483340,
+              "impliedRepaymentCny": 348656219
+            },
+            {
+              "symbol": "600206",
+              "residualCny": 24792706,
+              "priorBalanceCny": 1055103017,
+              "balanceCny": 1116935968,
+              "buyCny": 459899448,
+              "reportedRepaymentCny": 422859203,
+              "impliedRepaymentCny": 398066497
+            },
+            {
+              "symbol": "688629",
+              "residualCny": 18832572,
+              "priorBalanceCny": 1503425063,
+              "balanceCny": 1726244882,
+              "buyCny": 1018923033,
+              "reportedRepaymentCny": 814935786,
+              "impliedRepaymentCny": 796103214
+            },
+            {
+              "symbol": "600839",
+              "residualCny": -17118537,
+              "priorBalanceCny": 1467772154,
+              "balanceCny": 1498609686,
+              "buyCny": 400641825,
+              "reportedRepaymentCny": 352685756,
+              "impliedRepaymentCny": 369804293
+            }
+          ]
+        },
+        "decision": {
+          "entryDay": "2026-12-02",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.09160250310950665647242431169",
+          "readyAt": "2026-12-02T00:52:09.971653+00:00",
+          "decisionArchiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+          "referencedArchives": [
+            "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+          ],
+          "matchedArchives": [
+            "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+          ]
+        }
+      },
+      {
+        "day": "2026-12-02",
+        "prior": "2026-12-01",
+        "status": "verified_source",
+        "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+        "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+        "detailRows": 2020,
+        "summaryMinusDetailCny": {
+          "rzye": 8421727818,
+          "rzmre": 0,
+          "rzche": 16810344
+        },
+        "priorSummaryBalanceCny": 1143336209939,
+        "summaryBalanceCny": 1150243340497,
+        "balanceResidualCny": 413026187,
+        "reconciledFinancingNetCny": null,
+        "stockFinancingBuyCny": 80874131825,
+        "turnoverCny": "836453000000.00",
+        "financingBuyShare": "0.09668700073405200292186171847",
+        "decomposition": {
+          "sharedSymbols": 2019,
+          "sharedResidualCny": 413087517,
+          "sharedSymbolsWithNonzeroResidual": 1980,
+          "addedSymbols": [
+            "688845"
+          ],
+          "addedResidualCny": 0,
+          "removedSymbols": [],
+          "removedResidualCny": 0,
+          "changeInSummaryMinusDetailCny": -61330,
+          "priorSummaryRevisionCny": 0,
+          "sharedScopeResiduals": {
+            "stockCodes": {
+              "symbols": 1681,
+              "positiveSymbols": 889,
+              "negativeSymbols": 791,
+              "zeroSymbols": 1,
+              "positiveCny": 1121341557,
+              "negativeCny": -761311861,
+              "netCny": 360029696
+            },
+            "otherCodes": {
+              "symbols": 338,
+              "positiveSymbols": 159,
+              "negativeSymbols": 141,
+              "zeroSymbols": 38,
+              "positiveCny": 154064295,
+              "negativeCny": -101006474,
+              "netCny": 53057821
+            }
+          },
+          "largestShared": [
+            {
+              "symbol": "600595",
+              "residualCny": 66271555,
+              "priorBalanceCny": 622541770,
+              "balanceCny": 679955795,
+              "buyCny": 28280503,
+              "reportedRepaymentCny": 37138033,
+              "impliedRepaymentCny": -29133522
+            },
+            {
+              "symbol": "688766",
+              "residualCny": 31824419,
+              "priorBalanceCny": 1794482293,
+              "balanceCny": 1791824200,
+              "buyCny": 275780860,
+              "reportedRepaymentCny": 310263372,
+              "impliedRepaymentCny": 278438953
+            },
+            {
+              "symbol": "601100",
+              "residualCny": -26739785,
+              "priorBalanceCny": 511940473,
+              "balanceCny": 497230293,
+              "buyCny": 48213678,
+              "reportedRepaymentCny": 36184073,
+              "impliedRepaymentCny": 62923858
+            },
+            {
+              "symbol": "600487",
+              "residualCny": 24738862,
+              "priorBalanceCny": 5431410310,
+              "balanceCny": 5495309333,
+              "buyCny": 784254361,
+              "reportedRepaymentCny": 745094200,
+              "impliedRepaymentCny": 720355338
+            },
+            {
+              "symbol": "600825",
+              "residualCny": -22182516,
+              "priorBalanceCny": 588205865,
+              "balanceCny": 605137130,
+              "buyCny": 300435846,
+              "reportedRepaymentCny": 261322065,
+              "impliedRepaymentCny": 283504581
+            },
+            {
+              "symbol": "600549",
+              "residualCny": 19162730,
+              "priorBalanceCny": 2177427132,
+              "balanceCny": 2341173165,
+              "buyCny": 480176912,
+              "reportedRepaymentCny": 335593609,
+              "impliedRepaymentCny": 316430879
+            }
+          ]
+        },
+        "decision": {
+          "entryDay": "2026-12-03",
+          "status": "reproduced",
+          "feature": "stockFinancingBuyShare",
+          "value": "0.09668700073405200292186171847",
+          "readyAt": "2026-12-03T00:52:11.606949+00:00",
+          "decisionArchiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+          "referencedArchives": [
+            "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+          ],
+          "matchedArchives": [
+            "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+          ]
+        }
+      },
+      {
+        "day": "2026-12-03",
+        "status": "no_verified_scheduled_margin",
+        "decision": {
+          "entryDay": "2026-12-04",
+          "status": "pending"
+        },
+        "archiveIssues": []
+      }
+    ]
+  },
+  "workbookReconciliation": {
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "jsonArchiveSha256": "087b1492e77ab8721b55bfbda631293729ca09b4595ef3a5c9c3a77bf8052936",
+      "workbookSha256": "26573d1ed31921e675350e6e663259035ac5a72ad98e177bf6378e28ef4e1c5c",
+      "workbookReceivedAt": "2026-12-03T21:16:30.765896+00:00",
+      "securityRows": 2019,
+      "matchingSummaryFields": 6,
+      "matchingDetailFields": 12114,
+      "detailRepaymentCny": 61675320065,
+      "marketRepaymentCny": 61724016978,
+      "detailMinusMarketRepaymentCny": -48696913
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "jsonArchiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+      "workbookSha256": "1dc4b868fc20e8f69d1ff700f6b0f7a37dea410f695aa1f14beb705481002061",
+      "workbookReceivedAt": "2026-12-03T21:16:30.754847+00:00",
+      "securityRows": 2019,
+      "matchingSummaryFields": 6,
+      "matchingDetailFields": 12114,
+      "detailRepaymentCny": 91110959313,
+      "marketRepaymentCny": 91118254824,
+      "detailMinusMarketRepaymentCny": -7295511
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "jsonArchiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+      "workbookSha256": "4edea30038b37084c5066253791a5f411028d22ea004596c32651c2007a611c4",
+      "workbookReceivedAt": "2026-12-03T21:16:31.009593+00:00",
+      "securityRows": 2020,
+      "matchingSummaryFields": 6,
+      "matchingDetailFields": 12120,
+      "detailRepaymentCny": 97072919966,
+      "marketRepaymentCny": 97089730310,
+      "detailMinusMarketRepaymentCny": -16810344
+    }
+  },
+  "pendingWorkbook": {
+    "day": "2026-12-03",
+    "receivedAt": "2026-12-03T21:16:31.007624+00:00",
+    "httpStatus": 404,
+    "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+    "url": "https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20261203.xls"
+  }
+}

@@ -30,15 +30,27 @@ def first_published_batch():
 
 class ObservationRepositoryTests(unittest.TestCase):
     def test_financing_components_reconcile_with_revised_prior_summary(self):
-        previous = dict(detail={'600000': {'rzye': 100}, '600001': {'rzye': 20}},
-                        summary={'rzye': 140}, totals={'rzye': 120})
-        current = dict(day='2026-12-02', previousSummary={'rzye': 141},
+        previous = dict(detail={'600000': {'rzye': 100}, '600001': {'rzye': 20},
+                                '510300': {'rzye': 5}, '511010': {'rzye': 0}},
+                        summary={'rzye': 145}, totals={'rzye': 125})
+        current = dict(day='2026-12-02', previousSummary={'rzye': 146},
                        detail={'600000': {'rzye': 115, 'rzmre': 20, 'rzche': 6},
-                               '600002': {'rzye': 12, 'rzmre': 0, 'rzche': 0}},
+                               '600002': {'rzye': 12, 'rzmre': 0, 'rzche': 0},
+                               '510300': {'rzye': 5, 'rzmre': 2, 'rzche': 1},
+                               '511010': {'rzye': 0, 'rzmre': 0, 'rzche': 0}},
                        summaryGap={'rzye': 19, 'rzmre': 0, 'rzche': 3},
-                       margin={'balanceIdentity': {'residualCny': '-6'}})
+                       margin={'balanceIdentity': {'residualCny': '-7'}})
         parts = decompose(current, previous)
-        self.assertEqual(parts['sharedResidualCny'], 1)
+        self.assertEqual(parts['sharedResidualCny'], 0)
+        self.assertEqual(parts['sharedScopeResiduals'], {
+            'stockCodes': dict(symbols=1, positiveSymbols=1, negativeSymbols=0, zeroSymbols=0,
+                               positiveCny=1, negativeCny=0, netCny=1),
+            'otherCodes': dict(symbols=2, positiveSymbols=0, negativeSymbols=1, zeroSymbols=1,
+                               positiveCny=0, negativeCny=-1, netCny=-1),
+        })
+        self.assertEqual(parts['largestShared'][0],
+                         dict(symbol='510300', residualCny=-1, priorBalanceCny=5, balanceCny=5,
+                              buyCny=2, reportedRepaymentCny=1, impliedRepaymentCny=2))
         self.assertEqual(parts['addedSymbols'], ['600002'])
         self.assertEqual(parts['addedResidualCny'], 12)
         self.assertEqual(parts['removedSymbols'], ['600001'])

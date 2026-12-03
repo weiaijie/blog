@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from collect_sse_research_day import announced_pages, margin_row
-from market_state_pilot import amount, financing_detail, result, turnover
+from market_state_pilot import CODES, amount, financing_detail, result, turnover
 from observation_decision_status import decision_row
 from observation_status import archive_index, expected_days
 from etf_research.admission import completed_date
@@ -44,6 +44,14 @@ def read_capture(root, receipt, record):
                 turnover=str(traded) if traded is not None else None, archive=receipt['archive'], archivedAt=receipt['archiveVerifiedAt'])
 
 
+def residual_totals(values):
+    positives = [value for value in values if value > 0]
+    negatives = [value for value in values if value < 0]
+    return dict(symbols=len(values), positiveSymbols=len(positives), negativeSymbols=len(negatives),
+                zeroSymbols=len(values)-len(positives)-len(negatives),
+                positiveCny=sum(positives), negativeCny=sum(negatives), netCny=sum(values))
+
+
 def decompose(current, previous):
     today, prior = current['detail'], previous['detail']
     common, entered, left = today.keys() & prior.keys(), today.keys() - prior.keys(), prior.keys() - today.keys()
@@ -59,14 +67,26 @@ def decompose(current, previous):
     shared = sum(residuals.values())
     if shared+added+removed+bridge != int(current['margin']['balanceIdentity']['residualCny']):
         raise ValueError(f'Financing decomposition does not add up for {current["day"]}')
-    largest = sorted(residuals, key=lambda code: (-abs(residuals[code]), code))[:6]
+    stock_residuals = [value for code, value in residuals.items() if code[:3] in CODES]
+    other_residuals = [value for code, value in residuals.items() if code[:3] not in CODES]
+    largest = []
+    for code in sorted(residuals, key=lambda code: (-abs(residuals[code]), code))[:6]:
+        current_balance = amount(today[code], 'rzye')
+        prior_balance = amount(prior[code], 'rzye')
+        buy = amount(today[code], 'rzmre')
+        repayment = amount(today[code], 'rzche')
+        largest.append(dict(symbol=code, residualCny=residuals[code], priorBalanceCny=prior_balance,
+                            balanceCny=current_balance, buyCny=buy, reportedRepaymentCny=repayment,
+                            impliedRepaymentCny=prior_balance+buy-current_balance))
     return dict(sharedSymbols=len(common), sharedResidualCny=shared,
                 sharedSymbolsWithNonzeroResidual=sum(value!=0 for value in residuals.values()),
                 addedSymbols=sorted(entered), addedResidualCny=added,
                 removedSymbols=sorted(left), removedResidualCny=removed,
                 changeInSummaryMinusDetailCny=bridge,
                 priorSummaryRevisionCny=previous_summary-amount(previous['summary'], 'rzye'),
-                largestShared=[dict(symbol=code, residualCny=residuals[code]) for code in largest])
+                sharedScopeResiduals=dict(stockCodes=residual_totals(stock_residuals),
+                                          otherCodes=residual_totals(other_residuals)),
+                largestShared=largest)
 
 
 def decision_evidence(root, store, day, following, captures, observed):
