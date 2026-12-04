@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "official": {
+    "policySnapshot": "data/snapshots/20261204T061754545616Z-official-policy-recheck",
+    "noticeSnapshot": "data/snapshots/20261204T061754545616Z-preclose-etf-notices",
+    "policy": {
+      "checkedAt": "2026-12-04T06:17:55.844033+00:00",
+      "forwardEligible": false,
+      "observedCandidates": 11,
+      "sources": [
+        {
+          "name": "gov_list",
+          "url": "https://www.gov.cn/yaowen/liebiao/YAOWENLIEBIAO.json",
+          "receivedAt": "2026-12-04T06:17:54.610007+00:00",
+          "status": 200,
+          "sha256": "79eeec691af1f60ece33021b3c059647d19ea296c8e556b466f8a65209fe3e47",
+          "attempts": 1,
+          "sameAsEarlier": true
+        },
+        {
+          "name": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/index.shtml",
+          "receivedAt": "2026-12-04T06:17:54.714435+00:00",
+          "status": 200,
+          "sha256": "ade94c7a6b765ee9151d2fd8f7b303a90f7b436d8533fbeed3183bb5ae22ad92",
+          "attempts": 1,
+          "sameAsEarlier": false
+        },
+        {
+          "name": "csrc_news_feed",
+          "url": "https://www.csrc.gov.cn/searchList/a1a078ee0bc54721ab6b148884c784a8?_isAgg=true&_isJson=true&_pageSize=18&_template=index&_rangeTimeGte=&_channelName=&page=1",
+          "receivedAt": "2026-12-04T06:17:54.946681+00:00",
+          "status": 200,
+          "sha256": "3066d2f1443974e9e01a16b1f1c202191acbd7601da63e7b506516eaad796006",
+          "attempts": 1,
+          "sameAsEarlier": true
+        }
+      ],
+      "registeredBodies": [
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+          "title": "中国证监会发布《关于资本市场支持构建房地产发展新模式的意见》",
+          "indexDate": null,
+          "published_at": "2026-08-28T19:09:54+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+          "receivedAt": "2026-12-04T06:17:55.094753+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.094887+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+          "comparedSha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7671953/content.shtml",
+          "title": "证券监管部门联合公安机关依法处罚编造传播资本市场虚假信息行为 公布4起典型案例",
+          "indexDate": null,
+          "published_at": "2026-11-20T16:45:00+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "1fe50a39b9f304ccc96a3d757728e835dc7513e5104133177e2e2af069ab6c9b",
+          "receivedAt": "2026-12-04T06:17:55.164900+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.165031+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "da58f9a8c4ba90d83c7439efee4734cbd31c3d306b30fde1dbe9fd14db3d7baa",
+          "comparedSha256": "1fe50a39b9f304ccc96a3d757728e835dc7513e5104133177e2e2af069ab6c9b",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+          "title": "国务院常务会议：促进资本市场平稳健康发展",
+          "indexDate": null,
+          "published_at": "2026-11-27T12:46:39+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+          "receivedAt": "2026-12-04T06:17:55.248130+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.248306+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "2631ff8dd8e9ab43751c1597783a304524e27b1fe1e92360f225c8ea2745b9aa",
+          "comparedSha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+          "title": "中国证监会传达学习贯彻国务院常务会议精神",
+          "indexDate": null,
+          "published_at": "2026-11-27T19:10:03+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+          "receivedAt": "2026-12-04T06:17:55.322384+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.322513+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+          "comparedSha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+          "title": "《公开募集证券投资基金销售费用管理规定》公开征求意见的反馈情况",
+          "indexDate": null,
+          "published_at": "2026-08-22T21:07:22+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+          "receivedAt": "2026-12-04T06:17:55.388933+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.389054+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa",
+          "comparedSha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+          "title": "《公开募集证券投资基金业绩比较基准指引》公开征求意见的反馈情况",
+          "indexDate": null,
+          "published_at": "2026-08-22T21:07:23+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+          "receivedAt": "2026-12-04T06:17:55.463264+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.463335+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+          "comparedSha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+          "title": "《公开募集证券投资基金信息披露内容与格式准则第2号—定期报告的内容与格式》公开征求意见的反馈情况",
+          "indexDate": null,
+          "published_at": "2026-08-22T21:07:11+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+          "receivedAt": "2026-12-04T06:17:55.534884+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.535019+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+          "comparedSha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+          "title": "关于就《公开募集证券投资基金运作管理办法（征求意见稿）》及配套规则公开征求意见的通知",
+          "indexDate": null,
+          "published_at": "2026-10-09T17:55:30+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+          "receivedAt": "2026-12-04T06:17:55.601754+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.601920+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+          "comparedSha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+          "title": "统筹发展和安全 坚持开放与合作 奋力谱写资本市场“十五五”高质量发展新篇章——吴清主席在2026金融街论坛年会上的主题演讲",
+          "indexDate": null,
+          "published_at": "2026-10-19T18:21:29+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+          "receivedAt": "2026-12-04T06:17:55.685940+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.686114+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+          "comparedSha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+          "exactPriorBody": true
+        },
+        {
+          "index": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+          "title": "吴清主席在首届中国资本市场学术年会开幕式上的致辞",
+          "indexDate": null,
+          "published_at": "2026-11-14T11:56:08+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+          "receivedAt": "2026-12-04T06:17:55.769523+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.769659+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+          "comparedSha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+          "exactPriorBody": true
+        },
+        {
+          "index": "gov_list",
+          "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+          "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
+          "indexDate": "2026-11-27",
+          "published_at": "2026-11-27T12:25:00+08:00",
+          "published_at_precision": "second",
+          "timezone": "Asia/Shanghai",
+          "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+          "receivedAt": "2026-12-04T06:17:55.833107+00:00",
+          "candidateCheckedAt": "2026-12-04T06:17:55.833226+00:00",
+          "featureReadyAt": null,
+          "signalEligible": false,
+          "status": "pending_review",
+          "revisionKey": "8dd8a976175c15d0e0512e6486c59928aa7592ea6ca0c1859b0776e5ef8cdf5e",
+          "comparedSha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+          "exactPriorBody": true
+        }
+      ],
+      "issues": {}
+    },
+    "notices": {
+      "checkedAt": "2026-12-04T06:17:56.161403+00:00",
+      "forwardEligible": false,
+      "symbols": {
+        "510300": {
+          "requestedAt": "2026-12-04T06:17:55.941352+00:00",
+          "receivedAt": "2026-12-04T06:17:56.044316+00:00",
+          "httpStatus": 200,
+          "sha256": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767",
+          "status": "verified_snapshot",
+          "count": 261,
+          "latestCatalogDate": "2026-11-26",
+          "previousCount": 261,
+          "changes": [],
+          "previousSha256": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767"
+        },
+        "511010": {
+          "requestedAt": "2026-12-04T06:17:56.052317+00:00",
+          "receivedAt": "2026-12-04T06:17:56.147167+00:00",
+          "httpStatus": 200,
+          "sha256": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef",
+          "status": "verified_snapshot",
+          "count": 230,
+          "latestCatalogDate": "2026-11-02",
+          "previousCount": 230,
+          "changes": [],
+          "previousSha256": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef"
+        }
+      },
+      "changedNoticeBodies": []
+    },
+    "live": {
+      "reportedAt": "2026-12-04T06:17:56.217351+00:00",
+      "decisions": {
+        "expected": 5,
+        "sealedOnTime": 5,
+        "eligibleInputDays": 5,
+        "gaps": 0
+      },
+      "labels": {
+        "due": 0,
+        "ready": 0,
+        "gaps": 0,
+        "holding": 5,
+        "unknownCalendar": 0
+      },
+      "officialReviews": {
+        "schemaVersion": 1,
+        "asOf": "2026-12-04T06:18:00.291808+00:00",
+        "reviewedRevisions": 11,
+        "independentEventIds": [
+          "state-council-2026-11-27-stabilization"
+        ],
+        "independentEvents": [
+          {
+            "eventId": "state-council-2026-11-27-stabilization",
+            "themeId": "capital-market-stabilization",
+            "stage": "deployment",
+            "revision": 1,
+            "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+            "sources": [
+              {
+                "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+                "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+                "role": "government_reprint",
+                "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
+                "capturedAt": "2026-11-27T09:20:55.448229+00:00",
+                "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/inputs/20261127T092054Z-2aa2539c-policy-etf-day/policy_23de8e25a8bddb15adf5.body"
+              },
+              {
+                "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+                "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+                "role": "government_reprint",
+                "title": "国务院常务会议：促进资本市场平稳健康发展",
+                "capturedAt": "2026-11-27T09:20:55.486213+00:00",
+                "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/inputs/20261127T092054Z-2aa2539c-policy-etf-day/policy_4869f30d88225000de28.body"
+              }
+            ]
+          }
+        ],
+        "followups": [
+          {
+            "parentEventId": "state-council-2026-11-27-stabilization",
+            "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+            "publishedAt": "2026-11-27T19:10:03+08:00",
+            "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+            "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+            "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/inputs/20261127T115450Z-562e98af-policy-etf-day/policy_054d847ad3b60d82979c.body"
+          }
+        ],
+        "lastReviewAt": "2026-11-27T12:25:15.443387+00:00"
+      },
+      "pendingRevisions": 0,
+      "firstWindow": {
+        "status": "holding_period_incomplete",
+        "sessions": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "notBefore": "2026-12-04T16:00:00+08:00",
+        "verifiedCloses": 4,
+        "expectedCloses": 5,
+        "openingStatus": "opening_matched"
+      }
+    }
+  },
+  "monday": {
+    "regionalSnapshot": "data/snapshots/20261204T061943399594Z-csrc-regional-warnings",
+    "homepageDelta": {
+      "previous": {
+        "receivedAt": "2026-12-04T05:25:28.323478+00:00",
+        "sha256": "da837377f0020cb1d66095098fb68c4620c035ae895e147a3f60d91ed0fa9847"
+      },
+      "current": {
+        "receivedAt": "2026-12-04T06:17:54.714435+00:00",
+        "sha256": "ade94c7a6b765ee9151d2fd8f7b303a90f7b436d8533fbeed3183bb5ae22ad92"
+      },
+      "addedHomepageLinks": [
+        {
+          "url": "https://www.csrc.gov.cn/guangdong/c104560/c7675001/content.shtml",
+          "title": "关于对广东汇融诚私募基金管理有限公司采取出具警示函措施的决定【2026】220号"
+        },
+        {
+          "url": "https://www.csrc.gov.cn/guangdong/c104560/c7675009/content.shtml",
+          "title": "关于对广州巴道私募证券投资基金管理有限责任公司采取出具警示函措施的决定【2026】221号"
+        }
+      ],
+      "removedHomepageLinks": [
+        {
+          "url": "https://www.csrc.gov.cn/shenzhen/c104320/c7674676/content.shtml",
+          "title": "深圳证监局关于对华讯方舟科技有限公司采取责令改正措施的决定"
+        },
+        {
+          "url": "https://www.csrc.gov.cn/sichuan/c104902/c7674674/content.shtml",
+          "title": "关于对成都都江堰投资发展集团有限公司、何劲松、刘非洋采取出具警示函措施的决定"
+        }
+      ],
+      "addedRegisteredCandidates": [],
+      "removedRegisteredCandidates": []
+    },
+    "regionalBodies": [
+      {
+        "url": "https://www.csrc.gov.cn/guangdong/c104560/c7675001/content.shtml",
+        "title": "关于对广东汇融诚私募基金管理有限公司采取出具警示函措施的决定【2026】220号",
+        "request": "csrc_regional_1",
+        "status": 200,
+        "sha256": "e8999574b784e1cb2823f8f71f6ffed300ebe5f213be5622219ea4d26e959900",
+        "receivedAt": "2026-12-04T06:19:43.499012+00:00",
+        "forwardEligible": false,
+        "titleFromSource": "关于对广东汇融诚私募基金管理有限公司采取出具警示函措施的决定【2026】220号",
+        "publication": "2026-12-04 14:02:41",
+        "sourceLinks": [
+          "7675001/files/关于对广东汇融诚私募基金管理有限公司采取出具警示函措施的决定【2026】220号.docx"
+        ]
+      },
+      {
+        "url": "https://www.csrc.gov.cn/guangdong/c104560/c7675009/content.shtml",
+        "title": "关于对广州巴道私募证券投资基金管理有限责任公司采取出具警示函措施的决定【2026】221号",
+        "request": "csrc_regional_2",
+        "status": 200,
+        "sha256": "9eb9bf8959876d366b34ce1e8ea376904a14425a33b17b05ad7b6cca7a011a5b",
+        "receivedAt": "2026-12-04T06:19:43.594508+00:00",
+        "forwardEligible": false,
+        "titleFromSource": "关于对广州巴道私募证券投资基金管理有限责任公司采取出具警示函措施的决定【2026】221号",
+        "publication": "2026-12-04 14:05:36",
+        "sourceLinks": [
+          "7675009/files/关于对广州巴道私募证券投资基金管理有限责任公司采取出具警示函措施的决定【2026】221号.docx"
+        ]
+      }
+    ],
+    "mondayWindow": {
+      "asOf": "2026-12-04T06:19:43.642868+00:00",
+      "entry": "2026-12-07",
+      "coveredIntervals": 4,
+      "expectedIntervals": 5,
+      "admittedCount": null,
+      "pendingSlots": [
+        "2026-12-04T19:40:00+08:00",
+        "2026-12-05T08:25:00+08:00",
+        "2026-12-05T19:40:00+08:00",
+        "2026-12-06T08:25:00+08:00",
+        "2026-12-06T19:40:00+08:00",
+        "2026-12-07T08:25:00+08:00"
+      ],
+      "requiredDailyTimes": [
+        "08:25:00",
+        "19:40:00"
+      ],
+      "observedReviewedEventIds": [],
+      "intervals": [
+        {
+          "startAt": "2026-11-30T08:55:00+08:00",
+          "endAt": "2026-12-01T08:55:00+08:00",
+          "sourceScope": "gov-list-csrc-home",
+          "complete": true,
+          "missingPolls": [],
+          "upcomingPolls": [],
+          "pendingReviews": []
+        },
+        {
+          "startAt": "2026-12-01T08:55:00+08:00",
+          "endAt": "2026-12-02T08:55:00+08:00",
+          "sourceScope": "gov-list-csrc-home",
+          "complete": true,
+          "missingPolls": [],
+          "upcomingPolls": [],
+          "pendingReviews": []
+        },
+        {
+          "startAt": "2026-12-02T08:55:00+08:00",
+          "endAt": "2026-12-03T08:55:00+08:00",
+          "sourceScope": "gov-list-csrc-home",
+          "complete": true,
+          "missingPolls": [],
+          "upcomingPolls": [],
+          "pendingReviews": []
+        },
+        {
+          "startAt": "2026-12-03T08:55:00+08:00",
+          "endAt": "2026-12-04T08:55:00+08:00",
+          "sourceScope": "gov-list-csrc-home",
+          "complete": true,
+          "missingPolls": [],
+          "upcomingPolls": [],
+          "pendingReviews": []
+        },
+        {
+          "startAt": "2026-12-04T08:55:00+08:00",
+          "endAt": "2026-12-07T08:55:00+08:00",
+          "sourceScope": "gov-list-csrc-home",
+          "complete": false,
+          "missingPolls": [],
+          "upcomingPolls": [
+            "2026-12-04T19:40:00+08:00",
+            "2026-12-05T08:25:00+08:00",
+            "2026-12-05T19:40:00+08:00",
+            "2026-12-06T08:25:00+08:00",
+            "2026-12-06T19:40:00+08:00",
+            "2026-12-07T08:25:00+08:00"
+          ],
+          "pendingReviews": []
+        }
+      ]
+    }
+  },
+  "sourceAudit": {
+    "reviewCutoff": "2026-12-03T14:20:00.673760+00:00",
+    "registeredArticleCoverage": {
+      "exact_review": 11
+    },
+    "githubFormalBatchCount": 7
+  },
+  "timerAudit": {
+    "calendarExpressions": [
+      "*-*-* 08:25:00 Asia/Shanghai",
+      "*-*-* 08:34:00 Asia/Shanghai",
+      "*-*-* 19:40:00 Asia/Shanghai"
+    ],
+    "matchedPendingSlots": [
+      "2026-12-04T19:40:00+08:00",
+      "2026-12-05T08:25:00+08:00",
+      "2026-12-05T19:40:00+08:00",
+      "2026-12-06T08:25:00+08:00",
+      "2026-12-06T19:40:00+08:00",
+      "2026-12-07T08:25:00+08:00"
+    ],
+    "executed": false
+  },
+  "attachmentAudit": {
+    "archivesVerifiedOnSeparateFilesystems": true,
+    "verifiedArchiveFiles": 10,
+    "archiveManifestSha256": "4e62a9dd73185f8e91b22ff08a47579c9fefd4423c7609a1b337ba7c693f195d",
+    "publiclyArchivedBodies": false,
+    "reason": "embedded_editor_metadata",
+    "attachments": [
+      {
+        "pageUrl": "https://www.csrc.gov.cn/guangdong/c104560/c7675001/content.shtml",
+        "attachmentUrl": "https://www.csrc.gov.cn/guangdong/c104560/c7675001/7675001/files/%E5%85%B3%E4%BA%8E%E5%AF%B9%E5%B9%BF%E4%B8%9C%E6%B1%87%E8%9E%8D%E8%AF%9A%E7%A7%81%E5%8B%9F%E5%9F%BA%E9%87%91%E7%AE%A1%E7%90%86%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E9%87%87%E5%8F%96%E5%87%BA%E5%85%B7%E8%AD%A6%E7%A4%BA%E5%87%BD%E6%8E%AA%E6%96%BD%E7%9A%84%E5%86%B3%E5%AE%9A%E3%80%902026%E3%80%91220%E5%8F%B7.docx",
+        "request": "warning_attachment_1",
+        "sha256": "e738cc7b3f17f6a395b340764efeb02c2b882e246ef7609196ea0ddb7fc5391d",
+        "receivedAt": "2026-12-04T06:20:34.415303+00:00",
+        "httpStatus": 200,
+        "verifiedContainer": true,
+        "hasWordMedia": false
+      },
+      {
+        "pageUrl": "https://www.csrc.gov.cn/guangdong/c104560/c7675009/content.shtml",
+        "attachmentUrl": "https://www.csrc.gov.cn/guangdong/c104560/c7675009/7675009/files/%E5%85%B3%E4%BA%8E%E5%AF%B9%E5%B9%BF%E5%B7%9E%E5%B7%B4%E9%81%93%E7%A7%81%E5%8B%9F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E7%AE%A1%E7%90%86%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8%E9%87%87%E5%8F%96%E5%87%BA%E5%85%B7%E8%AD%A6%E7%A4%BA%E5%87%BD%E6%8E%AA%E6%96%BD%E7%9A%84%E5%86%B3%E5%AE%9A%E3%80%902026%E3%80%91221%E5%8F%B7.docx",
+        "request": "warning_attachment_2",
+        "sha256": "e1a206a156dc33871b00886dccd7e616ef8cf86a6982254bfb2d98516dce010d",
+        "receivedAt": "2026-12-04T06:20:34.614737+00:00",
+        "httpStatus": 200,
+        "verifiedContainer": true,
+        "hasWordMedia": false
+      }
+    ]
+  }
+}
