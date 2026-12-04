@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+前瞻成交范围敏感性新增 18 户逐日分解，378 条差额对上两个场景的权益。保留原越界模拟成交和固定研究口径。[逐日盈亏归因](reports/2026-12-04-forward-range-attribution/README.md)
+
 前端构建可逐字节核对跨主机产物。已用 GitHub 原字节复验首五次盘前决定、开盘取证和原 18 户账本。[复验与来源](reports/2026-12-04-cross-host-release-replay/README.md)
 
 样本外五日窗口已接入公开日历边界审计。可逐日说明跨区间排除及跨年待核定；2027 年可配对上限继续等待双源正式准入。[窗口审计](reports/2026-12-04-calendar-window-boundaries/README.md)

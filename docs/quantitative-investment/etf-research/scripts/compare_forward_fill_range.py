@@ -7,7 +7,7 @@ import json
 
 import backtrader as bt
 
-from audit_forward_ledger import published_forward_inputs
+from audit_forward_ledger import FIELDS, published_forward_inputs, reconcile_account, wire
 from forward_milestones import ROOT
 from etf_research.backtrader_adapter import replay_targets
 from etf_research.baselines import SCENARIOS, STRATEGIES, SYMBOLS, trend_weights
@@ -67,7 +67,54 @@ def summarize(book):
                 endingUnits={s:book['daily'][-1]['units_'+s] for s in SYMBOLS})
 
 
-def account_comparison(data, portfolio, schedule):
+def audit_replayed_account(data, replay, summary):
+    """Normalize Backtrader's floating cash representation before Decimal ledger checks."""
+    normalized = json.loads(encode(replay))
+    initial = D(summary['initial_cash'])
+    exponent = min([-3,initial.normalize().as_tuple().exponent,
+                    *(event.per_share.normalize().as_tuple().exponent for event in data.dividends)])
+    quantum = D(1).scaleb(exponent)
+    for row in normalized['daily']:
+        for key in ('equity','cash','available_cash','receivables'):
+            value = D(row[key])
+            rounded = value.quantize(quantum)
+            if abs(value-rounded)>MONEY_TOLERANCE:
+                raise ValueError('Backtrader money cannot be normalized to the verified ledger precision')
+            row[key] = str(rounded)
+    trades = [item for item in normalized['journal'] if item['kind']=='trade']
+    metrics = dict(netPnlCny=str(D(normalized['daily'][-1]['equity'])-initial),trades=len(trades),
+                   commissionsCny=sum(D(item['commission']) for item in trades),
+                   taxCny=sum(D(item['tax']) for item in trades),
+                   slippageCny=sum(abs(D(item['fill_price'])-D(item['raw_price']))*item['units'] for item in trades))
+    return reconcile_account(data,data.sessions,dict(normalized,summary=summary),metrics)
+
+
+def daily_attribution(frozen, ranged, equity):
+    totals = {symbol:dict.fromkeys(FIELDS,D(0)) for symbol in SYMBOLS}
+    days = []
+    cumulative = D(0)
+    for earlier,later,balances in zip(frozen['days'],ranged['days'],equity,strict=True):
+        day = balances['day']
+        if earlier['day']!=day or later['day']!=day:
+            raise ValueError('Daily attribution and simulated account dates differ')
+        symbols = {}
+        for symbol in SYMBOLS:
+            old,new = earlier['symbols'][symbol],later['symbols'][symbol]
+            parts = {key:D(new[key])-D(old[key]) for key in FIELDS}
+            for key,value in parts.items():
+                totals[symbol][key] += value
+            symbols[symbol] = wire(parts)
+        change = sum(D(parts['netPnlCny']) for parts in symbols.values())
+        cumulative += change
+        if (D(later['netPnlCny'])-D(earlier['netPnlCny'])!=change
+                or cumulative!=D(balances['differenceCny'])):
+            raise ValueError(f'Daily sensitivity attribution does not reconcile on {day}')
+        days.append(dict(day=day,netDifferenceCny=str(change),cumulativeDifferenceCny=str(cumulative),symbols=symbols))
+    return dict(days=days,totals={symbol:wire(parts) for symbol,parts in totals.items()},endingDifferenceCny=str(cumulative),
+                originalOutsideRangeFills=frozen['fillsOutsideDailyRange'])
+
+
+def account_comparison(data, portfolio, schedule, *, metrics=None):
     costs = SCENARIOS[portfolio['summary']['scenario']]
     parameters = dict(target_weights=schedule, initial=D(portfolio['summary']['initial_cash']),
                       rate=costs.commission_rate, minimum=costs.minimum_commission, bps=costs.slippage_bps,
@@ -87,16 +134,23 @@ def account_comparison(data, portfolio, schedule):
                            frozenUnits={s:old['units_'+s] for s in SYMBOLS},
                            rangeCheckedUnits={s:new['units_'+s] for s in SYMBOLS}))
     blocked = [item for item in restricted['decisions'] if item['reason']=='modeled_fill_outside_daily_range']
-    return dict(baselineMaxMoneyDeltaCny=str(max_delta), frozen=old_stats, rejectedOutOfRange=revised,
-                endingEquityDifferenceCny=paired[-1]['differenceCny'], blockedOrders=blocked,
-                frozenDecisions=portfolio['decisions'], rangeCheckedDecisions=restricted['decisions'], days=paired)
+    result = dict(baselineMaxMoneyDeltaCny=str(max_delta), frozen=old_stats, rejectedOutOfRange=revised,
+                  endingEquityDifferenceCny=paired[-1]['differenceCny'], blockedOrders=blocked,
+                  frozenDecisions=portfolio['decisions'], rangeCheckedDecisions=restricted['decisions'], days=paired)
+    if metrics is not None:
+        original = reconcile_account(data,data.sessions,portfolio,metrics)
+        ranged = audit_replayed_account(data,restricted,portfolio['summary'])
+        if ranged['fillsOutsideDailyRange']:
+            raise ValueError('The range-checked ledger retained an out-of-range fill')
+        result['attribution'] = daily_attribution(original,ranged,paired)
+    return result
 
 
-def compare(root, observed):
+def compare(root, observed, *, include_attribution=False):
     published = published_forward_inputs(root, observed)
     if published is None:
         return dict(status='no_verified_publication', asOf=observed.astimezone(TZ).isoformat())
-    state, _, admitted, days, _ = published
+    state, metrics, admitted, days, _ = published
     full = admitted['data']
     for symbol in SYMBOLS:
         exchange = parse_dayk((admitted['official']/f'sse_dayk_{symbol}.body').read_text(),symbol)
@@ -109,7 +163,8 @@ def compare(root, observed):
     accounts = {}
     for account, portfolio in state['portfolios'].items():
         try:
-            accounts[account] = account_comparison(data, portfolio, schedules[portfolio['summary']['strategy']])
+            accounts[account] = account_comparison(data,portfolio,schedules[portfolio['summary']['strategy']],
+                                                  metrics=metrics['progress'][account] if include_attribution else None)
         except ValueError as error:
             raise ValueError(f'{account}: {error}') from error
     return dict(schemaVersion=1, status='verified_post_close_sensitivity', asOf=observed.astimezone(TZ).isoformat(),
@@ -122,11 +177,12 @@ def compare(root, observed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--as-of', type=instant)
+    parser.add_argument('--attribution', action='store_true', help='Reconcile daily P/L differences by ETF and accounting component')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     if args.as_of and args.as_of > now:
         parser.error('Publication cutoff cannot be in the future')
-    print(encode(compare(ROOT,args.as_of or now)))
+    print(encode(compare(ROOT,args.as_of or now,include_attribution=args.attribution)))
 
 
 if __name__ == '__main__':

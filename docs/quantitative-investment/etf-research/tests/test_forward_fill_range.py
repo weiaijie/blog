@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 
 from etf_research.backtrader_adapter import replay_targets
 from etf_research.data import Dataset, RawBar
+from compare_forward_fill_range import audit_replayed_account, daily_attribution
 
 
 class ForwardFillRangeTests(unittest.TestCase):
@@ -35,3 +36,18 @@ class ForwardFillRangeTests(unittest.TestCase):
         stock_rebalance = next(row for row in ranged['decisions'] if row['day']==month and row['symbol']=='510300')
         self.assertEqual((stock_rebalance['side'],stock_rebalance['target_units']), ('sell',4900))
         self.assertFalse(any(row['day']==month and row['symbol']=='510300' for row in unrestricted['decisions']))
+
+        summary = dict(initial_cash='100000',scenario='base')
+        original = audit_replayed_account(data,unrestricted,summary)
+        alternative = audit_replayed_account(data,ranged,summary)
+        paired = [dict(day=left['day'],differenceCny=str(D(right['endingEquityCny'])-D(left['endingEquityCny'])))
+                  for left,right in zip(original['days'],alternative['days'],strict=True)]
+        checked = daily_attribution(original,alternative,paired)
+        entry_effect = checked['days'][1]['symbols']['511010']
+        self.assertEqual(D(entry_effect['commissionCny']),-unguarded['commission'])
+        self.assertEqual(D(entry_effect['slippageCny']),-(D('.050')*unguarded['units']))
+        self.assertEqual(D(checked['endingDifferenceCny']),D(paired[-1]['differenceCny']))
+        self.assertEqual(len(checked['originalOutsideRangeFills']),1)
+        paired[-1]['differenceCny'] = str(D(paired[-1]['differenceCny'])+D('.01'))
+        with self.assertRaisesRegex(ValueError,'does not reconcile'):
+            daily_attribution(original,alternative,paired)
