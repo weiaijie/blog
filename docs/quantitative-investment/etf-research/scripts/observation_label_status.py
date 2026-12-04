@@ -3,7 +3,7 @@ from observation_labels import EVIDENCE_ERRORS, label_window
 from seal_observation_labels import LOG, check_label_binding, verified_label
 from etf_research.observation_experiment import label_floor
 from etf_research.policy_events import instant
-from etf_research.publication import read
+from etf_research.publication import read, verify_bundle
 
 
 def label_row(root, store, entry, observed, decision, *, details=False):
@@ -25,10 +25,15 @@ def label_row(root, store, entry, observed, decision, *, details=False):
             continue
         path = folder/'receipt.json'
         try:
-            if not path.is_file():
-                attempts.append(dict(id=folder.name,status='pending_archive'))
-                continue
-            if instant(read(path)['archiveVerifiedAt'])>observed:
+            if not path.is_file() or instant(read(path)['archiveVerifiedAt'])>observed:
+                records = folder/'records'
+                if not (records/'manifest.json').is_file():
+                    continue
+                computed = instant(read(records/'label.json')['computedAt'])
+                if computed>observed:
+                    continue
+                verify_bundle(records)
+                attempts.append(dict(id=folder.name,status='pending_archive',computedAt=computed.isoformat()))
                 continue
             receipt,payload = verified_label(root,store,folder,observed=observed)
             check_label_binding(payload,window,decision_attempt)

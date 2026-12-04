@@ -30,7 +30,7 @@ class LabelCoverageTests(unittest.TestCase):
         shutil.copyfile(ROOT/CALENDAR,path)
         self.decision=dict(status='eligible_inputs',latest=dict(id='a'*32,archiveSha256='b'*64,receiptSha256='c'*64))
 
-    def build(self, stamp, attempt, *, complete, binding=None, trigger=None):
+    def build(self, stamp, attempt, *, complete, binding=None, trigger=None, ready_at=None):
         source=self.decision['latest']
         window=label_window(self.root,DAY)
         payload=dict(
@@ -43,7 +43,8 @@ class LabelCoverageTests(unittest.TestCase):
             labels={'stock_bond_50_50':{'base':{'terminalReturn':'0.01','maxDrawdown':'0.02'}}} if complete else None,
             gaps={} if complete else {'510300':'opening_evidence_missing'})
         clock=instant(stamp)
-        with (patch.object(sealer,'now',return_value=clock),patch.object(sealer,'BINDINGS',()),
+        ready = instant(ready_at) if ready_at else clock
+        with (patch.object(sealer,'now',side_effect=[clock,ready,ready]),patch.object(sealer,'BINDINGS',()),
               patch('etf_research.evidence_archive.datetime') as archived):
             archived.now.return_value=clock
             return sealer.archive_label(self.root,self.store,attempt,payload,trigger=trigger)
@@ -70,6 +71,32 @@ class LabelCoverageTests(unittest.TestCase):
         missing=self.row('2026-12-04T20:16:00+08:00')
         self.assertEqual(missing['latest']['gaps'],{'510300':'opening_evidence_missing'})
         self.assertIsNone(missing['readyAt'])
+
+    def test_incomplete_archive_is_only_visible_after_its_computation(self):
+        computed = '2026-12-04T20:15:00+08:00'
+        ready = '2026-12-04T20:15:01+08:00'
+        early = '2026-12-04T20:14:59.999999+08:00'
+        before_ready = '2026-12-04T20:15:00.999999+08:00'
+        empty = self.root/sealer.LOG/str(DAY)/('1'*32)
+        empty.mkdir(parents=True)
+        attempt = '2'*32
+        saved = self.build(computed,attempt,complete=True,ready_at=ready)
+        receipt_file = self.root/saved['path']/'receipt.json'
+        temporary_receipt = self.root/'staged-receipt.json'
+        receipt_file.rename(temporary_receipt)
+
+        self.assertEqual(self.row(early)['status'],'mature_unsealed')
+        self.assertEqual(self.row(early)['attempts'],[])
+        pending_before_publication = self.row(before_ready)
+        self.assertEqual(pending_before_publication['status'],'pending_archive')
+        self.assertEqual([item['id'] for item in pending_before_publication['attempts']],[attempt])
+        self.assertIsNone(pending_before_publication['readyAt'])
+        temporary_receipt.rename(receipt_file)
+
+        self.assertEqual(self.row(before_ready),pending_before_publication)
+        self.assertEqual(self.row(ready)['status'],'evidence_complete')
+        self.assertEqual(self.row(ready)['latest']['archiveSha256'],saved['archiveSha256'])
+        self.assertEqual(self.row(ready)['readyAt'],ready)
 
     def test_earliest_sealed_result_is_preserved_and_future_archive_is_excluded(self):
         later='2026-12-07T20:15:00+08:00'
