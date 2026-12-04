@@ -108,6 +108,9 @@ class StudyCloseoutTests(unittest.TestCase):
             else:
                 latest = state['label']['latest']
                 latest['results']['bond_100']['high'].pop('availableCash')
+                latest['results']['stock_bond_50_50']['high'].update(
+                    terminalReturn='-0.01',maxDrawdown='0.01',marks=['100000']+['99000']*5,
+                    commission='11.01',slippage='6.12')
                 labels.append(dict(entryDay=str(day),archiveSha256=latest['archiveSha256'],
                                    economicOutcomes=latest['results']))
             latest = state['forecast']['latest']
@@ -126,6 +129,24 @@ class StudyCloseoutTests(unittest.TestCase):
         self.assertGreater(totals['missingWindows'],0)
         self.assertGreater(totals['matchedWindows'],0)
         self.assertEqual(totals['checkedOutcomes'],totals['matchedWindows']*12)
+        effect=totals['pairedEffects']
+        changed=effect['allocationChangedWindows']
+        self.assertGreater(changed,0)
+        base, high = (effect['scenarios'][fee] for fee in ('base','high'))
+        self.assertEqual(base['higherReturnWindows'],changed)
+        self.assertEqual(high['lowerReturnWindows'],changed)
+        self.assertEqual(high['equalReturnWindows'],totals['matchedWindows']-changed)
+        for window in high['windows']:
+            self.assertEqual(float(window['changes']['terminalReturn']),-0.01 if window['allocationChanged'] else 0)
+            self.assertEqual(float(window['changes']['commission']),6 if window['allocationChanged'] else 0)
+            self.assertEqual(float(window['changes']['slippage']),3 if window['allocationChanged'] else 0)
+        text = closeout.render(dict(evaluation=report, evaluationReceipt=RECEIPT, publishedManifestSha256='1'*64,
+            economicAudit=proof, forward=None, labelAudit=dict(reproduced=0,complete=0,missing=0),
+            forecastAudit=dict(reproducedForecasts=0,reproducedModels=0)))
+        self.assertIn(f"| 量价＋全部 | 高费 | {totals['matchedWindows']} / {totals['selectedWindows']} | "
+                      f"{changed} | 0 / {totals['matchedWindows']-changed} / {changed} |",text)
+        for variant in ('policy','etf','margin'):
+            self.assertIn(f"| {closeout.VARIANTS[variant]} | 基准费 |",text)
         first=group['economics']['windows'][0]
         self.assertEqual(first['choices']['baseline'],'bond_100')
         self.assertIsNone(group['economics']['averages']['bond_only']['high']['availableCash'])

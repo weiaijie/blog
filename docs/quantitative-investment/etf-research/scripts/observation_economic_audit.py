@@ -8,7 +8,8 @@ from etf_research.policy_events import instant
 
 BOOKS = {'fixed_50_50':'stock_bond_50_50', 'bond_only':'bond_100'}
 CASH_FIELDS = ('endingCash','availableCash','dividendReceivable')
-METRICS = ('terminalReturn','maxDrawdown','commission','slippage',*CASH_FIELDS)
+EFFECT_FIELDS = ('terminalReturn','maxDrawdown','commission','slippage')
+METRICS = (*EFFECT_FIELDS,*CASH_FIELDS)
 
 
 def selected_windows(schedule, cutoff):
@@ -39,6 +40,24 @@ def means(outcomes):
             summary[field+'KnownWindows'] = len(amounts)
     summary['windowsWithUnfilledOrders'] = sum(row['unfilledOrders']>0 for row in outcomes)
     return summary
+
+
+def paired_effects(matches, outcomes):
+    changed_allocations = sum(row['choices']['baseline']!=row['choices']['expanded'] for row in matches)
+    scenarios = {}
+    for scenario in SCENARIOS:
+        windows = []
+        for entry, result in zip(matches,outcomes,strict=True):
+            baseline, expanded = (result[book][scenario] for book in ('baseline','expanded'))
+            differences = {field:Decimal(expanded[field])-Decimal(baseline[field]) for field in EFFECT_FIELDS}
+            windows.append(dict(entryDay=entry['entryDay'],allocationChanged=entry['choices']['baseline']!=entry['choices']['expanded'],
+                                changes={field:str(value) for field,value in differences.items()}))
+        returns = [Decimal(row['changes']['terminalReturn']) for row in windows]
+        means = {field:str(sum(Decimal(row['changes'][field]) for row in windows)/len(windows)) for field in EFFECT_FIELDS}
+        scenarios[scenario] = dict(meanChanges=means, higherReturnWindows=sum(value>0 for value in returns),
+                                   lowerReturnWindows=sum(value<0 for value in returns),
+                                   equalReturnWindows=sum(value==0 for value in returns),windows=windows)
+    return dict(allocationChangedWindows=changed_allocations,scenarios=scenarios)
 
 
 def audit_economic_windows(report, labels, forecasts, schedule):
@@ -92,5 +111,6 @@ def audit_economic_windows(report, labels, forecasts, schedule):
         if averages != economics['averages']:
             raise ValueError(f'Economic summary does not reconcile for {variant}')
         verified[variant] = dict(selectedWindows=len(selected),matchedWindows=len(matches),
-                                 missingWindows=len(gaps),checkedOutcomes=len(matches)*len(averages)*len(SCENARIOS))
+                                 missingWindows=len(gaps),checkedOutcomes=len(matches)*len(averages)*len(SCENARIOS),
+                                 pairedEffects=paired_effects(matches,collected))
     return dict(reconciledComparisons=verified)

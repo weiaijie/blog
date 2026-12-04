@@ -162,9 +162,26 @@ def render(result):
     costs = main['economics']
     lines.extend(['','## 非重叠窗口经济对照','',
                   f"按预登记日历选了 {costs['selectedWindows']} 个窗口，其中 {costs['matchedWindows']} 个可同日核对。"])
-    economic_audit = result.get('economicAudit', {}).get('reconciledComparisons', {}).get('combined')
+    economic_audit = result.get('economicAudit', {}).get('reconciledComparisons', {})
     if economic_audit:
-        lines.append(f"按原始标签和预测逐项核对了 {economic_audit['checkedOutcomes']} 项配置与费用结果。")
+        lines.extend([
+            '',
+            '下表为各组同一已核对窗口的平均差额，计算方向为扩展模型减量价基线。单组覆盖可不同。',
+            '各档费用分别列出收益较高、相同及较低的次数。',
+            '',
+            '| 比较 | 费用 | 同期核对 / 预选 | 目标配比不同窗口 | 收益 较高 / 相同 / 较低 | 净收益差（百分点） | 最大回撤差（百分点） | 佣金差（元） | 滑点差（元） |',
+            '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+        ])
+        for variant, proof in economic_audit.items():
+            effects = proof['pairedEffects']
+            for scenario, label in FEE_NAMES.items():
+                row = effects['scenarios'][scenario]
+                changes = row['meanChanges']
+                lines.append(f"| {VARIANTS[variant]} | {label} | {proof['matchedWindows']} / {proof['selectedWindows']} | "
+                             f"{effects['allocationChangedWindows']} | {row['higherReturnWindows']} / "
+                             f"{row['equalReturnWindows']} / {row['lowerReturnWindows']} | "
+                             f"{100*float(changes['terminalReturn']):+.3f} | {100*float(changes['maxDrawdown']):+.3f} | "
+                             f"{float(changes['commission']):+.2f} | {float(changes['slippage']):+.2f} |")
     if costs.get('averages'):
         lines.extend(['','| 配置 | 费用情景 | 平均五日净收益 | 平均最大回撤 | 平均佣金 | 平均滑点 | 平均期末可用现金 | 有未成交窗口 |',
                       '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'])
