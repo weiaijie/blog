@@ -138,15 +138,8 @@ def recovery_preflight(store, snapshot, destination):
     files = {name:entry['bytes'] for name,entry in sealed.items()}
     files.update({f'ledger/{name}':entry['bytes'] for name,entry in ledger.items()})
     capacity = restore_capacity(destination,files)
-    block = capacity['block_bytes']
-    estimated_total = None
-    if block is not None:
-        directories = capacity['required_inodes']-len(files)
-        estimated_total = capacity['estimated_file_bytes']+directories*block
-        capacity['fits_reported_bytes'] = estimated_total<=capacity['available_bytes']
     return dict(snapshot=snapshot,snapshotFiles=len(sealed),ledgerFiles=len(ledger),
                 ledgerLogicalBytes=sum(entry['bytes'] for entry in ledger.values()),
-                estimated_bytes_with_directory_blocks=estimated_total,
                 **capacity,writes_performed=0,activates_services=False)
 
 

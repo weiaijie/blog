@@ -325,10 +325,13 @@ def restore_capacity(destination, files):
     block = capacity['block_bytes']
     logical_bytes = sum(files.values())
     allocated = sum((size+block-1)//block*block for size in files.values()) if block else None
-    required_inodes = len(files)+len(directories)+new_parents
+    directory_count = len(directories)+new_parents
+    estimated_total = allocated+directory_count*block if block else None
+    required_inodes = len(files)+directory_count
     available_inodes = capacity['available_inodes']
     return dict(logical_bytes=logical_bytes, estimated_file_bytes=allocated, required_inodes=required_inodes,
-                fits_reported_bytes=(logical_bytes if allocated is None else allocated)<=capacity['available_bytes'],
+                estimated_bytes_with_directory_blocks=estimated_total,
+                fits_reported_bytes=(logical_bytes if estimated_total is None else estimated_total)<=capacity['available_bytes'],
                 fits_reported_inodes=None if available_inodes is None else required_inodes<=available_inodes,
                 **capacity)
 

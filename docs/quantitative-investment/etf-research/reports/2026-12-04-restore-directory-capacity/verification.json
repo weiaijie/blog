@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-12-04T04:46:30.130616+00:00",
+  "differentFilesystems": true,
+  "volumes": {
+    "primary": {
+      "available_bytes": 9504030720,
+      "available_inodes": 8101464,
+      "block_bytes": 4096
+    },
+    "second": {
+      "available_bytes": 27388137472,
+      "available_inodes": 6023615,
+      "block_bytes": 4096
+    }
+  },
+  "formalDirectoriesAllocatedBytes": {
+    "accountRuntime": 1203986432,
+    "independentRuntime": 92057600,
+    "independentArchive": 18972672,
+    "independentExports": 38776832,
+    "projectArchive": 888188928
+  },
+  "snapshotDelta": {
+    "baseline": "0b52419dd5edd5619d93dc3261005e40a14510bee904f3527dd6249649a2b10a",
+    "snapshot": "e3946b8651e477748532d92c616d45f03e3b6fd48b098311b838bbe5fa168b77",
+    "baseline_at": "2026-12-03T22:05:51.162947+00:00",
+    "archived_at": "2026-12-04T04:41:45.163958+00:00",
+    "baseline_files": 21250,
+    "snapshot_files": 21350,
+    "added_paths": 115,
+    "changed_existing_paths": 17,
+    "removed_paths": 15,
+    "changed_path_logical_bytes": 1634941,
+    "newly_referenced_objects": 109,
+    "newly_referenced_object_bytes": 1504902,
+    "newly_referenced_object_allocated_bytes": 1814528,
+    "no_longer_referenced_objects": 23,
+    "no_longer_referenced_object_bytes": 1161069,
+    "snapshot_manifest_bytes": 801444,
+    "snapshot_manifest_allocated_bytes": 802816,
+    "changed_paths_by_scope": {
+      "data/snapshots": {
+        "paths": 32,
+        "logical_bytes": 180086
+      },
+      "reports/health": {
+        "paths": 58,
+        "logical_bytes": 172271
+      },
+      "reports/operations": {
+        "paths": 10,
+        "logical_bytes": 8206
+      },
+      "scripts": {
+        "paths": 13,
+        "logical_bytes": 185237
+      },
+      "site": {
+        "paths": 19,
+        "logical_bytes": 1089141
+      }
+    }
+  },
+  "fullRestorePlan": {
+    "snapshot": "e3946b8651e477748532d92c616d45f03e3b6fd48b098311b838bbe5fa168b77",
+    "archived_at": "2026-12-04T04:41:45.163958+00:00",
+    "verified_files": 21350,
+    "logical_bytes": 1033586355,
+    "estimated_file_bytes": 1091379200,
+    "required_inodes": 26223,
+    "estimated_bytes_with_directory_blocks": 1111339008,
+    "fits_reported_bytes": true,
+    "fits_reported_inodes": true,
+    "available_bytes": 27388133376,
+    "available_inodes": 6023614,
+    "block_bytes": 4096,
+    "writes_performed": 0,
+    "activates_services": false
+  },
+  "fullRestored": {
+    "snapshot": "e3946b8651e477748532d92c616d45f03e3b6fd48b098311b838bbe5fa168b77",
+    "restoredFiles": 21350,
+    "sourceManifests": 404,
+    "sourceFiles": 6764,
+    "accountThrough": "2026-12-03",
+    "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+    "operationPhase": "success",
+    "allocatedBytes": 1111601152,
+    "seconds": 155.414
+  },
+  "independentRestorePlan": {
+    "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "snapshotFiles": 2334,
+    "ledgerFiles": 1938,
+    "ledgerLogicalBytes": 81364574,
+    "logical_bytes": 135494629,
+    "estimated_file_bytes": 145444864,
+    "required_inodes": 5968,
+    "estimated_bytes_with_directory_blocks": 152391680,
+    "fits_reported_bytes": true,
+    "fits_reported_inodes": true,
+    "available_bytes": 26276519936,
+    "available_inodes": 5997391,
+    "block_bytes": 4096,
+    "writes_performed": 0,
+    "activates_services": false
+  },
+  "temporaryRestoreCleaned": true
+}

@@ -73,7 +73,7 @@ class ObservationExportTests(unittest.TestCase):
             self.assertGreater(plan['required_inodes'],pack_only['required_inodes'])
             if plan['block_bytes'] is not None:
                 self.assertGreater(plan['estimated_bytes_with_directory_blocks'],plan['estimated_file_bytes'])
-            limited = dict(available_bytes=pack_only['estimated_file_bytes'] or pack_only['logical_bytes'],
+            limited = dict(available_bytes=pack_only['estimated_bytes_with_directory_blocks'] or pack_only['logical_bytes'],
                            available_inodes=plan['required_inodes'],block_bytes=pack_only['block_bytes'])
             with patch('etf_research.evidence_archive.target_capacity',return_value=limited):
                 with self.assertRaisesRegex(ValueError,'space for backup and ledger restore'):

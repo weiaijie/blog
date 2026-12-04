@@ -75,11 +75,12 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(snapshot['new_objects'],1)
         target = self.base/'missing/recovery'
         with patch('etf_research.evidence_archive.target_capacity',
-                   return_value=dict(available_bytes=4096,available_inodes=5,block_bytes=4096)) as measure:
+                   return_value=dict(available_bytes=8192,available_inodes=5,block_bytes=4096)) as measure:
             result = restore_preflight(self.store,snapshot['snapshot'],target)
         measure.assert_called_once_with(self.base.resolve())
         self.assertEqual(result['logical_bytes'],2*len(payload))
         self.assertEqual(result['estimated_file_bytes'],8192)
+        self.assertEqual(result['estimated_bytes_with_directory_blocks'],20480)
         self.assertEqual(result['required_inodes'],5)
         self.assertFalse(result['fits_reported_bytes'])
         self.assertTrue(result['fits_reported_inodes'])
@@ -93,7 +94,7 @@ class ArchiveTests(unittest.TestCase):
     def test_restore_checks_capacity_before_creating_destination(self):
         identity = self.snapshot()
         target = self.base/'restore'
-        capacity = dict(available_bytes=4095, available_inodes=100, block_bytes=4096)
+        capacity = dict(available_bytes=4096, available_inodes=100, block_bytes=4096)
         with patch('etf_research.evidence_archive.target_capacity', return_value=capacity):
             with self.assertRaisesRegex(ValueError, 'Insufficient free space for restore'):
                 restore(self.store, identity, target)
