@@ -1,0 +1,146 @@
+{
+  "currentEvidence": {
+    "checkedAt": "2026-12-04T03:48:37.461783+00:00",
+    "batchCount": 7,
+    "registeredBatchCount": 7,
+    "productionManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "warmProductionVerifySeconds": [
+      3.041767,
+      3.005289,
+      3.035809
+    ],
+    "publicPrefixes": [
+      {
+        "batches": 1,
+        "verifySeconds": [
+          1.03874,
+          1.059968,
+          1.086397
+        ]
+      },
+      {
+        "batches": 4,
+        "verifySeconds": [
+          2.251307,
+          2.255182,
+          2.26898
+        ]
+      },
+      {
+        "batches": 7,
+        "verifySeconds": [
+          3.356639,
+          3.397157,
+          3.430977
+        ]
+      }
+    ],
+    "publicVerifyAndRestoreSeconds": 13.048016,
+    "restored": {
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 12,
+        "decisions": 4,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 25,
+        "origin": 1,
+        "opening": 8,
+        "policy_review": 2
+      },
+      "archives": 57,
+      "files": 745,
+      "restoredArchiveFiles": 1775,
+      "activates_services": false
+    },
+    "seedBytes": 5961938,
+    "batchSizes": [
+      {
+        "batchId": "20261127T142000647868Z-2349c657",
+        "cutoff": "2026-11-27T14:20:00.647868+00:00",
+        "files": 97,
+        "bytes": 2906252,
+        "objectFiles": 93
+      },
+      {
+        "batchId": "20261128T142000653799Z-0ff96ff4",
+        "cutoff": "2026-11-28T14:20:00.653799+00:00",
+        "files": 192,
+        "bytes": 4778289,
+        "objectFiles": 175
+      },
+      {
+        "batchId": "20261129T142000654734Z-ebc8d935",
+        "cutoff": "2026-11-29T14:20:00.654734+00:00",
+        "files": 152,
+        "bytes": 4642121,
+        "objectFiles": 140
+      },
+      {
+        "batchId": "20261130T142000650615Z-d18208b9",
+        "cutoff": "2026-11-30T14:20:00.650615+00:00",
+        "files": 186,
+        "bytes": 4602723,
+        "objectFiles": 168
+      },
+      {
+        "batchId": "20261201T142000660542Z-d13ebcb6",
+        "cutoff": "2026-12-01T14:20:00.660542+00:00",
+        "files": 269,
+        "bytes": 5176105,
+        "objectFiles": 249
+      },
+      {
+        "batchId": "20261202T142000650816Z-583f5a79",
+        "cutoff": "2026-12-02T14:20:00.650816+00:00",
+        "files": 187,
+        "bytes": 4829018,
+        "objectFiles": 169
+      },
+      {
+        "batchId": "20261203T142000673760Z-61741d07",
+        "cutoff": "2026-12-03T14:20:00.673760+00:00",
+        "files": 187,
+        "bytes": 4833335,
+        "objectFiles": 169
+      }
+    ],
+    "objectFilePaths": 1163,
+    "distinctObjectHashes": 509,
+    "distinctFileInodes": 1163,
+    "diskFreeBytes": 9604333568,
+    "diskTotalBytes": 244995190784
+  },
+  "comparison": {
+    "checkedAt": "2026-12-04T03:50:07.072508+00:00",
+    "batchCount": 7,
+    "chainExactMatch": true,
+    "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "cutoff": "2026-12-03T14:20:00.673760+00:00",
+    "verificationSeconds": {
+      "baseline": [
+        3.227601,
+        3.172813,
+        3.173638
+      ],
+      "candidate": [
+        2.639653,
+        2.730394,
+        2.727432
+      ]
+    },
+    "snapshotObjectWork": {
+      "baseline": {
+        "snapshotObjectReads": 3111,
+        "snapshotObjectBytes": 91072980
+      },
+      "candidate": {
+        "snapshotObjectReads": 1383,
+        "snapshotObjectBytes": 36520185
+      }
+    }
+  },
+  "productionTimeoutSeconds": 900,
+  "elapsedMeasurement": "Alternating warm reads on the same Ubuntu and spool"
+}

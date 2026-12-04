@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 
-from etf_research.evidence_archive import object_path, restore, safe_path, verify as verify_archive
+from etf_research.evidence_archive import object_path, read_archive_manifest, restore, safe_path, verify_snapshot_files
 from etf_research.exchange_calendar import BASE_PATH, REGISTRY
 from etf_research.observation_slots import OBSERVATION_LOG as OBSERVATION, ORIGIN_RECEIPT, origin_source
 from etf_research.policy_events import instant
@@ -61,7 +61,7 @@ def receipt_ready(kind, receipt):
     return instant(receipt[clock])
 
 
-def bound_snapshot(store, name, receipt, cutoff):
+def bound_snapshot(store, name, receipt, cutoff, *, verified_sizes=None):
     kind = receipt_kind(name)
     ready = receipt_ready(kind, receipt)
     if ready > cutoff:
@@ -84,7 +84,8 @@ def bound_snapshot(store, name, receipt, cutoff):
         bindings={'records/manifest.json':receipt[manifest_key]}
         if receipt[path_key]!=folder:
             raise ValueError('Stage receipt path does not match')
-    snapshot = verify_archive(store,identity)
+    _, _, snapshot = read_archive_manifest(store,identity)
+    verify_snapshot_files(store,snapshot,{} if verified_sizes is None else verified_sizes)
     if not instant(snapshot['created_at_utc']) <= ready:
         raise ValueError('Archive timestamp exceeds receipt verification time')
     if any(snapshot['files'][f'{folder}/{key}']['sha256']!=digest for key,digest in bindings.items()):
@@ -183,6 +184,7 @@ def verify(pack):
     counts=Counter()
     receipts={}
     origin_links=set()
+    verified_sizes={}
     for row in index['receipts']:
         name=row['receipt']
         relative='receipts/'+name
@@ -193,7 +195,7 @@ def verify(pack):
         if (relative in expected or kind!=row['kind'] or sha(path)!=row['sha256']
                 or ready!=instant(row['verifiedAt']) or (after is not None and ready<=after)):
             raise ValueError('Receipt index or time range differs from sealed evidence')
-        identity,snapshot=bound_snapshot(pack/'archive',name,receipt,cutoff)
+        identity,snapshot=bound_snapshot(pack/'archive',name,receipt,cutoff,verified_sizes=verified_sizes)
         if row['archive']!=identity:
             raise ValueError('Archive identity differs from the export index')
         if snapshot is None:

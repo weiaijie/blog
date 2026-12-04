@@ -5,11 +5,12 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from etf_research.publication import read
+from etf_research.publication import read, sha
 from observation_status import report
 from observation_out_of_sample import evaluate
 from review_policy_observations import review_progress
@@ -81,6 +82,16 @@ class PortableObservationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'not contiguous'):
                 merge_packs([second,first],base/'bad')
             self.assertFalse((base/'bad').exists())
+
+    def test_pack_verification_hashes_shared_objects_once_per_check(self):
+        with patch('etf_research.evidence_archive.sha',wraps=sha) as hashed:
+            original=verify(PACK)
+            paths=[call.args[0] for call in hashed.call_args_list]
+            self.assertEqual(set(paths),set((PACK/'archive/objects').glob('*/*')))
+            self.assertEqual(len(paths),len(set(paths)))
+            hashed.reset_mock()
+            self.assertEqual(verify(PACK),original)
+            self.assertEqual(hashed.call_count,len(paths))
 
     def test_restore_refuses_unsealed_bytes_and_existing_destination(self):
         with tempfile.TemporaryDirectory() as temporary:
