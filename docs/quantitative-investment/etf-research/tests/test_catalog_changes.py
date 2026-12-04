@@ -1,9 +1,12 @@
-import unittest,copy,json
+import unittest,copy,json,sys
 from pathlib import Path
 from etf_research.catalog_changes import diff_catalogs,risk_hints,official_notice_url,CatalogChanged
 from etf_research.admission import check_catalog,catalog_rows
 from etf_research.notice_review import prepare_review
 ROOT=Path(__file__).resolve().parents[1]/'data/snapshots'
+sys.path.insert(0,str(ROOT.parents[1]/'scripts'))
+from audit_etf_notice_readback import body_state
+
 class CatalogChangeTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.payload=json.loads((ROOT/'2026-11-03-official-02/510300_all_index.body').read_text());cls.rows=catalog_rows(cls.payload,'510300')
@@ -33,3 +36,13 @@ class CatalogChangeTests(unittest.TestCase):
    with self.assertRaises(ValueError):official_notice_url(value)
  def test_diff_order_and_fingerprint_deterministic(self):
   old=dict(list(self.rows.items())[2:]);a=diff_catalogs(self.rows,old);b=diff_catalogs(dict(reversed(list(self.rows.items()))),old);self.assertEqual(a,b)
+
+ def test_same_catalog_url_cannot_hide_a_revised_notice_body(self):
+  older=dict(verified=True,receivedAt='2026-12-04T09:40:00+08:00',sha256='a'*64)
+  newer=dict(older,receivedAt='2026-12-04T15:11:00+08:00',sha256='b'*64)
+  future=dict(newer,receivedAt='2026-12-04T16:00:00+08:00')
+  self.assertEqual(body_state([newer],[older,future]),'body_changed')
+  self.assertEqual(body_state([dict(newer,sha256=older['sha256'])],[older]),'same_body')
+  self.assertEqual(body_state([newer],[future]),'prior_body_unavailable')
+  self.assertEqual(body_state([dict(newer,verified=False)],[older]),'current_body_unverified')
+  self.assertEqual(body_state([newer],[older,dict(older,sha256='c'*64)]),'prior_body_conflict')

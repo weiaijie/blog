@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+公告离线复核已能分别识别目录变化和同 URL 正文修订。15:11 的上交所目录与前版字节一致，补齐两份最新全文并验证同份跨代码披露。[收盘后公告复核](reports/2026-12-04-after-close-notice-audit/README.md)
+
 五日标签明细新增逐日行情和分红版本对照，并在独立权益复算时保留版本冲突原因。[首窗及回看验收](reports/2026-12-04-label-input-versions/README.md)
 
 首 20 个应采日的连续性加入逐日源时点与实际盘前准入。工作台和 Agent 共用归档，首 5 次晚间复算有明确截止和样本数。[上线与验收](reports/2026-12-04-source-timing-workbench/README.md)

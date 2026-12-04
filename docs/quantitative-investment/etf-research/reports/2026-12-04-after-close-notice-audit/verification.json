@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "comparison": {
+    "schemaVersion": 1,
+    "earlierCatalog": "20261204T061754545616Z-preclose-etf-notices",
+    "laterCatalog": "20261204T071146094360Z-after-close-notice-audit",
+    "symbols": {
+      "510300": {
+        "previousRows": 261,
+        "currentRows": 261,
+        "sameCatalogBytes": true,
+        "catalogChanges": [],
+        "bodies": [
+          {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-11-26/510300_20261126_DXNY.pdf",
+            "catalogDate": "2026-11-26",
+            "title": "华泰柏瑞基金管理有限公司关于旗下基金投资关联方承销期内承销证券的公告",
+            "status": "same_body",
+            "versions": [
+              {
+                "snapshot": "20261204T014728Z-8dd7d835-etf-reviewed-notice-readback",
+                "name": "notice_8ed81a736d731796342e10f694f534b90dc2df81e38934996711552ef33aec36",
+                "receivedAt": "2026-12-04T01:47:28.360973+00:00",
+                "sha256": "812cff5006e6355b6684f7305c559f9ea2b3a6fe3ece13680a12b422e0c2e393",
+                "httpStatus": 200,
+                "verified": true
+              },
+              {
+                "snapshot": "20261204T071146094360Z-after-close-notice-audit",
+                "name": "notice_510300_01",
+                "receivedAt": "2026-12-04T07:11:46.322904+00:00",
+                "sha256": "812cff5006e6355b6684f7305c559f9ea2b3a6fe3ece13680a12b422e0c2e393",
+                "httpStatus": 200,
+                "verified": true
+              }
+            ]
+          }
+        ]
+      },
+      "511010": {
+        "previousRows": 230,
+        "currentRows": 230,
+        "sameCatalogBytes": true,
+        "catalogChanges": [],
+        "bodies": [
+          {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-11-02/511010_20261102_R4C1.pdf",
+            "catalogDate": "2026-11-02",
+            "title": "国泰基金管理有限公司关于旗下部分交易型开放式基金新增华西证券股份有限公司为一级交易商的公告",
+            "status": "prior_body_unavailable",
+            "versions": [
+              {
+                "snapshot": "20261204T071146094360Z-after-close-notice-audit",
+                "name": "notice_511010_01",
+                "receivedAt": "2026-12-04T07:11:46.547041+00:00",
+                "sha256": "4964ccf049ce9ad2e636472067a0c1cc00c12f6a24bcec4f9abdcd8b6ed6065a",
+                "httpStatus": 200,
+                "verified": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rawSnapshots": [
+    "20261204T071146094360Z-after-close-notice-audit",
+    "20261204T071219651836Z-cninfo-fund-disclosure-identity",
+    "20261204T071301151630Z-cninfo-fund-scope-control",
+    "20261204T071357062148Z-issuer-notice-crosscheck",
+    "20261204T071436046021Z-issuer-notice-retry",
+    "20261204T071501958801Z-sse-equivalent-disclosure"
+  ],
+  "officialSameVenueCopies": [
+    {
+      "name": "mirror_589360",
+      "sha256": "4964ccf049ce9ad2e636472067a0c1cc00c12f6a24bcec4f9abdcd8b6ed6065a",
+      "status": 200,
+      "receivedAt": "2026-12-04T07:15:02.072058+00:00",
+      "pages": 2,
+      "primarySha256": "4964ccf049ce9ad2e636472067a0c1cc00c12f6a24bcec4f9abdcd8b6ed6065a",
+      "identicalBytes": true,
+      "identicalFullText": true,
+      "fullTextSha256": "c70b365c6ee88a65c465ef4e590660bf593e74fb14e841c9a1c319b7fb6ce857",
+      "includes511010": true
+    },
+    {
+      "name": "mirror_517090",
+      "sha256": "4964ccf049ce9ad2e636472067a0c1cc00c12f6a24bcec4f9abdcd8b6ed6065a",
+      "status": 200,
+      "receivedAt": "2026-12-04T07:15:02.270128+00:00",
+      "pages": 2,
+      "primarySha256": "4964ccf049ce9ad2e636472067a0c1cc00c12f6a24bcec4f9abdcd8b6ed6065a",
+      "identicalBytes": true,
+      "identicalFullText": true,
+      "fullTextSha256": "c70b365c6ee88a65c465ef4e590660bf593e74fb14e841c9a1c319b7fb6ce857",
+      "includes511010": true
+    }
+  ],
+  "externalCoverage": {
+    "cninfoBeforeControlHttp": [
+      200,
+      200
+    ],
+    "cninfoBeforeControlBodiesBytes": [
+      0,
+      0
+    ],
+    "cninfoWithPositiveControl": {
+      "identity_159920": [
+        {
+          "code": "159920",
+          "pinyin": "hsetfhx",
+          "sjstsBond": "false",
+          "category": "ETF",
+          "type": "fund",
+          "delisted": "false",
+          "orgId": "jjjl0000031",
+          "zwjc": "恒生ETF华夏"
+        }
+      ],
+      "identity_510300": [],
+      "identity_511010": [],
+      "fund_catalog_159920": {
+        "total": 2,
+        "hasMore": false,
+        "seen": 2,
+        "identities": [
+          [
+            "159920",
+            "jjjl0000031"
+          ]
+        ],
+        "targetRows": [
+          {
+            "secCode": "159920",
+            "orgId": "jjjl0000031",
+            "announcementTitle": "华夏基金管理有限公司关于旗下部分深交所ETF新增申购赎回代办证券公司的公告",
+            "announcementTime": 1793548800000,
+            "adjunctUrl": "finalpage/2026-11-02/1225648399.PDF",
+            "announcementId": "1225648399"
+          },
+          {
+            "secCode": "159920",
+            "orgId": "jjjl0000031",
+            "announcementTitle": "恒生交易型开放式指数证券投资基金2026年第3季度报告",
+            "announcementTime": 1793030400000,
+            "adjunctUrl": "finalpage/2026-10-27/1225624605.PDF",
+            "announcementId": "1225624605"
+          }
+        ]
+      },
+      "fund_catalog_510300": {
+        "total": 0,
+        "hasMore": false,
+        "seen": 0,
+        "identities": [],
+        "targetRows": []
+      },
+      "fund_catalog_511010": {
+        "total": 0,
+        "hasMore": false,
+        "seen": 0,
+        "identities": [],
+        "targetRows": []
+      }
+    },
+    "issuerResponses": [
+      {
+        "status": 302,
+        "bytes": 138,
+        "link": null
+      },
+      {
+        "status": 302,
+        "bytes": 138,
+        "matches": [],
+        "bodyStatus": "unknown"
+      }
+    ]
+  },
+  "documentAudit": {
+    "510300": {
+      "pagesReviewed": 5,
+      "issuerAction": "underlying_ipo_allocation",
+      "allocatedShares": 1681,
+      "allocatedCny": "30560.58",
+      "affectsSimulation": false
+    },
+    "511010": {
+      "pagesReviewed": 2,
+      "issuerAction": "additional_primary_creation_redemption_agent",
+      "effectiveDate": "2026-11-02",
+      "affectsSimulation": false
+    }
+  },
+  "manualCheckAdvancesAccount": false,
+  "officialPriceCheckNotBeforeBeijing": "2026-12-04T16:00:00+08:00",
+  "existingTimerBeijing": "2026-12-04T16:10:00+08:00",
+  "focusedTests": 31
+}
