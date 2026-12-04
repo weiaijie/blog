@@ -1,5 +1,7 @@
 # 自主接续入口
 
+当前进度已按在线读数和 GitHub 同时点对账，分别列出采集、决策、标签、样本外比较和 18 户账户的验收条件。[当前进度](docs/CURRENT_STATUS.md)
+
 统一发布验收可附上原标签服务日志，按每个夜间批次回查实际调用、已封存结果和到期缺口。[定时日志对照](reports/2026-12-04-release-label-journal/README.md)
 
 首 20 个交易日的连续性可从 GitHub 原件直接复算。最新公开截止有 4 日按时合格，今日盘前 Ubuntu 和 Agent 对上 5 日。[连续性验收](reports/2026-12-04-public-continuity/README.md)

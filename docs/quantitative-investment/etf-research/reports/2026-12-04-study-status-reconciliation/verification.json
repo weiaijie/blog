@@ -1,0 +1,155 @@
+{
+  "queriedAt": "2026-12-04T11:38:15.696276+08:00",
+  "githubRevision": "f50244f49e2f256f50db558fbb0f646f5a3c5185",
+  "publicCutoff": {
+    "through": "2026-12-03T14:20:00.673760+00:00",
+    "batchCount": 7,
+    "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1"
+  },
+  "forward": {
+    "through": "2026-12-03",
+    "valuationSessions": 21,
+    "returnIntervals": 20,
+    "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+    "accounts": 18,
+    "baseNetReturn": 0.0016988,
+    "baseMaxCloseDrawdown": 0.022513512990987618,
+    "baseTotalCostCny": "89.720",
+    "baseNetAnnualized": null,
+    "milestones": [
+      {
+        "months": 6,
+        "anniversary": "2027-05-05",
+        "state": "accumulating"
+      },
+      {
+        "months": 12,
+        "anniversary": "2027-11-05",
+        "state": "accumulating"
+      },
+      {
+        "months": 24,
+        "anniversary": "2028-11-05",
+        "state": "accumulating"
+      }
+    ]
+  },
+  "observation": {
+    "origin": {
+      "session": "2026-11-27",
+      "date": "2026-11-28",
+      "at": "2026-11-28T00:25:04.935958+00:00",
+      "midtermOn": "2027-05-28",
+      "finalOn": "2027-11-28",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "continuity": {
+      "targetSessions": 20,
+      "completedWindows": 5,
+      "qualifiedOnTime": 5,
+      "notOnTimeBySource": {
+        "policy": 0,
+        "510300": 0,
+        "511010": 0,
+        "turnover": 0,
+        "margin": 0
+      }
+    },
+    "decisionCounts": {
+      "expected": 5,
+      "sealedOnTime": 5,
+      "eligibleInputDays": 5,
+      "gaps": 0
+    },
+    "labelCounts": {
+      "due": 0,
+      "ready": 0,
+      "gaps": 0,
+      "holding": 5,
+      "unknownCalendar": 0
+    },
+    "firstMaturity": {
+      "entryDay": "2026-11-30",
+      "notBefore": "2026-12-04T16:00:00+08:00",
+      "sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "status": "holding_period_incomplete"
+    },
+    "assessedAt": "2026-12-03T12:45:00.880430+00:00",
+    "phase": "initial_training",
+    "firstHoldoutOn": "2027-02-28",
+    "thresholds": {
+      "pairs": 120,
+      "folds": 2,
+      "policyEvents": 20
+    },
+    "comparisons": {
+      "policy": {
+        "status": "observation_in_progress",
+        "completedPairs": 0,
+        "folds": 0,
+        "policyEvents": 0,
+        "shortfall": {
+          "pairs": 120,
+          "folds": 2,
+          "policyEvents": 20
+        },
+        "selectedWindows": 0,
+        "matchedWindows": 0
+      },
+      "etf": {
+        "status": "observation_in_progress",
+        "completedPairs": 0,
+        "folds": 0,
+        "policyEvents": null,
+        "shortfall": {
+          "pairs": 120,
+          "folds": 2,
+          "policyEvents": 0
+        },
+        "selectedWindows": 0,
+        "matchedWindows": 0
+      },
+      "margin": {
+        "status": "observation_in_progress",
+        "completedPairs": 0,
+        "folds": 0,
+        "policyEvents": null,
+        "shortfall": {
+          "pairs": 120,
+          "folds": 2,
+          "policyEvents": 0
+        },
+        "selectedWindows": 0,
+        "matchedWindows": 0
+      },
+      "combined": {
+        "status": "observation_in_progress",
+        "completedPairs": 0,
+        "folds": 0,
+        "policyEvents": 0,
+        "shortfall": {
+          "pairs": 120,
+          "folds": 2,
+          "policyEvents": 20
+        },
+        "selectedWindows": 0,
+        "matchedWindows": 0
+      }
+    }
+  },
+  "policyReview": {
+    "versions": 11,
+    "independentEvents": 1
+  },
+  "health": {
+    "checkedAt": "2026-12-04T11:30:01.842453+08:00",
+    "state": "current",
+    "independentBackup": "awaiting_first_backup"
+  }
+}
