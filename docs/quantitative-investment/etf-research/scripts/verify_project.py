@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-IMMUTABLE_MANIFEST = 'reports/2026-12-04-release-git-evidence/manifest.json'
+IMMUTABLE_MANIFEST = 'reports/2026-12-04-forward-failure-history/manifest.json'
 sys.path.insert(0, str(ROOT/'src'))
 
 from etf_research.evidence_archive import compare, read_archive_manifest

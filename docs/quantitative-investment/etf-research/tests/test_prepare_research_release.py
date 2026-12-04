@@ -55,9 +55,13 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                             unpublishedBatchIds=['demo'])
 
             output = root/'candidate'
-            with patch.object(release,'prepare_observations',side_effect=prepare_observations):
-                result = release.prepare(project, source, spool, output, OBSERVED)
+            earlier = date(2026, 11, 27)
+            with (patch.object(release,'prepare_observations',side_effect=prepare_observations),
+                  patch.object(release,'failure_days',return_value=[]) as failures):
+                result = release.prepare(project, source, spool, output, OBSERVED, failure_since=earlier)
+                failures.assert_called_once_with(source,earlier,OBSERVED)
             self.assertEqual(result['accountDays'], [])
+            self.assertEqual(result['failureScanFrom'],str(earlier))
             self.assertEqual(set(result['fileSha256']), {release.CATALOG})
             self.assertTrue((output/'preparation.json').exists())
             self.assertFalse((output/'project'/release.ACTIVE).exists())

@@ -76,7 +76,7 @@ def failure_days(source, earliest, observed):
             yield day
 
 
-def prepare(project, source, spool, output, observed):
+def prepare(project, source, spool, output, observed, *, failure_since=None):
     project, source, spool, output = (path.resolve() for path in (project, source, spool, output))
     if output.exists() or any(output.is_relative_to(root) or root.is_relative_to(output)
                               for root in (project, source, spool)):
@@ -84,6 +84,8 @@ def prepare(project, source, spool, output, observed):
 
     baseline_hashes = {name: sha(safe_path(project, name)) for name in (ACTIVE, CATALOG)}
     published, active = read(project/ACTIVE), read(source/ACTIVE)
+    published_day = date.fromisoformat(published['as_of'])
+    failure_from = min(failure_since or published_day, published_day)
     live_pointer_hash = sha(source/ACTIVE)
     dates = list(account_days(project, source, published, active, observed))
     results, failures, files = [], [], {}
@@ -114,7 +116,7 @@ def prepare(project, source, spool, output, observed):
             results.append(dict(session=str(day), checkpointSha256=result['checkpointSha256'],
                                 finishedAt=result['finishedAtUtc']))
 
-        for day in failure_days(source, date.fromisoformat(published['as_of']), observed):
+        for day in failure_days(source, failure_from, observed):
             candidate = stage/f'failure-{day}'
             failure = stage_failures(source, candidate, day, observed)
             source_tree = candidate/'project'
@@ -141,7 +143,7 @@ def prepare(project, source, spool, output, observed):
         report = dict(schemaVersion=1, status='prepared' if files else 'up_to_date',
                       observedAt=observed.isoformat(), baseSha256=baseline_hashes,
                       accountPublishedThrough=published['as_of'], accountPreparedThrough=active['as_of'],
-                      accountDays=results, failedAttempts=failures, observations=batches,
+                      accountDays=results, failedAttempts=failures, failureScanFrom=str(failure_from), observations=batches,
                       fileSha256=files)
         if files:
             create(prepared/'preparation.json', report)
@@ -285,6 +287,8 @@ def main():
     parser.add_argument('--source', type=Path, help='Running Ubuntu account project')
     parser.add_argument('--spool', type=Path, help='Sealed independent exports')
     parser.add_argument('--output', type=Path, help='New directory for the checked delta')
+    parser.add_argument('--failure-since', type=date.fromisoformat,
+                        help='Also prepare omitted scheduled failures from this earlier exchange date')
     parser.add_argument('--verify-prepared', type=Path, metavar='PREPARATION_JSON',
                         help='Verify the overlaid candidate against this preparation receipt')
     parser.add_argument('--label-journal', type=Path,
@@ -299,17 +303,19 @@ def main():
         parser.error('Git evidence checks require --verify-prepared')
     try:
         if args.verify_prepared:
-            if args.source or args.output:
-                parser.error('--source and --output are for release preparation')
+            if args.source or args.output or args.failure_since:
+                parser.error('--source, --output and --failure-since are for release preparation')
             summary = verify_prepared(args.project, read(args.verify_prepared), spool=args.spool,
                                       label_journal=args.label_journal, git_index=args.git_index,
                                       git_commit=args.git_commit)
         else:
             if not all((args.source, args.spool, args.output)):
                 parser.error('Release preparation requires --source, --spool and --output')
-            result = prepare(args.project, args.source, args.spool, args.output, datetime.now(timezone.utc))
+            result = prepare(args.project, args.source, args.spool, args.output,
+                             datetime.now(timezone.utc), failure_since=args.failure_since)
             summary = dict(status=result['status'], accountPreparedThrough=result['accountPreparedThrough'],
                            accountDays=len(result['accountDays']), failedAttempts=len(result['failedAttempts']),
+                           failureScanFrom=result['failureScanFrom'],
                            batches=result['observations']['unpublishedBatchIds'],
                            deferredBatches=result['observations']['deferredBatchIds'],
                            files=len(result['fileSha256']))
