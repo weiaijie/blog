@@ -7,7 +7,7 @@ from train_observation_models import describe_fold, status as trained_status, ve
 from etf_research.observation_decision_receipt import DECISIONS, deadline
 from etf_research.observation_experiment import VARIANTS
 from etf_research.policy_events import instant
-from etf_research.publication import inside, read
+from etf_research.publication import inside, read, verify_bundle
 
 
 def model_progress(root, store, origin, observed):
@@ -54,10 +54,16 @@ def forecast_row(root,store,day,observed,origin,decision,*,details=False,models=
             continue
         path=folder/'receipt.json'
         try:
-            if not path.is_file():
-                attempts.append(dict(id=folder.name,status='pending_archive' if observed<cutoff else 'incomplete'))
-                continue
-            if instant(read(path)['forecastSealedAt'])>observed:
+            if not path.is_file() or instant(read(path)['forecastSealedAt'])>observed:
+                records = folder/'records'
+                if not (records/'manifest.json').is_file():
+                    continue
+                computed = instant(read(records/'forecast.json')['computedAt'])
+                if computed>observed:
+                    continue
+                verify_bundle(records)
+                state = 'pending_archive' if observed<cutoff else 'incomplete'
+                attempts.append(dict(id=folder.name,status=state,computedAt=computed.isoformat()))
                 continue
             receipt,packet=verify_forecast(root,store,folder,observed=observed)
             if packet['studyOrigin']!=origin or packet['fold']!=shape['fold']:

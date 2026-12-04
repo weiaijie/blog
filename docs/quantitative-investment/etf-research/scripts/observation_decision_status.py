@@ -2,7 +2,7 @@
 from datetime import date, datetime
 
 from etf_research.policy_events import TZ, instant
-from etf_research.publication import read, sha
+from etf_research.publication import read, sha, verify_bundle
 from etf_research.observation_decision_receipt import DECISIONS, START, deadline, verify_decision
 
 FIRST_DECISION = date(2026, 11, 30)
@@ -35,16 +35,21 @@ def decision_row(root, store, day, observed, *, planned, calendar_unknown=False,
         if not folder.is_dir() or folder.is_symlink():
             continue
         receipt = folder/'receipt.json'
-        payload = folder/'records/decision.json'
+        records = folder/'records'
+        payload = records/'decision.json'
         try:
-            record = read(payload) if payload.is_file() else None
-            if record and instant(record['startedAt'])>observed:
-                continue
             if not receipt.is_file() or instant(read(receipt)['archiveVerifiedAt'])>observed:
+                if not (records/'manifest.json').is_file():
+                    continue
+                finished = instant(read(payload)['finishedAt'])
+                if finished>observed:
+                    continue
+                verify_bundle(records)
                 state = 'pending_archive' if observed<cutoff else 'incomplete'
-                attempts.append(dict(id=folder.name,status=state))
+                attempts.append(dict(id=folder.name,status=state,finishedAt=finished.isoformat()))
                 continue
             verified = verify_decision(root,store,folder,observed=observed)
+            record = read(payload)
             inputs_file = folder/'records/inputs.json'
             if inputs_file.is_file() and sha(inputs_file)!=record['inputSha256']:
                 raise ValueError('Decision inputs differ from receipt')

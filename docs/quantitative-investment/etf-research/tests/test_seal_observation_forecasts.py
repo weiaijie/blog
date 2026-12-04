@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from etf_research.policy_events import instant
-from etf_research.publication import create, read, sha
+from etf_research.publication import create, read, seal, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
@@ -45,6 +45,35 @@ class SealObservationForecastsTests(unittest.TestCase):
         self.assertEqual(forecast.forecast_outcome(packet,end),'sealed_predictions')
         self.assertEqual(forecast.forecast_outcome(packet,end+timedelta(microseconds=1)),'missed_deadline')
         self.assertEqual(forecast.forecast_outcome(dict(packet,comparisons={}),end),'no_prediction')
+
+    def test_forecast_archive_progress_has_a_verified_computation_clock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,store = Path(directory)/'research',Path(directory)/'archive'
+            calendar = root/trainer.CALENDAR
+            calendar.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT/trainer.CALENDAR,calendar)
+            attempt = root/forecast.LOG/str(DAY)/('a'*32)
+            attempt.mkdir(parents=True)
+            decision_view = dict(status='pending', scheduledAt='2026-11-02T08:52:00+08:00')
+            computed = instant('2026-11-02T08:53:02+08:00')
+
+            def view(at):
+                return forecast_row(root,store,DAY,at,ORIGIN,decision_view)
+
+            self.assertEqual(view(computed)['status'],'pending')
+            packet = attempt/'records/forecast.json'
+            create(packet,dict(computedAt=computed.isoformat()))
+            self.assertEqual(view(computed)['status'],'pending')
+            seal(packet.parent)
+            self.assertEqual(view(computed-timedelta(microseconds=1))['attempts'],[])
+            pending = view(computed)
+            self.assertEqual(pending['status'],'pending_archive')
+            self.assertEqual(pending['sealedVariants'],[])
+            self.assertIsNone(pending['readyAt'])
+            recovery = forecast.deadline(DAY)+timedelta(seconds=1)
+            create(attempt/'receipt.json',dict(forecastSealedAt=recovery.isoformat()))
+            self.assertEqual(view(computed),pending)
+            self.assertEqual(view(forecast.deadline(DAY))['status'],'incomplete')
 
     def test_full_timed_path_uses_frozen_inputs_and_reproduces_without_holdout_labels(self):
         with tempfile.TemporaryDirectory() as directory:

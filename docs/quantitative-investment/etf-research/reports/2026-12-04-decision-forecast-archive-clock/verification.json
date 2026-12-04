@@ -1,0 +1,45 @@
+{
+  "day": "2026-12-04",
+  "receipt": "reports/research-decisions/2026-12-04/0103ef7cb51940c69b4c1ac3cd4a5677/receipt.json",
+  "receiptSha256": "d11de92d70de9a69cb09d1acb49fef50d8cfad68818512144068d83ef989caf5",
+  "originalStart": "2026-12-04T08:52:00.836611+08:00",
+  "checks": [
+    {
+      "case": "before_record",
+      "cutoff": "2026-12-04T08:52:12.972918+08:00",
+      "before": "pending_archive",
+      "candidate": "pending",
+      "archivedAt": null,
+      "production": "pending"
+    },
+    {
+      "case": "record_finished",
+      "cutoff": "2026-12-04T08:52:12.972919+08:00",
+      "before": "pending_archive",
+      "candidate": "pending_archive",
+      "archivedAt": null,
+      "production": "pending_archive"
+    },
+    {
+      "case": "before_archive",
+      "cutoff": "2026-12-04T08:52:13.150703+08:00",
+      "before": "pending_archive",
+      "candidate": "pending_archive",
+      "archivedAt": null,
+      "production": "pending_archive"
+    },
+    {
+      "case": "archive_ready",
+      "cutoff": "2026-12-04T08:52:13.150704+08:00",
+      "before": "eligible_inputs",
+      "candidate": "eligible_inputs",
+      "archivedAt": "2026-12-04T00:52:13.150704+00:00",
+      "production": "eligible_inputs"
+    }
+  ],
+  "verifiedAt": "2026-12-04T02:41:06.261879+00:00",
+  "deployed": {
+    "observation_decision_status.py": "3dfe46e5d2049642b12934b6f8476a957acc310463c3d5b830c2e322454d7e31",
+    "observation_forecast_status.py": "8c50bf9ecd1ff276ca316e42df01f60af5441743ca22a6734f93ce85cb433660"
+  }
+}

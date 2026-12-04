@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from etf_research.observation_experiment import BASE
 from etf_research.policy_events import instant
-from etf_research.publication import create, sha
+from etf_research.publication import create, seal as seal_records, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -61,8 +61,20 @@ class DecisionStatusTests(unittest.TestCase):
         self.assertEqual(self.status(now,str(DAY))['session']['decision']['status'],'missing')
         folder = self.root/seal.DECISIONS/str(DAY)/('1'*32)
         folder.mkdir(parents=True)
+        self.assertEqual(self.status(now,str(DAY))['session']['decision']['status'],'missing')
+        record = folder/'records/decision.json'
+        create(record, dict(startedAt='2026-11-30T08:52:00+08:00',
+                            finishedAt='2026-11-30T08:53:00+08:00'))
+        finished = '2026-11-30T08:53:00+08:00'
+        self.assertEqual(self.status(finished,str(DAY))['session']['decision']['status'],'pending')
+        seal_records(record.parent)
+        early = '2026-11-30T08:52:59.999999+08:00'
+        self.assertEqual(self.status(early,str(DAY))['session']['decision']['status'],'pending')
+        pending = self.status(finished,str(DAY))['session']['decision']
+        self.assertEqual(pending['status'],'pending_archive')
         self.assertEqual(self.status(now,str(DAY))['session']['decision']['status'],'incomplete')
         create(folder/'receipt.json',dict(archiveVerifiedAt='2026-11-30T08:54:00+08:00'))
+        self.assertEqual(self.status(finished,str(DAY))['session']['decision'],pending)
         self.assertEqual(self.status(now,str(DAY))['session']['decision']['status'],'unverified')
         self.assertEqual(self.status(now)['decisionCounts']['sealedOnTime'],0)
 
