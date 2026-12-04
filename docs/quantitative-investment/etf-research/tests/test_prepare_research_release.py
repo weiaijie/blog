@@ -96,6 +96,14 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                 self.assertEqual(verified['labelBatches'],[{'batchId':batch} for batch in batch_ids])
                 self.assertEqual([call.args[-1] for call in labels.call_args_list],batch_ids)
                 self.assertEqual(check.call_count,1)
+                journal = project/'labels.jsonl'
+                with (patch.object(release,'read_journal',return_value=['service result']) as load,
+                      patch.object(release,'audit_run',
+                                   side_effect=lambda batch, entries: dict(batch=batch['batchId'],entries=entries))):
+                    with_journal = release.verify_prepared(project,report,label_journal=journal)
+                load.assert_called_once_with(journal)
+                self.assertEqual([row['labelRunAudit'] for row in with_journal['labelBatches']],
+                                 [dict(batch=batch, entries=['service result']) for batch in batch_ids])
                 late = dict(audited['batchTimeline'][-1],
                             sealedAt=(OBSERVED+timedelta(microseconds=1)).isoformat())
                 audited['batchTimeline'][-1] = late

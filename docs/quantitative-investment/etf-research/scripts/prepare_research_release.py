@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from audit_observation_repository import CATALOG, audit, verify_label_batch
 from check_session_transition import check_operation
+from observation_label_run_audit import audit_run, read_journal
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import create, encoded, read, sha
@@ -177,7 +178,7 @@ def verify_prepared_accounts(project, report):
     return verified
 
 
-def verify_prepared(project, report, *, spool=None):
+def verify_prepared(project, report, *, spool=None, label_journal=None):
     """Check a candidate after the prepared raw-byte delta has been overlaid."""
     project = project.resolve()
     files = report['fileSha256']
@@ -223,6 +224,10 @@ def verify_prepared(project, report, *, spool=None):
                 or (pending and checked['publishedManifestSha256'] != observation['preparedManifestSha256'])):
             raise ValueError('Candidate evidence chain does not match the prepared cutoff')
         labels = [verify_label_batch(project, destination, catalog, batch) for batch in pending]
+        if label_journal is not None and labels:
+            entries = read_journal(label_journal)
+            for label in labels:
+                label['labelRunAudit'] = audit_run(label, entries)
     return dict(schemaVersion=1, status='verified', candidateFiles=len(files),
                 accountThrough=report['accountPreparedThrough'], verifiedAccountDays=accounts,
                 verifiedFailedOperations=failed, publishedEvidence=checked, labelBatches=labels)
@@ -236,12 +241,17 @@ def main():
     parser.add_argument('--output', type=Path, help='New directory for the checked delta')
     parser.add_argument('--verify-prepared', type=Path, metavar='PREPARATION_JSON',
                         help='Verify the overlaid candidate against this preparation receipt')
+    parser.add_argument('--label-journal', type=Path,
+                        help='Reconcile saved systemd label results with each candidate export batch')
     args = parser.parse_args()
+    if args.label_journal is not None and args.verify_prepared is None:
+        parser.error('--label-journal requires --verify-prepared')
     try:
         if args.verify_prepared:
             if args.source or args.output:
-                parser.error('Candidate verification only uses --project and optionally --spool')
-            summary = verify_prepared(args.project, read(args.verify_prepared), spool=args.spool)
+                parser.error('--source and --output are for release preparation')
+            summary = verify_prepared(args.project, read(args.verify_prepared), spool=args.spool,
+                                      label_journal=args.label_journal)
         else:
             if not all((args.source, args.spool, args.output)):
                 parser.error('Release preparation requires --source, --spool and --output')
