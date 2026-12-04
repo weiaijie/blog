@@ -239,6 +239,8 @@ def render(result):
     if 'trainingLabelAudit' in result:
         lines.append(f"从各模型训练引用的行情与费用原件独立复算 "
                      f"{result['trainingLabelAudit']['verified']} 个不同标签归档。")
+    if 'decisionFeatureAudit' in result:
+        lines.append(f"从来源原件独立重算 {result['decisionFeatureAudit']['verified']} 份训练和预测引用的盘前决策。")
     lines.extend([f"评估引用的 {label_audit['reproduced']} 个不同日期已按原时点复算，"
                   f"其中 {label_audit['complete']} 份完整标签、{label_audit['missing']} 份缺证记录。",
                   '', '[完整评估、各日采集与入样证据、复算清单、各费用情景和 18 户原口径](result.json)', ''])

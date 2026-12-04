@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
-from audit_observation_repository import EXPERIMENT, PROTOCOL, reproduce_evaluation, reproduce_training_labels
+from audit_observation_repository import (
+    EXPERIMENT, PROTOCOL, reproduce_evaluation, reproduce_training_labels, training_feature_evidence,
+)
 from observation_economic_audit import audit_economic_windows
 from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
 from observation_out_of_sample import calendar_plan, evaluate
@@ -237,6 +239,38 @@ class StudyCloseoutTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Training label differs from its sealed evidence'):
                 reproduce_training_labels(ROOT,ROOT,ROOT,cohort,{})
 
+    def test_training_features_match_raw_replayed_cells_and_policy_ids(self):
+        from observation_labels import label_window
+        from etf_research.observation_experiment import BASE, VARIANTS
+        from etf_research.policy_events import instant
+
+        day = date(2026,11,30)
+        cutoff = instant('2026-12-07T00:00:00+08:00')
+        window = label_window(ROOT,day,cutoff)
+        sealed = '2026-11-30T08:52:06+08:00'
+        cell = dict(value=0.2,verified=True,asOf=str(window.anchor),receivedAt=sealed,readyAt=sealed,
+                    dependencyReadyAt=[sealed])
+        cells = {feature: dict(cell) for feature in BASE}
+        cells['policyActiveCount'] = dict(cell,value=1,eventIds=['event-1'])
+        vectors = dict.fromkeys(VARIANTS)
+        vectors['baseline'] = [0.2]*len(BASE)
+        vectors['policy'] = [*vectors['baseline'], 1.0]
+        row = dict(entryDay=str(day),inputSealedAt=sealed,vectors=vectors,eventIds=['event-1'])
+        reference = dict(path='reports/research-decisions/2026-11-30/test',archiveSha256='a'*64,receiptSha256='b'*64)
+        proof = dict(reference,cells=cells,sealedAt=sealed,evidenceCutoff=sealed,
+                     reproducedFeatures=len(cells),availableVariants={'baseline':True,'policy':True})
+        with patch('audit_observation_repository.reproduce_feature_decision', return_value=proof) as rebuild:
+            audit = training_feature_evidence(ROOT,ROOT,ROOT,row,cutoff,dict(decision=reference),{})
+            self.assertEqual(audit['reproducedFeatures'],len(BASE)+1)
+            rebuild.assert_called_once()
+            vectors['baseline'][0] = 0.23
+            with self.assertRaisesRegex(ValueError,'Training feature values or policy IDs differ'):
+                training_feature_evidence(ROOT,ROOT,ROOT,row,cutoff,dict(decision=reference),{})
+            vectors['baseline'][0] = 0.2
+            row['eventIds'] = ['later-edit']
+            with self.assertRaisesRegex(ValueError,'Training feature values or policy IDs differ'):
+                training_feature_evidence(ROOT,ROOT,ROOT,row,cutoff,dict(decision=reference),{})
+
     def test_fold_mae_reconciles_weighted_totals_and_keeps_an_empty_fold(self):
         report = self.sample()
         starts = ['2026-01-09','2026-04-09','2026-07-09']
@@ -283,7 +317,7 @@ class StudyCloseoutTests(unittest.TestCase):
             self.assertEqual(checked['blockIntervalAudit'],{'mocked':True})
             intervals.assert_called_once_with(report,labels,forecasts,{})
             label_replay.assert_called_once_with(ROOT,root,root,report,include_outcomes=True)
-            forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True,training_labels={})
+            forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True,training_labels={},decision_features={})
         rows = audit['reconciledComparisons']['combined']
         self.assertEqual([row['pairedDays'] for row in rows],[2,1,0])
         self.assertEqual(rows[0]['meanPairedImprovement'],[0.015625,0.015625])

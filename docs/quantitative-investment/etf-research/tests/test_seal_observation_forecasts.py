@@ -126,7 +126,7 @@ class SealObservationForecastsTests(unittest.TestCase):
             phases={name:value for name in decision.FEATURES}
             phases['policyActiveCount']=dict(value,value=1,eventIds=['event-0'])
             probe=dict(entryDay=str(DAY),anchorDay=anchor,computedAt=before.isoformat(),
-                       evidenceCutoff=before.isoformat(),cells=phases,gaps={})
+                       observedAt=before.isoformat(),evidenceCutoff=before.isoformat(),cells=phases,gaps={})
             with (patch.object(decision,'now',return_value=before),patch.object(decision,'CODE',()),
                   patch.object(decision,'first_archive',return_value=ORIGIN),
                   patch.object(decision,'assemble',return_value=probe),
@@ -192,8 +192,14 @@ class SealObservationForecastsTests(unittest.TestCase):
             report=dict(asOf=at.isoformat(),comparisons={
                 variant:{'coverage':[dict(citation)]} for variant in ('etf','margin')})
             with (patch.object(trainer,'admitted_row',side_effect=admission),
-                  patch('audit_observation_repository.verify_session_label', side_effect=replay_training_label)):
-                proof=reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',report)
+                  patch.object(decision,'assemble',return_value=probe) as input_replay,
+                  patch('audit_observation_repository.verify_session_label', side_effect=replay_training_label),
+                  patch('audit_observation_repository.training_feature_evidence',return_value=dict(reproducedFeatures=7))):
+                decisions = {}
+                proof=reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',report,decision_features=decisions)
+                self.assertEqual(proof['forecasts'][0]['decisionFeatureArchiveSha256'],verified['archiveSha256'])
+                self.assertEqual(len(decisions),1)
+                input_replay.assert_called_once()
                 self.assertEqual((proof['reproducedForecasts'],proof['reproducedModels']), (1,1))
                 self.assertEqual(proof['models'][0]['admittedDays'],42)
                 self.assertEqual(proof['models'][0]['trainingDays']['etf'],42)
@@ -202,8 +208,9 @@ class SealObservationForecastsTests(unittest.TestCase):
                 audit = reproduce_policy_exclusions(ROOT,restored,merged/'archive',
                                                     dict(asOf=at.isoformat(),comparisons={'policy':{
                                                         'coverage':[dict(policy_row,policyExclusion=dict(exclusion,eventIds=['event-0']))]}}),
-                                                    training_labels=checked)
+                                                    training_labels=checked,decision_features=decisions)
                 self.assertEqual(len(checked),42)
+                input_replay.assert_called_once()
                 self.assertEqual(audit['models'][0]['trainingLabelAudit']['verified'],42)
                 self.assertEqual(proof['forecasts'][0]['citedVariants'],{'etf':[],'margin':[]})
                 economy_only = dict(asOf=at.isoformat(),comparisons={'etf':{
