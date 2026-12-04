@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+按 20:15 统一复核 21 个交易日的收盘证据。16 日当晚准时、3 日公告核验后补发、2 日留待早期证据核对。[截止时点及原件](reports/2026-12-04-close-deadline-readiness/README.md)
+
 已补发 11 月 27 日定时失败的 280 个原始文件。统一发布可按历史日期回扫遗漏回执。[回执与行情核验](reports/2026-12-04-forward-failure-history/README.md)
 
 统一发布可核对候选、Git 暂存和指定提交的证据原字节。283 个真实文件的隔离演练复算通过。[发布 Git 字节验收](reports/2026-12-04-release-git-evidence/README.md)

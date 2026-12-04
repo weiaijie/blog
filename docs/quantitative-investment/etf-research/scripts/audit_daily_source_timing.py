@@ -1,12 +1,13 @@
 """Reproduce source availability from the original scheduled daily capture receipts."""
 import argparse
-from datetime import date, datetime, timedelta, timezone
+from collections import Counter
+from datetime import date, datetime, time, timedelta, timezone
 import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from check_session_transition import check_operation
-from observation_price_inputs import admitted_operation
+from observation_price_inputs import admitted_operation, admitted_prices
 from prepare_forward_failures import matched_failures
 from etf_research.admission import completed_date, parse_prices, sessions_between
 from etf_research.baselines import SYMBOLS
@@ -126,18 +127,52 @@ def daily_source_view(root, observed, day=None):
     return dict(view, asOf=base['asOf'], status=status)
 
 
+def close_readiness(root, days, observed, deadline):
+    """Check the five-session label's close evidence at a separate daily cutoff."""
+    rows = []
+    for day in days:
+        cutoff = datetime.combine(day, deadline, TZ)
+        checked_at = min(observed, cutoff)
+        row = dict(day=str(day), cutoffAt=cutoff.isoformat(), checkedAt=checked_at.isoformat(),
+                   availableAt=None, publicationThrough=None, evidence=[])
+        try:
+            result = admitted_prices(root, day, checked_at, allow_catchup=True)
+            if result is not None:
+                status = 'verified_by_cutoff'
+            elif observed < cutoff:
+                status = 'awaiting_cutoff'
+            else:
+                result = admitted_prices(root, day, observed, allow_catchup=True) if observed > cutoff else None
+                status = 'verified_later' if result is not None else 'publication_missing'
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
+            rows.append(dict(row, status='evidence_unverified', reason=str(error)[:240]))
+            continue
+        if result is not None:
+            row.update(availableAt=result['availableAt'], publicationThrough=result.get('publicationThrough',str(day)),
+                       evidence=result['evidence'])
+        rows.append(dict(row,status=status))
+    return dict(localTime=deadline.isoformat(), timezone='Asia/Shanghai',
+                counts=dict(sorted(Counter(row['status'] for row in rows).items())), sessions=rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--from', dest='first', type=date.fromisoformat, required=True)
     parser.add_argument('--through', type=date.fromisoformat, required=True)
     parser.add_argument('--as-of', type=instant)
+    parser.add_argument('--close-deadline', type=time.fromisoformat, metavar='HH:MM',
+                        help='Compare each completed session with a Beijing close-evidence cutoff')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     observed = args.as_of or now.astimezone(TZ)
     if observed > now or not args.first <= args.through <= completed_date(observed):
         parser.error('Use an ordered range of completed Shanghai sessions at the evidence cutoff')
+    if args.close_deadline is not None and args.close_deadline.tzinfo is not None:
+        parser.error('The close deadline is a local Beijing time')
     days = sessions_between(calendar_at(ROOT, observed).ranges, args.first, args.through)
     report = dict(schemaVersion=1, asOf=observed.isoformat(), days=[day_view(ROOT, day, observed) for day in days])
+    if args.close_deadline is not None:
+        report['closeReadiness'] = close_readiness(ROOT, days, observed, args.close_deadline)
     print(json.dumps(report, ensure_ascii=False, allow_nan=False))
 
 
