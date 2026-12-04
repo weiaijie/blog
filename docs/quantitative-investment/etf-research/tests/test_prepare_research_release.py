@@ -134,6 +134,26 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                 load.assert_called_once_with(journal)
                 self.assertEqual([row['labelRunAudit'] for row in with_journal['labelBatches']],
                                  [dict(batch=batch, entries=['service result']) for batch in batch_ids])
+                cutoff = OBSERVED-timedelta(minutes=10)
+                audited['publishedThrough'] = report['observations']['preparedThrough'] = cutoff.isoformat()
+                expectation = project/'preseal.json'
+                entry = date(2026, 11, 30)
+                expected = dict(entryDay=str(entry))
+                create(expectation, expected)
+                decision = {'status': 'eligible_inputs'}
+                formal = {'receipt': None}
+                with (patch.object(release, 'decision_row', return_value=decision) as read_decision,
+                      patch.object(release, 'verify_session_label', return_value=formal) as verify_label,
+                      patch.object(release, 'compare_verified_preseal',
+                                   return_value={'status': 'preseal_evidence_after_cutoff'}) as compare):
+                    with_comparison = release.verify_prepared(project, report, preseal_expectation=expectation)
+                restored = check.call_args.kwargs['destination']
+                ledger, store = restored/'ledger', restored/'pack/archive'
+                read_decision.assert_called_once_with(ledger, store, entry, cutoff, planned=True)
+                verify_label.assert_called_once_with(project, ledger, store, entry, cutoff, decision)
+                compare.assert_called_once_with(ledger, expected, formal, cutoff)
+                self.assertEqual(with_comparison['presealComparison'],
+                                 dict(status='preseal_evidence_after_cutoff', expectationSha256=sha(expectation)))
                 late = dict(audited['batchTimeline'][-1],
                             sealedAt=(OBSERVED+timedelta(microseconds=1)).isoformat())
                 audited['batchTimeline'][-1] = late

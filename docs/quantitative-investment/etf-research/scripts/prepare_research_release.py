@@ -8,8 +8,9 @@ from pathlib import Path
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
-from audit_observation_repository import CATALOG, audit, verify_label_batch
+from audit_observation_repository import CATALOG, audit, compare_verified_preseal, verify_label_batch, verify_session_label
 from check_session_transition import check_operation
+from observation_decision_status import decision_row
 from observation_label_run_audit import audit_run, read_journal
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import TZ, instant
@@ -211,7 +212,8 @@ def git_evidence_objects(project, revision):
     return object_format, commit, objects
 
 
-def verify_prepared(project, report, *, spool=None, label_journal=None, git_index=False, git_commit=None):
+def verify_prepared(project, report, *, spool=None, label_journal=None, preseal_expectation=None,
+                    git_index=False, git_commit=None):
     """Check a candidate after the prepared raw-byte delta has been overlaid."""
     project = project.resolve()
     files = report['fileSha256']
@@ -258,8 +260,11 @@ def verify_prepared(project, report, *, spool=None, label_journal=None, git_inde
     if (sha(path) != expected_catalog or observation['baseCatalogSha256'] != report['baseSha256'][CATALOG]
             or (pending and [batch['batchId'] for batch in catalog['batches'][-len(pending):]] != pending)):
         raise ValueError('Candidate independent catalog does not match preparation')
+    result = dict(schemaVersion=1, status='verified', candidateFiles=len(files),
+                  accountThrough=report['accountPreparedThrough'], verifiedAccountDays=accounts,
+                  verifiedFailedOperations=failed)
     with TemporaryDirectory(prefix='etf-release-check-') as temporary:
-        destination = Path(temporary)/'evidence' if pending else None
+        destination = Path(temporary)/'evidence' if pending or preseal_expectation is not None else None
         checked = audit(project, catalog, live_spool=spool, destination=destination, include_batch_timeline=True)
         if (instant(checked['publishedThrough']) > observed or
                 any(instant(batch['sealedAt']) > observed for batch in checked['batchTimeline'])):
@@ -273,9 +278,17 @@ def verify_prepared(project, report, *, spool=None, label_journal=None, git_inde
             entries = read_journal(label_journal)
             for label in labels:
                 label['labelRunAudit'] = audit_run(label, entries)
-    result = dict(schemaVersion=1, status='verified', candidateFiles=len(files),
-                  accountThrough=report['accountPreparedThrough'], verifiedAccountDays=accounts,
-                  verifiedFailedOperations=failed, publishedEvidence=checked, labelBatches=labels)
+        if preseal_expectation is not None:
+            body = preseal_expectation.read_bytes()
+            expected = json.loads(body)
+            entry = date.fromisoformat(expected['entryDay'])
+            cutoff = instant(checked['publishedThrough'])
+            root, store = destination/'ledger', destination/'pack/archive'
+            decision = decision_row(root, store, entry, cutoff, planned=True)
+            formal = verify_session_label(project, root, store, entry, cutoff, decision)
+            comparison = compare_verified_preseal(root, expected, formal, cutoff)
+            result['presealComparison'] = dict(comparison, expectationSha256=sha256(body).hexdigest())
+    result.update(publishedEvidence=checked, labelBatches=labels)
     if git_check:
         result['gitEvidence'] = dict(source='commit' if commit else 'index', commit=commit, files=len(files))
     return result
@@ -293,12 +306,16 @@ def main():
                         help='Verify the overlaid candidate against this preparation receipt')
     parser.add_argument('--label-journal', type=Path,
                         help='Reconcile saved systemd label results with each candidate export batch')
+    parser.add_argument('--preseal-expectation', type=Path,
+                        help='Compare the formal label at the candidate cutoff with earlier independent accounting')
     git_options = parser.add_mutually_exclusive_group()
     git_options.add_argument('--git-index', action='store_true', help='Check the same evidence bytes in the Git index')
     git_options.add_argument('--git-commit', metavar='REVISION', help='Check the same bytes in a pinned Git commit')
     args = parser.parse_args()
     if args.label_journal is not None and args.verify_prepared is None:
         parser.error('--label-journal requires --verify-prepared')
+    if args.preseal_expectation is not None and args.verify_prepared is None:
+        parser.error('--preseal-expectation requires --verify-prepared')
     if (args.git_index or args.git_commit is not None) and args.verify_prepared is None:
         parser.error('Git evidence checks require --verify-prepared')
     try:
@@ -306,7 +323,8 @@ def main():
             if args.source or args.output or args.failure_since:
                 parser.error('--source, --output and --failure-since are for release preparation')
             summary = verify_prepared(args.project, read(args.verify_prepared), spool=args.spool,
-                                      label_journal=args.label_journal, git_index=args.git_index,
+                                      label_journal=args.label_journal, preseal_expectation=args.preseal_expectation,
+                                      git_index=args.git_index,
                                       git_commit=args.git_commit)
         else:
             if not all((args.source, args.spool, args.output)):

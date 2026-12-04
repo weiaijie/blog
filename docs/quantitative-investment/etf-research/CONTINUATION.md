@@ -1,5 +1,7 @@
 # 自主接续入口
 
+夜间发布验收已接入封存前对账。取得 20:15 正式标签和 22:20 导出回执后，在同一候选运行 `--label-journal` 与 `--preseal-expectation`，复核证据版次、六个情景和逐日权益。[验收和命令](reports/2026-12-04-release-preseal-accounting/README.md)
+
 五日公开核验可逐项比对正式标签与封存前对账，并记录版本变化或数值偏差。当前公开批次还未包含正式标签。[回执比较和测试](reports/2026-12-04-preseal-comparison-tool/README.md)
 
 12 月 4 日 18:39 人工复查已取得沪市同口径成交额。两融、两只 ETF 当日份额及净值仍待披露。10 份现有政策原文与旧版一致，另有一份首页缺链的原文直取哈希一致。[18:39 官方披露核验](reports/2026-12-04-pre-evening-official-sources/README.md)

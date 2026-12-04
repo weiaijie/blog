@@ -183,6 +183,16 @@ def verify_session_label(project, root, store, day, observed, decision):
     return dict(state, receipt=receipt, reproducedPayload=replay, accountingAudit=accounting)
 
 
+def compare_verified_preseal(root, expected, label, observed):
+    from observation_label_accounting_audit import compare_preseal
+
+    hashes = {}
+    if label['receipt'] is not None:
+        packet = safe_path(root, label['receipt']['path']+'/records/label.json')
+        hashes = read(packet)['codeSha256']
+    return compare_preseal(expected, label, observed, hashes)
+
+
 def label_batch_coverage(root, store, cutoff, after, views):
     from observation_decision_status import FIRST_DECISION, decision_row
     from observation_label_status import label_counts, label_row
@@ -896,17 +906,12 @@ def main():
             label = verify_session_label(ROOT, root, store, entry, observed, decision)
             result['labelAccounting'] = audit_label_accounting(ROOT, root, store, entry, observed, decision, label)
             if args.preseal_expectation is not None:
-                from observation_label_accounting_audit import compare_preseal
-
-                expected = read(args.preseal_expectation)
+                body = args.preseal_expectation.read_bytes()
+                expected = json.loads(body)
                 if expected['entryDay'] != str(entry):
                     raise ValueError('Requested day differs from the pre-seal comparison')
-                hashes = {}
-                if label['receipt'] is not None:
-                    packet = safe_path(root, label['receipt']['path']+'/records/label.json')
-                    hashes = read(packet)['codeSha256']
-                result['presealComparison'] = compare_preseal(expected, label, observed, hashes)
-                result['presealComparison']['expectationSha256'] = sha(args.preseal_expectation)
+                result['presealComparison'] = compare_verified_preseal(root, expected, label, observed)
+                result['presealComparison']['expectationSha256'] = sha256(body).hexdigest()
         if args.opening_audit:
             from observation_opening_audit import audit_openings
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
