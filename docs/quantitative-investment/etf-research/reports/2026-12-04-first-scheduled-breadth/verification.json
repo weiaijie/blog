@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-04",
+  "run": "1b34a797aa9548ff9883142dec38cbe8",
+  "receiptAtUtcMicroseconds": "1796379008473923",
+  "startedAt": "2026-12-04T10:10:00.689756+00:00",
+  "trigger": {
+    "unit": "etf-research-breadth-pilot.timer",
+    "invocationId": "1b34a797aa9548ff9883142dec38cbe8",
+    "timerRealtimeUsec": 1796379000573427,
+    "manager_clock": {
+      "timer": "etf-research-breadth-pilot.timer",
+      "service": "etf-research-breadth-pilot.service",
+      "invocation_id": "1b34a797aa9548ff9883142dec38cbe8",
+      "last_trigger_usec": 1796379000573427,
+      "start_limit_interval_usec": 60000000
+    },
+    "manager_clock_error": null,
+    "manager_clock_checked_at": "2026-12-04T10:10:00.689745+00:00",
+    "activatedAt": "2026-12-04T10:10:00.573427+00:00"
+  },
+  "sourceSha256": {
+    "run_sse_market_breadth_pilot.py": "7c1d6c3ac49018d7072e7dbf7faddfc874f65079f99ff71e9fa207e8f087135c",
+    "audit_sse_market_breadth.py": "30754fd9a62ecc999b9a7f3ca04a9b41e7726fcddf7fbd33776260c575b10a81"
+  },
+  "outcome": "verified_pilot",
+  "failure": null,
+  "delivery": {
+    "snapshot": "91e8bf72441f8815ab6fa7d1b131145538fe80f1ea17074389fa20362ed3d3d4",
+    "checkedAt": "2026-12-04T10:10:08.471793+00:00",
+    "trigger": {
+      "unit": "etf-research-breadth-pilot.timer",
+      "invocationId": "1b34a797aa9548ff9883142dec38cbe8",
+      "timerRealtimeUsec": 1796379000573427,
+      "manager_clock": {
+        "timer": "etf-research-breadth-pilot.timer",
+        "service": "etf-research-breadth-pilot.service",
+        "invocation_id": "1b34a797aa9548ff9883142dec38cbe8",
+        "last_trigger_usec": 1796379000573427,
+        "start_limit_interval_usec": 60000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-12-04T10:10:00.689745+00:00",
+      "activatedAt": "2026-12-04T10:10:00.573427+00:00"
+    },
+    "evidenceManifestSha256": "07444603f2a47cbfbe0875eec54d765914d497e5c6b76f73d7a2838114d6858a",
+    "mirrorStatus": "verified",
+    "mirrorReceiptSha256": "01619142d4c1aff15932ced48e2facc554cb78d43661b2c8c6b352bc17598c84"
+  },
+  "beforeView": {
+    "day": "2026-12-04",
+    "asOf": "2026-12-04T10:10:08.471792+00:00",
+    "pilotStartedOn": "2026-12-04",
+    "attempts": [
+      {
+        "run": "1b34a797aa9548ff9883142dec38cbe8",
+        "mode": "scheduled",
+        "startedAt": "2026-12-04T10:10:00.689756+00:00",
+        "slot": "2026-12-04T18:10:00+08:00",
+        "state": "pending_receipt",
+        "readyAt": null,
+        "snapshot": null,
+        "sample": null
+      }
+    ],
+    "scheduledSample": null,
+    "referenceSample": {
+      "day": "2026-12-03",
+      "quoteAt": "2026-12-03T16:29:03+08:00",
+      "eligibleStocks": 2314,
+      "movement": {
+        "up": 1533,
+        "down": 707,
+        "flat": 74
+      },
+      "advancingShare": "0.6624891961970613656006914434",
+      "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+      "mode": "manual"
+    },
+    "slots": [
+      "2026-12-04T18:10:00+08:00",
+      "2026-12-04T18:35:00+08:00"
+    ],
+    "nextSlot": "2026-12-04T18:35:00+08:00",
+    "state": "awaiting_receipt"
+  },
+  "afterView": {
+    "day": "2026-12-04",
+    "asOf": "2026-12-04T10:10:08.471793+00:00",
+    "pilotStartedOn": "2026-12-04",
+    "attempts": [
+      {
+        "run": "1b34a797aa9548ff9883142dec38cbe8",
+        "mode": "scheduled",
+        "startedAt": "2026-12-04T10:10:00.689756+00:00",
+        "slot": "2026-12-04T18:10:00+08:00",
+        "state": "verified",
+        "readyAt": "2026-12-04T10:10:08.471793+00:00",
+        "snapshot": "91e8bf72441f8815ab6fa7d1b131145538fe80f1ea17074389fa20362ed3d3d4",
+        "sample": {
+          "day": "2026-12-04",
+          "quoteAt": "2026-12-04T16:29:01+08:00",
+          "eligibleStocks": 2315,
+          "movement": {
+            "up": 232,
+            "down": 2076,
+            "flat": 7
+          },
+          "advancingShare": "0.1002159827213822894168466523"
+        },
+        "mirrorVerified": true
+      }
+    ],
+    "scheduledSample": {
+      "run": "1b34a797aa9548ff9883142dec38cbe8",
+      "mode": "scheduled",
+      "startedAt": "2026-12-04T10:10:00.689756+00:00",
+      "slot": "2026-12-04T18:10:00+08:00",
+      "state": "verified",
+      "readyAt": "2026-12-04T10:10:08.471793+00:00",
+      "snapshot": "91e8bf72441f8815ab6fa7d1b131145538fe80f1ea17074389fa20362ed3d3d4",
+      "sample": {
+        "day": "2026-12-04",
+        "quoteAt": "2026-12-04T16:29:01+08:00",
+        "eligibleStocks": 2315,
+        "movement": {
+          "up": 232,
+          "down": 2076,
+          "flat": 7
+        },
+        "advancingShare": "0.1002159827213822894168466523"
+      },
+      "mirrorVerified": true
+    },
+    "referenceSample": {
+      "day": "2026-12-03",
+      "quoteAt": "2026-12-03T16:29:03+08:00",
+      "eligibleStocks": 2314,
+      "movement": {
+        "up": 1533,
+        "down": 707,
+        "flat": 74
+      },
+      "advancingShare": "0.6624891961970613656006914434",
+      "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+      "mode": "manual"
+    },
+    "slots": [
+      "2026-12-04T18:10:00+08:00",
+      "2026-12-04T18:35:00+08:00"
+    ],
+    "nextSlot": "2026-12-04T18:35:00+08:00",
+    "state": "verified"
+  },
+  "restoredFiles": 68,
+  "sameUniverseComparison": {
+    "ashare": {
+      "previousEligible": 1698,
+      "currentEligible": 1699,
+      "commonEligible": 1697,
+      "onlyPrevious": 1,
+      "onlyCurrent": 2,
+      "movementTransitions": {
+        "up": {
+          "up": 111,
+          "down": 1023,
+          "flat": 5
+        },
+        "down": {
+          "up": 73,
+          "down": 416,
+          "flat": 0
+        },
+        "flat": {
+          "up": 6,
+          "down": 62,
+          "flat": 1
+        }
+      }
+    },
+    "kshare": {
+      "previousEligible": 616,
+      "currentEligible": 616,
+      "commonEligible": 616,
+      "onlyPrevious": 0,
+      "onlyCurrent": 0,
+      "movementTransitions": {
+        "up": {
+          "up": 26,
+          "down": 367,
+          "flat": 1
+        },
+        "down": {
+          "up": 14,
+          "down": 203,
+          "flat": 0
+        },
+        "flat": {
+          "up": 1,
+          "down": 4,
+          "flat": 0
+        }
+      }
+    }
+  },
+  "primaryVerifiedFiles": 68,
+  "archiveManifestSha256": "48a102ab6e87a5306427c71bb6d882ec0fae843d29c1764a9d6cb1e7dbddd63c",
+  "sourceResponses": [
+    {
+      "name": "cdr_listing_notice",
+      "url": "https://www.sse.com.cn/disclosure/announcement/listing/c/c_20201027_5242851.shtml",
+      "requested_at_utc": "2026-12-04T10:10:06.834837+00:00",
+      "receivedAt": "2026-12-04T10:10:07.076103+00:00",
+      "status": 200,
+      "sha256": "626ee10f230b0f00394ca433e55a2d7fbfedb3630008b864652725d60205fef4",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_01",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "requested_at_utc": "2026-12-04T10:10:00.714877+00:00",
+      "receivedAt": "2026-12-04T10:10:00.882558+00:00",
+      "status": 200,
+      "sha256": "2dd5b89572213871ae19abcce6354be8216f19026230301e8161e84537ad717d",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_02",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+      "requested_at_utc": "2026-12-04T10:10:00.891186+00:00",
+      "receivedAt": "2026-12-04T10:10:01.066130+00:00",
+      "status": 200,
+      "sha256": "17aee71483733c29cd93631649f5e48dec8217af1c19419c3df4915a5bb4bb5b",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_03",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+      "requested_at_utc": "2026-12-04T10:10:01.076530+00:00",
+      "receivedAt": "2026-12-04T10:10:01.257706+00:00",
+      "status": 200,
+      "sha256": "e04a284db1a84c0ba3fd4935fa5441de27d7da418b7b7705d92a1069c10e6da8",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_04",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=750&end=1000",
+      "requested_at_utc": "2026-12-04T10:10:01.266404+00:00",
+      "receivedAt": "2026-12-04T10:10:01.435835+00:00",
+      "status": 200,
+      "sha256": "d06091f7c9bd4b959210c11df3431a6c7ae00dfb3da65805904f62ea4aa00fd0",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_05",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1000&end=1250",
+      "requested_at_utc": "2026-12-04T10:10:01.443007+00:00",
+      "receivedAt": "2026-12-04T10:10:01.613346+00:00",
+      "status": 200,
+      "sha256": "7fb0e0757be764893b452f8330ad9013a515492b027f0b33b14a411de186820d",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_06",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+      "requested_at_utc": "2026-12-04T10:10:01.623887+00:00",
+      "receivedAt": "2026-12-04T10:10:01.794843+00:00",
+      "status": 200,
+      "sha256": "ee77fcf8e580aca94edc338fc52f960adf54986c254ca2be4e3d9150925f0013",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_ashare_07",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1500&end=1750",
+      "requested_at_utc": "2026-12-04T10:10:01.800406+00:00",
+      "receivedAt": "2026-12-04T10:10:01.978407+00:00",
+      "status": 200,
+      "sha256": "073e9243380a765e51887c77fe71e85117c1f73d4c3886ecb1a92a253ed44d96",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_bshare_01",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/bshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "requested_at_utc": "2026-12-04T10:10:02.511408+00:00",
+      "receivedAt": "2026-12-04T10:10:02.653392+00:00",
+      "status": 200,
+      "sha256": "7764f3633c719dbc3b3314db70b08b40acfdc7cfc565825e765fc42bb26109ba",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_kshare_01",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=0&end=250",
+      "requested_at_utc": "2026-12-04T10:10:01.987594+00:00",
+      "receivedAt": "2026-12-04T10:10:02.156686+00:00",
+      "status": 200,
+      "sha256": "947edb4f0ab30a8e22dd75dca633ba6599ee705ae9c45695dde3829e7c21cfdd",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_kshare_02",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=250&end=500",
+      "requested_at_utc": "2026-12-04T10:10:02.161178+00:00",
+      "receivedAt": "2026-12-04T10:10:02.329513+00:00",
+      "status": 200,
+      "sha256": "ec652e3e2eed713ff07748973bcd6252381b708a1ce1981fe86a831d3ec31c97",
+      "curl_exit": 0
+    },
+    {
+      "name": "quotes_kshare_03",
+      "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/kshare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=500&end=750",
+      "requested_at_utc": "2026-12-04T10:10:02.336032+00:00",
+      "receivedAt": "2026-12-04T10:10:02.503885+00:00",
+      "status": 200,
+      "sha256": "6cf3e7093bf570ea655efa6e453df4bc07712caa4f75eb3cb4d6d4870e801042",
+      "curl_exit": 0
+    },
+    {
+      "name": "roster_ashare_01",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-04T10:10:02.661785+00:00",
+      "receivedAt": "2026-12-04T10:10:03.301993+00:00",
+      "status": 200,
+      "sha256": "6f4edab9aa48801e5c427dc2f68d0d361cc603997c5b8419b9070144d15f90c0",
+      "curl_exit": 0
+    },
+    {
+      "name": "roster_ashare_02",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-04T10:10:03.345394+00:00",
+      "receivedAt": "2026-12-04T10:10:04.001318+00:00",
+      "status": 200,
+      "sha256": "c30ba649f9905d34003309115a1c99cfb8c6b060ba23e8719cac3041477252a3",
+      "curl_exit": 0
+    },
+    {
+      "name": "roster_ashare_03",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=3&pageHelp.pageNo=3&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-04T10:10:04.038822+00:00",
+      "receivedAt": "2026-12-04T10:10:04.677840+00:00",
+      "status": 200,
+      "sha256": "d57f8d2a58f87ff6ade37ac8430d305b0d2b3061480a9a6af3fa3f82fc7d4199",
+      "curl_exit": 0
+    },
+    {
+      "name": "roster_ashare_04",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=4&pageHelp.pageNo=4&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-04T10:10:04.714400+00:00",
+      "receivedAt": "2026-12-04T10:10:05.314944+00:00",
+      "status": 200,
+      "sha256": "b43f70298f3e081721a17a0e3a0d8a1bf052931777e41767047f2c2534caf726",
+      "curl_exit": 0
+    },
+    {
+      "name": "roster_kshare_01",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-04T10:10:05.331332+00:00",
+      "receivedAt": "2026-12-04T10:10:05.998903+00:00",
+      "status": 200,
+      "sha256": "fad54872dbc6f3d060dbf79b2821b986a0e99b0577d680b21f3a3af12daefeee",
+      "curl_exit": 0
+    },
+    {
+      "name": "roster_kshare_02",
+      "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=2&pageHelp.pageNo=2&pageHelp.pageSize=500",
+      "requested_at_utc": "2026-12-04T10:10:06.049471+00:00",
+      "receivedAt": "2026-12-04T10:10:06.668898+00:00",
+      "status": 200,
+      "sha256": "4cba7f16ad4072f8bfb9cccc01c071e8542bb2911271d0f5f9c937acb3839ead",
+      "curl_exit": 0
+    },
+    {
+      "name": "stock_statistics",
+      "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_GPSJ_GPSJZM_TJSJ_L&PRODUCT_NAME=%E8%82%A1%E7%A5%A8%2C%E4%B8%BB%E6%9D%BF%2C%E7%A7%91%E5%88%9B%E6%9D%BF&type=inParams&TRADE_DATE=2026-12-04",
+      "requested_at_utc": "2026-12-04T10:10:06.678650+00:00",
+      "receivedAt": "2026-12-04T10:10:06.734593+00:00",
+      "status": 200,
+      "sha256": "635cc0ed579c67fa37ae71ba61216def7fcf7138d5ff505968370b3bc009df5d",
+      "curl_exit": 0
+    },
+    {
+      "name": "suspensions",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261204&endStopDate=20261204&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+      "requested_at_utc": "2026-12-04T10:10:06.737070+00:00",
+      "receivedAt": "2026-12-04T10:10:06.832235+00:00",
+      "status": 200,
+      "sha256": "49dfcd9e894960ef9e74a50c423ad11361ba52177de1ea64f46eaaea674e8dbd",
+      "curl_exit": 0
+    }
+  ],
+  "officialSummary": {
+    "exchangeSnapshotAt": "2026-12-04T16:29:01+08:00",
+    "exchangeSecurityCounts": {
+      "股票": 2360,
+      "主板": 1741,
+      "科创板": 619
+    },
+    "excludedBShare": 41,
+    "boards": {
+      "ashare": {
+        "quoted": 1700,
+        "listedStocks": 1700,
+        "movement": {
+          "up": 191,
+          "down": 1502,
+          "flat": 6
+        },
+        "excluded": {
+          "depositaryReceipts": [],
+          "suspended": [
+            "603213"
+          ],
+          "firstListingDay": [],
+          "withoutPositiveReference": []
+        },
+        "recoveredFromTerminatedList": {}
+      },
+      "kshare": {
+        "quoted": 619,
+        "listedStocks": 618,
+        "movement": {
+          "up": 41,
+          "down": 574,
+          "flat": 1
+        },
+        "excluded": {
+          "depositaryReceipts": [
+            "689009"
+          ],
+          "suspended": [
+            "688059",
+            "688496"
+          ],
+          "firstListingDay": [],
+          "withoutPositiveReference": []
+        },
+        "recoveredFromTerminatedList": {}
+      }
+    },
+    "movement": {
+      "up": 232,
+      "down": 2076,
+      "flat": 7
+    },
+    "eligibleStocks": 2315,
+    "advancingShare": "0.1002159827213822894168466523"
+  },
+  "sourceResponseFiles": 20,
+  "manualReference": {
+    "archive": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+    "date": "2026-12-03",
+    "breadth": {
+      "exchangeSnapshotAt": "2026-12-03T16:29:03+08:00",
+      "exchangeSecurityCounts": {
+        "股票": 2361,
+        "主板": 1741,
+        "科创板": 620
+      },
+      "excludedBShare": 41,
+      "boards": {
+        "ashare": {
+          "quoted": 1700,
+          "listedStocks": 1700,
+          "movement": {
+            "up": 1139,
+            "down": 490,
+            "flat": 69
+          },
+          "excluded": {
+            "depositaryReceipts": [],
+            "suspended": [
+              "600180",
+              "603030"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {}
+        },
+        "kshare": {
+          "quoted": 620,
+          "listedStocks": 619,
+          "movement": {
+            "up": 394,
+            "down": 217,
+            "flat": 5
+          },
+          "excluded": {
+            "depositaryReceipts": [
+              "689009"
+            ],
+            "suspended": [
+              "688059",
+              "688121",
+              "688496"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {
+            "688121": "20261204"
+          }
+        }
+      },
+      "movement": {
+        "up": 1533,
+        "down": 707,
+        "flat": 74
+      },
+      "eligibleStocks": 2314,
+      "advancingShare": "0.6624891961970613656006914434"
+    }
+  },
+  "previousTerminationQuotePresence": {
+    "688121": false
+  },
+  "status": "verified_archive",
+  "isolatedRestoreRemoved": true
+}

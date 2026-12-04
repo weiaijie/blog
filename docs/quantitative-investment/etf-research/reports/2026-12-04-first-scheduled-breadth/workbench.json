@@ -1,0 +1,105 @@
+{
+  "day": "2026-12-04",
+  "asOf": "2026-12-04T18:10:08.471793+08:00",
+  "pilotStartedOn": "2026-12-04",
+  "attempts": [
+    {
+      "run": "1b34a797aa9548ff9883142dec38cbe8",
+      "mode": "scheduled",
+      "startedAt": "2026-12-04T10:10:00.689756+00:00",
+      "slot": "2026-12-04T18:10:00+08:00",
+      "state": "verified",
+      "readyAt": "2026-12-04T10:10:08.471793+00:00",
+      "snapshot": "91e8bf72441f8815ab6fa7d1b131145538fe80f1ea17074389fa20362ed3d3d4",
+      "sample": {
+        "day": "2026-12-04",
+        "quoteAt": "2026-12-04T16:29:01+08:00",
+        "eligibleStocks": 2315,
+        "movement": {
+          "up": 232,
+          "down": 2076,
+          "flat": 7
+        },
+        "advancingShare": "0.1002159827213822894168466523"
+      },
+      "mirrorVerified": true
+    }
+  ],
+  "scheduledSample": {
+    "run": "1b34a797aa9548ff9883142dec38cbe8",
+    "mode": "scheduled",
+    "startedAt": "2026-12-04T10:10:00.689756+00:00",
+    "slot": "2026-12-04T18:10:00+08:00",
+    "state": "verified",
+    "readyAt": "2026-12-04T10:10:08.471793+00:00",
+    "snapshot": "91e8bf72441f8815ab6fa7d1b131145538fe80f1ea17074389fa20362ed3d3d4",
+    "sample": {
+      "day": "2026-12-04",
+      "quoteAt": "2026-12-04T16:29:01+08:00",
+      "eligibleStocks": 2315,
+      "movement": {
+        "up": 232,
+        "down": 2076,
+        "flat": 7
+      },
+      "advancingShare": "0.1002159827213822894168466523"
+    },
+    "mirrorVerified": true
+  },
+  "referenceSample": {
+    "day": "2026-12-03",
+    "quoteAt": "2026-12-03T16:29:03+08:00",
+    "eligibleStocks": 2314,
+    "movement": {
+      "up": 1533,
+      "down": 707,
+      "flat": 74
+    },
+    "advancingShare": "0.6624891961970613656006914434",
+    "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+    "mode": "manual"
+  },
+  "slots": [
+    "2026-12-04T18:10:00+08:00",
+    "2026-12-04T18:35:00+08:00"
+  ],
+  "nextSlot": "2026-12-04T18:35:00+08:00",
+  "state": "verified",
+  "before": {
+    "day": "2026-12-04",
+    "asOf": "2026-12-04T18:10:08.471792+08:00",
+    "pilotStartedOn": "2026-12-04",
+    "attempts": [
+      {
+        "run": "1b34a797aa9548ff9883142dec38cbe8",
+        "mode": "scheduled",
+        "startedAt": "2026-12-04T10:10:00.689756+00:00",
+        "slot": "2026-12-04T18:10:00+08:00",
+        "state": "pending_receipt",
+        "readyAt": null,
+        "snapshot": null,
+        "sample": null
+      }
+    ],
+    "scheduledSample": null,
+    "referenceSample": {
+      "day": "2026-12-03",
+      "quoteAt": "2026-12-03T16:29:03+08:00",
+      "eligibleStocks": 2314,
+      "movement": {
+        "up": 1533,
+        "down": 707,
+        "flat": 74
+      },
+      "advancingShare": "0.6624891961970613656006914434",
+      "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+      "mode": "manual"
+    },
+    "slots": [
+      "2026-12-04T18:10:00+08:00",
+      "2026-12-04T18:35:00+08:00"
+    ],
+    "nextSlot": "2026-12-04T18:35:00+08:00",
+    "state": "awaiting_receipt"
+  }
+}
