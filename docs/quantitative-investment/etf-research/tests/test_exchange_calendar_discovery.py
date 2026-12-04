@@ -14,7 +14,7 @@ from etf_research.publication import atomic, read, seal, sha
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import discover_exchange_calendar as discovery
-from observation_calendar_status import calendar_report
+from observation_calendar_status import calendar_report, cross_year_impact
 from pack_observation_evidence import export, restore_receipt
 
 BASE=ROOT/'data/snapshots'
@@ -38,6 +38,22 @@ class ExchangeCalendarDiscoveryTests(unittest.TestCase):
         data=json.loads((WAITING/'szse.body').read_bytes())
         self.assertEqual(data['currentPage'],0)
         self.assertEqual(data['data'],[])
+
+    def test_cross_year_watch_lists_only_partially_known_label_windows(self):
+        observed=instant('2026-12-04T11:03:29+08:00')
+        ranges=calendar_at(ROOT,observed).ranges
+        impact=cross_year_impact(ranges,2027)
+        self.assertEqual(impact['monthAwaitingSeal'],'2026-12')
+        self.assertEqual(impact['lastVerifiedSession'],'2026-12-31')
+        self.assertEqual(impact['holdingSessions'],5)
+        rows=impact['labelWindows']
+        self.assertEqual([row['entryDay'] for row in rows],
+                         ['2026-12-28','2026-12-29','2026-12-30','2026-12-31'])
+        self.assertEqual([row['missingSessions'] for row in rows],[1,2,3,4])
+        self.assertEqual(rows[0]['verifiedSessions'],
+                         ['2026-12-28','2026-12-29','2026-12-30','2026-12-31'])
+        self.assertIsNone(cross_year_impact(ranges,2028))
+        self.assertIsNone(cross_year_impact({**ranges,'2027':[]},2027))
 
     def test_conflicting_annual_titles_and_incomplete_search_fail_closed(self):
         now=instant('2026-11-28T03:00:00+08:00')
@@ -96,6 +112,7 @@ class ExchangeCalendarDiscoveryTests(unittest.TestCase):
             self.assertEqual(pending['scheduledIssues'][0]['state'],'pending_archive')
             visible=calendar_report(ROOT,restored,pack/'archive',tick,year=2027)
             self.assertEqual(visible['admissionState'],'awaiting_exchange_evidence')
+            self.assertEqual(visible['crossYearImpact']['labelWindows'][0]['missingSessions'],1)
             self.assertEqual(visible['verifiedScheduledChecks'],1)
             self.assertEqual(visible['latestScheduled']['archiveSha256'],receipt['archiveSha256'])
 

@@ -1,9 +1,12 @@
 """Read calendar discovery and admission at one evidence cutoff."""
+from datetime import date
 import re
 
 from discover_exchange_calendar import ERRORS, LOG, TIMER, target_year, verify
+from etf_research.admission import sessions_between
 from etf_research.evidence_archive import verify as verify_archive
 from etf_research.exchange_calendar import REGISTRY, calendar_at
+from etf_research.observation_experiment import HORIZON
 from etf_research.policy_events import instant
 from etf_research.publication import read, sha
 
@@ -79,6 +82,24 @@ def manual(project,year,observed):
     return max(items,key=lambda item:instant(item['checkedAt']),default=None)
 
 
+def cross_year_impact(ranges, year):
+    """Identify prior-year windows still missing the next official trading sessions."""
+    prior = year-1
+    if str(year) in ranges or str(prior) not in ranges:
+        return None
+    confirmed = sessions_between(ranges, date(prior,1,1), date(prior,12,31))
+    if not confirmed:
+        return None
+    dates = confirmed[-(HORIZON-1):]
+    windows = [
+        dict(entryDay=str(day), verifiedSessions=list(map(str,dates[index:])),
+             missingSessions=HORIZON-len(dates[index:]))
+        for index,day in enumerate(dates)
+    ]
+    return dict(lastVerifiedSession=str(confirmed[-1]), holdingSessions=HORIZON,
+                labelWindows=windows, monthAwaitingSeal=f'{prior}-12')
+
+
 def calendar_report(project,root,store,observed,*,year=None):
     calendar = calendar_at(root,observed)
     year = target_year(calendar,observed) if year is None else year
@@ -92,4 +113,5 @@ def calendar_report(project,root,store,observed,*,year=None):
     return dict(schemaVersion=1,year=year,asOf=observed.isoformat(),
                 admissionState='admitted' if admission is not None else 'awaiting_exchange_evidence',
                 admission=admission,verifiedScheduledChecks=len(checks),scheduledIssues=issues,
+                crossYearImpact=cross_year_impact(calendar.ranges,year),
                 latestScheduled=newest,latestManual=manual(project,year,observed))

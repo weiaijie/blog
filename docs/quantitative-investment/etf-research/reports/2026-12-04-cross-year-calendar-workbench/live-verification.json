@@ -1,0 +1,79 @@
+{
+  "verifiedAt": "2026-12-04T03:06:53.414520+00:00",
+  "assets": 20,
+  "delivered": {
+    "scripts/observation_calendar_status.py": "778f4288172098735508ecf80d74c1fbedd55756951e6646c7feff4d0d987f5d",
+    "site/workbench/.vite/manifest.json": "a399ebf8305e3b4fca15dcb1075912a1803158d6e9bc7bd03b702249944c8cea",
+    "site/workbench/index.html": "5c5c8b191e311fbaac208ea51f8c11afaee91c2552f81a6772fb6bfbf9cdfc7b"
+  },
+  "latestManual": {
+    "schemaVersion": 1,
+    "year": 2027,
+    "checkedAt": "2026-12-04T03:03:29.948838+00:00",
+    "status": "waiting_for_both_exchanges",
+    "sources": {
+      "sse": {
+        "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+        "receivedAt": "2026-12-04T03:03:29.721813+00:00",
+        "httpStatus": 200,
+        "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+        "status": "not_listed",
+        "candidates": []
+      },
+      "szse": {
+        "url": "https://www.szse.cn/api/search/content",
+        "receivedAt": "2026-12-04T03:03:29.917980+00:00",
+        "httpStatus": 200,
+        "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+        "status": "not_listed",
+        "candidates": []
+      }
+    },
+    "annualManifestSha256": null,
+    "snapshot": "data/snapshots/20261204T030329Z-exchange-calendar-discovery-2027",
+    "manifestSha256": "29d00b45887119becc666716ef300c3f9569654528e77b8f8e862d79f3a1cde5"
+  },
+  "crossYearImpact": {
+    "lastVerifiedSession": "2026-12-31",
+    "holdingSessions": 5,
+    "labelWindows": [
+      {
+        "entryDay": "2026-12-28",
+        "verifiedSessions": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "missingSessions": 1
+      },
+      {
+        "entryDay": "2026-12-29",
+        "verifiedSessions": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "missingSessions": 2
+      },
+      {
+        "entryDay": "2026-12-30",
+        "verifiedSessions": [
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "missingSessions": 3
+      },
+      {
+        "entryDay": "2026-12-31",
+        "verifiedSessions": [
+          "2026-12-31"
+        ],
+        "missingSessions": 4
+      }
+    ],
+    "monthAwaitingSeal": "2026-12"
+  },
+  "priorYear": "admitted",
+  "scheduledArchive": "00f5d6086cd7400cd9a912c382cf15f64592b83dea013db993d46d2b58289fb0"
+}
