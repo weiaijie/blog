@@ -1,0 +1,227 @@
+{
+  "checkedAt": "2026-12-04T00:26:36.678363+00:00",
+  "formal": {
+    "id": "20261204T002500Z-9dc3b830",
+    "phase": "complete",
+    "scheduled": true,
+    "startedAt": "2026-12-04T00:25:00.792313+00:00",
+    "finishedAt": "2026-12-04T00:25:04.157408+00:00",
+    "archivedAt": "2026-12-04T00:25:04.525969+00:00",
+    "qualified": true,
+    "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+    "resultSha256": "5bab892c1de0627dc7f7edead19340bf6053a7cf4bd86b8f5564122ef3284cbd",
+    "sources": {
+      "policy": {
+        "status": "archived",
+        "candidateCount": 11,
+        "reviewedCount": 0,
+        "issues": {},
+        "readyAt": "2026-12-04T00:25:04.525969+00:00"
+      },
+      "etf": {
+        "510300": {
+          "status": "verified_estimate",
+          "issues": {},
+          "estimatedNetSubscriptionCny": "443029860.000000",
+          "featureReadyAt": "2026-12-04T00:25:01.473837+00:00"
+        },
+        "511010": {
+          "status": "verified_estimate",
+          "issues": {},
+          "estimatedNetSubscriptionCny": "-8495760.00000",
+          "featureReadyAt": "2026-12-04T00:25:01.473837+00:00"
+        }
+      },
+      "market": {
+        "turnover": {
+          "status": "verified",
+          "cny": "729269000000.00",
+          "readyAt": "2026-12-04T00:25:03.466023+00:00"
+        },
+        "margin": {
+          "status": "verified",
+          "balanceIdentity": {
+            "status": "mismatch",
+            "expectedBalanceCny": "1151998430989",
+            "residualCny": "17"
+          },
+          "readyAt": "2026-12-04T00:25:03.466023+00:00",
+          "issues": {}
+        }
+      }
+    },
+    "failedSources": [],
+    "qualificationEvidence": {
+      "timer": {
+        "state": "scheduled_slot_verified",
+        "plannedAt": "2026-12-04T08:25:00+08:00",
+        "recordedTriggerAt": "2026-12-04T08:25:00.573534+08:00"
+      },
+      "missingSources": []
+    }
+  },
+  "prior": {
+    "id": "20261203T114000Z-fdee18d1",
+    "phase": "partial",
+    "scheduled": true,
+    "startedAt": "2026-12-03T11:40:00.770975+00:00",
+    "finishedAt": "2026-12-03T11:40:09.436993+00:00",
+    "archivedAt": "2026-12-03T11:40:09.755650+00:00",
+    "qualified": false,
+    "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+    "resultSha256": "cdadd23fc49dcddbb5e6fcf348f4d6bb539caaec52a0724f4b6dd54eaba88260",
+    "sources": {
+      "policy": {
+        "status": "archived",
+        "candidateCount": 11,
+        "reviewedCount": 0,
+        "issues": {},
+        "readyAt": "2026-12-03T11:40:09.755650+00:00"
+      },
+      "etf": {
+        "510300": {
+          "status": "unknown",
+          "issues": {
+            "shares_20261203": "Cleared units absent or incomplete",
+            "nav_510300": "Manager NAV series is unavailable or invalid",
+            "nav_2026-12-02": "Same-valuation-date manager NAV is absent or unverified",
+            "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+          },
+          "estimatedNetSubscriptionCny": null,
+          "featureReadyAt": null
+        },
+        "511010": {
+          "status": "unknown",
+          "issues": {
+            "shares_20261203": "Cleared units absent or incomplete",
+            "nav_2026-12-03": "Same-valuation-date manager NAV is absent or unverified"
+          },
+          "estimatedNetSubscriptionCny": null,
+          "featureReadyAt": null
+        }
+      },
+      "market": {
+        "turnover": {
+          "status": "verified",
+          "cny": "729269000000.00",
+          "readyAt": "2026-12-03T11:40:08.942486+00:00"
+        },
+        "margin": {
+          "status": "unknown",
+          "balanceIdentity": null,
+          "readyAt": null,
+          "issues": {
+            "margin": "Incomplete or inconsistent adjacent-session financing summary"
+          }
+        }
+      }
+    },
+    "failedSources": [],
+    "qualificationEvidence": {
+      "timer": {
+        "state": "scheduled_slot_verified",
+        "plannedAt": "2026-12-03T19:40:00+08:00",
+        "recordedTriggerAt": "2026-12-03T19:40:00.573146+08:00"
+      },
+      "missingSources": [
+        "510300",
+        "511010",
+        "margin"
+      ]
+    }
+  },
+  "receipt": {
+    "schemaVersion": 1,
+    "session": "2026-12-03",
+    "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+    "phase": "complete",
+    "resultSha256": "5bab892c1de0627dc7f7edead19340bf6053a7cf4bd86b8f5564122ef3284cbd",
+    "attemptManifestSha256": "75d72c3092af7f1368ed4ddd34333fb6adac50fbf22663e4f7d527dea18895a9",
+    "trigger": {
+      "unit": "etf-research-observation.timer",
+      "invocationId": "0b73533a90184107a4b8d73d831ff99e",
+      "timerRealtimeUsec": 1796343900573534,
+      "managerTimer": {
+        "lastTriggerUsec": 1796343900573534,
+        "calendar": [
+          "*-*-* 08:25:00 Asia/Shanghai",
+          "*-*-* 08:34:00 Asia/Shanghai",
+          "*-*-* 19:40:00 Asia/Shanghai"
+        ]
+      },
+      "managerTimerCheckedAt": "2026-12-04T00:25:00.771981+00:00",
+      "managerTimerError": null
+    },
+    "archive": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+    "archiveCreatedAt": "2026-12-04T00:25:04.449496+00:00",
+    "archiveVerifiedAt": "2026-12-04T00:25:04.525969+00:00",
+    "files": 142,
+    "forwardEligible": true,
+    "originReceiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79"
+  },
+  "managerActivationAt": "2026-12-04T08:25:00.573534+08:00",
+  "sealedFiles": 142,
+  "sameServiceInvocation": [
+    {
+      "atUtc": "2026-12-04T00:25:00.576275+00:00",
+      "unit": "init.scope"
+    },
+    {
+      "atUtc": "2026-12-04T00:25:04.615089+00:00",
+      "unit": "etf-research-observation.service"
+    },
+    {
+      "atUtc": "2026-12-04T00:25:04.641781+00:00",
+      "unit": "init.scope"
+    },
+    {
+      "atUtc": "2026-12-04T00:25:04.642239+00:00",
+      "unit": "init.scope"
+    }
+  ],
+  "qualifiedDaysContainingThisSession": true,
+  "issues": [],
+  "margin": {
+    "financingBalanceCny": 1151998431006,
+    "financingBuyCny": 88670199895,
+    "financingRepaymentCny": 86915109403,
+    "balanceIdentity": {
+      "status": "mismatch",
+      "expectedBalanceCny": "1151998430989",
+      "residualCny": "17"
+    },
+    "reconciledFinancingNetCny": null,
+    "stockFinancingBuyCny": 68423885316,
+    "financingBuyShare": "0.09382530357933766552534112927"
+  },
+  "marginDetailRows": 2020,
+  "marginMatchesManual": true,
+  "turnoverMatchesManual": true,
+  "etfMatchesManual": {
+    "510300": true,
+    "511010": true
+  },
+  "etfValues": {
+    "510300": {
+      "date": "2026-12-03",
+      "previousDate": "2026-12-02",
+      "previousShares": "55624087700.00",
+      "totalShares": "55731187700.00",
+      "previousUnitNav": "4.1529",
+      "unitNav": "4.1366",
+      "estimatedNetSubscriptionCny": "443029860.000000",
+      "relativeIntensity": "0.001917867606070777845361645979"
+    },
+    "511010": {
+      "date": "2026-12-03",
+      "previousDate": "2026-12-02",
+      "previousShares": "73986300.00",
+      "totalShares": "73926300.00",
+      "previousUnitNav": "141.581",
+      "unitNav": "141.596",
+      "estimatedNetSubscriptionCny": "-8495760.00000",
+      "relativeIntensity": "-0.0008110468665842439858908385199"
+    }
+  },
+  "etfEvidencePath": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/result.json"
+}
