@@ -50,7 +50,7 @@ def reconcile(index, detail, articles, start, reviewed):
     for name in INDEXES:
         request = sources[name]
         found = index_candidates(name, (index/(name+'.body')).read_bytes(),
-                                 instant(request['receivedAt']).date())
+                                 instant(request['receivedAt']).astimezone(TZ).date())
         discovered[name] = set(found)
     combined = set().union(*discovered.values())
     gov = read(index/'gov_list.body')

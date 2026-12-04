@@ -1,5 +1,9 @@
+from datetime import date
+import json
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from etf_research.policy_events import instant
@@ -7,6 +11,7 @@ from etf_research.publication import read
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from audit_policy_discovery import reconcile
 from policy_source_watch import candidate, index_candidates
 from research_day_coverage import cover, verify
 
@@ -55,3 +60,32 @@ class ResearchDayCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'stale'):
             index_candidates('gov_list',(POLICY[1]/'gov_list.body').read_bytes(),
                              instant('2026-12-31T12:00:00+08:00').date())
+
+
+    def test_policy_discovery_replay_uses_the_local_disclosure_date(self):
+        received = '2026-12-03T17:05:00+00:00'
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            index, detail, articles = (root/name for name in ('index', 'detail', 'articles'))
+            for folder in (index, detail, articles):
+                folder.mkdir()
+            (index/'gov_list.body').write_text(json.dumps([{
+                'DOCRELPUBTIME': '2026-12-04',
+                'URL': '/yaowen/liebiao/202612/content_1000.htm',
+                'TITLE': 'ETF policy',
+            }]), encoding='utf-8')
+            homepage = (
+                '<meta name="others" content="页面生成时间 2026-12-04">'
+                '<a href="/csrc/c100028/c7680000/content.shtml">ETF policy</a>'
+            )
+            (index/'csrc_home.body').write_text(homepage, encoding='utf-8')
+            (detail/'csrc_news_feed.body').write_text('{"data":{"results":[]}}', encoding='utf-8')
+            captured = {'receivedAt': received}
+            with patch('audit_policy_discovery.manual_capture', side_effect=[
+                {'gov_list': captured, 'csrc_home': captured},
+                {'csrc_news_feed': captured},
+                {},
+            ]):
+                audited = reconcile(index, detail, articles, date(2026, 12, 4), {})
+        self.assertEqual(audited['governmentNewest'], '2026-12-04')
+        self.assertEqual(audited['registeredIndexCandidates'], {'gov_list': 1, 'csrc_home': 1})
