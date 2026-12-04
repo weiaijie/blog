@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from check_session_transition import check_operation
+from observation_label_run_audit import journal_time, read_journal
 from observation_price_inputs import admitted_operation, admitted_prices
 from prepare_forward_failures import matched_failures
 from etf_research.admission import completed_date, parse_prices, sessions_between
@@ -20,6 +21,9 @@ from etf_research.publication import read, sha, verify_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('open', 'high', 'low', 'close')
+DAILY_SERVICE = 'etf-research-daily.service'
+START_REQUEST_BLOCKED = f'{DAILY_SERVICE}: Start request repeated too quickly.'
+UNIT_STARTING = '7d4958e842da4a758f6c1cdc7b36dcc5'
 
 
 def source_view(folder, day, provider, symbol, name, request, started, finished):
@@ -155,6 +159,48 @@ def close_readiness(root, days, observed, deadline):
                 counts=dict(sorted(Counter(row['status'] for row in rows).items())), sessions=rows)
 
 
+def audit_service_journal(root, view, observed, entries):
+    """Match actual close jobs to original operation receipts and record manager refusals."""
+    day = date.fromisoformat(view['day'])
+    since = datetime.combine(day,time(16),TZ)
+    expected = {row['operation'] for row in view['attempts']}
+    matched, results, starts, refusals = set(), [], [], []
+    for entry in entries:
+        logged = journal_time(entry)
+        if not since <= logged <= observed or logged.astimezone(TZ).date()!=day:
+            continue
+        message = entry.get('MESSAGE','')
+        if entry.get('USER_UNIT')==DAILY_SERVICE and entry.get('_COMM')=='systemd':
+            if entry.get('MESSAGE_ID')==UNIT_STARTING and entry.get('JOB_TYPE')=='start':
+                starts.append(logged.isoformat())
+            if message==START_REQUEST_BLOCKED:
+                refusals.append(dict(at=logged.isoformat(),message=message))
+        if (entry.get('_SYSTEMD_USER_UNIT')!=DAILY_SERVICE or entry.get('_TRANSPORT')!='stdout'
+                or not isinstance(message,str) or not message.startswith('{')):
+            continue
+        record = json.loads(message)
+        if not isinstance(record,dict) or not {'operation','started_at_utc','finished_at_utc','result'} <= record.keys():
+            continue
+        path = record.get('operation')
+        trigger = record.get('systemd_trigger') or {}
+        invocation = entry.get('_SYSTEMD_INVOCATION_ID')
+        if (not path or not invocation or trigger.get('invocation_id')!=invocation
+                or not since <= instant(record['started_at_utc']) <= instant(record['finished_at_utc']) <= logged):
+            raise ValueError('Daily result does not match its journal invocation or service window')
+        row = dict(operation=path, invocationId=invocation, loggedAt=logged.isoformat(),
+                   result=(record.get('result') or {}).get('status'), archiveMatch='not_in_price_attempts')
+        if path in expected:
+            receipt = safe_path(root, path+'/result.json')
+            row['archiveMatch'] = 'matched' if read(receipt)==record else 'different'
+            if row['archiveMatch']=='matched':
+                matched.add(path)
+            row['receiptSha256'] = sha(receipt)
+        results.append(row)
+    return dict(day=str(day), fromAt=since.isoformat(), asOf=observed.isoformat(), managerStarts=starts,
+                startRequestsRefused=refusals, processResults=results,
+                verifiedPriceOperations=sorted(matched), withoutJournalMatch=sorted(expected-matched))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--from', dest='first', type=date.fromisoformat, required=True)
@@ -162,6 +208,7 @@ def main():
     parser.add_argument('--as-of', type=instant)
     parser.add_argument('--close-deadline', type=time.fromisoformat, metavar='HH:MM',
                         help='Compare each completed session with a Beijing close-evidence cutoff')
+    parser.add_argument('--service-journal', type=Path, help='Reconcile the saved daily systemd JSON journal')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     observed = args.as_of or now.astimezone(TZ)
@@ -173,6 +220,9 @@ def main():
     report = dict(schemaVersion=1, asOf=observed.isoformat(), days=[day_view(ROOT, day, observed) for day in days])
     if args.close_deadline is not None:
         report['closeReadiness'] = close_readiness(ROOT, days, observed, args.close_deadline)
+    if args.service_journal is not None:
+        entries = read_journal(args.service_journal)
+        report['serviceAudit'] = [audit_service_journal(ROOT, view, observed, entries) for view in report['days']]
     print(json.dumps(report, ensure_ascii=False, allow_nan=False))
 
 

@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "journalSha256": "835245074465f74549ad7488f5f27ddb3cd1d470d96e598f72cc8a87e8af242d",
+  "rows": 84,
+  "scope": "2026-11-27 to 2026-12-03, 16:00-17:20 Asia/Shanghai, selected journal fields only",
+  "days": [
+    {
+      "day": "2026-11-27",
+      "fromAt": "2026-11-27T16:00:00+08:00",
+      "asOf": "2026-11-27T17:20:00+08:00",
+      "managerStarts": [
+        "2026-11-27T08:10:00.576130+00:00",
+        "2026-11-27T08:12:04.716420+00:00",
+        "2026-11-27T08:14:08.719853+00:00",
+        "2026-11-27T08:16:12.469464+00:00",
+        "2026-11-27T08:40:00.577332+00:00",
+        "2026-11-27T08:42:04.467482+00:00",
+        "2026-11-27T08:44:08.219640+00:00",
+        "2026-11-27T09:03:14.718133+00:00",
+        "2026-11-27T09:10:00.576275+00:00"
+      ],
+      "startRequestsRefused": [
+        {
+          "at": "2026-11-27T08:17:44.717998+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        },
+        {
+          "at": "2026-11-27T08:46:11.967904+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        }
+      ],
+      "processResults": [
+        {
+          "operation": "reports/operations/20261127T081000Z-fa8c5698",
+          "invocationId": "9a9b01ff62a74630a44049f9ee3072b2",
+          "loggedAt": "2026-11-27T08:10:04.458711+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "357f026825af614ffdcc823cb15bf085e1e7866dfe7e9cd78df1bc6acdbafe8c"
+        },
+        {
+          "operation": "reports/operations/20261127T081204Z-41ec17c6",
+          "invocationId": "ca4a4877912241999b781a49ed1143b2",
+          "loggedAt": "2026-11-27T08:12:08.478517+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "0da61066b0abf30615ffa30c4a593217bab3e3aa960df61889258765c600ed99"
+        },
+        {
+          "operation": "reports/operations/20261127T081408Z-5797c0ac",
+          "invocationId": "d56c618f49d144828351ba99813603e0",
+          "loggedAt": "2026-11-27T08:14:12.314733+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "be8275b3719df292d958763679dbfac579b622809e51819bb3e56a78e632454c"
+        },
+        {
+          "operation": "reports/operations/20261127T081612Z-5897a712",
+          "invocationId": "a8b92b463b3c4221bbe1feb7ce442fd0",
+          "loggedAt": "2026-11-27T08:16:16.135772+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "f2fe299c5b0f413f7b467a0ce926b0a7d020a3bc867c708cf3329f28caa7692c"
+        },
+        {
+          "operation": "reports/operations/20261127T084000Z-778722b6",
+          "invocationId": "1c14db72683146639ec7586f8be77b29",
+          "loggedAt": "2026-11-27T08:40:04.375614+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "68b9720140b4d9f350be8e544b35c92faf75c1725923ab0d41345782e3e6c987"
+        },
+        {
+          "operation": "reports/operations/20261127T084204Z-0e794400",
+          "invocationId": "6f14ca8ab9774874bc422aafd626de4e",
+          "loggedAt": "2026-11-27T08:42:08.128490+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "91fed7e90ad75ac3724dee38f7a3929f58c3ac3df3232b180892284b4b0f380e"
+        },
+        {
+          "operation": "reports/operations/20261127T084408Z-83b68d51",
+          "invocationId": "a7c129bbe89340e1bb70d4e0e7f78349",
+          "loggedAt": "2026-11-27T08:44:11.908395+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "2475217bd7acd37f7f103597d7add707639a6ad44d89825013b681aff8503c84"
+        },
+        {
+          "operation": "reports/operations/20261127T090314Z-5d902b22",
+          "invocationId": "dc3f87a50eb046cb879b149745996414",
+          "loggedAt": "2026-11-27T09:03:26.926751+00:00",
+          "result": "published",
+          "archiveMatch": "matched",
+          "receiptSha256": "3d1d00ac382b175e4d8fec515ac789656b4d2ec947c5b3a7b69fcf287dfc24a9"
+        },
+        {
+          "operation": "reports/operations/20261127T091000Z-59b54676",
+          "invocationId": "dfaf3fbc5d1b4869bc107fcd559cd90e",
+          "loggedAt": "2026-11-27T09:10:01.493062+00:00",
+          "result": "up_to_date",
+          "archiveMatch": "not_in_price_attempts"
+        }
+      ],
+      "verifiedPriceOperations": [
+        "reports/operations/20261127T081000Z-fa8c5698",
+        "reports/operations/20261127T081204Z-41ec17c6",
+        "reports/operations/20261127T081408Z-5797c0ac",
+        "reports/operations/20261127T081612Z-5897a712",
+        "reports/operations/20261127T084000Z-778722b6",
+        "reports/operations/20261127T084204Z-0e794400",
+        "reports/operations/20261127T084408Z-83b68d51",
+        "reports/operations/20261127T090314Z-5d902b22"
+      ],
+      "withoutJournalMatch": []
+    },
+    {
+      "day": "2026-11-30",
+      "fromAt": "2026-11-30T16:00:00+08:00",
+      "asOf": "2026-11-30T17:20:00+08:00",
+      "managerStarts": [
+        "2026-11-30T08:10:00.009816+00:00",
+        "2026-11-30T08:12:03.970300+00:00",
+        "2026-11-30T08:14:07.719415+00:00",
+        "2026-11-30T08:40:00.021273+00:00",
+        "2026-11-30T08:42:03.969719+00:00",
+        "2026-11-30T08:44:07.969770+00:00",
+        "2026-11-30T09:10:00.020906+00:00"
+      ],
+      "startRequestsRefused": [
+        {
+          "at": "2026-11-30T08:16:11.466338+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        },
+        {
+          "at": "2026-11-30T08:46:11.717894+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        }
+      ],
+      "processResults": [
+        {
+          "operation": "reports/operations/20261130T081000Z-191079a4",
+          "invocationId": "c5b2452ff9544ce9a9a8b6d4ef1a8530",
+          "loggedAt": "2026-11-30T08:10:03.708037+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "31772e088f0bded50de7ee27e776baa5291c39d68a6850b892dff190170b89a0"
+        },
+        {
+          "operation": "reports/operations/20261130T081204Z-62dbff49",
+          "invocationId": "92318ea034924b4dbc95ae0f22c71d5c",
+          "loggedAt": "2026-11-30T08:12:07.622861+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "ddb1b0097a3a363fb129742131c51a1786e3a905a3374d73dbd0e7b611eafcb3"
+        },
+        {
+          "operation": "reports/operations/20261130T081407Z-51bd0875",
+          "invocationId": "bf5dcd3cd82f417b9fc50d9ebb1fa738",
+          "loggedAt": "2026-11-30T08:14:11.303154+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "d30516d7f011e83ed068b4ebeafd94f19d6afad4b44a2c2c33cfeff3672bad2e"
+        },
+        {
+          "operation": "reports/operations/20261130T084000Z-e2f0fb75",
+          "invocationId": "2ca2852191634be5a665f63703bf62c1",
+          "loggedAt": "2026-11-30T08:40:03.847778+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "0e213c6b3bcf98a462fee297932dc76ad234ccfe03aea86ddaec1ffad938981a"
+        },
+        {
+          "operation": "reports/operations/20261130T084204Z-f550615a",
+          "invocationId": "5d5af15594444479b7ffd79a69af6092",
+          "loggedAt": "2026-11-30T08:42:07.766224+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "0bd923e0300a9f8a0a34d8bfe28da6e522d48b6a1067c5da3c092ddbf48fe505"
+        },
+        {
+          "operation": "reports/operations/20261130T084408Z-4f5f5150",
+          "invocationId": "3a48cf0be4394866b362949ef979bb17",
+          "loggedAt": "2026-11-30T08:44:11.603001+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "98eb5982c3529c7864a713a94d85e3d55913c96571d17cdbdecf0413f605a90c"
+        },
+        {
+          "operation": "reports/operations/20261130T091000Z-88dd15c5",
+          "invocationId": "b6e16aa2d8bf4d4e94b2dbacbb2dcacd",
+          "loggedAt": "2026-11-30T09:10:12.925546+00:00",
+          "result": "published",
+          "archiveMatch": "matched",
+          "receiptSha256": "7d53cdeafd0049719b26e00ae176dbb2aff78eb74c3024354de5c99ed8c55bdb"
+        }
+      ],
+      "verifiedPriceOperations": [
+        "reports/operations/20261130T081000Z-191079a4",
+        "reports/operations/20261130T081204Z-62dbff49",
+        "reports/operations/20261130T081407Z-51bd0875",
+        "reports/operations/20261130T084000Z-e2f0fb75",
+        "reports/operations/20261130T084204Z-f550615a",
+        "reports/operations/20261130T084408Z-4f5f5150",
+        "reports/operations/20261130T091000Z-88dd15c5"
+      ],
+      "withoutJournalMatch": []
+    },
+    {
+      "day": "2026-12-01",
+      "fromAt": "2026-12-01T16:00:00+08:00",
+      "asOf": "2026-12-01T17:20:00+08:00",
+      "managerStarts": [
+        "2026-12-01T08:10:00.574948+00:00",
+        "2026-12-01T08:12:04.481990+00:00",
+        "2026-12-01T08:14:08.470429+00:00",
+        "2026-12-01T08:40:00.575245+00:00",
+        "2026-12-01T08:42:04.478552+00:00",
+        "2026-12-01T08:44:08.220487+00:00",
+        "2026-12-01T09:10:00.574936+00:00"
+      ],
+      "startRequestsRefused": [
+        {
+          "at": "2026-12-01T08:16:12.226900+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        },
+        {
+          "at": "2026-12-01T08:46:12.227258+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        }
+      ],
+      "processResults": [
+        {
+          "operation": "reports/operations/20261201T081000Z-2cf57b2a",
+          "invocationId": "c381545bb76b4389a504648ea783d7a7",
+          "loggedAt": "2026-12-01T08:10:04.451030+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "659da445c7dd363e995683d07a15c4b698cb41de10e786c2b2ec49c23f3ce39f"
+        },
+        {
+          "operation": "reports/operations/20261201T081204Z-dfc0f91b",
+          "invocationId": "059498d83f0e4f3dab6b8a93c8ee99db",
+          "loggedAt": "2026-12-01T08:12:08.297071+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "0ac4f220e7fade0ee77ec8b9380eb701d30335b7bf952f52321d3cbca155cf4e"
+        },
+        {
+          "operation": "reports/operations/20261201T081408Z-ca9295c3",
+          "invocationId": "32e0fd56b17845f78fcfdc3defd350b1",
+          "loggedAt": "2026-12-01T08:14:12.140045+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "8023aba272b35581473ae36d78169b68151c17981a70e5551abcfa691d51a82d"
+        },
+        {
+          "operation": "reports/operations/20261201T084000Z-cc339a2f",
+          "invocationId": "4f1fc902fabf490c9680af669db90619",
+          "loggedAt": "2026-12-01T08:40:04.331917+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "3ae22169e0f6d251fecbb3bd66bbc88ff24004bcb214afd923be8bb87b55b073"
+        },
+        {
+          "operation": "reports/operations/20261201T084204Z-dd674faa",
+          "invocationId": "7de8c2f2fa094c1b9cbb28856c8577a9",
+          "loggedAt": "2026-12-01T08:42:08.129533+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "9fe2153d6a4306396dcb28eac209988519f64aa80e0c950cd92972a52755e93b"
+        },
+        {
+          "operation": "reports/operations/20261201T084408Z-9ab81237",
+          "invocationId": "42a7f5cffba846df84e0cdedd9380814",
+          "loggedAt": "2026-12-01T08:44:12.043005+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "8e76779244ca09c7d6a19a860c8cde3192beb4ad66094c9ed326cce7d78aaf2c"
+        },
+        {
+          "operation": "reports/operations/20261201T091000Z-b221e3de",
+          "invocationId": "91fb16fbebcf49ee9c5459508c4ab5fa",
+          "loggedAt": "2026-12-01T09:10:13.162472+00:00",
+          "result": "published",
+          "archiveMatch": "matched",
+          "receiptSha256": "20c4d6f2e495c45a2105dfd9ad3a22606fe233c7d60d3745d192cb4ca246a9f4"
+        }
+      ],
+      "verifiedPriceOperations": [
+        "reports/operations/20261201T081000Z-2cf57b2a",
+        "reports/operations/20261201T081204Z-dfc0f91b",
+        "reports/operations/20261201T081408Z-ca9295c3",
+        "reports/operations/20261201T084000Z-cc339a2f",
+        "reports/operations/20261201T084204Z-dd674faa",
+        "reports/operations/20261201T084408Z-9ab81237",
+        "reports/operations/20261201T091000Z-b221e3de"
+      ],
+      "withoutJournalMatch": []
+    },
+    {
+      "day": "2026-12-02",
+      "fromAt": "2026-12-02T16:00:00+08:00",
+      "asOf": "2026-12-02T17:20:00+08:00",
+      "managerStarts": [
+        "2026-12-02T08:10:00.574929+00:00",
+        "2026-12-02T08:12:04.728378+00:00",
+        "2026-12-02T08:14:08.471271+00:00",
+        "2026-12-02T08:40:00.575291+00:00",
+        "2026-12-02T08:42:04.482086+00:00",
+        "2026-12-02T08:44:09.220376+00:00",
+        "2026-12-02T09:10:00.575348+00:00"
+      ],
+      "startRequestsRefused": [
+        {
+          "at": "2026-12-02T08:16:12.466408+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        },
+        {
+          "at": "2026-12-02T08:46:13.218213+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        }
+      ],
+      "processResults": [
+        {
+          "operation": "reports/operations/20261202T081000Z-fae3137e",
+          "invocationId": "35f19cc1c7e24d83a9ff1c65a73efb2c",
+          "loggedAt": "2026-12-02T08:10:04.492789+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "fe3872cb9b68a370b36a461ac7d685986090e736e4c4af26660db43734a28c08"
+        },
+        {
+          "operation": "reports/operations/20261202T081204Z-4495ee1b",
+          "invocationId": "0961d3572db34dfa98640bebf365efd6",
+          "loggedAt": "2026-12-02T08:12:08.422247+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "7592bb6d8aae1073dd4dead00e1b18c30f5179884ca54ecdd7a6e3a1e9e296cf"
+        },
+        {
+          "operation": "reports/operations/20261202T081408Z-c66ea785",
+          "invocationId": "4bf0401fd3364275a19480800e5eb668",
+          "loggedAt": "2026-12-02T08:14:12.341928+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "49a1192bcf93330c02c173ecb225df526cfca6f10f7dd1bb12908b348ddb1f89"
+        },
+        {
+          "operation": "reports/operations/20261202T084000Z-f0ede407",
+          "invocationId": "6f35c3a50a3947b085509e317663aaea",
+          "loggedAt": "2026-12-02T08:40:04.330848+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "7339a2adaea489861e3ea0b99da9b46887c69a1367da6ee84637abe60f3b8911"
+        },
+        {
+          "operation": "reports/operations/20261202T084204Z-85501c6c",
+          "invocationId": "aa1beb3a000d493cb365092654dc2cd8",
+          "loggedAt": "2026-12-02T08:42:09.147018+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "c505a1ea9793c218c706766ffe4f2fdadde17f8d36835f28fe0ee70d6f5a5052"
+        },
+        {
+          "operation": "reports/operations/20261202T084409Z-adc3c0e0",
+          "invocationId": "6d77e64cef4744978161313edef6976e",
+          "loggedAt": "2026-12-02T08:44:13.011879+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "ff48718da2ab7359ac46eb37a7ec588ff5100be1396ad303ec528ff7fae4007a"
+        },
+        {
+          "operation": "reports/operations/20261202T091000Z-28803f79",
+          "invocationId": "452d86c9521b4f1783a78038efd296b1",
+          "loggedAt": "2026-12-02T09:10:13.818790+00:00",
+          "result": "published",
+          "archiveMatch": "matched",
+          "receiptSha256": "852f34d4311731668dc1bba6255a7a34d6eb4202e3e223db315e941cdbea3513"
+        }
+      ],
+      "verifiedPriceOperations": [
+        "reports/operations/20261202T081000Z-fae3137e",
+        "reports/operations/20261202T081204Z-4495ee1b",
+        "reports/operations/20261202T081408Z-c66ea785",
+        "reports/operations/20261202T084000Z-f0ede407",
+        "reports/operations/20261202T084204Z-85501c6c",
+        "reports/operations/20261202T084409Z-adc3c0e0",
+        "reports/operations/20261202T091000Z-28803f79"
+      ],
+      "withoutJournalMatch": []
+    },
+    {
+      "day": "2026-12-03",
+      "fromAt": "2026-12-03T16:00:00+08:00",
+      "asOf": "2026-12-03T17:20:00+08:00",
+      "managerStarts": [
+        "2026-12-03T08:10:00.575683+00:00",
+        "2026-12-03T08:12:04.730401+00:00",
+        "2026-12-03T08:14:08.716613+00:00",
+        "2026-12-03T08:40:00.574816+00:00",
+        "2026-12-03T08:42:04.479362+00:00",
+        "2026-12-03T08:44:08.220591+00:00",
+        "2026-12-03T09:10:00.575025+00:00"
+      ],
+      "startRequestsRefused": [
+        {
+          "at": "2026-12-03T08:16:12.716450+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        },
+        {
+          "at": "2026-12-03T08:46:12.216503+00:00",
+          "message": "etf-research-daily.service: Start request repeated too quickly."
+        }
+      ],
+      "processResults": [
+        {
+          "operation": "reports/operations/20261203T081000Z-86bed08f",
+          "invocationId": "b92005a8854745088daf0bc574915bf2",
+          "loggedAt": "2026-12-03T08:10:04.537700+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "d7f0aa87383bd284395b1053b76403df600e0c5a68b95ac0e2990f0e2901098e"
+        },
+        {
+          "operation": "reports/operations/20261203T081204Z-cabb0129",
+          "invocationId": "bdea1d44592340e098271016ac9a9f4d",
+          "loggedAt": "2026-12-03T08:12:08.472727+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "b04e6ddf469ff73fede565e128b617434d1f7c8082a89f8fe7dd43e61b2c38cf"
+        },
+        {
+          "operation": "reports/operations/20261203T081408Z-7ca56d91",
+          "invocationId": "f1d7b15c0e664d1eb8236acac58bc0c1",
+          "loggedAt": "2026-12-03T08:14:12.637332+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "affb42cdd289a4bf93cdedfacf7c12e80894960013b56dcb83526eaf3e2e7aeb"
+        },
+        {
+          "operation": "reports/operations/20261203T084000Z-8df46759",
+          "invocationId": "1cce7fed7dee487c9b916b700885ad88",
+          "loggedAt": "2026-12-03T08:40:04.437439+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "8f5ebb4f1bdcbabef7048d6587108d9eb90ec8a13447cd746f9f5903009c13c1"
+        },
+        {
+          "operation": "reports/operations/20261203T084204Z-d9eef796",
+          "invocationId": "5e0c0a804dab4a2387ff0a6de6aa93ea",
+          "loggedAt": "2026-12-03T08:42:08.176289+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "0cd2a84a0a932ade7c923b9fcece9779c81948f2e4f354c38ead8df0e42b6897"
+        },
+        {
+          "operation": "reports/operations/20261203T084408Z-2d7f5bd1",
+          "invocationId": "1fd6c0a3417043c6a5e8fb1872fa0d39",
+          "loggedAt": "2026-12-03T08:44:12.043055+00:00",
+          "result": "blocked",
+          "archiveMatch": "matched",
+          "receiptSha256": "67ce9fb1bc8bee0fc09c9c4bc23782ef7b24b4f9b43fd6bcb04eb665154fe9a4"
+        },
+        {
+          "operation": "reports/operations/20261203T091000Z-241c4049",
+          "invocationId": "222972a1998f46fb9e54b2c074bd70bd",
+          "loggedAt": "2026-12-03T09:10:13.570371+00:00",
+          "result": "published",
+          "archiveMatch": "matched",
+          "receiptSha256": "76e2bce7f62f61f726196aa508958573d586f3f2bcf0130e9b7776179ed71819"
+        }
+      ],
+      "verifiedPriceOperations": [
+        "reports/operations/20261203T081000Z-86bed08f",
+        "reports/operations/20261203T081204Z-cabb0129",
+        "reports/operations/20261203T081408Z-7ca56d91",
+        "reports/operations/20261203T084000Z-8df46759",
+        "reports/operations/20261203T084204Z-d9eef796",
+        "reports/operations/20261203T084408Z-2d7f5bd1",
+        "reports/operations/20261203T091000Z-241c4049"
+      ],
+      "withoutJournalMatch": []
+    }
+  ]
+}

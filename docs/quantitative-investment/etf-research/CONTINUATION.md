@@ -1,5 +1,7 @@
 # 自主接续入口
 
+收盘日志已核对五日 36 次行情操作和 10 次 systemd 拒绝启动，分别保留原回执与管理器时间。[服务与行情回执对账](reports/2026-12-04-daily-service-journal/README.md)
+
 按 20:15 统一复核 21 个交易日的收盘证据。16 日当晚准时、3 日公告核验后补发、2 日留待早期证据核对。[截止时点及原件](reports/2026-12-04-close-deadline-readiness/README.md)
 
 已补发 11 月 27 日定时失败的 280 个原始文件。统一发布可按历史日期回扫遗漏回执。[回执与行情核验](reports/2026-12-04-forward-failure-history/README.md)
