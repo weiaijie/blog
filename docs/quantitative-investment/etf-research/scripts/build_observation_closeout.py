@@ -134,6 +134,11 @@ def render(result):
             interval=score['pairedImprovementInterval']
             limits='区间待核验' if interval is None else '至'.join(f'{100*value:.3f} 个百分点' for value in interval[index])
             lines.append(f'- {label}平均绝对误差为 {base} 和 {expanded}，配对改善区间为 {limits}。')
+    intervals = result.get('blockIntervalAudit', {}).get('reconciledComparisons', {})
+    if intervals:
+        counts = '、'.join(f"{VARIANTS[name]} {row['validResamples']}/{row['resamples']}"
+                          for name,row in intervals.items())
+        lines.extend(['', f'有效区块重抽样为 {counts} 次。'])
     fold_audit = result.get('foldErrorAudit')
     if fold_audit:
         lines.extend(['','## 各样本外季度的配对误差','',

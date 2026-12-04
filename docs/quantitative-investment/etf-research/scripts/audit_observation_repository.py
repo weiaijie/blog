@@ -508,9 +508,13 @@ def reproduce_evaluation(project, root, store, receipt, report):
                   labelAudit=labels, forecastAudit=forecasts,
                   policyExclusionAudit=reproduce_policy_exclusions(project, root, store, report))
     if include_errors:
-        from observation_fold_errors import audit_fold_errors
+        from observation_fold_errors import audit_block_intervals, audit_fold_errors
+        from observation_out_of_sample import calendar_plan
 
         result['foldErrorAudit'] = audit_fold_errors(report, labels, forecasts)
+        schedule = calendar_plan(root, date.fromisoformat(report['studyOrigin']['date']), instant(report['asOf']))
+        calendars = {str(fold): tuple(map(str, phase['calendar'])) for fold,phase in schedule.items()}
+        result['blockIntervalAudit'] = audit_block_intervals(report, labels, forecasts, calendars)
     return result
 
 

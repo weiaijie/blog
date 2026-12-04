@@ -1,4 +1,5 @@
 from copy import deepcopy
+from datetime import date, timedelta
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -10,7 +11,9 @@ sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
 from audit_observation_repository import EXPERIMENT, PROTOCOL, reproduce_evaluation
-from observation_fold_errors import audit_fold_errors
+from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
+from observation_out_of_sample import calendar_plan, evaluate
+from test_observation_out_of_sample import FINAL, observations
 from etf_research.publication import create, encoded, read, sha
 
 ORIGIN = dict(date='2025-10-09',archiveVerifiedAt='2025-10-09T19:40:03+08:00')
@@ -172,9 +175,13 @@ class StudyCloseoutTests(unittest.TestCase):
             with (patch('observation_out_of_sample.evaluate',return_value=report),
                   patch('audit_observation_repository.reproduce_evaluation_labels',return_value=labels) as label_replay,
                   patch('audit_observation_repository.reproduce_evaluation_forecasts',
-                        return_value=forecasts) as forecast_replay):
+                        return_value=forecasts) as forecast_replay,
+                  patch('observation_out_of_sample.calendar_plan', return_value={}),
+                  patch('observation_fold_errors.audit_block_intervals', return_value={'mocked':True}) as intervals):
                 checked = reproduce_evaluation(ROOT,root,root,RECEIPT,report)
             self.assertEqual(checked['foldErrorAudit'],audit)
+            self.assertEqual(checked['blockIntervalAudit'],{'mocked':True})
+            intervals.assert_called_once_with(report,labels,forecasts,{})
             label_replay.assert_called_once_with(ROOT,root,root,report,include_outcomes=True)
             forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True)
         rows = audit['reconciledComparisons']['combined']
@@ -194,6 +201,48 @@ class StudyCloseoutTests(unittest.TestCase):
         labels['windows'].pop()
         with self.assertRaisesRegex(ValueError,'Missing reproduced forecast, outcome or fold'):
             audit_fold_errors(report,labels,forecasts)
+
+    def test_paired_intervals_recompute_full_calendar_masks(self):
+        fixture = observations(FINAL)
+        labels,forecasts = [],[]
+        for index,(day,state) in enumerate(fixture.items()):
+            pair = state['forecast']['latest']['comparisons']['combined']
+            pair['baseline'] = [0.004+(index%7)*0.003,0.002+(index%9)*0.004]
+            pair['expanded'] = [0.008+(index%5)*0.004,0.004+(index%5)*0.003]
+            if index%11==0:
+                state['label'] = dict(status='evidence_missing',latest=None,readyAt=None)
+            else:
+                label = state['label']['latest']['results']['stock_bond_50_50']['base']
+                labels.append(dict(entryDay=str(day),outcome=[label['terminalReturn'],label['maxDrawdown']]))
+            forecasts.append(dict(entryDay=str(day),predictions=state['forecast']['latest']['comparisons']))
+        with (patch('observation_out_of_sample.first_archive',return_value=ORIGIN),
+              patch('observation_out_of_sample.observed_days',return_value=fixture)):
+            report = evaluate(ROOT,ROOT,FINAL)
+        plan=calendar_plan(ROOT,date.fromisoformat(ORIGIN['date']),FINAL)
+        calendars={str(fold):tuple(map(str,phase['calendar'])) for fold,phase in plan.items()}
+        proof = audit_block_intervals(report,dict(windows=labels),dict(forecasts=forecasts),calendars)
+        compared = proof['reconciledComparisons']['combined']
+        self.assertEqual(compared['validResamples'],2000)
+        self.assertEqual(compared['blockSessions'],10)
+        self.assertEqual(compared['seed'],20261127)
+        self.assertEqual(len(compared['foldCalendars']),3)
+        self.assertGreater(sum(fold['maskedDays'] for fold in compared['foldCalendars'].values()),0)
+        score = report['comparisons']['combined']['score']
+        for sealed,audited in zip(score['pairedImprovementInterval'],compared['interval'],strict=True):
+            for expected,actual in zip(sealed,audited,strict=True):
+                self.assertAlmostEqual(actual,expected,12)
+        score['pairedImprovementInterval'][0][0] += 0.01
+        with self.assertRaisesRegex(ValueError,'Resampled improvement interval differs for combined'):
+            audit_block_intervals(report,dict(windows=labels),dict(forecasts=forecasts),calendars)
+
+    def test_sparse_calendar_keeps_draws_with_no_valid_pairs(self):
+        start = date(2026,1,5)
+        days = tuple(str(start+timedelta(days=index)) for index in range(70))
+        checked = replay_interval({'first':{days[0]:(0.01,0.02)}},{'first':days})
+        self.assertEqual(checked['foldCalendars']['first']['maskedDays'],69)
+        self.assertLess(checked['validResamples'],1900)
+        self.assertGreater(checked['validResamples'],0)
+        self.assertIsNone(checked['interval'])
 
     def test_forward_target_is_shown_only_at_a_verified_anniversary(self):
         account = 'monthly_50_50_base'

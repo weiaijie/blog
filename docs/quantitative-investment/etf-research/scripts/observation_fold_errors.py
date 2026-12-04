@@ -63,3 +63,94 @@ def audit_fold_errors(report, labels, forecasts):
                 raise ValueError(f'Fold-weighted {name} does not reconcile for {variant}')
         results[variant] = folds
     return dict(targets=list(TARGETS),reconciledComparisons=results)
+
+
+def replay_interval(differences, calendars):
+    """Recreate the registered draws by walking each sampled calendar block."""
+    from itertools import islice
+
+    from numpy.random import default_rng
+
+    from etf_research.observation_experiment import BLOCK_SESSIONS, RESAMPLES, RESAMPLE_SEED
+
+    rng = default_rng(RESAMPLE_SEED)
+    totals = [[0.0,0.0] for _ in range(RESAMPLES)]
+    counts = [0]*RESAMPLES
+    fold_counts = {}
+    for fold, calendar in sorted(calendars.items()):
+        days = tuple(calendar)
+        size = len(days)
+        if size<BLOCK_SESSIONS or tuple(sorted(set(days)))!=days:
+            raise ValueError(f'Invalid full trading calendar for {fold}')
+        entries = differences[fold]
+        if not entries.keys()<=set(days):
+            raise ValueError(f'Paired date outside its full trading calendar for {fold}')
+        fold_counts[fold] = dict(sessions=size,pairedDays=len(entries),maskedDays=size-len(entries))
+        draws = rng.integers(size,size=(RESAMPLES,(size+BLOCK_SESSIONS-1)//BLOCK_SESSIONS)).tolist()
+        for index, blocks in enumerate(draws):
+            positions = ((start+offset)%size for start in blocks for offset in range(BLOCK_SESSIONS))
+            observed = [entries[days[pos]] for pos in islice(positions,size) if days[pos] in entries]
+            counts[index] += len(observed)
+            for target in range(len(TARGETS)):
+                totals[index][target] += fsum(row[target] for row in observed)
+
+    def quantile(values, p):
+        position = (len(values)-1)*p
+        lower = int(position)
+        upper = min(lower+1,len(values)-1)
+        return values[lower]+(values[upper]-values[lower])*(position-lower)
+
+    valid = sum(count>0 for count in counts)
+    interval = None
+    if valid*100>=RESAMPLES*95:
+        interval = []
+        for target in range(len(TARGETS)):
+            values = sorted(row[target]/count for row,count in zip(totals,counts,strict=True) if count)
+            interval.append([quantile(values,p) for p in (.025,.975)])
+    return dict(blockSessions=BLOCK_SESSIONS,resamples=RESAMPLES,seed=RESAMPLE_SEED,
+                validResamples=valid,foldCalendars=fold_counts,interval=interval)
+
+
+def audit_block_intervals(report, labels, forecasts, fold_calendars):
+    """Check sealed interval endpoints and the principal decision independently."""
+    from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST, PRIMARY, VARIANTS
+
+    outcomes = {row['entryDay']:row['outcome'] for row in labels['windows'] if 'outcome' in row}
+    predictions = {row['entryDay']:row['predictions'] for row in forecasts['forecasts']}
+    results = {}
+    for variant, group in report['comparisons'].items():
+        score = group['score']
+        if 'baselineMae' not in score:
+            continue
+        if (score['completedPairs']<MIN_TEST or score['quarters']<MIN_QUARTERS or
+                ('policyActiveCount' in VARIANTS[variant] and score['independentEvents']<MIN_EVENTS)):
+            raise ValueError(f'Resampling thresholds were not met for {variant}')
+
+        differences = defaultdict(dict)
+        for row in group['coverage']:
+            if row['reason'] is not None:
+                continue
+            day,fold = row['entryDay'],row['fold']
+            if day in differences[fold]:
+                raise ValueError(f'Duplicate resampling date {day} for {variant}')
+            predicted = predictions[day][variant]
+            base,expanded = (error_vector(predicted[side],outcomes[day]) for side in SIDES)
+            differences[fold][day] = tuple(left-right for left,right in zip(base,expanded,strict=True))
+        if sum(map(len,differences.values()))!=score['completedPairs'] or len(differences)!=score['quarters']:
+            raise ValueError(f'Resampling dates do not reconcile for {variant}')
+
+        audit = replay_interval(differences,{fold:fold_calendars[fold] for fold in differences})
+        actual,expected = audit['interval'],score['pairedImprovementInterval']
+        if (actual is None)!=(expected is None) or (actual is not None and not all(
+                isclose(a,b,rel_tol=1e-12,abs_tol=1e-15)
+                for calculated,sealed in zip(actual,expected,strict=True)
+                for a,b in zip(calculated,sealed,strict=True))):
+            raise ValueError(f'Resampled improvement interval differs for {variant}')
+        status = 'exploratory'
+        if variant==PRIMARY:
+            status = 'uncertain' if actual is None else (
+                'improved' if all(low>0 for low,_ in actual) else 'not_established')
+        if score['status']!=status:
+            raise ValueError(f'Interval conclusion differs for {variant}')
+        results[variant] = audit
+    return dict(targets=list(TARGETS),reconciledComparisons=results)

@@ -1,5 +1,7 @@
 # 自主接续入口
 
+结题验收从逐日预测、标签及完整交易日历独立重算配对误差区间。合成样例保留 28 个缺失日，四组端点均对上。正式评估仍处于观察期。[区间复算](reports/2026-12-04-block-interval-audit/README.md)
+
 样本外政策排除已记录事件 ID、当日预测回执及更早验证段出处。正式 12 月 3 日评估在公开归档和 Ubuntu 均复算一致，目前没有样本外成对日期。[政策排除证据](reports/2026-12-04-policy-exclusion-evidence/README.md)
 
 盘前决策和预测状态按已校验的计算时点与实际归档分别回看。12 月 4 日 08:52 决策已完成线上边界验收，封存和准入原件一致。[时点验收](reports/2026-12-04-decision-forecast-archive-clock/README.md)
