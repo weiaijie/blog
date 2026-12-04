@@ -1,5 +1,7 @@
 # 自主接续入口
 
+证监会首页下午新增两条厦门辖区链接，全文和公示附件已核验，预登记 11 份正文均与既有审核一致。[首页及地方资料复核](reports/2026-12-04-policy-afternoon-recheck/README.md)
+
 18 户起始检查点和最早绑定发布已与后续账本接续验证，并进入结题复算。[起始账本和发布时间](reports/2026-12-04-forward-opening-history/README.md)
 
 收盘日志已核对五日 36 次行情操作和 10 次 systemd 拒绝启动，分别保留原回执与管理器时间。[服务与行情回执对账](reports/2026-12-04-daily-service-journal/README.md)

@@ -11,8 +11,8 @@ from etf_research.publication import read, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from audit_policy_discovery import reconcile
-from policy_source_watch import candidate, index_candidates
+from audit_policy_discovery import compare_csrc_home, reconcile
+from policy_source_watch import INDEXES, candidate, index_candidates
 from research_day_coverage import cover, verify
 
 SNAP = ROOT/'data/snapshots'
@@ -24,6 +24,25 @@ REPORT = ROOT/'reports/2026-11-27-research-day-coverage'
 
 
 class ResearchDayCoverageTests(unittest.TestCase):
+    def test_homepage_regional_change_does_not_change_registered_candidates(self):
+        with TemporaryDirectory() as temp:
+            before, after = Path(temp)/'first', Path(temp)/'second'
+            central = ('<meta name="others" content="页面生成时间 2026-12-04">'
+                       '<a href="/csrc/c100028/c7680000/content.shtml">ETF policy</a>')
+            for folder,area in ((before,'sichuan'),(after,'xiamen')):
+                folder.mkdir()
+                (folder/'csrc_home.body').write_text(
+                    central+f'<a href="/{area}/c100001/c7670000/content.shtml">ETF event</a>',encoding='utf-8')
+            rows = [{'csrc_home':dict(url=INDEXES['csrc_home'],receivedAt=f'2026-12-04T0{hour}:00:00+00:00',
+                                      sha256=sha(folder/'csrc_home.body'))}
+                    for hour,folder in ((4,before),(5,after))]
+            with patch('audit_policy_discovery.manual_capture',side_effect=rows):
+                result = compare_csrc_home(before,after)
+            self.assertNotEqual(result['previous']['sha256'],result['current']['sha256'])
+            self.assertEqual(result['addedHomepageLinks'][0]['url'],'https://www.csrc.gov.cn/xiamen/c100001/c7670000/content.shtml')
+            self.assertEqual(result['addedRegisteredCandidates'],[])
+            self.assertEqual(result['removedRegisteredCandidates'],[])
+
     def test_late_data_is_unknown_instead_of_zero(self):
         day = cover(POLICY[1], MARKET[1], '2026-11-27T12:25:00+08:00')
         self.assertEqual(day['market']['status'], 'unknown_at_cutoff')

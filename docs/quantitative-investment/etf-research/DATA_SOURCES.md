@@ -1,5 +1,7 @@
 # 数据源与证据
 
+证监会首页下午新增两条厦门辖区链接，全文和公示附件已核验，预登记 11 份正文均与既有审核一致。[首页及地方资料复核](reports/2026-12-04-policy-afternoon-recheck/README.md)
+
 12 月 4 日 12:07 复查三处政策目录及 11 份已匹配正文，全部和公开审核原件一致。新增正文版本逐项核验入口。[午间复核](reports/2026-12-04-policy-midday-reconciliation/README.md)
 
 12 月 4 日 11:42 两处交易所查询未发现 2027 年年度通知。2026 年双源正对照与现用日历的 7 段休市安排一致。[原件及证据](reports/2026-12-04-calendar-midday-recheck/README.md)

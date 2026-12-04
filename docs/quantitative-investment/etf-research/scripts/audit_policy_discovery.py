@@ -4,14 +4,16 @@ from collections import Counter
 from datetime import date, datetime
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
+from urllib.parse import urljoin, urlsplit
 
 from audit_observation_repository import CATALOG, ROOT, audit
 from collect_policy_etf_day import usable
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read, sha, verify_bundle
-from policy_source_watch import INDEXES, article_url, candidate, index_candidates
+from policy_source_watch import INDEXES, Page, article_url, candidate, index_candidates
 from review_policy_observations import reviews_as_of
 
 
@@ -28,6 +30,40 @@ def manual_capture(folder):
         if not instant(source['startedAt']) <= instant(request['receivedAt']):
             raise ValueError('Diagnostic response precedes its capture')
     return {request['name']: request for request in requests}
+
+
+def compare_csrc_home(previous, current):
+    """Compare the captured homepage links and its registered discovery candidates."""
+    def snapshot(folder):
+        request = manual_capture(folder)['csrc_home']
+        if request['url']!=INDEXES['csrc_home']:
+            raise ValueError('Expected a captured CSRC homepage')
+        body = (folder/'csrc_home.body').read_bytes()
+        received = instant(request['receivedAt'])
+        links = set()
+        for href,title in Page(body).links:
+            url = urljoin(request['url'],href)
+            parts = urlsplit(url)
+            if (title and parts.scheme=='https' and parts.netloc=='www.csrc.gov.cn'
+                    and not (parts.query or parts.fragment)
+                    and re.fullmatch(r'/[a-z]+/c\d+/c\d+/content\.shtml',parts.path)):
+                links.add((url,title))
+        candidates = index_candidates('csrc_home',body,received.astimezone(TZ).date())
+        return request,links,{(url,row['title']) for url,row in candidates.items()}
+
+    first, old_links, old_candidates = snapshot(previous)
+    second, new_links, new_candidates = snapshot(current)
+    if instant(first['receivedAt']) > instant(second['receivedAt']):
+        raise ValueError('CSRC comparison captures must follow receipt order')
+
+    def changed(rows):
+        return [dict(url=url,title=title) for url,title in sorted(rows)]
+
+    return dict(previous=dict(receivedAt=first['receivedAt'],sha256=first['sha256']),
+                current=dict(receivedAt=second['receivedAt'],sha256=second['sha256']),
+                addedHomepageLinks=changed(new_links-old_links), removedHomepageLinks=changed(old_links-new_links),
+                addedRegisteredCandidates=changed(new_candidates-old_candidates),
+                removedRegisteredCandidates=changed(old_candidates-new_candidates))
 
 
 def archived_reviews(ledger, store, cutoff):
@@ -113,6 +149,7 @@ def main():
     parser.add_argument('index', type=Path, help='Sealed registered index captures')
     parser.add_argument('detail', type=Path, help='Sealed CSRC news list capture')
     parser.add_argument('articles', type=Path, help='Sealed CSRC article captures')
+    parser.add_argument('--previous-index', type=Path, help='Compare with an earlier sealed CSRC homepage')
     parser.add_argument('--as-of', type=instant, help='Cutoff for matching published policy reviews')
     args = parser.parse_args()
     with TemporaryDirectory(prefix='etf-policy-discovery-') as temp:
@@ -126,6 +163,8 @@ def main():
         start = date.fromisoformat(read(ledger/'config/research_observation.json')['observationEarliestDate'])
         reviewed = archived_reviews(ledger, restored/'pack/archive', cutoff)
         result = reconcile(args.index, args.detail, args.articles, start, reviewed)
+    if args.previous_index is not None:
+        result['csrcHomepageComparison'] = compare_csrc_home(args.previous_index,args.index)
     print(json.dumps(dict(reviewCutoff=cutoff.isoformat(), **result), ensure_ascii=False))
 
 
