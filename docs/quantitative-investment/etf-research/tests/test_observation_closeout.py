@@ -350,9 +350,25 @@ class StudyCloseoutTests(unittest.TestCase):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'final_labels_pending')
             self.assertFalse(output.exists())
             ledger = dict(rows=[], status='verified')
+            midterm = dict(status='reproduced',cutoffAt='2026-04-09T00:00:00+08:00',verifiedCopies=3,
+                           firstReceipt=dict(archiveSha256='f'*64,archiveVerifiedAt='2026-04-09T20:45:04+08:00'),
+                           review=dict(acquisition=dict(expected=121,qualified=119),
+                                       policy=dict(status='verified',independentEventIds=['event-1'])),
+                           missingReviewArchives=['e'*64])
             with (patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=ready),
-                  patch.object(closeout,'sample_ledger',return_value=ledger) as samples):
+                  patch.object(closeout,'sample_ledger',return_value=ledger) as samples,
+                  patch.object(closeout,'verify_midterm_review',return_value=midterm) as verify_midterm):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'ready')
+            self.assertEqual(verify_midterm.call_args.args[3].isoformat(),STAMP)
+            self.assertEqual(read(output/'result.json')['midtermEvidence'],midterm)
+            document = (output/'README.md').read_text(encoding='utf-8')
+            self.assertIn(midterm['firstReceipt']['archiveSha256'],document)
+            self.assertIn('119/121，独立政策事件数为 1',document)
+            self.assertIn('另有 1 份到期后的评估归档缺中期复盘',document)
+            pending = dict(midterm,status='awaiting_midterm_publication',review=None,firstReceipt=None,verifiedCopies=0)
+            pending_text = closeout.render(dict(ready,midtermEvidence=pending))
+            self.assertIn('暂无可核验的中期复盘',pending_text)
+            self.assertNotIn(midterm['firstReceipt']['archiveSha256'],pending_text)
             self.assertEqual(samples.call_args.args[2].isoformat(), STAMP)
             self.assertEqual(samples.call_args.kwargs['assessment'][0], RECEIPT)
             self.assertEqual(read(output/'result.json')['sampleLedger'], ledger)
@@ -363,6 +379,7 @@ class StudyCloseoutTests(unittest.TestCase):
             full_output = Path(directory)/'report-with-forward-accounts'
             with (patch.object(closeout,'audit'), patch.object(closeout,'from_evidence',return_value=with_accounts),
                   patch.object(closeout,'sample_ledger',return_value=ledger), patch.object(closeout,'render',return_value='report'),
+                  patch.object(closeout,'verify_midterm_review',return_value=pending),
                   patch.object(closeout,'audit_forward_accounts',return_value=accounting) as audit_accounts):
                 self.assertEqual(closeout.run(ROOT,full_output)['status'],'ready')
                 self.assertEqual(read(full_output/'result.json')['forwardAccounting'], accounting)

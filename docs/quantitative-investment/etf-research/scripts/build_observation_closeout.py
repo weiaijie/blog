@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from audit_observation_repository import CATALOG, audit, reproduce_evaluation
+from audit_observation_repository import CATALOG, audit, reproduce_evaluation, verify_midterm_review
 from audit_forward_ledger import audit_forward_accounts
 from forward_milestones import publication_report
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
@@ -177,6 +177,23 @@ def render(result):
                 lines.append(f"| {names[key]} | {label} | {percent(row['terminalReturn'])} | {percent(row['maxDrawdown'])} | "
                              f"{float(row['commission']):.2f} 元 | {float(row['slippage']):.2f} 元 | "
                              f"{cash} | {row['windowsWithUnfilledOrders']} |")
+    midterm = result.get('midtermEvidence')
+    if midterm is not None:
+        lines.extend(['','## 六个月中期复盘','',f"固定证据截止为 {midterm['cutoffAt']}。"])
+        if midterm['status']=='reproduced':
+            receipt, review = midterm['firstReceipt'], midterm['review']
+            days, policy = review['acquisition'], review['policy']
+            policy_count = '待核验' if policy['status']!='verified' else str(len(policy['independentEventIds']))
+            lines.extend([
+                f"首次归档 SHA256 为 `{receipt['archiveSha256']}`，于 {receipt['archiveVerifiedAt']} 核验。",
+                f"中期合格采集日为 {days['qualified']}/{days['expected']}，独立政策事件数为 {policy_count}。",
+                f"共 {midterm['verifiedCopies']} 份评估归档中的中期复盘与原截止复算一致。",
+            ])
+        else:
+            lines.append('截至结题评估时点，公开证据中暂无可核验的中期复盘。')
+        if midterm['missingReviewArchives']:
+            lines.append(f"另有 {len(midterm['missingReviewArchives'])} 份到期后的评估归档缺中期复盘，"
+                         "清单见复算明细。")
     lines.extend(['','## 原 18 户模拟账户',''])
     lines.extend(forward_evidence_lines(result['forward']))
     if 'forwardAccounting' in result:
@@ -216,13 +233,15 @@ def run(project, destination, *, archive=None, publication_manifest=None):
     with TemporaryDirectory(prefix='etf-closeout-') as temp:
         evidence = Path(temp)/'evidence'
         provenance = audit(project,catalog,destination=evidence)
-        result=from_evidence(project,evidence/'ledger',evidence/'pack/archive',provenance,archive=archive)
+        root, store = evidence/'ledger', evidence/'pack/archive'
+        result=from_evidence(project,root,store,provenance,archive=archive)
         if result['status']=='ready':
             report = result['evaluation']
-            result['sampleLedger'] = sample_ledger(evidence/'ledger', evidence/'pack/archive',
-                instant(report['asOf']), assessment=(result['evaluationReceipt'], report))
+            observed = instant(report['asOf'])
+            result['midtermEvidence'] = verify_midterm_review(project,root,store,observed)
+            result['sampleLedger'] = sample_ledger(root,store,observed,assessment=(result['evaluationReceipt'],report))
             if result['forward'] is not None:
-                accounting = audit_forward_accounts(project, instant(report['asOf']))
+                accounting = audit_forward_accounts(project,observed)
                 if accounting.get('checkpointSha256') != result['forward']['checkpointSha256']:
                     raise ValueError('Forward accounting audit uses a different published checkpoint')
                 result['forwardAccounting'] = accounting

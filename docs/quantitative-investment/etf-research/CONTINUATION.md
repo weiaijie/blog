@@ -1,5 +1,7 @@
 # 自主接续入口
 
+结题复算会按所选评估时点核对中期复盘，并记录首次发布的归档哈希、截止和当时缺口。[中期回执验收](reports/2026-12-04-closeout-midterm-receipt/README.md)
+
 结题复算可指定原公开批次清单哈希，并核对该批可见的评估归档。后续夜间发布不会进入这次复算。[固定公开批次验收](reports/2026-12-04-closeout-publication-pin/README.md)
 
 公开归档新增中期复算入口，按首份正式归档的固定截止重建覆盖，并核对后续副本。正式截止为 2027 年 5 月 28 日 00:00，北京时间。[中期复算](reports/2026-12-04-public-midterm-audit/README.md)
