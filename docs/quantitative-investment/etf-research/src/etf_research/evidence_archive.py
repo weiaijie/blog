@@ -315,27 +315,31 @@ def target_capacity(parent):
                 available_inodes=stats.f_favail if stats.f_files else None, block_bytes=block)
 
 
-def restore_preflight(store, identity, destination):
-    """Verify the source and measure the proposed target without writing to it."""
-    destination = restore_destination(store, destination).resolve()
+def restore_capacity(destination, files):
+    """Measure space for a destination-relative mapping of file sizes."""
+    destination = destination.resolve()
     parent = existing_directory(destination)
     new_parents = len(destination.relative_to(parent).parts)
-    snapshot = verify(store, identity)
-    files = snapshot['files']
     directories = {child for name in files for child in PurePosixPath(name).parents if child.parts}
     capacity = target_capacity(parent)
     block = capacity['block_bytes']
-    sizes = [row['bytes'] for row in files.values()]
-    logical_bytes = sum(sizes)
-    allocated = sum((size+block-1)//block*block for size in sizes) if block else None
+    logical_bytes = sum(files.values())
+    allocated = sum((size+block-1)//block*block for size in files.values()) if block else None
     required_inodes = len(files)+len(directories)+new_parents
     available_inodes = capacity['available_inodes']
-    return dict(snapshot=identity, archived_at=snapshot['created_at_utc'], verified_files=len(files),
-                logical_bytes=logical_bytes, estimated_file_bytes=allocated, required_inodes=required_inodes,
+    return dict(logical_bytes=logical_bytes, estimated_file_bytes=allocated, required_inodes=required_inodes,
                 fits_reported_bytes=(logical_bytes if allocated is None else allocated)<=capacity['available_bytes'],
                 fits_reported_inodes=None if available_inodes is None else required_inodes<=available_inodes,
-                **capacity, writes_performed=0, activates_services=False)
+                **capacity)
 
+
+def restore_preflight(store, identity, destination):
+    """Verify the source and measure the proposed target without writing to it."""
+    destination = restore_destination(store, destination)
+    snapshot = verify(store, identity)
+    capacity = restore_capacity(destination, {name:row['bytes'] for name,row in snapshot['files'].items()})
+    return dict(snapshot=identity, archived_at=snapshot['created_at_utc'], verified_files=len(snapshot['files']),
+                **capacity, writes_performed=0, activates_services=False)
 
 def restore(store, identity, destination):
     destination = restore_destination(store, destination)

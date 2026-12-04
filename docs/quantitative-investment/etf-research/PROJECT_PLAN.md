@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+独立恢复预检计入备份包和展开台账的全部空间与 inode。第二盘真实快照已还原并对齐计数。[容量预检及恢复验收](reports/2026-12-04-independent-restore-capacity/README.md)
+
 独立夜间证据核验复用同一包内的对象哈希，七份真实批次的完整校验输出一致。当前链长和读取量已有实测基线。[核验耗时与恢复](reports/2026-12-04-night-export-performance/README.md)
 
 12 月 4 日 11:42 两处交易所查询未发现 2027 年年度通知。2026 年双源正对照与现用日历的 7 段休市安排一致。[原件及证据](reports/2026-12-04-calendar-midday-recheck/README.md)

@@ -8,7 +8,8 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
-from backup_independent_observations import backup, export_completion, recover
+from backup_independent_observations import backup, export_completion, recover, recovery_preflight
+from etf_research.evidence_archive import restore_preflight
 from etf_research.publication import atomic, lock, read, sha
 from pack_observation_evidence import merge_packs, restore_ledger, verify
 from run_observation_export import PUBLISHED, SERVICE, TIMER, capture_export_clock, chain, register_existing, seal_export
@@ -61,7 +62,32 @@ class ObservationExportTests(unittest.TestCase):
             self.assertEqual(repeated['new_objects'],0)
             self.assertEqual(saved['nightExports']['manifestSha256'],night['manifestSha256'])
             self.assertGreater(saved['livePack']['receipts']['observation'],verify(SEED)['receipts']['observation'])
-            recovered = recover(target,saved['snapshot'],base/'restored')
+            destination = base/'restored'
+            snapshot = saved['snapshot']
+            pack_only = restore_preflight(target,snapshot,destination)
+            plan = recovery_preflight(target,snapshot,destination)
+            self.assertFalse(destination.exists())
+            self.assertEqual(plan['snapshotFiles'],pack_only['verified_files'])
+            self.assertGreater(plan['ledgerFiles'],0)
+            self.assertEqual(plan['logical_bytes'],pack_only['logical_bytes']+plan['ledgerLogicalBytes'])
+            self.assertGreater(plan['required_inodes'],pack_only['required_inodes'])
+            if plan['block_bytes'] is not None:
+                self.assertGreater(plan['estimated_bytes_with_directory_blocks'],plan['estimated_file_bytes'])
+            limited = dict(available_bytes=pack_only['estimated_file_bytes'] or pack_only['logical_bytes'],
+                           available_inodes=plan['required_inodes'],block_bytes=pack_only['block_bytes'])
+            with patch('etf_research.evidence_archive.target_capacity',return_value=limited):
+                with self.assertRaisesRegex(ValueError,'space for backup and ledger restore'):
+                    recover(target,snapshot,destination)
+            self.assertFalse(destination.exists())
+            limited.update(available_bytes=plan['available_bytes'],available_inodes=pack_only['required_inodes'])
+            with patch('etf_research.evidence_archive.target_capacity',return_value=limited):
+                with self.assertRaisesRegex(ValueError,'inodes for backup and ledger restore'):
+                    recover(target,snapshot,destination)
+            self.assertFalse(destination.exists())
+            recovered = recover(target,snapshot,destination)
+            ledger_files = [item for item in (destination/'ledger').rglob('*') if item.is_file()]
+            self.assertEqual(plan['ledgerFiles'],len(ledger_files))
+            self.assertEqual(plan['ledgerLogicalBytes'],sum(item.stat().st_size for item in ledger_files))
             self.assertEqual(recovered['nightExports'],saved['nightExports'])
             self.assertEqual(recovered['nightReceiptCoverage'],saved['nightReceiptCoverage'])
             self.assertEqual(recovered['nightReceiptCoverage']['liveOnlyReceipts'],1)

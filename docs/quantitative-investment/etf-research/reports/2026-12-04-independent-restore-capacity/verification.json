@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-12-04T03:56:38.611276+00:00",
+  "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+  "twoFilesystems": true,
+  "archiveOnlyPlan": {
+    "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "archived_at": "2026-12-04T02:17:47.300843+00:00",
+    "verified_files": 2334,
+    "logical_bytes": 54130055,
+    "estimated_file_bytes": 59768832,
+    "required_inodes": 3804,
+    "fits_reported_bytes": true,
+    "fits_reported_inodes": true,
+    "available_bytes": 9595871232,
+    "available_inodes": 8108038,
+    "block_bytes": 4096,
+    "writes_performed": 0,
+    "activates_services": false
+  },
+  "combinedPlan": {
+    "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "snapshotFiles": 2334,
+    "ledgerFiles": 1938,
+    "ledgerLogicalBytes": 81364574,
+    "estimated_bytes_with_directory_blocks": 152391680,
+    "logical_bytes": 135494629,
+    "estimated_file_bytes": 145444864,
+    "required_inodes": 5968,
+    "fits_reported_bytes": true,
+    "fits_reported_inodes": true,
+    "available_bytes": 9595871232,
+    "available_inodes": 8108038,
+    "block_bytes": 4096,
+    "writes_performed": 0,
+    "activates_services": false
+  },
+  "actual": {
+    "files": 4272,
+    "logicalBytes": 135494629,
+    "allocatedBytesWithDirectories": 152399872,
+    "directories": 1696,
+    "ledgerFiles": 1938
+  },
+  "restore": {
+    "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "cutoff": "2026-12-04T02:17:27.189683+00:00",
+    "nightExports": {
+      "batchCount": 7,
+      "registeredBatchCount": 7,
+      "through": "2026-12-03T14:20:00.673760+00:00",
+      "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 60,
+      "liveOnlyReceipts": 5,
+      "nightLabelReceipts": 0
+    },
+    "restored": {
+      "asOf": "2026-12-04T02:17:27.189683+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 13,
+        "decisions": 5,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 26,
+        "origin": 1,
+        "opening": 10,
+        "policy_review": 2
+      },
+      "archives": 62,
+      "files": 791,
+      "restoredArchiveFiles": 1869,
+      "activates_services": false
+    }
+  },
+  "elapsedSeconds": {
+    "combinedPreflight": 0.798109,
+    "restoreAndVerify": 16.640765
+  }
+}

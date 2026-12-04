@@ -280,18 +280,14 @@ def restore_receipt(pack, name, destination):
     return dict(**result,receipt=name)
 
 
-def restore_ledger(pack, destination):
-    separate_destination(pack,destination)
-    summary=verify(pack)
-    index=read(pack/'index.json')
-    archive=pack/'archive'
+def ledger_archive_files(index, load_snapshot):
     records={}
     calendar={}
     for row in index['receipts']:
         identity=row['archive']
         if identity is None:
             continue
-        snapshot=read(safe_path(archive,f'snapshots/{identity}.json'))
+        snapshot=load_snapshot(identity)
         created=instant(snapshot['created_at_utc'])
         for name,entry in snapshot['files'].items():
             digest=entry['sha256']
@@ -305,8 +301,16 @@ def restore_ledger(pack, destination):
                     raise ValueError('Calendar version conflict at the same archive time')
                 if previous is None or previous[0]<created:
                     calendar[name]=(created,digest)
+    return {**records,**{name:digest for name,(_,digest) in calendar.items()}}
+
+
+def restore_ledger(pack, destination):
+    separate_destination(pack,destination)
+    summary=verify(pack)
+    archive=pack/'archive'
+    files=ledger_archive_files(read(pack/'index.json'),
+                               lambda identity: read(safe_path(archive,f'snapshots/{identity}.json')))
     destination.mkdir(parents=True,exist_ok=False)
-    files={**records,**{name:digest for name,(_,digest) in calendar.items()}}
     for name,digest in files.items():
         put(object_path(archive,digest),safe_path(destination,name),digest)
     receipts=safe_path(pack,'receipts')

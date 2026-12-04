@@ -7,10 +7,13 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from etf_research.evidence_archive import capture, existing_directory, mirror_destination, restore, safe_path, verify
+from etf_research.evidence_archive import (
+    capture, existing_directory, mirror_destination, object_path, restore, restore_capacity,
+    restore_destination, safe_path, verify,
+)
 from etf_research.policy_events import instant
 from etf_research.publication import create, lock, read, sha
-from pack_observation_evidence import export, put, restore_ledger, verify as verify_pack
+from pack_observation_evidence import export, ledger_archive_files, put, restore_ledger, verify as verify_pack
 from run_observation_export import PUBLISHED, chain
 
 
@@ -110,7 +113,49 @@ def backup(project, archive, spool, seed, seed_hash, target, observed, *, trigge
     return dict(archived, **receipt)
 
 
+def recovery_preflight(store, snapshot, destination):
+    """Count the sealed tree and expanded ledger before creating either."""
+    destination = restore_destination(store,destination)
+    sealed = verify(store,snapshot)['files']
+
+    def read_member(name):
+        return read(object_path(store,sealed[name]['sha256']))
+
+    index = read_member('live-pack/index.json')
+    mapped = ledger_archive_files(index,lambda identity: read_member(f'live-pack/archive/snapshots/{identity}.json'))
+    ledger = {}
+    for name,digest in mapped.items():
+        entry = sealed[f'live-pack/archive/objects/{digest[:2]}/{digest}']
+        if entry['sha256'] != digest:
+            raise ValueError('Ledger object differs from the archived pack')
+        ledger[name] = entry
+    prefix = 'live-pack/receipts/'
+    for name,entry in sealed.items():
+        if name.startswith(prefix) and ledger.setdefault(name.removeprefix(prefix),entry) != entry:
+            raise ValueError('Restored ledger receipt would conflict with an archive file')
+    if any(name=='ledger' or name.startswith('ledger/') for name in sealed):
+        raise ValueError('Independent backup already contains a restored ledger')
+    files = {name:entry['bytes'] for name,entry in sealed.items()}
+    files.update({f'ledger/{name}':entry['bytes'] for name,entry in ledger.items()})
+    capacity = restore_capacity(destination,files)
+    block = capacity['block_bytes']
+    estimated_total = None
+    if block is not None:
+        directories = capacity['required_inodes']-len(files)
+        estimated_total = capacity['estimated_file_bytes']+directories*block
+        capacity['fits_reported_bytes'] = estimated_total<=capacity['available_bytes']
+    return dict(snapshot=snapshot,snapshotFiles=len(sealed),ledgerFiles=len(ledger),
+                ledgerLogicalBytes=sum(entry['bytes'] for entry in ledger.values()),
+                estimated_bytes_with_directory_blocks=estimated_total,
+                **capacity,writes_performed=0,activates_services=False)
+
+
 def recover(store, snapshot, destination):
+    plan = recovery_preflight(store,snapshot,destination)
+    if not plan['fits_reported_bytes']:
+        raise ValueError('Insufficient free space for backup and ledger restore')
+    if plan['fits_reported_inodes'] is False:
+        raise ValueError('Insufficient free inodes for backup and ledger restore')
     restore(store, snapshot, destination)
     summary = read(destination/'recovery.json')
     pack = destination/'live-pack'
@@ -145,10 +190,14 @@ def main():
     writer.add_argument('--seed-manifest-sha256', required=True)
     writer.add_argument('--as-of', type=instant)
     writer.add_argument('--after-export-unit', help='Require this successful systemd exporter and its exact batch')
-    reader = commands.add_parser('restore',help='Recover the live ledger and original sealed exports')
-    reader.add_argument('--store',required=True,type=Path)
-    reader.add_argument('--snapshot',required=True)
-    reader.add_argument('--destination',required=True,type=Path)
+    for action,help_text in (
+        ('restore','Recover the live ledger and original sealed exports'),
+        ('restore-preflight','Verify the backup and measure space for the restored ledger and exports'),
+    ):
+        reader = commands.add_parser(action,help=help_text)
+        reader.add_argument('--store',required=True,type=Path)
+        reader.add_argument('--snapshot',required=True)
+        reader.add_argument('--destination',required=True,type=Path)
     args = parser.parse_args()
     try:
         if args.action == 'backup':
@@ -156,7 +205,8 @@ def main():
             result = backup(args.root,args.archive,args.spool,args.seed,args.seed_manifest_sha256,args.store,
                             args.as_of or datetime.now(timezone.utc), trigger=trigger)
         else:
-            result = recover(args.store,args.snapshot,args.destination)
+            query = recovery_preflight if args.action=='restore-preflight' else recover
+            result = query(args.store,args.snapshot,args.destination)
     except (OSError,ValueError,TypeError,KeyError) as error:
         parser.exit(2,str(error)+'\n')
     print(json.dumps(result,ensure_ascii=False,allow_nan=False))
