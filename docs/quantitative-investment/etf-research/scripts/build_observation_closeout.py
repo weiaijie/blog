@@ -11,6 +11,7 @@ from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
 from observation_out_of_sample import VARIANT_NAMES
 from observation_sample_ledger import sample_ledger
 from run_research_observation import first_archive
+from etf_research.evidence_archive import safe_path
 from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST
 from etf_research.policy_events import instant
 from etf_research.publication import create, read
@@ -196,10 +197,25 @@ def render(result):
     return '\n'.join(lines)
 
 
-def run(project, destination, *, archive=None):
+def publication_catalog_at(project, catalog, manifest):
+    """Select the catalog prefix ending at a previously published manifest."""
+    if manifest == catalog['seed']['manifestSha256']:
+        return dict(catalog,batches=[],head=dict(batchId=None,manifestSha256=manifest))
+    for count, row in enumerate(catalog['batches'], 1):
+        receipt = read(safe_path(project,row['receipt']))
+        if receipt['packManifestSha256'] == manifest:
+            return dict(catalog,batches=catalog['batches'][:count],
+                        head=dict(batchId=row['batchId'],manifestSha256=manifest))
+    raise ValueError('Requested publication manifest is not in the public catalog')
+
+
+def run(project, destination, *, archive=None, publication_manifest=None):
+    catalog = read(project/CATALOG)
+    if publication_manifest is not None:
+        catalog = publication_catalog_at(project,catalog,publication_manifest)
     with TemporaryDirectory(prefix='etf-closeout-') as temp:
         evidence = Path(temp)/'evidence'
-        provenance = audit(project,read(project/CATALOG),destination=evidence)
+        provenance = audit(project,catalog,destination=evidence)
         result=from_evidence(project,evidence/'ledger',evidence/'pack/archive',provenance,archive=archive)
         if result['status']=='ready':
             report = result['evaluation']
@@ -218,17 +234,22 @@ def run(project, destination, *, archive=None):
     with (destination/'README.md').open('x',encoding='utf-8',newline='\n') as output:
         output.write(document)
     return dict(status='ready',evaluationArchiveSha256=result['evaluationReceipt']['archiveSha256'],
-                publishedThrough=result['publishedThrough'])
+                publishedThrough=result['publishedThrough'],
+                publishedManifestSha256=result['publishedManifestSha256'])
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,type=Path,help='New directory for the reproducible closeout')
     parser.add_argument('--archive',help='Reproduce a published evaluation by its archive SHA256')
+    parser.add_argument('--publication-manifest',help='Restore only through this public evidence manifest SHA256')
     args=parser.parse_args()
     if args.archive is not None and not ARCHIVE_ID.fullmatch(args.archive):
         parser.error('Expected a 64-character evaluation SHA256')
-    print(json.dumps(run(ROOT,args.output,archive=args.archive),ensure_ascii=False,allow_nan=False))
+    if args.publication_manifest is not None and not ARCHIVE_ID.fullmatch(args.publication_manifest):
+        parser.error('Expected a 64-character publication manifest SHA256')
+    result=run(ROOT,args.output,archive=args.archive,publication_manifest=args.publication_manifest)
+    print(json.dumps(result,ensure_ascii=False,allow_nan=False))
 
 
 if __name__ == '__main__':

@@ -315,6 +315,30 @@ class StudyCloseoutTests(unittest.TestCase):
                 self.assertIn('| 24 个月 | 2028-11-05 | 等待正式发布 | — | — | 待核验 |', evidence)
                 self.assertNotIn('8.50%', evidence)
 
+    def test_closeout_uses_only_the_verified_publication_prefix(self):
+        catalog = read(ROOT/closeout.CATALOG)
+        first, later = catalog['batches'][:2]
+        first_receipt = read(ROOT/first['receipt'])
+        later_receipt = read(ROOT/later['receipt'])
+        manifest = first_receipt['packManifestSha256']
+        unpublished = '0'*64
+        with TemporaryDirectory() as directory:
+            output = Path(directory)/'report'
+            seed = closeout.run(ROOT,output,publication_manifest=catalog['seed']['manifestSha256'])
+            self.assertEqual(seed['status'],'observation_origin_pending')
+            self.assertEqual(seed['publishedManifestSha256'],catalog['seed']['manifestSha256'])
+            # The later batch already has a verified origin. It must be invisible to the pinned run.
+            current = closeout.run(ROOT,output,publication_manifest=later_receipt['packManifestSha256'])
+            self.assertEqual(current['status'],'observation_in_progress')
+            self.assertEqual(current['publishedThrough'],later_receipt['asOf'])
+            pinned = closeout.run(ROOT,output,publication_manifest=manifest)
+            self.assertEqual(pinned['status'],'observation_origin_pending')
+            self.assertEqual(pinned['publishedThrough'],first_receipt['asOf'])
+            self.assertEqual(pinned['publishedManifestSha256'],manifest)
+            with self.assertRaisesRegex(ValueError,'not in the public catalog'):
+                closeout.run(ROOT,output,publication_manifest=unpublished)
+            self.assertFalse(output.exists())
+
     def test_output_is_only_created_when_evidence_is_ready(self):
         with TemporaryDirectory() as directory:
             output=Path(directory)/'report'

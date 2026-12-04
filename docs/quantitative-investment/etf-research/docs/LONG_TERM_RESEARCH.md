@@ -70,6 +70,8 @@ uv pip check --python "$etf_closeout_env/venv/bin/python"
 PYTHONPATH=src "$etf_closeout_env/venv/bin/python" scripts/build_observation_closeout.py --output "$etf_closeout_env/closeout"
 ```
 
+结题复算可指定原公开批次清单哈希，并核对该批可见的评估归档。后续夜间发布不会进入这次复算。[固定公开批次验收](../reports/2026-12-04-closeout-publication-pin/README.md)
+
 用指定评估归档复算时，追加 `--archive` 和该归档的 SHA256。结题就绪时生成 `closeout/README.md` 和 `closeout/result.json`。截至 2026-11-28 的公开证据，Ubuntu 新建环境安装了 19 个固定版本的依赖，复算返回 `observation_origin_pending`，结题目录尚未生成。 [结题证据与状态说明](../reports/2026-11-28-observation-closeout/README.md)
 
 ## 里程碑
