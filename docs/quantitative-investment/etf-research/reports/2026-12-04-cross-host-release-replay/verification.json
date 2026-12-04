@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-04T07:39:15.005883+00:00",
+  "verifiedCommit": "ccca085f8325ad1f7b6a91225870e3480f0b7ba8",
+  "gitArchive": {
+    "sha256": "b1e83c85c4643794e2dd0dac98d48bf8a836b998f6dc723d2edee36539d44a96",
+    "bytes": 362914655
+  },
+  "integrityBeforeAndAfter": "PASS integrity: 452 source manifests / 7458 source files; 22219 immutable entries; account 2026-12-03 operation phase success",
+  "pythonTests": {
+    "count": 618,
+    "seconds": 364.741,
+    "sha256": "65e993c7a82055b210102e5c005aae96a818b15567b350a3359f354a31c4df56"
+  },
+  "frozenReproduction": {
+    "risk_report_and_page_byte_identical": true,
+    "suspension_audit_byte_identical": true,
+    "saved_intent_byte_identical": true,
+    "first_forward_day_byte_identical": true,
+    "medium_core_result_files_unchanged": 23,
+    "review_packet_byte_identical": true,
+    "admission_and_checkpoint_byte_identical": true,
+    "checkpoint_retry_idempotent": true,
+    "old_core_result_files_unchanged": 23,
+    "offline_reproduction_passed": true,
+    "research_files_byte_identical": 24,
+    "dashboard_byte_identical": true,
+    "network_used_by_pipeline": false,
+    "second_forward_day_byte_identical": true,
+    "second_forward_retry_idempotent": true,
+    "first_execution_audits_byte_identical": true
+  },
+  "networkTrace": {
+    "networkCalls": 0,
+    "sha256": "e3a72a690211a675bea9baacfcff66169dff016e2a08cccd1cce55c973bd21f8"
+  },
+  "publicReplay": {
+    "environment": {
+      "python": "3.12.16",
+      "exactPins": {
+        "backtrader": "1.9.78.123",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "fonttools": "4.61.1",
+        "kiwisolver": "1.4.9",
+        "matplotlib": "3.10.8",
+        "numpy": "2.3.5",
+        "packaging": "26.3",
+        "pandas": "2.2.3",
+        "pillow": "12.3.0",
+        "pyparsing": "3.3.2",
+        "python-dateutil": "2.9.0.post0",
+        "pytz": "2026.4",
+        "six": "1.17.0",
+        "tzdata": "2026.4",
+        "TA-Lib": "0.6.8",
+        "build": "1.6.1",
+        "pyproject_hooks": "1.3.3",
+        "pypdf": "6.21.4"
+      }
+    },
+    "officialPublication": {
+      "batches": 7,
+      "through": "2026-12-03T14:20:00.673760+00:00",
+      "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+      "restored": {
+        "asOf": "2026-12-03T14:20:00.673760+00:00",
+        "after": null,
+        "receipts": {
+          "calendar-watch": 12,
+          "decisions": 4,
+          "evaluation": 7,
+          "monthly": 1,
+          "observation": 25,
+          "origin": 1,
+          "opening": 8,
+          "policy_review": 2
+        },
+        "archives": 57,
+        "files": 745,
+        "restoredArchiveFiles": 1775,
+        "activates_services": false
+      }
+    },
+    "registeredSupplementPacks": {
+      "2026-12-04-scheduled-preopen-recapture": "9600f8d99190cd0a4829a39462b32c644c050076f347665a4fe32ff0bc2ffeb8",
+      "2026-12-04-scheduled-decision": "23611278d647ab258f88248491f7a1e6fc9ce56e2dc2bc16de26e01b576454e3",
+      "2026-12-04-scheduled-opening": "fb198e92861f3465b81cff2d8b5c5982e545ef722b42c0191db19e8aa797bb68"
+    },
+    "independentRestored": {
+      "asOf": "2026-12-04T01:28:00.929785+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 13,
+        "decisions": 5,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 26,
+        "origin": 1,
+        "opening": 10,
+        "policy_review": 2
+      },
+      "archives": 62,
+      "files": 791,
+      "restoredArchiveFiles": 1869,
+      "activates_services": false
+    },
+    "decisionAndOpeningReplays": [
+      {
+        "day": "2026-11-30",
+        "status": "eligible_inputs",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "evidenceCutoff": "2026-11-30T00:52:00.819318+00:00",
+        "featureCount": 10,
+        "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "openingArchives": 2,
+        "usableOpens": {
+          "510300": 2,
+          "511010": 2
+        },
+        "openingReceiptSha256": [
+          "2c758b9eeae21dacd1b3c79bedc850d8cdfc6149cf799ac2c530b8410edf4c57",
+          "dd4c53716a176b7ef5d5b202e1e98761df274eb9c73e4f81ddd314c76ba042da"
+        ],
+        "labelState": "holding_period_incomplete"
+      },
+      {
+        "day": "2026-12-01",
+        "status": "eligible_inputs",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "evidenceCutoff": "2026-12-01T00:52:00.819271+00:00",
+        "featureCount": 10,
+        "decisionArchiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "openingArchives": 2,
+        "usableOpens": {
+          "510300": 2,
+          "511010": 2
+        },
+        "openingReceiptSha256": [
+          "296d54a12d633b1e2a95eee2f70e736588692497a5c2a3c7480932e3f00461a2",
+          "e8ab05a48f2ce313ffa8bad590eb6f1bc95d3646db20ffbf8df173251e11cd75"
+        ],
+        "labelState": "holding_period_incomplete"
+      },
+      {
+        "day": "2026-12-02",
+        "status": "eligible_inputs",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "evidenceCutoff": "2026-12-02T00:52:00.832416+00:00",
+        "featureCount": 10,
+        "decisionArchiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+        "openingArchives": 2,
+        "usableOpens": {
+          "510300": 2,
+          "511010": 2
+        },
+        "openingReceiptSha256": [
+          "ae7babc5e2fe7ef04afd54b000e6bf0a5d5bcfebc5de4778e63284419cd5c0ee",
+          "b1dbb2bc552ff4260d8a8136cc1d08823b7669633a21f5d02ba12db750d316cc"
+        ],
+        "labelState": "holding_period_incomplete"
+      },
+      {
+        "day": "2026-12-03",
+        "status": "eligible_inputs",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "evidenceCutoff": "2026-12-03T00:52:00.828647+00:00",
+        "featureCount": 10,
+        "decisionArchiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+        "openingArchives": 2,
+        "usableOpens": {
+          "510300": 2,
+          "511010": 2
+        },
+        "openingReceiptSha256": [
+          "1aface878f668d44b1a84f3068550af6007ea7193c286c79517004fab5369fd2",
+          "4c0fed1d8dc77c6d9aaf7060c587a3e002da8633b2550826e3e52fea5b041485"
+        ],
+        "labelState": "holding_period_incomplete"
+      },
+      {
+        "day": "2026-12-04",
+        "status": "eligible_inputs",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "evidenceCutoff": "2026-12-04T00:52:00.836611+00:00",
+        "featureCount": 10,
+        "decisionArchiveSha256": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+        "openingArchives": 2,
+        "usableOpens": {
+          "510300": 2,
+          "511010": 2
+        },
+        "openingReceiptSha256": [
+          "65f23e867ed380dbbef559c8ad60839cc9733eb74c812bb3cc2edca3d66cc1b5",
+          "384739a200c358dba9a4ecb1534070631da0beb8481f2479c61a2697af2f7b1c"
+        ],
+        "labelState": "holding_period_incomplete"
+      }
+    ],
+    "forwardAccounts": {
+      "through": "2026-12-03",
+      "valuationSessions": 21,
+      "returnIntervals": 20,
+      "verifiedValuations": 378,
+      "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+      "publicationAvailableAt": "2026-12-03T17:10:13.540973+08:00",
+      "simulatedTrades": 24,
+      "fillsOutsideDailyRange": 8
+    }
+  },
+  "firstLabel": {
+    "status": "diagnostic_marks_only",
+    "verifiedPrefix": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+    ],
+    "checkedCases": 6
+  },
+  "closeout": {
+    "schemaVersion": 1,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "status": "observation_in_progress",
+    "evaluationArchiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da"
+  },
+  "frontend": {
+    "before": {
+      "exact": 5,
+      "total": 22
+    },
+    "crlfControl": {
+      "exactArtifacts": 22,
+      "allArtifacts": 22,
+      "mismatches": []
+    },
+    "crlfSources": [
+      "src/views/ForwardMilestones.vue",
+      "src/views/Research.vue"
+    ],
+    "verifiedLinuxArtifacts": [
+      {
+        "path": ".vite/manifest.json",
+        "sha256": "3aa369f9cf5c2823ab64bc58c863d360d080617a2b6c8607d597cd004ab6fd77",
+        "exact": false
+      },
+      {
+        "path": "assets/AttributionTable-TBe0JwWS.js",
+        "sha256": "f64376e4b2a9ba0e8cb3296632ae2b7f27e7453314db1a9164f12e18e05ede97",
+        "exact": false
+      },
+      {
+        "path": "assets/Catalog-B9C-T064.js",
+        "sha256": "d14266b1520712d0ce16cc5bfa3334dc394f23dcbf21111f066d407f190bce14",
+        "exact": false
+      },
+      {
+        "path": "assets/Catalog-DFATclK1.css",
+        "sha256": "d0f24920d8fcea9ce21a17c98152d3441220be4f96f22219d505c32730851fa3",
+        "exact": true
+      },
+      {
+        "path": "assets/Chart-Bn-i7QA9.js",
+        "sha256": "0abe840b09f18c2655fbfed2132be0ca4a9539420f8dcf3037f5a23621e3d7e1",
+        "exact": false
+      },
+      {
+        "path": "assets/Compare-Bh4w8iAR.js",
+        "sha256": "cfde13bcfbf661937249b2f2ba3226ed51270ef0815da98787f4a8b7e241b580",
+        "exact": false
+      },
+      {
+        "path": "assets/DataChanges-DQfsQjiU.js",
+        "sha256": "e20d87ca6ac4ef94cc6d89b36ee37b0462df25b5067139bb9e503ad9ce0e5ace",
+        "exact": false
+      },
+      {
+        "path": "assets/DayDetail-PdwWgsVu.js",
+        "sha256": "0e3d90a781af5deb067360d88656417b42fb9ef7130f62e05c4e68e7f8654faf",
+        "exact": false
+      },
+      {
+        "path": "assets/Market-DocTWpOy.js",
+        "sha256": "c9eee811f7c13ef00a317aa4d17a2cbfee32ec4fabbb07ae507d69ade590a39d",
+        "exact": false
+      },
+      {
+        "path": "assets/NewWindows-CSy5_CRf.js",
+        "sha256": "dac0bd79bac120edc7f176d6ed3fe4ce202d6487784edc39e46f048b38d816de",
+        "exact": false
+      },
+      {
+        "path": "assets/Overview-CBWKC33m.js",
+        "sha256": "6f4594d209d18032cac53f7a770aa12088bcc0611e214934dd8013511eef2e1f",
+        "exact": false
+      },
+      {
+        "path": "assets/Overview-D4qZVX66.css",
+        "sha256": "4b1797146e6c4fcf9f61c6293fcdceeae4628eb9d57dbf9f3ae10e2e2b6c87d0",
+        "exact": false
+      },
+      {
+        "path": "assets/PolicyResearch-CS-YXi60.js",
+        "sha256": "f6dc57f99cd0d61257a368f1128d312047b334fa15f05972b44cdac6dd6639ce",
+        "exact": false
+      },
+      {
+        "path": "assets/PolicyResearch-Cj-3BZ2F.css",
+        "sha256": "8784b23ad148e1ebd9aaf3ee2d4726ee28b80566aec1ee399ab41895a1b86246",
+        "exact": true
+      },
+      {
+        "path": "assets/Reports-BTzB044Z.js",
+        "sha256": "cb542195f10bbc40ccb1e59563f5b2f7ef8064e9a8e0d4034037f6ad052eca1f",
+        "exact": false
+      },
+      {
+        "path": "assets/Research-CBZRP1Y4.js",
+        "sha256": "a87b2937f7f811f54d95dc6d3075bc152e422016ba3afb962e26b981301fc330",
+        "exact": false
+      },
+      {
+        "path": "assets/StrategyGraph-CcuGbYhV.css",
+        "sha256": "09124ad1eab39acda71b12f0ea9ab3da5dcee91cc15ce8597596b664a4e1d0ef",
+        "exact": true
+      },
+      {
+        "path": "assets/StrategyGraph-CwKAnhke.js",
+        "sha256": "85f4904cfd2aad8238a268fdf166115ce0ebedead5870b740103d446ef8d11b8",
+        "exact": false
+      },
+      {
+        "path": "assets/_plugin-vue_export-helper-BDNMzG2s.js",
+        "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7",
+        "exact": true
+      },
+      {
+        "path": "assets/index-BLazBdaJ.js",
+        "sha256": "742791a3fca442f853279b716800135ed500f3eba9a89dbd1e91b8c348980975",
+        "exact": false
+      },
+      {
+        "path": "assets/index-C2tJo7GT.css",
+        "sha256": "aa422a9c0d1daffa59dd4b4e117a0acae654842313cabc6c20d176d4fffaeb08",
+        "exact": true
+      },
+      {
+        "path": "index.html",
+        "sha256": "348db9f7fbaa153be0931379c8759673eff48eb3f1b8654d9fa829c4edde0e87",
+        "exact": false
+      }
+    ],
+    "linuxNode": "22.23.2",
+    "linuxNpm": "10.9.8",
+    "linuxInstall": "npm ci --offline",
+    "linuxTests": 6,
+    "windowsNode": "22.22.0",
+    "windowsTests": 6,
+    "windowsMatchedLinuxArtifacts": 22,
+    "finalAssetRegistryTests": 3,
+    "modifiedAssetRejected": true,
+    "liveDeployment": {
+      "fileCount": 18,
+      "assetCount": 15,
+      "dashboard": "active",
+      "timerStatus": {
+        "etf-research-daily.timer": [
+          "active",
+          "enabled"
+        ],
+        "etf-research-health.timer": [
+          "active",
+          "enabled"
+        ],
+        "etf-research-archive.timer": [
+          "active",
+          "enabled"
+        ],
+        "etf-research-observation.timer": [
+          "active",
+          "enabled"
+        ],
+        "etf-research-label.timer": [
+          "active",
+          "enabled"
+        ],
+        "etf-research-evaluation.timer": [
+          "active",
+          "enabled"
+        ],
+        "etf-research-observation-export.timer": [
+          "active",
+          "enabled"
+        ]
+      },
+      "activeAccountPointerUnchanged": true,
+      "activeAccountThrough": "2026-12-03",
+      "asOf": "2026-12-04T15:36:43.777896+08:00",
+      "baselineComparison": {
+        "status": "verified",
+        "asOf": "2026-12-04T08:55:00+08:00",
+        "pairedDecisions": 5,
+        "variants": {
+          "baseline": {
+            "evening": 5,
+            "actual": 5
+          },
+          "policy": {
+            "evening": 0,
+            "actual": 0
+          },
+          "etf": {
+            "evening": 0,
+            "actual": 5
+          },
+          "margin": {
+            "evening": 0,
+            "actual": 5
+          },
+          "combined": {
+            "evening": 0,
+            "actual": 0
+          }
+        },
+        "proofSha256": "2d9ef93e453fef7c1be66ee11900d128cdc37f707032f953963b3f98591a0671",
+        "reportUrl": "https://github.com/weiaijie/blog/blob/5bd151a8b90f0335252b4aea20d6e0f245ee65d5/docs/quantitative-investment/etf-research/reports/2026-12-04-source-decision-timing/README.md"
+      }
+    },
+    "browser": [
+      {
+        "width": 1440,
+        "readiness": "逐日行情 · 已核验 4 / 5 个持有日",
+        "versionCheck": "以 2026-12-03 的已核验版本复核， 5 个已取证日期的行情和分红一致。",
+        "fifthDay": "2026-12-04\t未到收盘核验时点\t—"
+      },
+      {
+        "width": 390,
+        "readiness": "逐日行情 · 已核验 4 / 5 个持有日",
+        "versionCheck": "以 2026-12-03 的已核验版本复核， 5 个已取证日期的行情和分红一致。",
+        "fifthDay": "2026-12-04\t未到收盘核验时点\t—"
+      }
+    ]
+  }
+}

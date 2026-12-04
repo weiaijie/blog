@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+前端构建可逐字节核对跨主机产物。已用 GitHub 原字节复验首五次盘前决定、开盘取证和原 18 户账本。[复验与来源](reports/2026-12-04-cross-host-release-replay/README.md)
+
 样本外五日窗口已接入公开日历边界审计。可逐日说明跨区间排除及跨年待核定；2027 年可配对上限继续等待双源正式准入。[窗口审计](reports/2026-12-04-calendar-window-boundaries/README.md)
 
 公告离线复核已能分别识别目录变化和同 URL 正文修订。15:11 的上交所目录与前版字节一致，补齐两份最新全文并验证同份跨代码披露。[收盘后公告复核](reports/2026-12-04-after-close-notice-audit/README.md)
