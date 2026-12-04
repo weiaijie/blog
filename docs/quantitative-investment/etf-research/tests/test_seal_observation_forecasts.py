@@ -181,6 +181,14 @@ class SealObservationForecastsTests(unittest.TestCase):
                 self.assertEqual(proof['models'][0]['admittedDays'],42)
                 self.assertEqual(proof['models'][0]['trainingDays']['etf'],42)
                 self.assertEqual(proof['forecasts'][0]['citedVariants'],{'etf':[],'margin':[]})
+                economy_only = dict(asOf=at.isoformat(),comparisons={'etf':{
+                    'coverage':[citation],
+                    'economics':dict(windows=[dict(entryDay=str(DAY))],averages={}),
+                    'score':dict(status='insufficient_samples'),
+                }})
+                replayed = reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',economy_only)
+                self.assertEqual(replayed['forecasts'][0]['predictions']['etf']['baseline'],
+                                 saved['comparisons']['etf']['baseline'])
                 for variant in ('policy','combined'):
                     with self.subTest(variant=variant):
                         wrong_group = dict(report,comparisons={variant:{'coverage':[citation]}})

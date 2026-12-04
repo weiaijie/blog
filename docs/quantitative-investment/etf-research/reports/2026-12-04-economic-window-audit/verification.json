@@ -1,0 +1,466 @@
+{
+  "verifiedAt": "2026-12-04T03:00:18.790821+00:00",
+  "synthetic": {
+    "availableDays": 42,
+    "registeredScoreStatus": "insufficient_samples",
+    "audit": {
+      "reconciledComparisons": {
+        "policy": {
+          "selectedWindows": 35,
+          "matchedWindows": 9,
+          "missingWindows": 26,
+          "checkedOutcomes": 108
+        },
+        "etf": {
+          "selectedWindows": 35,
+          "matchedWindows": 9,
+          "missingWindows": 26,
+          "checkedOutcomes": 108
+        },
+        "margin": {
+          "selectedWindows": 35,
+          "matchedWindows": 9,
+          "missingWindows": 26,
+          "checkedOutcomes": 108
+        },
+        "combined": {
+          "selectedWindows": 35,
+          "matchedWindows": 9,
+          "missingWindows": 26,
+          "checkedOutcomes": 108
+        }
+      }
+    },
+    "gaps": {
+      "2026-01-16": "label_evidence_missing",
+      "2026-01-23": "label_evidence_missing",
+      "2026-01-30": "label_evidence_missing",
+      "2026-02-13": "label_evidence_missing",
+      "2026-03-02": "label_evidence_missing",
+      "2026-03-09": "label_evidence_missing",
+      "2026-03-23": "label_evidence_missing",
+      "2026-03-30": "label_evidence_missing",
+      "2026-04-09": "label_evidence_missing",
+      "2026-04-16": "label_evidence_missing",
+      "2026-04-23": "label_evidence_missing",
+      "2026-05-12": "label_evidence_missing",
+      "2026-05-19": "label_evidence_missing",
+      "2026-05-26": "label_evidence_missing",
+      "2026-06-09": "label_evidence_missing",
+      "2026-06-16": "label_evidence_missing",
+      "2026-06-24": "label_evidence_missing",
+      "2026-07-09": "label_evidence_missing",
+      "2026-07-16": "label_evidence_missing",
+      "2026-07-30": "label_evidence_missing",
+      "2026-08-06": "label_evidence_missing",
+      "2026-08-13": "label_evidence_missing",
+      "2026-08-27": "label_evidence_missing",
+      "2026-09-03": "label_evidence_missing",
+      "2026-09-10": "label_evidence_missing",
+      "2026-09-24": "label_evidence_missing"
+    },
+    "firstWindow": {
+      "entryDay": "2026-01-09",
+      "lastSession": "2026-01-15",
+      "choices": {
+        "fixed_50_50": "stock_bond_50_50",
+        "bond_only": "bond_100",
+        "baseline": "bond_100",
+        "expanded": "bond_100"
+      },
+      "labelArchiveSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "outcomes": {
+        "fixed_50_50": {
+          "low": {
+            "terminalReturn": "0.01",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "70.47",
+            "availableCash": "70.47",
+            "dividendReceivable": "0",
+            "unfilledOrders": 0,
+            "orders": {
+              "510300": {
+                "requested": 200,
+                "filled": 200,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "terminalReturn": "0.01",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "70.47",
+            "availableCash": "70.47",
+            "dividendReceivable": "0",
+            "unfilledOrders": 0,
+            "orders": {
+              "510300": {
+                "requested": 200,
+                "filled": 200,
+                "reason": "filled"
+              }
+            }
+          },
+          "high": {
+            "terminalReturn": "0.01",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "70.47",
+            "availableCash": "70.47",
+            "dividendReceivable": "0",
+            "unfilledOrders": 0,
+            "orders": {
+              "510300": {
+                "requested": 200,
+                "filled": 200,
+                "reason": "filled"
+              }
+            }
+          }
+        },
+        "bond_only": {
+          "low": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": "480.00",
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          },
+          "base": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": "480.00",
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          },
+          "high": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": null,
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          }
+        },
+        "baseline": {
+          "low": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": "480.00",
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          },
+          "base": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": "480.00",
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          },
+          "high": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": null,
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          }
+        },
+        "expanded": {
+          "low": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": "480.00",
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          },
+          "base": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": "480.00",
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          },
+          "high": {
+            "terminalReturn": "0",
+            "maxDrawdown": "0",
+            "commission": "5.01",
+            "slippage": "3.12",
+            "endingCash": "480.00",
+            "availableCash": null,
+            "dividendReceivable": "0",
+            "unfilledOrders": 1,
+            "orders": {
+              "511010": {
+                "requested": 200,
+                "filled": 100,
+                "reason": "cash_limited"
+              }
+            }
+          }
+        }
+      }
+    },
+    "combinedAverages": {
+      "fixed_50_50": {
+        "low": {
+          "terminalReturn": "0.01",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "70.47",
+          "endingCashKnownWindows": 9,
+          "availableCash": "70.47",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 0
+        },
+        "base": {
+          "terminalReturn": "0.01",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "70.47",
+          "endingCashKnownWindows": 9,
+          "availableCash": "70.47",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 0
+        },
+        "high": {
+          "terminalReturn": "0.01",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "70.47",
+          "endingCashKnownWindows": 9,
+          "availableCash": "70.47",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 0
+        }
+      },
+      "bond_only": {
+        "low": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "480.00",
+          "endingCashKnownWindows": 9,
+          "availableCash": "480.00",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 9
+        },
+        "base": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "480.00",
+          "endingCashKnownWindows": 9,
+          "availableCash": "480.00",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 9
+        },
+        "high": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "480.00",
+          "endingCashKnownWindows": 9,
+          "availableCash": null,
+          "availableCashKnownWindows": 0,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 9
+        }
+      },
+      "baseline": {
+        "low": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "480.00",
+          "endingCashKnownWindows": 9,
+          "availableCash": "480.00",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 9
+        },
+        "base": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "480.00",
+          "endingCashKnownWindows": 9,
+          "availableCash": "480.00",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 9
+        },
+        "high": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "480.00",
+          "endingCashKnownWindows": 9,
+          "availableCash": null,
+          "availableCashKnownWindows": 0,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 9
+        }
+      },
+      "expanded": {
+        "low": {
+          "terminalReturn": "0.006666666666666666666666666667",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "206.98",
+          "endingCashKnownWindows": 9,
+          "availableCash": "206.98",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 3
+        },
+        "base": {
+          "terminalReturn": "0.006666666666666666666666666667",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "206.98",
+          "endingCashKnownWindows": 9,
+          "availableCash": "206.98",
+          "availableCashKnownWindows": 9,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 3
+        },
+        "high": {
+          "terminalReturn": "0.006666666666666666666666666667",
+          "maxDrawdown": "0",
+          "commission": "5.01",
+          "slippage": "3.12",
+          "endingCash": "206.98",
+          "endingCashKnownWindows": 9,
+          "availableCash": "70.47",
+          "availableCashKnownWindows": 6,
+          "dividendReceivable": "0",
+          "dividendReceivableKnownWindows": 9,
+          "windowsWithUnfilledOrders": 3
+        }
+      }
+    }
+  },
+  "actual": {
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publicBatches": 7,
+    "assessmentStatus": "observation_in_progress",
+    "evaluationArchiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da",
+    "pairedDays": {
+      "policy": 0,
+      "etf": 0,
+      "margin": 0,
+      "combined": 0
+    }
+  }
+}

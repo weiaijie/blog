@@ -161,6 +161,9 @@ def render(result):
     costs = main['economics']
     lines.extend(['','## 非重叠窗口经济对照','',
                   f"按预登记日历选了 {costs['selectedWindows']} 个窗口，其中 {costs['matchedWindows']} 个可同日核对。"])
+    economic_audit = result.get('economicAudit', {}).get('reconciledComparisons', {}).get('combined')
+    if economic_audit:
+        lines.append(f"按原始标签和预测逐项核对了 {economic_audit['checkedOutcomes']} 项配置与费用结果。")
     if costs.get('averages'):
         lines.extend(['','| 配置 | 费用情景 | 平均五日净收益 | 平均最大回撤 | 平均佣金 | 平均滑点 | 平均期末可用现金 | 有未成交窗口 |',
                       '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'])

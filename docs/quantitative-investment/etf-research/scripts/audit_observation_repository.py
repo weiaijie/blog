@@ -287,8 +287,13 @@ def reproduce_evaluation_labels(project, root, store, report, *, include_outcome
     from observation_labels import EVIDENCE_ERRORS
 
     references = {}
+    economic_days = set()
     for group in report['comparisons'].values():
-        citations = [*group['coverage'], *group['economics'].get('windows', ())]
+        economics = group['economics']
+        windows = economics.get('windows', ())
+        if 'averages' in economics:
+            economic_days.update(row['entryDay'] for row in windows)
+        citations = [*group['coverage'], *windows]
         for row in citations:
             archive = row.get('labelArchiveSha256')
             if archive is None:
@@ -315,6 +320,8 @@ def reproduce_evaluation_labels(project, root, store, report, *, include_outcome
         if include_outcomes and expected_status == 'evidence_complete':
             outcome = replay['labels']['stock_bond_50_50']['base']
             summary['outcome'] = [outcome['terminalReturn'], outcome['maxDrawdown']]
+        if str(day) in economic_days and expected_status == 'evidence_complete':
+            summary['economicOutcomes'] = replay['labels']
         verified.append(summary)
     return dict(reproduced=len(verified), complete=sum(row['status']=='evidence_complete' for row in verified),
                 missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
@@ -347,7 +354,11 @@ def reproduce_evaluation_forecasts(project, root, store, report, *, include_pred
     from seal_observation_forecasts import LOG, reproduce_forecast
 
     references, variants_by_day = {}, {}
+    economic_days = set()
     for variant, group in report['comparisons'].items():
+        economics = group.get('economics', {})
+        if 'averages' in economics:
+            economic_days.update((row['entryDay'],variant) for row in economics['windows'])
         for row in group['coverage']:
             if 'forecastArchiveSha256' not in row:
                 continue
@@ -396,10 +407,11 @@ def reproduce_evaluation_forecasts(project, root, store, report, *, include_pred
                     project, root, store, model, instant(packet['computedAt']))
             summary = dict(entryDay=str(day), archiveSha256=archive, sealedAt=sealed_at,
                            modelArchiveSha256=model_archive, citedVariants=variants)
-            if include_predictions:
+            if include_predictions or economic_days:
                 summary['predictions'] = {
                     variant: {name: packet['comparisons'][variant][name] for name in ('baseline','expanded')}
-                    for variant in variants if 'baselineMae' in report['comparisons'][variant]['score']
+                    for variant in variants if (str(day),variant) in economic_days
+                    or (include_predictions and 'baselineMae' in report['comparisons'][variant]['score'])
                 }
             predictions.append(summary)
         except EVIDENCE_ERRORS as error:
@@ -500,6 +512,7 @@ def reproduce_evaluation(project, root, store, receipt, report):
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
     include_errors = any('baselineMae' in group['score'] for group in report['comparisons'].values())
+    include_economics = any('averages' in group['economics'] for group in report['comparisons'].values())
     labels = reproduce_evaluation_labels(project, root, store, report, include_outcomes=include_errors)
     forecasts = reproduce_evaluation_forecasts(project, root, store, report, include_predictions=include_errors)
     result = dict(protocolSha256=source_hashes[PROTOCOL],
@@ -507,14 +520,20 @@ def reproduce_evaluation(project, root, store, receipt, report):
                                              changedOrMissingFiles=len(sources)-len(matching)),
                   labelAudit=labels, forecastAudit=forecasts,
                   policyExclusionAudit=reproduce_policy_exclusions(project, root, store, report))
-    if include_errors:
-        from observation_fold_errors import audit_block_intervals, audit_fold_errors
+    if include_errors or include_economics:
         from observation_out_of_sample import calendar_plan
 
-        result['foldErrorAudit'] = audit_fold_errors(report, labels, forecasts)
         schedule = calendar_plan(root, date.fromisoformat(report['studyOrigin']['date']), instant(report['asOf']))
+    if include_errors:
+        from observation_fold_errors import audit_block_intervals, audit_fold_errors
+
+        result['foldErrorAudit'] = audit_fold_errors(report, labels, forecasts)
         calendars = {str(fold): tuple(map(str, phase['calendar'])) for fold,phase in schedule.items()}
         result['blockIntervalAudit'] = audit_block_intervals(report, labels, forecasts, calendars)
+    if include_economics:
+        from observation_economic_audit import audit_economic_windows
+
+        result['economicAudit'] = audit_economic_windows(report, labels, forecasts, schedule)
     return result
 
 

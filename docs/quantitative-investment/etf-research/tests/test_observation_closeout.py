@@ -11,6 +11,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
 from audit_observation_repository import EXPERIMENT, PROTOCOL, reproduce_evaluation
+from observation_economic_audit import audit_economic_windows
 from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
 from observation_out_of_sample import calendar_plan, evaluate
 from test_observation_out_of_sample import FINAL, observations
@@ -95,6 +96,46 @@ class StudyCloseoutTests(unittest.TestCase):
         self.assertIn('| 固定 50/50 | 低费 | 1.00% | 2.00% | 5.00 元 | 2.00 元 | 300.00 元（3 期） | 1 |',report)
         self.assertIn('| 固定 50/50 | 基准费 | 1.00% | 2.00% | 10.00 元 | 2.00 元 | 100.00 元（2 期） | 1 |',report)
         self.assertIn('| 固定 50/50 | 高费 | 1.00% | 2.00% | 20.00 元 | 2.00 元 | 待核验 | 1 |',report)
+
+    def test_economic_windows_reconcile_even_without_a_supported_statistical_comparison(self):
+        fixture = observations(FINAL)
+        labels,forecasts = [],[]
+        for index,(day,state) in enumerate(fixture.items()):
+            pair = state['forecast']['latest']['comparisons']['combined']
+            pair['expanded'][0] = -0.01 if index%3==0 else 0.01
+            if index%4:
+                state['label'] = dict(status='evidence_missing',latest=None,readyAt=None)
+            else:
+                latest = state['label']['latest']
+                latest['results']['bond_100']['high'].pop('availableCash')
+                labels.append(dict(entryDay=str(day),archiveSha256=latest['archiveSha256'],
+                                   economicOutcomes=latest['results']))
+            latest = state['forecast']['latest']
+            forecasts.append(dict(entryDay=str(day),archiveSha256=latest['archiveSha256'],
+                                  predictions=latest['comparisons']))
+        with (patch('observation_out_of_sample.first_archive',return_value=ORIGIN),
+              patch('observation_out_of_sample.observed_days',return_value=fixture)):
+            report = evaluate(ROOT,ROOT,FINAL)
+        calendar=calendar_plan(ROOT,date.fromisoformat(ORIGIN['date']),FINAL)
+        label_audit,forecast_audit = dict(windows=labels),dict(forecasts=forecasts)
+        proof=audit_economic_windows(report,label_audit,forecast_audit,calendar)
+        totals=proof['reconciledComparisons']['combined']
+        group=report['comparisons']['combined']
+        self.assertEqual(group['score']['status'],'insufficient_samples')
+        self.assertNotIn('baselineMae',group['score'])
+        self.assertGreater(totals['missingWindows'],0)
+        self.assertGreater(totals['matchedWindows'],0)
+        self.assertEqual(totals['checkedOutcomes'],totals['matchedWindows']*12)
+        first=group['economics']['windows'][0]
+        self.assertEqual(first['choices']['baseline'],'bond_100')
+        self.assertIsNone(group['economics']['averages']['bond_only']['high']['availableCash'])
+        first['outcomes']['bond_only']['high']['commission'] = '991'
+        with self.assertRaisesRegex(ValueError,'Economic costs, marks or cash differ'):
+            audit_economic_windows(report,label_audit,forecast_audit,calendar)
+        first['outcomes']['bond_only']['high']['commission'] = '5.01'
+        group['economics']['averages']['bond_only']['high']['availableCashKnownWindows'] = 1
+        with self.assertRaisesRegex(ValueError,'Economic summary does not reconcile'):
+            audit_economic_windows(report,label_audit,forecast_audit,calendar)
 
     def test_label_replay_is_required_once_per_cited_date_before_closeout(self):
         sample = self.sample()
