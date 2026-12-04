@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "capacity": {
+    "schemaVersion": 1,
+    "startedAt": "2026-12-04T19:11:59.298200+08:00",
+    "finishedAt": "2026-12-04T19:12:17.565273+08:00",
+    "volumeBefore": {
+      "primary": {
+        "blockBytes": 4096,
+        "availableBytes": 8823480320,
+        "availableInodes": 8083103,
+        "device": 2097
+      },
+      "second": {
+        "blockBytes": 4096,
+        "availableBytes": 27267559424,
+        "availableInodes": 6022553,
+        "device": 2050
+      },
+      "systemTemp": {
+        "blockBytes": 4096,
+        "availableBytes": 8222449664,
+        "availableInodes": 759837,
+        "device": 42
+      }
+    },
+    "volumeAfter": {
+      "primary": {
+        "blockBytes": 4096,
+        "availableBytes": 8823480320,
+        "availableInodes": 8083103,
+        "device": 2097
+      },
+      "second": {
+        "blockBytes": 4096,
+        "availableBytes": 27267559424,
+        "availableInodes": 6022553,
+        "device": 2050
+      },
+      "systemTemp": {
+        "blockBytes": 4096,
+        "availableBytes": 8222449664,
+        "availableInodes": 759837,
+        "device": 42
+      }
+    },
+    "formalAllocatedBytes": {
+      "accountRuntime": 1252876288,
+      "independentRuntime": 92057600,
+      "independentArchive": 18972672,
+      "independentExports": 38776832,
+      "projectArchive": 916557824
+    },
+    "totalFormalAllocatedBytes": 2319241216,
+    "isolatedDirectories": 122,
+    "isolatedAllocatedBytesExcludingFormalHardlinks": 10593906688,
+    "topFourIsolatedAllocatedBytes": [
+      3887251456,
+      1541132288,
+      955326464,
+      201629696
+    ],
+    "isolatedByDirectoryBirth": {
+      "2026-12-04": {
+        "directories": 60,
+        "allocatedBytes": 6030110720
+      },
+      "2026-11-28": {
+        "directories": 45,
+        "allocatedBytes": 676323328
+      },
+      "2026-11-27": {
+        "directories": 16,
+        "allocatedBytes": 221184
+      },
+      "2026-11-30": {
+        "directories": 1,
+        "allocatedBytes": 3887251456
+      }
+    }
+  },
+  "secondaryFilesystemTrial": {
+    "restoreObservedAt": "2026-12-04T19:12:30+08:00",
+    "verifiedAt": "2026-12-04T19:12:48+08:00",
+    "deviceComparedToPrimary": "different",
+    "allocationUnitBytes": 4096,
+    "availableAfterBytes": 27267543040,
+    "availableAfterInodes": 6022551,
+    "retainedVerificationFiles": 1,
+    "status": "verified",
+    "candidateFiles": 264,
+    "accountThrough": "2026-12-04",
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "restored": {
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 12,
+        "decisions": 4,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 25,
+        "origin": 1,
+        "opening": 8,
+        "policy_review": 2
+      },
+      "archives": 57,
+      "files": 745,
+      "restoredArchiveFiles": 1775,
+      "activates_services": false
+    },
+    "comparison": "preseal_evidence_after_cutoff"
+  }
+}
