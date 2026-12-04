@@ -1,0 +1,76 @@
+{
+  "missingReadback": {
+    "error": "The source catalog has no matching GitHub read-back proof",
+    "keptCatalog": true,
+    "keptAccount": true
+  },
+  "corruptExistingBatch": {
+    "error": "Exported batch 20261130T142000650615Z-d18208b9 failed verification: Bundle hash mismatch: index.json",
+    "keptCatalog": true,
+    "keptAccount": true
+  },
+  "recoveredInstallation": {
+    "schemaVersion": 1,
+    "status": "synchronized",
+    "previousCatalogSha256": "e42da391ed8f1b7df5f0e9a1e0bae336ba89392f3dbaf05f164d3559b56f63bd",
+    "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "installedBatchIds": [],
+    "verifiedExistingBatchIds": [
+      "20261130T142000650615Z-d18208b9",
+      "20261201T142000660542Z-d13ebcb6",
+      "20261202T142000650816Z-583f5a79",
+      "20261203T142000673760Z-61741d07"
+    ],
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "commit": "8324c53dc14267e72bd951da45f7415a6c03a3bb",
+    "verifiedAt": "2026-12-04T05:41:17.120360+00:00",
+    "batchCount": 7
+  },
+  "idempotentRetry": {
+    "schemaVersion": 1,
+    "status": "up_to_date",
+    "previousCatalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "installedBatchIds": [],
+    "verifiedExistingBatchIds": [],
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "commit": "8324c53dc14267e72bd951da45f7415a6c03a3bb",
+    "verifiedAt": "2026-12-04T05:41:17.120360+00:00",
+    "batchCount": 7
+  },
+  "cleanInstallation": {
+    "schemaVersion": 1,
+    "status": "synchronized",
+    "previousCatalogSha256": "e42da391ed8f1b7df5f0e9a1e0bae336ba89392f3dbaf05f164d3559b56f63bd",
+    "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "installedBatchIds": [
+      "20261130T142000650615Z-d18208b9",
+      "20261201T142000660542Z-d13ebcb6",
+      "20261202T142000650816Z-583f5a79",
+      "20261203T142000673760Z-61741d07"
+    ],
+    "verifiedExistingBatchIds": [],
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "commit": "8324c53dc14267e72bd951da45f7415a6c03a3bb",
+    "verifiedAt": "2026-12-04T05:41:17.120360+00:00",
+    "batchCount": 7
+  },
+  "nonPrefix": {
+    "error": "The source catalog does not extend the workbench catalog",
+    "keptCatalog": true
+  },
+  "productionCheck": {
+    "schemaVersion": 1,
+    "status": "up_to_date",
+    "previousCatalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "installedBatchIds": [],
+    "verifiedExistingBatchIds": [],
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "commit": "8324c53dc14267e72bd951da45f7415a6c03a3bb",
+    "verifiedAt": "2026-12-04T05:41:17.120360+00:00",
+    "batchCount": 7
+  },
+  "activeAccountPointerUnchanged": true,
+  "productionCatalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1"
+}

@@ -119,4 +119,12 @@ python scripts/run_scheduled.py --through 2026-11-24 \
 每次更新公开批次后，从 redesign-pc 读回确切提交。在能够连接 GitHub 的工作副本运行
 `python scripts/observation_public_readback.py --commit <完整提交SHA>`。命令逐字节比对公开目录、基础包和各批的索引与清单、各批回执，完成后记录实测读回时间。如果本机能访问 Ubuntu 封存目录，可加 `--live-spool <目录>` 同时跑完整批次核验。分开执行时，在 Ubuntu 用 `audit_observation_repository.py --live-spool` 复核封存链和恢复能力。
 
-把新批次文件、目录和与目录哈希对应的读回回执一并纳入工作台部署，先传批次和回执，最后更新目录。收尾在 `/api/v1/research/observation` 核对 `publicEvidence`，并在工作台核对时间。更新失败或读回证明尚未就绪时，公开截止显示待核验。保留旧批次、旧回执和失败记录。
+到账户发布候选、Git 提交和 GitHub 读回均已核对后，将完整发布副本及相应读回回执放到 Ubuntu 的隔离目录。现行夜间流程可用下列命令同步公开证据：
+
+```bash
+PYTHONPATH=src:scripts python scripts/sync_observation_public_catalog.py \
+  --project "$ETF_VERIFIED_PUBLIC_COPY" --runtime "$ETF_WORKBENCH_PROJECT" \
+  --spool "$ETF_EXPORT_SPOOL"
+```
+
+命令核对当前目录前缀、读回回执、完整批次和 Ubuntu 封存链。批次和回执落盘后才原子替换目录。中断后，复验前一次已复制的批次，再继续补齐。发生冲突时保留原目录和现有文件。公开目录同步由发布工作流调用，工作台即时读取。收尾在 `/api/v1/research/observation` 核对 `publicEvidence`，并在工作台核对时间。[真实批次及失败演练](../reports/2026-12-04-public-catalog-sync/README.md)

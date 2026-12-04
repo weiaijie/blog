@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台公开目录可用独立命令在 GitHub 读回后增量同步。四批真实归档已通过隔离补齐、缺证阻断、损坏阻断和中断后接续验收。[同步与恢复验收](reports/2026-12-04-public-catalog-sync/README.md)
+
 上线工作台和 Agent 已显示同一个 GitHub 公开证据截止。Ubuntu 的公开目录已补齐到 12 月 3 日 22:20，12 月 4 日早间补采显示实际归档时间。[读回证明与上线验收](reports/2026-12-04-public-evidence-workbench/README.md)
 
 证监会首页下午新增两条厦门辖区链接，全文和公示附件已核验，预登记 11 份正文均与既有审核一致。[首页及地方资料复核](reports/2026-12-04-policy-afternoon-recheck/README.md)
