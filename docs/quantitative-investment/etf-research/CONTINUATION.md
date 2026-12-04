@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 月 4 日 16:10 至 16:14 的三次正式收盘采集均因搜狐两只 ETF 缺当日行情被阻断。已逐版保存失败，18 户仍截至 12 月 3 日，五日窗口 4/5。继续核对 16:40、17:10 的正式回执。[首轮原件与复算](reports/2026-12-04-first-close-attempts/README.md)
+
 18 户的成交边界敏感性已逐日拆到两只 ETF。股债各半基准费账户相差 −28.51 元，全部来自 511010 的持仓、建仓时机与佣金差。Agent 可用原复算脚本加 `--attribution` 读取。[逐日对账](reports/2026-12-04-forward-range-attribution/README.md)
 
 已从 GitHub 干净副本复算 5 次盘前决定、10 份开盘回执和 18 户 378 条估值。查实 Windows 两份 Vue 源文件的换行会改变构建字节，统一 LF 后两端 22 个产物一致。[干净副本与上线验收](reports/2026-12-04-cross-host-release-replay/README.md)

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+12 月 4 日首轮三次收盘采集和启动频率限制已完成原件核对。18 户与五日窗口继续等待第三源合格，已封存失败可按原时点复算。[首轮收盘验收](reports/2026-12-04-first-close-attempts/README.md)
+
 前瞻成交范围敏感性新增 18 户逐日分解，378 条差额对上两个场景的权益。保留原越界模拟成交和固定研究口径。[逐日盈亏归因](reports/2026-12-04-forward-range-attribution/README.md)
 
 前端构建可逐字节核对跨主机产物。已用 GitHub 原字节复验首五次盘前决定、开盘取证和原 18 户账本。[复验与来源](reports/2026-12-04-cross-host-release-replay/README.md)
