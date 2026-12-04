@@ -10,6 +10,8 @@ sys.path.insert(0,str(ROOT/'scripts'))
 
 from etf_research.observation_slots import CALENDAR, TIMER
 from observation_continuity import audit, session_row
+from observation_source_timing import source_timing
+from observation_status import view_attempt
 from pack_observation_evidence import restore_ledger
 
 FULL=('policy','510300','511010','market','margin')
@@ -48,6 +50,28 @@ def receipt(ready, fields, *, manual=False, slot=False):
 
 
 class ObservationContinuityTests(unittest.TestCase):
+    def test_source_timing_uses_verified_clock_and_actual_decision_cutoff(self):
+        unconfirmed = receipt('2026-11-27T19:40:04',FULL)
+        evening_poll = receipt('2026-11-27T19:40:11',('policy','market'),slot=True)
+        saturday = receipt('2026-11-28T08:25:05',('510300',),slot=True)
+        monday = receipt('2026-11-30T08:25:05',('511010',),slot=True)
+        attempts = [view_attempt(*pair) for pair in (unconfirmed,evening_poll,saturday,monday)]
+        evening = when('2026-11-27T22:20:00')
+        comparison = source_timing(attempts,evening,when('2026-11-30T08:24:00'),when('2026-11-30T08:55:00'))
+        self.assertEqual(comparison['policy']['timing'],'same_evening')
+        self.assertEqual(comparison['510300']['timing'],'later_before_decision')
+        self.assertEqual(comparison['511010']['timing'],'after_decision')
+        self.assertEqual(comparison['margin']['timing'],'unverified')
+        self.assertEqual(comparison['510300']['firstVerifiedAt'],'2026-11-28T08:25:05+08:00')
+
+    def test_source_timing_preserves_missing_decision_and_future_archive(self):
+        morning = view_attempt(*receipt('2026-11-28T08:25:05',FULL,slot=True))
+        evening = when('2026-11-27T22:20:00')
+        before_poll = source_timing([morning],evening,None,when('2026-11-28T08:24:00'))
+        self.assertEqual(before_poll['margin']['timing'],'unverified')
+        after_poll = source_timing([morning],evening,None,when('2026-11-28T08:26:00'))
+        self.assertEqual(after_poll['margin']['timing'],'decision_not_verified')
+
     def test_real_launch_separates_archive_from_timer_clock(self):
         with tempfile.TemporaryDirectory() as temporary:
             ledger=Path(temporary)/'ledger'
