@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "status": "verified",
+  "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+  "invocationId": "bcb54bbc7ee843f5981311573447a1a1",
+  "configuredSchedule": "2026-12-04T17:45:00+08:00",
+  "managerClock": {
+    "timer": "etf-research-archive.timer",
+    "service": "etf-research-archive.service",
+    "invocation_id": "bcb54bbc7ee843f5981311573447a1a1",
+    "last_trigger_usec": 1796377500573692,
+    "start_limit_interval_usec": 1200000000
+  },
+  "managerActivatedAt": "2026-12-04T17:45:00.573692+08:00",
+  "archiveCreatedAt": "2026-12-04T17:45:43.979178+08:00",
+  "journalReceiptAt": "2026-12-04T17:46:11.477403+08:00",
+  "journalReceipt": {
+    "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+    "files": 22794,
+    "new_objects": 186,
+    "new_bytes": 8203163,
+    "mirror": {
+      "schema_version": 1,
+      "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+      "source_manifest_sha256": "3efb111748606cf942db0ce02b6aa17d79bae4332262d00e0337b226008a1388",
+      "started_at_utc": "2026-12-04T09:45:44.183073+00:00",
+      "status": "verified",
+      "result": {
+        "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+        "verified_files": 22794,
+        "copied_objects": 186,
+        "copied_bytes": 8203163,
+        "reused_objects": 12000,
+        "manifest_written": true,
+        "activates_services": false
+      },
+      "finished_at_utc": "2026-12-04T09:46:11.469129+00:00",
+      "receipt_sha256": "5467d5b15d6a12999d669d7bdf1e060b1b805a943e17fdd0e2411bb681bc38d8"
+    }
+  },
+  "compressedManifestSha256": "3efb111748606cf942db0ce02b6aa17d79bae4332262d00e0337b226008a1388",
+  "separateFilesystems": true,
+  "previousSnapshotDelta": {
+    "baseline": "efc0fc06805c237071cd0ea3ff9c087a75147631349431e2f15143f3f56562f1",
+    "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+    "baseline_at": "2026-12-04T06:14:17.356699+00:00",
+    "archived_at": "2026-12-04T09:45:43.979178+00:00",
+    "baseline_files": 22232,
+    "snapshot_files": 22794,
+    "added_paths": 578,
+    "changed_existing_paths": 10,
+    "removed_paths": 16,
+    "changed_path_logical_bytes": 21116718,
+    "newly_referenced_objects": 186,
+    "newly_referenced_object_bytes": 8203163,
+    "newly_referenced_object_allocated_bytes": 8724480,
+    "no_longer_referenced_objects": 21,
+    "no_longer_referenced_object_bytes": 2508653,
+    "snapshot_manifest_bytes": 867124,
+    "snapshot_manifest_allocated_bytes": 868352,
+    "changed_paths_by_scope": {
+      "config": {
+        "paths": 2,
+        "logical_bytes": 1394630
+      },
+      "data/snapshots": {
+        "paths": 224,
+        "logical_bytes": 12208504
+      },
+      "reports/2026-12-04-source-decision-timing": {
+        "paths": 1,
+        "logical_bytes": 16509
+      },
+      "reports/daily": {
+        "paths": 243,
+        "logical_bytes": 4051701
+      },
+      "reports/health": {
+        "paths": 28,
+        "logical_bytes": 83242
+      },
+      "reports/operations": {
+        "paths": 35,
+        "logical_bytes": 36238
+      },
+      "scripts": {
+        "paths": 5,
+        "logical_bytes": 62945
+      },
+      "site": {
+        "paths": 49,
+        "logical_bytes": 3253736
+      },
+      "src": {
+        "paths": 1,
+        "logical_bytes": 9213
+      }
+    }
+  },
+  "verifiedPublicEvidenceFiles": 504,
+  "publicPreparationSha256": {
+    "2026-12-04-first-close-attempts": "3f14d2274f2c7c3a1de9f269c48cb193cb251777775d2de6430d84aab122dec5",
+    "2026-12-04-second-close-attempts": "f3adf7d170fa53e867bf4b545bb9b9c16f96fd683ccf08b14ee2de2a4998d048",
+    "2026-12-04-forward-publication": "8642c5100a2c13c9743b5b8b66fc361d1cd9aaae6061aa9be88fb284de2dcc12"
+  },
+  "restorePreflight": {
+    "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+    "archived_at": "2026-12-04T09:45:43.979178+00:00",
+    "verified_files": 22794,
+    "logical_bytes": 1071707744,
+    "estimated_file_bytes": 1132871680,
+    "required_inodes": 28360,
+    "estimated_bytes_with_directory_blocks": 1155670016,
+    "fits_reported_bytes": true,
+    "fits_reported_inodes": true,
+    "available_bytes": 8903254016,
+    "available_inodes": 8083642,
+    "block_bytes": 4096,
+    "writes_performed": 0,
+    "activates_services": false
+  },
+  "restored": {
+    "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+    "verified_files": 22794,
+    "destination_was_new": true,
+    "activates_services": false
+  },
+  "recoveredProject": {
+    "snapshot": "e332cf4dc9e7468730281bfda855abb4918a6cbc35508620a8ce1528068a00ad",
+    "restoredFiles": 22794,
+    "sourceManifests": 418,
+    "sourceFiles": 6974,
+    "accountThrough": "2026-12-04",
+    "checkpointSha256": "9b84f53a917c3d8726e0cde83ab7b9026d41d3b0a0acd2f586b66d8112b11e28",
+    "operationPhase": "success"
+  },
+  "accountTransition": {
+    "status": "timer_published_new_sessions",
+    "bundle": "20261204T171001-25a961c9",
+    "target": "2026-12-04",
+    "old_through": "2026-12-03",
+    "sessions_appended": [
+      "2026-12-04"
+    ],
+    "accounts": 18,
+    "prior_checkpoint": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+    "checkpoint": "9b84f53a917c3d8726e0cde83ab7b9026d41d3b0a0acd2f586b66d8112b11e28",
+    "offline": false,
+    "prices": "20261204T171001-25a961c9-prices",
+    "official": "20261204T171001-25a961c9-official",
+    "prior_daily_rows": 378,
+    "new_daily_rows": 396,
+    "added_model_trades": 0,
+    "operation": "20261204T091000Z-d26dacb8",
+    "mode": "scheduled",
+    "systemd_trigger": {
+      "daily_timer": true,
+      "invocation_id": "1fd5612ce8dc45ee981ef65708dc225b",
+      "trigger_unix_usec": 1796337977715694,
+      "manager_clock": {
+        "timer": "etf-research-daily.timer",
+        "service": "etf-research-daily.service",
+        "invocation_id": "1fd5612ce8dc45ee981ef65708dc225b",
+        "last_trigger_usec": 1796375400573533,
+        "start_limit_interval_usec": 1200000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-12-04T09:10:00.657475+00:00"
+    }
+  },
+  "recoveredIndependentPublicEvidence": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 7,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "liveComparison": null,
+    "restored": {
+      "asOf": "2026-12-03T14:20:00.673760+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 12,
+        "decisions": 4,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 25,
+        "origin": 1,
+        "opening": 8,
+        "policy_review": 2
+      },
+      "archives": 57,
+      "files": 745,
+      "restoredArchiveFiles": 1775,
+      "activates_services": false
+    },
+    "openingReceiptsVerified": 2,
+    "decisionFeaturesReproduced": 10
+  },
+  "isolatedRestoreRemoved": true
+}
