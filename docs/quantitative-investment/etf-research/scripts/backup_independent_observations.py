@@ -62,6 +62,27 @@ def copy_exports(seed, seed_hash, spool, staging, trigger):
         return {key:copied[key] for key in keys}, linked
 
 
+def verify_night_receipts(live_pack, seed, spool):
+    """Require the restored ledger to include each previously sealed night receipt."""
+    live = {row['receipt']: row for row in read(live_pack/'index.json')['receipts']}
+    seen = set()
+    label_count = 0
+    batches = sorted((spool/'batches').glob('*/pack'))
+    for pack in (seed, *batches):
+        for row in read(pack/'index.json')['receipts']:
+            name = row['receipt']
+            if name in seen:
+                raise ValueError('Night export receipt repeated across batches: '+name)
+            if name not in live:
+                raise ValueError('Night export receipt missing from the live pack: '+name)
+            if live[name] != row:
+                raise ValueError('Night export receipt differs from the live pack: '+name)
+            seen.add(name)
+            label_count += row['kind'] == 'labels'
+    return dict(nightReceipts=len(seen), liveOnlyReceipts=len(live)-len(seen),
+                nightLabelReceipts=label_count)
+
+
 def backup(project, archive, spool, seed, seed_hash, target, observed, *, trigger=None):
     if observed.tzinfo is None or observed > datetime.now(timezone.utc):
         raise ValueError('Backup cutoff requires a current or past explicit time')
@@ -74,9 +95,10 @@ def backup(project, archive, spool, seed, seed_hash, target, observed, *, trigge
         if instant(exports['through']) > observed:
             raise ValueError('The copied export chain extends past the backup cutoff')
         current = export(project, archive, stage/'live-pack', observed)
+        coverage = verify_night_receipts(stage/'live-pack', stage/'seed', stage/'exports')
         receipt = dict(schemaVersion=1, cutoff=observed.isoformat(), seedManifestSha256=seed_hash,
                        livePackManifestSha256=sha(stage/'live-pack/manifest.json'), livePack=current,
-                       nightExports=exports)
+                       nightExports=exports, nightReceiptCoverage=coverage)
         if linked is not None:
             receipt['exportTrigger'] = linked
         create(stage/'recovery.json',receipt)
@@ -103,8 +125,12 @@ def recover(store, snapshot, destination):
     if trigger is not None and (exports['latest'] is None or exports['latest']['batchId'] != trigger['batchId']
                                or exports['latest']['trigger']['invocationId'] != trigger['invocationId']):
         raise ValueError('Restored export invocation differs from the backup receipt')
+    coverage = verify_night_receipts(pack, destination/'seed', destination/'exports')
+    if summary.get('nightReceiptCoverage', coverage) != coverage:
+        raise ValueError('Restored night receipt coverage differs from the backup receipt')
     restored = restore_ledger(pack, destination/'ledger')
-    result = dict(snapshot=snapshot, cutoff=summary['cutoff'], nightExports=summary['nightExports'], restored=restored)
+    result = dict(snapshot=snapshot, cutoff=summary['cutoff'], nightExports=summary['nightExports'],
+                  nightReceiptCoverage=coverage, restored=restored)
     if trigger is not None:
         result['exportTrigger'] = trigger
     return result

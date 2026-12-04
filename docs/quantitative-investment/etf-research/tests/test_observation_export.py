@@ -63,9 +63,32 @@ class ObservationExportTests(unittest.TestCase):
             self.assertGreater(saved['livePack']['receipts']['observation'],verify(SEED)['receipts']['observation'])
             recovered = recover(target,saved['snapshot'],base/'restored')
             self.assertEqual(recovered['nightExports'],saved['nightExports'])
+            self.assertEqual(recovered['nightReceiptCoverage'],saved['nightReceiptCoverage'])
+            self.assertEqual(recovered['nightReceiptCoverage']['liveOnlyReceipts'],1)
             self.assertEqual(recovered['exportTrigger'],dict(trigger,batchId=night['latest']['batchId']))
             self.assertEqual(recovered['restored']['receipts'],saved['livePack']['receipts'])
             self.assertFalse(recovered['restored']['activates_services'])
+
+    def test_backup_rejects_missing_previously_exported_receipt(self):
+        with TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            spool, target = base/'spool', base/'backup'
+            sealed = self.publish(spool)
+            pack = spool/'batches'/sealed['latest']['batchId']/'pack'
+            receipt, = read(pack/'index.json')['receipts']
+            self.assertEqual(receipt['kind'],'observation')
+            shortened = base/'shortened-ledger'
+            restore_ledger(SEED, shortened)
+            self.assertFalse((shortened/receipt['receipt']).exists())
+            with patch('backup_independent_observations.require_separate_volume'):
+                with self.assertRaisesRegex(ValueError,'Night export receipt missing from the live pack'):
+                    backup(shortened,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
+            # Reproduce an older writer that accepted the two packets independently.
+            with (patch('backup_independent_observations.require_separate_volume'),
+                  patch('backup_independent_observations.verify_night_receipts',return_value={})):
+                legacy = backup(shortened,self.store,spool,SEED,self.seed_sha,target,CUTOFF)
+            with self.assertRaisesRegex(ValueError,'Night export receipt missing from the live pack'):
+                recover(target,legacy['snapshot'],base/'restored')
 
     def test_single_batch_is_verified_and_same_invocation_cannot_append(self):
         with TemporaryDirectory() as temporary:

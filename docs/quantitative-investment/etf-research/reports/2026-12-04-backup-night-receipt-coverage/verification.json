@@ -1,0 +1,119 @@
+{
+  "verifiedAt": "2026-12-04T02:18:00.092532+00:00",
+  "mode": "on_demand_production_inputs",
+  "backupProgramSha256": "fba500fe7abc11ee6a3ac35b8281763e227363bbc343760f623e5218bf5ffe8c",
+  "sameFilesystem": false,
+  "previousSnapshot": {
+    "snapshot": "d039165111c17dd02b07f5f0318bcc9b2c91c45447874720b20d9f6b683b3f5a",
+    "cutoff": "2026-12-03T21:55:15.774537+00:00",
+    "nightExports": {
+      "batchCount": 7,
+      "registeredBatchCount": 7,
+      "through": "2026-12-03T14:20:00.673760+00:00",
+      "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 60,
+      "liveOnlyReceipts": 0,
+      "nightLabelReceipts": 0
+    },
+    "restored": {
+      "asOf": "2026-12-03T21:55:15.774537+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 12,
+        "decisions": 4,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 25,
+        "origin": 1,
+        "opening": 8,
+        "policy_review": 2
+      },
+      "archives": 57,
+      "files": 745,
+      "restoredArchiveFiles": 1775,
+      "activates_services": false
+    }
+  },
+  "newSnapshot": {
+    "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "files": 2334,
+    "new_objects": 49,
+    "new_bytes": 1344348,
+    "schemaVersion": 1,
+    "cutoff": "2026-12-04T02:17:27.189683+00:00",
+    "seedManifestSha256": "a9a3076a7140b7b67bd1d0bf0a22f654cd27924b13d557b7d716cfeb42beb22d",
+    "livePackManifestSha256": "b7a53d29685f06a4f004f6684cad3711b115c2cd4dae65c3bc145758e59585ed",
+    "livePack": {
+      "asOf": "2026-12-04T02:17:27.189683+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 13,
+        "decisions": 5,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 26,
+        "origin": 1,
+        "opening": 10,
+        "policy_review": 2
+      },
+      "archives": 62,
+      "files": 791
+    },
+    "nightExports": {
+      "batchCount": 7,
+      "registeredBatchCount": 7,
+      "through": "2026-12-03T14:20:00.673760+00:00",
+      "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 60,
+      "liveOnlyReceipts": 5,
+      "nightLabelReceipts": 0
+    }
+  },
+  "newRestore": {
+    "snapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "cutoff": "2026-12-04T02:17:27.189683+00:00",
+    "nightExports": {
+      "batchCount": 7,
+      "registeredBatchCount": 7,
+      "through": "2026-12-03T14:20:00.673760+00:00",
+      "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 60,
+      "liveOnlyReceipts": 5,
+      "nightLabelReceipts": 0
+    },
+    "restored": {
+      "asOf": "2026-12-04T02:17:27.189683+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 13,
+        "decisions": 5,
+        "evaluation": 7,
+        "monthly": 1,
+        "observation": 26,
+        "origin": 1,
+        "opening": 10,
+        "policy_review": 2
+      },
+      "archives": 62,
+      "files": 791,
+      "restoredArchiveFiles": 1869,
+      "activates_services": false
+    }
+  },
+  "productionReadback": {
+    "checkedAt": "2026-12-04T02:20:06.594831+00:00",
+    "archiveModule": "3ff5dc514014388b85be831c12a4437d99c5edba4af439c407caef02c025ae93",
+    "backupProgram": "fba500fe7abc11ee6a3ac35b8281763e227363bbc343760f623e5218bf5ffe8c",
+    "previousArchiveModule": "a99139d1e61f6caa158cec75e597156cbdc1390b39d70c4e1b9097aaefb091dc",
+    "initialSmokeError": "ImportError: cannot import name existing_directory from etf_research.evidence_archive",
+    "runtimeRestoreSnapshot": "9778634d67327b835b84b815b16dc50fcff7dcc3bb2049fee4905267869f144b",
+    "backupServiceState": "inactive",
+    "nextExport": "Fri 2026-12-04 22:20:00 CST"
+  }
+}
