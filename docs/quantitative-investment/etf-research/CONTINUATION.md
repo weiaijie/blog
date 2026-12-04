@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 月 4 日 19:40 独立定时采集取得 510300 当日单位净值 4.0814 元。两只 ETF 份额、511010 净值及当日两融仍缺。最后一个政策区间完成首次采集，截止 12 月 7 日 08:55。[正式回执及原件](reports/2026-12-04-1940-independent-observation/README.md)
+
 已实测主盘正式证据和验收副本占用，夜间发布验收可按单次命令在第二盘隔离恢复。原 18 户候选的 264 个文件及 57 份公开归档已走通。[两盘实测及验收命令](reports/2026-12-04-verification-storage-headroom/README.md)
 
 夜间发布验收已接入封存前对账。取得 20:15 正式标签和 22:20 导出回执后，在同一候选运行 `--label-journal` 与 `--preseal-expectation`，复核证据版次、六个情景和逐日权益。[验收和命令](reports/2026-12-04-release-preseal-accounting/README.md)

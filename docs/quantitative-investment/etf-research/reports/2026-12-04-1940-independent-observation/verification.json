@@ -1,0 +1,829 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-04",
+  "decisionDay": "2026-12-07",
+  "invocation": "1cba6ae756794dfd9258e257291a2be6",
+  "managerResult": "done",
+  "journalCompletedAt": "2026-12-04T11:40:04.177961+00:00",
+  "receipt": {
+    "schemaVersion": 1,
+    "session": "2026-12-04",
+    "attempt": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644",
+    "phase": "partial",
+    "resultSha256": "0188d24251da145784718fe8ea197d4454a19f7e693f9c3ab133628175dde70e",
+    "attemptManifestSha256": "c29898b231b67280d0e3daeab51e97e3db55c6bc40627bbbecc114c2e4c03fb2",
+    "trigger": {
+      "unit": "etf-research-observation.timer",
+      "invocationId": "1cba6ae756794dfd9258e257291a2be6",
+      "timerRealtimeUsec": 1796343900573534,
+      "managerTimer": {
+        "lastTriggerUsec": 1796384400573614,
+        "calendar": [
+          "*-*-* 08:25:00 Asia/Shanghai",
+          "*-*-* 08:34:00 Asia/Shanghai",
+          "*-*-* 19:40:00 Asia/Shanghai"
+        ]
+      },
+      "managerTimerCheckedAt": "2026-12-04T11:40:00.772441+00:00",
+      "managerTimerError": null
+    },
+    "archive": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+    "archiveCreatedAt": "2026-12-04T11:40:04.032141+00:00",
+    "archiveVerifiedAt": "2026-12-04T11:40:04.103692+00:00",
+    "files": 138,
+    "forwardEligible": false
+  },
+  "scheduledPoll": {
+    "attempt": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644",
+    "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+    "startedAt": "2026-12-04T11:40:00.791687+00:00",
+    "verifiedAt": "2026-12-04T11:40:04.103692+00:00",
+    "verifiedSlot": "2026-12-04T19:40:00+08:00",
+    "timerRecordedAt": "2026-12-04T19:40:00.573614+08:00",
+    "clockSource": "manager",
+    "triggerUnit": "etf-research-observation.timer",
+    "phase": "partial",
+    "sourceStatus": "archived"
+  },
+  "restore": {
+    "snapshot": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+    "verified_files": 138,
+    "destination_was_new": true,
+    "activates_services": false,
+    "receipt": "reports/research-observation/archives/2026-12-04/20261204T114000Z-db99f644.json"
+  },
+  "coverage": {
+    "schemaVersion": 1,
+    "date": "2026-12-04",
+    "decisionAt": "2026-12-04T11:40:03.242668+00:00",
+    "runKind": "validation",
+    "researchOnly": true,
+    "forwardEligible": false,
+    "policy": {
+      "status": "archived",
+      "candidateCount": 10,
+      "uniqueRevisionKeys": [
+        "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+        "2631ff8dd8e9ab43751c1597783a304524e27b1fe1e92360f225c8ea2745b9aa",
+        "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+        "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+        "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+        "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+        "8dd8a976175c15d0e0512e6486c59928aa7592ea6ca0c1859b0776e5ef8cdf5e",
+        "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+        "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+        "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa"
+      ],
+      "signalEligibleCount": 0,
+      "issues": {}
+    },
+    "etf": {
+      "510300": {
+        "status": "unknown",
+        "issues": {
+          "shares_20261204": "Cleared units absent or incomplete"
+        },
+        "estimatedNetSubscriptionCny": null,
+        "featureReadyAt": null
+      },
+      "511010": {
+        "status": "unknown",
+        "issues": {
+          "shares_20261204": "Cleared units absent or incomplete",
+          "nav_2026-12-04": "Same-valuation-date manager NAV is absent or unverified"
+        },
+        "estimatedNetSubscriptionCny": null,
+        "featureReadyAt": null
+      }
+    },
+    "market": {
+      "status": "partial_capture",
+      "turnoverCny": "934682000000.00",
+      "margin": null,
+      "featureReadyAt": "2026-12-04T11:40:03.223220+00:00",
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    },
+    "evidence": {
+      "policyEtf": {
+        "path": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644/inputs/20261204T114000Z-a8e3b951-policy-etf-day",
+        "manifestSha256": "ac794bab0cf347015d2cee74aaefe4fc4b8008f73a515f467c2f437c9e582224"
+      },
+      "sse": {
+        "path": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644/inputs/20261204T114002Z-5318b6c8-sse-research-day",
+        "manifestSha256": "78169ff780cd1a639cb9fe0f1f44218a673f3c5c57a3f9eb153f3a798974a9b1"
+      }
+    }
+  },
+  "errors": {},
+  "sourceCaptures": {
+    "sse": {
+      "schemaVersion": 1,
+      "date": "2026-12-04",
+      "previousDate": "2026-12-03",
+      "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+      "status": "partial_capture",
+      "historicalPointInTime": false,
+      "researchOnly": true,
+      "receivedAt": "2026-12-04T11:40:03.220817+00:00",
+      "featureReadyAt": "2026-12-04T11:40:03.223220+00:00",
+      "checkedAt": "2026-12-04T11:40:03.223220+00:00",
+      "publishedAt": null,
+      "turnoverCny": "934682000000.00",
+      "margin": null,
+      "relativeTurnover20": null,
+      "breadth": null,
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    },
+    "policyEtf": {
+      "schemaVersion": 1,
+      "date": "2026-12-04",
+      "previousDate": "2026-12-03",
+      "researchOnly": true,
+      "runKind": "validation",
+      "checkedAt": "2026-12-04T11:40:01.895632+00:00",
+      "receivedAt": "2026-12-04T11:40:01.889906+00:00",
+      "fundBasisSha256": "d7b9fccb9dc451646d62c61387803405e751c88b16aec7bf2a27231b1bae4b2c",
+      "policy": {
+        "status": "archived",
+        "candidates": [
+          {
+            "index": "gov_list",
+            "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+            "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
+            "indexDate": "2026-11-27",
+            "published_at": "2026-11-27T12:25:00+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+            "receivedAt": "2026-12-04T11:40:01.342929+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "8dd8a976175c15d0e0512e6486c59928aa7592ea6ca0c1859b0776e5ef8cdf5e",
+            "evidence": "policy_23de8e25a8bddb15adf5.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+            "title": "中国证监会传达学习贯彻国务院常务会议精神",
+            "indexDate": null,
+            "published_at": "2026-11-27T19:10:03+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+            "receivedAt": "2026-12-04T11:40:01.429956+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+            "evidence": "policy_054d847ad3b60d82979c.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+            "title": "中国证监会发布《关于资本市场支持构建房地产发展新模式的意见》",
+            "indexDate": null,
+            "published_at": "2026-08-28T19:09:54+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+            "receivedAt": "2026-12-04T11:40:01.437733+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+            "evidence": "policy_3b3b0e272950dbd4369e.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+            "title": "关于就《公开募集证券投资基金运作管理办法（征求意见稿）》及配套规则公开征求意见的通知",
+            "indexDate": null,
+            "published_at": "2026-10-09T17:55:30+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+            "receivedAt": "2026-12-04T11:40:01.483113+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+            "evidence": "policy_6b3184bd749f0575cd24.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+            "title": "《公开募集证券投资基金信息披露内容与格式准则第2号—定期报告的内容与格式》公开征求意见的反馈情况",
+            "indexDate": null,
+            "published_at": "2026-08-22T21:07:11+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+            "receivedAt": "2026-12-04T11:40:01.700938+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+            "evidence": "policy_05d9ba0886988a2e3b63.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+            "title": "《公开募集证券投资基金业绩比较基准指引》公开征求意见的反馈情况",
+            "indexDate": null,
+            "published_at": "2026-08-22T21:07:23+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+            "receivedAt": "2026-12-04T11:40:01.589052+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+            "evidence": "policy_e4981f44254ee719a4f6.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+            "title": "《公开募集证券投资基金销售费用管理规定》公开征求意见的反馈情况",
+            "indexDate": null,
+            "published_at": "2026-08-22T21:07:22+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+            "receivedAt": "2026-12-04T11:40:01.690064+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa",
+            "evidence": "policy_8270bd2602496739a236.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+            "title": "吴清主席在首届中国资本市场学术年会开幕式上的致辞",
+            "indexDate": null,
+            "published_at": "2026-11-14T11:56:08+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+            "receivedAt": "2026-12-04T11:40:01.853881+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+            "evidence": "policy_7b3766824aa5871fcba9.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+            "title": "统筹发展和安全 坚持开放与合作 奋力谱写资本市场“十五五”高质量发展新篇章——吴清主席在2026金融街论坛年会上的主题演讲",
+            "indexDate": null,
+            "published_at": "2026-10-19T18:21:29+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+            "receivedAt": "2026-12-04T11:40:01.889906+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+            "evidence": "policy_14fec406cea16cfe7e4b.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+            "title": "国务院常务会议：促进资本市场平稳健康发展",
+            "indexDate": null,
+            "published_at": "2026-11-27T12:46:39+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+            "receivedAt": "2026-12-04T11:40:01.827248+00:00",
+            "candidateCheckedAt": "2026-12-04T11:40:01.895632+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "2631ff8dd8e9ab43751c1597783a304524e27b1fe1e92360f225c8ea2745b9aa",
+            "evidence": "policy_4869f30d88225000de28.body"
+          }
+        ],
+        "issues": {}
+      },
+      "etf": [
+        {
+          "symbol": "510300",
+          "date": "2026-12-04",
+          "previousDate": "2026-12-03",
+          "previousShares": "55731187700.00",
+          "totalShares": null,
+          "previousUnitNav": "4.1366",
+          "unitNav": "4.0814",
+          "estimatedNetSubscriptionCny": null,
+          "relativeIntensity": null,
+          "status": "unknown",
+          "featureReadyAt": null,
+          "issues": {
+            "shares_20261204": "Cleared units absent or incomplete"
+          }
+        },
+        {
+          "symbol": "511010",
+          "date": "2026-12-04",
+          "previousDate": "2026-12-03",
+          "previousShares": "73926300.00",
+          "totalShares": null,
+          "previousUnitNav": "141.596",
+          "unitNav": null,
+          "estimatedNetSubscriptionCny": null,
+          "relativeIntensity": null,
+          "status": "unknown",
+          "featureReadyAt": null,
+          "issues": {
+            "shares_20261204": "Cleared units absent or incomplete",
+            "nav_2026-12-04": "Same-valuation-date manager NAV is absent or unverified"
+          }
+        }
+      ],
+      "transportFailures": {
+        "nav_511010_20261207": {
+          "httpStatus": 404,
+          "curlExit": 0,
+          "error": "HTTP 404"
+        }
+      }
+    }
+  },
+  "policyAudit": {
+    "observedRevisions": 11,
+    "reviewedRevisions": 11,
+    "pending": [],
+    "archiveIssues": [],
+    "reusedDecisions": [
+      {
+        "revisionKey": "8dd8a976175c15d0e0512e6486c59928aa7592ea6ca0c1859b0776e5ef8cdf5e",
+        "disposition": "event",
+        "locator": "持续完善资本市场稳市机制",
+        "reason": "中国政府网转载新华社会议通稿，资本市场段落与证监会摘录对应同日同一项会议部署。",
+        "eventId": "state-council-2026-11-27-stabilization",
+        "themeId": "capital-market-stabilization",
+        "stage": "deployment",
+        "role": "government_reprint"
+      },
+      {
+        "revisionKey": "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+        "disposition": "related_followup",
+        "parentEventId": "state-council-2026-11-27-stabilization",
+        "locator": "传达学习上午国务院常务会议精神",
+        "reason": "证监会党委会议传达同日国常会的稳市部署并列出后续工作方向。原文未载新措施的正式生效安排，关联既有事件并保留单独证据。"
+      },
+      {
+        "revisionKey": "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+        "disposition": "historical_reference",
+        "locator": "构建房地产发展新模式",
+        "reason": "原意见页面发表于监测启动之前，本次收录为历史参考。"
+      },
+      {
+        "revisionKey": "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+        "disposition": "historical_reference",
+        "locator": "公开征求意见",
+        "reason": "原征求意见稿在监测启动前发布，本次收录为历史参考。"
+      },
+      {
+        "revisionKey": "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+        "disposition": "historical_reference",
+        "locator": "定期报告的内容与格式",
+        "reason": "原定期报告准则的征求意见反馈在监测启动前发布。"
+      },
+      {
+        "revisionKey": "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+        "disposition": "historical_reference",
+        "locator": "业绩比较基准指引",
+        "reason": "原业绩比较基准征求意见反馈在监测启动前发布。"
+      },
+      {
+        "revisionKey": "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa",
+        "disposition": "historical_reference",
+        "locator": "销售费用管理规定",
+        "reason": "原销售费规定征求意见反馈在监测启动前发布。"
+      },
+      {
+        "revisionKey": "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+        "disposition": "historical_reference",
+        "locator": "学术年会",
+        "reason": "归档为监测启动前的会议致辞。"
+      },
+      {
+        "revisionKey": "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+        "disposition": "historical_reference",
+        "locator": "金融街论坛年会",
+        "reason": "归档为监测启动前的金融街论坛主题演讲。"
+      },
+      {
+        "revisionKey": "2631ff8dd8e9ab43751c1597783a304524e27b1fe1e92360f225c8ea2745b9aa",
+        "disposition": "event",
+        "locator": "持续完善资本市场稳市机制",
+        "reason": "证监会页面摘录同一次新华社通稿的资本市场段落，未发布另一项实施决定。",
+        "eventId": "state-council-2026-11-27-stabilization",
+        "themeId": "capital-market-stabilization",
+        "stage": "deployment",
+        "role": "government_reprint"
+      }
+    ],
+    "requiresReview": []
+  },
+  "policyScopeBefore": {
+    "coveredIntervals": 4,
+    "expectedIntervals": 5,
+    "intervals": [
+      {
+        "startAt": "2026-11-30T08:55:00+08:00",
+        "endAt": "2026-12-01T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-01T08:55:00+08:00",
+        "endAt": "2026-12-02T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-02T08:55:00+08:00",
+        "endAt": "2026-12-03T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-03T08:55:00+08:00",
+        "endAt": "2026-12-04T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-04T08:55:00+08:00",
+        "endAt": "2026-12-07T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": false,
+        "missingPolls": [
+          "2026-12-04T19:40:00+08:00"
+        ],
+        "upcomingPolls": [
+          "2026-12-05T08:25:00+08:00",
+          "2026-12-05T19:40:00+08:00",
+          "2026-12-06T08:25:00+08:00",
+          "2026-12-06T19:40:00+08:00",
+          "2026-12-07T08:25:00+08:00"
+        ],
+        "pendingReviews": []
+      }
+    ],
+    "observedReviewedEventIds": [],
+    "relatedFollowups": [
+      {
+        "parentEventId": "state-council-2026-11-27-stabilization",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+        "publishedAt": "2026-11-27T19:10:03+08:00",
+        "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+        "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+        "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/inputs/20261127T115450Z-562e98af-policy-etf-day/policy_054d847ad3b60d82979c.body"
+      }
+    ],
+    "count": null,
+    "eventIds": [],
+    "reviewEvidence": [
+      {
+        "root": "observations",
+        "path": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json",
+        "sha256": "12da3de8ac1978104967168f49f3dcf5044fdf786956f99542fdf6adbea628ed"
+      },
+      {
+        "root": "observations",
+        "path": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/manifest.json",
+        "sha256": "cf95a0fc952a00f5b3b1c0881587ec88be3acca67e09d696c863d6d7e54aebcd"
+      },
+      {
+        "root": "archive",
+        "path": "snapshots/edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495.json",
+        "sha256": "edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495"
+      },
+      {
+        "root": "observations",
+        "path": "reports/research-policy-reviews/2026-11-27-evening-followup/receipt.json",
+        "sha256": "04c6897b5b0f0c40591696d1094e1a5f5e0ad1f06607ed1e49f87d7a982fb4f4"
+      },
+      {
+        "root": "observations",
+        "path": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/manifest.json",
+        "sha256": "f3a81e8dbccc11b4244bf139ad218e87c69c3f48f910174e6031bc7056bd4b32"
+      },
+      {
+        "root": "archive",
+        "path": "snapshots/f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746.json",
+        "sha256": "f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746"
+      }
+    ],
+    "reviewReadyAt": "2026-11-27T12:25:15.443387+00:00"
+  },
+  "policyScopeAt": {
+    "coveredIntervals": 4,
+    "expectedIntervals": 5,
+    "intervals": [
+      {
+        "startAt": "2026-11-30T08:55:00+08:00",
+        "endAt": "2026-12-01T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-01T08:55:00+08:00",
+        "endAt": "2026-12-02T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-02T08:55:00+08:00",
+        "endAt": "2026-12-03T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-03T08:55:00+08:00",
+        "endAt": "2026-12-04T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": true,
+        "missingPolls": [],
+        "upcomingPolls": [],
+        "pendingReviews": []
+      },
+      {
+        "startAt": "2026-12-04T08:55:00+08:00",
+        "endAt": "2026-12-07T08:55:00+08:00",
+        "sourceScope": "gov-list-csrc-home",
+        "complete": false,
+        "missingPolls": [],
+        "upcomingPolls": [
+          "2026-12-05T08:25:00+08:00",
+          "2026-12-05T19:40:00+08:00",
+          "2026-12-06T08:25:00+08:00",
+          "2026-12-06T19:40:00+08:00",
+          "2026-12-07T08:25:00+08:00"
+        ],
+        "pendingReviews": []
+      }
+    ],
+    "observedReviewedEventIds": [],
+    "relatedFollowups": [
+      {
+        "parentEventId": "state-council-2026-11-27-stabilization",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+        "publishedAt": "2026-11-27T19:10:03+08:00",
+        "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+        "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+        "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/inputs/20261127T115450Z-562e98af-policy-etf-day/policy_054d847ad3b60d82979c.body"
+      }
+    ],
+    "count": null,
+    "eventIds": [],
+    "reviewEvidence": [
+      {
+        "root": "observations",
+        "path": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json",
+        "sha256": "12da3de8ac1978104967168f49f3dcf5044fdf786956f99542fdf6adbea628ed"
+      },
+      {
+        "root": "observations",
+        "path": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/manifest.json",
+        "sha256": "cf95a0fc952a00f5b3b1c0881587ec88be3acca67e09d696c863d6d7e54aebcd"
+      },
+      {
+        "root": "archive",
+        "path": "snapshots/edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495.json",
+        "sha256": "edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495"
+      },
+      {
+        "root": "observations",
+        "path": "reports/research-policy-reviews/2026-11-27-evening-followup/receipt.json",
+        "sha256": "04c6897b5b0f0c40591696d1094e1a5f5e0ad1f06607ed1e49f87d7a982fb4f4"
+      },
+      {
+        "root": "observations",
+        "path": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/manifest.json",
+        "sha256": "f3a81e8dbccc11b4244bf139ad218e87c69c3f48f910174e6031bc7056bd4b32"
+      },
+      {
+        "root": "archive",
+        "path": "snapshots/f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746.json",
+        "sha256": "f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746"
+      }
+    ],
+    "reviewReadyAt": "2026-11-27T12:25:15.443387+00:00"
+  },
+  "agentBefore": {
+    "day": "2026-12-04",
+    "expected": true,
+    "status": "pending_archive",
+    "archivedAttempts": 0,
+    "latest": null,
+    "issues": [
+      {
+        "id": "20261204T114000Z-db99f644",
+        "status": "pending_archive"
+      }
+    ],
+    "latestSourceEvidence": null,
+    "missingCollectionWindow": null
+  },
+  "agentAt": {
+    "day": "2026-12-04",
+    "expected": true,
+    "status": "partial",
+    "archivedAttempts": 1,
+    "latest": {
+      "id": "20261204T114000Z-db99f644",
+      "phase": "partial",
+      "scheduled": true,
+      "startedAt": "2026-12-04T11:40:00.791687+00:00",
+      "finishedAt": "2026-12-04T11:40:03.687915+00:00",
+      "archivedAt": "2026-12-04T11:40:04.103692+00:00",
+      "qualified": false,
+      "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+      "resultSha256": "0188d24251da145784718fe8ea197d4454a19f7e693f9c3ab133628175dde70e",
+      "sources": {
+        "policy": {
+          "status": "archived",
+          "candidateCount": 10,
+          "reviewedCount": 0,
+          "issues": {},
+          "readyAt": "2026-12-04T11:40:04.103692+00:00"
+        },
+        "etf": {
+          "510300": {
+            "status": "unknown",
+            "issues": {
+              "shares_20261204": "Cleared units absent or incomplete"
+            },
+            "estimatedNetSubscriptionCny": null,
+            "featureReadyAt": null
+          },
+          "511010": {
+            "status": "unknown",
+            "issues": {
+              "shares_20261204": "Cleared units absent or incomplete",
+              "nav_2026-12-04": "Same-valuation-date manager NAV is absent or unverified"
+            },
+            "estimatedNetSubscriptionCny": null,
+            "featureReadyAt": null
+          }
+        },
+        "market": {
+          "turnover": {
+            "status": "verified",
+            "cny": "934682000000.00",
+            "readyAt": "2026-12-04T11:40:03.223220+00:00"
+          },
+          "margin": {
+            "status": "unknown",
+            "balanceIdentity": null,
+            "readyAt": null,
+            "issues": {
+              "margin": "Incomplete or inconsistent adjacent-session financing summary"
+            }
+          }
+        }
+      },
+      "failedSources": [],
+      "qualificationEvidence": {
+        "timer": {
+          "state": "scheduled_slot_verified",
+          "plannedAt": "2026-12-04T19:40:00+08:00",
+          "recordedTriggerAt": "2026-12-04T19:40:00.573614+08:00"
+        },
+        "missingSources": [
+          "510300",
+          "511010",
+          "margin"
+        ]
+      }
+    },
+    "issues": [],
+    "latestSourceEvidence": {
+      "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+      "state": "available",
+      "requests": [
+        {
+          "source": "shares",
+          "request": "shares_20261204",
+          "expectedDates": [
+            "2026-12-04"
+          ],
+          "returnedDates": [],
+          "rowCount": 0,
+          "receivedAt": "2026-12-04T11:40:00.959358+00:00",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-04&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "sha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543",
+          "httpStatus": 200,
+          "state": "empty_response"
+        },
+        {
+          "source": "huatai",
+          "request": "nav_510300",
+          "expectedDates": [
+            "2026-12-03",
+            "2026-12-04"
+          ],
+          "returnedDates": [
+            "2026-12-03",
+            "2026-12-04"
+          ],
+          "rowCount": 2,
+          "receivedAt": "2026-12-04T11:40:01.082661+00:00",
+          "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-03&to=2026-12-04&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+          "sha256": "59873fe1ba1cdf051e2641ff610c6382190df5a2837a7281ad6288953021d605",
+          "httpStatus": 200,
+          "state": "dates_present"
+        },
+        {
+          "source": "guotai",
+          "request": "nav_511010_20261207",
+          "expectedDates": [
+            "2026-12-04"
+          ],
+          "returnedDates": [],
+          "rowCount": null,
+          "receivedAt": "2026-12-04T11:40:01.164275+00:00",
+          "url": "https://m.gtfund.com/cochin/etf/download/511010/20261207",
+          "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded",
+          "httpStatus": 404,
+          "state": "response_unavailable"
+        },
+        {
+          "source": "margin",
+          "request": "margin",
+          "expectedDates": [
+            "2026-12-03",
+            "2026-12-04"
+          ],
+          "returnedDates": [
+            "2026-12-03"
+          ],
+          "rowCount": 1,
+          "receivedAt": "2026-12-04T11:40:03.022741+00:00",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261203&endDate=20261204&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "sha256": "ba84fad159cd6d0974358fb9754a1a0ebb17c4201ff0c39602fab3cb5100489c",
+          "httpStatus": 200,
+          "state": "date_mismatch"
+        },
+        {
+          "source": "margin_detail",
+          "request": "detail_20261204_1",
+          "expectedDates": [
+            "2026-12-04"
+          ],
+          "returnedDates": [],
+          "rowCount": 0,
+          "receivedAt": "2026-12-04T11:40:03.220817+00:00",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261204&endDate=20261204&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "httpStatus": 200,
+          "state": "empty_response"
+        }
+      ]
+    },
+    "missingCollectionWindow": null
+  }
+}
