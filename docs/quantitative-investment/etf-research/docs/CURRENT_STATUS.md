@@ -4,6 +4,8 @@
 
 **独立前瞻实验**已合格采集 **5 日**、按时封存 **5 份合格盘前决策**。五日标签 **0 份**，样本外成对日期 **0 日**。GitHub 正式批次截至 12 月 3 日 22:20，覆盖 4 个已按时合格的截止窗口。第 5 日的补采于今晨 08:25 核验，已单独保存，等待并入夜间正式批次。[在线读数和 GitHub 对账](../reports/2026-12-04-study-status-reconciliation/verification.json) · [公开连续性复算](../reports/2026-12-04-public-continuity/README.md)
 
+工作台和 Agent 已同步显示 GitHub 的证据截止和实际读回时间。公开目录含 7 批，最新合格采集仍单独显示 12 月 4 日 08:25 完成的补采。[公开截止验收](../reports/2026-12-04-public-evidence-workbench/README.md)
+
 ## 正式研究验收
 
 | 阶段 | 已核验 | 后续正式证据 |

@@ -112,3 +112,11 @@ python scripts/run_scheduled.py --through 2026-11-24 \
 发布新的工作台构建时，在维护窗口同步构建清单及其所有在用静态资源。整库归档与看板共用 Vite 清单的文件校验，自动收录清单、入口和在用静态资源。重启看板服务以重新登记清单，核对页面入口、入口脚本和 Agent 接口均返回 HTTP 200，并验证桌面和手机能够加载对应功能。文件缺失时保留原成功归档，补齐文件后再恢复例行归档。
 
 技术参考：[systemd定时器](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html)、[Python路径处理](https://docs.python.org/3.12/library/pathlib.html)。本轮以实际主机systemd-analyze和触发记录验收，不以配置文件存在冒称已运行。
+
+
+## 工作台公开证据截止
+
+每次更新公开批次后，从 redesign-pc 读回确切提交。在能够连接 GitHub 的工作副本运行
+`python scripts/observation_public_readback.py --commit <完整提交SHA>`。命令逐字节比对公开目录、基础包和各批的索引与清单、各批回执，完成后记录实测读回时间。如果本机能访问 Ubuntu 封存目录，可加 `--live-spool <目录>` 同时跑完整批次核验。分开执行时，在 Ubuntu 用 `audit_observation_repository.py --live-spool` 复核封存链和恢复能力。
+
+把新批次文件、目录和与目录哈希对应的读回回执一并纳入工作台部署，先传批次和回执，最后更新目录。收尾在 `/api/v1/research/observation` 核对 `publicEvidence`，并在工作台核对时间。更新失败或读回证明尚未就绪时，公开截止显示待核验。保留旧批次、旧回执和失败记录。

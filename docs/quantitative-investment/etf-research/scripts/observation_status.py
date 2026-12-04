@@ -14,6 +14,7 @@ from observation_decision_status import FIRST_DECISION, decision_counts, decisio
 from observation_label_status import label_counts, label_queue, label_row
 from observation_forecast_status import forecast_counts, forecast_row, model_progress
 from observation_evaluation_status import evaluation_view
+from observation_public_readback import public_evidence
 from seal_observation_decision import first_archive
 from etf_research.admission import completed_date, sessions_between
 from etf_research.evidence_archive import object_path
@@ -376,6 +377,7 @@ def report(root, store, *, day=None, before=None, observed=None, price_project=N
     return dict(schemaVersion=1,reportedAt=observed.isoformat(),calendarThrough=str(sessions[-1]) if sessions else None,
                 calendarUnknownYear=unknown_year or decision_unknown_year,firstQualifiedArchive=milestone,
                 latestQualifiedEvidence=qualified_source_view(root,store,config,latest_qualified),
+                publicEvidence=public_evidence(price_project,observed),
                 decisionCounts=decision_counts(decisions.values(),observed),
                 labelCounts=label_counts(labels.values(),observed),
                 labelQueue=label_queue(labels,observed),

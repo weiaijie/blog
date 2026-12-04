@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+上线工作台和 Agent 已显示同一个 GitHub 公开证据截止。Ubuntu 的公开目录已补齐到 12 月 3 日 22:20，12 月 4 日早间补采显示实际归档时间。[读回证明与上线验收](reports/2026-12-04-public-evidence-workbench/README.md)
+
 证监会首页下午新增两条厦门辖区链接，全文和公示附件已核验，预登记 11 份正文均与既有审核一致。[首页及地方资料复核](reports/2026-12-04-policy-afternoon-recheck/README.md)
 
 18 户起始检查点和最早绑定发布已与后续账本接续验证，并进入结题复算。[起始账本和发布时间](reports/2026-12-04-forward-opening-history/README.md)

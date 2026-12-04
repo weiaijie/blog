@@ -105,12 +105,16 @@ type QualifiedEvidence = {
       balanceIdentity:{status:string; residualCny:string|null}};
   }|null;
 };
+type PublicEvidence =
+  | {status:'verified'; through:string; verifiedAt:string; batchCount:number; catalogUrl:string}
+  | {status:'awaiting_readback'|'unverified'|'unavailable'};
 type Overview = {
   reportedAt:string; calendarUnknownYear:number|null; nextBefore:string|null;
   counts:{expected:number; archived:number; qualified:number; missing:number};
   missingCollectionCounts?:{awaiting:number;afterCutoff:number;cutoffUnknown:number};
   firstQualifiedArchive:{session:string; date:string; midtermOn:string; finalOn:string}|null;
   latestQualifiedEvidence?:QualifiedEvidence|null;
+  publicEvidence?:PublicEvidence;
   sessions:Day[]; nextDecision:DecisionClock|null;
   decisionCounts:{expected:number; sealedOnTime:number; eligibleInputDays:number; gaps:number};
   labelCounts:{due:number; ready:number; gaps:number; holding:number; unknownCalendar:number};
@@ -424,6 +428,22 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
           </dl>
         </template>
         <p v-else role="status">来源文件复验失败，数值待核验。</p>
+      </section>
+      <section v-if="overview.publicEvidence" class="decision-summary" aria-labelledby="public-evidence-title">
+        <div class="section-head coverage-head">
+          <div>
+            <h3 id="public-evidence-title">GitHub 公开证据</h3>
+            <template v-if="overview.publicEvidence.status==='verified'">
+              <p>证据截止 <strong>{{time(overview.publicEvidence.through)}}</strong>（北京时间） · {{overview.publicEvidence.batchCount}} 批</p>
+              <p class="muted">GitHub 读回复核 {{time(overview.publicEvidence.verifiedAt)}}（北京时间）</p>
+            </template>
+            <p v-else class="muted">
+              {{overview.publicEvidence.status==='unverified' ? '公开批次校验失败，截止时间待确认。' : '当前时点没有已核对的公开截止。'}}
+            </p>
+          </div>
+          <a v-if="overview.publicEvidence.status==='verified'" :href="overview.publicEvidence.catalogUrl"
+             target="_blank" rel="noopener">查看批次目录 ↗</a>
+        </div>
       </section>
       <section class="decision-summary" aria-labelledby="decision-title">
         <div class="section-head coverage-head">

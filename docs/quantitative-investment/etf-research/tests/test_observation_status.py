@@ -7,10 +7,11 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from observation_public_readback import CATALOG, proof_path, public_evidence
 from observation_status import attempt_evidence, report
 from etf_research.evidence_archive import object_path
 from etf_research.observation_slots import CALENDAR, TIMER
-from etf_research.publication import read
+from etf_research.publication import create, read, sha
 from pack_observation_evidence import restore_ledger
 
 PROOF = ROOT/'reports/2026-11-27-observation-launch'
@@ -44,6 +45,36 @@ class ObservationStatusTests(unittest.TestCase):
         self.assertEqual(evidence['timer']['state'],'manager_clock_unavailable')
         self.assertIn('margin',evidence['missingSources'])
         self.assertIn('511010',evidence['missingSources'])
+
+    def test_public_readback_respects_verification_time_and_local_hashes(self):
+        project = self.store
+        cutoff = '2026-11-30T14:20:00+00:00'
+        verified = '2026-12-04T05:40:00+00:00'
+        batch_id = '20261130T142000650615Z-d18208b9'
+        pack = 'reports/pack'
+        manifest = project/pack/'manifest.json'
+        create(manifest, {})
+        receipt = project/'reports/receipt.json'
+        create(receipt, dict(batchId=batch_id, asOf=cutoff, sealedAt='2026-11-30T14:20:06+00:00',
+                             packManifestSha256=sha(manifest)))
+        catalog = project/CATALOG
+        create(catalog, dict(schemaVersion=1, head=dict(batchId=batch_id, manifestSha256=sha(manifest)),
+                             batches=[dict(batchId=batch_id, pack=pack, receipt='reports/receipt.json',
+                                           receiptSha256=sha(receipt))]))
+        check_at = datetime.fromisoformat(verified)
+        self.assertEqual(public_evidence(project, check_at), dict(status='awaiting_readback'))
+        create(project/proof_path(sha(catalog)), dict(schemaVersion=1, commit='a'*40,
+               verifiedAt=verified, through=cutoff, catalogSha256=sha(catalog), manifestSha256=sha(manifest),
+               batchCount=1, batchId=batch_id))
+        self.assertEqual(public_evidence(project, check_at - timedelta(microseconds=1)),
+                         dict(status='awaiting_readback'))
+        now = public_evidence(project, check_at)
+        self.assertEqual((now['status'], now['through'], now['batchCount']), ('verified', cutoff, 1))
+        self.assertIn('a'*40, now['catalogUrl'])
+        manifest.write_text('modified', encoding='utf-8')
+        self.assertEqual(public_evidence(project, check_at), dict(status='unverified'))
+        catalog.write_text('{}', encoding='utf-8')
+        self.assertEqual(public_evidence(project, check_at), dict(status='awaiting_readback'))
 
     def test_verified_clock_and_data_gaps_are_independent(self):
         planned=datetime.fromisoformat('2026-11-28T08:34:00+08:00')
