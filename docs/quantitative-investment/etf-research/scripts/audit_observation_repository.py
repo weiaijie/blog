@@ -107,34 +107,6 @@ def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None,
     return result
 
 
-def verify_monthly_coverage(root, store, month, observed):
-    """Rebuild a sealed month and count study stages at its original cutoff."""
-    from observation_monthly import month_report
-    from observation_sample_ledger import sample_ledger
-    from seal_observation_monthly import month_view
-
-    view = month_view(root, store, month, observed)
-    coverage = view['report']
-    cutoff = instant(coverage['asOf'])
-    sealed = view['archive']['state'] == 'verified'
-    if sealed and month_report(root, store, month, cutoff) != coverage:
-        raise ValueError(f'Sealed monthly source coverage does not reproduce for {month}')
-    ledger = sample_ledger(root, store, cutoff)
-    days = [day for day in ledger['rows'] if day['day'][:7] == month]
-    assessments = [day.get('assessment', {}) for day in days]
-    included = {
-        name: sum(name in row and row[name]['reason'] is None for row in assessments)
-        for name in ledger.get('assessments', {})
-    }
-    stages = dict(asOf=coverage['asOf'], studyOrigin=ledger['studyOrigin'], decisionCalendarDays=len(days),
-                  eligibleDecisions=sum(day.get('decision', {}).get('status') == 'eligible_inputs' for day in days),
-                  completedLabels=sum(day.get('label', {}).get('status') == 'evidence_complete' for day in days),
-                  sealedForecasts=sum(day.get('forecast', {}).get('status') == 'sealed_predictions' for day in days),
-                  assessmentArchive=ledger.get('assessmentArchive'), pairedOutOfSampleByVariant=included)
-    return dict(view, requestedAsOf=observed.astimezone(TZ).isoformat(),
-                sourceCoverageReproduced=sealed, studyProgress=stages)
-
-
 def verify_session(project, destination, day, through, *, as_of=None):
     """Recompute the session's decision and outcome from evidence visible at the cutoff."""
     observed = verified_cutoff(instant(through), as_of)
@@ -646,8 +618,10 @@ def main():
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['baselineAudit'] = audit_baseline(ROOT, destination, observed)
         if args.monthly_coverage is not None:
+            from seal_observation_monthly import monthly_research_view
+
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
-            result['monthlyCoverage'] = verify_monthly_coverage(
+            result['monthlyCoverage'] = monthly_research_view(
                 destination/'ledger', destination/'pack/archive', args.monthly_coverage, observed)
         if args.sample_ledger:
             from observation_sample_ledger import sample_ledger

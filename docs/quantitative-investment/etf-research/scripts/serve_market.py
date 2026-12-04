@@ -338,19 +338,22 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 from observation_monthly import parse_month
                 from observation_status import production_paths
-                from seal_observation_monthly import month_view
-                from etf_research.policy_events import TZ
-                observed = datetime.now(timezone.utc)
-                current = observed.astimezone(TZ).date().isoformat()[:7]
-                params = interactive.request_params(url.query, (), ('month',))
-                month = params.get('month',current)
+                from seal_observation_monthly import monthly_research_view
+                from etf_research.policy_events import TZ, instant
+                now = datetime.now(timezone.utc)
+                params = interactive.request_params(url.query, (), ('month','asOf'))
                 try:
+                    observed = instant(params['asOf']) if 'asOf' in params else now
+                    if observed > now:
+                        raise ValueError('核查时点须早于或等于当前时间。')
+                    current = observed.astimezone(TZ).date().isoformat()[:7]
+                    month = params.get('month',current)
                     parse_month(month)
                     if month > current:
-                        raise ValueError('月份须在当前月或之前。')
+                        raise ValueError('所选月份须在核查时点所属月份或之前。')
                 except ValueError as exc:
                     raise interactive.InputError(str(exc)) from exc
-                body = interactive.encode(month_view(*production_paths(),month,observed))
+                body = interactive.encode(monthly_research_view(*production_paths(),month,observed))
             except interactive.InputError as exc:
                 status,body = 400,interactive.encode({'error':str(exc)})
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:

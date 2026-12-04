@@ -8,9 +8,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from audit_observation_repository import verify_monthly_coverage
 from observation_monthly import LOG, month_report
-from seal_observation_monthly import CODE, archive_month, month_view, run, verify_month
+from seal_observation_monthly import CODE, archive_month, month_view, monthly_research_view, run, verify_month
 from pack_observation_evidence import export, merge_packs, restore_ledger, restore_receipt, verify
 from run_observation_export import TIMER as EXPORT_TIMER, seal_export
 from etf_research.evidence_archive import capture, restore
@@ -164,14 +163,14 @@ class ObservationMonthlyTests(unittest.TestCase):
                          month_view(self.root,self.store,'2026-11',cutoff))
         self.assertEqual(month_report(ledger,merged/'archive','2026-11',OBSERVED),report)
         before_receipt = OBSERVED-timedelta(microseconds=1)
-        preview = verify_monthly_coverage(ledger,merged/'archive','2026-11',before_receipt)
+        preview = monthly_research_view(ledger,merged/'archive','2026-11',before_receipt)
         self.assertFalse(preview['sourceCoverageReproduced'])
         self.assertEqual(preview['archive']['state'],'waiting')
-        checked = verify_monthly_coverage(ledger,merged/'archive','2026-11',cutoff)
+        checked = monthly_research_view(ledger,merged/'archive','2026-11',cutoff)
         self.assertTrue(checked['sourceCoverageReproduced'])
         self.assertEqual(checked['report'],report)
         self.assertEqual(checked['studyProgress']['asOf'],report['asOf'])
         self.assertEqual(checked['studyProgress']['pairedOutOfSampleByVariant'],{})
-        with patch('observation_monthly.month_report',return_value={**report,'qualified':7}):
+        with patch('seal_observation_monthly.month_report',return_value={**report,'qualified':7}):
             with self.assertRaisesRegex(ValueError,'monthly source coverage does not reproduce'):
-                verify_monthly_coverage(ledger,merged/'archive','2026-11',cutoff)
+                monthly_research_view(ledger,merged/'archive','2026-11',cutoff)

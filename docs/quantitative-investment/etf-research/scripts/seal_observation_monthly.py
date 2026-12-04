@@ -85,6 +85,32 @@ def month_view(root,store,month,observed):
                 verifiedAt=receipt['archiveVerifiedAt'] if receipt else None))
 
 
+def monthly_research_view(root, store, month, observed):
+    """Rebuild a sealed month and count study stages at its original cutoff."""
+    from observation_sample_ledger import sample_ledger
+
+    view = month_view(root, store, month, observed)
+    coverage = view['report']
+    cutoff = instant(coverage['asOf'])
+    sealed = view['archive']['state'] == 'verified'
+    if sealed and month_report(root, store, month, cutoff) != coverage:
+        raise ValueError(f'Sealed monthly source coverage does not reproduce for {month}')
+    ledger = sample_ledger(root, store, cutoff)
+    days = [day for day in ledger['rows'] if day['day'][:7] == month]
+    assessments = [day.get('assessment', {}) for day in days]
+    included = {
+        name: sum(name in row and row[name]['reason'] is None for row in assessments)
+        for name in ledger.get('assessments', {})
+    }
+    stages = dict(asOf=coverage['asOf'], studyOrigin=ledger['studyOrigin'], decisionCalendarDays=len(days),
+                  eligibleDecisions=sum(day.get('decision', {}).get('status') == 'eligible_inputs' for day in days),
+                  completedLabels=sum(day.get('label', {}).get('status') == 'evidence_complete' for day in days),
+                  sealedForecasts=sum(day.get('forecast', {}).get('status') == 'sealed_predictions' for day in days),
+                  assessmentArchive=ledger.get('assessmentArchive'), pairedOutOfSampleByVariant=included)
+    return dict(view, requestedAsOf=observed.astimezone(TZ).isoformat(),
+                sourceCoverageReproduced=sealed, studyProgress=stages)
+
+
 def input_hashes(root,store,report):
     calendar = calendar_at(root,instant(report['asOf']))
     hashes = {name:sha(root/name) for name in (*CODE,*calendar.extensions)}
