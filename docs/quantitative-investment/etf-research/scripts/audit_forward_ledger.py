@@ -7,19 +7,23 @@ from decimal import Decimal as D, ROUND_HALF_UP, localcontext
 from fractions import Fraction
 import json
 
-from forward_milestones import ROOT, prove_milestones, report
+from forward_milestones import ROOT, prove_milestones, reconcile_milestone, report
 from observation_price_inputs import admitted_operation, admitted_prices, published_account_bundle
 from etf_research.accounting import money
 from etf_research.baselines import RULES, SCENARIOS, SYMBOLS, fill_price
 from etf_research.forward import START, prefix_digest
 from etf_research.official_history import parse_dayk
 from etf_research.policy_events import TZ, instant
-from etf_research.publication import read
+from etf_research.publication import inside, read, sha
 
 
 BENEFITS = ('carryPriceCny', 'tradePriceCny', 'dividendIncomeCny')
 COSTS = ('commissionCny', 'sellTaxCny', 'slippageCny')
 FIELDS = (*BENEFITS, *COSTS, 'dividendPaidCny')
+OPENING_CHECKPOINTS = (
+    ('2026-11-05','reports/2026-11-05-long-history/forward_checkpoint.json'),
+    ('2026-11-06','reports/2026-11-06-close/forward_checkpoint.json'),
+)
 
 
 def dividend_expectations(data, days, holdings):
@@ -242,6 +246,57 @@ def same_rate(actual, expected):
     return abs(actual-expected)<=1e-12
 
 
+def audit_opening_history(root, state, data, observed):
+    """Bind the audited account prefix to the original marks and earliest verified publication."""
+    def check(snapshot, day):
+        metrics = report(root,snapshot,observed)
+        if (snapshot['as_of']!=day or not reconcile_milestone(state,snapshot)
+                or snapshot['admitted_prefix_sha256']!=prefix_digest(data,date.fromisoformat(day))):
+            raise ValueError(f'Opening ledger or input prefix differs for {day}')
+        return metrics
+
+    opening = []
+    for day, name in OPENING_CHECKPOINTS:
+        path = inside(root,name)
+        original = read(path)
+        metrics = check(original,day)
+        observed_run = admitted_operation(root,date.fromisoformat(day),observed,first=True)
+        early_receipt = None
+        if observed_run is not None:
+            record,folder = observed_run
+            early_receipt = dict(operation=folder.relative_to(root).as_posix(),mode=record['mode'],
+                                 completedAt=instant(record['finished_at_utc']).astimezone(TZ).isoformat(),
+                                 resultSha256=sha(folder/'result.json'),
+                                 hasAccountPointers=bool(record.get('account_before') and record.get('account_after')))
+        opening.append(dict(session=day, checkpoint=name, fileSha256=sha(path),
+                            checkpointSha256=original['checkpoint_sha256'], valuationSessions=metrics['valuationSessions'],
+                            accounts=len(metrics['progress']), trades=sum(row['trades'] for row in metrics['progress'].values()),
+                            initialBalancesCny=sorted({row['initialCny'] for row in metrics['progress'].values()}),
+                            earliestOperation=early_receipt))
+
+    selected = admitted_operation(root,None,observed,require_account_binding=True,first=True)
+    if selected is None:
+        raise ValueError('Earliest bound publication is unavailable')
+    operation, folder = selected
+    pointer, bundle, available, _ = published_account_bundle(root,operation,observed)
+    first = read(bundle/'forward_checkpoint.json')
+    check(first,pointer['as_of'])
+    before = operation['account_before']
+    prior_path = inside(root,before['checkpoint'])
+    predecessor = read(prior_path)
+    check(predecessor,before['as_of'])
+    if (first['checkpoint_sha256']!=pointer['checkpoint_sha256']
+            or predecessor['checkpoint_sha256']!=before['checkpoint_sha256']
+            or before['as_of']>=pointer['as_of']):
+        raise ValueError('Earliest bound publication checkpoints do not reconcile')
+    return dict(checkpoints=opening, firstBoundPublication=dict(
+        session=pointer['as_of'], availableAt=available.astimezone(TZ).isoformat(),
+        operation=folder.relative_to(root).as_posix(), operationManifestSha256=sha(folder/'manifest.json'),
+        checkpointSha256=first['checkpoint_sha256'], predecessor=before['checkpoint'],
+        predecessorSession=before['as_of'], predecessorSha256=predecessor['checkpoint_sha256'],
+        predecessorFileSha256=sha(prior_path)))
+
+
 def audit_forward_accounts(root, observed):
     selected = published_forward_inputs(root, observed)
     if selected is None:
@@ -267,6 +322,7 @@ def audit_forward_accounts(root, observed):
             raise ValueError(f'{key}: {error}') from error
     milestones = prove_milestones(root,state,observed,metrics)['milestones']
     anniversaries = audit_anniversaries(accounts,milestones)
+    opening = audit_opening_history(root,state,data,observed)
     return dict(schemaVersion=1, status='verified', asOf=observed.astimezone(TZ).isoformat(),
                 through=state['as_of'], valuationSessions=len(days), returnIntervals=len(days)-1,
                 verifiedValuations=len(days)*len(accounts), checkpointSha256=state['checkpoint_sha256'],
@@ -274,7 +330,7 @@ def audit_forward_accounts(root, observed):
                 fillsOutsideDailyRange=sum(len(row['fillsOutsideDailyRange']) for row in accounts.values()),
                 publicationAvailableAt=instant(prices['availableAt']).astimezone(TZ).isoformat(),
                 operation=folder.relative_to(root).as_posix(), sourceEvidence=prices['evidence'], accounts=accounts,
-                anniversaryEvidence=anniversaries)
+                anniversaryEvidence=anniversaries, openingEvidence=opening)
 
 
 def main():

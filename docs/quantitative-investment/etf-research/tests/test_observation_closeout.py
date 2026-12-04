@@ -395,6 +395,13 @@ class StudyCloseoutTests(unittest.TestCase):
             self.assertEqual(read(output/'result.json')['sampleLedger'], ledger)
             self.assertEqual(read(output/'result.json'),ready)
             self.assertIn(RECEIPT['archiveSha256'],(output/'README.md').read_text(encoding='utf-8'))
+            origin = dict(checkpoints=[{'session':'2026-11-05'},{'session':'2026-11-06'}],
+                          firstBoundPublication=dict(availableAt='2026-11-09T17:10:08+08:00',
+                                                     predecessorSession='2026-11-06'))
+            origin_text = closeout.render(dict(ready,forwardAccounting=dict(
+                verifiedValuations=378,fillsOutsideDailyRange=0,openingEvidence=origin)))
+            self.assertIn('原始检查点 2026-11-05、2026-11-06 与后续账本逐户对账',origin_text)
+            self.assertIn('2026-11-09T17:10:08+08:00，接续 2026-11-06 日检查点',origin_text)
             with_accounts = dict(ready, forward=dict(checkpointSha256='a'*64))
             accounting = dict(checkpointSha256='a'*64, verifiedValuations=378)
             full_output = Path(directory)/'report-with-forward-accounts'

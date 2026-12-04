@@ -1,3 +1,4 @@
+from copy import deepcopy
 from datetime import date
 from decimal import Decimal as D
 from pathlib import Path
@@ -8,12 +9,30 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 
-from audit_forward_ledger import audit_anniversaries, reconcile_account
+from audit_forward_ledger import audit_anniversaries, audit_opening_history, published_forward_inputs, reconcile_account
 from etf_research.accounting import Dividend
+from etf_research.policy_events import instant
 from forward_milestones import screen
 
 
 class ForwardLedgerAuditTests(unittest.TestCase):
+    def test_opening_reconciles_original_marks_and_first_bound_predecessor(self):
+        cutoff = instant('2026-11-09T17:10:08.583372+08:00')
+        state, _, prices, _, _ = published_forward_inputs(ROOT,cutoff)
+        result = audit_opening_history(ROOT,state,prices['data'],cutoff)
+        anchor, following = result['checkpoints']
+        self.assertEqual((anchor['valuationSessions'],anchor['accounts'],anchor['trades']),(1,18,0))
+        self.assertEqual([D(value) for value in anchor['initialBalancesCny']],[D('100000')])
+        self.assertEqual(following['trades'],21)
+        self.assertFalse(following['earliestOperation']['hasAccountPointers'])
+        self.assertEqual(result['firstBoundPublication']['predecessorSha256'],following['checkpointSha256'])
+        self.assertEqual(result['firstBoundPublication']['availableAt'],cutoff.isoformat())
+        altered = deepcopy(state)
+        next(iter(altered['portfolios'].values()))['daily'][0]['equity'] = '90000'
+        with self.assertRaisesRegex(ValueError,'Opening ledger or input prefix differs'):
+            audit_opening_history(ROOT,altered,prices['data'],cutoff)
+        self.assertIsNone(published_forward_inputs(ROOT,instant('2026-11-09T17:10:08.583371+08:00')))
+
     def test_anniversaries_use_the_bound_close_and_check_targets_and_benchmarks(self):
         days = tuple(map(date.fromisoformat, ('2026-11-05','2027-05-04','2027-05-05','2027-11-04',
                                              '2027-11-05','2027-11-08','2028-11-03','2028-11-06','2028-11-07')))

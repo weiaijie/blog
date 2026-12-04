@@ -217,6 +217,13 @@ def render(result):
         accounting = result['forwardAccounting']
         lines.extend(['', f"逐户复算 {accounting['verifiedValuations']} 条收盘账本，"
                       "逐日对账价格损益、分红、费用、现金和应收。"])
+        opening = accounting.get('openingEvidence')
+        if opening is not None:
+            days = '、'.join(row['session'] for row in opening['checkpoints'])
+            first = opening['firstBoundPublication']
+            lines.append(f"原始检查点 {days} 与后续账本逐户对账。"
+                         f"最早可核验前后指针的发布时间为 {first['availableAt']}，"
+                         f"接续 {first['predecessorSession']} 日检查点。")
         completed = [str(review['months']) for review in accounting.get('anniversaryEvidence', ())
                      if review['checkedAccounts']]
         if completed:

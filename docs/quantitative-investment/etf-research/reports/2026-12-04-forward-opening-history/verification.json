@@ -1,0 +1,56 @@
+{
+  "asOf": "2026-12-03T22:20:00.673760+08:00",
+  "through": "2026-12-03",
+  "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+  "verifiedValuations": 378,
+  "simulatedTrades": 24,
+  "openingEvidence": {
+    "checkpoints": [
+      {
+        "session": "2026-11-05",
+        "checkpoint": "reports/2026-11-05-long-history/forward_checkpoint.json",
+        "fileSha256": "b95aeb032bb5978794f3f23a609f9c9d4a8e0b37985a5a7d94e4862dfdd1df50",
+        "checkpointSha256": "e11f23cb1d2a62e56590fa30f804721de74d1f7f2e6d353a80ee92eaacfb659d",
+        "valuationSessions": 1,
+        "accounts": 18,
+        "trades": 0,
+        "initialBalancesCny": [
+          "100000"
+        ],
+        "earliestOperation": null,
+        "originalCommit": "eca32fa10b6176520f006e684b2837037717664b"
+      },
+      {
+        "session": "2026-11-06",
+        "checkpoint": "reports/2026-11-06-close/forward_checkpoint.json",
+        "fileSha256": "6a447a1a22d48f28b2414fa86909ff96eaf94e059958c3792fbb9a2c7c389e09",
+        "checkpointSha256": "ae5c0f77a8d6ffe51fc3bb9030c971097957e1e982d5033017b0b16c5997d418",
+        "valuationSessions": 2,
+        "accounts": 18,
+        "trades": 21,
+        "initialBalancesCny": [
+          "100000"
+        ],
+        "earliestOperation": {
+          "operation": "reports/operations/20261106T111711Z-04b80aa9",
+          "mode": "validation_refresh",
+          "completedAt": "2026-11-06T19:17:17.073010+08:00",
+          "resultSha256": "0229c79084cdf17a24535bf5bb26ff9a058a86dd8aef56a1bcb44f77dd3976cf",
+          "hasAccountPointers": false
+        },
+        "originalCommit": "515c8f90b526e81c072d45663aeb05a9a798f59d"
+      }
+    ],
+    "firstBoundPublication": {
+      "session": "2026-11-09",
+      "availableAt": "2026-11-09T17:10:08.583372+08:00",
+      "operation": "reports/operations/20261109T091000Z-1e64c9a0",
+      "operationManifestSha256": "468976ebe01b8f4aaf1d7c8b244110d7d33d5b16c789e91db7aff724ddd5d0ee",
+      "checkpointSha256": "4c7385aac941ae94c962f579c4135041d72605a1a86984e2a3527c85c88e26c1",
+      "predecessor": "reports/daily/20261107T135033-e268ce3b/forward_checkpoint.json",
+      "predecessorSession": "2026-11-06",
+      "predecessorSha256": "ae5c0f77a8d6ffe51fc3bb9030c971097957e1e982d5033017b0b16c5997d418",
+      "predecessorFileSha256": "6a447a1a22d48f28b2414fa86909ff96eaf94e059958c3792fbb9a2c7c389e09"
+    }
+  }
+}

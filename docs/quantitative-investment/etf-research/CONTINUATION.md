@@ -1,5 +1,7 @@
 # 自主接续入口
 
+18 户起始检查点和最早绑定发布已与后续账本接续验证，并进入结题复算。[起始账本和发布时间](reports/2026-12-04-forward-opening-history/README.md)
+
 收盘日志已核对五日 36 次行情操作和 10 次 systemd 拒绝启动，分别保留原回执与管理器时间。[服务与行情回执对账](reports/2026-12-04-daily-service-journal/README.md)
 
 按 20:15 统一复核 21 个交易日的收盘证据。16 日当晚准时、3 日公告核验后补发、2 日留待早期证据核对。[截止时点及原件](reports/2026-12-04-close-deadline-readiness/README.md)
