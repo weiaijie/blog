@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "published": {
+    "through": "2026-12-03T14:20:00.673760+00:00",
+    "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "batches": 7
+  },
+  "evaluation": {
+    "status": "reproduced",
+    "archiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da",
+    "trainingLabelAudit": {
+      "verified": 0
+    },
+    "forecastAudit": {
+      "reproducedForecasts": 0,
+      "reproducedModels": 0,
+      "forecasts": [],
+      "models": []
+    },
+    "labelAudit": {
+      "reproduced": 0,
+      "complete": 0,
+      "missing": 0,
+      "windows": []
+    }
+  },
+  "closeout": {
+    "schemaVersion": 1,
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "status": "observation_in_progress",
+    "evaluationArchiveSha256": "73713dddcbdae2ec7d6c9ef2b9ab193baa8a9b2ce3488b80dc8bd144ab2af9da"
+  },
+  "releasePreflight": {
+    "status": "up_to_date",
+    "accountPreparedThrough": "2026-12-03",
+    "accountDays": 0,
+    "failedAttempts": 0,
+    "failureScanFrom": "2026-12-03",
+    "batches": [],
+    "deferredBatches": [],
+    "files": 0
+  },
+  "isolatedCheck": {
+    "realAdmittedPrices": true,
+    "hypotheticalOpening": true,
+    "accountingCases": 6,
+    "marksPerCase": 6,
+    "targetMismatchRejected": true,
+    "exactFoldCutoffRejected": true,
+    "cachedAuditReused": true,
+    "forecastFixtureDates": 42,
+    "policyExclusionModelTrainingChecked": true
+  }
+}

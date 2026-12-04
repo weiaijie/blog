@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
-from audit_observation_repository import EXPERIMENT, PROTOCOL, reproduce_evaluation
+from audit_observation_repository import EXPERIMENT, PROTOCOL, reproduce_evaluation, reproduce_training_labels
 from observation_economic_audit import audit_economic_windows
 from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
 from observation_out_of_sample import calendar_plan, evaluate
@@ -199,6 +199,44 @@ class StudyCloseoutTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Conflicting.*2026-04-02'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
 
+    def test_training_labels_reuse_original_audit_and_reject_wrong_targets_or_ready_time(self):
+        date_str = '2026-04-02'
+        ready = '2026-04-09T20:15:00+08:00'
+        row = dict(entryDay=date_str, anchorDay='2026-04-01', lastSession='2026-04-09',
+                   labelReadyAt=ready, labelArchiveSha256='a'*64, targets=[0.01,0.02],
+                   decisionArchiveSha256='b'*64, decisionReceiptSha256='c'*64)
+        cohort = dict(trainingCutoff='2026-04-10T00:00:00+08:00', rows=[row])
+        decision = dict(archiveSha256='b'*64, receiptSha256='c'*64)
+        outcome = dict(terminalReturn='0.01',maxDrawdown='0.02')
+        receipt = dict(entryDay=date_str,archiveSha256='a'*64,labelReadyAt=ready,
+                       path=f"reports/research-labels/{date_str}/{'d'*32}")
+        payload = dict(entryDay=date_str,anchorDay=row['anchorDay'],lastSession=row['lastSession'],
+                       observedAt='2026-04-09T20:14:59+08:00',decision=decision,
+                       labels=dict(stock_bond_50_50=dict(base=outcome)))
+        proof = dict(status='evidence_complete', receipt=receipt, reproducedPayload=payload,
+                     accountingAudit=dict(matchedCases=6))
+        with (patch('observation_decision_status.decision_row'),
+              patch('audit_observation_repository.verify_session_label',return_value=proof) as verify):
+            checked = {}
+            result = reproduce_training_labels(ROOT,ROOT,ROOT,cohort,checked)
+            self.assertEqual(result['verified'],1)
+            self.assertEqual(result['windows'][0]['evidenceCutoff'],payload['observedAt'])
+            self.assertEqual(result['windows'][0]['receiptPath'], receipt['path']+'/receipt.json')
+            self.assertEqual(result['windows'][0]['accountingAudit']['matchedCases'],6)
+            self.assertEqual(reproduce_training_labels(ROOT,ROOT,ROOT,cohort,checked),result)
+            self.assertEqual(verify.call_count,1)
+            row['targets'][1] = 0.3
+            with self.assertRaisesRegex(ValueError,'2026-04-02.*Training targets differ'):
+                reproduce_training_labels(ROOT,ROOT,ROOT,cohort,checked)
+            row['targets'][1] = 0.02
+            row['labelReadyAt'] = cohort['trainingCutoff']
+            with self.assertRaisesRegex(ValueError,'not ready before the fold cutoff'):
+                reproduce_training_labels(ROOT,ROOT,ROOT,cohort,checked)
+            row['labelReadyAt'] = ready
+            proof['accountingAudit'] = None
+            with self.assertRaisesRegex(ValueError,'Training label differs from its sealed evidence'):
+                reproduce_training_labels(ROOT,ROOT,ROOT,cohort,{})
+
     def test_fold_mae_reconciles_weighted_totals_and_keeps_an_empty_fold(self):
         report = self.sample()
         starts = ['2026-01-09','2026-04-09','2026-07-09']
@@ -245,7 +283,7 @@ class StudyCloseoutTests(unittest.TestCase):
             self.assertEqual(checked['blockIntervalAudit'],{'mocked':True})
             intervals.assert_called_once_with(report,labels,forecasts,{})
             label_replay.assert_called_once_with(ROOT,root,root,report,include_outcomes=True)
-            forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True)
+            forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True,training_labels={})
         rows = audit['reconciledComparisons']['combined']
         self.assertEqual([row['pairedDays'] for row in rows],[2,1,0])
         self.assertEqual(rows[0]['meanPairedImprovement'],[0.015625,0.015625])

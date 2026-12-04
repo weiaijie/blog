@@ -87,6 +87,22 @@ class SealObservationForecastsTests(unittest.TestCase):
             fixture = fixture_cohort()['rows']
             fixture[39]['vectors']['margin'] = fixture[39]['vectors']['baseline']+[0.054]
             training_rows = {date.fromisoformat(row['entryDay']): row for row in fixture}
+            for entry, row in training_rows.items():
+                row.update(anchorDay=str(label_window(ROOT,entry).anchor), labelArchiveSha256='1'*64,
+                           decisionArchiveSha256='2'*64, decisionReceiptSha256='3'*64)
+
+            def replay_training_label(project, root, store, day, cutoff, decision):
+                row = training_rows[day]
+                terminal, drawdown = row['targets']
+                label = dict(terminalReturn=terminal,maxDrawdown=drawdown)
+                replay = dict(entryDay=str(day),anchorDay=row['anchorDay'],lastSession=row['lastSession'],
+                              observedAt=row['labelReadyAt'],labels=dict(stock_bond_50_50=dict(base=label)),
+                              decision=dict(archiveSha256=row['decisionArchiveSha256'],
+                                            receiptSha256=row['decisionReceiptSha256']))
+                receipt = dict(archiveSha256=row['labelArchiveSha256'], entryDay=str(day),
+                               labelReadyAt=row['labelReadyAt'],path=f"reports/research-labels/{day}/{'e'*32}")
+                return dict(status='evidence_complete', receipt=receipt, reproducedPayload=replay,
+                            accountingAudit={'matchedCases':6})
 
             def admission(root, store, entry, window, origin, cutoff, observed):
                 self.assertEqual(observed, FIT_TIME)
@@ -175,11 +191,20 @@ class SealObservationForecastsTests(unittest.TestCase):
                           modelArchiveSha256=saved['model']['archiveSha256'],eventIds=[])
             report=dict(asOf=at.isoformat(),comparisons={
                 variant:{'coverage':[dict(citation)]} for variant in ('etf','margin')})
-            with patch.object(trainer,'admitted_row',side_effect=admission):
+            with (patch.object(trainer,'admitted_row',side_effect=admission),
+                  patch('audit_observation_repository.verify_session_label', side_effect=replay_training_label)):
                 proof=reproduce_evaluation_forecasts(ROOT,restored,merged/'archive',report)
                 self.assertEqual((proof['reproducedForecasts'],proof['reproducedModels']), (1,1))
                 self.assertEqual(proof['models'][0]['admittedDays'],42)
                 self.assertEqual(proof['models'][0]['trainingDays']['etf'],42)
+                self.assertEqual(proof['models'][0]['trainingLabelAudit']['verified'],42)
+                checked = {}
+                audit = reproduce_policy_exclusions(ROOT,restored,merged/'archive',
+                                                    dict(asOf=at.isoformat(),comparisons={'policy':{
+                                                        'coverage':[dict(policy_row,policyExclusion=dict(exclusion,eventIds=['event-0']))]}}),
+                                                    training_labels=checked)
+                self.assertEqual(len(checked),42)
+                self.assertEqual(audit['models'][0]['trainingLabelAudit']['verified'],42)
                 self.assertEqual(proof['forecasts'][0]['citedVariants'],{'etf':[],'margin':[]})
                 economy_only = dict(asOf=at.isoformat(),comparisons={'etf':{
                     'coverage':[citation],

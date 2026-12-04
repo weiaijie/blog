@@ -12,6 +12,7 @@ from etf_research.publication import create, read, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from audit_observation_repository import PROTOCOL, reproduce_training_labels
 from observation_label_accounting_audit import audit_book, match_sealed_book, reconcile_complete_payload
 from observation_labels import assemble_label, check_opens, label_window, match_opening, serial_results
 from etf_research.baselines import SCENARIOS
@@ -158,6 +159,53 @@ class OpeningAndLabelTests(unittest.TestCase):
         final_price['evidence']=[]
         with self.assertRaisesRegex(ValueError,'could not bind the final close'):
             reconcile_complete_payload(ROOT,payload)
+
+    def test_training_audit_replays_archived_prices_and_six_cost_cases(self):
+        # Use admitted historical bars with explicitly hypothetical opening evidence in isolation.
+        observed = instant(read(PROOF)['observedAt'])
+        window = label_window(ROOT,DAY,observed)
+        anchor_at = window.cutoff - timedelta(seconds=20)
+        anchor = admitted_prices(ROOT,window.anchor,anchor_at)
+        final = admitted_prices(ROOT,window.last,observed)['data']
+        quotes = {symbol:[dict(status='tradable',openingPrice=str(bars[DAY].open),
+                               reference=str(bars[window.anchor].close))] for symbol,bars in final.bars.items()}
+        with tempfile.TemporaryDirectory() as directory:
+            root,store = Path(directory)/'observations',Path(directory)/'archive'
+            for name in (BASE_PATH,PROTOCOL):
+                path = root/name
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((ROOT/name).read_bytes())
+            decision_path = f"{sealer.DECISIONS}/{DAY}/{'b'*32}"
+            folder = root/decision_path
+            create(folder/'records/decision.json',dict(startedAt=anchor_at.isoformat()))
+            create(folder/'records/inputs.json',dict(cells={
+                key: dict(evidence=anchor['evidence']) for key in ('stockReturn5','bondReturn5')}))
+            create(folder/'receipt.json',dict(study='isolated historical accounting'))
+            sealed = dict(status='eligible_inputs',entryDay=str(DAY),decisionPath=decision_path,
+                          archiveSha256='c'*64,availableVariants={'baseline':True})
+            decision = dict(status='eligible_inputs',latest=dict(id=folder.name,archiveSha256='c'*64,
+                                                                receiptSha256=sha(folder/'receipt.json')))
+            ready = observed + timedelta(seconds=1)
+            with (patch('observation_labels.verify_decision',return_value=sealed),
+                  patch('observation_labels.check_opens',return_value=(quotes,[],[])),
+                  patch('observation_decision_status.decision_row',return_value=decision),
+                  patch.object(sealer,'now',return_value=ready),patch.object(sealer,'BINDINGS',(PROTOCOL,)),
+                  patch('etf_research.evidence_archive.datetime') as clock):
+                clock.now.return_value=ready
+                payload=assemble_label(ROOT,root,store,DAY,observed,decision_folder=folder)
+                self.assertEqual(payload['status'],'evidence_complete')
+                self.assertEqual(len(payload['prices']),6)
+                receipt=sealer.archive_label(root,store,'a'*32,payload)
+                primary=payload['labels']['stock_bond_50_50']['base']
+                row=dict(entryDay=str(DAY),anchorDay=str(window.anchor),lastSession=str(window.last),
+                         labelReadyAt=receipt['labelReadyAt'],labelArchiveSha256=receipt['archiveSha256'],
+                         decisionArchiveSha256='c'*64,decisionReceiptSha256=sha(folder/'receipt.json'),
+                         targets=[float(primary[key]) for key in ('terminalReturn','maxDrawdown')])
+                cohort=dict(trainingCutoff=(ready+timedelta(hours=1)).isoformat(),rows=[row])
+                proof=reproduce_training_labels(ROOT,root,store,cohort,{})
+                self.assertEqual(proof['verified'],1)
+                self.assertEqual(proof['windows'][0]['accountingAudit']['matchedCases'],6)
+                self.assertEqual(proof['windows'][0]['evidenceCutoff'],observed.isoformat())
 
     def test_independent_marks_reconcile_all_fee_scenarios_and_dividend_cash(self):
         window=label_window(ROOT,DAY)

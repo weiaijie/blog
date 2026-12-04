@@ -327,7 +327,49 @@ def reproduce_evaluation_labels(project, root, store, report, *, include_outcome
                 missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
 
 
-def reproduce_model_cohort(project, root, store, model, observed):
+def reproduce_training_labels(project, root, store, cohort, checked):
+    """Independently rebuild the labels used by a sealed model at their original evidence cutoffs."""
+    from observation_decision_status import decision_row
+    from observation_labels import EVIDENCE_ERRORS
+    from etf_research.observation_experiment import label_vector
+
+    cutoff = instant(cohort['trainingCutoff'])
+    windows = []
+    for row in cohort['rows']:
+        day = date.fromisoformat(row['entryDay'])
+        archive = row['labelArchiveSha256']
+        key = day, archive
+        try:
+            if instant(row['labelReadyAt']) >= cutoff:
+                raise ValueError('Training label was not ready before the fold cutoff')
+            proof = checked.get(key)
+            if proof is None:
+                decision = decision_row(root, store, day, cutoff, planned=True)
+                proof = verify_session_label(project, root, store, day, cutoff, decision)
+            receipt, replay = proof['receipt'], proof['reproducedPayload']
+            accounting = proof.get('accountingAudit')
+            if (proof['status'] != 'evidence_complete' or receipt is None or replay is None or accounting is None
+                    or receipt['archiveSha256'] != archive or receipt['entryDay'] != str(day)
+                    or instant(receipt['labelReadyAt']) != instant(row['labelReadyAt'])
+                    or replay['entryDay'] != str(day) or replay['anchorDay'] != row['anchorDay']
+                    or replay['lastSession'] != row['lastSession']
+                    or replay['decision']['archiveSha256'] != row['decisionArchiveSha256']
+                    or replay['decision']['receiptSha256'] != row['decisionReceiptSha256']):
+                raise ValueError('Training label differs from its sealed evidence')
+            targets = list(label_vector(replay['labels']['stock_bond_50_50']['base']))
+            if targets != row['targets']:
+                raise ValueError('Training targets differ from the original five-day accounting')
+            checked[key] = proof
+            windows.append(dict(entryDay=str(day), archiveSha256=archive, receiptPath=receipt['path']+'/receipt.json',
+                                decisionArchiveSha256=row['decisionArchiveSha256'], readyAt=receipt['labelReadyAt'],
+                                evidenceCutoff=replay['observedAt'], lastSession=replay['lastSession'], targets=targets,
+                                timerEvidence=receipt.get('timerEvidence'), accountingAudit=accounting))
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Training label could not be reproduced for {day} ({archive}): {error}') from error
+    return dict(verified=len(windows), windows=windows)
+
+
+def reproduce_model_cohort(project, root, store, model, observed, *, training_labels=None):
     from train_observation_models import build_cohort, verify_model
 
     receipt, packet = verify_model(root, store, safe_path(root, model['path']), observed=observed)
@@ -342,13 +384,16 @@ def reproduce_model_cohort(project, root, store, model, observed):
     rebuilt = build_cohort(root, store, saved['studyOrigin'], start, end, original_observed)
     if rebuilt != saved:
         raise ValueError(f'Model cohort does not reproduce for the fold starting {start}')
+    checked = {} if training_labels is None else training_labels
+    label_audit = reproduce_training_labels(project, root, store, rebuilt, checked)
     return dict(archiveSha256=receipt['archiveSha256'], path=receipt['path'], fold=saved['fold'],
                 trainingCutoff=saved['trainingCutoff'], observedAt=saved['observedAt'],
                 admittedDays=len(rebuilt['rows']), excludedDays=len(rebuilt['exclusions']),
-                trainingDays={name: fit['trainingDays'] for name, fit in packet['comparisons'].items()})
+                trainingDays={name: fit['trainingDays'] for name, fit in packet['comparisons'].items()},
+                trainingLabelAudit=label_audit)
 
 
-def reproduce_evaluation_forecasts(project, root, store, report, *, include_predictions=False):
+def reproduce_evaluation_forecasts(project, root, store, report, *, include_predictions=False, training_labels=None):
     """Verify cited predictions and rebuild each model from the restored pre-fold ledger."""
     from observation_labels import EVIDENCE_ERRORS
     from seal_observation_forecasts import LOG, reproduce_forecast
@@ -375,6 +420,7 @@ def reproduce_evaluation_forecasts(project, root, store, report, *, include_pred
     cutoff = instant(report['asOf'])
     protocol_hash = sha(project/PROTOCOL) if references else None
     predictions, models = [], {}
+    checked = {} if training_labels is None else training_labels
     for day, (archive, sealed_at, model_archive, fold) in sorted(references.items()):
         try:
             if instant(sealed_at) > cutoff:
@@ -404,7 +450,7 @@ def reproduce_evaluation_forecasts(project, root, store, report, *, include_pred
                     raise ValueError(f'{variant} prediction or event IDs differ from the evaluation citation')
             if model_archive not in models:
                 models[model_archive] = reproduce_model_cohort(
-                    project, root, store, model, instant(packet['computedAt']))
+                    project, root, store, model, instant(packet['computedAt']), training_labels=checked)
             summary = dict(entryDay=str(day), archiveSha256=archive, sealedAt=sealed_at,
                            modelArchiveSha256=model_archive, citedVariants=variants)
             if include_predictions or economic_days:
@@ -420,12 +466,12 @@ def reproduce_evaluation_forecasts(project, root, store, report, *, include_pred
                 forecasts=predictions, models=list(models.values()))
 
 
-def reproduce_policy_exclusions(project, root, store, report):
+def reproduce_policy_exclusions(project, root, store, report, *, training_labels=None):
     """Verify the archived predictions behind the named policy exclusions."""
     from seal_observation_forecasts import LOG, reproduce_forecast
     from train_observation_models import verify_model
 
-    checked = {}
+    checked, models = {}, {}
 
     def source(day, digest, observed):
         key = day, digest
@@ -440,6 +486,12 @@ def reproduce_policy_exclusions(project, root, store, report):
             if (instant(receipt['forecastSealedAt'])>observed or
                     packet['codeSha256'].get(PROTOCOL)!=sha(project/PROTOCOL)):
                 raise ValueError(f'Policy exclusion forecast is outside the sealed research evidence for {day}')
+            if training_labels is not None:
+                model = packet['model']
+                archive = model['archiveSha256']
+                if archive not in models:
+                    models[archive] = reproduce_model_cohort(project, root, store, model, instant(packet['computedAt']),
+                                                             training_labels=training_labels)
             checked[key] = receipt, packet
         receipt, packet = checked[key]
         if instant(receipt['forecastSealedAt'])>observed:
@@ -485,7 +537,10 @@ def reproduce_policy_exclusions(project, root, store, report):
                 raise ValueError(f'Unknown policy exclusion source for {variant} on {day}')
             exclusions.append(dict(entryDay=day, variant=variant, **proof, trainingEventIds=training_events,
                                    priorValidationEventIds=[event for event in events if event not in training_events]))
-    return dict(verified=len(exclusions), exclusions=exclusions)
+    result = dict(verified=len(exclusions), exclusions=exclusions)
+    if training_labels is not None:
+        result['models'] = list(models.values())
+    return result
 
 
 def reproduce_evaluation(project, root, store, receipt, report):
@@ -514,12 +569,15 @@ def reproduce_evaluation(project, root, store, receipt, report):
     include_errors = any('baselineMae' in group['score'] for group in report['comparisons'].values())
     include_economics = any('averages' in group['economics'] for group in report['comparisons'].values())
     labels = reproduce_evaluation_labels(project, root, store, report, include_outcomes=include_errors)
-    forecasts = reproduce_evaluation_forecasts(project, root, store, report, include_predictions=include_errors)
+    training_labels = {}
+    forecasts = reproduce_evaluation_forecasts(project, root, store, report, include_predictions=include_errors,
+                                               training_labels=training_labels)
+    exclusions = reproduce_policy_exclusions(project, root, store, report, training_labels=training_labels)
     result = dict(protocolSha256=source_hashes[PROTOCOL],
                   evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
                                              changedOrMissingFiles=len(sources)-len(matching)),
                   labelAudit=labels, forecastAudit=forecasts,
-                  policyExclusionAudit=reproduce_policy_exclusions(project, root, store, report))
+                  trainingLabelAudit=dict(verified=len(training_labels)), policyExclusionAudit=exclusions)
     if include_errors or include_economics:
         from observation_out_of_sample import calendar_plan
 

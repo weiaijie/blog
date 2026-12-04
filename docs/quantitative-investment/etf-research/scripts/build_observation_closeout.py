@@ -235,8 +235,11 @@ def render(result):
     forecast_audit = result['forecastAudit']
     lines.extend(['','## 模型、预测和标签复算','',
                   f"复算 {forecast_audit['reproducedForecasts']} 份预测，"
-                  f"并从封存的决策和标签重建 {forecast_audit['reproducedModels']} 份模型的训练样本。",
-                  f"评估引用的 {label_audit['reproduced']} 个不同日期已按原时点复算，"
+                  f"并从封存的决策和标签重建 {forecast_audit['reproducedModels']} 份模型的训练样本。"])
+    if 'trainingLabelAudit' in result:
+        lines.append(f"从各模型训练引用的行情与费用原件独立复算 "
+                     f"{result['trainingLabelAudit']['verified']} 个不同标签归档。")
+    lines.extend([f"评估引用的 {label_audit['reproduced']} 个不同日期已按原时点复算，"
                   f"其中 {label_audit['complete']} 份完整标签、{label_audit['missing']} 份缺证记录。",
                   '', '[完整评估、各日采集与入样证据、复算清单、各费用情景和 18 户原口径](result.json)', ''])
     return '\n'.join(lines)
