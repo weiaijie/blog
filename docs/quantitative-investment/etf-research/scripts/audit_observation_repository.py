@@ -537,6 +537,61 @@ def reproduce_evaluation(project, root, store, receipt, report):
     return result
 
 
+def verify_midterm_review(project, root, store, observed):
+    """Rebuild the first published six-month review and check its later copies."""
+    from datetime import datetime, time
+
+    from observation_out_of_sample import midterm_review
+    from run_research_observation import first_archive
+    from seal_observation_evaluation import LOG, verify_evaluation
+    from etf_research.observation_experiment import shifted_month
+
+    origin = first_archive(root, store, observed)
+    view = dict(asOf=observed.astimezone(TZ).isoformat(), studyOrigin=origin, cutoffAt=None,
+                review=None, firstReceipt=None, verifiedCopies=0, missingReviewArchives=[])
+    if origin is None:
+        return dict(view, status='observation_origin_pending')
+    due = shifted_month(date.fromisoformat(origin['date']), 6)
+    cutoff = datetime.combine(due, time.min, TZ)
+    view['cutoffAt'] = cutoff.isoformat()
+    if observed<cutoff:
+        return dict(view, status='awaiting_midterm')
+
+    sealed = []
+    through = str(observed.astimezone(TZ).date())
+    for path in sorted((root/LOG).glob('*/*/receipt.json')):
+        if not str(due)<=path.parent.parent.name<=through:
+            continue
+        if instant(read(path)['archiveVerifiedAt'])>observed:
+            continue
+        folder = safe_path(root, path.parent.relative_to(root).as_posix())
+        receipt, report = verify_evaluation(root, store, folder, observed=observed)
+        if report['studyOrigin']!=origin or instant(report['asOf'])<cutoff:
+            continue
+        review = report.get('midtermReview')
+        if review is None:
+            view['missingReviewArchives'].append(receipt['archiveSha256'])
+            continue
+        if review['studyOrigin']!=origin or instant(review['cutoffAt'])!=cutoff:
+            raise ValueError('Published midterm review uses a different origin or cutoff')
+        sealed.append((receipt, report, folder))
+    if not sealed:
+        return dict(view, status='awaiting_midterm_publication')
+
+    first, report, folder = min(sealed, key=lambda row:instant(row[0]['archiveVerifiedAt']))
+    saved = report['midtermReview']
+    bound = read(folder/'records/evaluation.json')['codeSha256']
+    for name in (PROTOCOL, EXPERIMENT):
+        if bound[name]!=sha(safe_path(project,name)):
+            raise ValueError('Midterm review differs from the registered research code')
+    if midterm_review(root, store, report)!=saved:
+        raise ValueError('Published midterm review does not reproduce at its frozen cutoff')
+    for receipt, copy, _ in sealed:
+        if copy['midtermReview']!=saved:
+            raise ValueError(f'Published midterm review changed in {receipt["archiveSha256"]}')
+    return dict(view, status='reproduced', review=saved, firstReceipt=first, verifiedCopies=len(sealed))
+
+
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):
     from observation_evaluation_status import latest_evaluation
 
@@ -638,6 +693,8 @@ def main():
                         help='Reconcile financing balances and verify the frozen buy-share input')
     checks.add_argument('--source-versions', action='store_true',
                         help='Compare same-date numeric versions across verified source receipts')
+    checks.add_argument('--midterm', action='store_true',
+                        help='Reproduce the first published six-month review and verify later copies')
     checks.add_argument('--evaluation', action='store_true',
                         help='Recompute the latest published evaluation available at the requested cutoff')
     checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
@@ -656,13 +713,13 @@ def main():
                      or args.opening_audit
                      or args.baseline_audit or args.sample_ledger or args.monthly_coverage is not None
                      or args.policy_input_audit is not None
-                     or args.fund_flow_audit or args.source_versions or wants_margin or wants_evaluation)
+                     or args.fund_flow_audit or args.source_versions or args.midterm or wants_margin or wants_evaluation)
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
     if args.as_of is not None and not (args.decision_day or args.label_accounting or args.opening_audit or args.baseline_audit
                                        or args.sample_ledger or args.monthly_coverage is not None
                                        or args.policy_input_audit is not None or args.fund_flow_audit
-                                       or args.source_versions or wants_margin or wants_evaluation):
+                                       or args.source_versions or args.midterm or wants_margin or wants_evaluation):
         parser.error('--as-of requires a decision or feature evidence query')
     if args.evaluation_archive is not None:
         from observation_evaluation_status import ARCHIVE_ID
@@ -737,6 +794,10 @@ def main():
             from observation_source_versions import audit_source_versions
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['sourceVersions'] = audit_source_versions(destination, observed)
+        if args.midterm:
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['midtermEvidence'] = verify_midterm_review(
+                ROOT, destination/'ledger', destination/'pack/archive', observed)
         if wants_evaluation:
             result['evaluationEvidence'] = verify_published_evaluation(
                 ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive,

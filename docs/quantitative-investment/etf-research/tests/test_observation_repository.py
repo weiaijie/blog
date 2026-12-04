@@ -1,7 +1,7 @@
 from copy import deepcopy
 from datetime import date, timedelta
 from pathlib import Path
-from shutil import copytree
+from shutil import copyfile, copytree
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from audit_observation_repository import (
-    CATALOG, EXPERIMENT, PROTOCOL, audit, margin_timing, verify_label_batch, verify_published_evaluation, verify_session, verify_session_label,
+    CATALOG, EXPERIMENT, PROTOCOL, audit, margin_timing, verify_label_batch, verify_midterm_review, verify_published_evaluation, verify_session, verify_session_label,
 )
 from observation_margin_reconciliation import decompose
 from etf_research.policy_events import instant
@@ -29,6 +29,72 @@ def first_published_batch():
 
 
 class ObservationRepositoryTests(unittest.TestCase):
+    def test_first_published_midterm_is_rebuilt_with_its_original_cutoff(self):
+        from observation_out_of_sample import evaluate, midterm_review
+        from pack_observation_evidence import export, restore_ledger
+        from seal_observation_evaluation import CALENDAR, archive_evaluation
+
+        origin = dict(date='2026-05-28',archiveVerifiedAt='2026-05-28T08:25:00+08:00')
+        boundary = instant('2026-11-28T00:00:00+08:00')
+        first = instant('2026-11-28T20:45:01+08:00')
+        second = instant('2026-11-29T20:45:02+08:00')
+        with TemporaryDirectory() as directory:
+            base=Path(directory)
+            root,store=base/'root',base/'archive'
+            (root/'reports/research-observation').mkdir(parents=True)
+            (store/'snapshots').mkdir(parents=True)
+            paths=(CALENDAR,EXPERIMENT,PROTOCOL,'config/research_observation.json')
+            for name in paths:
+                target=root/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                copyfile(ROOT/name,target)
+
+            def save(report, timestamp, invocation):
+                with (patch('seal_observation_evaluation.CODE', paths),
+                      patch('seal_observation_evaluation.now', return_value=timestamp),
+                      patch('etf_research.evidence_archive.datetime') as clock):
+                    clock.now.return_value=timestamp
+                    return archive_evaluation(root,store,report,invocation)
+
+            def policy_review(_root, _store, observed):
+                return dict(independentEventIds=[] if observed<origin_clock else
+                            ['after-start','late'] if observed>boundary else ['after-start'])
+
+            origin_clock=instant(origin['archiveVerifiedAt'])
+            with (patch('run_research_observation.first_archive',return_value=origin),
+                  patch('observation_out_of_sample.first_archive',return_value=origin),
+                  patch('observation_out_of_sample.review_progress',side_effect=policy_review)):
+                before=verify_midterm_review(ROOT,root,store,boundary-timedelta(microseconds=1))
+                self.assertEqual(before['status'],'awaiting_midterm')
+                self.assertIsNone(before['review'])
+                self.assertEqual(verify_midterm_review(ROOT,root,store,boundary)['status'],
+                                 'awaiting_midterm_publication')
+                snap=evaluate(root,store,first)
+                snap['midtermReview']=midterm_review(root,store,snap)
+                self.assertEqual(snap['midtermReview']['policy']['independentEventIds'],['after-start'])
+                first_receipt=save(snap,first,'a'*32)
+                newer=dict(snap,asOf=second.isoformat())
+                save(newer,second,'b'*32)
+                pack=base/'public-pack'
+                export(root,store,pack,second)
+                restored=base/'restored'
+                restore_ledger(pack,restored)
+                # This fixture has no source captures, so the pack has no collection paths.
+                (restored/'reports/research-observation').mkdir()
+                still_waiting=verify_midterm_review(ROOT,restored,pack/'archive',first-timedelta(microseconds=1))
+                self.assertEqual(still_waiting['status'],'awaiting_midterm_publication')
+                checked=verify_midterm_review(ROOT,restored,pack/'archive',second)
+                self.assertEqual(checked['firstReceipt'],first_receipt)
+                self.assertEqual(checked['verifiedCopies'],2)
+                self.assertEqual(checked['review'],snap['midtermReview'])
+                third=second+timedelta(seconds=1)
+                modified=deepcopy(newer)
+                modified['asOf']=third.isoformat()
+                modified['midtermReview']['policy']['independentEventIds'].append('late')
+                save(modified,third,'c'*32)
+                with self.assertRaisesRegex(ValueError,'Published midterm review changed'):
+                    verify_midterm_review(ROOT,root,store,third)
+
     def test_financing_components_reconcile_with_revised_prior_summary(self):
         previous = dict(detail={'600000': {'rzye': 100}, '600001': {'rzye': 20},
                                 '510300': {'rzye': 5}, '511010': {'rzye': 0}},
