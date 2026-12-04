@@ -5,7 +5,7 @@ import { getJson } from '../state';
 type Sample = {day:string; quoteAt:string; eligibleStocks:number;
   movement:{up:number;down:number;flat:number}; advancingShare:string};
 type Attempt = {run:string; mode:string|null; state:string; startedAt?:string; slot:string|null;
-  readyAt:string|null; snapshot:string|null; sample:Sample|null};
+  readyAt:string|null; lastCheckedAt?:string|null; snapshot:string|null; sample:Sample|null};
 type Coverage = {day:string; state:string; asOf:string; slots:string[]; nextSlot:string|null;
   attempts:Attempt[]; scheduledSample:Attempt|null; referenceSample:(Sample&{snapshot:string})|null};
 const endpoint='/api/v1/research/observation/breadth';
@@ -67,7 +67,12 @@ onBeforeUnmount(()=>pending?.abort());
         <h3>合格定时样本</h3>
         <p><strong>{{percent(data.scheduledSample.sample.advancingShare)}}</strong> 上涨占比 · {{number(data.scheduledSample.sample.eligibleStocks)}} 只可比股票</p>
         <p>上涨 {{number(data.scheduledSample.sample.movement.up)}} · 下跌 {{number(data.scheduledSample.sample.movement.down)}} · 平盘 {{number(data.scheduledSample.sample.movement.flat)}}</p>
-        <p class="muted">行情 {{clock(data.scheduledSample.sample.quoteAt)}} · 双盘回执 {{clock(data.scheduledSample.readyAt)}}</p>
+        <p class="muted">
+          行情 {{clock(data.scheduledSample.sample.quoteAt)}} · 首次核验 {{clock(data.scheduledSample.readyAt)}}
+          <template v-if="data.scheduledSample.lastCheckedAt && data.scheduledSample.lastCheckedAt!==data.scheduledSample.readyAt">
+            · 最近复核 {{clock(data.scheduledSample.lastCheckedAt)}}
+          </template>
+        </p>
       </section>
       <section v-if="data.referenceSample && !data.scheduledSample" class="breadth-result" aria-label="人工核验参考">
         <h3>{{data.referenceSample.day}} 人工核验参考</h3>
@@ -77,7 +82,7 @@ onBeforeUnmount(()=>pending?.abort());
       <ul v-if="data.attempts.length" class="attempts" aria-label="各次采集回执">
         <li v-for="attempt in data.attempts" :key="attempt.run">
           <strong>{{attempt.mode==='scheduled' ? '定时采集' : attempt.mode==='manual' ? '人工核验' : '待核对'}} · {{label(attempt.state)}}</strong>
-          <span>{{clock(attempt.startedAt)}}<template v-if="attempt.readyAt"> · 回执 {{clock(attempt.readyAt)}}</template></span>
+          <span>{{clock(attempt.startedAt)}}<template v-if="attempt.lastCheckedAt || attempt.readyAt"> · 回执 {{clock(attempt.lastCheckedAt ?? attempt.readyAt)}}</template></span>
           <details v-if="attempt.snapshot"><summary>归档校验值</summary><code>{{attempt.snapshot}}</code></details>
         </li>
       </ul>

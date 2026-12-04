@@ -122,26 +122,46 @@ def attempt_at(attempt, day, primary, secondary, observed):
         raise ValueError('Breadth attempt directory and start receipt differ')
     slot = eligible_slot(start,attempt.name)
     row = dict(run=attempt.name,mode=start['mode'],startedAt=start_at.isoformat(),slot=slot,
-               state='pending_receipt',readyAt=None,snapshot=None,sample=None)
+               state='pending_receipt',readyAt=None,lastCheckedAt=None,snapshot=None,sample=None)
     receipts = [read(p) for p in sorted((attempt/'delivery').glob('*.json'))]
     visible = [item for item in receipts if instant(item['checkedAt'])<=observed]
     if not visible:
         return row
-    delivery = max(visible,key=lambda item:instant(item['checkedAt']))
+    visible.sort(key=lambda item: instant(item['checkedAt']))
+    delivery = visible[-1]
     result_path = attempt/'evidence/result.json'
     result = read(result_path)
-    ready = instant(delivery['checkedAt'])
+    checked = instant(delivery['checkedAt'])
     computed = instant(result['checkedAt'])
-    if not start_at<=computed<=ready:
+    if not start_at <= computed <= checked:
         raise ValueError('Breadth receipt chronologies differ')
-    mirrored = check_delivery(attempt,delivery,primary,secondary,sha(result_path),sha(source))
-    row.update(readyAt=ready.isoformat(),snapshot=delivery['snapshot'],mirrorVerified=mirrored)
+    result_sha, start_sha = sha(result_path), sha(source)
+    mirrored = check_delivery(attempt, delivery, primary, secondary, result_sha, start_sha)
+    row.update(readyAt=checked.isoformat(), lastCheckedAt=checked.isoformat(),
+               snapshot=delivery['snapshot'], mirrorVerified=mirrored)
     if result['status']!='verified_pilot':
         return dict(row,state='blocked')
     summary = metrics(result)
     if summary['day']!=str(day):
         raise ValueError('Breadth result has a different decision day')
-    return dict(row,state='verified' if mirrored else 'mirror_pending',sample=summary if mirrored else None)
+    if not mirrored:
+        return dict(row, state='mirror_pending')
+
+    # A later verification of the same snapshot updates the check time only.
+    for earlier in visible[:-1]:
+        if earlier.get('snapshot')!=delivery['snapshot'] or earlier.get('mirrorStatus')!='verified':
+            continue
+        first = instant(earlier['checkedAt'])
+        if first < computed:
+            continue
+        try:
+            earlier_mirrored = check_delivery(attempt, earlier, primary, secondary, result_sha, start_sha)
+        except EVIDENCE_ERRORS:
+            continue
+        if earlier_mirrored:
+            row['readyAt'] = first.isoformat()
+            break
+    return dict(row, state='verified', sample=summary)
 
 
 def breadth_view(project, root, primary, secondary, day, observed):
@@ -152,7 +172,7 @@ def breadth_view(project, root, primary, secondary, day, observed):
         try:
             row = attempt_at(folder,day,primary,secondary,observed)
         except EVIDENCE_ERRORS:
-            row = dict(run=folder.name,mode=None,state='unverified',readyAt=None,slot=None,sample=None)
+            row = dict(run=folder.name,mode=None,state='unverified',readyAt=None,lastCheckedAt=None,slot=None,sample=None)
         if row is not None:
             rows.append(row)
     qualified = [row for row in rows if row.get('slot') and row['state']=='verified']

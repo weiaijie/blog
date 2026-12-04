@@ -19,7 +19,7 @@ def stamp(clock):
     return instant('2026-12-04T'+clock+'+08:00')
 
 
-def fake_attempt(root, *, scheduled=True):
+def fake_attempt(root, *, scheduled=True, first_mirror_status='verified'):
     attempt = root/'runs'/str(DAY)/RUN
     phase = stamp('18:10:00.250000')
     started = phase+timedelta(milliseconds=50)
@@ -32,7 +32,7 @@ def fake_attempt(root, *, scheduled=True):
     create(attempt/'evidence/result.json',dict(day=str(DAY),status='verified_pilot',checkedAt=stamp('18:11:00').isoformat(),
            breadth=dict(eligibleStocks=5,movement=dict(up=3,down=1,flat=1),advancingShare='0.6',
                         exchangeSnapshotAt=stamp('16:29:03').isoformat())))
-    create(attempt/'delivery/first.json',dict(checkedAt=stamp('18:12:00').isoformat(),snapshot='a'*64))
+    create(attempt/'delivery/first.json',dict(checkedAt=stamp('18:12:00').isoformat(),snapshot='a'*64, mirrorStatus=first_mirror_status))
     return attempt
 
 
@@ -69,6 +69,44 @@ class BreadthCoverageTests(unittest.TestCase):
                 invalid = breadth_view(ROOT,root,root,root,DAY,stamp('18:12:01'))
                 self.assertEqual(invalid['state'],'evidence_unverified')
                 self.assertIsNone(invalid['scheduledSample'])
+
+    def test_same_snapshot_recheck_keeps_the_first_verified_time(self):
+        with TemporaryDirectory() as folder, patch('observation_breadth_status.reference_sample', return_value=None):
+            root = Path(folder)
+            attempt = fake_attempt(root)
+            first = stamp('18:12:00')
+            later = stamp('18:35:05')
+            create(attempt/'delivery/recheck.json', dict(checkedAt=later.isoformat(),
+                   snapshot='a'*64, mirrorStatus='verified'))
+            with patch('observation_breadth_status.check_delivery', return_value=True):
+                for observed, checked in ((later, later), (later-timedelta(microseconds=1), first)):
+                    row = breadth_view(ROOT, root, root, root, DAY, observed)['scheduledSample']
+                    self.assertEqual(row['readyAt'], first.isoformat())
+                    self.assertEqual(row['lastCheckedAt'], checked.isoformat())
+
+    def test_unverified_historical_receipt_cannot_backdate_a_valid_recheck(self):
+        for status in ('failed', 'verified'):
+            with self.subTest(status=status), TemporaryDirectory() as folder, patch(
+                    'observation_breadth_status.reference_sample', return_value=None):
+                root = Path(folder)
+                attempt = fake_attempt(root, first_mirror_status=status)
+                later = stamp('18:35:05')
+                create(attempt/'delivery/recheck.json', dict(checkedAt=later.isoformat(),
+                       snapshot='a'*64, mirrorStatus='verified'))
+
+                def verify(_attempt, delivery, *_):
+                    if delivery['checkedAt'] == later.isoformat():
+                        return True
+                    if status == 'failed':
+                        return False
+                    raise ValueError('Historical mirror receipt is invalid')
+
+                with patch('observation_breadth_status.check_delivery', side_effect=verify):
+                    before = breadth_view(ROOT, root, root, root, DAY, later-timedelta(microseconds=1))
+                    self.assertIsNone(before['scheduledSample'])
+                    row = breadth_view(ROOT, root, root, root, DAY, later)['scheduledSample']
+                    self.assertEqual(row['readyAt'], later.isoformat())
+                    self.assertEqual(row['lastCheckedAt'], later.isoformat())
 
     def test_manual_run_stays_visible_without_filling_a_scheduled_gap(self):
         with TemporaryDirectory() as folder, patch('observation_breadth_status.reference_sample',return_value=None):
