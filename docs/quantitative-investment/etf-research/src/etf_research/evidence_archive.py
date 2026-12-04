@@ -15,6 +15,17 @@ POINTERS = ('config/active_run.json', 'site/operation_status.json', 'site/health
 EXTENSIONS = {'.json', '.body', '.py', '.txt', '.md', '.csv', '.html', '.css', '.js', '.log', '.pdf', '.png', '.svg', '.headers'}
 MIN_ARCHIVE_FREE_BYTES = 100 * 1024 * 1024
 
+PUBLIC_OBSERVATION_DIR = 'reports/research-observation-publication'
+PUBLIC_OBSERVATION_CATALOG = PUBLIC_OBSERVATION_DIR + '/catalog.json'
+PUBLIC_OBSERVATION_LOCK = PUBLIC_OBSERVATION_DIR + '/.workbench-sync.lock'
+PUBLIC_OBSERVATION_SEED = 'reports/2026-11-27-portable-observation/pack'
+LEGACY_PUBLIC_BATCH = '20261127T142000647868Z-2349c657'
+PUBLIC_BATCH_ID = re.compile(r'\d{8}T\d{12}Z-[a-f0-9]{8}')
+PUBLIC_PACK_ENTRY = re.compile(
+    r'index\.json|archive/objects/[a-f0-9]{2}/[a-f0-9]{64}|archive/snapshots/[a-f0-9]{64}\.json'
+    r'|receipts/reports/research-[a-z-]+/.+\.json'
+)
+
 def safe_path(root, name):
     p = PurePosixPath(name)
     if not isinstance(name, str) or '\\' in name or ':' in name or p.is_absolute() or not p.parts or any(x in ('.', '..') for x in p.parts) or str(p) != name:
@@ -26,10 +37,76 @@ def safe_path(root, name):
     if not target.resolve().is_relative_to(root): raise ValueError('Archive path escapes root')
     return target
 
-def inventory(root):
+
+def public_observation_files(root):
+    """Collect exact hashes of the public catalog and the files it references."""
+    catalog_path = safe_path(root, PUBLIC_OBSERVATION_CATALOG)
+    if not catalog_path.exists():
+        return {}
+    body = catalog_path.read_bytes()
+    catalog = json.loads(body)
+    digest = hashlib.sha256(body).hexdigest()
+    files = {PUBLIC_OBSERVATION_CATALOG: digest}
+
+    def pack_files(pack, expected):
+        manifest = pack + '/manifest.json'
+        raw = safe_path(root, manifest).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError('Public observation pack manifest mismatch: ' + pack)
+        entries = json.loads(raw)
+        if 'index.json' not in entries:
+            raise ValueError('Public observation pack index is missing: ' + pack)
+        files[manifest] = expected
+        for relative, checksum in entries.items():
+            if not PUBLIC_PACK_ENTRY.fullmatch(relative) or not re.fullmatch('[a-f0-9]{64}', checksum):
+                raise ValueError('Unexpected public observation pack entry: ' + relative)
+            files[pack + '/' + relative] = checksum
+
+    seed = catalog['seed']
+    if catalog['schemaVersion'] != 1 or seed['pack'] != PUBLIC_OBSERVATION_SEED:
+        raise ValueError('Unexpected public observation catalog or seed')
+    previous = seed['manifestSha256']
+    pack_files(seed['pack'], previous)
+    last = None
+    for row in catalog['batches']:
+        batch = row['batchId']
+        if not PUBLIC_BATCH_ID.fullmatch(batch) or (last is not None and batch <= last):
+            raise ValueError('Unexpected public observation batch sequence')
+        folder = PUBLIC_OBSERVATION_DIR + '/batches/' + batch
+        pack, receipt = folder + '/pack', folder + '/receipt.json'
+        if batch == LEGACY_PUBLIC_BATCH:
+            pack = 'reports/2026-11-27-automatic-portable-observation/pack'
+            receipt = 'reports/2026-11-27-automatic-portable-observation/batch-receipt.json'
+        if row['pack'] != pack or row['receipt'] != receipt:
+            raise ValueError('Unexpected public observation batch paths: ' + batch)
+        raw = safe_path(root, receipt).read_bytes()
+        record = json.loads(raw)
+        if (hashlib.sha256(raw).hexdigest() != row['receiptSha256'] or record['batchId'] != batch
+                or record['previousManifestSha256'] != previous):
+            raise ValueError('Public observation receipt mismatch: ' + batch)
+        files[receipt] = row['receiptSha256']
+        previous = record['packManifestSha256']
+        pack_files(pack, previous)
+        last = batch
+    if catalog['head'] != dict(batchId=last, manifestSha256=previous):
+        raise ValueError('Public observation catalog head does not match the packs')
+
+    proof_name = f'{PUBLIC_OBSERVATION_DIR}/readbacks/{digest}.json'
+    proof_path = safe_path(root, proof_name)
+    if proof_path.exists():
+        raw = proof_path.read_bytes()
+        proof = json.loads(raw)
+        if proof['catalogSha256'] != digest or proof['manifestSha256'] != previous:
+            raise ValueError('Read-back proof does not match the public observation catalog')
+        files[proof_name] = hashlib.sha256(raw).hexdigest()
+    return files
+
+
+def inventory(root, *, public_files=None):
     from .workbench_assets import WORKBENCH_MANIFEST, workbench_assets
 
     root = Path(root); names = set(read(root / 'config/archive_inventory.json')['files'])
+    names.update(public_observation_files(root) if public_files is None else public_files)
     manifest = 'site/' + WORKBENCH_MANIFEST
     if safe_path(root, manifest).exists():
         names.add(manifest)
@@ -91,10 +168,18 @@ def capture(root, store, names=None, *, compress_manifest=False):
         for name in ('scheduler', 'daily', 'review', 'health'):
             stack.enter_context(lock(root / '.runtime' / (name + '.lock')))
         automatic_inventory = names is None
-        names = sorted(names if names is not None else inventory(root))
+        public_files = {}
+        if automatic_inventory:
+            if safe_path(root, PUBLIC_OBSERVATION_CATALOG).exists():
+                stack.enter_context(lock(safe_path(root, PUBLIC_OBSERVATION_LOCK)))
+            public_files = public_observation_files(root)
+            names = inventory(root, public_files=public_files)
+        names = sorted(names)
         entries = {}; new_objects = 0; new_bytes = 0
         for name in names:
             p = safe_path(root, name); body = p.read_bytes(); value = hashlib.sha256(body).hexdigest()
+            if public_files.get(name, value) != value:
+                raise ValueError('Public observation file hash mismatch: ' + name)
             obj = object_path(store, value); obj.parent.mkdir(parents=True, exist_ok=True)
             if obj.exists():
                 if sha(obj) != value: raise ValueError('Existing archive object is corrupt')

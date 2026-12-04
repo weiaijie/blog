@@ -4,6 +4,7 @@ from unittest.mock import patch
 from etf_research.evidence_archive import (
     capture, verify, restore, restore_preflight, compare, mirror_snapshot, mirror_preflight,
     object_path, safe_path, inventory, snapshot_delta,
+    PUBLIC_OBSERVATION_CATALOG, PUBLIC_OBSERVATION_DIR, PUBLIC_OBSERVATION_SEED,
 )
 from etf_research.publication import create, read, encoded, sha
 
@@ -251,6 +252,48 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid workbench asset'):
             capture(self.root, self.store)
         self.assertEqual(read(self.root/'.runtime/archive_status.json')['snapshot'], first)
+
+    def test_public_observation_catalog_restores_its_packs_and_readback(self):
+        create(self.root/'config/archive_inventory.json', {'files': ['evidence.json']})
+        batch_id = '20261130T142000650615Z-d18208b9'
+        folder = f'{PUBLIC_OBSERVATION_DIR}/batches/{batch_id}'
+        pack = folder+'/pack'
+        receipt = folder+'/receipt.json'
+        for name in (PUBLIC_OBSERVATION_SEED, pack):
+            index = self.root/name/'index.json'
+            create(index, {'public': name})
+            create(self.root/name/'manifest.json', {'index.json': sha(index)})
+        seed_hash = sha(self.root/PUBLIC_OBSERVATION_SEED/'manifest.json')
+        batch_hash = sha(self.root/pack/'manifest.json')
+        create(self.root/receipt, dict(batchId=batch_id, previousManifestSha256=seed_hash,
+                                       packManifestSha256=batch_hash))
+        catalog = self.root/PUBLIC_OBSERVATION_CATALOG
+        create(catalog, dict(schemaVersion=1, head=dict(batchId=batch_id,manifestSha256=batch_hash),
+                             seed=dict(pack=PUBLIC_OBSERVATION_SEED,manifestSha256=seed_hash),
+                             batches=[dict(batchId=batch_id, pack=pack, receipt=receipt,
+                                           receiptSha256=sha(self.root/receipt))]))
+        proof = f'{PUBLIC_OBSERVATION_DIR}/readbacks/{sha(catalog)}.json'
+        create(self.root/proof, dict(catalogSha256=sha(catalog), manifestSha256=batch_hash))
+        unreferenced = f'{PUBLIC_OBSERVATION_DIR}/batches/unfinished/private.json'
+        create(self.root/unreferenced, {'public': False})
+
+        snapshot = capture(self.root,self.store)['snapshot']
+        destination = self.base/'complete-public-recovery'
+        restore(self.store,snapshot,destination)
+        paths = (PUBLIC_OBSERVATION_CATALOG, PUBLIC_OBSERVATION_SEED+'/manifest.json',
+                 pack+'/index.json', pack+'/manifest.json', receipt, proof)
+        for name in paths:
+            self.assertEqual((destination/name).read_bytes(), (self.root/name).read_bytes())
+        self.assertFalse((destination/unreferenced).exists())
+
+        (self.root/pack/'index.json').write_bytes(b'incomplete')
+        with self.assertRaisesRegex(ValueError, 'Public observation file hash mismatch'):
+            capture(self.root,self.store)
+        self.assertEqual(read(self.root/'.runtime/archive_status.json')['snapshot'],snapshot)
+        (self.root/pack/'index.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing inventory file'):
+            capture(self.root,self.store)
+        self.assertEqual(read(self.root/'.runtime/archive_status.json')['snapshot'],snapshot)
 
     def test_explicit_archive_reproduces_with_only_archived_module_dependencies(self):
         modules = self.base/'code/etf_research'

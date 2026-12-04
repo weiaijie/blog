@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "snapshot": "8e6a513a4499b5c6afa62bd843b57eafacaedaa54401f8b43f12433cdfd9f02f",
+    "expectedPublicFiles": 1529,
+    "missingPublicFiles": 834,
+    "catalogArchived": true,
+    "missingBatchFiles": 833,
+    "missingReadbackReceipts": 1
+  },
+  "deploy": {
+    "runtimeModuleBefore": "5d4c0a9ddfdc46ddf043a7e3a8a4925f937d8be9d604686d82583bb1dd02fbad",
+    "runtimeModuleAfter": "d31eb9a7d8ad9b99245ba0155ab6d7292b5e499efd001d840449c51d6706617c",
+    "activePointerSha256": "ee2b4f6617855fe7ac216702fc8bd0e69cce28e527a9ba136bebc87583df8572",
+    "archive": {
+      "snapshot": "fa20ca4224aab96d12e904636c5fef554608fb701afcadfa0f89fc289fbf6d0b",
+      "files": 22218,
+      "new_objects": 7,
+      "new_bytes": 1406706,
+      "finished_at_utc": "2026-12-04T06:03:27.475098+00:00"
+    },
+    "smokeStartedAt": "2026-12-04T06:02:52.084029+00:00",
+    "timers": "enabled/active",
+    "intermediateSnapshot": "6cffce09e1401c1740f6e6507eddbb4ceab8d7590cdc4a0c711b590a8fcdac16",
+    "reader": "scripts/observation_public_readback.py",
+    "readerSha256": "5ee482d9be3c32d3adc95c4f14ed370a8759d2684ba525f6829a5f2c355b3640",
+    "inventorySha256Before": "359d91747cc917fc1121a6904e6561d7c17616c3f796247264cde4a0a2219811",
+    "inventorySha256After": "3ca1740a4338f9b1d21963bbee47894be60574d14196513f5020a6bcc9041b82"
+  },
+  "capture": {
+    "snapshot": "fa20ca4224aab96d12e904636c5fef554608fb701afcadfa0f89fc289fbf6d0b",
+    "files": 22218,
+    "publicFiles": 1529,
+    "primaryAndMirrorManifestEqual": true,
+    "mirrorReceiptSha256": "308ebe3079097efdd33e601d62d48e2e45f44f3ae0462a3e676de9e2f68ee321"
+  },
+  "restore": {
+    "result": {
+      "snapshot": "fa20ca4224aab96d12e904636c5fef554608fb701afcadfa0f89fc289fbf6d0b",
+      "verified_files": 22218,
+      "destination_was_new": true,
+      "activates_services": false
+    },
+    "publicEvidence": {
+      "status": "verified",
+      "through": "2026-12-03T14:20:00.673760+00:00",
+      "verifiedAt": "2026-12-04T05:41:17.120360+00:00",
+      "batchCount": 7,
+      "batchId": "20261203T142000673760Z-61741d07",
+      "commit": "8324c53dc14267e72bd951da45f7415a6c03a3bb",
+      "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+      "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+      "catalogUrl": "https://github.com/weiaijie/blog/blob/8324c53dc14267e72bd951da45f7415a6c03a3bb/docs/quantitative-investment/etf-research/reports/research-observation-publication/catalog.json"
+    },
+    "publicChain": {
+      "schemaVersion": 1,
+      "publishedBatchCount": 7,
+      "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+      "publishedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+      "liveComparison": {
+        "sealedBatchCount": 7,
+        "sealedThrough": "2026-12-03T14:20:00.673760+00:00",
+        "registeredBatchCount": 7,
+        "stagingEntries": 0,
+        "unpublishedBatchIds": []
+      },
+      "restored": {
+        "asOf": "2026-12-03T14:20:00.673760+00:00",
+        "after": null,
+        "receipts": {
+          "calendar-watch": 12,
+          "decisions": 4,
+          "evaluation": 7,
+          "monthly": 1,
+          "observation": 25,
+          "origin": 1,
+          "opening": 8,
+          "policy_review": 2
+        },
+        "archives": 57,
+        "files": 745,
+        "restoredArchiveFiles": 1775,
+        "activates_services": false
+      }
+    },
+    "recoveredAgentMatchedReadback": true,
+    "workbenchEntryServed": true,
+    "accounts": 18,
+    "accountThrough": "2026-12-03",
+    "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50"
+  }
+}

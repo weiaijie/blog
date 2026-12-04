@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from audit_observation_repository import audit
-from etf_research.evidence_archive import safe_path
+from etf_research.evidence_archive import PUBLIC_OBSERVATION_LOCK, safe_path
 from etf_research.policy_events import instant
 from etf_research.publication import lock, read, sha, sync_dir
 from observation_public_readback import CATALOG, proof_path, public_evidence
@@ -66,7 +66,7 @@ def sync(project, runtime, *, spool=None):
     proof_bytes = safe_path(project, proof_name).read_bytes()
     destination = safe_path(runtime, CATALOG)
 
-    with lock(destination.parent/'.workbench-sync.lock'):
+    with lock(safe_path(runtime, PUBLIC_OBSERVATION_LOCK)):
         old_body = destination.read_bytes()
         old = json.loads(old_body)
         count = len(old['batches'])
