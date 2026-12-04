@@ -1,0 +1,418 @@
+{
+  "entryDay": "2026-12-04",
+  "anchor": {
+    "observedAt": "2026-12-04T01:16:17.873319+00:00",
+    "entryDay": "2026-12-04",
+    "anchorDay": "2026-12-03",
+    "labelSessions": [
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10"
+    ],
+    "previousCloseAvailableAt": "2026-12-03T09:10:13.540973+00:00",
+    "previousClose": {
+      "510300": "4.129",
+      "511010": "141.618"
+    },
+    "evidence": [
+      {
+        "root": "prices",
+        "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+        "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+      },
+      {
+        "root": "prices",
+        "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+        "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+      },
+      {
+        "root": "prices",
+        "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+        "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+      },
+      {
+        "root": "prices",
+        "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+        "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+      }
+    ]
+  },
+  "formal": [
+    {
+      "receipt": {
+        "path": "reports/research-opening/2026-12-04/e5e474861a2f47dfa8c9759b5e704685",
+        "archiveSha256": "9f2af3b550d035257602bc34fdbf74b9425743dc5bfd70541ad58879f5e01e15",
+        "archiveVerifiedAt": "2026-12-04T01:26:00.926652+00:00",
+        "manifestSha256": "141c2195b9868e1b51fd2bc274a3187221875432b3b202c2422f459c466b12a0",
+        "quotes": {
+          "510300": {
+            "status": "tradable",
+            "openingPrice": "4.1520",
+            "reference": "4.1290",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-04T09:26:00+08:00",
+            "requestedAt": "2026-12-04T09:26:00.707233+08:00"
+          },
+          "511010": {
+            "status": "tradable",
+            "openingPrice": "141.5910",
+            "reference": "141.6180",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-04T09:26:00+08:00",
+            "requestedAt": "2026-12-04T09:26:00.707464+08:00"
+          }
+        },
+        "scheduled": true
+      },
+      "managerTriggeredAt": "2026-12-04T09:26:00.573493+08:00",
+      "environmentTriggeredAt": "2026-12-04T09:26:00.573493+08:00",
+      "sourceRows": [
+        {
+          "name": "510300",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "requested_at_utc": "2026-12-04T01:26:00.707233+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.033337,
+            "time_appconnect": 0.091674,
+            "time_starttransfer": 0.120492,
+            "time_total": 0.120594
+          },
+          "bytes": 127,
+          "sha256": "fecb6455b0bf9759ccc46b56cbac5863a64a36beb013cf2e121702c9837613d4",
+          "elapsed_seconds": 0.131,
+          "retry_delay_seconds": null,
+          "selected_attempt": "510300_attempt_01",
+          "attempts": [
+            {
+              "name": "510300_attempt_01",
+              "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "requested_at_utc": "2026-12-04T01:26:00.707233+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "58.63.252.133",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.033337,
+                "time_appconnect": 0.091674,
+                "time_starttransfer": 0.120492,
+                "time_total": 0.120594
+              },
+              "bytes": 127,
+              "sha256": "fecb6455b0bf9759ccc46b56cbac5863a64a36beb013cf2e121702c9837613d4",
+              "elapsed_seconds": 0.131,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1
+        },
+        {
+          "name": "511010",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "requested_at_utc": "2026-12-04T01:26:00.707464+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.032134,
+            "time_appconnect": 0.089304,
+            "time_starttransfer": 0.118034,
+            "time_total": 0.118145
+          },
+          "bytes": 144,
+          "sha256": "8b8cb2b820c62e6a5328636e9cfa6f7c5e70cd4caf1e9575db950fdd3af6b834",
+          "elapsed_seconds": 0.13,
+          "retry_delay_seconds": null,
+          "selected_attempt": "511010_attempt_01",
+          "attempts": [
+            {
+              "name": "511010_attempt_01",
+              "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "requested_at_utc": "2026-12-04T01:26:00.707464+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "58.63.252.133",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.032134,
+                "time_appconnect": 0.089304,
+                "time_starttransfer": 0.118034,
+                "time_total": 0.118145
+              },
+              "bytes": 144,
+              "sha256": "8b8cb2b820c62e6a5328636e9cfa6f7c5e70cd4caf1e9575db950fdd3af6b834",
+              "elapsed_seconds": 0.13,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1
+        }
+      ],
+      "journalAt": "2026-12-04T01:26:00.956845+00:00"
+    },
+    {
+      "receipt": {
+        "path": "reports/research-opening/2026-12-04/51d4d88833f24f06b6520640407316b3",
+        "archiveSha256": "579aa816958f0fc8c093bed483d402414367ec0b45d65abb902e4d13394eee4d",
+        "archiveVerifiedAt": "2026-12-04T01:28:00.929785+00:00",
+        "manifestSha256": "f1fae17201b25693b8465ef79697267f4a9da76ffa4ff041f95e3c72049b7dca",
+        "quotes": {
+          "510300": {
+            "status": "tradable",
+            "openingPrice": "4.1520",
+            "reference": "4.1290",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-04T09:28:00+08:00",
+            "requestedAt": "2026-12-04T09:28:00.696904+08:00"
+          },
+          "511010": {
+            "status": "tradable",
+            "openingPrice": "141.5910",
+            "reference": "141.6180",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-04T09:28:00+08:00",
+            "requestedAt": "2026-12-04T09:28:00.696811+08:00"
+          }
+        },
+        "scheduled": true
+      },
+      "managerTriggeredAt": "2026-12-04T09:28:00.573741+08:00",
+      "environmentTriggeredAt": "2026-12-04T09:26:00.573493+08:00",
+      "sourceRows": [
+        {
+          "name": "510300",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "requested_at_utc": "2026-12-04T01:28:00.696904+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.030159,
+            "time_appconnect": 0.090771,
+            "time_starttransfer": 0.119519,
+            "time_total": 0.119637
+          },
+          "bytes": 127,
+          "sha256": "e78b6ced358291caadb23ebb1b1cfcfeccc65ee373a138c8d24aac29a2661675",
+          "elapsed_seconds": 0.133,
+          "retry_delay_seconds": null,
+          "selected_attempt": "510300_attempt_01",
+          "attempts": [
+            {
+              "name": "510300_attempt_01",
+              "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "requested_at_utc": "2026-12-04T01:28:00.696904+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "58.63.252.133",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.030159,
+                "time_appconnect": 0.090771,
+                "time_starttransfer": 0.119519,
+                "time_total": 0.119637
+              },
+              "bytes": 127,
+              "sha256": "e78b6ced358291caadb23ebb1b1cfcfeccc65ee373a138c8d24aac29a2661675",
+              "elapsed_seconds": 0.133,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1
+        },
+        {
+          "name": "511010",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "requested_at_utc": "2026-12-04T01:28:00.696811+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.029045,
+            "time_appconnect": 0.090445,
+            "time_starttransfer": 0.11882,
+            "time_total": 0.118983
+          },
+          "bytes": 144,
+          "sha256": "d4b1f2ff1b28a0e49e859c2bbf284ebd97578e7f1475c215bb8e667aef7382b8",
+          "elapsed_seconds": 0.133,
+          "retry_delay_seconds": null,
+          "selected_attempt": "511010_attempt_01",
+          "attempts": [
+            {
+              "name": "511010_attempt_01",
+              "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "requested_at_utc": "2026-12-04T01:28:00.696811+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "58.63.252.133",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.029045,
+                "time_appconnect": 0.090445,
+                "time_starttransfer": 0.11882,
+                "time_total": 0.118983
+              },
+              "bytes": 144,
+              "sha256": "d4b1f2ff1b28a0e49e859c2bbf284ebd97578e7f1475c215bb8e667aef7382b8",
+              "elapsed_seconds": 0.133,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1
+        }
+      ],
+      "journalAt": "2026-12-04T01:28:00.946492+00:00"
+    }
+  ],
+  "comparisons": {
+    "510300": {
+      "open": "4.1520",
+      "previousClose": "4.129",
+      "referenceMatchesAnchor": true,
+      "responseHashes": [
+        "fecb6455b0bf9759ccc46b56cbac5863a64a36beb013cf2e121702c9837613d4",
+        "e78b6ced358291caadb23ebb1b1cfcfeccc65ee373a138c8d24aac29a2661675"
+      ],
+      "relativeGap": "0.005570356018406393799951562"
+    },
+    "511010": {
+      "open": "141.5910",
+      "previousClose": "141.618",
+      "referenceMatchesAnchor": true,
+      "responseHashes": [
+        "8b8cb2b820c62e6a5328636e9cfa6f7c5e70cd4caf1e9575db950fdd3af6b834",
+        "d4b1f2ff1b28a0e49e859c2bbf284ebd97578e7f1475c215bb8e667aef7382b8"
+      ],
+      "relativeGap": "-0.0001906537304579926280557556"
+    }
+  },
+  "isolatedCases": [
+    {
+      "asOf": "2026-12-04T09:26:00.926651+08:00",
+      "decision": "eligible_inputs",
+      "openReceipts": 0,
+      "openingIssues": []
+    },
+    {
+      "asOf": "2026-12-04T09:26:00.926652+08:00",
+      "decision": "eligible_inputs",
+      "openReceipts": 1,
+      "openingIssues": []
+    },
+    {
+      "asOf": "2026-12-04T09:28:00.929784+08:00",
+      "decision": "eligible_inputs",
+      "openReceipts": 1,
+      "openingIssues": []
+    },
+    {
+      "asOf": "2026-12-04T09:28:00.929785+08:00",
+      "decision": "eligible_inputs",
+      "openReceipts": 2,
+      "openingIssues": []
+    }
+  ],
+  "closeCrosscheck": {
+    "status": "awaiting_admitted_close"
+  },
+  "deltaPack": {
+    "asOf": "2026-12-04T01:28:00.929785+00:00",
+    "after": "2026-12-04T08:52:13.150704+08:00",
+    "receipts": {
+      "opening": 2
+    },
+    "archives": 2,
+    "files": 22
+  },
+  "mergedPack": {
+    "asOf": "2026-12-04T01:28:00.929785+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 13,
+      "decisions": 5,
+      "evaluation": 7,
+      "monthly": 1,
+      "observation": 26,
+      "origin": 1,
+      "opening": 10,
+      "policy_review": 2
+    },
+    "archives": 62,
+    "files": 791
+  },
+  "restored": {
+    "asOf": "2026-12-04T01:28:00.929785+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 13,
+      "decisions": 5,
+      "evaluation": 7,
+      "monthly": 1,
+      "observation": 26,
+      "origin": 1,
+      "opening": 10,
+      "policy_review": 2
+    },
+    "archives": 62,
+    "files": 791,
+    "restoredArchiveFiles": 1869,
+    "activates_services": false
+  }
+}
