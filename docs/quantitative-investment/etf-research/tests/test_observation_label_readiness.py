@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 import sys
@@ -16,7 +17,34 @@ from etf_research.policy_events import instant
 from etf_research.publication import create
 
 
+@dataclass(frozen=True)
+class Dividend:
+    announcement_date: date
+    record_date: date
+    ex_date: date
+
+
 class LabelReadinessTests(unittest.TestCase):
+    def test_conflicting_published_prices_and_dividends_are_dated_independently(self):
+        anchor, entry, last = map(date.fromisoformat,('2026-11-27','2026-11-30','2026-12-04'))
+        sessions = (anchor,entry,last)
+        base = dict.fromkeys(sessions,'first published close')
+        dividend = Dividend(anchor,entry,last)
+        later = Dividend(last,last,last)
+        def dataset(closes, dividends=()):
+            return SimpleNamespace(sessions=sessions,bars={'510300':closes,'511010':base},dividends=dividends)
+        original = dataset(base,(dividend,))
+        amended = dataset({**base,anchor:'amended close'},(later,))
+        single = readiness.window_consistency({anchor:original},entry,last)
+        self.assertEqual(single['status'],'single_version')
+        view = readiness.window_consistency({anchor:original,entry:original,last:amended},entry,last)
+        self.assertEqual(view,dict(status='conflict',basisDay=str(last),checkedDays=3,conflicts={
+            str(anchor):['published_price_revision_or_missing_day','published_dividend_version_conflict'],
+            str(entry):['published_dividend_version_conflict'],
+        }))
+        new_information = readiness.window_consistency({anchor:dataset(base),last:dataset(base,(later,))},entry,last)
+        self.assertEqual(new_information['status'],'consistent')
+
     def test_future_close_is_never_read_and_anchor_uses_sealed_input_cutoff(self):
         anchor, entry, *holding = map(date.fromisoformat,
             ('2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'))
@@ -27,7 +55,10 @@ class LabelReadinessTests(unittest.TestCase):
         refs = [dict(root='prices', path='proof', sha256='b'*64)]
         decision = dict(status='eligible_inputs', latest=dict(id=path_id))
         label = dict(status='mature_unsealed', sessions=list(map(str, window.sessions)))
-        data = SimpleNamespace(bars={'510300':{anchor:'original anchor'}, '511010':{anchor:'other close'}})
+        sessions = (anchor,*window.sessions)
+        data = SimpleNamespace(sessions=sessions,dividends=(),
+                               bars={'510300':dict.fromkeys(sessions,'stock'),
+                                     '511010':dict.fromkeys(sessions,'bond')})
 
         def evidence(_project, day, as_of, *, allow_catchup):
             self.assertEqual(as_of, instant(cutoff) if day == anchor else observed)
@@ -49,6 +80,8 @@ class LabelReadinessTests(unittest.TestCase):
                 self.assertEqual(current['holdingClosesVerified'], 4)
                 self.assertEqual(current['prices'][-1]['status'], 'awaiting_publication')
                 self.assertEqual(current['opening']['status'], 'opening_matched')
+                self.assertEqual(current['versionConsistency'],
+                                 dict(status='consistent',basisDay='2026-12-03',checkedDays=5,conflicts={}))
                 before_floor = instant('2026-12-04T15:59:59+08:00')
                 price.side_effect = None
                 price.return_value = dict(data=data, availableAt=cutoff, evidence=refs)

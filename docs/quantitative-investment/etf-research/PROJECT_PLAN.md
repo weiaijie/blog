@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+五日标签明细新增逐日行情和分红版本对照，并在独立权益复算时保留版本冲突原因。[首窗及回看验收](reports/2026-12-04-label-input-versions/README.md)
+
 首 20 个应采日的连续性加入逐日源时点与实际盘前准入。工作台和 Agent 共用归档，首 5 次晚间复算有明确截止和样本数。[上线与验收](reports/2026-12-04-source-timing-workbench/README.md)
 
 首 5 个行情日已复算当晚与实际盘前的输入差异。两只 ETF 份额净值和沪市两融次晨到齐，使 ETF 与两融模型各有 5 次赶上盘前；政策与综合模型均为 0 次。[逐日准入对照](reports/2026-12-04-source-decision-timing/README.md)

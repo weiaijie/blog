@@ -2,7 +2,7 @@
 from datetime import date
 from decimal import Decimal
 
-from observation_label_readiness import input_readiness
+from observation_label_readiness import input_readiness, window_consistency
 from observation_price_inputs import admitted_prices
 from etf_research.baselines import RULES, SCENARIOS, SYMBOLS, debit, fill_price, guard_reason, targets
 from etf_research.observation_experiment import CAPITAL, HORIZON
@@ -150,17 +150,14 @@ def audit_label_accounting(project, root, store, entry, observed, decision, labe
                   priceEvidence=prices[:len(source_days)], openingReceipts=readiness['opening']['receipts'],
                   missingOrUnverifiedCloses=[source for source in prices[1:] if source['status'] != 'verified'])
     dataset = datasets[sessions[-1]]
-    if any(datasets[day].bars[symbol][day] != dataset.bars[symbol].get(day)
-           for day in source_days for symbol in SYMBOLS):
+    consistency = window_consistency(datasets,sessions[0],sessions[-1])
+    reasons = {reason for issues in consistency['conflicts'].values() for reason in issues}
+    if 'published_price_revision_or_missing_day' in reasons:
         if complete:
             raise ValueError('Sealed label is complete but admitted price versions conflict')
         return dict(result, status='price_versions_conflict', cases={})
 
-    def active_dividends(data, day):
-        return {event for event in data.dividends if event.announcement_date <= day
-                and (sessions[0] <= event.record_date <= sessions[-1] or event.ex_date == sessions[0])}
-
-    if any(active_dividends(datasets[day], day) != active_dividends(dataset, day) for day in source_days):
+    if 'published_dividend_version_conflict' in reasons:
         if complete:
             raise ValueError('Sealed label is complete but admitted dividend versions conflict')
         return dict(result, status='dividend_versions_conflict', cases={})

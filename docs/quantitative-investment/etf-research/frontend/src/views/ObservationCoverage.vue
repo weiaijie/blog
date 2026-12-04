@@ -47,6 +47,7 @@ type LabelAttempt = {
 type LabelReadiness = {
   status:'checked'|'basis_unverified'; prices:{day:string;role:'anchor'|'holding';status:string;readyAt:string|null}[];
   holdingClosesVerified?:number; holdingClosesExpected?:number;
+  versionConsistency?:{status:string; basisDay:string|null; checkedDays:number; conflicts:Record<string,string[]>};
   opening?:{status:string; receipts:unknown[]; matched:Record<string,string>; gaps:Record<string,string>};
 };
 type OutcomeLabel = {status:string; sessions:string[]; notBefore:string|null; readyAt:string|null;
@@ -176,6 +177,10 @@ const evidenceStates:Record<string,string> = {
 const inputPriceStates:Record<string,string> = {
   before_close_check:'未到收盘核验时点', awaiting_publication:'等待核验发布', verified:'已核验发布',
   price_evidence_invalid:'行情证据未通过核验', anchor_version_conflict:'前收版本与盘前封存不符',
+};
+const inputVersionConflicts:Record<string,string> = {
+  published_price_revision_or_missing_day:'收盘行情有修订或缺日',
+  published_dividend_version_conflict:'当时已知的分红公告版本冲突',
 };
 const inputOpeningStates:Record<string,string> = {
   waiting_opening_evidence:'等待开盘取证', awaiting_price_reconciliation:'已取证，等待行情对账',
@@ -806,6 +811,21 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
                 </tbody>
               </table>
             </div>
+            <template v-if="detail.label.inputReadiness.versionConsistency">
+              <p v-if="detail.label.inputReadiness.versionConsistency.status==='consistent'" class="muted">
+                以 {{detail.label.inputReadiness.versionConsistency.basisDay}} 的已核验版本复核，
+                {{detail.label.inputReadiness.versionConsistency.checkedDays}} 个已取证日期的行情和分红一致。
+              </p>
+              <p v-else-if="detail.label.inputReadiness.versionConsistency.status==='single_version'" class="muted">目前只有一份行情版本，等待后续数据对照。</p>
+              <template v-else-if="detail.label.inputReadiness.versionConsistency.status==='conflict'">
+                <p><strong>行情或分红版本有冲突</strong> · 对照版本 {{detail.label.inputReadiness.versionConsistency.basisDay}}</p>
+                <ul class="decision-gaps" aria-label="逐日版本冲突">
+                  <li v-for="(reasons,day) in detail.label.inputReadiness.versionConsistency.conflicts" :key="day">
+                    {{day}} · {{reasons.map(reason=>inputVersionConflicts[reason] ?? reason).join('、')}}
+                  </li>
+                </ul>
+              </template>
+            </template>
             <template v-if="detail.label.inputReadiness.opening">
               <p><strong>{{inputOpeningStates[detail.label.inputReadiness.opening.status] ?? detail.label.inputReadiness.opening.status}}</strong>
                 · {{detail.label.inputReadiness.opening.receipts.length}} 份开盘回执</p>
