@@ -8,10 +8,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from audit_observation_repository import audit
-from etf_research.evidence_archive import PUBLIC_OBSERVATION_LOCK, safe_path
+from etf_research.evidence_archive import (
+    PUBLIC_OBSERVATION_LOCK, public_catalog_extends, public_catalog_history, public_catalog_history_path, safe_path,
+)
 from etf_research.policy_events import instant
 from etf_research.publication import lock, read, sha, sync_dir
-from observation_public_readback import CATALOG, proof_path, public_evidence
+from observation_public_readback import CATALOG, checked_readback, proof_path, public_evidence
 from pack_observation_evidence import put
 from run_observation_export import BATCH, verify_batch
 
@@ -66,12 +68,12 @@ def sync(project, runtime, *, spool=None):
     proof_bytes = safe_path(project, proof_name).read_bytes()
     destination = safe_path(runtime, CATALOG)
 
+    installed_history = []
     with lock(safe_path(runtime, PUBLIC_OBSERVATION_LOCK)):
         old_body = destination.read_bytes()
         old = json.loads(old_body)
         count = len(old['batches'])
-        if (old['schemaVersion'] != new['schemaVersion'] or old['seed'] != new['seed']
-                or old['batches'] != new['batches'][:count]):
+        if not public_catalog_extends(old, new):
             raise ValueError('The source catalog does not extend the workbench catalog')
 
         proof_destination = safe_path(runtime, proof_name)
@@ -101,6 +103,28 @@ def sync(project, runtime, *, spool=None):
                     or destination.read_bytes() != old_body):
                 raise ValueError('Evidence changed during workbench synchronization')
 
+            history = {}
+            for key, raw, past in public_catalog_history(project, new):
+                history[public_catalog_history_path(key)] = raw
+                prior_proof = safe_path(project, proof_path(key))
+                if prior_proof.exists():
+                    if checked_readback(project, past, key, now)['status'] != 'verified':
+                        raise ValueError('Unverified historical read-back: ' + key)
+                    history[proof_path(key)] = prior_proof.read_bytes()
+            old_hash = sha256(old_body).hexdigest()
+            if old_body != body and safe_path(runtime, proof_path(old_hash)).is_file():
+                history[public_catalog_history_path(old_hash)] = old_body
+            for name, raw in history.items():
+                target = safe_path(runtime, name)
+                if target.exists():
+                    if target.read_bytes() != raw:
+                        raise ValueError('Public read-back history differs: ' + name)
+                else:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    stage_pointer(stage, 'history.json', raw).replace(target)
+                    sync_dir(target.parent)
+                    installed_history.append(name)
+
             had_proof = proof_destination.exists()
             if not had_proof:
                 proof_destination.parent.mkdir(parents=True, exist_ok=True)
@@ -110,9 +134,9 @@ def sync(project, runtime, *, spool=None):
                 stage_pointer(stage, 'catalog.json', body).replace(destination)
                 sync_dir(destination.parent)
 
-    return dict(schemaVersion=1, status='up_to_date' if old_body == body and had_proof else 'synchronized',
+    return dict(schemaVersion=1, status='up_to_date' if old_body == body and had_proof and not installed_history else 'synchronized',
                 previousCatalogSha256=sha256(old_body).hexdigest(), catalogSha256=digest,
-                installedBatchIds=installed, verifiedExistingBatchIds=adopted,
+                installedBatchIds=installed, verifiedExistingBatchIds=adopted, installedHistoryFiles=installed_history,
                 publishedThrough=verified['publishedThrough'], commit=proof['commit'],
                 verifiedAt=proof['verifiedAt'], batchCount=verified['publishedBatchCount'])
 

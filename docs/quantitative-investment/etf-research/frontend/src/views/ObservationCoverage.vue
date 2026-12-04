@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { apiUrl } from '../domain';
 import { getJson } from '../state';
 import ObservationCalendar from './ObservationCalendar.vue';
@@ -151,6 +151,12 @@ const policyReviewBusy = ref(false);
 const policyReviewError = ref('');
 
 const overview = ref<Overview>();
+const publicAsOf = ref('');
+const publicHistory = ref<Pick<Overview,'reportedAt'|'publicEvidence'>>();
+const publicLoading = ref(false);
+const publicError = ref('');
+const publicResult = computed(() => (publicHistory.value ?? overview.value)?.publicEvidence);
+const publicReportedAt = computed(() => (publicHistory.value ?? overview.value)?.reportedAt);
 const selected = ref('');
 const detail = ref<Day & {attempts:Attempt[]}>();
 const loading = ref(false);
@@ -329,6 +335,25 @@ async function load(before?:string) {
     loading.value = false;
   }
 }
+async function loadPublicHistory() {
+  if (!publicAsOf.value || publicLoading.value) return;
+  publicLoading.value = true;
+  publicError.value = '';
+  try {
+    publicHistory.value = await getJson<Pick<Overview,'reportedAt'|'publicEvidence'>>(
+      apiUrl(endpoint,{asOf:publicAsOf.value+'+08:00'}),lifecycle.signal,
+    );
+  } catch (problem) {
+    if (!lifecycle.signal.aborted) publicError.value = (problem as Error).message;
+  } finally {
+    publicLoading.value = false;
+  }
+}
+function resetPublicHistory() {
+  publicAsOf.value = '';
+  publicHistory.value = undefined;
+  publicError.value = '';
+}
 const labelDetail = ref<HTMLElement>();
 async function openLabelDay(day:string) {
   await openDay(day);
@@ -429,21 +454,33 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         </template>
         <p v-else role="status">来源文件复验失败，数值待核验。</p>
       </section>
-      <section v-if="overview.publicEvidence" class="decision-summary" aria-labelledby="public-evidence-title">
+      <section v-if="publicResult" class="decision-summary" aria-labelledby="public-evidence-title">
         <div class="section-head coverage-head">
           <div>
             <h3 id="public-evidence-title">GitHub 公开证据</h3>
-            <template v-if="overview.publicEvidence.status==='verified'">
-              <p>证据截止 <strong>{{time(overview.publicEvidence.through)}}</strong>（北京时间） · {{overview.publicEvidence.batchCount}} 批</p>
-              <p class="muted">GitHub 读回复核 {{time(overview.publicEvidence.verifiedAt)}}（北京时间）</p>
+            <p v-if="publicHistory" class="muted">回看时点 {{time(publicReportedAt)}}（北京时间）</p>
+            <template v-if="publicResult.status==='verified'">
+              <p>证据截止 <strong>{{time(publicResult.through)}}</strong>（北京时间） · {{publicResult.batchCount}} 批</p>
+              <p class="muted">GitHub 读回复核 {{time(publicResult.verifiedAt)}}（北京时间）</p>
             </template>
             <p v-else class="muted">
-              {{overview.publicEvidence.status==='unverified' ? '公开批次校验失败，截止时间待确认。' : '当前时点没有已核对的公开截止。'}}
+              {{publicResult.status==='unverified' ? '公开批次校验失败，截止时间待确认。' : '当前时点没有已核对的公开截止。'}}
             </p>
           </div>
-          <a v-if="overview.publicEvidence.status==='verified'" :href="overview.publicEvidence.catalogUrl"
-             target="_blank" rel="noopener">查看批次目录 ↗</a>
+          <div class="coverage-actions">
+            <a v-if="publicResult.status==='verified'" :href="publicResult.catalogUrl"
+               target="_blank" rel="noopener">查看批次目录 ↗</a>
+            <a v-if="publicReportedAt" :href="apiUrl(endpoint,{asOf:publicReportedAt})"
+               target="_blank" rel="noopener">Agent 同时点公开证据 ↗</a>
+          </div>
         </div>
+        <form class="coverage-actions" @submit.prevent="loadPublicHistory">
+          <label for="public-readback-asof">读回回看时间（北京时间）</label>
+          <input id="public-readback-asof" v-model="publicAsOf" type="datetime-local" step="1" :disabled="publicLoading">
+          <el-button native-type="submit" :loading="publicLoading" :disabled="!publicAsOf">回看公开证据</el-button>
+          <el-button v-if="publicHistory" :disabled="publicLoading" @click="resetPublicHistory">返回当前</el-button>
+        </form>
+        <p v-if="publicError" role="alert">{{publicError}}</p>
       </section>
       <section class="decision-summary" aria-labelledby="decision-title">
         <div class="section-head coverage-head">

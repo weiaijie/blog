@@ -9,33 +9,26 @@ import re
 from urllib.parse import quote
 from urllib.request import urlopen
 
-from etf_research.evidence_archive import safe_path
+from etf_research.evidence_archive import (
+    PUBLIC_OBSERVATION_CATALOG as CATALOG, public_catalog_history, public_catalog_proof_path as proof_path, safe_path,
+)
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 
-CATALOG = 'reports/research-observation-publication/catalog.json'
 PREFIX = 'docs/quantitative-investment/etf-research/'
 GITHUB = 'weiaijie/blog'
 COMMIT = re.compile(r'[0-9a-f]{40}')
 
 
-def proof_path(catalog_hash):
-    return f'reports/research-observation-publication/readbacks/{catalog_hash}.json'
 
-
-def public_evidence(root, observed):
-    if root is None:
-        return dict(status='unavailable')
+def checked_readback(root, catalog, catalog_hash, observed):
     try:
-        catalog_bytes = (root/CATALOG).read_bytes()
-        catalog_hash = sha256(catalog_bytes).hexdigest()
-        proof = read(root/proof_path(catalog_hash))
+        proof = read(safe_path(root, proof_path(catalog_hash)))
     except FileNotFoundError:
         return dict(status='awaiting_readback')
     except (OSError, ValueError):
         return dict(status='unverified')
     try:
-        catalog = json.loads(catalog_bytes)
         head = catalog['batches'][-1]
         receipt_path = safe_path(root, head['receipt'])
         receipt_bytes = receipt_path.read_bytes()
@@ -59,6 +52,31 @@ def public_evidence(root, observed):
                                              'commit', 'catalogSha256', 'manifestSha256')}
         return dict(status='verified', **result,
                     catalogUrl=f"https://github.com/{GITHUB}/blob/{proof['commit']}/{PREFIX}{CATALOG}")
+    except (OSError, ValueError, TypeError, KeyError, IndexError):
+        return dict(status='unverified')
+
+
+
+def public_evidence(root, observed):
+    if root is None:
+        return dict(status='unavailable')
+    try:
+        raw = safe_path(root, CATALOG).read_bytes()
+        digest = sha256(raw).hexdigest()
+        current = json.loads(raw)
+        result = checked_readback(root, current, digest, observed)
+        if result['status'] == 'verified':
+            return result
+        verified = []
+        for key, _, previous in public_catalog_history(root, current):
+            if key == digest:
+                continue
+            past = checked_readback(root, previous, key, observed)
+            if past['status'] == 'verified':
+                verified.append(past)
+        return max(verified, key=lambda item: (item['batchCount'], instant(item['verifiedAt'])), default=result)
+    except FileNotFoundError:
+        return dict(status='awaiting_readback')
     except (OSError, ValueError, TypeError, KeyError, IndexError):
         return dict(status='unverified')
 

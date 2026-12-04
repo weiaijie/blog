@@ -1,0 +1,84 @@
+{
+  "prepare": {
+    "schemaVersion": 1,
+    "baseCatalogSha256": "e42da391ed8f1b7df5f0e9a1e0bae336ba89392f3dbaf05f164d3559b56f63bd",
+    "unpublishedBatchIds": [
+      "20261130T142000650615Z-d18208b9",
+      "20261201T142000660542Z-d13ebcb6",
+      "20261202T142000650816Z-583f5a79",
+      "20261203T142000673760Z-61741d07"
+    ],
+    "deferredBatchIds": [],
+    "currentlyPublishedThrough": "2026-11-29T14:20:00.654734+00:00",
+    "status": "prepared",
+    "preparedCatalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "preparedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "preparedManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1"
+  },
+  "sync": {
+    "schemaVersion": 1,
+    "status": "synchronized",
+    "previousCatalogSha256": "e42da391ed8f1b7df5f0e9a1e0bae336ba89392f3dbaf05f164d3559b56f63bd",
+    "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "installedBatchIds": [
+      "20261130T142000650615Z-d18208b9",
+      "20261201T142000660542Z-d13ebcb6",
+      "20261202T142000650816Z-583f5a79",
+      "20261203T142000673760Z-61741d07"
+    ],
+    "verifiedExistingBatchIds": [],
+    "installedHistoryFiles": [
+      "reports/research-observation-publication/catalog-history/e42da391ed8f1b7df5f0e9a1e0bae336ba89392f3dbaf05f164d3559b56f63bd.json"
+    ],
+    "publishedThrough": "2026-12-03T14:20:00.673760+00:00",
+    "commit": "b8012716eacd3f727f59d7d9b076ec94d460bde3",
+    "verifiedAt": "2026-12-04T06:09:35.229467+00:00",
+    "batchCount": 7
+  },
+  "earlierReadback": {
+    "schemaVersion": 1,
+    "commit": "562d70cd1a4c53781d30bcb9830aaccdcbd5287e",
+    "verifiedAt": "2026-12-04T06:09:31.616430+00:00",
+    "through": "2026-11-29T14:20:00.654734+00:00",
+    "catalogSha256": "e42da391ed8f1b7df5f0e9a1e0bae336ba89392f3dbaf05f164d3559b56f63bd",
+    "manifestSha256": "eafae6a983222990198230a6e22eee6873b033361774751b450e65659987cc2e",
+    "batchCount": 3,
+    "batchId": "20261129T142000654734Z-ebc8d935",
+    "filesReadBack": 12
+  },
+  "laterReadback": {
+    "schemaVersion": 1,
+    "commit": "b8012716eacd3f727f59d7d9b076ec94d460bde3",
+    "verifiedAt": "2026-12-04T06:09:35.229467+00:00",
+    "through": "2026-12-03T14:20:00.673760+00:00",
+    "catalogSha256": "4024d5ff8f0346b42375ef87849c17d1af050f86a12356b04311ba26345635d1",
+    "manifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+    "batchCount": 7,
+    "batchId": "20261203T142000673760Z-61741d07",
+    "filesReadBack": 24
+  },
+  "checkedReads": [
+    {
+      "at": "2026-12-04T06:09:31.616429+00:00",
+      "status": "awaiting_readback",
+      "batchCount": null
+    },
+    {
+      "at": "2026-12-04T06:09:31.616430+00:00",
+      "status": "verified",
+      "batchCount": 3
+    },
+    {
+      "at": "2026-12-04T06:09:35.229466+00:00",
+      "status": "verified",
+      "batchCount": 3
+    },
+    {
+      "at": "2026-12-04T06:09:35.229467+00:00",
+      "status": "verified",
+      "batchCount": 7
+    }
+  ],
+  "restoredInventoryReferences": 1531,
+  "exactPriorCatalogRetained": true
+}

@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from observation_public_readback import CATALOG, proof_path, public_evidence
 from observation_status import attempt_evidence, report
-from etf_research.evidence_archive import object_path
+from etf_research.evidence_archive import object_path, public_catalog_history_path
 from etf_research.observation_slots import CALENDAR, TIMER
-from etf_research.publication import create, read, sha
+from etf_research.publication import create, encoded, read, sha
 from pack_observation_evidence import restore_ledger
 
 PROOF = ROOT/'reports/2026-11-27-observation-launch'
@@ -75,6 +75,38 @@ class ObservationStatusTests(unittest.TestCase):
         self.assertEqual(public_evidence(project, check_at), dict(status='unverified'))
         catalog.write_text('{}', encoding='utf-8')
         self.assertEqual(public_evidence(project, check_at), dict(status='awaiting_readback'))
+
+    def test_advanced_catalog_keeps_the_previously_verified_cutoff(self):
+        project = self.store
+        rows = []
+        seed = {'pack': 'reports/seed', 'manifestSha256': '0'*64}
+        first_verified = datetime.fromisoformat('2026-12-04T05:40:00+00:00')
+        current_verified = first_verified + timedelta(minutes=1)
+        for index, verified in enumerate((first_verified, current_verified), start=1):
+            batch = f'2026113{index-1}T142000650615Z-d18208b9'
+            through = f'2026-12-0{index}T14:20:00+00:00'
+            pack = f'reports/pack-{index}'
+            manifest = project/pack/'manifest.json'
+            create(manifest, {'batch': index})
+            receipt = f'reports/receipt-{index}.json'
+            create(project/receipt, dict(batchId=batch, asOf=through, sealedAt=through,
+                                         packManifestSha256=sha(manifest)))
+            rows.append(dict(batchId=batch, pack=pack, receipt=receipt, receiptSha256=sha(project/receipt)))
+            path = project/CATALOG
+            body = dict(schemaVersion=1, seed=seed, head=dict(batchId=batch, manifestSha256=sha(manifest)),
+                        batches=rows)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(encoded(body))
+            key = sha(path)
+            create(project/proof_path(key), dict(schemaVersion=1, commit='a'*40, verifiedAt=verified.isoformat(),
+                   through=through, catalogSha256=key, manifestSha256=sha(manifest), batchCount=index, batchId=batch))
+            if index == 1:
+                create(project/public_catalog_history_path(key), body)
+        earlier = public_evidence(project, first_verified - timedelta(microseconds=1))
+        self.assertEqual(earlier, dict(status='awaiting_readback'))
+        self.assertEqual(public_evidence(project, first_verified)['batchCount'], 1)
+        self.assertEqual(public_evidence(project, current_verified - timedelta(microseconds=1))['batchCount'], 1)
+        self.assertEqual(public_evidence(project, current_verified)['batchCount'], 2)
 
     def test_verified_clock_and_data_gaps_are_independent(self):
         planned=datetime.fromisoformat('2026-11-28T08:34:00+08:00')

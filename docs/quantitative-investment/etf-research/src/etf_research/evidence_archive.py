@@ -18,6 +18,7 @@ MIN_ARCHIVE_FREE_BYTES = 100 * 1024 * 1024
 PUBLIC_OBSERVATION_DIR = 'reports/research-observation-publication'
 PUBLIC_OBSERVATION_CATALOG = PUBLIC_OBSERVATION_DIR + '/catalog.json'
 PUBLIC_OBSERVATION_LOCK = PUBLIC_OBSERVATION_DIR + '/.workbench-sync.lock'
+PUBLIC_OBSERVATION_HISTORY = PUBLIC_OBSERVATION_DIR + '/catalog-history'
 PUBLIC_OBSERVATION_SEED = 'reports/2026-11-27-portable-observation/pack'
 LEGACY_PUBLIC_BATCH = '20261127T142000647868Z-2349c657'
 PUBLIC_BATCH_ID = re.compile(r'\d{8}T\d{12}Z-[a-f0-9]{8}')
@@ -36,6 +37,37 @@ def safe_path(root, name):
         if part.is_symlink(): raise ValueError('Archive symlinks are forbidden')
     if not target.resolve().is_relative_to(root): raise ValueError('Archive path escapes root')
     return target
+
+
+
+def public_catalog_extends(previous, current):
+    return (previous['schemaVersion'] == current['schemaVersion'] == 1
+            and previous['seed'] == current['seed']
+            and previous['batches'] == current['batches'][:len(previous['batches'])])
+
+
+def public_catalog_history_path(catalog_hash):
+    return f'{PUBLIC_OBSERVATION_HISTORY}/{catalog_hash}.json'
+
+
+def public_catalog_proof_path(catalog_hash):
+    return f'{PUBLIC_OBSERVATION_DIR}/readbacks/{catalog_hash}.json'
+
+
+def public_catalog_history(root, current):
+    folder = safe_path(root, PUBLIC_OBSERVATION_HISTORY)
+    for path in sorted(folder.glob('*.json')):
+        digest = path.stem
+        if not re.fullmatch('[a-f0-9]{64}', digest):
+            raise ValueError('Unexpected public catalog history name')
+        name = public_catalog_history_path(digest)
+        raw = safe_path(root, name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError('Public catalog history hash mismatch')
+        past = json.loads(raw)
+        if not public_catalog_extends(past, current):
+            raise ValueError('Historical public catalog is outside the active chain')
+        yield digest, raw, past
 
 
 def public_observation_files(root):
@@ -91,14 +123,19 @@ def public_observation_files(root):
     if catalog['head'] != dict(batchId=last, manifestSha256=previous):
         raise ValueError('Public observation catalog head does not match the packs')
 
-    proof_name = f'{PUBLIC_OBSERVATION_DIR}/readbacks/{digest}.json'
-    proof_path = safe_path(root, proof_name)
-    if proof_path.exists():
-        raw = proof_path.read_bytes()
-        proof = json.loads(raw)
-        if proof['catalogSha256'] != digest or proof['manifestSha256'] != previous:
-            raise ValueError('Read-back proof does not match the public observation catalog')
-        files[proof_name] = hashlib.sha256(raw).hexdigest()
+    catalogs = {digest: catalog}
+    for key, _, past in public_catalog_history(root, catalog):
+        files[public_catalog_history_path(key)] = key
+        catalogs[key] = past
+    for key, version in catalogs.items():
+        proof_name = public_catalog_proof_path(key)
+        proof_path = safe_path(root, proof_name)
+        if proof_path.exists():
+            raw = proof_path.read_bytes()
+            proof = json.loads(raw)
+            if proof['catalogSha256'] != key or proof['manifestSha256'] != version['head']['manifestSha256']:
+                raise ValueError('Read-back proof does not match the public observation catalog')
+            files[proof_name] = hashlib.sha256(raw).hexdigest()
     return files
 
 

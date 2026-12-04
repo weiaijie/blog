@@ -4,7 +4,7 @@ from unittest.mock import patch
 from etf_research.evidence_archive import (
     capture, verify, restore, restore_preflight, compare, mirror_snapshot, mirror_preflight,
     object_path, safe_path, inventory, snapshot_delta,
-    PUBLIC_OBSERVATION_CATALOG, PUBLIC_OBSERVATION_DIR, PUBLIC_OBSERVATION_SEED,
+    PUBLIC_OBSERVATION_CATALOG, PUBLIC_OBSERVATION_DIR, PUBLIC_OBSERVATION_SEED, public_catalog_history_path,
 )
 from etf_research.publication import create, read, encoded, sha
 
@@ -273,6 +273,14 @@ class ArchiveTests(unittest.TestCase):
                              batches=[dict(batchId=batch_id, pack=pack, receipt=receipt,
                                            receiptSha256=sha(self.root/receipt))]))
         proof = f'{PUBLIC_OBSERVATION_DIR}/readbacks/{sha(catalog)}.json'
+        past = read(catalog)
+        past['batches'] = []
+        past['head'] = dict(batchId=None, manifestSha256=seed_hash)
+        past_sha = hashlib.sha256(encoded(past)).hexdigest()
+        history = public_catalog_history_path(past_sha)
+        create(self.root/history, past)
+        past_proof = f'{PUBLIC_OBSERVATION_DIR}/readbacks/{past_sha}.json'
+        create(self.root/past_proof, dict(catalogSha256=past_sha, manifestSha256=seed_hash))
         create(self.root/proof, dict(catalogSha256=sha(catalog), manifestSha256=batch_hash))
         unreferenced = f'{PUBLIC_OBSERVATION_DIR}/batches/unfinished/private.json'
         create(self.root/unreferenced, {'public': False})
@@ -281,7 +289,7 @@ class ArchiveTests(unittest.TestCase):
         destination = self.base/'complete-public-recovery'
         restore(self.store,snapshot,destination)
         paths = (PUBLIC_OBSERVATION_CATALOG, PUBLIC_OBSERVATION_SEED+'/manifest.json',
-                 pack+'/index.json', pack+'/manifest.json', receipt, proof)
+                 pack+'/index.json', pack+'/manifest.json', receipt, proof, history, past_proof)
         for name in paths:
             self.assertEqual((destination/name).read_bytes(), (self.root/name).read_bytes())
         self.assertFalse((destination/unreferenced).exists())

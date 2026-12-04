@@ -39,7 +39,7 @@ systemctl --user status etf-research-health.timer etf-research-health.service
 固定基线为config/archive_inventory.json中的Git公开文件；追加data/snapshots、reports/daily、reports/operations、reports/health、reports/notice-reviews、reports/notice-decisions及三个活动指针。任何新增静态代码/文档需更新清单；无关未跟踪文件不自动进入归档。运行目录出现隐藏/未知扩展文件会阻断，缓存排除。绝不扫描用户主目录、.env、.ssh或Git凭据。
 
 
-工作台的公开观察目录随整库归档。归档按当前目录及各批清单验收基础包、正式批次文件和当前目录对应的 GitHub 读回回执。批次同步与整库归档共用锁，目录引用的文件缺失或哈希不符会阻止生成新快照。 部署公开证据读取模块时，同步将该模块登记到运行副本的静态归档清单。未进入当前目录的暂存批次不随目录归档。早期快照可按原时间回看，恢复公开批次前须核对目录引用是否齐全。[真实快照恢复验收](../reports/2026-12-04-public-archive-recovery/README.md)
+工作台的公开观察目录随整库归档。归档按当前目录及各批清单验收基础包、正式批次文件、同链历史目录及对应的 GitHub 读回回执。批次同步与整库归档共用锁，目录引用的文件缺失或哈希不符会阻止生成新快照。 部署公开证据读取模块时，同步将该模块登记到运行副本的静态归档清单。未进入当前目录的暂存批次不随目录归档。早期快照可按原时间回看，恢复公开批次前须核对目录引用是否齐全。[真实快照恢复验收](../reports/2026-12-04-public-archive-recovery/README.md)
 
 默认存储为独立Ubuntu的/home/ubuntu/projects/etf-research-evidence-archive；与运行项目分开。每日17:45定时归档，激活后60秒补一次，失败120秒重试、20分钟最多3次。正常休市仍归档健康记录。对象按SHA256去重，每份快照包含完整文件清单，不依赖前一份清单；需要保留它引用的所有objects。不会删除旧对象或做保留期清理。
 
@@ -131,3 +131,6 @@ PYTHONPATH=src:scripts python scripts/sync_observation_public_catalog.py \
 ```
 
 命令核对当前目录前缀、读回回执、完整批次和 Ubuntu 封存链。批次和回执落盘后才原子替换目录。中断后，复验前一次已复制的批次，再继续补齐。发生冲突时保留原目录和现有文件。公开目录同步由发布工作流调用，工作台即时读取。收尾在 `/api/v1/research/observation` 核对 `publicEvidence`，并在工作台核对时间。[真实批次及失败演练](../reports/2026-12-04-public-catalog-sync/README.md)
+
+
+发布准备和工作台同步会保留上一版已有 GitHub 读回证明的目录原字节。历史目录以 SHA256 命名，恢复时与读回回执一并验收。工作台的「GitHub 公开证据」可按北京时间回看，Agent 在同一接口传入 `asOf`。查询只能使用该时点已经完成 GitHub 读回复核的目录。批次取证截止与 GitHub 实际读回时间分别记录。[历史切换验收](../reports/2026-12-04-public-readback-history/README.md)

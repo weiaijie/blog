@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台新增公开证据回看，Agent 同时点 JSON 与页面共用历史目录和读回回执。追加批次时保留上一版原字节，整库备份跟随归档。[历史回看和发布验收](reports/2026-12-04-public-readback-history/README.md)
+
 整库归档已按工作台公开目录纳入基础包、追加批次和对应的 GitHub 读回回执，并从第二盘独立恢复复核。旧快照缺少的 834 个文件已在新快照中核验。[双盘快照及恢复验收](reports/2026-12-04-public-archive-recovery/README.md)
 
 工作台公开目录可用独立命令在 GitHub 读回后增量同步。四批真实归档已通过隔离补齐、缺证阻断、损坏阻断和中断后接续验收。[同步与恢复验收](reports/2026-12-04-public-catalog-sync/README.md)
