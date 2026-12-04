@@ -15,6 +15,7 @@ from etf_research.publication import read
 
 WINDOW = 20
 SERVICE_TIMEOUT = timedelta(minutes=15)
+EVENING = time(22,20)
 
 
 def slot_status(slot, records, observed):
@@ -46,6 +47,50 @@ def slot_status(slot, records, observed):
     return dict(at=slot.isoformat(),state=state,verified=matching,unconfirmed=near)
 
 
+def source_timing(attempts, evening, decision, observed):
+    verified = [attempt for attempt in attempts if
+                attempt['qualificationEvidence']['timer']['state']=='scheduled_slot_verified']
+    sources = {}
+    for key in SOURCES:
+        source = availability(verified,key,decision,observed)
+        ready = instant(source['readyAt']).astimezone(TZ) if source['readyAt'] else None
+        if ready is None:
+            timing = 'unverified'
+        elif ready <= evening:
+            timing = 'same_evening'
+        elif decision is None:
+            timing = 'decision_not_verified'
+        elif ready <= decision:
+            timing = 'later_before_decision'
+        else:
+            timing = 'after_decision'
+        sources[key] = dict(timing=timing,firstVerifiedAt=ready.isoformat() if ready else None,
+                            archiveSha256=source['archiveSha256'])
+    return sources
+
+
+def decision_timing(root, store, session, next_day, records, observed):
+    from observation_decision_status import FIRST_DECISION, SEALED_INPUT, decision_row
+
+    evening = datetime.combine(session,EVENING,TZ)
+    cutoff, accepted = None, None
+    if next_day is None:
+        state = 'calendar_unknown'
+    else:
+        row = decision_row(root,store,next_day,observed,planned=next_day>=FIRST_DECISION)
+        state = row['status']
+        if state in SEALED_INPUT:
+            receipt = row['latest']
+            cutoff = instant(receipt['startedAt']).astimezone(TZ)
+            accepted = dict(cutoffAt=cutoff.isoformat(), archivedAt=receipt['archivedAt'],
+                            archiveSha256=receipt['archiveSha256'], receiptSha256=receipt['receiptSha256'],
+                            availableVariants=receipt['availableVariants'], featureGaps=receipt['featureGaps'])
+    attempts = [view_attempt(receipt,record) for receipt,record in records]
+    return dict(entryDay=next_day.isoformat() if next_day else None,
+                status=state,eveningCutoffAt=evening.isoformat(),decision=accepted,
+                sources=source_timing(attempts,evening,cutoff,observed))
+
+
 def session_row(day, next_day, records, issues, observed):
     cutoff=deadline(next_day) if next_day is not None else None
     first_poll=datetime.combine(day,POLL_TIMES[-1],TZ)
@@ -75,7 +120,7 @@ def session_row(day, next_day, records, issues, observed):
                 archiveIssues=issues)
 
 
-def audit(root,store,observed):
+def audit(root,store,observed,*,include_decision_timing=False):
     config=read(root/'config/research_observation.json')
     start=parse_day(config['observationEarliestDate'])
     through=completed_date(observed)
@@ -87,7 +132,11 @@ def audit(root,store,observed):
     for i,day in enumerate(planned):
         following=calendar[i+1] if i+1<len(calendar) else None
         key=day.isoformat()
-        rows.append(session_row(day,following,entries.get(key,()),errors.get(key,[]),observed))
+        records=entries.get(key,())
+        row=session_row(day,following,records,errors.get(key,[]),observed)
+        if include_decision_timing:
+            row['decisionTiming']=decision_timing(root,store,day,following,records,observed)
+        rows.append(row)
     closed=[row for row in rows if row['cutoffPassed']]
     return dict(schemaVersion=1,asOf=observed.astimezone(TZ).isoformat(),
                 targetSessions=WINDOW,trackedSessions=len(rows),completedWindows=len(closed),

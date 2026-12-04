@@ -1,14 +1,15 @@
 """Compare scheduled source readiness with sealed decisions and an evening-only replay."""
 import argparse
 from collections import Counter
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 
-from observation_continuity import audit as continuity
+from observation_continuity import EVENING, audit as continuity, source_timing
 from observation_decision_status import SEALED_INPUT, decision_row
 from observation_inputs import assemble
-from observation_monthly import SOURCES, availability
+from observation_monthly import SOURCES
 from observation_status import archive_index, production_paths, view_attempt
 from seal_observation_decision import feature_state, reproduce_decision
 from etf_research.observation_decision_receipt import DECISIONS
@@ -16,29 +17,28 @@ from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
 
 PROJECT = Path(__file__).resolve().parents[1]
-EVENING = time(22, 20)
+BASELINE_PATH = 'reports/2026-12-04-source-decision-timing/verification.json'
+BASELINE_SHA256 = '2d9ef93e453fef7c1be66ee11900d128cdc37f707032f953963b3f98591a0671'
+BASELINE_COMMIT = '5bd151a8b90f0335252b4aea20d6e0f245ee65d5'
 
 
-def source_timing(attempts, evening, decision, observed):
-    verified = [attempt for attempt in attempts if
-                attempt['qualificationEvidence']['timer']['state']=='scheduled_slot_verified']
-    sources = {}
-    for key in SOURCES:
-        source = availability(verified,key,decision,observed)
-        ready = instant(source['readyAt']).astimezone(TZ) if source['readyAt'] else None
-        if ready is None:
-            timing = 'unverified'
-        elif ready <= evening:
-            timing = 'same_evening'
-        elif decision is None:
-            timing = 'decision_not_verified'
-        elif ready <= decision:
-            timing = 'later_before_decision'
-        else:
-            timing = 'after_decision'
-        sources[key] = dict(timing=timing,firstVerifiedAt=ready.isoformat() if ready else None,
-                            archiveSha256=source['archiveSha256'])
-    return sources
+def baseline_view(project, observed):
+    """Serve the verified replay with its original evidence cutoff and sample size."""
+    raw = (project/BASELINE_PATH).read_bytes()
+    if sha256(raw).hexdigest()!=BASELINE_SHA256:
+        raise ValueError('The source timing baseline differs from the published proof')
+    proof = json.loads(raw)['comparison']
+    if instant(proof['asOf'])>observed:
+        return None
+    rows = [row['decision'] for row in proof['rows'] if 'actualCutoffAt' in row['decision']]
+    names = rows[0]['actualVariants']
+    if len(rows)!=proof['pairedDecisions']:
+        raise ValueError('The source timing baseline has inconsistent decision counts')
+    variants = {name:dict(evening=sum(row['eveningVariants'][name] for row in rows),
+                          actual=sum(row['actualVariants'][name] for row in rows)) for name in names}
+    github = f'https://github.com/weiaijie/blog/blob/{BASELINE_COMMIT}/docs/quantitative-investment/etf-research'
+    return dict(asOf=proof['asOf'], pairedDecisions=len(rows), variants=variants,
+                proofSha256=BASELINE_SHA256, reportUrl=f'{github}/{BASELINE_PATH.rsplit("/",1)[0]}/README.md')
 
 
 def replay_comparison(project, root, store, day, evening, observed):

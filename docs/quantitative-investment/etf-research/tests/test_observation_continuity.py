@@ -9,8 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from etf_research.observation_slots import CALENDAR, TIMER
-from observation_continuity import audit, session_row
-from observation_source_timing import source_timing
+from observation_continuity import audit, decision_timing, session_row, source_timing
+from observation_source_timing import BASELINE_PATH, baseline_view
 from observation_status import view_attempt
 from pack_observation_evidence import restore_ledger
 
@@ -50,6 +50,31 @@ def receipt(ready, fields, *, manual=False, slot=False):
 
 
 class ObservationContinuityTests(unittest.TestCase):
+    def test_sealed_decision_cutoff_controls_live_source_timing(self):
+        records = [receipt('2026-11-30T08:25:05',FULL,slot=True)]
+        latest = dict(startedAt='2026-11-30T00:24:00+00:00',archivedAt='2026-11-30T00:26:00+00:00',
+                      archiveSha256='a'*64,receiptSha256='b'*64,availableVariants={'baseline':True},
+                      featureGaps={})
+        with patch('observation_decision_status.decision_row',return_value=dict(status='eligible_inputs',latest=latest)):
+            view = decision_timing(ROOT,PACK,DAY,NEXT,records,when('2026-11-30T08:55:00'))
+        self.assertEqual(view['decision']['cutoffAt'],'2026-11-30T08:24:00+08:00')
+        self.assertEqual(view['sources']['margin']['timing'],'after_decision')
+
+    def test_published_timing_baseline_is_pinned_and_cutoff_aware(self):
+        before = when('2026-12-04T08:54:59.999999')
+        boundary = when('2026-12-04T08:55:00')
+        self.assertIsNone(baseline_view(ROOT,before))
+        baseline = baseline_view(ROOT,boundary)
+        self.assertEqual(baseline['pairedDecisions'],5)
+        self.assertEqual(baseline['variants']['etf'],dict(evening=0,actual=5))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root/BASELINE_PATH
+            path.parent.mkdir(parents=True)
+            path.write_bytes((ROOT/BASELINE_PATH).read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'differs from the published proof'):
+                baseline_view(root,boundary)
+
     def test_source_timing_uses_verified_clock_and_actual_decision_cutoff(self):
         unconfirmed = receipt('2026-11-27T19:40:04',FULL)
         evening_poll = receipt('2026-11-27T19:40:11',('policy','market'),slot=True)

@@ -292,15 +292,28 @@ class Handler(BaseHTTPRequestHandler):
                 from observation_continuity import audit
                 from observation_status import production_paths
                 from etf_research.policy_events import instant
-                params = interactive.request_params(url.query, (), ('asOf',))
+                params = interactive.request_params(url.query, (), ('asOf','decisionTiming'))
                 now = datetime.now(timezone.utc)
                 try:
                     observed = instant(params['asOf']) if 'asOf' in params else now
                     if observed>now:
                         raise ValueError('核查时点须早于或等于当前时间。')
+                    if params.get('decisionTiming','1')!='1':
+                        raise ValueError('decisionTiming 须为 1。')
                 except ValueError as exc:
                     raise interactive.InputError(str(exc)) from exc
-                body = interactive.encode(audit(*production_paths(),observed))
+                include_timing = 'decisionTiming' in params
+                result = audit(*production_paths(),observed,include_decision_timing=include_timing)
+                if include_timing:
+                    from observation_source_timing import baseline_view
+
+                    try:
+                        baseline = baseline_view(ROOT,observed)
+                        result['eveningComparison'] = dict(status='verified',**baseline) if baseline else dict(status='outside_cutoff')
+                    except (OSError,ValueError,KeyError,TypeError) as exc:
+                        self.log_error('Evening decision comparison unavailable: %s',exc)
+                        result['eveningComparison'] = dict(status='unverified')
+                body = interactive.encode(result)
             except interactive.InputError as exc:
                 status,body = 400,interactive.encode({'error':str(exc)})
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:

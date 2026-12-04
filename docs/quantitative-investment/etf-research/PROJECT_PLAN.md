@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+首 20 个应采日的连续性加入逐日源时点与实际盘前准入。工作台和 Agent 共用归档，首 5 次晚间复算有明确截止和样本数。[上线与验收](reports/2026-12-04-source-timing-workbench/README.md)
+
 首 5 个行情日已复算当晚与实际盘前的输入差异。两只 ETF 份额净值和沪市两融次晨到齐，使 ETF 与两融模型各有 5 次赶上盘前；政策与综合模型均为 0 次。[逐日准入对照](reports/2026-12-04-source-decision-timing/README.md)
 
 结题复算新增训练与预测引用的盘前特征原件核验。量价、政策、ETF 份额净值及沪市两融均按原证据截止重建。同一份盘前决策在一轮内只重算一次。[原件复算与验收](reports/2026-12-04-model-decision-feature-audit/README.md)
