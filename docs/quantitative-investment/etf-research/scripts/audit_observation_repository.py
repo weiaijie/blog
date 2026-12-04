@@ -518,6 +518,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live-spool',type=Path,help='Compare with the Ubuntu production export spool')
     parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
+    parser.add_argument('--label-journal', type=Path,
+                        help='Reconcile a saved systemd JSON journal with --label-batch')
     parser.add_argument('--batch-timeline',action='store_true',
                         help='List verified public batches with activation, cutoff, seal time and receipt counts')
     checks = parser.add_mutually_exclusive_group()
@@ -550,6 +552,8 @@ def main():
     parser.add_argument('--as-of', type=instant,
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
+    if args.label_journal is not None and args.label_batch is None:
+        parser.error('--label-journal requires --label-batch')
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
     if args.restore_evaluation_to is not None and not wants_evaluation:
         parser.error('--restore-evaluation-to requires an evaluation query')
@@ -579,6 +583,11 @@ def main():
                                                        result['publishedThrough'], as_of=args.as_of)
         if args.label_batch is not None:
             result['labelBatchEvidence'] = verify_label_batch(ROOT, destination, catalog, args.label_batch)
+            if args.label_journal is not None:
+                from observation_label_run_audit import audit_run, read_journal
+
+                journal = read_journal(args.label_journal)
+                result['labelRunAudit'] = audit_run(result['labelBatchEvidence'], journal)
         if args.label_accounting is not None:
             from observation_decision_status import decision_row
             from observation_label_accounting_audit import audit_label_accounting
