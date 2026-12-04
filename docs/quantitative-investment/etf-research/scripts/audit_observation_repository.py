@@ -408,6 +408,74 @@ def reproduce_evaluation_forecasts(project, root, store, report, *, include_pred
                 forecasts=predictions, models=list(models.values()))
 
 
+def reproduce_policy_exclusions(project, root, store, report):
+    """Verify the archived predictions behind the named policy exclusions."""
+    from seal_observation_forecasts import LOG, reproduce_forecast
+    from train_observation_models import verify_model
+
+    checked = {}
+
+    def source(day, digest, observed):
+        key = day, digest
+        if key not in checked:
+            matches = [receipt.parent for receipt in safe_path(root, f'{LOG}/{day}').glob('*/receipt.json')
+                       if read(receipt)['archiveSha256'] == digest]
+            if len(matches) != 1:
+                raise ValueError(f'Expected one policy exclusion forecast archive for {day}')
+            folder = matches[0]
+            receipt = reproduce_forecast(root, store, folder)
+            packet = read(folder/'records/forecast.json')
+            if (instant(receipt['forecastSealedAt'])>observed or
+                    packet['codeSha256'].get(PROTOCOL)!=sha(project/PROTOCOL)):
+                raise ValueError(f'Policy exclusion forecast is outside the sealed research evidence for {day}')
+            checked[key] = receipt, packet
+        receipt, packet = checked[key]
+        if instant(receipt['forecastSealedAt'])>observed:
+            raise ValueError(f'Policy exclusion forecast was not yet sealed for {day}')
+        return receipt, packet
+
+    cutoff = instant(report['asOf'])
+    exclusions = []
+    for variant, group in report['comparisons'].items():
+        for row in group['coverage']:
+            if row.get('reason') != 'policy_event_previously_seen':
+                continue
+            proof = row['policyExclusion']
+            day = row['entryDay']
+            events = proof['eventIds']
+            receipt, packet = source(day, proof['forecastArchiveSha256'], cutoff)
+            comparison = packet['comparisons'][variant]
+            if (receipt['forecastSealedAt'] != proof['forecastSealedAt'] or
+                    packet['fold']['start'] != row['fold'] or not events or events != sorted(set(events))):
+                raise ValueError(f'Policy exclusion identity or clock differs for {variant} on {day}')
+            if proof['source'] == 'forecast':
+                if comparison['status']!='policy_event_previously_seen' or comparison['eventIds']!=events:
+                    raise ValueError(f'Policy exclusion differs from the sealed forecast for {variant} on {day}')
+                _, model = verify_model(root, store, safe_path(root,packet['model']['path']),
+                                        observed=instant(packet['computedAt']))
+                training = set(model['comparisons'][variant]['trainingEventIds'])
+                training_events = [event for event in events if event in training]
+            elif proof['source']=='earlier_validation_fold':
+                if comparison['status']!='predicted' or not set(events)<=set(comparison['eventIds']):
+                    raise ValueError(f'Excluded policy prediction differs for {variant} on {day}')
+                if set(proof['firstSeen'])!=set(events):
+                    raise ValueError(f'Prior fold policy event identities differ for {variant} on {day}')
+                for event, earlier in proof['firstSeen'].items():
+                    _, past = source(earlier['entryDay'], earlier['forecastArchiveSha256'],
+                                     instant(receipt['forecastSealedAt']))
+                    prior = past['comparisons'][variant]
+                    if (past['studyOrigin']!=packet['studyOrigin'] or
+                            past['fold']['start']!=earlier['fold'] or earlier['fold']>=row['fold'] or
+                            prior['status']!='predicted' or event not in prior['eventIds']):
+                        raise ValueError(f'Prior fold policy exclusion does not reproduce for {variant} on {day}')
+                training_events = []
+            else:
+                raise ValueError(f'Unknown policy exclusion source for {variant} on {day}')
+            exclusions.append(dict(entryDay=day, variant=variant, **proof, trainingEventIds=training_events,
+                                   priorValidationEventIds=[event for event in events if event not in training_events]))
+    return dict(verified=len(exclusions), exclusions=exclusions)
+
+
 def reproduce_evaluation(project, root, store, receipt, report):
     """Check the registered protocol and rebuild the sealed report at its original cutoff."""
     from observation_out_of_sample import evaluate, midterm_review
@@ -437,7 +505,8 @@ def reproduce_evaluation(project, root, store, receipt, report):
     result = dict(protocolSha256=source_hashes[PROTOCOL],
                   evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
                                              changedOrMissingFiles=len(sources)-len(matching)),
-                  labelAudit=labels, forecastAudit=forecasts)
+                  labelAudit=labels, forecastAudit=forecasts,
+                  policyExclusionAudit=reproduce_policy_exclusions(project, root, store, report))
     if include_errors:
         from observation_fold_errors import audit_fold_errors
 

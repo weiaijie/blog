@@ -89,13 +89,14 @@ def label_gap(label):
 
 def comparison_rows(observations,variant):
     paired,staged,days=[],{},[]
-    previous_events=set()
-    fold_events=set()
+    previous_events={}
+    fold_events={}
     active_fold=None
     for day,state in sorted(observations.items()):
         window,fold=state['window'],state['fold']
         if active_fold != fold:
-            previous_events.update(fold_events)
+            for event,proof in fold_events.items():
+                previous_events.setdefault(event,proof)
             fold_events.clear()
             active_fold=fold
         forecast,label = state['forecast'],state['label']
@@ -112,12 +113,21 @@ def comparison_rows(observations,variant):
             else:
                 record['reason']=(info.get('status') if info.get('status')!='predicted' else None) or (
                     last.get('reason') or 'forecast_'+forecast['status'])
+            if record['reason']=='policy_event_previously_seen':
+                record['policyExclusion'] = dict(eventIds=info['eventIds'], source='forecast',
+                    forecastArchiveSha256=last['archiveSha256'], forecastSealedAt=last['sealedAt'])
         else:
             events=tuple(sorted(set(info['eventIds'])))
-            if previous_events.intersection(events):
+            repeated = sorted(previous_events.keys() & set(events))
+            if repeated:
                 record['reason']='policy_event_previously_seen'
+                record['policyExclusion'] = dict(eventIds=repeated, source='earlier_validation_fold',
+                    forecastArchiveSha256=last['archiveSha256'], forecastSealedAt=forecast['readyAt'],
+                    firstSeen={event:previous_events[event] for event in repeated})
             else:
-                fold_events.update(events)
+                for event in events:
+                    fold_events.setdefault(event,dict(entryDay=str(day),fold=str(fold),
+                                                     forecastArchiveSha256=last['archiveSha256']))
                 archived=label_projection(label)
                 record.update(forecastSealedAt=forecast['readyAt'],forecastArchiveSha256=last['archiveSha256'],
                               modelArchiveSha256=last['modelArchiveSha256'],eventIds=list(events))

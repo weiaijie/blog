@@ -236,7 +236,7 @@ def run(root,store):
 
 def reproduce_forecast(root,store,folder):
     receipt,packet=verify_forecast(root,store,folder)
-    if receipt['status']!='sealed_predictions':
+    if receipt['status'] not in ('sealed_predictions','no_prediction') or not packet['comparisons']:
         return receipt
     entry=date.fromisoformat(packet['entryDay'])
     used_at=instant(packet['computedAt'])

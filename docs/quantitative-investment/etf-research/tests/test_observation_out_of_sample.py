@@ -10,10 +10,11 @@ from etf_research.evidence_archive import restore
 from etf_research.exchange_calendar import BASE_PATH
 from etf_research.observation_experiment import label_floor, nonoverlap
 from etf_research.policy_events import instant
-from etf_research.publication import read
+from etf_research.publication import create, read, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from audit_observation_repository import reproduce_policy_exclusions
 import observation_out_of_sample as evaluation
 import seal_observation_evaluation as publisher
 
@@ -171,8 +172,46 @@ class ObservationEvaluationTests(unittest.TestCase):
         combined=report['comparisons']['combined']
         self.assertEqual(combined['score']['status'],'final_labels_pending')
         self.assertEqual(report['status'],'final_labels_pending')
-        self.assertTrue(any(row['entryDay']==str(other) and row['reason']=='policy_event_previously_seen'
-                            for row in combined['coverage']))
+        row = next(row for row in combined['coverage'] if row['entryDay']==str(other))
+        self.assertEqual(row['reason'],'policy_event_previously_seen')
+        proof = row['policyExclusion']
+        self.assertEqual(proof['source'],'earlier_validation_fold')
+        self.assertEqual(proof['eventIds'],[str(first)])
+        self.assertEqual(proof['firstSeen'][str(first)],dict(
+            entryDay=str(first),fold=str(data[first]['fold']),
+            forecastArchiveSha256=data[first]['forecast']['latest']['archiveSha256']))
+
+    def test_policy_exclusion_resolves_the_earlier_forecast_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            protocol=sha(ROOT/'PROTOCOL_OBSERVATION_V1.md')
+            day,other='2026-02-02','2026-05-04'
+            first_fold,second_fold='2026-01-09','2026-04-09'
+            event='policy-event-id'
+            related = {}
+            for entry,fold,digest in ((day,first_fold,'a'*64),(other,second_fold,'b'*64)):
+                folder=root/'reports/research-forecasts'/entry/digest[:32]
+                receipt=dict(archiveSha256=digest,forecastSealedAt=entry+'T08:54:00+08:00')
+                create(folder/'receipt.json',receipt)
+                create(folder/'records/forecast.json',dict(studyOrigin=ORIGIN,fold=dict(start=fold),
+                    codeSha256={'PROTOCOL_OBSERVATION_V1.md':protocol},
+                    comparisons=dict(combined=dict(status='predicted',eventIds=[event]))))
+                related[entry] = folder
+            proof = dict(source='earlier_validation_fold',eventIds=[event],forecastArchiveSha256='b'*64,
+                         forecastSealedAt=other+'T08:54:00+08:00',firstSeen={
+                             event:dict(entryDay=day,fold=first_fold,forecastArchiveSha256='a'*64)})
+            row=dict(entryDay=other,fold=second_fold,reason='policy_event_previously_seen',policyExclusion=proof)
+            report=dict(asOf=FINAL.isoformat(),comparisons=dict(combined=dict(coverage=[row])))
+            with patch('seal_observation_forecasts.reproduce_forecast',side_effect=lambda _root,_store,leaf:
+                       read(leaf/'receipt.json')):
+                self.assertEqual(reproduce_policy_exclusions(ROOT,root,root,report)['verified'],1)
+                past = related[day]/'records/forecast.json'
+                packet = read(past)
+                packet['comparisons']['combined']['eventIds'] = ['different-event']
+                past.unlink()
+                create(past,packet)
+                with self.assertRaisesRegex(ValueError,'Prior fold policy exclusion does not reproduce'):
+                    reproduce_policy_exclusions(ROOT,root,root,report)
 
     def test_corrupted_evidence_holds_results_even_when_verified_pairs_exceed_threshold(self):
         data=observations(FINAL)

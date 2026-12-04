@@ -11,7 +11,7 @@ from etf_research.publication import create, read, seal, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from audit_observation_repository import reproduce_evaluation_forecasts
+from audit_observation_repository import reproduce_evaluation_forecasts, reproduce_policy_exclusions
 from observation_forecast_status import forecast_row, forecast_counts
 from pack_observation_evidence import export, merge_packs, restore_ledger
 import observation_status
@@ -136,6 +136,23 @@ class SealObservationForecastsTests(unittest.TestCase):
             self.assertEqual(saved['comparisons']['policy'],dict(status='policy_event_previously_seen',eventIds=['event-0']))
             self.assertEqual(saved['comparisons']['combined']['status'],'insufficient_training')
             self.assertEqual(forecast.reproduce_forecast(root,store,leaf),result)
+            exclusion = dict(source='forecast',eventIds=['event-0'],
+                             forecastArchiveSha256=result['archiveSha256'],forecastSealedAt=result['forecastSealedAt'])
+            policy_row = dict(entryDay=str(DAY),fold=str(START),reason='policy_event_previously_seen',
+                              policyExclusion=exclusion)
+            audit_report = dict(asOf=at.isoformat(),comparisons={'policy':{'coverage':[policy_row]}})
+            policy_audit = reproduce_policy_exclusions(ROOT,root,store,audit_report)
+            self.assertEqual(policy_audit['verified'],1)
+            self.assertEqual(policy_audit['exclusions'][0]['trainingEventIds'],['event-0'])
+            exclusion['eventIds'] = ['unexpected-event']
+            with self.assertRaisesRegex(ValueError,'differs from the sealed forecast for policy'):
+                reproduce_policy_exclusions(ROOT,root,store,audit_report)
+            rejected_packet = dict(saved,comparisons={
+                'policy':dict(status='policy_event_previously_seen',eventIds=['unexpected-event'])})
+            no_prediction = dict(result,status='no_prediction')
+            with patch.object(forecast,'verify_forecast',return_value=(no_prediction,rejected_packet)):
+                with self.assertRaisesRegex(ValueError,'Sealed forecast did not reproduce'):
+                    forecast.reproduce_forecast(root,store,leaf)
             self.assertFalse((root/'reports/research-labels').exists())
 
             # Recover immutable receipts around both seal boundaries before replaying the citation.
