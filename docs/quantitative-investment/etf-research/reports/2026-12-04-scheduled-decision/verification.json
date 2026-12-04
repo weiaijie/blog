@@ -1,0 +1,1621 @@
+{
+  "entryDay": "2026-12-04",
+  "decision": {
+    "schemaVersion": 1,
+    "decisionPath": "reports/research-decisions/2026-12-04/0103ef7cb51940c69b4c1ac3cd4a5677",
+    "archiveSha256": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+    "archiveVerifiedAt": "2026-12-04T00:52:13.150704+00:00",
+    "recordManifestSha256": "e690c0ca38545c5f4d7c2ca36d1704a8cbb5362be7f3afd0e5fbe36f181d347a",
+    "status": "eligible_inputs",
+    "entryDay": "2026-12-04",
+    "availableVariants": {
+      "baseline": true,
+      "policy": false,
+      "etf": true,
+      "margin": true,
+      "combined": false
+    },
+    "failure": null,
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "forecastProduced": false,
+    "reproducedAtCutoff": "2026-12-04T00:52:00.836611+00:00",
+    "reproducedFeatures": 10
+  },
+  "deadline": "2026-12-04T08:55:00+08:00",
+  "previewMatched": true,
+  "decisionInputs": {
+    "stockReturn5": 0.042940136398080364,
+    "stockReturn20": -0.01573301549463646,
+    "stockVol20": 0.013390662652987887,
+    "bondReturn5": 0.0016408979672668522,
+    "bondReturn20": 0.0018818269285187927,
+    "bondVol20": 0.0005493753912207352,
+    "turnover20": 0.9457654447384227,
+    "policyActiveCount": null,
+    "stockShareFlow": "0.001917867606070777845361645979",
+    "bondShareFlow": "-0.0008110468665842439858908385199",
+    "stockFinancingBuyShare": "0.09382530357933766552534112927"
+  },
+  "receiptBeforeAndAt": [
+    {
+      "evidenceAt": "2026-12-04T00:52:13.150703+00:00",
+      "status": "pending_archive"
+    },
+    {
+      "evidenceAt": "2026-12-04T00:52:13.150704+00:00",
+      "status": "eligible_inputs"
+    }
+  ],
+  "independentBaseline": {
+    "entryDay": "2026-12-04",
+    "decisionStatus": "eligible_inputs",
+    "anchorDay": "2026-12-03",
+    "lookbackSessions": [
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+    ],
+    "evidenceCutoff": "2026-12-04T00:52:00.836611+00:00",
+    "archivedAt": "2026-12-04T00:52:13.150704+00:00",
+    "decisionArchive": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+    "cells": {
+      "stockReturn5": {
+        "status": "reproduced",
+        "sealedValue": 0.042940136398080364,
+        "recomputedValue": "0.0429401363980803233139681737812578934074261",
+        "receivedAt": "2026-12-03T09:10:13.540973+00:00",
+        "dependencyReadyAt": [
+          "2026-12-03T09:10:13.540973+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "stockReturn20": {
+        "status": "reproduced",
+        "sealedValue": -0.01573301549463646,
+        "recomputedValue": "-0.01573301549463647199046483909415971394517276",
+        "receivedAt": "2026-12-03T09:10:13.540973+00:00",
+        "dependencyReadyAt": [
+          "2026-12-03T09:10:13.540973+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "stockVol20": {
+        "status": "reproduced",
+        "sealedValue": 0.013390662652987887,
+        "recomputedValue": "0.013390662652987893932471598804719859895169860",
+        "receivedAt": "2026-12-03T09:10:13.540973+00:00",
+        "dependencyReadyAt": [
+          "2026-12-03T09:10:13.540973+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "bondReturn5": {
+        "status": "reproduced",
+        "sealedValue": 0.0016408979672668522,
+        "recomputedValue": "0.0016408979672669146874513742520475860410508",
+        "receivedAt": "2026-12-03T09:10:13.540973+00:00",
+        "dependencyReadyAt": [
+          "2026-12-03T09:10:13.540973+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "bondReturn20": {
+        "status": "reproduced",
+        "sealedValue": 0.0018818269285187927,
+        "recomputedValue": "0.0018818269285188748655837908200803667440149",
+        "receivedAt": "2026-12-03T09:10:13.540973+00:00",
+        "dependencyReadyAt": [
+          "2026-12-03T09:10:13.540973+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "bondVol20": {
+        "status": "reproduced",
+        "sealedValue": 0.0005493753912207352,
+        "recomputedValue": "0.00054937539122072300244114217229102800344821922",
+        "receivedAt": "2026-12-03T09:10:13.540973+00:00",
+        "dependencyReadyAt": [
+          "2026-12-03T09:10:13.540973+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "turnover20": {
+        "status": "reproduced",
+        "sealedValue": 0.9457654447384227,
+        "recomputedValue": "0.9457654447384227481496453099",
+        "receivedAt": "2026-12-04T00:25:03.460234+00:00",
+        "dependencyReadyAt": [
+          "2026-11-27T08:09:50.595717+00:00",
+          "2026-11-27T09:02:29.654016+00:00",
+          "2026-11-30T00:25:05.304559+00:00",
+          "2026-12-01T00:25:05.048853+00:00",
+          "2026-12-02T00:25:05.895790+00:00",
+          "2026-12-03T00:25:04.823721+00:00",
+          "2026-12-04T00:25:04.525969+00:00"
+        ],
+        "readyAt": "2026-12-04T00:52:12.953485+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+            "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+          },
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-11-26/20261127T090225Z-a951fbbd/manifest.json",
+            "sha256": "2630e7163904f105d7011bbdd01539b96e82687d377c94e6f38e23af10a61356"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/087b1492e77ab8721b55bfbda631293729ca09b4595ef3a5c9c3a77bf8052936.json",
+            "sha256": "087b1492e77ab8721b55bfbda631293729ca09b4595ef3a5c9c3a77bf8052936"
+          },
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/manifest.json",
+            "sha256": "a0ed45b91fcb063c7b28c6c283645a7183bc2c8e468a7d767dfcb4286711d2d6"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d.json",
+            "sha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+          },
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/manifest.json",
+            "sha256": "af8e5d813fc5711dd62eacd698a0006f29539f790f0526534bbc40f2f9befb04"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be.json",
+            "sha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+          },
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/manifest.json",
+            "sha256": "1384618e923c9683907ea4d4ae4157eccd74f222726a349516d42dda1319d670"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705.json",
+            "sha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+          },
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/manifest.json",
+            "sha256": "c781cb4ae6a59e6ee6ec64c159978954d3b081f580c037cfa0cab8527f2ff36c"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350.json",
+            "sha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+          },
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/manifest.json",
+            "sha256": "75d72c3092af7f1368ed4ddd34333fb6adac50fbf22663e4f7d527dea18895a9"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379.json",
+            "sha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379"
+          }
+        ],
+        "prior20MeanCny": "771088650000.00",
+        "anchorAmountCny": "729269000000.00",
+        "sessions": [
+          {
+            "day": "2026-11-05",
+            "amountCny": "981100000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-06",
+            "amountCny": "773134000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-09",
+            "amountCny": "683171000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-10",
+            "amountCny": "674484000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-11",
+            "amountCny": "737474000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-12",
+            "amountCny": "880298000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-13",
+            "amountCny": "771049000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-16",
+            "amountCny": "706552000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-17",
+            "amountCny": "691117000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-18",
+            "amountCny": "651256000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-19",
+            "amountCny": "637367000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-20",
+            "amountCny": "703012000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-23",
+            "amountCny": "739506000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-24",
+            "amountCny": "774358000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-25",
+            "amountCny": "653797000000.00",
+            "sourceMode": "verified_warmup",
+            "receivedAt": "2026-11-27T08:07:20.475827+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T08:09:50.595717+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "prices",
+                "path": "data/snapshots/20261127T080707Z-sse-market-state/manifest.json",
+                "sha256": "6d495446303a0eb9eb71c9e86b76c840747d6de3f874e15a3583f07ca5d19c8c"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-26",
+            "amountCny": "613650000000.00",
+            "sourceMode": "observation_archive",
+            "receivedAt": "2026-11-27T09:02:28.221833+00:00",
+            "dependencyReadyAt": [
+              "2026-11-27T09:02:29.654016+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "observations",
+                "path": "reports/research-observation/runs/2026-11-26/20261127T090225Z-a951fbbd/manifest.json",
+                "sha256": "2630e7163904f105d7011bbdd01539b96e82687d377c94e6f38e23af10a61356"
+              },
+              {
+                "root": "archive",
+                "path": "snapshots/087b1492e77ab8721b55bfbda631293729ca09b4595ef3a5c9c3a77bf8052936.json",
+                "sha256": "087b1492e77ab8721b55bfbda631293729ca09b4595ef3a5c9c3a77bf8052936"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-27",
+            "amountCny": "930379000000.00",
+            "sourceMode": "observation_archive",
+            "receivedAt": "2026-11-30T00:25:04.305826+00:00",
+            "dependencyReadyAt": [
+              "2026-11-30T00:25:05.304559+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "observations",
+                "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/manifest.json",
+                "sha256": "a0ed45b91fcb063c7b28c6c283645a7183bc2c8e468a7d767dfcb4286711d2d6"
+              },
+              {
+                "root": "archive",
+                "path": "snapshots/b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d.json",
+                "sha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+              }
+            ]
+          },
+          {
+            "day": "2026-11-30",
+            "amountCny": "1095533000000.00",
+            "sourceMode": "observation_archive",
+            "receivedAt": "2026-12-01T00:25:03.927516+00:00",
+            "dependencyReadyAt": [
+              "2026-12-01T00:25:05.048853+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "observations",
+                "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/manifest.json",
+                "sha256": "af8e5d813fc5711dd62eacd698a0006f29539f790f0526534bbc40f2f9befb04"
+              },
+              {
+                "root": "archive",
+                "path": "snapshots/6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be.json",
+                "sha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+              }
+            ]
+          },
+          {
+            "day": "2026-12-01",
+            "amountCny": "888083000000.00",
+            "sourceMode": "observation_archive",
+            "receivedAt": "2026-12-02T00:25:04.781969+00:00",
+            "dependencyReadyAt": [
+              "2026-12-02T00:25:05.895790+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "observations",
+                "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/manifest.json",
+                "sha256": "1384618e923c9683907ea4d4ae4157eccd74f222726a349516d42dda1319d670"
+              },
+              {
+                "root": "archive",
+                "path": "snapshots/f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705.json",
+                "sha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+              }
+            ]
+          },
+          {
+            "day": "2026-12-02",
+            "amountCny": "836453000000.00",
+            "sourceMode": "observation_archive",
+            "receivedAt": "2026-12-03T00:25:03.742981+00:00",
+            "dependencyReadyAt": [
+              "2026-12-03T00:25:04.823721+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "observations",
+                "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/manifest.json",
+                "sha256": "c781cb4ae6a59e6ee6ec64c159978954d3b081f580c037cfa0cab8527f2ff36c"
+              },
+              {
+                "root": "archive",
+                "path": "snapshots/2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350.json",
+                "sha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+              }
+            ]
+          },
+          {
+            "day": "2026-12-03",
+            "amountCny": "729269000000.00",
+            "sourceMode": "observation_archive",
+            "receivedAt": "2026-12-04T00:25:03.460234+00:00",
+            "dependencyReadyAt": [
+              "2026-12-04T00:25:04.525969+00:00"
+            ],
+            "evidence": [
+              {
+                "root": "observations",
+                "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/manifest.json",
+                "sha256": "75d72c3092af7f1368ed4ddd34333fb6adac50fbf22663e4f7d527dea18895a9"
+              },
+              {
+                "root": "archive",
+                "path": "snapshots/9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379.json",
+                "sha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "prices": [
+      {
+        "symbol": "510300",
+        "marks": [
+          {
+            "day": "2026-11-05",
+            "admittedClose": "4.195",
+            "exchangeClose": "4.1950"
+          },
+          {
+            "day": "2026-11-06",
+            "admittedClose": "4.124",
+            "exchangeClose": "4.1240"
+          },
+          {
+            "day": "2026-11-09",
+            "admittedClose": "4.130",
+            "exchangeClose": "4.1300"
+          },
+          {
+            "day": "2026-11-10",
+            "admittedClose": "4.135",
+            "exchangeClose": "4.1350"
+          },
+          {
+            "day": "2026-11-11",
+            "admittedClose": "4.150",
+            "exchangeClose": "4.1500"
+          },
+          {
+            "day": "2026-11-12",
+            "admittedClose": "4.114",
+            "exchangeClose": "4.1140"
+          },
+          {
+            "day": "2026-11-13",
+            "admittedClose": "4.083",
+            "exchangeClose": "4.0830"
+          },
+          {
+            "day": "2026-11-16",
+            "admittedClose": "4.054",
+            "exchangeClose": "4.0540"
+          },
+          {
+            "day": "2026-11-17",
+            "admittedClose": "4.042",
+            "exchangeClose": "4.0420"
+          },
+          {
+            "day": "2026-11-18",
+            "admittedClose": "4.058",
+            "exchangeClose": "4.0580"
+          },
+          {
+            "day": "2026-11-19",
+            "admittedClose": "4.060",
+            "exchangeClose": "4.0600"
+          },
+          {
+            "day": "2026-11-20",
+            "admittedClose": "4.018",
+            "exchangeClose": "4.0180"
+          },
+          {
+            "day": "2026-11-23",
+            "admittedClose": "4.023",
+            "exchangeClose": "4.0230"
+          },
+          {
+            "day": "2026-11-24",
+            "admittedClose": "4.033",
+            "exchangeClose": "4.0330"
+          },
+          {
+            "day": "2026-11-25",
+            "admittedClose": "3.970",
+            "exchangeClose": "3.9700"
+          },
+          {
+            "day": "2026-11-26",
+            "admittedClose": "3.959",
+            "exchangeClose": "3.9590"
+          },
+          {
+            "day": "2026-11-27",
+            "admittedClose": "4.162",
+            "exchangeClose": "4.1620"
+          },
+          {
+            "day": "2026-11-30",
+            "admittedClose": "4.183",
+            "exchangeClose": "4.1830"
+          },
+          {
+            "day": "2026-12-01",
+            "admittedClose": "4.159",
+            "exchangeClose": "4.1590"
+          },
+          {
+            "day": "2026-12-02",
+            "admittedClose": "4.151",
+            "exchangeClose": "4.1510"
+          },
+          {
+            "day": "2026-12-03",
+            "admittedClose": "4.129",
+            "exchangeClose": "4.1290"
+          }
+        ],
+        "dividendEvents": []
+      },
+      {
+        "symbol": "511010",
+        "marks": [
+          {
+            "day": "2026-11-05",
+            "admittedClose": "141.352",
+            "exchangeClose": "141.3520"
+          },
+          {
+            "day": "2026-11-06",
+            "admittedClose": "141.449",
+            "exchangeClose": "141.4490"
+          },
+          {
+            "day": "2026-11-09",
+            "admittedClose": "141.458",
+            "exchangeClose": "141.4580"
+          },
+          {
+            "day": "2026-11-10",
+            "admittedClose": "141.426",
+            "exchangeClose": "141.4260"
+          },
+          {
+            "day": "2026-11-11",
+            "admittedClose": "141.340",
+            "exchangeClose": "141.3400"
+          },
+          {
+            "day": "2026-11-12",
+            "admittedClose": "141.363",
+            "exchangeClose": "141.3630"
+          },
+          {
+            "day": "2026-11-13",
+            "admittedClose": "141.339",
+            "exchangeClose": "141.3390"
+          },
+          {
+            "day": "2026-11-16",
+            "admittedClose": "141.200",
+            "exchangeClose": "141.2000"
+          },
+          {
+            "day": "2026-11-17",
+            "admittedClose": "141.371",
+            "exchangeClose": "141.3710"
+          },
+          {
+            "day": "2026-11-18",
+            "admittedClose": "141.344",
+            "exchangeClose": "141.3440"
+          },
+          {
+            "day": "2026-11-19",
+            "admittedClose": "141.411",
+            "exchangeClose": "141.4110"
+          },
+          {
+            "day": "2026-11-20",
+            "admittedClose": "141.411",
+            "exchangeClose": "141.4110"
+          },
+          {
+            "day": "2026-11-23",
+            "admittedClose": "141.401",
+            "exchangeClose": "141.4010"
+          },
+          {
+            "day": "2026-11-24",
+            "admittedClose": "141.438",
+            "exchangeClose": "141.4380"
+          },
+          {
+            "day": "2026-11-25",
+            "admittedClose": "141.416",
+            "exchangeClose": "141.4160"
+          },
+          {
+            "day": "2026-11-26",
+            "admittedClose": "141.386",
+            "exchangeClose": "141.3860"
+          },
+          {
+            "day": "2026-11-27",
+            "admittedClose": "141.301",
+            "exchangeClose": "141.3010"
+          },
+          {
+            "day": "2026-11-30",
+            "admittedClose": "141.470",
+            "exchangeClose": "141.4700"
+          },
+          {
+            "day": "2026-12-01",
+            "admittedClose": "141.579",
+            "exchangeClose": "141.5790"
+          },
+          {
+            "day": "2026-12-02",
+            "admittedClose": "141.602",
+            "exchangeClose": "141.6020"
+          },
+          {
+            "day": "2026-12-03",
+            "admittedClose": "141.618",
+            "exchangeClose": "141.6180"
+          }
+        ],
+        "dividendEvents": []
+      }
+    ]
+  },
+  "independentFundFlows": {
+    "entryDay": "2026-12-04",
+    "decisionStatus": "eligible_inputs",
+    "funds": [
+      {
+        "symbol": "510300",
+        "feature": "stockShareFlow",
+        "status": "reproduced",
+        "sourceMode": "direct",
+        "previousShares": "55624087700.00",
+        "totalShares": "55731187700.00",
+        "shareChange": "107100000.00",
+        "previousUnitNav": "4.1529",
+        "unitNav": "4.1366",
+        "previousAssetsCny": "231001273809.330000",
+        "estimatedNetSubscriptionCny": "443029860.000000",
+        "relativeIntensity": "0.001917867606070777845361645979",
+        "navValuationOn": "2026-12-03",
+        "navPcfEffectiveOn": null,
+        "latestComponentReceivedAt": "2026-12-04T00:25:01.090875+00:00",
+        "decisionInputReceivedAt": "2026-12-04T00:25:01.465593+00:00",
+        "dependencyReadyAt": [
+          "2026-12-04T00:25:01.473837+00:00",
+          "2026-12-04T00:25:04.525969+00:00"
+        ],
+        "decisionInputReadyAt": "2026-12-04T00:52:12.953485+00:00",
+        "sourceArchive": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+        "sources": [
+          {
+            "name": "shares_20261203",
+            "sha256": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+            "receivedAt": "2026-12-04T00:25:00.964868+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/shares_20261203.body"
+          },
+          {
+            "name": "shares_20261202",
+            "sha256": "bf900cb2339d63b024cd4ae10cfc97c8bd2036c3ece04711f78c7907a9563e4d",
+            "receivedAt": "2026-12-04T00:25:00.922873+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/shares_20261202.body"
+          },
+          {
+            "name": "catalog_510300",
+            "sha256": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767",
+            "receivedAt": "2026-12-04T00:25:01.090875+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/catalog_510300.body"
+          },
+          {
+            "name": "nav_510300",
+            "sha256": "373d526dd21ea356c05c5e101b2b80bd4e40d13e716e4b9bd9b02cb3af7533b7",
+            "receivedAt": "2026-12-04T00:25:01.054713+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/nav_510300.body"
+          }
+        ]
+      },
+      {
+        "symbol": "511010",
+        "feature": "bondShareFlow",
+        "status": "reproduced",
+        "sourceMode": "direct",
+        "previousShares": "73986300.00",
+        "totalShares": "73926300.00",
+        "shareChange": "-60000.00",
+        "previousUnitNav": "141.581",
+        "unitNav": "141.596",
+        "previousAssetsCny": "10475054340.30000",
+        "estimatedNetSubscriptionCny": "-8495760.00000",
+        "relativeIntensity": "-0.0008110468665842439858908385199",
+        "navValuationOn": "2026-12-03",
+        "navPcfEffectiveOn": "2026-12-04",
+        "latestComponentReceivedAt": "2026-12-04T00:25:01.114061+00:00",
+        "decisionInputReceivedAt": "2026-12-04T00:25:01.465593+00:00",
+        "dependencyReadyAt": [
+          "2026-12-04T00:25:01.473837+00:00",
+          "2026-12-04T00:25:04.525969+00:00"
+        ],
+        "decisionInputReadyAt": "2026-12-04T00:52:12.953485+00:00",
+        "sourceArchive": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+        "sources": [
+          {
+            "name": "shares_20261203",
+            "sha256": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+            "receivedAt": "2026-12-04T00:25:00.964868+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/shares_20261203.body"
+          },
+          {
+            "name": "shares_20261202",
+            "sha256": "bf900cb2339d63b024cd4ae10cfc97c8bd2036c3ece04711f78c7907a9563e4d",
+            "receivedAt": "2026-12-04T00:25:00.922873+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/shares_20261202.body"
+          },
+          {
+            "name": "catalog_511010",
+            "sha256": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef",
+            "receivedAt": "2026-12-04T00:25:01.114061+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/catalog_511010.body"
+          },
+          {
+            "name": "nav_511010_20261203",
+            "sha256": "a7415b4e9daac6b3211a25225def3389e0c87b493610e08d2c0530bd6797cbc9",
+            "receivedAt": "2026-12-04T00:25:00.993530+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/nav_511010_20261203.body"
+          },
+          {
+            "name": "nav_511010_20261204",
+            "sha256": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+            "receivedAt": "2026-12-04T00:25:01.032822+00:00",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/inputs/20261204T002500Z-5ee7ad0e-policy-etf-day/nav_511010_20261204.body"
+          }
+        ]
+      }
+    ],
+    "anchorDay": "2026-12-03",
+    "cutoff": "2026-12-04T00:52:00.836611+00:00",
+    "decisionArchive": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1"
+  },
+  "independentMargin": {
+    "day": "2026-12-03",
+    "prior": "2026-12-02",
+    "status": "verified_source",
+    "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+    "archivedAt": "2026-12-04T00:25:04.525969+00:00",
+    "detailRows": 2020,
+    "summaryMinusDetailCny": {
+      "rzye": 8415425327,
+      "rzmre": 0,
+      "rzche": 6302490
+    },
+    "priorSummaryBalanceCny": 1150243340497,
+    "summaryBalanceCny": 1151998431006,
+    "balanceResidualCny": 17,
+    "reconciledFinancingNetCny": null,
+    "stockFinancingBuyCny": 68423885316,
+    "turnoverCny": "729269000000.00",
+    "financingBuyShare": "0.09382530357933766552534112927",
+    "decomposition": {
+      "sharedSymbols": 2020,
+      "sharedResidualCny": 18,
+      "sharedSymbolsWithNonzeroResidual": 864,
+      "addedSymbols": [],
+      "addedResidualCny": 0,
+      "removedSymbols": [],
+      "removedResidualCny": 0,
+      "changeInSummaryMinusDetailCny": -1,
+      "priorSummaryRevisionCny": 0,
+      "sharedScopeResiduals": {
+        "stockCodes": {
+          "symbols": 1682,
+          "positiveSymbols": 408,
+          "negativeSymbols": 356,
+          "zeroSymbols": 918,
+          "positiveCny": 477,
+          "negativeCny": -446,
+          "netCny": 31
+        },
+        "otherCodes": {
+          "symbols": 338,
+          "positiveSymbols": 46,
+          "negativeSymbols": 54,
+          "zeroSymbols": 238,
+          "positiveCny": 49,
+          "negativeCny": -62,
+          "netCny": -13
+        }
+      },
+      "largestShared": [
+        {
+          "symbol": "603078",
+          "residualCny": -4,
+          "priorBalanceCny": 478860730,
+          "balanceCny": 455700761,
+          "buyCny": 177067836,
+          "reportedRepaymentCny": 200227801,
+          "impliedRepaymentCny": 200227805
+        },
+        {
+          "symbol": "688223",
+          "residualCny": -4,
+          "priorBalanceCny": 1201530732,
+          "balanceCny": 1190910119,
+          "buyCny": 17985036,
+          "reportedRepaymentCny": 28605645,
+          "impliedRepaymentCny": 28605649
+        },
+        {
+          "symbol": "688729",
+          "residualCny": -4,
+          "priorBalanceCny": 567278075,
+          "balanceCny": 567369372,
+          "buyCny": 53204157,
+          "reportedRepaymentCny": 53112856,
+          "impliedRepaymentCny": 53112860
+        },
+        {
+          "symbol": "600172",
+          "residualCny": 3,
+          "priorBalanceCny": 564478970,
+          "balanceCny": 575522600,
+          "buyCny": 74300444,
+          "reportedRepaymentCny": 63256817,
+          "impliedRepaymentCny": 63256814
+        },
+        {
+          "symbol": "600183",
+          "residualCny": -3,
+          "priorBalanceCny": 3810894668,
+          "balanceCny": 3719949991,
+          "buyCny": 558623237,
+          "reportedRepaymentCny": 649567911,
+          "impliedRepaymentCny": 649567914
+        },
+        {
+          "symbol": "600186",
+          "residualCny": -3,
+          "priorBalanceCny": 1281819598,
+          "balanceCny": 1289335655,
+          "buyCny": 322788995,
+          "reportedRepaymentCny": 315272935,
+          "impliedRepaymentCny": 315272938
+        }
+      ]
+    },
+    "decision": {
+      "entryDay": "2026-12-04",
+      "status": "reproduced",
+      "feature": "stockFinancingBuyShare",
+      "value": "0.09382530357933766552534112927",
+      "readyAt": "2026-12-04T00:52:12.953485+00:00",
+      "decisionArchiveSha256": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+      "referencedArchives": [
+        "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379"
+      ],
+      "matchedArchives": [
+        "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379"
+      ]
+    }
+  },
+  "independentPolicy": {
+    "entryDay": "2026-12-04",
+    "asOf": "2026-12-04T08:52:13.150704+08:00",
+    "evidenceCutoff": "2026-12-04T08:52:00.836611+08:00",
+    "decisionStatus": "eligible_inputs",
+    "decisionArchive": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+    "reproduction": "sealed_decision",
+    "inputMissingReason": "five_decision_intervals_without_certified_review",
+    "policyStatus": "coverage_incomplete",
+    "intervalEvents": {
+      "windowStartCheckedThrough": "2026-11-27T08:55:00+08:00",
+      "alreadyAvailableEventIds": [],
+      "intervals": [
+        {
+          "startAt": "2026-11-27T08:55:00+08:00",
+          "endAt": "2026-11-30T08:55:00+08:00",
+          "checkedThrough": "2026-11-30T08:55:00+08:00",
+          "complete": false,
+          "newlyAvailableEventIds": [
+            "state-council-2026-11-27-stabilization"
+          ],
+          "coveredEventCount": null
+        },
+        {
+          "startAt": "2026-11-30T08:55:00+08:00",
+          "endAt": "2026-12-01T08:55:00+08:00",
+          "checkedThrough": "2026-12-01T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-01T08:55:00+08:00",
+          "endAt": "2026-12-02T08:55:00+08:00",
+          "checkedThrough": "2026-12-02T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-02T08:55:00+08:00",
+          "endAt": "2026-12-03T08:55:00+08:00",
+          "checkedThrough": "2026-12-03T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-03T08:55:00+08:00",
+          "endAt": "2026-12-04T08:55:00+08:00",
+          "checkedThrough": "2026-12-04T08:52:00.836611+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        }
+      ]
+    },
+    "eventCount": null,
+    "observedReviewedEventIds": [
+      "state-council-2026-11-27-stabilization"
+    ],
+    "coveredIntervals": 4,
+    "expectedIntervals": 5,
+    "statusCounts": {
+      "timer_proof_invalid": 1,
+      "complete": 13
+    },
+    "slots": [
+      {
+        "slot": "2026-11-27T19:40:00+08:00",
+        "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+        "status": "timer_proof_invalid",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-27/20261127T114000Z-18f4f01f",
+            "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+            "startedAt": "2026-11-27T11:40:00.749987+00:00",
+            "verifiedAt": "2026-11-27T11:40:04.205928+00:00",
+            "verifiedSlot": null,
+            "timerRecordedAt": "2026-11-27T19:24:24.716305+08:00",
+            "clockSource": "environment",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-11-28T08:25:00+08:00",
+        "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-27/20261128T002500Z-0c6cf3d5",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+            "startedAt": "2026-11-28T00:25:00.764426+00:00",
+            "verifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "verifiedSlot": "2026-11-28T08:25:00+08:00",
+            "timerRecordedAt": "2026-11-28T08:25:00.573230+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-11-28T19:40:00+08:00",
+        "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-27/20261128T114000Z-1d4a771b",
+            "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+            "startedAt": "2026-11-28T11:40:00.770078+00:00",
+            "verifiedAt": "2026-11-28T11:40:06.686039+00:00",
+            "verifiedSlot": "2026-11-28T19:40:00+08:00",
+            "timerRecordedAt": "2026-11-28T19:40:00.573428+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-11-29T08:25:00+08:00",
+        "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-27/20261129T002500Z-d3a47cdc",
+            "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+            "startedAt": "2026-11-29T00:25:00.765722+00:00",
+            "verifiedAt": "2026-11-29T00:25:04.900981+00:00",
+            "verifiedSlot": "2026-11-29T08:25:00+08:00",
+            "timerRecordedAt": "2026-11-29T08:25:00.573217+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-11-29T19:40:00+08:00",
+        "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-27/20261129T114000Z-d3053850",
+            "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+            "startedAt": "2026-11-29T11:40:00.778965+00:00",
+            "verifiedAt": "2026-11-29T11:40:04.926279+00:00",
+            "verifiedSlot": "2026-11-29T19:40:00+08:00",
+            "timerRecordedAt": "2026-11-29T19:40:00.573199+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-11-30T08:25:00+08:00",
+        "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+            "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+            "startedAt": "2026-11-30T00:25:00.759324+00:00",
+            "verifiedAt": "2026-11-30T00:25:05.304559+00:00",
+            "verifiedSlot": "2026-11-30T08:25:00+08:00",
+            "timerRecordedAt": "2026-11-30T08:25:00.573088+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-11-30T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-30/20261130T114000Z-0f90cff3",
+            "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+            "startedAt": "2026-11-30T11:40:00.226829+00:00",
+            "verifiedAt": "2026-11-30T11:40:03.367502+00:00",
+            "verifiedSlot": "2026-11-30T19:40:00+08:00",
+            "timerRecordedAt": "2026-11-30T19:40:00.019602+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-01T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+            "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+            "startedAt": "2026-12-01T00:25:00.762825+00:00",
+            "verifiedAt": "2026-12-01T00:25:05.048853+00:00",
+            "verifiedSlot": "2026-12-01T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-01T08:25:00.573293+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-01T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-01/20261201T114000Z-58bbe080",
+            "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+            "startedAt": "2026-12-01T11:40:00.774678+00:00",
+            "verifiedAt": "2026-12-01T11:40:04.141120+00:00",
+            "verifiedSlot": "2026-12-01T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-01T19:40:00.573246+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-02T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+            "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+            "startedAt": "2026-12-02T00:25:00.774135+00:00",
+            "verifiedAt": "2026-12-02T00:25:05.895790+00:00",
+            "verifiedSlot": "2026-12-02T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-02T08:25:00.573226+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-02T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-02/20261202T114000Z-d88787d0",
+            "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+            "startedAt": "2026-12-02T11:40:00.769720+00:00",
+            "verifiedAt": "2026-12-02T11:40:03.917218+00:00",
+            "verifiedSlot": "2026-12-02T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-02T19:40:00.573170+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-03T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "startedAt": "2026-12-03T00:25:00.769656+00:00",
+            "verifiedAt": "2026-12-03T00:25:04.823721+00:00",
+            "verifiedSlot": "2026-12-03T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-03T08:25:00.573215+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-03T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-04T08:52:00.836611+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-03/20261203T114000Z-fdee18d1",
+            "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+            "startedAt": "2026-12-03T11:40:00.770975+00:00",
+            "verifiedAt": "2026-12-03T11:40:09.755650+00:00",
+            "verifiedSlot": "2026-12-03T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-03T19:40:00.573146+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-04T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-04T08:52:00.836611+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+            "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+            "startedAt": "2026-12-04T00:25:00.792313+00:00",
+            "verifiedAt": "2026-12-04T00:25:04.525969+00:00",
+            "verifiedSlot": "2026-12-04T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-04T08:25:00.573534+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      }
+    ],
+    "archiveIssues": {}
+  },
+  "deltaPack": {
+    "asOf": "2026-12-04T00:52:13.150704+00:00",
+    "after": "2026-12-04T08:25:04.525969+08:00",
+    "receipts": {
+      "decisions": 1
+    },
+    "archives": 1,
+    "files": 42
+  },
+  "mergedPack": {
+    "asOf": "2026-12-04T00:52:13.150704+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 13,
+      "decisions": 5,
+      "evaluation": 7,
+      "monthly": 1,
+      "observation": 26,
+      "origin": 1,
+      "opening": 8,
+      "policy_review": 2
+    },
+    "archives": 60,
+    "files": 777
+  },
+  "decisionJournal": {
+    "receivedAt": "2026-12-04T00:52:13.178919+00:00",
+    "invocationId": "0103ef7cb51940c69b4c1ac3cd4a5677",
+    "result": {
+      "schemaVersion": 1,
+      "decisionPath": "reports/research-decisions/2026-12-04/0103ef7cb51940c69b4c1ac3cd4a5677",
+      "archiveSha256": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+      "archiveVerifiedAt": "2026-12-04T00:52:13.150704+00:00",
+      "recordManifestSha256": "e690c0ca38545c5f4d7c2ca36d1704a8cbb5362be7f3afd0e5fbe36f181d347a",
+      "status": "eligible_inputs",
+      "entryDay": "2026-12-04",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      },
+      "failure": null,
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "forecastProduced": false
+    }
+  },
+  "forecastJournal": {
+    "receivedAt": "2026-12-04T00:53:00.934788+00:00",
+    "invocationId": "8d301db8a25244e28d47047363af7f76",
+    "result": {
+      "entryDay": "2026-12-04",
+      "startedAt": "2026-12-04T00:53:00.861788+00:00",
+      "trigger": {
+        "unit": "etf-research-forecast.timer",
+        "id": "8d301db8a25244e28d47047363af7f76",
+        "timerRealtimeUsec": 1796345580573749,
+        "triggeredAt": "2026-12-04T00:53:00.573749+00:00",
+        "managerTimer": {
+          "lastTriggerUsec": 1796345580573749,
+          "calendar": [
+            "*-*-* 08:53:00 Asia/Shanghai"
+          ]
+        },
+        "managerTimerCheckedAt": "2026-12-04T00:53:00.861773+00:00",
+        "managerTimerError": null
+      },
+      "status": "training_accumulation"
+    }
+  }
+}
