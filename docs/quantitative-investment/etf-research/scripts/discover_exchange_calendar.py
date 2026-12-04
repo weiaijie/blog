@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from capture_exchange_calendar import capture as capture_annual
 from etf_research.evidence_archive import capture as archive, verify as verify_archive
-from etf_research.exchange_calendar import BASE_PATH, SOURCES, calendar_at, official_url, verify_annual
+from etf_research.exchange_calendar import BASE_PATH, SOURCES, annual_title_pattern, calendar_at, official_url, verify_annual
 from etf_research.http_capture import fetch, load_policy, save_transport
 from etf_research.observation_slots import timer_identity
 from etf_research.policy_events import TZ, instant
@@ -58,8 +58,7 @@ def normalized_title(text):
 
 
 def matches_title(text,year):
-    return bool(re.fullmatch(fr'关于(?:(?:上海|深圳)证券交易所)?{year}年(?:部分)?节假日休市安排的(?:公告|通知)',
-                             normalized_title(text)))
+    return bool(re.fullmatch(annual_title_pattern(year),normalized_title(text)))
 
 
 def candidates(name,raw,year,observed):

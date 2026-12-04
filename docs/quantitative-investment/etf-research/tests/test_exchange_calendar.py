@@ -13,6 +13,7 @@ from capture_exchange_calendar import register
 from collect_policy_etf_day import following_session
 from collect_sse_research_day import previous_session
 from observation_calendar_status import calendar_report
+from observation_calendar_window_audit import window_counts
 from observation_inputs import date_context
 from observation_labels import label_window
 from observation_status import expected_days
@@ -122,6 +123,30 @@ class ExchangeCalendarTests(unittest.TestCase):
         path.write_text(extra,encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'additional closure'):
             parse_notice('sse',path.read_bytes(),2027)
+
+    def test_annual_title_does_not_admit_a_prior_year_weekday_closure(self):
+        folder = self.synthetic_annual()
+        source = (folder/'sse.body').read_text(encoding='utf-8')
+        annual = source.replace('部分节假日休市安排','全年休市安排')
+        self.assertEqual(parse_notice('sse',annual.encode(),2027),parse_notice('sse',source.encode(),2027))
+        crossed = annual.replace('元旦：1月1日休市','元旦：2026年12月31日至2027年1月1日休市')
+        with self.assertRaisesRegex(ValueError,'range or reopening'):
+            parse_notice('sse',crossed.encode(),2027)
+
+    def test_boundary_exclusions_require_the_complete_calendar(self):
+        origin = date(2026,11,28)
+        before = window_counts(self.root,origin,AVAILABLE-timedelta(microseconds=1))
+        self.assertEqual((before[0]['verifiedSessions'],before[0]['withinRangeWindows']),(24,20))
+        self.assertEqual(before[0]['unresolvedTailEntries'],
+                         ['2026-12-28','2026-12-29','2026-12-30','2026-12-31'])
+        self.assertEqual(before[0]['crossBoundaryEntries'],[])
+        self.assertTrue(all(fold['calendarMissingYear']==2027 for fold in before))
+        self.admit()
+        after = window_counts(self.root,origin,AVAILABLE)
+        self.assertTrue(all(fold['calendarMissingYear'] is None for fold in after))
+        self.assertTrue(all(fold['verifiedSessions']-fold['withinRangeWindows']==4 for fold in after))
+        self.assertTrue(all(len(fold['crossBoundaryEntries'])==4 for fold in after))
+        self.assertTrue(all(not fold['unresolvedTailEntries'] for fold in after))
 
     def test_cross_year_snapshot_calendar_previous_next_and_five_session_label(self):
         self.admit()

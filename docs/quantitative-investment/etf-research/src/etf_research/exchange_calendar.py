@@ -21,7 +21,12 @@ STAMP = DATE+r'(?:[（(]星期[一二三四五六日天][）)])?'
 CLAUSE = re.compile(fr'^(?P<lower>{STAMP})(?:至(?P<upper>{STAMP}))?休市[，,。]'
                     fr'(?P<opens>{STAMP})(?:起)?照常开市(?:[。；;]|$)')
 WEEKDAYS = '一二三四五六日'
-WEEKEND_NOTE = re.compile(fr'另外[，,](?P<days>{STAMP}(?:[、，,]{STAMP})*)为周末休市[。；;]?')
+WEEKEND_NOTE = re.compile(fr'(?:另外[，,])?(?P<days>{STAMP}(?:[、，,]{STAMP})*)为周末休市[。；;]?')
+
+
+def annual_title_pattern(year, exchange=None):
+    prefixes = {'sse':'上海证券交易所', 'szse':'(?:深圳证券交易所)?', None:'(?:(?:上海|深圳)证券交易所)?'}
+    return fr'关于{prefixes[exchange]}{year}年(?:全年|(?:部分)?节假日)休市安排的(?:公告|通知)'
 
 
 class VisibleText(HTMLParser):
@@ -64,9 +69,8 @@ def parse_notice(name, body, year):
     parser = VisibleText()
     parser.feed(body.decode('utf-8-sig'))
     text = re.sub(r'\s+','', ''.join(parser.text))
-    title_prefix = '关于上海证券交易所' if name=='sse' else '关于'
-    section = re.search(r'一、休市安排(.+?)二、',text)
-    if title_prefix+str(year)+'年部分节假日休市安排的通知' not in text or section is None:
+    section = re.search(r'一、休市安排[：:]?(.+?)二、',text)
+    if re.search(annual_title_pattern(year,name),text) is None or section is None:
         raise ValueError('Unrecognized annual exchange notice title or section')
     entries = re.split(r'[（(][一二三四五六七八九十]+[）)]',section[1])
     if entries[0]:
@@ -89,9 +93,13 @@ def parse_notice(name, body, year):
         lower = notice_day(match['lower'],year)
         upper = notice_day(match['upper'] or match['lower'],year)
         opens = notice_day(match['opens'],year)
-        if not date(year,1,1) <= lower <= upper <= date(year,12,31) or opens <= upper:
+        first = date(year,1,1)
+        prior_weekend = (holidays == {'元旦'} and lower.year == year-1 and
+                         first-timedelta(days=2) <= lower < first and
+                         all((lower+timedelta(days=offset)).weekday()>=5 for offset in range((first-lower).days)))
+        if not (first <= lower or prior_weekend) or not lower <= upper <= date(year,12,31) or upper<first or opens<=upper:
             raise ValueError('Exchange closure range or reopening is out of order')
-        ranges.append((lower,upper,opens))
+        ranges.append((max(first,lower),upper,opens))
     if seen != HOLIDAYS or ranges != sorted(ranges):
         raise ValueError('Annual notice is incomplete or out of order')
     for i,(_,upper,opens) in enumerate(ranges):
