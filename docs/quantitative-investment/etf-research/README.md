@@ -26,7 +26,7 @@
 - [长期研究计划与 GitHub 结题复算](docs/LONG_TERM_RESEARCH.md)。
 - [数据来源](DATA_SOURCES.md)、[冻结协议](PROTOCOL_V1.md)、[运行与恢复](docs/OPERATIONS_CLOSURE.md)。
 
-18 个前瞻账户已核验至 2026-12-03。[11 月 27 日前瞻检查点与收盘输入复验](reports/2026-11-27-forward-publication/README.md)已确认 GitHub 默认检查点与生产发布一致。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的数据版本。最新运行状态见 Ubuntu 活动检查点及健康观察记录。
+18 个前瞻账户已核验至 2026-12-04。[12 月 4 日检查点和收盘证据](reports/2026-12-04-forward-publication/README.md)。[11 月 27 日前瞻检查点与收盘输入复验](reports/2026-11-27-forward-publication/README.md)已确认 GitHub 默认检查点与生产发布一致。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的数据版本。最新运行状态见 Ubuntu 活动检查点及健康观察记录。
 
 ## 使用方式
 

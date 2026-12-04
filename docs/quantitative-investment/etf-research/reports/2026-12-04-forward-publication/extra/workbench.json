@@ -1,0 +1,67 @@
+{
+  "status": "verified",
+  "checks": [
+    {
+      "asOf": "2026-12-04T17:10:15.545437+08:00",
+      "through": "2026-12-03",
+      "accountDigest": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+      "valuations": 21,
+      "independentCloses": 4,
+      "labelStatus": "mature_unsealed",
+      "fifthDay": {
+        "day": "2026-12-04",
+        "role": "holding",
+        "readyAt": null,
+        "status": "awaiting_publication"
+      },
+      "versionConsistency": {
+        "status": "consistent",
+        "basisDay": "2026-12-03",
+        "checkedDays": 5,
+        "conflicts": {}
+      }
+    },
+    {
+      "asOf": "2026-12-04T17:10:15.545438+08:00",
+      "through": "2026-12-04",
+      "accountDigest": "9b84f53a917c3d8726e0cde83ab7b9026d41d3b0a0acd2f586b66d8112b11e28",
+      "valuations": 22,
+      "independentCloses": 5,
+      "labelStatus": "mature_unsealed",
+      "fifthDay": {
+        "day": "2026-12-04",
+        "role": "holding",
+        "readyAt": "2026-12-04T09:10:15.545438+00:00",
+        "status": "verified",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261204T091000Z-d26dacb8/manifest.json",
+            "sha256": "d910df71c1af5988669b0a1e16f5e4305f73923b549a1c39e8bfc2ed577f792c"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261204T171001-25a961c9/manifest.json",
+            "sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261204T171001-25a961c9-prices/manifest.json",
+            "sha256": "3da2b95bc62121bdb7bc139d007e67541b1671172c2645cf54cf738931fb967d"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261204T171001-25a961c9-official/manifest.json",
+            "sha256": "215d9bc1e5bb7c27ab50d92020cbd931011a368b0067816738203dca15c7c570"
+          }
+        ]
+      },
+      "versionConsistency": {
+        "status": "consistent",
+        "basisDay": "2026-12-04",
+        "checkedDays": 6,
+        "conflicts": {}
+      }
+    }
+  ]
+}
