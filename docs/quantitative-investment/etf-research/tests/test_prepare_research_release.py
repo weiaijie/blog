@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 from pathlib import Path
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -96,6 +97,31 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                 self.assertEqual(verified['labelBatches'],[{'batchId':batch} for batch in batch_ids])
                 self.assertEqual([call.args[-1] for call in labels.call_args_list],batch_ids)
                 self.assertEqual(check.call_count,1)
+                def git(*args):
+                    return subprocess.check_output(
+                        ['git','-C',str(project),'-c','core.autocrlf=false',
+                         '-c','core.hooksPath='+str(project/'empty-hooks'),
+                         '-c','user.name=ETF release test','-c','user.email=test@example.invalid',
+                         '-c','commit.gpgsign=false',*args])
+
+                git('init','-q')
+                with self.assertRaisesRegex(ValueError,'Candidate Git object differs'):
+                    release.verify_prepared(project,report,git_index=True)
+                git('add','--','reports/prepared.json')
+                indexed=release.verify_prepared(project,report,git_index=True)
+                self.assertEqual(indexed['gitEvidence'],dict(source='index',commit=None,files=1))
+                git('commit','-qm','测试：写入原字节')
+                committed=release.verify_prepared(project,report,git_commit='HEAD')
+                self.assertEqual(committed['gitEvidence'],dict(source='commit',
+                                 commit=git('rev-parse','HEAD').decode().strip(),files=1))
+                original=evidence.read_bytes()
+                evidence.write_bytes(original.replace(b'\n',b'\r\n'))
+                git('add','--','reports/prepared.json')
+                evidence.write_bytes(original)
+                with self.assertRaisesRegex(ValueError,'Candidate Git object differs'):
+                    release.verify_prepared(project,report,git_index=True)
+                self.assertEqual(release.verify_prepared(project,report,git_commit='HEAD')['gitEvidence'],
+                                 committed['gitEvidence'])
                 journal = project/'labels.jsonl'
                 with (patch.object(release,'read_journal',return_value=['service result']) as load,
                       patch.object(release,'audit_run',

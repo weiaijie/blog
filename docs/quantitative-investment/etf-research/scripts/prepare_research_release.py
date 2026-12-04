@@ -1,9 +1,11 @@
 """Prepare one checked release for daily accounts and independent research evidence."""
 import argparse
 from datetime import date, datetime, timezone
-from hashlib import sha256
+from hashlib import new as new_digest, sha256
 import json
+from os import fsdecode
 from pathlib import Path
+from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
 from audit_observation_repository import CATALOG, audit, verify_label_batch
@@ -178,16 +180,57 @@ def verify_prepared_accounts(project, report):
     return verified
 
 
-def verify_prepared(project, report, *, spool=None, label_journal=None):
+def git_evidence_objects(project, revision):
+    """Read the regular file objects at stage zero or in one pinned Git commit."""
+    def git(*args):
+        result = run(['git','-C',str(project),*args],stdout=PIPE,stderr=PIPE)
+        if result.returncode:
+            raise ValueError(f'Cannot read candidate Git evidence ({args[0]})')
+        return result.stdout
+
+    object_format = git('rev-parse','--show-object-format').decode('ascii').strip()
+    commit = None
+    if revision is None:
+        listing = git('ls-files','--stage','-z','--','.')
+    else:
+        commit = git('rev-parse','--verify','--end-of-options',revision+'^{commit}').decode('ascii').strip()
+        listing = git('ls-tree','-r','-z',commit,'--','.')
+    objects = {}
+    for row in listing.split(b'\0'):
+        if not row:
+            continue
+        metadata, name = row.split(b'\t',1)
+        mode, middle, end = metadata.split()
+        if mode in (b'100644', b'100755'):
+            if commit and middle == b'blob':
+                objects[fsdecode(name)] = end.decode('ascii')
+            elif commit is None and end == b'0':
+                objects[fsdecode(name)] = middle.decode('ascii')
+    return object_format, commit, objects
+
+
+def verify_prepared(project, report, *, spool=None, label_journal=None, git_index=False, git_commit=None):
     """Check a candidate after the prepared raw-byte delta has been overlaid."""
     project = project.resolve()
     files = report['fileSha256']
     if report['schemaVersion'] != 1 or report['status'] != 'prepared' or not files:
         raise ValueError('Use the preparation receipt of a nonempty release')
+    git_check = git_index or git_commit is not None
+    if git_check:
+        object_format, commit, objects = git_evidence_objects(project, git_commit)
     for name, digest in files.items():
         path = safe_path(project, name)
-        if not path.is_file() or sha(path) != digest:
+        if not path.is_file():
             raise ValueError(f'Candidate file differs from the prepared delta: {name}')
+        body = path.read_bytes()
+        if sha256(body).hexdigest() != digest:
+            raise ValueError(f'Candidate file differs from the prepared delta: {name}')
+        if git_check:
+            header = f'blob {len(body)}\0'.encode('ascii')
+            git_digest = new_digest(object_format, header)
+            git_digest.update(body)
+            if objects.get(name) != git_digest.hexdigest():
+                raise ValueError(f'Candidate Git object differs from the prepared delta: {name}')
 
     observed = instant(report['observedAt'])
     accounts = verify_prepared_accounts(project, report)
@@ -228,9 +271,12 @@ def verify_prepared(project, report, *, spool=None, label_journal=None):
             entries = read_journal(label_journal)
             for label in labels:
                 label['labelRunAudit'] = audit_run(label, entries)
-    return dict(schemaVersion=1, status='verified', candidateFiles=len(files),
-                accountThrough=report['accountPreparedThrough'], verifiedAccountDays=accounts,
-                verifiedFailedOperations=failed, publishedEvidence=checked, labelBatches=labels)
+    result = dict(schemaVersion=1, status='verified', candidateFiles=len(files),
+                  accountThrough=report['accountPreparedThrough'], verifiedAccountDays=accounts,
+                  verifiedFailedOperations=failed, publishedEvidence=checked, labelBatches=labels)
+    if git_check:
+        result['gitEvidence'] = dict(source='commit' if commit else 'index', commit=commit, files=len(files))
+    return result
 
 
 def main():
@@ -243,15 +289,21 @@ def main():
                         help='Verify the overlaid candidate against this preparation receipt')
     parser.add_argument('--label-journal', type=Path,
                         help='Reconcile saved systemd label results with each candidate export batch')
+    git_options = parser.add_mutually_exclusive_group()
+    git_options.add_argument('--git-index', action='store_true', help='Check the same evidence bytes in the Git index')
+    git_options.add_argument('--git-commit', metavar='REVISION', help='Check the same bytes in a pinned Git commit')
     args = parser.parse_args()
     if args.label_journal is not None and args.verify_prepared is None:
         parser.error('--label-journal requires --verify-prepared')
+    if (args.git_index or args.git_commit is not None) and args.verify_prepared is None:
+        parser.error('Git evidence checks require --verify-prepared')
     try:
         if args.verify_prepared:
             if args.source or args.output:
                 parser.error('--source and --output are for release preparation')
             summary = verify_prepared(args.project, read(args.verify_prepared), spool=args.spool,
-                                      label_journal=args.label_journal)
+                                      label_journal=args.label_journal, git_index=args.git_index,
+                                      git_commit=args.git_commit)
         else:
             if not all((args.source, args.spool, args.output)):
                 parser.error('Release preparation requires --source, --spool and --output')

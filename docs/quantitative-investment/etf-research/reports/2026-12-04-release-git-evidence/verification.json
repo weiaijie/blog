@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-12-04T04:57:29.193077+00:00",
+  "preparationObservedAt": "2026-12-03T17:31:18.661296+00:00",
+  "candidateFiles": 283,
+  "accounts": [
+    {
+      "session": "2026-11-30",
+      "checkpointSha256": "def0b6c5ef58d215e8e79e4a515e7139b00c4ab65be35dbbf19fa9f323255bfa",
+      "finishedAt": "2026-11-30T09:10:12.898303+00:00",
+      "operation": "20261130T091000Z-88dd15c5",
+      "accounts": 18
+    },
+    {
+      "session": "2026-12-01",
+      "checkpointSha256": "4590f0bf0f39b881588ea471ef428d0630de90e5bef3088b7750e8ccbd81d3fd",
+      "finishedAt": "2026-12-01T09:10:13.130276+00:00",
+      "operation": "20261201T091000Z-b221e3de",
+      "accounts": 18
+    },
+    {
+      "session": "2026-12-02",
+      "checkpointSha256": "535107be954bd6218171ebd9dc36835c6029c0cbb16e7369de14058ebd784e83",
+      "finishedAt": "2026-12-02T09:10:13.780811+00:00",
+      "operation": "20261202T091000Z-28803f79",
+      "accounts": 18
+    },
+    {
+      "session": "2026-12-03",
+      "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+      "finishedAt": "2026-12-03T09:10:13.540973+00:00",
+      "operation": "20261203T091000Z-241c4049",
+      "accounts": 18
+    }
+  ],
+  "failedOperations": [
+    "20261127T081000Z-fa8c5698",
+    "20261127T081204Z-41ec17c6",
+    "20261127T081408Z-5797c0ac",
+    "20261127T081612Z-5897a712",
+    "20261127T084000Z-778722b6",
+    "20261127T084204Z-0e794400",
+    "20261127T084408Z-83b68d51"
+  ],
+  "verifiedIndex": {
+    "source": "index",
+    "commit": null,
+    "files": 283
+  },
+  "verifiedCommit": {
+    "source": "commit",
+    "commit": "220dad1360e6e805277071a43524fa23d01b5cbe",
+    "files": 283
+  },
+  "rejectedChangedIndex": "Candidate Git object differs from the prepared delta: reports/operations/20261127T081000Z-fa8c5698/result.json",
+  "batchCoverage": [
+    {
+      "batchId": "20261130T142000650615Z-d18208b9",
+      "cutoff": "2026-11-30T14:20:00.650615+00:00",
+      "coverage": {
+        "due": 0,
+        "ready": 0,
+        "gaps": 0,
+        "holding": 1,
+        "unknownCalendar": 0
+      }
+    },
+    {
+      "batchId": "20261201T142000660542Z-d13ebcb6",
+      "cutoff": "2026-12-01T14:20:00.660542+00:00",
+      "coverage": {
+        "due": 0,
+        "ready": 0,
+        "gaps": 0,
+        "holding": 2,
+        "unknownCalendar": 0
+      }
+    },
+    {
+      "batchId": "20261202T142000650816Z-583f5a79",
+      "cutoff": "2026-12-02T14:20:00.650816+00:00",
+      "coverage": {
+        "due": 0,
+        "ready": 0,
+        "gaps": 0,
+        "holding": 3,
+        "unknownCalendar": 0
+      }
+    },
+    {
+      "batchId": "20261203T142000673760Z-61741d07",
+      "cutoff": "2026-12-03T14:20:00.673760+00:00",
+      "coverage": {
+        "due": 0,
+        "ready": 0,
+        "gaps": 0,
+        "holding": 4,
+        "unknownCalendar": 0
+      }
+    }
+  ]
+}

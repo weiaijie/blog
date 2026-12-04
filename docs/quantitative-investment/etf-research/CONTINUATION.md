@@ -1,5 +1,7 @@
 # 自主接续入口
 
+统一发布可核对候选、Git 暂存和指定提交的证据原字节。283 个真实文件的隔离演练复算通过。[发布 Git 字节验收](reports/2026-12-04-release-git-evidence/README.md)
+
 整库恢复预检已计入目录块，并与独立研究共用。最新双盘快照隔离恢复 21,350 个文件，18 户检查点核对通过。[容量与恢复验收](reports/2026-12-04-restore-directory-capacity/README.md)
 
 前瞻覆盖直接显示最新合格交易日及来源数值，工作台和 Agent 以同一归档时点读取。[数值及时间边界验收](reports/2026-12-04-qualified-source-workbench/README.md)
