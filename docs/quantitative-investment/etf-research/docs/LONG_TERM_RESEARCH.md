@@ -60,19 +60,27 @@
 
 ## 结题复算
 
-检出要复算的 GitHub 提交，在该版本的 ETF 项目目录下运行。Ubuntu 需有 `uv`。以下命令创建独立的 Python 3.12 环境并安装两份锁文件。分析锁文件提供 NumPy 等计算依赖，证据锁文件提供 PDF 解析依赖。结题程序在复核公开归档时会调用证据模块。
+优先在 Ubuntu 检出要复算的 GitHub 提交。若从启用了 `core.autocrlf` 的 Windows 导出，在仓库根目录临时关闭换行转换，保持所选提交的原始字节。
+
+```bash
+git -c core.autocrlf=false -c core.eol=lf archive --format=tar.gz --output=etf-research.tar.gz HEAD docs/quantitative-investment/etf-research
+```
+
+从该版本的 ETF 项目目录运行以下命令。Ubuntu 需有 `uv`，用两份锁文件创建独立的 Python 3.12 环境。分析锁文件提供 NumPy 等计算依赖，证据锁文件提供 PDF 解析依赖。结题程序在复核公开归档时会调用证据模块。
 
 ```bash
 etf_closeout_env="$(mktemp -d "$HOME/etf-closeout.XXXXXX")"
 uv venv --python 3.12 "$etf_closeout_env/venv"
 uv pip install --python "$etf_closeout_env/venv/bin/python" -r requirements-lock.txt -r requirements-evidence.txt
 uv pip check --python "$etf_closeout_env/venv/bin/python"
+"$etf_closeout_env/venv/bin/python" verify_snapshot.py
+"$etf_closeout_env/venv/bin/python" scripts/verify_project.py
 PYTHONPATH=src "$etf_closeout_env/venv/bin/python" scripts/build_observation_closeout.py --output "$etf_closeout_env/closeout"
 ```
 
 结题复算可指定原公开批次清单哈希，并核对该批可见的评估归档。后续夜间发布不会进入这次复算。[固定公开批次验收](../reports/2026-12-04-closeout-publication-pin/README.md)
 
-用指定评估归档复算时，追加 `--archive` 和该归档的 SHA256。结题就绪时生成 `closeout/README.md` 和 `closeout/result.json`。截至 2026-11-28 的公开证据，Ubuntu 新建环境安装了 19 个固定版本的依赖，复算返回 `observation_origin_pending`，结题目录尚未生成。 [结题证据与状态说明](../reports/2026-11-28-observation-closeout/README.md)
+用指定评估归档复算时，追加 `--archive` 和该归档的 SHA256。结题就绪时生成 `closeout/README.md` 和 `closeout/result.json`。截至北京时间 2026 年 12 月 3 日 22:20 的公开证据，结题工具返回 `observation_in_progress`，结题目录尚未生成。 [原字节全量验收](../reports/2026-12-04-clean-checkout-reproduction/README.md)
 
 ## 里程碑
 

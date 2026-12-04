@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+从 GitHub 提交原字节提取的新副本通过 600 项测试、冻结结果离线复现及七批证据恢复。[全量验收](reports/2026-12-04-clean-checkout-reproduction/README.md)
+
 12 月 4 日 12:07 复查三处政策目录及 11 份已匹配正文，全部和公开审核原件一致。新增正文版本逐项核验入口。[午间复核](reports/2026-12-04-policy-midday-reconciliation/README.md)
 
 原 18 户周年指标可从已核对权益独立重算，结题明细保留 4% 和 5% 净年化门槛核验。[实际账本和隔离验收](reports/2026-12-04-forward-anniversary-audit/README.md)
