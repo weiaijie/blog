@@ -1,5 +1,7 @@
 # 自主接续入口
 
+原 18 户周年指标可从已核对权益独立重算，结题明细保留 4% 和 5% 净年化门槛核验。[实际账本和隔离验收](reports/2026-12-04-forward-anniversary-audit/README.md)
+
 独立恢复预检计入备份包和展开台账的全部空间与 inode。第二盘真实快照已还原并对齐计数。[容量预检及恢复验收](reports/2026-12-04-independent-restore-capacity/README.md)
 
 独立夜间证据核验复用同一包内的对象哈希，七份真实批次的完整校验输出一致。当前链长和读取量已有实测基线。[核验耗时与恢复](reports/2026-12-04-night-export-performance/README.md)

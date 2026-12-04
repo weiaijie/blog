@@ -8,11 +8,57 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 
-from audit_forward_ledger import reconcile_account
+from audit_forward_ledger import audit_anniversaries, reconcile_account
 from etf_research.accounting import Dividend
+from forward_milestones import screen
 
 
 class ForwardLedgerAuditTests(unittest.TestCase):
+    def test_anniversaries_use_the_bound_close_and_check_targets_and_benchmarks(self):
+        days = tuple(map(date.fromisoformat, ('2026-11-05','2027-05-04','2027-05-05','2027-11-04',
+                                             '2027-11-05','2027-11-08','2028-11-03','2028-11-06','2028-11-07')))
+        balances = {
+            'monthly_50_50': ('100000','98000','101000','88000','104000','92000','106900','107000','119000'),
+            'bond_hold': ('100000','100300','101400','103900','105000','106000','110550','110600','111000'),
+            'cash': ('100000',)*len(days),
+        }
+        accounts, portfolios = {}, {}
+        for strategy, equities in balances.items():
+            name = strategy+'_base'
+            accounts[name] = dict(days=[dict(day=str(day),endingEquityCny=equity)
+                                        for day,equity in zip(days,equities,strict=True)])
+            portfolios[name] = dict(summary=dict(initial_cash='100000',strategy=strategy,scenario='base'),
+                                    daily=[dict(equity=equity) for equity in equities],journal=[])
+        publication = dict(checkpointSha256='a'*64)
+        windows = [
+            dict(months=6,anniversary=str(days[2]),state='complete',endSession=str(days[2]),valuationSessions=3,
+                 accounts=screen(portfolios,days[:3]),publication=publication),
+            dict(months=12,anniversary=str(days[4]),state='complete',endSession=str(days[4]),valuationSessions=5,
+                 accounts=screen(portfolios,days[:5],annualized=True),publication=publication),
+            dict(months=24,anniversary='2028-11-05',state='accumulating'),
+        ]
+        six, year, two = audit_anniversaries(accounts,windows)
+        self.assertEqual(six['checkedAccounts'],3)
+        self.assertIsNone(six['accounts']['monthly_50_50_base']['netAnnualized'])
+        self.assertEqual(year['publication'],publication)
+        self.assertTrue(year['accounts']['monthly_50_50_base']['atLeast4Pct'])
+        self.assertFalse(year['accounts']['monthly_50_50_base']['atLeast5Pct'])
+        self.assertTrue(year['accounts']['bond_hold_base']['atLeast5Pct'])
+        self.assertEqual(two['checkedAccounts'],0)
+        windows[2].update(state='complete',endSession=str(days[7]),valuationSessions=8,
+                          accounts=screen(portfolios,days[:8],annualized=True),publication=publication)
+        two = audit_anniversaries(accounts,windows)[2]
+        self.assertEqual(two['endSession'],'2028-11-06')
+        self.assertFalse(two['accounts']['monthly_50_50_base']['atLeast4Pct'])
+        self.assertTrue(two['accounts']['bond_hold_base']['atLeast5Pct'])
+        windows[1]['accounts']['monthly_50_50_base']['atLeast4Pct'] = False
+        with self.assertRaisesRegex(ValueError,'threshold differs'):
+            audit_anniversaries(accounts,windows)
+        windows[1]['accounts']['monthly_50_50_base']['atLeast4Pct'] = True
+        windows[1]['accounts']['monthly_50_50_base']['netReturnVsBond'] = 0
+        with self.assertRaisesRegex(ValueError,'benchmark differs'):
+            audit_anniversaries(accounts,windows)
+
     def test_accrual_payment_day_lock_and_buy_sell_attribution(self):
         days = tuple(map(date.fromisoformat, ('2026-11-05','2026-11-06','2026-11-09','2026-11-10','2026-11-11')))
         symbol = '510300'

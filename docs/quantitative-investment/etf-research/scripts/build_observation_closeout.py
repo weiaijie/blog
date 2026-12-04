@@ -200,6 +200,10 @@ def render(result):
         accounting = result['forwardAccounting']
         lines.extend(['', f"逐户复算 {accounting['verifiedValuations']} 条收盘账本，"
                       "逐日对账价格损益、分红、费用、现金和应收。"])
+        completed = [str(review['months']) for review in accounting.get('anniversaryEvidence', ())
+                     if review['checkedAccounts']]
+        if completed:
+            lines.append(f"从已核对的权益独立复算了 {'、'.join(completed)} 个月的周年指标及门槛。")
         if accounting['fillsOutsideDailyRange']:
             lines.append(f"有 {accounting['fillsOutsideDailyRange']} 笔场景成交价超出对应 ETF 当日价格范围。"
                          "逐笔价格及超出金额见账本复算明细。")
