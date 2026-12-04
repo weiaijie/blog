@@ -107,6 +107,34 @@ def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None,
     return result
 
 
+def verify_monthly_coverage(root, store, month, observed):
+    """Rebuild a sealed month and count study stages at its original cutoff."""
+    from observation_monthly import month_report
+    from observation_sample_ledger import sample_ledger
+    from seal_observation_monthly import month_view
+
+    view = month_view(root, store, month, observed)
+    coverage = view['report']
+    cutoff = instant(coverage['asOf'])
+    sealed = view['archive']['state'] == 'verified'
+    if sealed and month_report(root, store, month, cutoff) != coverage:
+        raise ValueError(f'Sealed monthly source coverage does not reproduce for {month}')
+    ledger = sample_ledger(root, store, cutoff)
+    days = [day for day in ledger['rows'] if day['day'][:7] == month]
+    assessments = [day.get('assessment', {}) for day in days]
+    included = {
+        name: sum(name in row and row[name]['reason'] is None for row in assessments)
+        for name in ledger.get('assessments', {})
+    }
+    stages = dict(asOf=coverage['asOf'], studyOrigin=ledger['studyOrigin'], decisionCalendarDays=len(days),
+                  eligibleDecisions=sum(day.get('decision', {}).get('status') == 'eligible_inputs' for day in days),
+                  completedLabels=sum(day.get('label', {}).get('status') == 'evidence_complete' for day in days),
+                  sealedForecasts=sum(day.get('forecast', {}).get('status') == 'sealed_predictions' for day in days),
+                  assessmentArchive=ledger.get('assessmentArchive'), pairedOutOfSampleByVariant=included)
+    return dict(view, requestedAsOf=observed.astimezone(TZ).isoformat(),
+                sourceCoverageReproduced=sealed, studyProgress=stages)
+
+
 def verify_session(project, destination, day, through, *, as_of=None):
     """Recompute the session's decision and outcome from evidence visible at the cutoff."""
     observed = verified_cutoff(instant(through), as_of)
@@ -532,6 +560,8 @@ def main():
                         help='Check archived opening receipts against admitted daily prices')
     checks.add_argument('--baseline-audit', action='store_true',
                         help='Independently recompute the frozen price and turnover decision inputs')
+    checks.add_argument('--monthly-coverage', metavar='YYYY-MM',
+                        help='Reproduce a month and count study stages at the archived cutoff')
     checks.add_argument('--sample-ledger', action='store_true',
                         help='Trace study sessions from source receipt to the sealed assessment')
     checks.add_argument('--policy-input-audit', type=date.fromisoformat,
@@ -560,12 +590,14 @@ def main():
     wants_margin = args.margin_timing or args.margin_reconciliation
     wants_restore = (args.decision_day is not None or args.label_batch is not None or args.label_accounting
                      or args.opening_audit
-                     or args.baseline_audit or args.sample_ledger or args.policy_input_audit is not None
+                     or args.baseline_audit or args.sample_ledger or args.monthly_coverage is not None
+                     or args.policy_input_audit is not None
                      or args.fund_flow_audit or args.source_versions or wants_margin or wants_evaluation)
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
     if args.as_of is not None and not (args.decision_day or args.label_accounting or args.opening_audit or args.baseline_audit
-                                       or args.sample_ledger or args.policy_input_audit is not None or args.fund_flow_audit
+                                       or args.sample_ledger or args.monthly_coverage is not None
+                                       or args.policy_input_audit is not None or args.fund_flow_audit
                                        or args.source_versions or wants_margin or wants_evaluation):
         parser.error('--as-of requires a decision or feature evidence query')
     if args.evaluation_archive is not None:
@@ -573,6 +605,13 @@ def main():
 
         if not ARCHIVE_ID.fullmatch(args.evaluation_archive):
             parser.error('--evaluation-archive expects a 64-character evaluation SHA256')
+    if args.monthly_coverage is not None:
+        from observation_monthly import parse_month
+
+        try:
+            parse_month(args.monthly_coverage)
+        except ValueError as error:
+            parser.error(str(error))
     catalog = read(ROOT/CATALOG)
 
     def run(destination):
@@ -606,6 +645,10 @@ def main():
             from observation_baseline_audit import audit_baseline
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['baselineAudit'] = audit_baseline(ROOT, destination, observed)
+        if args.monthly_coverage is not None:
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['monthlyCoverage'] = verify_monthly_coverage(
+                destination/'ledger', destination/'pack/archive', args.monthly_coverage, observed)
         if args.sample_ledger:
             from observation_sample_ledger import sample_ledger
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
