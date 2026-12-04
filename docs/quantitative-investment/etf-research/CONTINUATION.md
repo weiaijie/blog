@@ -1,5 +1,7 @@
 # 自主接续入口
 
+前瞻覆盖直接显示最新合格交易日及来源数值，工作台和 Agent 以同一归档时点读取。[数值及时间边界验收](reports/2026-12-04-qualified-source-workbench/README.md)
+
 结题经济对照逐组比较同一非重叠窗口，列出目标配比、净收益、最大回撤、佣金和滑点差额。[四组同窗核验](reports/2026-12-04-economic-paired-effects/README.md)
 
 从 GitHub 提交原字节提取的新副本通过 600 项测试、冻结结果离线复现及七批证据恢复。[全量验收](reports/2026-12-04-clean-checkout-reproduction/README.md)

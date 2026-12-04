@@ -136,6 +136,32 @@ def view_attempt(receipt, record):
     return view
 
 
+def qualified_source_view(root, store, config, receipt):
+    if receipt is None:
+        return None
+    from observation_archive import open_attempt
+
+    result = dict(session=receipt['session'], archivedAt=receipt['archiveVerifiedAt'],
+                  archiveSha256=receipt['archive'], status='unverified', values=None)
+    try:
+        capture = open_attempt(root,store,root/receipt['attempt'],config)
+        if capture is None or capture['refs'][1]['sha256']!=receipt['archive']:
+            return result
+        policy_etf,market = capture['policyEtf'],capture['sse']
+        funds = {
+            fund['symbol']:{field:fund[field] for field in
+                            ('totalShares','unitNav','estimatedNetSubscriptionCny','featureReadyAt')}
+            for fund in policy_etf['etf']
+        }
+        margin = market['margin']
+        values = dict(etf=funds, policyCandidateCount=len(policy_etf['policy']['candidates']),
+                      market=dict(turnoverCny=market['turnoverCny'], financingBuyShare=margin['financingBuyShare'],
+                                  balanceIdentity=margin['balanceIdentity'], featureReadyAt=market['featureReadyAt']))
+    except (OSError,ValueError,KeyError,TypeError):
+        return result
+    return dict(result,status='verified',values=values)
+
+
 def archived_bytes(store, entry):
     body = object_path(store, entry['sha256']).read_bytes()
     if len(body)!=entry['bytes'] or sha256(body).hexdigest()!=entry['sha256']:
@@ -346,8 +372,10 @@ def report(root, store, *, day=None, before=None, observed=None, price_project=N
     displayed = [d for d in sorted(expected | entries.keys() | errors.keys() | decisions.keys(),reverse=True)
                  if date.fromisoformat(d)<=limit]
     visible = displayed[:MAX_ROWS]
+    latest_qualified = max(qualified, key=lambda row: (row['session'], instant(row['archiveVerifiedAt'])), default=None)
     return dict(schemaVersion=1,reportedAt=observed.isoformat(),calendarThrough=str(sessions[-1]) if sessions else None,
                 calendarUnknownYear=unknown_year or decision_unknown_year,firstQualifiedArchive=milestone,
+                latestQualifiedEvidence=qualified_source_view(root,store,config,latest_qualified),
                 decisionCounts=decision_counts(decisions.values(),observed),
                 labelCounts=label_counts(labels.values(),observed),
                 labelQueue=label_queue(labels,observed),

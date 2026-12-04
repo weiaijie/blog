@@ -96,11 +96,21 @@ type EvaluationProgress = {
   thresholds:EvidenceGate; comparisons:Record<string,AssessmentGroup>; midtermReview?:MidtermReview|null;
   studySchedule?:StudySchedule|null;
 };
+type QualifiedEvidence = {
+  session:string; archivedAt:string; archiveSha256:string; status:'verified'|'unverified';
+  values:{
+    etf:Record<string,{totalShares:string; unitNav:string; estimatedNetSubscriptionCny:string; featureReadyAt:string}>;
+    policyCandidateCount:number;
+    market:{turnoverCny:string; financingBuyShare:string; featureReadyAt:string;
+      balanceIdentity:{status:string; residualCny:string|null}};
+  }|null;
+};
 type Overview = {
   reportedAt:string; calendarUnknownYear:number|null; nextBefore:string|null;
   counts:{expected:number; archived:number; qualified:number; missing:number};
   missingCollectionCounts?:{awaiting:number;afterCutoff:number;cutoffUnknown:number};
   firstQualifiedArchive:{session:string; date:string; midtermOn:string; finalOn:string}|null;
+  latestQualifiedEvidence?:QualifiedEvidence|null;
   sessions:Day[]; nextDecision:DecisionClock|null;
   decisionCounts:{expected:number; sealedOnTime:number; eligibleInputDays:number; gaps:number};
   labelCounts:{due:number; ready:number; gaps:number; holding:number; unknownCalendar:number};
@@ -280,6 +290,7 @@ const missing = (source?:Source) => [...new Set(Object.entries(source?.issues ??
 const turnover = (value:string|null) => value===null ? '' : (Number(value)/1e8).toLocaleString('zh-CN',{
   maximumFractionDigits:2,
 })+' 亿元';
+const displayNumber = (value:string) => Number(value).toLocaleString('zh-CN',{maximumFractionDigits:6});
 
 async function refreshPolicyReview() {
   if (policyReviewBusy.value) return;
@@ -379,6 +390,41 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         </template>
         <div v-else><dt>未见采集</dt><dd>{{overview.counts.missing}}</dd></div>
       </dl>
+      <section v-if="overview.latestQualifiedEvidence" class="decision-summary" aria-labelledby="latest-evidence-title">
+        <div class="section-head coverage-head">
+          <div>
+            <h3 id="latest-evidence-title">最新合格采集 · {{overview.latestQualifiedEvidence.session}}</h3>
+            <p class="muted">归档核验 {{time(overview.latestQualifiedEvidence.archivedAt)}}（北京时间）</p>
+          </div>
+          <a :href="apiUrl(endpoint,{asOf:overview.reportedAt})" target="_blank" rel="noopener">Agent 同时点 JSON ↗</a>
+        </div>
+        <template v-if="overview.latestQualifiedEvidence.values">
+          <dl class="attempt-sources">
+            <div v-for="(fund,symbol) in overview.latestQualifiedEvidence.values.etf" :key="symbol">
+              <dt>{{symbol}} 份额净值</dt>
+              <dd>
+                {{displayNumber(fund.totalShares)}} 份 · {{displayNumber(fund.unitNav)}} 元
+                <small>估算净申购 {{displayNumber(fund.estimatedNetSubscriptionCny)}} 元</small>
+              </dd>
+            </div>
+            <div>
+              <dt>沪市主板 A 股与科创板</dt>
+              <dd>
+                成交 {{turnover(overview.latestQualifiedEvidence.values.market.turnoverCny)}}
+                <small>股票融资买入占比 {{percent(overview.latestQualifiedEvidence.values.market.financingBuyShare)}}</small>
+                <small v-if="overview.latestQualifiedEvidence.values.market.balanceIdentity.status==='mismatch'">
+                  两融余额对账差额 {{overview.latestQualifiedEvidence.values.market.balanceIdentity.residualCny}} 元
+                </small>
+              </dd>
+            </div>
+            <div>
+              <dt>政策原文</dt>
+              <dd>本次采集候选 {{overview.latestQualifiedEvidence.values.policyCandidateCount}} 条</dd>
+            </div>
+          </dl>
+        </template>
+        <p v-else role="status">来源文件复验失败，数值待核验。</p>
+      </section>
       <section class="decision-summary" aria-labelledby="decision-title">
         <div class="section-head coverage-head">
           <div>

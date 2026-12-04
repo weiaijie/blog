@@ -30,6 +30,7 @@ class ObservationStatusTests(unittest.TestCase):
         status = report(ROOT,self.store,observed=OBSERVED)
         self.assertEqual(status['counts'],dict(expected=1,archived=1,qualified=0,missing=0))
         self.assertIsNone(status['firstQualifiedArchive'])
+        self.assertIsNone(status['latestQualifiedEvidence'])
         self.assertEqual([day['day'] for day in status['sessions']],['2026-11-27','2026-11-26'])
         detail = report(ROOT,self.store,day='2026-11-27',observed=OBSERVED)['session']
         self.assertEqual(detail['archivedAttempts'],2)
@@ -178,6 +179,9 @@ class ObservationStatusTests(unittest.TestCase):
         self.assertEqual(result['firstQualifiedArchive']['session'],'2026-11-27')
         self.assertEqual(result['firstQualifiedArchive']['midtermOn'],'2027-06-01')
         self.assertEqual(result['firstQualifiedArchive']['finalOn'],'2027-12-01')
+        self.assertEqual(result['latestQualifiedEvidence'],dict(
+            session='2026-11-27',archivedAt=stamp,archiveSha256=rec['archive'],
+            status='unverified',values=None))
 
     def test_unconfirmed_year_preserves_known_previous_days(self):
         observed = datetime.fromisoformat('2027-01-05T18:00:00+08:00')

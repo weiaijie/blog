@@ -126,7 +126,7 @@ onBeforeUnmount(() => lifecycle.abort());
       <h1>政策与市场研究</h1>
       <p>按原文核对事件和公开时间，查看已取证的 ETF 份额、融资与成交数据。</p>
     </div>
-    <a :href="endpoint" class="primary-link" target="_blank" rel="noopener">Agent 数据 JSON ↗</a>
+    <a :href="endpoint" class="primary-link" target="_blank" rel="noopener">Agent 历史试点 JSON ↗</a>
   </div>
   <ObservationRuntimeHealth />
   <ObservationBreadthCoverage />
@@ -180,7 +180,7 @@ onBeforeUnmount(() => lifecycle.abort());
       </p>
     </section>
     <section class="panel">
-      <h2>ETF 份额与单位净值</h2>
+      <h2>ETF 份额与单位净值（历史试点）</h2>
       <div v-if="content.etf.rows.length" class="table-scroll" tabindex="0" aria-label="ETF 份额与净值明细">
         <table>
           <thead><tr><th>日期 / ETF</th><th>份额（份）</th><th>单位净值（元）</th>
@@ -197,7 +197,7 @@ onBeforeUnmount(() => lifecycle.abort());
       <p v-if="content.etf.limitations" class="muted">{{content.etf.limitations}}</p>
     </section>
     <section class="panel">
-      <h2>沪市融资与市场成交</h2>
+      <h2>沪市融资与市场成交（历史试点）</h2>
       <p v-if="content.market.featureReadyAt" class="muted">样本截至 {{content.market.through}}，取证就绪（北京时间） {{beijingTime(content.market.featureReadyAt)}}</p>
       <div v-if="content.market.rows.length" class="table-scroll" tabindex="0" aria-label="融资和成交明细">
         <table>
