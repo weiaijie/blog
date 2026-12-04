@@ -42,21 +42,42 @@ def archived_reviews(ledger, store, cutoff):
     return out
 
 
+def article_evidence(folder, request, discovery, reviewed):
+    received = instant(request['receivedAt'])
+    proof = candidate((folder/(request['name']+'.body')).read_bytes(),discovery,received,received)
+    return dict(publishedAt=proof['published_at'],publishedAtPrecision=proof['published_at_precision'],
+                receivedAt=proof['receivedAt'],sha256=proof['sha256'],
+                exactArchivedReview=reviewed.get((proof['url'],proof['sha256'])))
+
+
 def reconcile(index, detail, articles, start, reviewed):
     sources = manual_capture(index)
     feed = manual_capture(detail)['csrc_news_feed']
     originals = manual_capture(articles)
-    discovered = {}
+    discovered, combined = {}, {}
     for name in INDEXES:
         request = sources[name]
         found = index_candidates(name, (index/(name+'.body')).read_bytes(),
                                  instant(request['receivedAt']).astimezone(TZ).date())
-        discovered[name] = set(found)
-    combined = set().union(*discovered.values())
+        discovered[name] = len(found)
+        combined.update(found)
     gov = read(index/'gov_list.body')
     recent_gov = Counter(row['DOCRELPUBTIME'] for row in gov if date.fromisoformat(row['DOCRELPUBTIME']) >= start)
     posts = read(detail/'csrc_news_feed.body')['data']['results']
     bodies = {request['url']: request for request in originals.values()}
+    registered, counts = [], Counter()
+    reviewed_urls = {url for url,_ in reviewed}
+    for url, discovery in sorted(combined.items()):
+        request = bodies.get(url)
+        proof, status = None, 'not_captured'
+        if request is not None:
+            proof = article_evidence(articles,request,discovery,reviewed)
+            if proof['exactArchivedReview'] is not None:
+                status = 'exact_review'
+            else:
+                status = 'changed_version' if url in reviewed_urls else 'unreviewed_url'
+        registered.append(dict(**discovery,status=status,article=proof))
+        counts[status] += 1
     result, offsets = [], Counter()
     for post in posts:
         listed = datetime.strptime(post['publishedTimeStr'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
@@ -73,21 +94,16 @@ def reconcile(index, detail, articles, start, reviewed):
                     listEpochTimeShanghai=numeric.isoformat(), listTimeMinusEpochSeconds=offset,
                     registeredDiscovery=url in combined, article=None)
         if request:
-            received = instant(request['receivedAt'])
             discovery = dict(index='csrc_home', url=url, title=post['title'], indexDate=None)
-            payload = candidate((articles/(request['name']+'.body')).read_bytes(), discovery, received, received)
-            published = payload['published_at']
+            proof = article_evidence(articles,request,discovery,reviewed)
             difference = None
-            if payload['published_at_precision'] != 'date':
-                difference = int((instant(published) - listed).total_seconds())
-            item['article'] = dict(publishedAt=published, secondsAfterList=difference,
-                                   publishedAtPrecision=payload['published_at_precision'],
-                                   receivedAt=payload['receivedAt'], sha256=payload['sha256'],
-                                   exactArchivedReview=reviewed.get((url, payload['sha256'])))
+            if proof['publishedAtPrecision'] != 'date':
+                difference = int((instant(proof['publishedAt']) - listed).total_seconds())
+            item['article'] = dict(**proof,secondsAfterList=difference)
         result.append(item)
     return dict(forwardEligible=False, fromDate=str(start), manualNewsListReceivedAt=feed['receivedAt'],
-                registeredIndexCandidates={name: len(urls) for name, urls in discovered.items()},
-                governmentItemsPerDate=dict(sorted(recent_gov.items())), governmentNewest=max(
+                registeredIndexCandidates=discovered, registeredArticleCoverage=dict(counts),
+                registeredArticles=registered, governmentItemsPerDate=dict(sorted(recent_gov.items())), governmentNewest=max(
                     row['DOCRELPUBTIME'] for row in gov), csrcNewsPageRows=len(posts),
                 csrcListTimeOffsets=dict(sorted(offsets.items())), csrcNews=result)
 

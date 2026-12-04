@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 月 4 日 12:07 复查三处政策目录及 11 份已匹配正文，全部和公开审核原件一致。新增正文版本逐项核验入口。[午间复核](reports/2026-12-04-policy-midday-reconciliation/README.md)
+
 原 18 户周年指标可从已核对权益独立重算，结题明细保留 4% 和 5% 净年化门槛核验。[实际账本和隔离验收](reports/2026-12-04-forward-anniversary-audit/README.md)
 
 独立恢复预检计入备份包和展开台账的全部空间与 inode。第二盘真实快照已还原并对齐计数。[容量预检及恢复验收](reports/2026-12-04-independent-restore-capacity/README.md)

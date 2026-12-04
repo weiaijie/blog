@@ -7,7 +7,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 from etf_research.policy_events import instant
-from etf_research.publication import read
+from etf_research.publication import read, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -87,5 +87,26 @@ class ResearchDayCoverageTests(unittest.TestCase):
                 {},
             ]):
                 audited = reconcile(index, detail, articles, date(2026, 12, 4), {})
+            self.assertEqual(audited['registeredArticleCoverage'],{'not_captured':2})
+
+            gov_url = 'https://www.gov.cn/yaowen/liebiao/202612/content_1000.htm'
+            csrc_url = 'https://www.csrc.gov.cn/csrc/c100028/c7680000/content.shtml'
+            gov = articles/'gov.body'
+            gov.write_text('<title>ETF policy</title><meta name="firstpublishedtime" content="2026-12-04 00:01:00">',
+                           encoding='utf-8')
+            (articles/'csrc.body').write_text('<meta name="articletitle" content="ETF policy">'
+                                            '<meta name="pubdate" content="2026-12-04 00:02:00">',encoding='utf-8')
+            with patch('audit_policy_discovery.manual_capture', side_effect=[
+                {'gov_list': captured, 'csrc_home': captured},
+                {'csrc_news_feed': captured},
+                {'gov':dict(captured,name='gov',url=gov_url),'csrc':dict(captured,name='csrc',url=csrc_url)},
+            ]):
+                reviewed = {(gov_url,sha(gov)):{'disposition':'event'},(csrc_url,'0'*64):{}}
+                rebuilt = reconcile(index, detail, articles, date(2026, 12, 4), reviewed)
+            self.assertEqual(rebuilt['registeredArticleCoverage'], {'exact_review':1,'changed_version':1})
+            entries = {row['url']:row for row in rebuilt['registeredArticles']}
+            self.assertEqual(entries[gov_url]['article']['exactArchivedReview'],{'disposition':'event'})
+            self.assertIsNone(entries[csrc_url]['article']['exactArchivedReview'])
+            self.assertFalse(rebuilt['forwardEligible'])
         self.assertEqual(audited['governmentNewest'], '2026-12-04')
         self.assertEqual(audited['registeredIndexCandidates'], {'gov_list': 1, 'csrc_home': 1})

@@ -1,5 +1,7 @@
 # 数据源与证据
 
+12 月 4 日 12:07 复查三处政策目录及 11 份已匹配正文，全部和公开审核原件一致。新增正文版本逐项核验入口。[午间复核](reports/2026-12-04-policy-midday-reconciliation/README.md)
+
 12 月 4 日 11:42 两处交易所查询未发现 2027 年年度通知。2026 年双源正对照与现用日历的 7 段休市安排一致。[原件及证据](reports/2026-12-04-calendar-midday-recheck/README.md)
 
 沪深交易所 11:03 查询仍未发现 2027 年年度休市公告。工作台和 Agent 已列出 12 月 28–31 日的四个待核定跨年窗口，以及 12 月月报的封存依赖。[跨年日历验收](reports/2026-12-04-cross-year-calendar-workbench/README.md)
