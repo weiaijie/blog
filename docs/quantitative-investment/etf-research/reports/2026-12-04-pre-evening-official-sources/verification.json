@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "status": "verified_manual_capture",
+  "day": "2026-12-04",
+  "forwardEligible": false,
+  "market": {
+    "schemaVersion": 1,
+    "date": "2026-12-04",
+    "previousDate": "2026-12-03",
+    "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+    "status": "partial_capture",
+    "historicalPointInTime": false,
+    "researchOnly": true,
+    "receivedAt": "2026-12-04T10:39:15.599824+00:00",
+    "featureReadyAt": "2026-12-04T10:39:15.604842+00:00",
+    "checkedAt": "2026-12-04T10:39:15.604842+00:00",
+    "publishedAt": null,
+    "turnoverCny": "934682000000.00",
+    "margin": null,
+    "relativeTurnover20": null,
+    "breadth": null,
+    "issues": {
+      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+    }
+  },
+  "officialMarginSummaryDates": [
+    "20261203"
+  ],
+  "officialMarginDetailFirstPageRows": 0,
+  "officialMarginDetailTotal": 0,
+  "funds": [
+    {
+      "symbol": "510300",
+      "date": "2026-12-04",
+      "previousDate": "2026-12-03",
+      "previousShares": "55731187700.00",
+      "totalShares": null,
+      "previousUnitNav": "4.1366",
+      "unitNav": null,
+      "estimatedNetSubscriptionCny": null,
+      "relativeIntensity": null,
+      "status": "unknown",
+      "featureReadyAt": null,
+      "issues": {
+        "shares_20261204": "Cleared units absent or incomplete",
+        "nav_2026-12-04": "Same-valuation-date manager NAV is absent or unverified"
+      }
+    },
+    {
+      "symbol": "511010",
+      "date": "2026-12-04",
+      "previousDate": "2026-12-03",
+      "previousShares": "73926300.00",
+      "totalShares": null,
+      "previousUnitNav": "141.596",
+      "unitNav": null,
+      "estimatedNetSubscriptionCny": null,
+      "relativeIntensity": null,
+      "status": "unknown",
+      "featureReadyAt": null,
+      "issues": {
+        "shares_20261204": "Cleared units absent or incomplete",
+        "nav_2026-12-04": "Same-valuation-date manager NAV is absent or unverified"
+      }
+    }
+  ],
+  "exchangePCF": {
+    "510300": {
+      "schemaVersion": 1,
+      "researchOnly": true,
+      "valuationOn": "2026-12-04",
+      "effectiveOn": "2026-12-07",
+      "checkedAt": "2026-12-04T10:39:14.949451+00:00",
+      "exchange": {
+        "state": "different_dates",
+        "valuationOn": "2026-12-03",
+        "effectiveOn": "2026-12-04",
+        "navCny": "4.1366",
+        "httpStatus": 200,
+        "sha256": "af1d6af67716c3a7887da2b2c7ae33d3c49f363928697a18c2ece76c66b77cdd",
+        "receivedAt": "2026-12-04T10:39:14.797935+00:00"
+      },
+      "manager": {
+        "state": "unverified",
+        "reason": "datetime.date(2026, 12, 4)",
+        "httpStatus": 200,
+        "sha256": "5b60421fcdf07babcbdf7f02d180c72a9d3852be36bb91f5bc7650eafdb65902",
+        "receivedAt": "2026-12-04T10:39:14.942476+00:00"
+      },
+      "matched": null,
+      "symbol": "510300"
+    },
+    "511010": {
+      "schemaVersion": 1,
+      "researchOnly": true,
+      "valuationOn": "2026-12-04",
+      "effectiveOn": "2026-12-07",
+      "checkedAt": "2026-12-04T10:39:14.873785+00:00",
+      "exchange": {
+        "state": "different_dates",
+        "valuationOn": "2026-12-03",
+        "effectiveOn": "2026-12-04",
+        "navCny": "141.5960",
+        "httpStatus": 200,
+        "sha256": "a6845abad0bcc875be18154b06e00ebf8b21b7cd91a352db6884976670355f52",
+        "receivedAt": "2026-12-04T10:39:14.789618+00:00"
+      },
+      "manager": {
+        "state": "unavailable",
+        "httpStatus": 404,
+        "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded",
+        "receivedAt": "2026-12-04T10:39:14.867086+00:00"
+      },
+      "matched": null,
+      "symbol": "511010"
+    }
+  },
+  "policyCaptureStatus": "archived",
+  "policyKnownVersions": 11,
+  "policySourceCitations": [
+    {
+      "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+      "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
+      "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+      "receivedAt": "2026-12-04T10:39:15.164090+00:00",
+      "exactReview": {
+        "publication": "2026-11-27T12:25:00+08:00",
+        "capturedAt": "2026-11-27T09:20:55.448229+00:00",
+        "sourceSha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+        "disposition": "event",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+      "title": "中国证监会传达学习贯彻国务院常务会议精神",
+      "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+      "receivedAt": "2026-12-04T10:39:15.228841+00:00",
+      "exactReview": {
+        "publication": "2026-11-27T19:10:03+08:00",
+        "capturedAt": "2026-11-27T11:54:51.387800+00:00",
+        "sourceSha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+        "disposition": "related_followup",
+        "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-evening-followup/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+      "title": "中国证监会发布《关于资本市场支持构建房地产发展新模式的意见》",
+      "sha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+      "receivedAt": "2026-12-04T10:39:15.411673+00:00",
+      "exactReview": {
+        "publication": "2026-08-28T19:09:54+08:00",
+        "capturedAt": "2026-11-27T09:20:55.551966+00:00",
+        "sourceSha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+      "title": "关于就《公开募集证券投资基金运作管理办法（征求意见稿）》及配套规则公开征求意见的通知",
+      "sha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+      "receivedAt": "2026-12-04T10:39:15.363572+00:00",
+      "exactReview": {
+        "publication": "2026-10-09T17:55:30+08:00",
+        "capturedAt": "2026-11-27T09:20:55.547717+00:00",
+        "sourceSha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+      "title": "《公开募集证券投资基金信息披露内容与格式准则第2号—定期报告的内容与格式》公开征求意见的反馈情况",
+      "sha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+      "receivedAt": "2026-12-04T10:39:15.357769+00:00",
+      "exactReview": {
+        "publication": "2026-08-22T21:07:11+08:00",
+        "capturedAt": "2026-11-27T09:20:55.611085+00:00",
+        "sourceSha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+      "title": "《公开募集证券投资基金业绩比较基准指引》公开征求意见的反馈情况",
+      "sha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+      "receivedAt": "2026-12-04T10:39:15.497611+00:00",
+      "exactReview": {
+        "publication": "2026-08-22T21:07:23+08:00",
+        "capturedAt": "2026-11-27T09:20:55.629726+00:00",
+        "sourceSha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+      "title": "《公开募集证券投资基金销售费用管理规定》公开征求意见的反馈情况",
+      "sha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+      "receivedAt": "2026-12-04T10:39:15.499467+00:00",
+      "exactReview": {
+        "publication": "2026-08-22T21:07:22+08:00",
+        "capturedAt": "2026-11-27T09:20:55.628224+00:00",
+        "sourceSha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+      "title": "吴清主席在首届中国资本市场学术年会开幕式上的致辞",
+      "sha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+      "receivedAt": "2026-12-04T10:39:15.548256+00:00",
+      "exactReview": {
+        "publication": "2026-11-14T11:56:08+08:00",
+        "capturedAt": "2026-11-27T09:20:55.713278+00:00",
+        "sourceSha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+      "title": "统筹发展和安全 坚持开放与合作 奋力谱写资本市场“十五五”高质量发展新篇章——吴清主席在2026金融街论坛年会上的主题演讲",
+      "sha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+      "receivedAt": "2026-12-04T10:39:15.631308+00:00",
+      "exactReview": {
+        "publication": "2026-10-19T18:21:29+08:00",
+        "capturedAt": "2026-11-27T09:20:55.742692+00:00",
+        "sourceSha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+      "title": "国务院常务会议：促进资本市场平稳健康发展",
+      "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+      "receivedAt": "2026-12-04T10:39:15.629786+00:00",
+      "exactReview": {
+        "publication": "2026-11-27T12:46:39+08:00",
+        "capturedAt": "2026-11-27T09:20:55.486213+00:00",
+        "sourceSha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+        "disposition": "event",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    }
+  ],
+  "priorReviewAbsentFromCurrentIndexes": [
+    {
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7671953/content.shtml",
+      "sourceSha256": "1fe50a39b9f304ccc96a3d757728e835dc7513e5104133177e2e2af069ab6c9b",
+      "review": {
+        "publication": "2026-11-20T16:45:00+08:00",
+        "capturedAt": "2026-11-27T09:20:55.470504+00:00",
+        "sourceSha256": "1fe50a39b9f304ccc96a3d757728e835dc7513e5104133177e2e2af069ab6c9b",
+        "disposition": "outside_scope",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    }
+  ],
+  "transportFailures": {
+    "nav_511010_20261207": {
+      "httpStatus": 404,
+      "curlExit": 0,
+      "error": "HTTP 404"
+    }
+  },
+  "sources": {
+    "sse": {
+      "snapshot": "20261204T103915Z-a7c52e90-sse-research-day",
+      "manifestSha256": "98a01867da3724586a266062e4a1aa249b0d85b4a9ed27aa952f828f01fa2a39",
+      "requests": [
+        {
+          "name": "margin",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261203&endDate=20261204&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "requested_at_utc": "2026-12-04T10:39:15.323045+00:00",
+          "receivedAt": "2026-12-04T10:39:15.394502+00:00",
+          "status": 200,
+          "sha256": "ba84fad159cd6d0974358fb9754a1a0ebb17c4201ff0c39602fab3cb5100489c"
+        },
+        {
+          "name": "market_20261204",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-04&isPagination=false",
+          "requested_at_utc": "2026-12-04T10:39:15.394632+00:00",
+          "receivedAt": "2026-12-04T10:39:15.442632+00:00",
+          "status": 200,
+          "sha256": "fcfae67241ffcc3509478cca51cbaef0648f572291baf40768534ce03cf086b6"
+        },
+        {
+          "name": "detail_20261204_1",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261204&endDate=20261204&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+          "requested_at_utc": "2026-12-04T10:39:15.442882+00:00",
+          "receivedAt": "2026-12-04T10:39:15.599824+00:00",
+          "status": 200,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036"
+        }
+      ]
+    },
+    "policy": {
+      "snapshot": "20261204T103914Z-bc50f4df-policy-etf-day",
+      "manifestSha256": "ce9bbb1646e467c8b933cf6720b1a586d7e0f6f902c8b32f5a6b6746c1d7ba3c",
+      "requests": [
+        {
+          "name": "gov_list",
+          "url": "https://www.gov.cn/yaowen/liebiao/YAOWENLIEBIAO.json",
+          "requested_at_utc": "2026-12-04T10:39:14.744806+00:00",
+          "receivedAt": "2026-12-04T10:39:14.786269+00:00",
+          "status": 200,
+          "sha256": "23f3154a5860801c5e35227f5274a98755dc9cf899bc496482d48254ae325fa4"
+        },
+        {
+          "name": "csrc_home",
+          "url": "https://www.csrc.gov.cn/csrc/index.shtml",
+          "requested_at_utc": "2026-12-04T10:39:14.744996+00:00",
+          "receivedAt": "2026-12-04T10:39:14.867952+00:00",
+          "status": 200,
+          "sha256": "5c1a8458444bbe14ee34a3a1db5f3054ef14df1ac00a4cd9c68cadbb5fba5cec"
+        },
+        {
+          "name": "shares_20261203",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-03&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requested_at_utc": "2026-12-04T10:39:14.745049+00:00",
+          "receivedAt": "2026-12-04T10:39:14.849576+00:00",
+          "status": 200,
+          "sha256": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69"
+        },
+        {
+          "name": "shares_20261204",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-04&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requested_at_utc": "2026-12-04T10:39:14.786494+00:00",
+          "receivedAt": "2026-12-04T10:39:14.842183+00:00",
+          "status": 200,
+          "sha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543"
+        },
+        {
+          "name": "nav_510300",
+          "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-03&to=2026-12-04&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+          "requested_at_utc": "2026-12-04T10:39:14.842405+00:00",
+          "receivedAt": "2026-12-04T10:39:14.980621+00:00",
+          "status": 200,
+          "sha256": "5b60421fcdf07babcbdf7f02d180c72a9d3852be36bb91f5bc7650eafdb65902"
+        },
+        {
+          "name": "nav_511010_20261204",
+          "url": "https://m.gtfund.com/cochin/etf/download/511010/20261204",
+          "requested_at_utc": "2026-12-04T10:39:14.849749+00:00",
+          "receivedAt": "2026-12-04T10:39:14.920718+00:00",
+          "status": 200,
+          "sha256": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661"
+        },
+        {
+          "name": "nav_511010_20261207",
+          "url": "https://m.gtfund.com/cochin/etf/download/511010/20261207",
+          "requested_at_utc": "2026-12-04T10:39:14.868153+00:00",
+          "receivedAt": "2026-12-04T10:39:14.990928+00:00",
+          "status": 404,
+          "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded"
+        },
+        {
+          "name": "catalog_510300",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-04&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requested_at_utc": "2026-12-04T10:39:14.920909+00:00",
+          "receivedAt": "2026-12-04T10:39:15.002205+00:00",
+          "status": 200,
+          "sha256": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767"
+        },
+        {
+          "name": "catalog_511010",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-04&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requested_at_utc": "2026-12-04T10:39:14.980792+00:00",
+          "receivedAt": "2026-12-04T10:39:15.072050+00:00",
+          "status": 200,
+          "sha256": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef"
+        },
+        {
+          "name": "policy_23de8e25a8bddb15adf5",
+          "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+          "requested_at_utc": "2026-12-04T10:39:15.102342+00:00",
+          "receivedAt": "2026-12-04T10:39:15.164090+00:00",
+          "status": 200,
+          "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4"
+        },
+        {
+          "name": "policy_054d847ad3b60d82979c",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.102760+00:00",
+          "receivedAt": "2026-12-04T10:39:15.228841+00:00",
+          "status": 200,
+          "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1"
+        },
+        {
+          "name": "policy_3b3b0e272950dbd4369e",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.103228+00:00",
+          "receivedAt": "2026-12-04T10:39:15.411673+00:00",
+          "status": 200,
+          "sha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c"
+        },
+        {
+          "name": "policy_6b3184bd749f0575cd24",
+          "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.164316+00:00",
+          "receivedAt": "2026-12-04T10:39:15.363572+00:00",
+          "status": 200,
+          "sha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021"
+        },
+        {
+          "name": "policy_05d9ba0886988a2e3b63",
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.229022+00:00",
+          "receivedAt": "2026-12-04T10:39:15.357769+00:00",
+          "status": 200,
+          "sha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde"
+        },
+        {
+          "name": "policy_e4981f44254ee719a4f6",
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.357962+00:00",
+          "receivedAt": "2026-12-04T10:39:15.497611+00:00",
+          "status": 200,
+          "sha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99"
+        },
+        {
+          "name": "policy_8270bd2602496739a236",
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.363764+00:00",
+          "receivedAt": "2026-12-04T10:39:15.499467+00:00",
+          "status": 200,
+          "sha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f"
+        },
+        {
+          "name": "policy_7b3766824aa5871fcba9",
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.411903+00:00",
+          "receivedAt": "2026-12-04T10:39:15.548256+00:00",
+          "status": 200,
+          "sha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26"
+        },
+        {
+          "name": "policy_14fec406cea16cfe7e4b",
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.497890+00:00",
+          "receivedAt": "2026-12-04T10:39:15.631308+00:00",
+          "status": 200,
+          "sha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826"
+        },
+        {
+          "name": "policy_4869f30d88225000de28",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+          "requested_at_utc": "2026-12-04T10:39:15.499699+00:00",
+          "receivedAt": "2026-12-04T10:39:15.629786+00:00",
+          "status": 200,
+          "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f"
+        }
+      ]
+    },
+    "pcf-stock": {
+      "snapshot": "20261204T103914Z-9816300a-pcf",
+      "manifestSha256": "ab8107335f12d01ebeddba818c9f139b16c4160d922fe3ee9256e5c62094e287",
+      "requests": [
+        {
+          "name": "exchange",
+          "url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&FUNDID2=510300&sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C",
+          "requested_at_utc": "2026-12-04T10:39:14.740292+00:00",
+          "receivedAt": "2026-12-04T10:39:14.797935+00:00",
+          "status": 200,
+          "sha256": "af1d6af67716c3a7887da2b2c7ae33d3c49f363928697a18c2ece76c66b77cdd"
+        },
+        {
+          "name": "nav_510300",
+          "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-03&to=2026-12-04&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+          "requested_at_utc": "2026-12-04T10:39:14.798072+00:00",
+          "receivedAt": "2026-12-04T10:39:14.942476+00:00",
+          "status": 200,
+          "sha256": "5b60421fcdf07babcbdf7f02d180c72a9d3852be36bb91f5bc7650eafdb65902"
+        }
+      ]
+    },
+    "pcf-bond": {
+      "snapshot": "20261204T103914Z-04a56d02-pcf",
+      "manifestSha256": "eb1d038ec4c78a84bc14da6029f1fe26f19d5f869279b0c13b36680be4d834c8",
+      "requests": [
+        {
+          "name": "exchange",
+          "url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&FUNDID2=511010&sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C",
+          "requested_at_utc": "2026-12-04T10:39:14.733301+00:00",
+          "receivedAt": "2026-12-04T10:39:14.789618+00:00",
+          "status": 200,
+          "sha256": "a6845abad0bcc875be18154b06e00ebf8b21b7cd91a352db6884976670355f52"
+        },
+        {
+          "name": "nav_511010_20261207",
+          "url": "https://m.gtfund.com/cochin/etf/download/511010/20261207",
+          "requested_at_utc": "2026-12-04T10:39:14.789749+00:00",
+          "receivedAt": "2026-12-04T10:39:14.867086+00:00",
+          "status": 404,
+          "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded"
+        }
+      ]
+    }
+  },
+  "sseClearing": {
+    "shares_20261203": {
+      "rows": 940,
+      "total": 940,
+      "statementDates": [
+        "2026-12-03"
+      ]
+    },
+    "shares_20261204": {
+      "rows": 0,
+      "total": 0,
+      "statementDates": []
+    }
+  },
+  "manager510300NavDates": [
+    "2026-12-03"
+  ],
+  "policyFollowup": {
+    "snapshot": "20261204T184128-2088e322-omitted-policy-link",
+    "manifestSha256": "7e65eeb583165f4a57114e147f0f2a9da1f02c72319c8188ef050401e2406d55",
+    "url": "https://www.csrc.gov.cn/csrc/c100028/c7671953/content.shtml",
+    "referenceReview": {
+      "publication": "2026-11-20T16:45:00+08:00",
+      "capturedAt": "2026-11-27T09:20:55.470504+00:00",
+      "sourceSha256": "1fe50a39b9f304ccc96a3d757728e835dc7513e5104133177e2e2af069ab6c9b",
+      "disposition": "outside_scope",
+      "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+      "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+    },
+    "presentInCapturedHomepage": false,
+    "homepageSnapshot": "20261204T103914Z-bc50f4df-policy-etf-day",
+    "homepageSha256": "5c1a8458444bbe14ee34a3a1db5f3054ef14df1ac00a4cd9c68cadbb5fba5cec",
+    "receivedAt": "2026-12-04T18:41:28.309003+08:00",
+    "httpStatus": 200,
+    "responseSha256": "1fe50a39b9f304ccc96a3d757728e835dc7513e5104133177e2e2af069ab6c9b",
+    "matchesRecognizedFullText": true
+  }
+}
