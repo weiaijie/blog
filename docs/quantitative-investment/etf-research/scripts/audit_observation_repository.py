@@ -798,6 +798,8 @@ def main():
                         help='Reconcile a saved systemd JSON journal with --label-batch')
     parser.add_argument('--batch-timeline',action='store_true',
                         help='List verified public batches with activation, cutoff, seal time and receipt counts')
+    parser.add_argument('--preseal-expectation', type=Path,
+                        help='Compare an earlier accounting diagnostic with a verified formal label')
     checks = parser.add_mutually_exclusive_group()
     checks.add_argument('--decision-day', type=date.fromisoformat,
                         help='Recompute a session decision and five-session outcome from public evidence')
@@ -838,6 +840,8 @@ def main():
     args = parser.parse_args()
     if args.label_journal is not None and args.label_batch is None:
         parser.error('--label-journal requires --label-batch')
+    if args.preseal_expectation is not None and args.label_accounting is None:
+        parser.error('--preseal-expectation requires --label-accounting')
     wants_evaluation = args.evaluation or args.evaluation_archive is not None
     if args.restore_evaluation_to is not None and not wants_evaluation:
         parser.error('--restore-evaluation-to requires an evaluation query')
@@ -891,6 +895,18 @@ def main():
             decision = decision_row(root, store, entry, observed, planned=True)
             label = verify_session_label(ROOT, root, store, entry, observed, decision)
             result['labelAccounting'] = audit_label_accounting(ROOT, root, store, entry, observed, decision, label)
+            if args.preseal_expectation is not None:
+                from observation_label_accounting_audit import compare_preseal
+
+                expected = read(args.preseal_expectation)
+                if expected['entryDay'] != str(entry):
+                    raise ValueError('Requested day differs from the pre-seal comparison')
+                hashes = {}
+                if label['receipt'] is not None:
+                    packet = safe_path(root, label['receipt']['path']+'/records/label.json')
+                    hashes = read(packet)['codeSha256']
+                result['presealComparison'] = compare_preseal(expected, label, observed, hashes)
+                result['presealComparison']['expectationSha256'] = sha(args.preseal_expectation)
         if args.opening_audit:
             from observation_opening_audit import audit_openings
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)

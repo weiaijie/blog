@@ -1,0 +1,94 @@
+"""Regression checks for comparing tonight's formal label with a prior diagnostic."""
+from copy import deepcopy
+from datetime import timedelta
+from decimal import Decimal
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
+
+from etf_research.policy_events import instant
+from etf_research.publication import read
+from observation_label_accounting_audit import compare_preseal
+
+PRESEAL = ROOT/'reports/2026-12-04-first-label-preseal/verification.json'
+
+
+class PresealComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.expectation = read(PRESEAL)
+        self.checked = instant('2026-12-04T20:15:04+08:00')
+        self.ready = instant(self.expectation['marketEvidenceAvailableAt'])
+        expected = self.expectation
+        # The formal payload is a test fixture. Its price and mark inputs come from
+        # the published pre-seal diagnostic, without writing any archive receipt.
+        days = expected['holdingDays']
+        payload = dict(entryDay=expected['entryDay'], anchorDay=expected['anchorDay'], sessions=days,
+                       decision=dict(path=expected['decision']['decisionPath'],
+                                     archiveSha256=expected['decision']['archiveSha256']),
+                       openingEvidence=deepcopy(expected['openingReceipts']),
+                       prices=deepcopy(expected['marketEvidence']), labels={})
+        for allocation, cases in expected['cases'].items():
+            payload['labels'][allocation] = {}
+            for fee, case in cases.items():
+                mark_dates = ('initial_cash', *days)
+                payload['labels'][allocation][fee] = dict(
+                    marks=[case['marks'][day] for day in mark_dates],
+                    terminalReturn=case['terminalReturn'], maxDrawdown=case['maxDrawdown'],
+                    commission=case['commissionCny'], slippage=case['slippageCny'],
+                    orders={symbol: {key: order[key] for key in ('requested', 'filled', 'reason')}
+                            for symbol, order in case['orders'].items()})
+        self.formal = dict(receipt={'archiveSha256': 'b'*64}, reproducedPayload=payload)
+        self.hashes = {'PROTOCOL_OBSERVATION_V1.md': expected['protocolSha256'],
+                       'src/etf_research/observation_experiment.py': expected['ledgerEngineSha256']}
+
+    def test_waits_for_actual_receipt_and_honors_the_historical_cutoff(self):
+        missing = dict(receipt=None, reproducedPayload=None)
+        early = compare_preseal(self.expectation, missing, self.ready-timedelta(microseconds=1), {})
+        self.assertEqual(early['status'], 'preseal_evidence_after_cutoff')
+        self.assertEqual(early['matchedCases'], 0)
+        waiting = compare_preseal(self.expectation, missing, self.ready, {})
+        self.assertEqual(waiting['status'], 'awaiting_formal_label')
+        self.assertIsNone(waiting['labelArchiveSha256'])
+
+    def test_reports_a_sealed_attempt_with_missing_inputs(self):
+        payload = self.formal['reproducedPayload']
+        payload['labels'] = None
+        payload['gaps'] = {'2026-12-04': {'reason': 'price_evidence_not_ready'}}
+        result = compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+        self.assertEqual(result['status'], 'formal_label_missing_inputs')
+        self.assertEqual(result['gaps'], payload['gaps'])
+        self.assertEqual(result['matchedMarks'], 0)
+
+    def test_reconciles_all_six_cases_and_thirty_six_value_marks(self):
+        result = compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+        self.assertEqual(result['status'], 'matched')
+        self.assertEqual(result['matchedCases'], 6)
+        self.assertEqual(result['matchedMarks'], 36)
+        self.assertEqual(result['resultDifferences'], [])
+
+    def test_preserves_a_new_price_version_as_an_input_difference(self):
+        evidence = self.formal['reproducedPayload']['prices']['2026-12-04']
+        evidence['evidence'][0]['sha256'] = 'a'*64
+        result = compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+        self.assertEqual(result['status'], 'different_input_versions')
+        self.assertEqual(result['inputDifferences'], ['price_evidence:2026-12-04'])
+        self.assertEqual(result['matchedMarks'], 0)
+
+    def test_flags_a_mark_or_a_fee_difference_against_identical_inputs(self):
+        case = self.formal['reproducedPayload']['labels']['stock_bond_50_50']['base']
+        case['marks'][-1] = str(Decimal(case['marks'][-1]) + Decimal('0.01'))
+        case['slippage'] = str(Decimal(case['slippage']) + Decimal('0.01'))
+        result = compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+        self.assertEqual(result['status'], 'different_results')
+        self.assertEqual(result['matchedCases'], 5)
+        self.assertEqual(result['matchedMarks'], 35)
+        self.assertEqual(result['resultDifferences'], [{
+            'allocation': 'stock_bond_50_50', 'scenario': 'base', 'fields': ['marks:2026-12-04', 'slippage'],
+        }])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -98,6 +98,84 @@ def match_sealed_cases(cases, sealed):
     return dict(matchedCases=sum(map(len,cases.values())), marksPerCase=HORIZON+1)
 
 
+def compare_preseal(expectation, label, observed, code_hashes):
+    """Compare the earlier diagnostic with a replayed formal label at the public cutoff."""
+    if (expectation['schemaVersion'] != 1 or expectation['status'] != 'verified_preseal_comparison'
+            or expectation['scheduledLabelArchiveSha256'] is not None):
+        raise ValueError('Expected an independent pre-seal comparison without a formal label')
+    entry = expectation['entryDay']
+    available = instant(expectation['marketEvidenceAvailableAt'])
+    summary = dict(entryDay=entry, expectationEvidenceAvailableAt=available.isoformat(),
+                   labelArchiveSha256=None, inputDifferences=[], resultDifferences=[],
+                   matchedCases=0, matchedMarks=0)
+    if available > observed:
+        return dict(summary, status='preseal_evidence_after_cutoff')
+
+    receipt = label['receipt']
+    if receipt is None:
+        return dict(summary, status='awaiting_formal_label')
+    summary['labelArchiveSha256'] = receipt['archiveSha256']
+    window = label['reproducedPayload']
+    if window['entryDay'] != entry:
+        raise ValueError('Pre-seal comparison and official label refer to different decisions')
+    if window['labels'] is None:
+        return dict(summary, status='formal_label_missing_inputs', gaps=window['gaps'])
+
+    differences = summary['inputDifferences']
+    days = expectation['holdingDays']
+    anchor = expectation['anchorDay']
+    if anchor != window['anchorDay'] or days != window['sessions']:
+        differences.append('holding_window')
+    if not (window['decision']['path'] == expectation['decision']['decisionPath']
+            and window['decision']['archiveSha256'] == expectation['decision']['archiveSha256']):
+        differences.append('decision')
+    if sorted(expectation['openingReceipts'], key=lambda item: item['receipt']) != sorted(
+            window['openingEvidence'], key=lambda item: item['receipt']):
+        differences.append('opening_receipts')
+    if (expectation['protocolSha256'] != code_hashes.get('PROTOCOL_OBSERVATION_V1.md')
+            or expectation['ledgerEngineSha256'] != code_hashes.get('src/etf_research/observation_experiment.py')):
+        differences.append('protocol_or_engine')
+    expected_prices = expectation['marketEvidence']
+    actual_prices = window['prices']
+    price_days = (anchor, *days)
+    if set(expected_prices) != set(price_days):
+        raise ValueError('Pre-seal comparison has missing or unexpected price evidence dates')
+    for day in price_days:
+        if expected_prices.get(day) != actual_prices.get(day):
+            differences.append(f'price_evidence:{day}')
+    if differences:
+        return dict(summary, status='different_input_versions')
+
+    comparisons = expectation['cases']
+    if set(comparisons) != set(window['labels']):
+        raise ValueError('Pre-seal comparison and official label use different allocations')
+    mark_dates = ('initial_cash', *days)
+    for allocation, group in comparisons.items():
+        sealed = window['labels'][allocation]
+        if set(group) != set(sealed):
+            raise ValueError('Pre-seal comparison and official label use different fee scenarios')
+        for scenario, expected in group.items():
+            actual = sealed[scenario]
+            if set(expected['marks']) != set(mark_dates) or len(actual['marks']) != len(mark_dates):
+                raise ValueError('Pre-seal comparison has missing or unexpected value dates')
+            fields = [f'marks:{day}' for day, value in zip(mark_dates, actual['marks'], strict=True)
+                      if Decimal(expected['marks'][day]) != Decimal(value)]
+            summary['matchedMarks'] += len(mark_dates) - len(fields)
+            for key, source in (('terminalReturn', 'terminalReturn'), ('maxDrawdown', 'maxDrawdown'),
+                                ('commission', 'commissionCny'), ('slippage', 'slippageCny')):
+                if Decimal(actual[key]) != Decimal(expected[source]):
+                    fields.append(key)
+            orders = {symbol: {key: row[key] for key in ('requested', 'filled', 'reason')}
+                      for symbol, row in expected['orders'].items()}
+            if actual['orders'] != orders:
+                fields.append('orders')
+            if fields:
+                summary['resultDifferences'].append(dict(allocation=allocation, scenario=scenario, fields=fields))
+            else:
+                summary['matchedCases'] += 1
+    return dict(summary, status='different_results' if summary['resultDifferences'] else 'matched')
+
+
 def reconcile_complete_payload(project, payload):
     """Cross-audit a complete label after the original-cutoff engine replay has passed."""
     sessions = tuple(map(date.fromisoformat, payload['sessions']))
