@@ -20,9 +20,13 @@ VERSIONED_RELEASE_FILES = {
     'CONTINUATION.md',
     'PROJECT_PLAN.md',
     'docs/CURRENT_STATUS.md',
+    'frontend/src/views/ObservationCoverage.vue',
     'scripts/audit_sse_market_breadth.py',
     'scripts/observation_breadth_status.py',
+    'scripts/serve_market.py',
     'scripts/verify_project.py',
+    'site/workbench/.vite/manifest.json',
+    'site/workbench/index.html',
 }
 
 

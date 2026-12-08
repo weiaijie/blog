@@ -336,8 +336,11 @@ class Handler(BaseHTTPRequestHandler):
                 if not (root/'reports/research-observation').is_dir() or not (store/'snapshots').is_dir():
                     raise FileNotFoundError('Observation review archive unavailable')
                 if path.endswith('/policy-queue'):
+                    from observation_policy_audit_notes import policy_coverage_audit
                     from observation_policy_queue import queue
-                    body = interactive.encode(queue(root,store,observed))
+                    result = queue(root,store,observed)
+                    result['coverageAudit'] = policy_coverage_audit(ROOT,observed)
+                    body = interactive.encode(result)
                 else:
                     from review_policy_observations import review_progress
                     body = interactive.encode(review_progress(root,store,observed))

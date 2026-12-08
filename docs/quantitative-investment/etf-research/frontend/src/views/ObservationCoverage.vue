@@ -134,6 +134,11 @@ type PolicyQueue = {
   pending:{revisionKey:string;title:string;url:string;receivedAt:string;appearances:number;previousVersions:string[];
     firstSeen:{captureStatus?:string}}[];
   emptyPending:unknown[]; incompleteCaptures:unknown[]; archiveIssues:unknown[];
+  coverageAudit?: {
+    findings:{decisionDay:string;title:string;sourceUrl:string;catalogArchivedAt:string;
+      bodyReceivedAt:string;recordedAt:string;evidenceUrl:string;sealedPolicyEventCount:number}[];
+    invalidEvidence:number;
+  };
 };
 const policyQueue = ref<PolicyQueue>();
 type PolicyReview = {
@@ -667,6 +672,20 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         </ul>
         <div v-if="policyQueue">
           <p>待审 {{policyQueue.pending.length}} 个版本 · {{policyQueue.completeCaptures}} 份完整政策采集</p>
+          <section v-if="policyQueue.coverageAudit?.findings.length" aria-label="已核实的政策采集漏检">
+            <h4>已核实的政策采集漏检</h4>
+            <ul class="decision-gaps">
+              <li v-for="finding in policyQueue.coverageAudit.findings" :key="finding.evidenceUrl">
+                <a :href="finding.sourceUrl" target="_blank" rel="noopener">{{finding.title}} ↗</a>
+                <p>{{finding.decisionDay}} 盘前封存事件数 {{finding.sealedPolicyEventCount}}。标题筛选漏掉正文，事后补收单独记录。</p>
+                <small class="queue-capture">目录归档 {{time(finding.catalogArchivedAt)}} · 正文补收 {{time(finding.bodyReceivedAt)}} · 审计登记 {{time(finding.recordedAt)}}（北京时间）</small>
+                <a :href="finding.evidenceUrl" target="_blank" rel="noopener">查看复算证据 ↗</a>
+              </li>
+            </ul>
+          </section>
+          <p v-if="policyQueue.coverageAudit?.invalidEvidence" class="muted">
+            {{policyQueue.coverageAudit.invalidEvidence}} 条政策漏检审计证据待核对
+          </p>
           <ul v-if="policyQueue.pending.length" class="decision-gaps">
             <li v-for="item in policyQueue.pending" :key="item.revisionKey">
               <a :href="item.url" target="_blank" rel="noopener">{{item.title}} ↗</a>
