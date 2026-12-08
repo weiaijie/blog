@@ -66,8 +66,9 @@ def price_inputs(project, inputs, dates, cutoff, cells):
             continue
         exchange = parse_dayk((source['official']/f'sse_dayk_{symbol}.body').read_text(), symbol)
         bars = [data.bars[symbol][day] for day in dates]
-        if any(bar.price_mode != 'unadjusted' or bar.day not in exchange for bar in bars):
-            raise ValueError(f"Unverified or adjusted close in the {symbol} lookback")
+        if any(bar.price_mode != 'unadjusted' or bar.day not in exchange
+               or bar.close != exchange[bar.day]['close'] for bar in bars):
+            raise ValueError(f"Unverified, adjusted, or conflicting close in the {symbol} lookback")
         closes = [bar.close for bar in bars]
         events = [event for event in data.dividends if event.symbol == symbol
                   and event.ex_date in dates[1:] and event.announcement_date <= dates[-1]]

@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+7 日盘前量价基线的 49 项已复算，同日收盘价冲突会被只读审计拦截。[量价证据](../reports/2026-12-09-baseline-price-clock/README.md)
+
 7 个盘前决策日的 14 个 ETF 份额净值输入全部复算一致，来源时间与计算和封存时间各自可查。[输入与时间对照](../reports/2026-12-09-fund-flow-decision-clock/README.md)
 
 7 个前瞻交易日的开盘与正式日线已通过交叉复验，14 份回执和日线的各自就绪边界可查。[跨时点核对](../reports/2026-12-09-opening-timeline-replay/README.md)

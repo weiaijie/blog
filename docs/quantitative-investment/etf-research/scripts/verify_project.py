@@ -28,11 +28,13 @@ VERSIONED_RELEASE_FILES = {
     'frontend/src/views/ObservationCoverage.vue',
     'frontend/src/views/Overview.vue',
     'scripts/audit_sse_market_breadth.py',
+    'scripts/observation_baseline_audit.py',
     'scripts/observation_breadth_status.py',
     'scripts/serve_market.py',
     'scripts/verify_project.py',
     'site/workbench/.vite/manifest.json',
     'site/workbench/index.html',
+    'tests/test_observation_baseline_audit.py',
     'tests/test_runtime_integrity.py',
 }
 

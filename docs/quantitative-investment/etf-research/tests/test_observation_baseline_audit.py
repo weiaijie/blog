@@ -1,7 +1,13 @@
 import unittest
+from datetime import date
 from decimal import Decimal as D
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 
-from observation_baseline_audit import price_statistics, verify_input
+from etf_research.observation_experiment import BASE
+from observation_baseline_audit import price_inputs, price_statistics, verify_input
 
 
 class BaselineAuditTests(unittest.TestCase):
@@ -25,3 +31,18 @@ class BaselineAuditTests(unittest.TestCase):
                                                evidence=[], readyAt=ready)})
         with self.assertRaisesRegex(ValueError, 'clock|time'):
             verify_input(inputs, 'turnover20', D(2), cutoff, [ready], [])
+
+    def test_same_date_official_close_must_match_the_admitted_value(self):
+        day = date(2026, 12, 7)
+        bar = SimpleNamespace(day=day, close=D('4.063'), price_mode='unadjusted')
+        data = SimpleNamespace(bars={'510300': {day: bar}})
+        inputs = {'cells': {BASE[0]: {'value': '0.01'}}}
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder/'sse_dayk_510300.body').write_text(
+                '{"code":"510300","begin":0,"end":1,"total":1,'
+                '"kline":[[20261207,4.062,4.064,4.061,4.062,100,401]]}', encoding='utf-8',
+            )
+            with patch('observation_baseline_audit.admitted_prices', return_value=dict(data=data, official=folder)):
+                with self.assertRaisesRegex(ValueError, 'conflicting close'):
+                    price_inputs(folder, inputs, [day], None, {})
