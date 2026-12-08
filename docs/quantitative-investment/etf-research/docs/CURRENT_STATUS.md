@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+四期沪市广度已对齐各自的下一交易日，共三期可核验股票和国债 ETF 的收盘变化。[试点样本与复算](../reports/2026-12-09-breadth-next-session/README.md)
+
 7 日盘前量价基线的 49 项已复算，同日收盘价冲突会被只读审计拦截。[量价证据](../reports/2026-12-09-baseline-price-clock/README.md)
 
 7 个盘前决策日的 14 个 ETF 份额净值输入全部复算一致，来源时间与计算和封存时间各自可查。[输入与时间对照](../reports/2026-12-09-fund-flow-decision-clock/README.md)
