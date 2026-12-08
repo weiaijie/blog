@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+18 户成交范围敏感性已按最新检查点重算，新增三日差额来自 511010 持仓不同。股债各半基准费差额保持 −28.51 元。[敏感性与原账本对齐](../reports/2026-12-09-forward-range-extension/README.md)
+
 跨月账本共三份正式五日结果，12 月预览按入场月显示其中两份。11 月正式月报、12 月预览与 Agent 已从公开证据复算核对。[跨月对账](../reports/2026-12-09-monthly-label-reconciliation/README.md)
 
 Ubuntu 当前 14 个定时器在排程，16 个服务定义已按 Git 核验。广度上次定时失败继续可查。[实际定时器和源码对照](../reports/2026-12-09-runtime-deployment-audit/README.md)
