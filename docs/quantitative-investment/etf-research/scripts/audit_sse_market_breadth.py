@@ -160,8 +160,12 @@ def session_suspensions(key, request):
         page += 1
     if len({json.dumps(row,sort_keys=True) for row in records})!=total:
         raise ValueError('Duplicate stock suspension records across pages')
-    return {row['productCode'] for row in records if row['type']=='LXTP' and row['startStopDate']<=key
-            and (not row['endStopDate'] or key<=row['endStopDate'])}
+    return {row['productCode'] for row in records if (
+        row['type']=='LXTP' and row['startStopDate']<=key and (not row['endStopDate'] or key<=row['endStopDate'])
+    ) or (
+        row['type']=='LSTP' and row.get('controlType')=='TR' and row.get('stopTime')=='WH'
+        and row['startStopDate']==row['endStopDate']==key
+    )}
 
 
 def summarize_board(day, quotes, roster, halted, *, excluded):
@@ -180,9 +184,11 @@ def summarize_board(day, quotes, roster, halted, *, excluded):
         close, reference, phase, volume, change = quote[5],quote[6],quote[10],quote[8],quote[11]
         if type(volume) is not int or volume<0:
             raise ValueError(f'Missing or invalid turnover quantity: {code}')
-        if phase.startswith('P') and volume==0 and code in halted:
+        closed_suspended = (phase.startswith('E010') and quote[9]==0 and
+                            all(value==0 for value in quote[2:5]) and close==reference and change==0)
+        if (phase.startswith('P') or closed_suspended) and volume==0 and code in halted:
             suspended.append(code)
-        elif not phase.startswith('E') or volume==0 or close<=0 or code in halted:
+        elif not phase.startswith('E') or phase.startswith('E0') or volume==0 or close<=0 or code in halted:
             raise ValueError(f'Trade status or suspension evidence conflicts: {code}')
         elif row['LIST_DATE']==key:
             first_day.append(code)
@@ -230,7 +236,7 @@ def collect(day, output):
     return replay(output)
 
 
-def replay(folder):
+def replay(folder, *, recheck_blocked=False):
     verify_bundle(folder)
     run, result = (read(folder/name) for name in ('run.json','result.json'))
     day,started,ready = date.fromisoformat(run['day']),instant(run['startedAt']),instant(result['checkedAt'])
@@ -247,13 +253,18 @@ def replay(folder):
         visited.add(name)
         return payload(folder,name)
     overview = dict(day=str(day),startedAt=run['startedAt'],checkedAt=result['checkedAt'],researchOnly=True)
-    if result['failure'] is not None:
+    if result['failure'] is not None and not recheck_blocked:
         return dict(overview,status='blocked',breadth=None,failure=result['failure'])
+    if recheck_blocked and result['failure'] is None:
+        raise ValueError('Only a blocked collection can be rechecked')
     breadth = query_day(day,recover)
     if instant(breadth['exchangeSnapshotAt'])>ready:
         raise ValueError('Exchange snapshot clock is later than the receipt')
     if {p.name.removesuffix('.receipt.json') for p in folder.glob('*.receipt.json')}!=visited:
         raise ValueError('Unexpected source receipt inventory')
+    if recheck_blocked:
+        return dict(overview,status='rechecked_pilot',breadth=breadth,originalFailure=result['failure'],
+                    recheckedAt=datetime.now(timezone.utc).isoformat())
     return dict(overview,status='verified_pilot',breadth=breadth)
 
 
@@ -262,13 +273,18 @@ def main():
     actions=parser.add_mutually_exclusive_group(required=True)
     actions.add_argument('--collect',type=date.fromisoformat)
     actions.add_argument('--replay',type=Path)
+    actions.add_argument('--recheck-blocked',type=Path,
+                         help='Independently recalculate complete saved evidence from a blocked collection')
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     if bool(args.collect)!=bool(args.output):
         parser.error('--output is required only for a new collection')
-    result=collect(args.collect,args.output) if args.collect else replay(args.replay)
+    if args.collect:
+        result=collect(args.collect,args.output)
+    else:
+        result=replay(args.replay or args.recheck_blocked,recheck_blocked=args.recheck_blocked is not None)
     print(json.dumps(result,ensure_ascii=False,allow_nan=False))
-    return 0 if result['status']=='verified_pilot' else 1
+    return 0 if result['status'] in ('verified_pilot','rechecked_pilot') else 1
 
 
 if __name__=='__main__':

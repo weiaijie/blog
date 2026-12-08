@@ -20,6 +20,7 @@ VERSIONED_RELEASE_FILES = {
     'CONTINUATION.md',
     'PROJECT_PLAN.md',
     'docs/CURRENT_STATUS.md',
+    'scripts/audit_sse_market_breadth.py',
     'scripts/verify_project.py',
 }
 

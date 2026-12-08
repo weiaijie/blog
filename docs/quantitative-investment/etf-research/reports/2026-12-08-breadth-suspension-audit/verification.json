@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-08",
+  "researchOnly": true,
+  "originalAttempts": [
+    {
+      "run": "48c53a83f5244ca6b917d9674bc8a2e3",
+      "original": {
+        "day": "2026-12-08",
+        "startedAt": "2026-12-08T10:35:00.743217+00:00",
+        "checkedAt": "2026-12-08T10:35:12.377294+00:00",
+        "researchOnly": true,
+        "status": "blocked",
+        "breadth": null,
+        "failure": "ValueError: Trade status or suspension evidence conflicts: 603778"
+      },
+      "rechecked": {
+        "day": "2026-12-08",
+        "startedAt": "2026-12-08T10:35:00.743217+00:00",
+        "checkedAt": "2026-12-08T10:35:12.377294+00:00",
+        "researchOnly": true,
+        "status": "rechecked_pilot",
+        "breadth": {
+          "exchangeSnapshotAt": "2026-12-08T16:29:07+08:00",
+          "exchangeSecurityCounts": {
+            "股票": 2360,
+            "主板": 1741,
+            "科创板": 619
+          },
+          "excludedBShare": 41,
+          "boards": {
+            "ashare": {
+              "quoted": 1700,
+              "listedStocks": 1700,
+              "movement": {
+                "up": 1542,
+                "down": 138,
+                "flat": 18
+              },
+              "excluded": {
+                "depositaryReceipts": [],
+                "suspended": [
+                  "603213",
+                  "603778"
+                ],
+                "firstListingDay": [],
+                "withoutPositiveReference": []
+              },
+              "recoveredFromTerminatedList": {}
+            },
+            "kshare": {
+              "quoted": 619,
+              "listedStocks": 618,
+              "movement": {
+                "up": 585,
+                "down": 30,
+                "flat": 2
+              },
+              "excluded": {
+                "depositaryReceipts": [
+                  "689009"
+                ],
+                "suspended": [
+                  "688496"
+                ],
+                "firstListingDay": [],
+                "withoutPositiveReference": []
+              },
+              "recoveredFromTerminatedList": {}
+            }
+          },
+          "movement": {
+            "up": 2127,
+            "down": 168,
+            "flat": 20
+          },
+          "eligibleStocks": 2315,
+          "advancingShare": "0.9187904967602591792656587473"
+        },
+        "originalFailure": "ValueError: Trade status or suspension evidence conflicts: 603778",
+        "recheckedAt": "2026-12-08T15:33:05.790172+00:00"
+      },
+      "delivery": {
+        "snapshot": "e619e856e113aa1af853102cb60bed4b33977bbe07e0bf774bbb85dbd7d751dd",
+        "checkedAt": "2026-12-08T10:35:13.340181+00:00",
+        "trigger": {
+          "unit": "etf-research-breadth-pilot.timer",
+          "invocationId": "48c53a83f5244ca6b917d9674bc8a2e3",
+          "timerRealtimeUsec": 1796379000573427,
+          "manager_clock": {
+            "timer": "etf-research-breadth-pilot.timer",
+            "service": "etf-research-breadth-pilot.service",
+            "invocation_id": "48c53a83f5244ca6b917d9674bc8a2e3",
+            "last_trigger_usec": 1796726100573274,
+            "start_limit_interval_usec": 60000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-08T10:35:00.686481+00:00",
+          "activatedAt": "2026-12-08T10:35:00.573274+00:00"
+        },
+        "evidenceManifestSha256": "56b774d9a32ea277cd69b8512c1c982d083d90d387bf020ef3e25a06974a8b74",
+        "mirrorStatus": "verified",
+        "mirrorReceiptSha256": "822b7a732499ba12d335e8237022db6f4a8d4c870a4a9380d416610b35e517e5"
+      },
+      "restoredFiles": 68,
+      "collectionManifestSha256": "062058af914acd8d07ae4255cb4a65c9f7c3e290ebdaebafedb24bfc6ed097ff",
+      "quote": {
+        "rawSha256": "e9c67549fcd165b063a4317ac226ff2c36cc854e4dca4d84c8ccda21844a6e1a",
+        "receipt": {
+          "name": "quotes_ashare_06",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+          "requested_at_utc": "2026-12-08T10:35:01.652471+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.028942,
+            "time_appconnect": 0.089183,
+            "time_starttransfer": 0.14817,
+            "time_total": 0.148503
+          },
+          "bytes": 34686,
+          "sha256": "e9c67549fcd165b063a4317ac226ff2c36cc854e4dca4d84c8ccda21844a6e1a",
+          "elapsed_seconds": 0.165,
+          "retry_delay_seconds": null,
+          "selected_attempt": "quotes_ashare_06_attempt_01",
+          "attempts": [
+            {
+              "name": "quotes_ashare_06_attempt_01",
+              "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+              "requested_at_utc": "2026-12-08T10:35:01.652471+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "58.63.252.133",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.028942,
+                "time_appconnect": 0.089183,
+                "time_starttransfer": 0.14817,
+                "time_total": 0.148503
+              },
+              "bytes": 34686,
+              "sha256": "e9c67549fcd165b063a4317ac226ff2c36cc854e4dca4d84c8ccda21844a6e1a",
+              "elapsed_seconds": 0.165,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1,
+          "receivedAt": "2026-12-08T10:35:01.818219+00:00"
+        },
+        "row": [
+          "603778",
+          "国晟科技",
+          0.0,
+          0.0,
+          0.0,
+          5.03,
+          5.03,
+          0.0,
+          0,
+          0,
+          "E010    ",
+          0.0,
+          0.0,
+          "ASH",
+          "   D  F  N          "
+        ]
+      },
+      "suspension": {
+        "rawSha256": "34a89ddee63bbdf58431ae3e6523073bb7448d43a3ea3e7cc600be4b5f8a199d",
+        "receipt": {
+          "name": "suspensions",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "requested_at_utc": "2026-12-08T10:35:12.141220+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.012795,
+            "time_appconnect": 0.037952,
+            "time_starttransfer": 0.101056,
+            "time_total": 0.101173
+          },
+          "bytes": 4159,
+          "sha256": "34a89ddee63bbdf58431ae3e6523073bb7448d43a3ea3e7cc600be4b5f8a199d",
+          "elapsed_seconds": 0.113,
+          "retry_delay_seconds": null,
+          "selected_attempt": "suspensions_attempt_01",
+          "attempts": [
+            {
+              "name": "suspensions_attempt_01",
+              "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+              "requested_at_utc": "2026-12-08T10:35:12.141220+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "202.122.113.77",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.012795,
+                "time_appconnect": 0.037952,
+                "time_starttransfer": 0.101056,
+                "time_total": 0.101173
+              },
+              "bytes": 4159,
+              "sha256": "34a89ddee63bbdf58431ae3e6523073bb7448d43a3ea3e7cc600be4b5f8a199d",
+              "elapsed_seconds": 0.113,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1,
+          "receivedAt": "2026-12-08T10:35:12.254626+00:00"
+        },
+        "row": {
+          "startStopDate": "20261208",
+          "stopReason": "重要公告",
+          "productCode": "603778",
+          "endStopReason": "重要公告",
+          "controlType": "TR",
+          "endStopDate": "20261208",
+          "stopTime": "WH",
+          "type": "LSTP",
+          "productName": "国晟科技"
+        }
+      }
+    },
+    {
+      "run": "bd49224059ce473cbc38195397892af8",
+      "original": {
+        "day": "2026-12-08",
+        "startedAt": "2026-12-08T10:10:00.701778+00:00",
+        "checkedAt": "2026-12-08T10:10:06.805154+00:00",
+        "researchOnly": true,
+        "status": "blocked",
+        "breadth": null,
+        "failure": "ValueError: Trade status or suspension evidence conflicts: 603778"
+      },
+      "rechecked": {
+        "day": "2026-12-08",
+        "startedAt": "2026-12-08T10:10:00.701778+00:00",
+        "checkedAt": "2026-12-08T10:10:06.805154+00:00",
+        "researchOnly": true,
+        "status": "rechecked_pilot",
+        "breadth": {
+          "exchangeSnapshotAt": "2026-12-08T16:29:07+08:00",
+          "exchangeSecurityCounts": {
+            "股票": 2360,
+            "主板": 1741,
+            "科创板": 619
+          },
+          "excludedBShare": 41,
+          "boards": {
+            "ashare": {
+              "quoted": 1700,
+              "listedStocks": 1700,
+              "movement": {
+                "up": 1542,
+                "down": 138,
+                "flat": 18
+              },
+              "excluded": {
+                "depositaryReceipts": [],
+                "suspended": [
+                  "603213",
+                  "603778"
+                ],
+                "firstListingDay": [],
+                "withoutPositiveReference": []
+              },
+              "recoveredFromTerminatedList": {}
+            },
+            "kshare": {
+              "quoted": 619,
+              "listedStocks": 618,
+              "movement": {
+                "up": 585,
+                "down": 30,
+                "flat": 2
+              },
+              "excluded": {
+                "depositaryReceipts": [
+                  "689009"
+                ],
+                "suspended": [
+                  "688496"
+                ],
+                "firstListingDay": [],
+                "withoutPositiveReference": []
+              },
+              "recoveredFromTerminatedList": {}
+            }
+          },
+          "movement": {
+            "up": 2127,
+            "down": 168,
+            "flat": 20
+          },
+          "eligibleStocks": 2315,
+          "advancingShare": "0.9187904967602591792656587473"
+        },
+        "originalFailure": "ValueError: Trade status or suspension evidence conflicts: 603778",
+        "recheckedAt": "2026-12-08T15:33:06.435596+00:00"
+      },
+      "delivery": {
+        "snapshot": "86bb9cc039a2674fd74e38666550db94ba88ef6aec3fceaebd183209176f2364",
+        "checkedAt": "2026-12-08T10:10:08.236153+00:00",
+        "trigger": {
+          "unit": "etf-research-breadth-pilot.timer",
+          "invocationId": "bd49224059ce473cbc38195397892af8",
+          "timerRealtimeUsec": 1796379000573427,
+          "manager_clock": {
+            "timer": "etf-research-breadth-pilot.timer",
+            "service": "etf-research-breadth-pilot.service",
+            "invocation_id": "bd49224059ce473cbc38195397892af8",
+            "last_trigger_usec": 1796724600573239,
+            "start_limit_interval_usec": 60000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-08T10:10:00.690795+00:00",
+          "activatedAt": "2026-12-08T10:10:00.573239+00:00"
+        },
+        "evidenceManifestSha256": "ff1fbee9fca2792a5ea8c4a34eca9ba04440bd7e5d5bdc6eee64f7a6cbde3109",
+        "mirrorStatus": "verified",
+        "mirrorReceiptSha256": "ae5778212030326756de627881ec8aaeac39e4d72c413edde8cb1453e0e5c05a"
+      },
+      "restoredFiles": 68,
+      "collectionManifestSha256": "40f59de3cbe5174bbcb7fa2c26d56736276ff59523bb00c66eaafebfb79694d2",
+      "quote": {
+        "rawSha256": "e9c67549fcd165b063a4317ac226ff2c36cc854e4dca4d84c8ccda21844a6e1a",
+        "receipt": {
+          "name": "quotes_ashare_06",
+          "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+          "requested_at_utc": "2026-12-08T10:10:01.550072+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "58.63.252.133",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.028238,
+            "time_appconnect": 0.091152,
+            "time_starttransfer": 0.151446,
+            "time_total": 0.152522
+          },
+          "bytes": 34686,
+          "sha256": "e9c67549fcd165b063a4317ac226ff2c36cc854e4dca4d84c8ccda21844a6e1a",
+          "elapsed_seconds": 0.166,
+          "retry_delay_seconds": null,
+          "selected_attempt": "quotes_ashare_06_attempt_01",
+          "attempts": [
+            {
+              "name": "quotes_ashare_06_attempt_01",
+              "url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+              "requested_at_utc": "2026-12-08T10:10:01.550072+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://yunhq.sse.com.cn:32042/v1/sh1/list/exchange/ashare?select=code%2Cname%2Copen%2Chigh%2Clow%2Clast%2Cprev_close%2Cchg_rate%2Cvolume%2Camount%2Ctradephase%2Cchange%2Camp_rate%2Ccpxxsubtype%2Ccpxxprodusta&order=code%2Case&begin=1250&end=1500",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "58.63.252.133",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.028238,
+                "time_appconnect": 0.091152,
+                "time_starttransfer": 0.151446,
+                "time_total": 0.152522
+              },
+              "bytes": 34686,
+              "sha256": "e9c67549fcd165b063a4317ac226ff2c36cc854e4dca4d84c8ccda21844a6e1a",
+              "elapsed_seconds": 0.166,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1,
+          "receivedAt": "2026-12-08T10:10:01.716062+00:00"
+        },
+        "row": [
+          "603778",
+          "国晟科技",
+          0.0,
+          0.0,
+          0.0,
+          5.03,
+          5.03,
+          0.0,
+          0,
+          0,
+          "E010    ",
+          0.0,
+          0.0,
+          "ASH",
+          "   D  F  N          "
+        ]
+      },
+      "suspension": {
+        "rawSha256": "34a89ddee63bbdf58431ae3e6523073bb7448d43a3ea3e7cc600be4b5f8a199d",
+        "receipt": {
+          "name": "suspensions",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "requested_at_utc": "2026-12-08T10:10:06.593045+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "final_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+          "content_type": "application/json;charset=UTF-8",
+          "address_family": "ipv4",
+          "certificate_verification_enabled": true,
+          "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+          "metrics": {
+            "remote_ip": "202.122.113.77",
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "time_connect": 0.006236,
+            "time_appconnect": 0.023155,
+            "time_starttransfer": 0.077077,
+            "time_total": 0.077187
+          },
+          "bytes": 4159,
+          "sha256": "34a89ddee63bbdf58431ae3e6523073bb7448d43a3ea3e7cc600be4b5f8a199d",
+          "elapsed_seconds": 0.088,
+          "retry_delay_seconds": null,
+          "selected_attempt": "suspensions_attempt_01",
+          "attempts": [
+            {
+              "name": "suspensions_attempt_01",
+              "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+              "requested_at_utc": "2026-12-08T10:10:06.593045+00:00",
+              "status": 200,
+              "curl_exit": 0,
+              "final_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&sqlId=GW_PL_JYTS_TFPXX&productCode=&keyWords=&startStopDate=20261208&endStopDate=20261208&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageNo=1&pageHelp.pageSize=25",
+              "content_type": "application/json;charset=UTF-8",
+              "address_family": "ipv4",
+              "certificate_verification_enabled": true,
+              "client_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+              "metrics": {
+                "remote_ip": "202.122.113.77",
+                "http_version": "1.1",
+                "ssl_verify_result": 0,
+                "time_connect": 0.006236,
+                "time_appconnect": 0.023155,
+                "time_starttransfer": 0.077077,
+                "time_total": 0.077187
+              },
+              "bytes": 4159,
+              "sha256": "34a89ddee63bbdf58431ae3e6523073bb7448d43a3ea3e7cc600be4b5f8a199d",
+              "elapsed_seconds": 0.088,
+              "retry_delay_seconds": null
+            }
+          ],
+          "actual_requests": 1,
+          "receivedAt": "2026-12-08T10:10:06.681612+00:00"
+        },
+        "row": {
+          "startStopDate": "20261208",
+          "stopReason": "重要公告",
+          "productCode": "603778",
+          "endStopReason": "重要公告",
+          "controlType": "TR",
+          "endStopDate": "20261208",
+          "stopTime": "WH",
+          "type": "LSTP",
+          "productName": "国晟科技"
+        }
+      }
+    }
+  ],
+  "baselineChecks": [
+    {
+      "day": "2026-12-04",
+      "run": "1b34a797aa9548ff9883142dec38cbe8",
+      "breadth": {
+        "exchangeSnapshotAt": "2026-12-04T16:29:01+08:00",
+        "exchangeSecurityCounts": {
+          "股票": 2360,
+          "主板": 1741,
+          "科创板": 619
+        },
+        "excludedBShare": 41,
+        "boards": {
+          "ashare": {
+            "quoted": 1700,
+            "listedStocks": 1700,
+            "movement": {
+              "up": 191,
+              "down": 1502,
+              "flat": 6
+            },
+            "excluded": {
+              "depositaryReceipts": [],
+              "suspended": [
+                "603213"
+              ],
+              "firstListingDay": [],
+              "withoutPositiveReference": []
+            },
+            "recoveredFromTerminatedList": {}
+          },
+          "kshare": {
+            "quoted": 619,
+            "listedStocks": 618,
+            "movement": {
+              "up": 41,
+              "down": 574,
+              "flat": 1
+            },
+            "excluded": {
+              "depositaryReceipts": [
+                "689009"
+              ],
+              "suspended": [
+                "688059",
+                "688496"
+              ],
+              "firstListingDay": [],
+              "withoutPositiveReference": []
+            },
+            "recoveredFromTerminatedList": {}
+          }
+        },
+        "movement": {
+          "up": 232,
+          "down": 2076,
+          "flat": 7
+        },
+        "eligibleStocks": 2315,
+        "advancingShare": "0.1002159827213822894168466523"
+      },
+      "manifestSha256": "0cdff680fd245712522cb7e03b65b5c1d6a87ea3d6fe54a459cbc7f4ce606c15"
+    },
+    {
+      "day": "2026-12-07",
+      "run": "eebbd0af5747427f99269b55420a8c07",
+      "breadth": {
+        "exchangeSnapshotAt": "2026-12-07T16:29:05+08:00",
+        "exchangeSecurityCounts": {
+          "股票": 2360,
+          "主板": 1741,
+          "科创板": 619
+        },
+        "excludedBShare": 41,
+        "boards": {
+          "ashare": {
+            "quoted": 1700,
+            "listedStocks": 1700,
+            "movement": {
+              "up": 668,
+              "down": 966,
+              "flat": 65
+            },
+            "excluded": {
+              "depositaryReceipts": [],
+              "suspended": [
+                "603213"
+              ],
+              "firstListingDay": [],
+              "withoutPositiveReference": []
+            },
+            "recoveredFromTerminatedList": {}
+          },
+          "kshare": {
+            "quoted": 619,
+            "listedStocks": 618,
+            "movement": {
+              "up": 61,
+              "down": 553,
+              "flat": 3
+            },
+            "excluded": {
+              "depositaryReceipts": [
+                "689009"
+              ],
+              "suspended": [
+                "688496"
+              ],
+              "firstListingDay": [],
+              "withoutPositiveReference": []
+            },
+            "recoveredFromTerminatedList": {}
+          }
+        },
+        "movement": {
+          "up": 729,
+          "down": 1519,
+          "flat": 68
+        },
+        "eligibleStocks": 2316,
+        "advancingShare": "0.3147668393782383419689119171"
+      },
+      "manifestSha256": "1fd4e85b61c77667634865a052be6ebb0531e99017ac0c9e9c8370d35bdda5cf"
+    }
+  ],
+  "implementationSha256": "a426b64c3a7c248ffb75db85eb28c5a63e09ac0f3de4994beab9c8c6c950364d"
+}
