@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+12 月 7–8 日收盘更新已核对实际定时调用、拦截与三源准入。两日都在 17:10 发布 18 户检查点。[重试与来源回执](../reports/2026-12-09-close-source-retries/README.md)
+
 原 18 户最新风险状态已核算，三段单日波动预警均已解除。滚动波动率、夏普与 VaR 仍需样本。[风险记录](../reports/2026-12-09-forward-risk-window/README.md)
 
 12 批公开证据的四种损坏或缺证演练均按预期阻断，完整副本恢复通过。[完整与故障对照](../reports/2026-12-09-public-evidence-fail-closed/README.md)
