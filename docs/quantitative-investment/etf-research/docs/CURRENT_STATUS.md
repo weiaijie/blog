@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+Ubuntu 工作台的活动账户、来源、回执和前端构建清单已用新的只读命令核验，12 月 8 日检查点有效。[运行验收](../reports/2026-12-09-live-runtime-verification/README.md)
+
 工作台首页已显示资料采集、盘前输入、五日结果和样本外评估的动态清单，口径与 Agent 一致。[清单与验收](../reports/2026-12-09-workbench-research-checklist/README.md)
 
 12 月 8 日沪市广度已有可公开复算的证据包。三份归档共恢复 204 个文件，原定时失败和后续人工核验均可重放。[公开证据与复现](../reports/2026-12-09-breadth-public-replay/README.md)

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+新增活动目录核验入口。已只读验证 Ubuntu 工作台读取的 12 月 8 日检查点和现有运行证据，Git 发布检查沿用历史清单。[三种核验场景](reports/2026-12-09-live-runtime-verification/README.md)
+
 前瞻研究清单已接入工作台首页，与 Agent 同查采集、盘前输入、五日窗口和样本外配对，正式桌面和手机已验收。[清单与验收](reports/2026-12-09-workbench-research-checklist/README.md)
 
 12 月 8 日沪市广度的两次定时失败及一次人工通过已打包公开，可恢复 204 个原件并重放旧阻断、停牌规则复算和人工通过。[公开证据与复现](reports/2026-12-09-breadth-public-replay/README.md)

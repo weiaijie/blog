@@ -40,11 +40,44 @@ class RuntimeIntegrityTests(unittest.TestCase):
         create(self.root/observation/'result.json',result);seal(self.root/observation)
         create(self.root/'site/health_status.json',dict(result,state='market_closed'))
         with self.assertRaisesRegex(ValueError,'Health status'):self.verify()
-    def test_recovered_project_checks_archive_and_frozen_engine(self):
-        engine = self.root/'src/etf_research'
+
+    def copy_frozen_engine(self):
+        engine = self.root / 'src/etf_research'
         engine.mkdir(parents=True)
-        for filename in ('forward.py', 'baselines.py', 'accounting.py', 'data.py'):
-            shutil.copyfile(ROOT/'src/etf_research'/filename, engine/filename)
+        for filename in verify_project.ENGINE_FILES:
+            shutil.copyfile(ROOT / 'src/etf_research' / filename, engine / filename)
+        return engine
+
+    def test_live_verification_checks_runtime_instead_of_historical_checkout(self):
+        engine = self.copy_frozen_engine()
+        self.status('live')
+        self.assertRaisesRegex(ValueError, 'build manifest', verify_project.verify_live, self.root)
+        create(self.root / 'site/workbench/.vite/manifest.json', {'entry': {'file': 'entry.js'}})
+        (self.root / 'site/workbench/index.html').write_bytes(b'html')
+        (self.root / 'site/workbench/entry.js').write_bytes(b'js')
+        (self.root / 'immutable.json').write_bytes(b'new bytes in live directory')
+        with self.assertRaisesRegex(ValueError, 'Hash mismatch'):
+            self.verify()
+        summary = verify_project.verify_live(self.root)
+        self.assertEqual(summary['scope'], 'live_runtime')
+        self.assertEqual(summary['sourceManifests'], 1)
+        self.assertEqual(summary['registeredWorkbenchFiles'], 2)
+        self.assertEqual(summary['operationPhase'], 'success')
+        (engine / 'forward.py').write_bytes(b'changed engine')
+        with self.assertRaisesRegex(ValueError, 'frozen account engine'):
+            verify_project.verify_live(self.root)
+
+    def test_active_checkpoint_must_be_bound_to_the_sealed_bundle(self):
+        path = self.root / 'config/active_run.json'
+        pointer = read(path)
+        shutil.copyfile(self.root / pointer['checkpoint'], self.root / 'equivalent-checkpoint.json')
+        pointer['checkpoint'] = 'equivalent-checkpoint.json'
+        path.write_text(json.dumps(pointer), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'outside the sealed bundle'):
+            self.verify()
+
+    def test_recovered_project_checks_archive_and_frozen_engine(self):
+        engine = self.copy_frozen_engine()
         self.status('restored')
         reported = self.root/verify_project.IMMUTABLE_MANIFEST
         reported.write_text(json.dumps({'immutable.json': '0'*64}), encoding='utf-8')

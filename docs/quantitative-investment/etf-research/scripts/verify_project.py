@@ -12,6 +12,9 @@ from audit_observation_repository import CATALOG, audit
 from etf_research.evidence_archive import compare, public_catalog_history_path, read_archive_manifest
 from etf_research.forward import PROTOCOL, digest, engine_digest
 from etf_research.publication import inside, read, sha, verify_bundle
+from etf_research.workbench_assets import workbench_assets
+
+ENGINE_FILES = ('forward.py', 'baselines.py', 'accounting.py', 'data.py')
 
 
 # These files advance with the repository. The historical release still pins
@@ -21,6 +24,7 @@ VERSIONED_RELEASE_FILES = {
     'PROJECT_PLAN.md',
     'README.md',
     'docs/CURRENT_STATUS.md',
+    'docs/OPERATIONS_CLOSURE.md',
     'frontend/src/views/ObservationCoverage.vue',
     'frontend/src/views/Overview.vue',
     'scripts/audit_sse_market_breadth.py',
@@ -29,6 +33,7 @@ VERSIONED_RELEASE_FILES = {
     'scripts/verify_project.py',
     'site/workbench/.vite/manifest.json',
     'site/workbench/index.html',
+    'tests/test_runtime_integrity.py',
 }
 
 
@@ -58,14 +63,17 @@ def verify_sources(root):
 
 def verify_runtime_records(root):
     active = read(root/'config/active_run.json')
-    state = read(inside(root, active['checkpoint']))
+    bundle = inside(root, active['bundle'])
+    checkpoint = inside(root, active['checkpoint'])
+    if checkpoint != bundle/'forward_checkpoint.json':
+        raise ValueError('Active checkpoint is outside the sealed bundle')
+    state = read(checkpoint)
     signed = {key: value for key,value in state.items() if key != 'checkpoint_sha256'}
     if (digest(signed) != state['checkpoint_sha256'] or state['engine_sha256'] != engine_digest()
             or state['protocol_commit'] != PROTOCOL or state['real_money'] is not False):
         raise ValueError('Active checkpoint integrity failed')
     if active['checkpoint_sha256'] != state['checkpoint_sha256'] or active['as_of'] != state['as_of']:
         raise ValueError('Active pointer mismatch')
-    bundle = inside(root, active['bundle'])
     verify_bundle(bundle)
     if sha(bundle/'manifest.json') != active['bundle_manifest_sha256']:
         raise ValueError('Active bundle mismatch')
@@ -94,6 +102,21 @@ def verify_runtime_records(root):
     return dict(accountThrough=active['as_of'], checkpointSha256=active['checkpoint_sha256'], operationPhase=phase)
 
 
+def verify_live(root):
+    root = root.resolve(strict=True)
+    manifests, sources = verify_sources(root)
+    engine = {name: sha(inside(root, f'src/etf_research/{name}')) for name in ENGINE_FILES}
+    if digest(engine) != engine_digest():
+        raise ValueError('Live source differs from the frozen account engine')
+    runtime = verify_runtime_records(root)
+    assets = workbench_assets(root/'site')
+    if not assets:
+        raise ValueError('Live workbench build manifest is unavailable')
+    files = {filename for filename, _ in assets.values()}
+    return dict(scope='live_runtime', sourceManifests=manifests, sourceFiles=sources,
+                registeredWorkbenchFiles=len(files), **runtime)
+
+
 def verify_recovered(root, store, snapshot):
     if not root.is_dir() or root.is_symlink():
         raise ValueError('Expected a real restored project directory')
@@ -115,7 +138,7 @@ def verify_recovered(root, store, snapshot):
 
     # The checkpoint and the recovered implementation must both bind the frozen engine.
     engine = {name: expected[f'src/etf_research/{name}']['sha256']
-              for name in ('forward.py', 'baselines.py', 'accounting.py', 'data.py')}
+              for name in ENGINE_FILES}
     if digest(engine) != engine_digest():
         raise ValueError('Restored source differs from the frozen account engine')
     manifests, sources = verify_sources(root)
@@ -137,7 +160,9 @@ def main():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--recovered-root', type=Path)
+    roots = parser.add_mutually_exclusive_group()
+    roots.add_argument('--recovered-root', type=Path)
+    roots.add_argument('--live-root', type=Path, help='Read-only check of the active account and workbench directory')
     parser.add_argument('--archive-store', type=Path)
     parser.add_argument('--snapshot')
     args = parser.parse_args()
@@ -146,5 +171,7 @@ if __name__ == '__main__':
         print(json.dumps(verify_recovered(*recovered), sort_keys=True))
     elif any(value is not None for value in recovered):
         parser.error('--recovered-root, --archive-store and --snapshot must be used together')
+    elif args.live_root is not None:
+        print(json.dumps(verify_live(args.live_root), sort_keys=True))
     else:
         main()

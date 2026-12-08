@@ -67,6 +67,8 @@ python scripts/verify_project.py --recovered-root "$ETF_RESTORE_DEST" \
   --archive-store "$ETF_RECOVERY_ARCHIVE" --snapshot "$ETF_SNAPSHOT_ID"
 ```
 
+巡检 Ubuntu 上正被工作台读取的目录时，在可信 Git 检出中运行 `python scripts/verify_project.py --live-root "$ETF_ACTIVE_ROOT"`。活动目录从工作台服务的 `WorkingDirectory` 核实。命令只读核对现有来源清单、冻结会计源码、活动账户和运行回执，并检查工作台构建清单引用的文件是否齐全。发布核验和恢复核验继续使用各自命令。
+
 capture顺序取得归档、调度、管线、审阅、健康锁；锁占用则本轮失败保留，由服务有限重试。逐文件读取并二次核验文件集合和内容；对象先写临时文件并fsync，再用独占硬链接发布完整对象；清单fsync后才回报成功，完成回执在同一组锁内写入。中断可能留下未引用对象，后续验证重用，不删除、不冒称完整快照。
 
 `mirror-preflight` 核对已存在的镜像对象、源与目标是否在不同文件系统、预计增量字节和 inode。对已经封存的镜像，核验全部对象后显示零新增。预检只读。实际镜像取得归档锁后重新读取容量，保留 100 MiB 余量，并在字节或 inode 不足时停止复制。旧清单和原始对象可继续查验。
