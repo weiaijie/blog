@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "session": "2026-12-08",
+  "mode": "isolated_manual_probe",
+  "forwardEligible": false,
+  "formalEvening": {
+    "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+    "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+    "bundleRefs": {
+      "policyEtf": {
+        "path": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a/inputs/20261208T114000Z-4dea718f-policy-etf-day",
+        "manifestSha256": "79989b8244406e19668c338b8a91d4c03e3e41fa1a512f734fcc585e75955f4b"
+      },
+      "sse": {
+        "path": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a/inputs/20261208T114002Z-4aefaea1-sse-research-day",
+        "manifestSha256": "fda330ef38402bbe3898152ddd8a80dd048f6f9aae2eeaee171504faf8fbc07a"
+      }
+    },
+    "fund": [
+      {
+        "symbol": "510300",
+        "date": "2026-12-08",
+        "previousDate": "2026-12-07",
+        "previousShares": "59671387700.00",
+        "totalShares": null,
+        "previousUnitNav": "4.0695",
+        "unitNav": "4.0896",
+        "estimatedNetSubscriptionCny": null,
+        "relativeIntensity": null,
+        "status": "unknown",
+        "featureReadyAt": null,
+        "issues": {
+          "shares_20261208": "Cleared units absent or incomplete"
+        }
+      },
+      {
+        "symbol": "511010",
+        "date": "2026-12-08",
+        "previousDate": "2026-12-07",
+        "previousShares": "73836300.00",
+        "totalShares": null,
+        "previousUnitNav": "141.657",
+        "unitNav": null,
+        "estimatedNetSubscriptionCny": null,
+        "relativeIntensity": null,
+        "status": "unknown",
+        "featureReadyAt": null,
+        "issues": {
+          "shares_20261208": "Cleared units absent or incomplete",
+          "nav_2026-12-08": "Same-valuation-date manager NAV is absent or unverified"
+        }
+      }
+    ],
+    "market": {
+      "schemaVersion": 1,
+      "date": "2026-12-08",
+      "previousDate": "2026-12-07",
+      "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+      "status": "partial_capture",
+      "historicalPointInTime": false,
+      "researchOnly": true,
+      "receivedAt": "2026-12-08T11:40:02.977314+00:00",
+      "featureReadyAt": "2026-12-08T11:40:02.980088+00:00",
+      "checkedAt": "2026-12-08T11:40:02.980088+00:00",
+      "publishedAt": null,
+      "turnoverCny": "743720000000.00",
+      "margin": null,
+      "relativeTurnover20": null,
+      "breadth": null,
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    },
+    "marginEvidence": {
+      "summaryDates": [
+        "20261207"
+      ],
+      "summaryRows": 1,
+      "detailsRows": 0
+    }
+  },
+  "manual": {
+    "fundSnapshot": "20261208T160028Z-14115b17-policy-etf-day",
+    "marketSnapshot": "20261208T160027Z-0d3590eb-sse-research-day",
+    "fundCheckedAt": "2026-12-08T16:00:29.442220+00:00",
+    "marketCheckedAt": "2026-12-08T16:00:27.428156+00:00",
+    "fund": [
+      {
+        "symbol": "510300",
+        "date": "2026-12-08",
+        "previousDate": "2026-12-07",
+        "previousShares": "59671387700.00",
+        "totalShares": "59453587700.00",
+        "previousUnitNav": "4.0695",
+        "unitNav": "4.0896",
+        "estimatedNetSubscriptionCny": "-890714880.000000",
+        "relativeIntensity": "-0.003668018496209790984231851515",
+        "status": "verified_estimate",
+        "featureReadyAt": "2026-12-08T16:00:29.442220+00:00",
+        "issues": {}
+      },
+      {
+        "symbol": "511010",
+        "date": "2026-12-08",
+        "previousDate": "2026-12-07",
+        "previousShares": "73836300.00",
+        "totalShares": "74406300.00",
+        "previousUnitNav": "141.657",
+        "unitNav": "141.691",
+        "estimatedNetSubscriptionCny": "80763870.00000",
+        "relativeIntensity": "0.007721632981815519292450265734",
+        "status": "verified_estimate",
+        "featureReadyAt": "2026-12-08T16:00:29.442220+00:00",
+        "issues": {}
+      }
+    ],
+    "market": {
+      "schemaVersion": 1,
+      "date": "2026-12-08",
+      "previousDate": "2026-12-07",
+      "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+      "status": "partial_capture",
+      "historicalPointInTime": false,
+      "researchOnly": true,
+      "receivedAt": "2026-12-08T16:00:27.423932+00:00",
+      "featureReadyAt": "2026-12-08T16:00:27.428156+00:00",
+      "checkedAt": "2026-12-08T16:00:27.428156+00:00",
+      "publishedAt": null,
+      "turnoverCny": "743720000000.00",
+      "margin": null,
+      "relativeTurnover20": null,
+      "breadth": null,
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    },
+    "marginEvidence": {
+      "summaryDates": [
+        "20261207"
+      ],
+      "summaryRows": 1,
+      "detailsRows": 0
+    },
+    "fundSources": [
+      {
+        "name": "shares_20261207",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-07&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+        "receivedAt": "2026-12-08T16:00:28.300098+00:00",
+        "sha256": "db8678ff19ff23b3c43b07353b62784d4a7e2558c00061684b8c2079892b5b6f"
+      },
+      {
+        "name": "shares_20261208",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-08&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+        "receivedAt": "2026-12-08T16:00:28.391815+00:00",
+        "sha256": "7d1591f420eccb88d173dcd199f81fde6dfa5a6f02ba3f0063046bc5f32ea461"
+      },
+      {
+        "name": "nav_510300",
+        "status": 200,
+        "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-07&to=2026-12-08&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+        "receivedAt": "2026-12-08T16:00:28.447416+00:00",
+        "sha256": "919dfe9d71589dc30d2af2ed39df8ad321d592638b2215aaea8f84fbccec3b69"
+      },
+      {
+        "name": "nav_511010_20261208",
+        "status": 200,
+        "url": "https://m.gtfund.com/cochin/etf/download/511010/20261208",
+        "receivedAt": "2026-12-08T16:00:28.395915+00:00",
+        "sha256": "e3a09fddbc07c1c54fcc07914494ecceda0cf0faba1b79a791705dabf726bb2c"
+      },
+      {
+        "name": "nav_511010_20261209",
+        "status": 200,
+        "url": "https://m.gtfund.com/cochin/etf/download/511010/20261209",
+        "receivedAt": "2026-12-08T16:00:28.472754+00:00",
+        "sha256": "0972bf9bc306559fd96fca3817a3c865749db17ef96924ce471fad3aabf3ca55"
+      },
+      {
+        "name": "catalog_510300",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-08&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+        "receivedAt": "2026-12-08T16:00:28.523073+00:00",
+        "sha256": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767"
+      },
+      {
+        "name": "catalog_511010",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-08&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+        "receivedAt": "2026-12-08T16:00:28.588635+00:00",
+        "sha256": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef"
+      }
+    ],
+    "marketSources": [
+      {
+        "name": "margin",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261207&endDate=20261208&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+        "receivedAt": "2026-12-08T16:00:27.215934+00:00",
+        "sha256": "7b514845472f9c4df1ac5bca2ad74e0adcaf26d084b3f7e603503460eb32f3e4"
+      },
+      {
+        "name": "market_20261208",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-08&isPagination=false",
+        "receivedAt": "2026-12-08T16:00:27.272745+00:00",
+        "sha256": "6fd844cb87be156c3d1bc8614c36b61a3069c111c1ebf4b3ddc7cfb82755a74e"
+      },
+      {
+        "name": "detail_20261208_1",
+        "status": 200,
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261208&endDate=20261208&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+        "receivedAt": "2026-12-08T16:00:27.423932+00:00",
+        "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036"
+      }
+    ],
+    "fundManifestSha256": "d6e11a1d145194e643b74d7db970ce886eb6c8bd1a9d634b84d6cbab97393abd",
+    "marketManifestSha256": "57c22305eb0c4600cf412abba7fb72b49c90e8df88791ecb618753d7fc8db18f"
+  }
+}
