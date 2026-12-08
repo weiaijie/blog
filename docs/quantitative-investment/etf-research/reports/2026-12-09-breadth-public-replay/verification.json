@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "packageSha256": "961d01dadc6ca60b79707769dbab750f1f845f14b5f092890ca4ded0d74c8e9a",
+  "attempts": [
+    {
+      "run": "bd49224059ce473cbc38195397892af8",
+      "snapshot": "86bb9cc039a2674fd74e38666550db94ba88ef6aec3fceaebd183209176f2364",
+      "mode": "scheduled",
+      "restoredFiles": 68,
+      "deliverySha256": "f55d2ba2107d6b47c674bbba08734c72414df8bab3af5b9f1d60b2455dcad2a4",
+      "readyAt": "2026-12-08T10:10:08.236153+00:00",
+      "timerActivatedAt": "2026-12-08T10:10:00.573239+00:00",
+      "originalStatus": "blocked",
+      "originalFailure": "ValueError: Trade status or suspension evidence conflicts: 603778",
+      "replayStatus": "rechecked_pilot",
+      "sample": {
+        "day": "2026-12-08",
+        "quoteAt": "2026-12-08T16:29:07+08:00",
+        "eligibleStocks": 2315,
+        "movement": {
+          "up": 2127,
+          "down": 168,
+          "flat": 20
+        },
+        "advancingShare": "0.9187904967602591792656587473"
+      }
+    },
+    {
+      "run": "48c53a83f5244ca6b917d9674bc8a2e3",
+      "snapshot": "e619e856e113aa1af853102cb60bed4b33977bbe07e0bf774bbb85dbd7d751dd",
+      "mode": "scheduled",
+      "restoredFiles": 68,
+      "deliverySha256": "2f5085c9eb70f4d15d058616da91eb2961745dec9f17995dc317282ad54bc91f",
+      "readyAt": "2026-12-08T10:35:13.340181+00:00",
+      "timerActivatedAt": "2026-12-08T10:35:00.573274+00:00",
+      "originalStatus": "blocked",
+      "originalFailure": "ValueError: Trade status or suspension evidence conflicts: 603778",
+      "replayStatus": "rechecked_pilot",
+      "sample": {
+        "day": "2026-12-08",
+        "quoteAt": "2026-12-08T16:29:07+08:00",
+        "eligibleStocks": 2315,
+        "movement": {
+          "up": 2127,
+          "down": 168,
+          "flat": 20
+        },
+        "advancingShare": "0.9187904967602591792656587473"
+      }
+    },
+    {
+      "run": "6f60815532cf4ef890a82837b0c0130c",
+      "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+      "mode": "manual",
+      "restoredFiles": 68,
+      "deliverySha256": "be5a386cd04aa0b8df95b1f6e133dbde8f09e351a23d163ab0ec1faf2bc4b06d",
+      "readyAt": "2026-12-08T15:35:42.548794+00:00",
+      "timerActivatedAt": null,
+      "originalStatus": "verified_pilot",
+      "originalFailure": null,
+      "replayStatus": "verified_pilot",
+      "sample": {
+        "day": "2026-12-08",
+        "quoteAt": "2026-12-08T16:29:07+08:00",
+        "eligibleStocks": 2315,
+        "movement": {
+          "up": 2127,
+          "down": 168,
+          "flat": 20
+        },
+        "advancingShare": "0.9187904967602591792656587473"
+      }
+    }
+  ],
+  "researchOnly": true
+}
