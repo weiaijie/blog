@@ -1,0 +1,2566 @@
+{
+  "schemaVersion": 1,
+  "catalogSha256": "f685a6b74136cf485934e9393c0b7695bf437d29fcc19b26a462d4f4508740aa",
+  "recovery": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 12,
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "liveComparison": {
+      "sealedBatchCount": 12,
+      "sealedThrough": "2026-12-08T14:20:00.656876+00:00",
+      "registeredBatchCount": 12,
+      "stagingEntries": 0,
+      "unpublishedBatchIds": []
+    },
+    "restored": {
+      "asOf": "2026-12-08T14:20:00.656876+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 22,
+        "decisions": 7,
+        "evaluation": 12,
+        "labels": 3,
+        "monthly": 1,
+        "observation": 35,
+        "origin": 1,
+        "opening": 14,
+        "policy_review": 2
+      },
+      "archives": 94,
+      "files": 1077,
+      "restoredArchiveFiles": 2536,
+      "activates_services": false
+    }
+  },
+  "protocolSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+  "rows": [
+    {
+      "entryDay": "2026-11-30",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-11-30T08:52:00.819318+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": "five_decision_intervals_without_certified_review",
+      "policyStatus": "coverage_incomplete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-11-23T08:55:00+08:00",
+        "alreadyAvailableEventIds": [],
+        "intervals": [
+          {
+            "startAt": "2026-11-23T08:55:00+08:00",
+            "endAt": "2026-11-24T08:55:00+08:00",
+            "checkedThrough": "2026-11-24T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-24T08:55:00+08:00",
+            "endAt": "2026-11-25T08:55:00+08:00",
+            "checkedThrough": "2026-11-25T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-25T08:55:00+08:00",
+            "endAt": "2026-11-26T08:55:00+08:00",
+            "checkedThrough": "2026-11-26T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-26T08:55:00+08:00",
+            "endAt": "2026-11-27T08:55:00+08:00",
+            "checkedThrough": "2026-11-27T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-27T08:55:00+08:00",
+            "endAt": "2026-11-30T08:55:00+08:00",
+            "checkedThrough": "2026-11-30T08:52:00.819318+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [
+              "state-council-2026-11-27-stabilization"
+            ],
+            "coveredEventCount": null
+          }
+        ]
+      },
+      "eventCount": null,
+      "observedReviewedEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "coveredIntervals": 0,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "no_verified_attempt": 8,
+        "timer_proof_invalid": 1,
+        "complete": 5
+      },
+      "slots": [
+        {
+          "slot": "2026-11-23T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-24T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-24T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-24T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-24T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-25T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-25T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-25T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-25T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-26T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-26T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-26T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-26T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:52:00.819318+08:00",
+          "status": "timer_proof_invalid",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261127T114000Z-18f4f01f",
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "startedAt": "2026-11-27T11:40:00.749987+00:00",
+              "verifiedAt": "2026-11-27T11:40:04.205928+00:00",
+              "verifiedSlot": null,
+              "timerRecordedAt": "2026-11-27T19:24:24.716305+08:00",
+              "clockSource": "environment",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:52:00.819318+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T002500Z-0c6cf3d5",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "startedAt": "2026-11-28T00:25:00.764426+00:00",
+              "verifiedAt": "2026-11-28T00:25:04.935958+00:00",
+              "verifiedSlot": "2026-11-28T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-28T08:25:00.573230+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:52:00.819318+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T114000Z-1d4a771b",
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "startedAt": "2026-11-28T11:40:00.770078+00:00",
+              "verifiedAt": "2026-11-28T11:40:06.686039+00:00",
+              "verifiedSlot": "2026-11-28T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-28T19:40:00.573428+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:52:00.819318+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T002500Z-d3a47cdc",
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "startedAt": "2026-11-29T00:25:00.765722+00:00",
+              "verifiedAt": "2026-11-29T00:25:04.900981+00:00",
+              "verifiedSlot": "2026-11-29T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-29T08:25:00.573217+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:52:00.819318+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T114000Z-d3053850",
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "startedAt": "2026-11-29T11:40:00.778965+00:00",
+              "verifiedAt": "2026-11-29T11:40:04.926279+00:00",
+              "verifiedSlot": "2026-11-29T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-29T19:40:00.573199+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:52:00.819318+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "startedAt": "2026-11-30T00:25:00.759324+00:00",
+              "verifiedAt": "2026-11-30T00:25:05.304559+00:00",
+              "verifiedSlot": "2026-11-30T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-30T08:25:00.573088+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-11-30T00:52:06.878292+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      }
+    },
+    {
+      "entryDay": "2026-12-01",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-12-01T08:52:00.819271+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": "five_decision_intervals_without_certified_review",
+      "policyStatus": "coverage_incomplete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-11-24T08:55:00+08:00",
+        "alreadyAvailableEventIds": [],
+        "intervals": [
+          {
+            "startAt": "2026-11-24T08:55:00+08:00",
+            "endAt": "2026-11-25T08:55:00+08:00",
+            "checkedThrough": "2026-11-25T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-25T08:55:00+08:00",
+            "endAt": "2026-11-26T08:55:00+08:00",
+            "checkedThrough": "2026-11-26T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-26T08:55:00+08:00",
+            "endAt": "2026-11-27T08:55:00+08:00",
+            "checkedThrough": "2026-11-27T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-27T08:55:00+08:00",
+            "endAt": "2026-11-30T08:55:00+08:00",
+            "checkedThrough": "2026-11-30T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [
+              "state-council-2026-11-27-stabilization"
+            ],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-30T08:55:00+08:00",
+            "endAt": "2026-12-01T08:55:00+08:00",
+            "checkedThrough": "2026-12-01T08:52:00.819271+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          }
+        ]
+      },
+      "eventCount": null,
+      "observedReviewedEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "coveredIntervals": 1,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "no_verified_attempt": 6,
+        "timer_proof_invalid": 1,
+        "complete": 7
+      },
+      "slots": [
+        {
+          "slot": "2026-11-24T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-25T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-25T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-25T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-25T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-26T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-26T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-26T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-26T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "timer_proof_invalid",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261127T114000Z-18f4f01f",
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "startedAt": "2026-11-27T11:40:00.749987+00:00",
+              "verifiedAt": "2026-11-27T11:40:04.205928+00:00",
+              "verifiedSlot": null,
+              "timerRecordedAt": "2026-11-27T19:24:24.716305+08:00",
+              "clockSource": "environment",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T002500Z-0c6cf3d5",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "startedAt": "2026-11-28T00:25:00.764426+00:00",
+              "verifiedAt": "2026-11-28T00:25:04.935958+00:00",
+              "verifiedSlot": "2026-11-28T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-28T08:25:00.573230+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T114000Z-1d4a771b",
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "startedAt": "2026-11-28T11:40:00.770078+00:00",
+              "verifiedAt": "2026-11-28T11:40:06.686039+00:00",
+              "verifiedSlot": "2026-11-28T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-28T19:40:00.573428+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T002500Z-d3a47cdc",
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "startedAt": "2026-11-29T00:25:00.765722+00:00",
+              "verifiedAt": "2026-11-29T00:25:04.900981+00:00",
+              "verifiedSlot": "2026-11-29T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-29T08:25:00.573217+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T114000Z-d3053850",
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "startedAt": "2026-11-29T11:40:00.778965+00:00",
+              "verifiedAt": "2026-11-29T11:40:04.926279+00:00",
+              "verifiedSlot": "2026-11-29T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-29T19:40:00.573199+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "startedAt": "2026-11-30T00:25:00.759324+00:00",
+              "verifiedAt": "2026-11-30T00:25:05.304559+00:00",
+              "verifiedSlot": "2026-11-30T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-30T08:25:00.573088+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:52:00.819271+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261130T114000Z-0f90cff3",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "startedAt": "2026-11-30T11:40:00.226829+00:00",
+              "verifiedAt": "2026-11-30T11:40:03.367502+00:00",
+              "verifiedSlot": "2026-11-30T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-30T19:40:00.019602+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:52:00.819271+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "startedAt": "2026-12-01T00:25:00.762825+00:00",
+              "verifiedAt": "2026-12-01T00:25:05.048853+00:00",
+              "verifiedSlot": "2026-12-01T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-01T08:25:00.573293+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-12-01T00:52:08.656688+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      }
+    },
+    {
+      "entryDay": "2026-12-02",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-12-02T08:52:00.832416+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": "five_decision_intervals_without_certified_review",
+      "policyStatus": "coverage_incomplete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-11-25T08:55:00+08:00",
+        "alreadyAvailableEventIds": [],
+        "intervals": [
+          {
+            "startAt": "2026-11-25T08:55:00+08:00",
+            "endAt": "2026-11-26T08:55:00+08:00",
+            "checkedThrough": "2026-11-26T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-26T08:55:00+08:00",
+            "endAt": "2026-11-27T08:55:00+08:00",
+            "checkedThrough": "2026-11-27T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-27T08:55:00+08:00",
+            "endAt": "2026-11-30T08:55:00+08:00",
+            "checkedThrough": "2026-11-30T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [
+              "state-council-2026-11-27-stabilization"
+            ],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-30T08:55:00+08:00",
+            "endAt": "2026-12-01T08:55:00+08:00",
+            "checkedThrough": "2026-12-01T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-01T08:55:00+08:00",
+            "endAt": "2026-12-02T08:55:00+08:00",
+            "checkedThrough": "2026-12-02T08:52:00.832416+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          }
+        ]
+      },
+      "eventCount": null,
+      "observedReviewedEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "coveredIntervals": 2,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "no_verified_attempt": 4,
+        "timer_proof_invalid": 1,
+        "complete": 9
+      },
+      "slots": [
+        {
+          "slot": "2026-11-25T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-26T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-26T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-26T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-26T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "timer_proof_invalid",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261127T114000Z-18f4f01f",
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "startedAt": "2026-11-27T11:40:00.749987+00:00",
+              "verifiedAt": "2026-11-27T11:40:04.205928+00:00",
+              "verifiedSlot": null,
+              "timerRecordedAt": "2026-11-27T19:24:24.716305+08:00",
+              "clockSource": "environment",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T002500Z-0c6cf3d5",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "startedAt": "2026-11-28T00:25:00.764426+00:00",
+              "verifiedAt": "2026-11-28T00:25:04.935958+00:00",
+              "verifiedSlot": "2026-11-28T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-28T08:25:00.573230+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T114000Z-1d4a771b",
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "startedAt": "2026-11-28T11:40:00.770078+00:00",
+              "verifiedAt": "2026-11-28T11:40:06.686039+00:00",
+              "verifiedSlot": "2026-11-28T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-28T19:40:00.573428+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T002500Z-d3a47cdc",
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "startedAt": "2026-11-29T00:25:00.765722+00:00",
+              "verifiedAt": "2026-11-29T00:25:04.900981+00:00",
+              "verifiedSlot": "2026-11-29T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-29T08:25:00.573217+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T114000Z-d3053850",
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "startedAt": "2026-11-29T11:40:00.778965+00:00",
+              "verifiedAt": "2026-11-29T11:40:04.926279+00:00",
+              "verifiedSlot": "2026-11-29T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-29T19:40:00.573199+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "startedAt": "2026-11-30T00:25:00.759324+00:00",
+              "verifiedAt": "2026-11-30T00:25:05.304559+00:00",
+              "verifiedSlot": "2026-11-30T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-30T08:25:00.573088+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261130T114000Z-0f90cff3",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "startedAt": "2026-11-30T11:40:00.226829+00:00",
+              "verifiedAt": "2026-11-30T11:40:03.367502+00:00",
+              "verifiedSlot": "2026-11-30T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-30T19:40:00.019602+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "startedAt": "2026-12-01T00:25:00.762825+00:00",
+              "verifiedAt": "2026-12-01T00:25:05.048853+00:00",
+              "verifiedSlot": "2026-12-01T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-01T08:25:00.573293+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:52:00.832416+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261201T114000Z-58bbe080",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "startedAt": "2026-12-01T11:40:00.774678+00:00",
+              "verifiedAt": "2026-12-01T11:40:04.141120+00:00",
+              "verifiedSlot": "2026-12-01T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-01T19:40:00.573246+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:52:00.832416+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "startedAt": "2026-12-02T00:25:00.774135+00:00",
+              "verifiedAt": "2026-12-02T00:25:05.895790+00:00",
+              "verifiedSlot": "2026-12-02T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-02T08:25:00.573226+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-12-02T00:52:10.058714+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      }
+    },
+    {
+      "entryDay": "2026-12-03",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-12-03T08:52:00.828647+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": "five_decision_intervals_without_certified_review",
+      "policyStatus": "coverage_incomplete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-11-26T08:55:00+08:00",
+        "alreadyAvailableEventIds": [],
+        "intervals": [
+          {
+            "startAt": "2026-11-26T08:55:00+08:00",
+            "endAt": "2026-11-27T08:55:00+08:00",
+            "checkedThrough": "2026-11-27T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-27T08:55:00+08:00",
+            "endAt": "2026-11-30T08:55:00+08:00",
+            "checkedThrough": "2026-11-30T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [
+              "state-council-2026-11-27-stabilization"
+            ],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-30T08:55:00+08:00",
+            "endAt": "2026-12-01T08:55:00+08:00",
+            "checkedThrough": "2026-12-01T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-01T08:55:00+08:00",
+            "endAt": "2026-12-02T08:55:00+08:00",
+            "checkedThrough": "2026-12-02T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-02T08:55:00+08:00",
+            "endAt": "2026-12-03T08:55:00+08:00",
+            "checkedThrough": "2026-12-03T08:52:00.828647+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          }
+        ]
+      },
+      "eventCount": null,
+      "observedReviewedEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "coveredIntervals": 3,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "no_verified_attempt": 2,
+        "timer_proof_invalid": 1,
+        "complete": 11
+      },
+      "slots": [
+        {
+          "slot": "2026-11-26T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-27T08:55:00+08:00",
+          "status": "no_verified_attempt",
+          "attempts": [],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-27T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "timer_proof_invalid",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261127T114000Z-18f4f01f",
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "startedAt": "2026-11-27T11:40:00.749987+00:00",
+              "verifiedAt": "2026-11-27T11:40:04.205928+00:00",
+              "verifiedSlot": null,
+              "timerRecordedAt": "2026-11-27T19:24:24.716305+08:00",
+              "clockSource": "environment",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T002500Z-0c6cf3d5",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "startedAt": "2026-11-28T00:25:00.764426+00:00",
+              "verifiedAt": "2026-11-28T00:25:04.935958+00:00",
+              "verifiedSlot": "2026-11-28T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-28T08:25:00.573230+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T114000Z-1d4a771b",
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "startedAt": "2026-11-28T11:40:00.770078+00:00",
+              "verifiedAt": "2026-11-28T11:40:06.686039+00:00",
+              "verifiedSlot": "2026-11-28T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-28T19:40:00.573428+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T002500Z-d3a47cdc",
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "startedAt": "2026-11-29T00:25:00.765722+00:00",
+              "verifiedAt": "2026-11-29T00:25:04.900981+00:00",
+              "verifiedSlot": "2026-11-29T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-29T08:25:00.573217+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T114000Z-d3053850",
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "startedAt": "2026-11-29T11:40:00.778965+00:00",
+              "verifiedAt": "2026-11-29T11:40:04.926279+00:00",
+              "verifiedSlot": "2026-11-29T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-29T19:40:00.573199+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "startedAt": "2026-11-30T00:25:00.759324+00:00",
+              "verifiedAt": "2026-11-30T00:25:05.304559+00:00",
+              "verifiedSlot": "2026-11-30T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-30T08:25:00.573088+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261130T114000Z-0f90cff3",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "startedAt": "2026-11-30T11:40:00.226829+00:00",
+              "verifiedAt": "2026-11-30T11:40:03.367502+00:00",
+              "verifiedSlot": "2026-11-30T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-30T19:40:00.019602+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "startedAt": "2026-12-01T00:25:00.762825+00:00",
+              "verifiedAt": "2026-12-01T00:25:05.048853+00:00",
+              "verifiedSlot": "2026-12-01T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-01T08:25:00.573293+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261201T114000Z-58bbe080",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "startedAt": "2026-12-01T11:40:00.774678+00:00",
+              "verifiedAt": "2026-12-01T11:40:04.141120+00:00",
+              "verifiedSlot": "2026-12-01T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-01T19:40:00.573246+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "startedAt": "2026-12-02T00:25:00.774135+00:00",
+              "verifiedAt": "2026-12-02T00:25:05.895790+00:00",
+              "verifiedSlot": "2026-12-02T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-02T08:25:00.573226+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:52:00.828647+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261202T114000Z-d88787d0",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "startedAt": "2026-12-02T11:40:00.769720+00:00",
+              "verifiedAt": "2026-12-02T11:40:03.917218+00:00",
+              "verifiedSlot": "2026-12-02T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-02T19:40:00.573170+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:52:00.828647+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "startedAt": "2026-12-03T00:25:00.769656+00:00",
+              "verifiedAt": "2026-12-03T00:25:04.823721+00:00",
+              "verifiedSlot": "2026-12-03T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-03T08:25:00.573215+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-12-03T00:52:11.676383+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      }
+    },
+    {
+      "entryDay": "2026-12-04",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-12-04T08:52:00.836611+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": "five_decision_intervals_without_certified_review",
+      "policyStatus": "coverage_incomplete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-11-27T08:55:00+08:00",
+        "alreadyAvailableEventIds": [],
+        "intervals": [
+          {
+            "startAt": "2026-11-27T08:55:00+08:00",
+            "endAt": "2026-11-30T08:55:00+08:00",
+            "checkedThrough": "2026-11-30T08:55:00+08:00",
+            "complete": false,
+            "newlyAvailableEventIds": [
+              "state-council-2026-11-27-stabilization"
+            ],
+            "coveredEventCount": null
+          },
+          {
+            "startAt": "2026-11-30T08:55:00+08:00",
+            "endAt": "2026-12-01T08:55:00+08:00",
+            "checkedThrough": "2026-12-01T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-01T08:55:00+08:00",
+            "endAt": "2026-12-02T08:55:00+08:00",
+            "checkedThrough": "2026-12-02T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-02T08:55:00+08:00",
+            "endAt": "2026-12-03T08:55:00+08:00",
+            "checkedThrough": "2026-12-03T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-03T08:55:00+08:00",
+            "endAt": "2026-12-04T08:55:00+08:00",
+            "checkedThrough": "2026-12-04T08:52:00.836611+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          }
+        ]
+      },
+      "eventCount": null,
+      "observedReviewedEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "coveredIntervals": 4,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "timer_proof_invalid": 1,
+        "complete": 13
+      },
+      "slots": [
+        {
+          "slot": "2026-11-27T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "timer_proof_invalid",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261127T114000Z-18f4f01f",
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "startedAt": "2026-11-27T11:40:00.749987+00:00",
+              "verifiedAt": "2026-11-27T11:40:04.205928+00:00",
+              "verifiedSlot": null,
+              "timerRecordedAt": "2026-11-27T19:24:24.716305+08:00",
+              "clockSource": "environment",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T002500Z-0c6cf3d5",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "startedAt": "2026-11-28T00:25:00.764426+00:00",
+              "verifiedAt": "2026-11-28T00:25:04.935958+00:00",
+              "verifiedSlot": "2026-11-28T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-28T08:25:00.573230+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-28T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261128T114000Z-1d4a771b",
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "startedAt": "2026-11-28T11:40:00.770078+00:00",
+              "verifiedAt": "2026-11-28T11:40:06.686039+00:00",
+              "verifiedSlot": "2026-11-28T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-28T19:40:00.573428+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T002500Z-d3a47cdc",
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "startedAt": "2026-11-29T00:25:00.765722+00:00",
+              "verifiedAt": "2026-11-29T00:25:04.900981+00:00",
+              "verifiedSlot": "2026-11-29T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-29T08:25:00.573217+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-29T19:40:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261129T114000Z-d3053850",
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "startedAt": "2026-11-29T11:40:00.778965+00:00",
+              "verifiedAt": "2026-11-29T11:40:04.926279+00:00",
+              "verifiedSlot": "2026-11-29T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-29T19:40:00.573199+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T08:25:00+08:00",
+          "usableAtOrBefore": "2026-11-30T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "startedAt": "2026-11-30T00:25:00.759324+00:00",
+              "verifiedAt": "2026-11-30T00:25:05.304559+00:00",
+              "verifiedSlot": "2026-11-30T08:25:00+08:00",
+              "timerRecordedAt": "2026-11-30T08:25:00.573088+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-11-30T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261130T114000Z-0f90cff3",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "startedAt": "2026-11-30T11:40:00.226829+00:00",
+              "verifiedAt": "2026-11-30T11:40:03.367502+00:00",
+              "verifiedSlot": "2026-11-30T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-30T19:40:00.019602+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "startedAt": "2026-12-01T00:25:00.762825+00:00",
+              "verifiedAt": "2026-12-01T00:25:05.048853+00:00",
+              "verifiedSlot": "2026-12-01T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-01T08:25:00.573293+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261201T114000Z-58bbe080",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "startedAt": "2026-12-01T11:40:00.774678+00:00",
+              "verifiedAt": "2026-12-01T11:40:04.141120+00:00",
+              "verifiedSlot": "2026-12-01T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-01T19:40:00.573246+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "startedAt": "2026-12-02T00:25:00.774135+00:00",
+              "verifiedAt": "2026-12-02T00:25:05.895790+00:00",
+              "verifiedSlot": "2026-12-02T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-02T08:25:00.573226+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261202T114000Z-d88787d0",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "startedAt": "2026-12-02T11:40:00.769720+00:00",
+              "verifiedAt": "2026-12-02T11:40:03.917218+00:00",
+              "verifiedSlot": "2026-12-02T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-02T19:40:00.573170+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "startedAt": "2026-12-03T00:25:00.769656+00:00",
+              "verifiedAt": "2026-12-03T00:25:04.823721+00:00",
+              "verifiedSlot": "2026-12-03T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-03T08:25:00.573215+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-04T08:52:00.836611+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-03/20261203T114000Z-fdee18d1",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "startedAt": "2026-12-03T11:40:00.770975+00:00",
+              "verifiedAt": "2026-12-03T11:40:09.755650+00:00",
+              "verifiedSlot": "2026-12-03T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-03T19:40:00.573146+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-04T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-04T08:52:00.836611+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "startedAt": "2026-12-04T00:25:00.792313+00:00",
+              "verifiedAt": "2026-12-04T00:25:04.525969+00:00",
+              "verifiedSlot": "2026-12-04T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-04T08:25:00.573534+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-12-04T00:52:13.150704+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      }
+    },
+    {
+      "entryDay": "2026-12-07",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-12-07T08:52:00.859661+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": null,
+      "policyStatus": "complete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-11-30T08:55:00+08:00",
+        "alreadyAvailableEventIds": [
+          "state-council-2026-11-27-stabilization"
+        ],
+        "intervals": [
+          {
+            "startAt": "2026-11-30T08:55:00+08:00",
+            "endAt": "2026-12-01T08:55:00+08:00",
+            "checkedThrough": "2026-12-01T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-01T08:55:00+08:00",
+            "endAt": "2026-12-02T08:55:00+08:00",
+            "checkedThrough": "2026-12-02T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-02T08:55:00+08:00",
+            "endAt": "2026-12-03T08:55:00+08:00",
+            "checkedThrough": "2026-12-03T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-03T08:55:00+08:00",
+            "endAt": "2026-12-04T08:55:00+08:00",
+            "checkedThrough": "2026-12-04T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-04T08:55:00+08:00",
+            "endAt": "2026-12-07T08:55:00+08:00",
+            "checkedThrough": "2026-12-07T08:52:00.859661+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          }
+        ]
+      },
+      "eventCount": 0,
+      "observedReviewedEventIds": [],
+      "coveredIntervals": 5,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "complete": 14
+      },
+      "slots": [
+        {
+          "slot": "2026-11-30T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261130T114000Z-0f90cff3",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "startedAt": "2026-11-30T11:40:00.226829+00:00",
+              "verifiedAt": "2026-11-30T11:40:03.367502+00:00",
+              "verifiedSlot": "2026-11-30T19:40:00+08:00",
+              "timerRecordedAt": "2026-11-30T19:40:00.019602+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-01T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "startedAt": "2026-12-01T00:25:00.762825+00:00",
+              "verifiedAt": "2026-12-01T00:25:05.048853+00:00",
+              "verifiedSlot": "2026-12-01T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-01T08:25:00.573293+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-01T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261201T114000Z-58bbe080",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "startedAt": "2026-12-01T11:40:00.774678+00:00",
+              "verifiedAt": "2026-12-01T11:40:04.141120+00:00",
+              "verifiedSlot": "2026-12-01T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-01T19:40:00.573246+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "startedAt": "2026-12-02T00:25:00.774135+00:00",
+              "verifiedAt": "2026-12-02T00:25:05.895790+00:00",
+              "verifiedSlot": "2026-12-02T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-02T08:25:00.573226+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261202T114000Z-d88787d0",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "startedAt": "2026-12-02T11:40:00.769720+00:00",
+              "verifiedAt": "2026-12-02T11:40:03.917218+00:00",
+              "verifiedSlot": "2026-12-02T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-02T19:40:00.573170+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "startedAt": "2026-12-03T00:25:00.769656+00:00",
+              "verifiedAt": "2026-12-03T00:25:04.823721+00:00",
+              "verifiedSlot": "2026-12-03T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-03T08:25:00.573215+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-04T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-03/20261203T114000Z-fdee18d1",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "startedAt": "2026-12-03T11:40:00.770975+00:00",
+              "verifiedAt": "2026-12-03T11:40:09.755650+00:00",
+              "verifiedSlot": "2026-12-03T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-03T19:40:00.573146+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-04T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-04T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "startedAt": "2026-12-04T00:25:00.792313+00:00",
+              "verifiedAt": "2026-12-04T00:25:04.525969+00:00",
+              "verifiedSlot": "2026-12-04T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-04T08:25:00.573534+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-04T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:52:00.859661+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644",
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "startedAt": "2026-12-04T11:40:00.791687+00:00",
+              "verifiedAt": "2026-12-04T11:40:04.103692+00:00",
+              "verifiedSlot": "2026-12-04T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-04T19:40:00.573614+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-05T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:52:00.859661+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261205T002500Z-193b38f9",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "startedAt": "2026-12-05T00:25:00.781656+00:00",
+              "verifiedAt": "2026-12-05T00:25:04.835303+00:00",
+              "verifiedSlot": "2026-12-05T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-05T08:25:00.573182+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-05T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:52:00.859661+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261205T114000Z-a9a6748a",
+              "archiveSha256": "cfbaece772b2bc2d5ae24a14373547e4ad42f8921ffa6b9554179dc7e37b0c52",
+              "startedAt": "2026-12-05T11:40:00.795471+00:00",
+              "verifiedAt": "2026-12-05T11:40:10.925647+00:00",
+              "verifiedSlot": "2026-12-05T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-05T19:40:00.573362+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-06T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:52:00.859661+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261206T002500Z-c428f883",
+              "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+              "startedAt": "2026-12-06T00:25:00.790887+00:00",
+              "verifiedAt": "2026-12-06T00:25:04.990894+00:00",
+              "verifiedSlot": "2026-12-06T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-06T08:25:00.573441+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-06T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:52:00.859661+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261206T114000Z-893c912a",
+              "archiveSha256": "864b10efa28555118ae0ebf92e76644ba3b4d674eb0c32307d56fd6b475cc12c",
+              "startedAt": "2026-12-06T11:40:00.810930+00:00",
+              "verifiedAt": "2026-12-06T11:40:05.183082+00:00",
+              "verifiedSlot": "2026-12-06T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-06T19:40:00.573405+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-07T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:52:00.859661+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c",
+              "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+              "startedAt": "2026-12-07T00:25:00.790169+00:00",
+              "verifiedAt": "2026-12-07T00:25:04.612335+00:00",
+              "verifiedSlot": "2026-12-07T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-07T08:25:00.573340+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-12-07T00:52:14.187945+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": true,
+        "etf": true,
+        "margin": true,
+        "combined": true
+      },
+      "visibilityBoundary": {
+        "before": {
+          "status": "pending_archive",
+          "scheduledAt": "2026-12-07T08:52:00+08:00",
+          "deadline": "2026-12-07T08:55:00+08:00",
+          "latest": {
+            "id": "f485249e5ff24ab19966ecfe6b576e99",
+            "status": "pending_archive",
+            "finishedAt": "2026-12-07T00:52:14.129278+00:00"
+          },
+          "attempts": [
+            {
+              "id": "f485249e5ff24ab19966ecfe6b576e99",
+              "status": "pending_archive",
+              "finishedAt": "2026-12-07T00:52:14.129278+00:00"
+            }
+          ]
+        },
+        "at": {
+          "status": "eligible_inputs",
+          "scheduledAt": "2026-12-07T08:52:00+08:00",
+          "deadline": "2026-12-07T08:55:00+08:00",
+          "latest": {
+            "id": "f485249e5ff24ab19966ecfe6b576e99",
+            "status": "eligible_inputs",
+            "startedAt": "2026-12-07T00:52:00.859661+00:00",
+            "archivedAt": "2026-12-07T00:52:14.187945+00:00",
+            "archiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+            "receiptSha256": "31cec52a36be115d077934d9a38201ef326c14a96dcc9d21fb764f07a31cb721",
+            "availableVariants": {
+              "baseline": true,
+              "policy": true,
+              "etf": true,
+              "margin": true,
+              "combined": true
+            },
+            "featureGaps": {},
+            "forecastProduced": false
+          },
+          "attempts": [
+            {
+              "id": "f485249e5ff24ab19966ecfe6b576e99",
+              "status": "eligible_inputs",
+              "startedAt": "2026-12-07T00:52:00.859661+00:00",
+              "archivedAt": "2026-12-07T00:52:14.187945+00:00",
+              "archiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+              "receiptSha256": "31cec52a36be115d077934d9a38201ef326c14a96dcc9d21fb764f07a31cb721",
+              "availableVariants": {
+                "baseline": true,
+                "policy": true,
+                "etf": true,
+                "margin": true,
+                "combined": true
+              },
+              "featureGaps": {},
+              "forecastProduced": false
+            }
+          ]
+        }
+      },
+      "decisionReproduction": {
+        "schemaVersion": 1,
+        "decisionPath": "reports/research-decisions/2026-12-07/f485249e5ff24ab19966ecfe6b576e99",
+        "archiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+        "archiveVerifiedAt": "2026-12-07T00:52:14.187945+00:00",
+        "recordManifestSha256": "84f91c21066d4472fe1e205c177b79b3713f76301923a687ddacfffe65a38694",
+        "status": "eligible_inputs",
+        "entryDay": "2026-12-07",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        },
+        "failure": null,
+        "studyOrigin": {
+          "date": "2026-11-28",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+        },
+        "forecastProduced": false,
+        "reproducedAtCutoff": "2026-12-07T00:52:00.859661+00:00",
+        "reproducedFeatures": 11
+      }
+    },
+    {
+      "entryDay": "2026-12-08",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "evidenceCutoff": "2026-12-08T08:52:00.846511+08:00",
+      "decisionStatus": "eligible_inputs",
+      "decisionArchive": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+      "reproduction": "sealed_decision",
+      "inputMissingReason": null,
+      "policyStatus": "complete",
+      "intervalEvents": {
+        "windowStartCheckedThrough": "2026-12-01T08:55:00+08:00",
+        "alreadyAvailableEventIds": [
+          "state-council-2026-11-27-stabilization"
+        ],
+        "intervals": [
+          {
+            "startAt": "2026-12-01T08:55:00+08:00",
+            "endAt": "2026-12-02T08:55:00+08:00",
+            "checkedThrough": "2026-12-02T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-02T08:55:00+08:00",
+            "endAt": "2026-12-03T08:55:00+08:00",
+            "checkedThrough": "2026-12-03T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-03T08:55:00+08:00",
+            "endAt": "2026-12-04T08:55:00+08:00",
+            "checkedThrough": "2026-12-04T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-04T08:55:00+08:00",
+            "endAt": "2026-12-07T08:55:00+08:00",
+            "checkedThrough": "2026-12-07T08:55:00+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          },
+          {
+            "startAt": "2026-12-07T08:55:00+08:00",
+            "endAt": "2026-12-08T08:55:00+08:00",
+            "checkedThrough": "2026-12-08T08:52:00.846511+08:00",
+            "complete": true,
+            "newlyAvailableEventIds": [],
+            "coveredEventCount": 0
+          }
+        ]
+      },
+      "eventCount": 0,
+      "observedReviewedEventIds": [],
+      "coveredIntervals": 5,
+      "expectedIntervals": 5,
+      "statusCounts": {
+        "complete": 14
+      },
+      "slots": [
+        {
+          "slot": "2026-12-01T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261201T114000Z-58bbe080",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "startedAt": "2026-12-01T11:40:00.774678+00:00",
+              "verifiedAt": "2026-12-01T11:40:04.141120+00:00",
+              "verifiedSlot": "2026-12-01T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-01T19:40:00.573246+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-02T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "startedAt": "2026-12-02T00:25:00.774135+00:00",
+              "verifiedAt": "2026-12-02T00:25:05.895790+00:00",
+              "verifiedSlot": "2026-12-02T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-02T08:25:00.573226+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-02T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261202T114000Z-d88787d0",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "startedAt": "2026-12-02T11:40:00.769720+00:00",
+              "verifiedAt": "2026-12-02T11:40:03.917218+00:00",
+              "verifiedSlot": "2026-12-02T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-02T19:40:00.573170+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "startedAt": "2026-12-03T00:25:00.769656+00:00",
+              "verifiedAt": "2026-12-03T00:25:04.823721+00:00",
+              "verifiedSlot": "2026-12-03T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-03T08:25:00.573215+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-03T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-04T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-03/20261203T114000Z-fdee18d1",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "startedAt": "2026-12-03T11:40:00.770975+00:00",
+              "verifiedAt": "2026-12-03T11:40:09.755650+00:00",
+              "verifiedSlot": "2026-12-03T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-03T19:40:00.573146+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-04T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-04T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "startedAt": "2026-12-04T00:25:00.792313+00:00",
+              "verifiedAt": "2026-12-04T00:25:04.525969+00:00",
+              "verifiedSlot": "2026-12-04T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-04T08:25:00.573534+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-04T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644",
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "startedAt": "2026-12-04T11:40:00.791687+00:00",
+              "verifiedAt": "2026-12-04T11:40:04.103692+00:00",
+              "verifiedSlot": "2026-12-04T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-04T19:40:00.573614+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-05T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261205T002500Z-193b38f9",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "startedAt": "2026-12-05T00:25:00.781656+00:00",
+              "verifiedAt": "2026-12-05T00:25:04.835303+00:00",
+              "verifiedSlot": "2026-12-05T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-05T08:25:00.573182+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-05T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261205T114000Z-a9a6748a",
+              "archiveSha256": "cfbaece772b2bc2d5ae24a14373547e4ad42f8921ffa6b9554179dc7e37b0c52",
+              "startedAt": "2026-12-05T11:40:00.795471+00:00",
+              "verifiedAt": "2026-12-05T11:40:10.925647+00:00",
+              "verifiedSlot": "2026-12-05T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-05T19:40:00.573362+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-06T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261206T002500Z-c428f883",
+              "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+              "startedAt": "2026-12-06T00:25:00.790887+00:00",
+              "verifiedAt": "2026-12-06T00:25:04.990894+00:00",
+              "verifiedSlot": "2026-12-06T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-06T08:25:00.573441+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-06T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261206T114000Z-893c912a",
+              "archiveSha256": "864b10efa28555118ae0ebf92e76644ba3b4d674eb0c32307d56fd6b475cc12c",
+              "startedAt": "2026-12-06T11:40:00.810930+00:00",
+              "verifiedAt": "2026-12-06T11:40:05.183082+00:00",
+              "verifiedSlot": "2026-12-06T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-06T19:40:00.573405+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-07T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c",
+              "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+              "startedAt": "2026-12-07T00:25:00.790169+00:00",
+              "verifiedAt": "2026-12-07T00:25:04.612335+00:00",
+              "verifiedSlot": "2026-12-07T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-07T08:25:00.573340+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-07T19:40:00+08:00",
+          "usableAtOrBefore": "2026-12-08T08:52:00.846511+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-07/20261207T114000Z-f05c78c8",
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "startedAt": "2026-12-07T11:40:00.798899+00:00",
+              "verifiedAt": "2026-12-07T11:40:03.860107+00:00",
+              "verifiedSlot": "2026-12-07T19:40:00+08:00",
+              "timerRecordedAt": "2026-12-07T19:40:00.573305+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "partial",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        },
+        {
+          "slot": "2026-12-08T08:25:00+08:00",
+          "usableAtOrBefore": "2026-12-08T08:52:00.846511+08:00",
+          "status": "complete",
+          "attempts": [
+            {
+              "attempt": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "startedAt": "2026-12-08T00:25:00.808295+00:00",
+              "verifiedAt": "2026-12-08T00:25:05.062468+00:00",
+              "verifiedSlot": "2026-12-08T08:25:00+08:00",
+              "timerRecordedAt": "2026-12-08T08:25:00.573728+08:00",
+              "clockSource": "manager",
+              "triggerUnit": "etf-research-observation.timer",
+              "phase": "complete",
+              "sourceStatus": "archived"
+            }
+          ],
+          "pendingReview": null
+        }
+      ],
+      "archiveIssues": {},
+      "decisionArchivedAt": "2026-12-08T00:52:14.886875+00:00",
+      "availableVariants": {
+        "baseline": true,
+        "policy": true,
+        "etf": true,
+        "margin": true,
+        "combined": true
+      },
+      "visibilityBoundary": {
+        "before": {
+          "status": "pending_archive",
+          "scheduledAt": "2026-12-08T08:52:00+08:00",
+          "deadline": "2026-12-08T08:55:00+08:00",
+          "latest": {
+            "id": "ddb6fc761f22437487837500bf43e8ce",
+            "status": "pending_archive",
+            "finishedAt": "2026-12-08T00:52:14.831980+00:00"
+          },
+          "attempts": [
+            {
+              "id": "ddb6fc761f22437487837500bf43e8ce",
+              "status": "pending_archive",
+              "finishedAt": "2026-12-08T00:52:14.831980+00:00"
+            }
+          ]
+        },
+        "at": {
+          "status": "eligible_inputs",
+          "scheduledAt": "2026-12-08T08:52:00+08:00",
+          "deadline": "2026-12-08T08:55:00+08:00",
+          "latest": {
+            "id": "ddb6fc761f22437487837500bf43e8ce",
+            "status": "eligible_inputs",
+            "startedAt": "2026-12-08T00:52:00.846511+00:00",
+            "archivedAt": "2026-12-08T00:52:14.886875+00:00",
+            "archiveSha256": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+            "receiptSha256": "301fd30f59131dfa4faa8cb11397e93c860fbe7fcd596ef4df4f43d7e4737422",
+            "availableVariants": {
+              "baseline": true,
+              "policy": true,
+              "etf": true,
+              "margin": true,
+              "combined": true
+            },
+            "featureGaps": {},
+            "forecastProduced": false
+          },
+          "attempts": [
+            {
+              "id": "ddb6fc761f22437487837500bf43e8ce",
+              "status": "eligible_inputs",
+              "startedAt": "2026-12-08T00:52:00.846511+00:00",
+              "archivedAt": "2026-12-08T00:52:14.886875+00:00",
+              "archiveSha256": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+              "receiptSha256": "301fd30f59131dfa4faa8cb11397e93c860fbe7fcd596ef4df4f43d7e4737422",
+              "availableVariants": {
+                "baseline": true,
+                "policy": true,
+                "etf": true,
+                "margin": true,
+                "combined": true
+              },
+              "featureGaps": {},
+              "forecastProduced": false
+            }
+          ]
+        }
+      },
+      "decisionReproduction": {
+        "schemaVersion": 1,
+        "decisionPath": "reports/research-decisions/2026-12-08/ddb6fc761f22437487837500bf43e8ce",
+        "archiveSha256": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+        "archiveVerifiedAt": "2026-12-08T00:52:14.886875+00:00",
+        "recordManifestSha256": "593f14d72eb3869cacd0d8340345a3ec0f34671a47c361c494f028b47aa0478b",
+        "status": "eligible_inputs",
+        "entryDay": "2026-12-08",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        },
+        "failure": null,
+        "studyOrigin": {
+          "date": "2026-11-28",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+        },
+        "forecastProduced": false,
+        "reproducedAtCutoff": "2026-12-08T00:52:00.846511+00:00",
+        "reproducedFeatures": 11
+      }
+    }
+  ],
+  "policyReview": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-08T14:20:00.656876+00:00",
+    "completeCaptures": 35,
+    "observedRevisions": 11,
+    "reviewedRevisions": 11,
+    "pending": [],
+    "emptyPending": [],
+    "incompleteCaptures": [],
+    "reviewSummary": {
+      "schemaVersion": 1,
+      "asOf": "2026-12-08T14:20:00.656876+00:00",
+      "reviewedRevisions": 11,
+      "independentEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "independentEvents": [
+        {
+          "eventId": "state-council-2026-11-27-stabilization",
+          "themeId": "capital-market-stabilization",
+          "stage": "deployment",
+          "revision": 1,
+          "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+          "sources": [
+            {
+              "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
+              "sha256": "4727bc0fc75697e9a47b7a3f040a8cde095d798fc69956d851b7fd3fa73d9ef4",
+              "role": "government_reprint",
+              "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
+              "capturedAt": "2026-11-27T09:20:55.448229+00:00",
+              "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/inputs/20261127T092054Z-2aa2539c-policy-etf-day/policy_23de8e25a8bddb15adf5.body"
+            },
+            {
+              "url": "https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml",
+              "sha256": "7532dba3a9b6deaf4c61221f3b47c155015cd96b88555999493b3f934ee9972f",
+              "role": "government_reprint",
+              "title": "国务院常务会议：促进资本市场平稳健康发展",
+              "capturedAt": "2026-11-27T09:20:55.486213+00:00",
+              "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T092054Z-465a8da5/inputs/20261127T092054Z-2aa2539c-policy-etf-day/policy_4869f30d88225000de28.body"
+            }
+          ]
+        }
+      ],
+      "followups": [
+        {
+          "parentEventId": "state-council-2026-11-27-stabilization",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+          "publishedAt": "2026-11-27T19:10:03+08:00",
+          "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+          "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+          "evidencePath": "reports/research-observation/runs/2026-11-27/20261127T115450Z-c4c154d1/inputs/20261127T115450Z-562e98af-policy-etf-day/policy_054d847ad3b60d82979c.body"
+        }
+      ],
+      "lastReviewAt": "2026-11-27T12:25:15.443387+00:00"
+    },
+    "archiveIssues": []
+  },
+  "sampleSummary": {
+    "asOf": "2026-12-08T22:20:00.656876+08:00",
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "status": "verified",
+    "finalOn": "2027-11-28",
+    "calendarUnknownYear": null,
+    "assessments": {
+      "policy": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "etf": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "margin": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "combined": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      }
+    },
+    "assessmentArchive": {
+      "archiveSha256": "9ee2d0b78568994e64c449bdabc09f1a164d9787e5a56f4f04981d50d553815c",
+      "archivedAt": "2026-12-08T12:45:01.027273+00:00",
+      "cutoffAt": "2026-12-08T12:45:00.927510+00:00",
+      "status": "observation_in_progress"
+    },
+    "assessmentIssues": {
+      "unverified": 0,
+      "pending": 0
+    }
+  }
+}
