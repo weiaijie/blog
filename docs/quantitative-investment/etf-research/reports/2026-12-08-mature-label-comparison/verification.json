@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "publication": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 12,
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "liveComparison": null,
+    "restored": {
+      "asOf": "2026-12-08T14:20:00.656876+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 22,
+        "decisions": 7,
+        "evaluation": 12,
+        "labels": 3,
+        "monthly": 1,
+        "observation": 35,
+        "origin": 1,
+        "opening": 14,
+        "policy_review": 2
+      },
+      "archives": 94,
+      "files": 1077,
+      "restoredArchiveFiles": 2536,
+      "activates_services": false
+    }
+  },
+  "principalCny": "100000",
+  "completedWindows": 3,
+  "uniqueHoldingSessions": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
+  ],
+  "windows": [
+    {
+      "entryDay": "2026-11-30",
+      "sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "readyAt": "2026-12-04T12:15:04.540142+00:00",
+      "beforeArchive": "pending_archive",
+      "archiveSha256": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5",
+      "accountingAudit": {
+        "matchedCases": 6,
+        "marksPerCase": 6,
+        "verifiedAtCutoff": "2026-12-04T12:15:00.814873+00:00"
+      },
+      "cases": {
+        "stock_bond_50_50": {
+          "low": {
+            "endCny": "99264.300",
+            "netPnlCny": "-735.700",
+            "netReturn": "-0.007357",
+            "maxDrawdown": "0.0119297889368004873445693331",
+            "commissionCny": "10.00",
+            "slippageCny": "16.500",
+            "totalCostCny": "26.500",
+            "orders": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "endCny": "99205.840",
+            "netPnlCny": "-794.160",
+            "netReturn": "-0.0079416",
+            "maxDrawdown": "0.0119367350056780414073734263",
+            "commissionCny": "27.66",
+            "slippageCny": "57.300",
+            "totalCostCny": "84.960",
+            "orders": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled"
+              }
+            }
+          },
+          "high": {
+            "endCny": "99110.200",
+            "netPnlCny": "-889.800",
+            "netReturn": "-0.008898",
+            "maxDrawdown": "0.0123173573089962549653100964",
+            "commissionCny": "49.80",
+            "slippageCny": "60.000",
+            "totalCostCny": "109.800",
+            "orders": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          }
+        },
+        "bond_100": {
+          "low": {
+            "endCny": "100144.800",
+            "netPnlCny": "144.800",
+            "netReturn": "0.001448",
+            "maxDrawdown": "0.0001607413671402713034727124",
+            "commissionCny": "9.90",
+            "slippageCny": "10.500",
+            "totalCostCny": "20.400",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "endCny": "100085.800",
+            "netPnlCny": "85.800",
+            "netReturn": "0.000858",
+            "maxDrawdown": "0.0001608361080059419451578841",
+            "commissionCny": "29.70",
+            "slippageCny": "49.700",
+            "totalCostCny": "79.400",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled"
+              }
+            }
+          },
+          "high": {
+            "endCny": "100000",
+            "netPnlCny": "0",
+            "netReturn": "0",
+            "maxDrawdown": "0",
+            "commissionCny": "0",
+            "slippageCny": "0",
+            "totalCostCny": "0",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          }
+        }
+      },
+      "stockBondMinusBondNetPnlCny": {
+        "low": "-880.500",
+        "base": "-879.960",
+        "high": "-889.800"
+      }
+    },
+    {
+      "entryDay": "2026-12-01",
+      "sessions": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07"
+      ],
+      "readyAt": "2026-12-07T12:15:04.584317+00:00",
+      "beforeArchive": "pending_archive",
+      "archiveSha256": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d",
+      "accountingAudit": {
+        "matchedCases": 6,
+        "marksPerCase": 6,
+        "verifiedAtCutoff": "2026-12-07T12:15:00.844580+00:00"
+      },
+      "cases": {
+        "stock_bond_50_50": {
+          "low": {
+            "endCny": "98948.000",
+            "netPnlCny": "-1052.000",
+            "netReturn": "-0.01052",
+            "maxDrawdown": "0.0111587914207422005384521599",
+            "commissionCny": "10.00",
+            "slippageCny": "16.400",
+            "totalCostCny": "26.400",
+            "orders": {
+              "510300": {
+                "requested": 11900,
+                "filled": 11900,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "endCny": "98889.820",
+            "netPnlCny": "-1110.180",
+            "netReturn": "-0.0111018",
+            "maxDrawdown": "0.0111652831888192778023650882",
+            "commissionCny": "27.58",
+            "slippageCny": "57.000",
+            "totalCostCny": "84.580",
+            "orders": {
+              "510300": {
+                "requested": 11900,
+                "filled": 11900,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled"
+              }
+            }
+          },
+          "high": {
+            "endCny": "98808.110",
+            "netPnlCny": "-1191.890",
+            "netReturn": "-0.0119189",
+            "maxDrawdown": "0.0119189",
+            "commissionCny": "49.49",
+            "slippageCny": "59.500",
+            "totalCostCny": "108.990",
+            "orders": {
+              "510300": {
+                "requested": 11900,
+                "filled": 11900,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          }
+        },
+        "bond_100": {
+          "low": {
+            "endCny": "100113.300",
+            "netPnlCny": "113.300",
+            "netReturn": "0.001133",
+            "maxDrawdown": "0.0001608706599893685476876591",
+            "commissionCny": "9.90",
+            "slippageCny": "10.500",
+            "totalCostCny": "20.400",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "endCny": "100054.280",
+            "netPnlCny": "54.280",
+            "netReturn": "0.0005428",
+            "maxDrawdown": "0.0001609655855578077407050373",
+            "commissionCny": "29.72",
+            "slippageCny": "49.700",
+            "totalCostCny": "79.420",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled"
+              }
+            }
+          },
+          "high": {
+            "endCny": "100000",
+            "netPnlCny": "0",
+            "netReturn": "0",
+            "maxDrawdown": "0",
+            "commissionCny": "0",
+            "slippageCny": "0",
+            "totalCostCny": "0",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          }
+        }
+      },
+      "stockBondMinusBondNetPnlCny": {
+        "low": "-1165.300",
+        "base": "-1164.460",
+        "high": "-1191.890"
+      }
+    },
+    {
+      "entryDay": "2026-12-02",
+      "sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "readyAt": "2026-12-08T12:15:04.636094+00:00",
+      "beforeArchive": "pending_archive",
+      "archiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+      "accountingAudit": {
+        "matchedCases": 6,
+        "marksPerCase": 6,
+        "verifiedAtCutoff": "2026-12-08T12:15:00.875700+00:00"
+      },
+      "cases": {
+        "stock_bond_50_50": {
+          "low": {
+            "endCny": "99197.100",
+            "netPnlCny": "-802.900",
+            "netReturn": "-0.008029",
+            "maxDrawdown": "0.011167",
+            "commissionCny": "10.00",
+            "slippageCny": "16.500",
+            "totalCostCny": "26.500",
+            "orders": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "endCny": "99133.030",
+            "netPnlCny": "-866.970",
+            "netReturn": "-0.0086697",
+            "maxDrawdown": "0.0116697",
+            "commissionCny": "14.97",
+            "slippageCny": "36.000",
+            "totalCostCny": "50.970",
+            "orders": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          },
+          "high": {
+            "endCny": "99074.070",
+            "netPnlCny": "-925.930",
+            "netReturn": "-0.0092593",
+            "maxDrawdown": "0.0122593",
+            "commissionCny": "49.93",
+            "slippageCny": "60.000",
+            "totalCostCny": "109.930",
+            "orders": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          }
+        },
+        "bond_100": {
+          "low": {
+            "endCny": "100071.990",
+            "netPnlCny": "71.990",
+            "netReturn": "0.0007199",
+            "maxDrawdown": "0.0001609889078642481533022375",
+            "commissionCny": "9.91",
+            "slippageCny": "10.500",
+            "totalCostCny": "20.410",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled"
+              }
+            }
+          },
+          "base": {
+            "endCny": "100000",
+            "netPnlCny": "0",
+            "netReturn": "0",
+            "maxDrawdown": "0",
+            "commissionCny": "0",
+            "slippageCny": "0",
+            "totalCostCny": "0",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          },
+          "high": {
+            "endCny": "100000",
+            "netPnlCny": "0",
+            "netReturn": "0",
+            "maxDrawdown": "0",
+            "commissionCny": "0",
+            "slippageCny": "0",
+            "totalCostCny": "0",
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range"
+              }
+            }
+          }
+        }
+      },
+      "stockBondMinusBondNetPnlCny": {
+        "low": "-874.890",
+        "base": "-866.970",
+        "high": "-925.930"
+      }
+    }
+  ],
+  "outOfSamplePairs": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  }
+}
