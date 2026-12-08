@@ -127,6 +127,14 @@ type Overview = {
 };
 const endpoint = '/api/v1/research/observation';
 const evaluationEndpoint = endpoint+'/evaluation';
+const trainingEndpoint = endpoint+'/training-coverage';
+type TrainingCoverage = {
+  asOf:string; minimumTrainingDays:number; firstFoldStart?:string; checkedDecisionDays?:number;
+  admittedBaselineDays?:number; comparisons:Record<string,{readyTrainingDays:number;remainingDays:number}>;
+};
+const trainingCoverage = ref<TrainingCoverage>();
+const trainingLoading = ref(false);
+const trainingError = ref('');
 const policyReviewEndpoint = endpoint+'/policy-review';
 const policyQueueEndpoint = endpoint+'/policy-queue';
 type PolicyQueue = {
@@ -170,6 +178,20 @@ const detailLoading = ref(false);
 const error = ref('');
 const detailError = ref('');
 const lifecycle = new AbortController();
+async function loadTrainingCoverage(event:Event) {
+  if (!(event.currentTarget as HTMLDetailsElement).open || !overview.value || trainingLoading.value) return;
+  const asOf = overview.value.reportedAt;
+  if (trainingCoverage.value && Date.parse(trainingCoverage.value.asOf) === Date.parse(asOf)) return;
+  trainingLoading.value = true;
+  trainingError.value = '';
+  try {
+    trainingCoverage.value = await getJson<TrainingCoverage>(apiUrl(trainingEndpoint,{asOf}),lifecycle.signal);
+  } catch (error) {
+    if (!lifecycle.signal.aborted) trainingError.value = (error as Error).message;
+  } finally {
+    trainingLoading.value = false;
+  }
+}
 let detailRequest:AbortController|undefined;
 const evidenceNames:Record<string,string> = {
   shares:'上交所 ETF 清算份额', huatai:'510300 管理人净值', guotai:'511010 管理人净值',
@@ -558,6 +580,24 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
         <p v-if="overview.forecastCounts.unknownCalendar" class="muted">
           {{overview.forecastCounts.unknownCalendar}} 个预测日期仍待核验交易日历。
         </p>
+        <details class="receipt" @toggle="loadTrainingCoverage">
+          <summary>首折训练准入进度</summary>
+          <p v-if="trainingLoading" role="status">核对已封存的盘前输入和五日标签…</p>
+          <p v-else-if="trainingError" role="alert">{{trainingError}}</p>
+          <template v-else-if="trainingCoverage?.firstFoldStart">
+            <p>已核对 {{trainingCoverage.checkedDecisionDays}} 个到点决策日 ·
+              {{trainingCoverage.admittedBaselineDays}} 个日期的基础输入和五日标签均齐全。</p>
+            <dl class="attempt-sources">
+              <div v-for="(group,name) in trainingCoverage.comparisons" :key="name">
+                <dt>{{variants[name] ?? name}}</dt>
+                <dd>{{group.readyTrainingDays}} / {{trainingCoverage.minimumTrainingDays}} 日</dd>
+              </div>
+            </dl>
+            <p class="muted">按 {{time(trainingCoverage.asOf)}} 的归档统计，首折 {{trainingCoverage.firstFoldStart}}。</p>
+          </template>
+          <p v-else-if="trainingCoverage">等待首个合格研究归档。</p>
+          <a :href="apiUrl(trainingEndpoint,{asOf:overview.reportedAt})" target="_blank" rel="noopener">Agent 同时点训练准入 JSON ↗</a>
+        </details>
       </section>
       <section class="decision-summary" aria-labelledby="evaluation-title">
         <div class="section-head coverage-head">

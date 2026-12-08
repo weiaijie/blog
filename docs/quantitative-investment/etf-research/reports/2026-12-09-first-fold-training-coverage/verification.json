@@ -1,0 +1,307 @@
+{
+  "before": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-08T20:15:04.636093+08:00",
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "minimumTrainingDays": 40,
+    "rows": [
+      {
+        "entryDay": "2026-11-30",
+        "lastSession": "2026-12-04",
+        "reason": null,
+        "labelReadyAt": "2026-12-04T12:15:04.540142+00:00",
+        "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "labelArchiveSha256": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-01",
+        "lastSession": "2026-12-07",
+        "reason": null,
+        "labelReadyAt": "2026-12-07T12:15:04.584317+00:00",
+        "decisionArchiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "labelArchiveSha256": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-02",
+        "lastSession": "2026-12-08",
+        "reason": "label_after_preview_cutoff"
+      },
+      {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-04",
+        "lastSession": "2026-12-10",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-07",
+        "lastSession": "2026-12-11",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-08",
+        "lastSession": "2026-12-14",
+        "reason": "label_holding_period_incomplete"
+      }
+    ],
+    "comparisons": {
+      "baseline": {
+        "readyTrainingDays": 2,
+        "remainingDays": 38
+      },
+      "policy": {
+        "readyTrainingDays": 0,
+        "remainingDays": 40
+      },
+      "etf": {
+        "readyTrainingDays": 2,
+        "remainingDays": 38
+      },
+      "margin": {
+        "readyTrainingDays": 2,
+        "remainingDays": 38
+      },
+      "combined": {
+        "readyTrainingDays": 0,
+        "remainingDays": 40
+      }
+    },
+    "status": "preview",
+    "firstFoldStart": "2027-02-28",
+    "trainingCutoff": "2027-02-28T00:00:00+08:00",
+    "calendarUnknownYear": null,
+    "checkedDecisionDays": 7,
+    "admittedBaselineDays": 2,
+    "exclusions": {
+      "label_after_preview_cutoff": 1,
+      "label_holding_period_incomplete": 4
+    }
+  },
+  "at": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-08T20:15:04.636094+08:00",
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "minimumTrainingDays": 40,
+    "rows": [
+      {
+        "entryDay": "2026-11-30",
+        "lastSession": "2026-12-04",
+        "reason": null,
+        "labelReadyAt": "2026-12-04T12:15:04.540142+00:00",
+        "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "labelArchiveSha256": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-01",
+        "lastSession": "2026-12-07",
+        "reason": null,
+        "labelReadyAt": "2026-12-07T12:15:04.584317+00:00",
+        "decisionArchiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "labelArchiveSha256": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-02",
+        "lastSession": "2026-12-08",
+        "reason": null,
+        "labelReadyAt": "2026-12-08T12:15:04.636094+00:00",
+        "decisionArchiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+        "labelArchiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-04",
+        "lastSession": "2026-12-10",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-07",
+        "lastSession": "2026-12-11",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-08",
+        "lastSession": "2026-12-14",
+        "reason": "label_holding_period_incomplete"
+      }
+    ],
+    "comparisons": {
+      "baseline": {
+        "readyTrainingDays": 3,
+        "remainingDays": 37
+      },
+      "policy": {
+        "readyTrainingDays": 0,
+        "remainingDays": 40
+      },
+      "etf": {
+        "readyTrainingDays": 3,
+        "remainingDays": 37
+      },
+      "margin": {
+        "readyTrainingDays": 3,
+        "remainingDays": 37
+      },
+      "combined": {
+        "readyTrainingDays": 0,
+        "remainingDays": 40
+      }
+    },
+    "status": "preview",
+    "firstFoldStart": "2027-02-28",
+    "trainingCutoff": "2027-02-28T00:00:00+08:00",
+    "calendarUnknownYear": null,
+    "checkedDecisionDays": 7,
+    "admittedBaselineDays": 3,
+    "exclusions": {
+      "label_holding_period_incomplete": 4
+    }
+  },
+  "publicCutoff": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-08T22:20:00.656876+08:00",
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "minimumTrainingDays": 40,
+    "rows": [
+      {
+        "entryDay": "2026-11-30",
+        "lastSession": "2026-12-04",
+        "reason": null,
+        "labelReadyAt": "2026-12-04T12:15:04.540142+00:00",
+        "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "labelArchiveSha256": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-01",
+        "lastSession": "2026-12-07",
+        "reason": null,
+        "labelReadyAt": "2026-12-07T12:15:04.584317+00:00",
+        "decisionArchiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "labelArchiveSha256": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-02",
+        "lastSession": "2026-12-08",
+        "reason": null,
+        "labelReadyAt": "2026-12-08T12:15:04.636094+00:00",
+        "decisionArchiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+        "labelArchiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      },
+      {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-04",
+        "lastSession": "2026-12-10",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-07",
+        "lastSession": "2026-12-11",
+        "reason": "label_holding_period_incomplete"
+      },
+      {
+        "entryDay": "2026-12-08",
+        "lastSession": "2026-12-14",
+        "reason": "label_holding_period_incomplete"
+      }
+    ],
+    "comparisons": {
+      "baseline": {
+        "readyTrainingDays": 3,
+        "remainingDays": 37
+      },
+      "policy": {
+        "readyTrainingDays": 0,
+        "remainingDays": 40
+      },
+      "etf": {
+        "readyTrainingDays": 3,
+        "remainingDays": 37
+      },
+      "margin": {
+        "readyTrainingDays": 3,
+        "remainingDays": 37
+      },
+      "combined": {
+        "readyTrainingDays": 0,
+        "remainingDays": 40
+      }
+    },
+    "status": "preview",
+    "firstFoldStart": "2027-02-28",
+    "trainingCutoff": "2027-02-28T00:00:00+08:00",
+    "calendarUnknownYear": null,
+    "checkedDecisionDays": 7,
+    "admittedBaselineDays": 3,
+    "exclusions": {
+      "label_holding_period_incomplete": 4
+    }
+  }
+}
