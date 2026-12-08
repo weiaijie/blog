@@ -2,6 +2,8 @@
 
 [当前进度](docs/CURRENT_STATUS.md)可查看原 18 户、独立采集、五日标签和样本外评估。工作台和 Agent 使用同一组归档与检查点。
 
+[工作台首页](http://10.1.1.120:18766/workbench/#/)的前瞻研究清单可直接查看资料采集、盘前输入、五日结果和样本外检验四项进度。[清单验收](reports/2026-12-09-workbench-research-checklist/README.md)
+
 已核对模拟交易、前瞻、风控、回测与运维共 34 项。[功能清单与验收证据](reports/2026-11-27-system-audit/README.md)
 
 11 月 27 日四只 ETF 的行情、成交量与公告已核验，并在跨 UTC 日期登记复验后准入独立回测版。[准入和证据](reports/2026-11-30-nov27-replay/README.md)
@@ -26,7 +28,7 @@
 - [长期研究计划与 GitHub 结题复算](docs/LONG_TERM_RESEARCH.md)。
 - [数据来源](DATA_SOURCES.md)、[冻结协议](PROTOCOL_V1.md)、[运行与恢复](docs/OPERATIONS_CLOSURE.md)。
 
-18 个前瞻账户已核验至 2026-12-04。[12 月 4 日检查点和收盘证据](reports/2026-12-04-forward-publication/README.md)。[11 月 27 日前瞻检查点与收盘输入复验](reports/2026-11-27-forward-publication/README.md)已确认 GitHub 默认检查点与生产发布一致。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的数据版本。最新运行状态见 Ubuntu 活动检查点及健康观察记录。
+18 个前瞻账户已核验至 2026-12-08。[12 月 8 日检查点与公开证据复算](reports/2026-12-08-forward-observation-publication/README.md)。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的历史回测数据版本；最新前瞻运行状态见首页及健康观察记录。
 
 ## 使用方式
 

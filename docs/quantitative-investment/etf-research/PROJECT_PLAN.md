@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+前瞻研究清单已接入工作台首页，与 Agent 同查采集、盘前输入、五日窗口和样本外配对，正式桌面和手机已验收。[清单与验收](reports/2026-12-09-workbench-research-checklist/README.md)
+
 12 月 8 日沪市广度的两次定时失败及一次人工通过已打包公开，可恢复 204 个原件并重放旧阻断、停牌规则复算和人工通过。[公开证据与复现](reports/2026-12-09-breadth-public-replay/README.md)
 
 经济会议标题候选已离线复算 35 份封存目录，找到 1 个 V1 漏检链接。按目录实收、归档核验、正文实收分别记录，后续用新目录继续验证覆盖。[候选规则与复算](reports/2026-12-09-policy-agenda-shadow-audit/README.md)

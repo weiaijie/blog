@@ -19,8 +19,10 @@ from etf_research.publication import inside, read, sha, verify_bundle
 VERSIONED_RELEASE_FILES = {
     'CONTINUATION.md',
     'PROJECT_PLAN.md',
+    'README.md',
     'docs/CURRENT_STATUS.md',
     'frontend/src/views/ObservationCoverage.vue',
+    'frontend/src/views/Overview.vue',
     'scripts/audit_sse_market_breadth.py',
     'scripts/observation_breadth_status.py',
     'scripts/serve_market.py',
