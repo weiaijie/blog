@@ -1,5 +1,7 @@
 # 自主接续入口
 
+本次执行按用户要求以 20 轮为上限，复验和 GitHub 读回后暂停 Codex 长期目标。Ubuntu 沿用原排程。恢复时先查实际定时回执、额度和 GitHub 最新提交。[逐轮清单与水位](reports/2026-12-09-20-round-checkpoint/README.md)
+
 12 月 7–8 日各六次已执行采集被阻断、两次重启请求未启动进程。两天均在 17:10 完成最终三源准入，赶在 20:15 前。[正式回执与日志](reports/2026-12-09-close-source-retries/README.md)
 
 18 户截至 12 月 8 日的风险报告已列出三段已解除的单日预警。期末无开启的预警区间，252 日指标仍缺样本。[首次触发和解除记录](reports/2026-12-09-forward-risk-window/README.md)
