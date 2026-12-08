@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+Ubuntu 当前 14 个定时器在排程，16 个服务定义已按 Git 核验。广度上次定时失败继续可查。[实际定时器和源码对照](../reports/2026-12-09-runtime-deployment-audit/README.md)
+
 Ubuntu 工作台的活动账户、来源、回执和前端构建清单已用新的只读命令核验，12 月 8 日检查点有效。[运行验收](../reports/2026-12-09-live-runtime-verification/README.md)
 
 工作台首页已显示资料采集、盘前输入、五日结果和样本外评估的动态清单，口径与 Agent 一致。[清单与验收](../reports/2026-12-09-workbench-research-checklist/README.md)

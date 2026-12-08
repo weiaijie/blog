@@ -1,5 +1,7 @@
 # 自主接续入口
 
+Ubuntu 14 个定时器和 16 份服务定义与 Git 对齐，运行入口与共享源码的具体版差已核对。广度服务仍保留上次定时失败，下一触发已经排程。[真实单元和源码对照](reports/2026-12-09-runtime-deployment-audit/README.md)
+
 工作台活动目录可从可信 Git 检出用 `verify_project.py --live-root` 核验，已对 12 月 8 日账户检查点和真实运行目录实测。历史发布和归档恢复各使用原核验方式。[命令与实测](reports/2026-12-09-live-runtime-verification/README.md)
 
 工作台首页可查看前瞻研究清单。资料采集与盘前输入各用自己的应到日期，五日结果区分到期核验和持有中，样本外按四组分别报配对日。[清单与验收](reports/2026-12-09-workbench-research-checklist/README.md)

@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-08T16:46:08.910097+00:00",
+  "units": {
+    "etf-research-archive.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "83ed06481f337ceb9ca1683002eb5c3beccdb883c74c49a06914a5da7b4a0e91",
+        "installedSha256": "83ed06481f337ceb9ca1683002eb5c3beccdb883c74c49a06914a5da7b4a0e91"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 17:46:18 CST",
+      "entrypointNames": [
+        "scripts/archive_evidence.py"
+      ],
+      "entrypointFiles": {
+        "scripts/archive_evidence.py": {
+          "state": "different",
+          "referenceSha256": "6955366a9fe8e5ec2b277eb9f206ce11c369ea99be5c2b8fbba979f26650d54e",
+          "installedSha256": "d825def8c36965f1d5059e80e278dc8b077267c45c9e06077d52b45b0eda46d9"
+        }
+      }
+    },
+    "etf-research-archive.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "1f0df28801bbba87684363a362bbeb7ffc9fb1b9595efb3cb70db60c5ac4e507",
+        "installedSha256": "1f0df28801bbba87684363a362bbeb7ffc9fb1b9595efb3cb70db60c5ac4e507"
+      },
+      "triggeredUnits": [
+        "etf-research-archive.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 17:45:00 CST",
+      "nextTrigger": "Wed 2026-12-09 17:45:00 CST"
+    },
+    "etf-research-breadth-pilot.service": {
+      "loadState": "loaded",
+      "activeState": "failed",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "fe0a34da2bf2cf219074613d62364ea13755244296964818fee7800a65aaaa70",
+        "installedSha256": "fe0a34da2bf2cf219074613d62364ea13755244296964818fee7800a65aaaa70"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "exit-code",
+      "mainExitStatus": "1",
+      "mainExitedAt": "Tue 2026-12-08 18:35:13 CST",
+      "entrypointNames": [
+        "scripts/run_sse_market_breadth_pilot.py"
+      ],
+      "entrypointFiles": {
+        "scripts/run_sse_market_breadth_pilot.py": {
+          "state": "matched",
+          "referenceSha256": "7c1d6c3ac49018d7072e7dbf7faddfc874f65079f99ff71e9fa207e8f087135c",
+          "installedSha256": "7c1d6c3ac49018d7072e7dbf7faddfc874f65079f99ff71e9fa207e8f087135c"
+        }
+      }
+    },
+    "etf-research-breadth-pilot.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "1f863b983502412fb779ac3d2631a500468c6e62abd94e4dfb103f332d741d66",
+        "installedSha256": "1f863b983502412fb779ac3d2631a500468c6e62abd94e4dfb103f332d741d66"
+      },
+      "triggeredUnits": [
+        "etf-research-breadth-pilot.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 18:35:00 CST",
+      "nextTrigger": "Wed 2026-12-09 18:10:00 CST"
+    },
+    "etf-research-calendar-watch.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "7fba90f8e93a26787187d9c94f2df83ff4e937e4466de90c7c7647fbe7c1910a",
+        "installedSha256": "7fba90f8e93a26787187d9c94f2df83ff4e937e4466de90c7c7647fbe7c1910a"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 21:35:01 CST",
+      "entrypointNames": [
+        "scripts/discover_exchange_calendar.py"
+      ],
+      "entrypointFiles": {
+        "scripts/discover_exchange_calendar.py": {
+          "state": "matched",
+          "referenceSha256": "fe011b4059e42b03e5038d81a08a949870bb2bd73ca7ca2a94f8523fdf63600d",
+          "installedSha256": "fe011b4059e42b03e5038d81a08a949870bb2bd73ca7ca2a94f8523fdf63600d"
+        }
+      }
+    },
+    "etf-research-calendar-watch.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "d607b05e906c805735f01bae928c7e8400fb1e348a84ee744e810861c0a9066f",
+        "installedSha256": "d607b05e906c805735f01bae928c7e8400fb1e348a84ee744e810861c0a9066f"
+      },
+      "triggeredUnits": [
+        "etf-research-calendar-watch.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 21:35:00 CST",
+      "nextTrigger": "Wed 2026-12-09 08:05:00 CST"
+    },
+    "etf-research-daily.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "8c9e4b2c134b3bababe660a1ebbb0c5d073dace1b1e277f217ddc56b3ce45f9e",
+        "installedSha256": "8c9e4b2c134b3bababe660a1ebbb0c5d073dace1b1e277f217ddc56b3ce45f9e"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 17:10:16 CST",
+      "entrypointNames": [
+        "scripts/run_scheduled.py"
+      ],
+      "entrypointFiles": {
+        "scripts/run_scheduled.py": {
+          "state": "matched",
+          "referenceSha256": "c2c8b5dd091a85efb71b7f06f555fa559b20cbdc3adc02e0fbcd57940c34a46d",
+          "installedSha256": "c2c8b5dd091a85efb71b7f06f555fa559b20cbdc3adc02e0fbcd57940c34a46d"
+        }
+      }
+    },
+    "etf-research-daily.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "07fa98ab288fdc123c9638f9759212c31c3f294a4b6867161a754895aad6d2cd",
+        "installedSha256": "07fa98ab288fdc123c9638f9759212c31c3f294a4b6867161a754895aad6d2cd"
+      },
+      "triggeredUnits": [
+        "etf-research-daily.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 17:10:00 CST",
+      "nextTrigger": "Wed 2026-12-09 16:10:00 CST"
+    },
+    "etf-research-dashboard.service": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": true,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "cfcd4c3f00439be6099509a28288b17e795785a52b079442002d82c7fa649d31",
+        "installedSha256": "cfcd4c3f00439be6099509a28288b17e795785a52b079442002d82c7fa649d31"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": null,
+      "entrypointNames": [
+        "scripts/serve_market.py"
+      ],
+      "entrypointFiles": {
+        "scripts/serve_market.py": {
+          "state": "matched",
+          "referenceSha256": "b72c15a9f845c74ff71ba4ebc6e46ffcc33d1a5a8a771f30d99121e67f34191e",
+          "installedSha256": "b72c15a9f845c74ff71ba4ebc6e46ffcc33d1a5a8a771f30d99121e67f34191e"
+        }
+      }
+    },
+    "etf-research-decision.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "770c4f40174e354806e8486b29d9080164aa5f4af4cd925a011118dbd114a177",
+        "installedSha256": "770c4f40174e354806e8486b29d9080164aa5f4af4cd925a011118dbd114a177"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 08:52:14 CST",
+      "entrypointNames": [
+        "scripts/seal_observation_decision.py"
+      ],
+      "entrypointFiles": {
+        "scripts/seal_observation_decision.py": {
+          "state": "matched",
+          "referenceSha256": "99c76cb78b16850521354e54f6ee7b0fd0fe7cab4bdabd8aaa097d36e3a6abb6",
+          "installedSha256": "99c76cb78b16850521354e54f6ee7b0fd0fe7cab4bdabd8aaa097d36e3a6abb6"
+        }
+      }
+    },
+    "etf-research-decision.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "94ff66b4453b6ad55c37830c4ba632e8710ab58f3379c78987e3fc55ca80b919",
+        "installedSha256": "94ff66b4453b6ad55c37830c4ba632e8710ab58f3379c78987e3fc55ca80b919"
+      },
+      "triggeredUnits": [
+        "etf-research-decision.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 08:52:00 CST",
+      "nextTrigger": "Wed 2026-12-09 08:52:00 CST"
+    },
+    "etf-research-evaluation.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "19afb955fa30101d08872cb0d07294b74a77c4614a79094719110f80b3e40f28",
+        "installedSha256": "19afb955fa30101d08872cb0d07294b74a77c4614a79094719110f80b3e40f28"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 20:45:01 CST",
+      "entrypointNames": [
+        "scripts/seal_observation_evaluation.py"
+      ],
+      "entrypointFiles": {
+        "scripts/seal_observation_evaluation.py": {
+          "state": "matched",
+          "referenceSha256": "38f24f36fdc32eee21995d353d82651dd9ce9f3ab6bea012aecdc68f4ee26d97",
+          "installedSha256": "38f24f36fdc32eee21995d353d82651dd9ce9f3ab6bea012aecdc68f4ee26d97"
+        }
+      }
+    },
+    "etf-research-evaluation.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "984ad20d63e6a17e644f618ef9345cbf3dbef90314173518f72822caa993fafa",
+        "installedSha256": "984ad20d63e6a17e644f618ef9345cbf3dbef90314173518f72822caa993fafa"
+      },
+      "triggeredUnits": [
+        "etf-research-evaluation.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 20:45:00 CST",
+      "nextTrigger": "Wed 2026-12-09 20:45:00 CST"
+    },
+    "etf-research-forecast.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "f70b70707f4698620d40042bf3ad642e499dc080130872172077ea34bbc8628f",
+        "installedSha256": "f70b70707f4698620d40042bf3ad642e499dc080130872172077ea34bbc8628f"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 08:53:00 CST",
+      "entrypointNames": [
+        "scripts/seal_observation_forecasts.py"
+      ],
+      "entrypointFiles": {
+        "scripts/seal_observation_forecasts.py": {
+          "state": "matched",
+          "referenceSha256": "e6a60cc3362fff8c5f36bbe5b6876cd0e943e0c193eae143c3b55cca378deab2",
+          "installedSha256": "e6a60cc3362fff8c5f36bbe5b6876cd0e943e0c193eae143c3b55cca378deab2"
+        }
+      }
+    },
+    "etf-research-forecast.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "d35c864cc68b7d15334e9ddcddb16a312b71c2be9480ffc7eeeb175cb0c09836",
+        "installedSha256": "d35c864cc68b7d15334e9ddcddb16a312b71c2be9480ffc7eeeb175cb0c09836"
+      },
+      "triggeredUnits": [
+        "etf-research-forecast.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 08:53:00 CST",
+      "nextTrigger": "Wed 2026-12-09 08:53:00 CST"
+    },
+    "etf-research-health.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "a8474b2ae4afc5e1e725c648eb13cd51d3f5c70992085db267cab371d5145bab",
+        "installedSha256": "a8474b2ae4afc5e1e725c648eb13cd51d3f5c70992085db267cab371d5145bab"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Wed 2026-12-09 00:45:02 CST",
+      "entrypointNames": [
+        "scripts/check_health.py"
+      ],
+      "entrypointFiles": {
+        "scripts/check_health.py": {
+          "state": "matched",
+          "referenceSha256": "c22edd5c2cdb952ad0d2faedfbf48951ef4cf135cc93a144210fa3e30a2a057a",
+          "installedSha256": "c22edd5c2cdb952ad0d2faedfbf48951ef4cf135cc93a144210fa3e30a2a057a"
+        }
+      }
+    },
+    "etf-research-health.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "62b333aa7dd2ce661d7d82a079c28e9abf0bdb4ff063537c5e93fe0b5c711259",
+        "installedSha256": "62b333aa7dd2ce661d7d82a079c28e9abf0bdb4ff063537c5e93fe0b5c711259"
+      },
+      "triggeredUnits": [
+        "etf-research-health.service"
+      ],
+      "lastTrigger": "Wed 2026-12-09 00:45:00 CST",
+      "nextTrigger": "Wed 2026-12-09 01:00:00 CST"
+    },
+    "etf-research-independent-backup.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "7fca6ae24ddc8ccf0527dff2cdf40a29d60138f089679396e02d041dad691f34",
+        "installedSha256": "7fca6ae24ddc8ccf0527dff2cdf40a29d60138f089679396e02d041dad691f34"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 22:20:37 CST",
+      "entrypointNames": [
+        "scripts/backup_independent_observations.py"
+      ],
+      "entrypointFiles": {
+        "scripts/backup_independent_observations.py": {
+          "state": "different",
+          "referenceSha256": "1ce922b6287e81a28cb44c1012523652ee0bc41b1fde14d922ff8c8ae9f922f7",
+          "installedSha256": "fba500fe7abc11ee6a3ac35b8281763e227363bbc343760f623e5218bf5ffe8c"
+        }
+      }
+    },
+    "etf-research-label.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "ad73b25d4f6e82b2440d0aace0d32220431b836e67ae2f399eadfc14d8a22b19",
+        "installedSha256": "ad73b25d4f6e82b2440d0aace0d32220431b836e67ae2f399eadfc14d8a22b19"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 20:15:04 CST",
+      "entrypointNames": [
+        "scripts/seal_observation_labels.py"
+      ],
+      "entrypointFiles": {
+        "scripts/seal_observation_labels.py": {
+          "state": "matched",
+          "referenceSha256": "5ca58a938cd8002fab2bc488fdd8068b89ef651c07509192e21460ec35a82c86",
+          "installedSha256": "5ca58a938cd8002fab2bc488fdd8068b89ef651c07509192e21460ec35a82c86"
+        }
+      }
+    },
+    "etf-research-label.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "e80535a309adb9d03639e2442a0202fd0a2dea5059a1194d62414526d4e01cd1",
+        "installedSha256": "e80535a309adb9d03639e2442a0202fd0a2dea5059a1194d62414526d4e01cd1"
+      },
+      "triggeredUnits": [
+        "etf-research-label.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 20:15:00 CST",
+      "nextTrigger": "Wed 2026-12-09 20:15:00 CST"
+    },
+    "etf-research-model.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "1bcf7264d80da7d37442c24b94722b5ef620211a8a05070e3d84f217ca9e6f7c",
+        "installedSha256": "1bcf7264d80da7d37442c24b94722b5ef620211a8a05070e3d84f217ca9e6f7c"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 07:45:00 CST",
+      "entrypointNames": [
+        "scripts/train_observation_models.py"
+      ],
+      "entrypointFiles": {
+        "scripts/train_observation_models.py": {
+          "state": "matched",
+          "referenceSha256": "69d1e75d2d15a2afe943a7e405f900023b5bf0a6958cee6c08939555c6bc3b4d",
+          "installedSha256": "69d1e75d2d15a2afe943a7e405f900023b5bf0a6958cee6c08939555c6bc3b4d"
+        }
+      }
+    },
+    "etf-research-model.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "23c77861ba30bf2af6da4d45194c9a912600787032422193afcf8d86de4af58a",
+        "installedSha256": "23c77861ba30bf2af6da4d45194c9a912600787032422193afcf8d86de4af58a"
+      },
+      "triggeredUnits": [
+        "etf-research-model.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 07:45:00 CST",
+      "nextTrigger": "Wed 2026-12-09 07:45:00 CST"
+    },
+    "etf-research-monthly-coverage.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "e3a75fafa6f3776a80c69f4ec8c57a68328f7eb7e87e25b1081c56ff96ee9119",
+        "installedSha256": "e3a75fafa6f3776a80c69f4ec8c57a68328f7eb7e87e25b1081c56ff96ee9119"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 21:05:00 CST",
+      "entrypointNames": [
+        "scripts/seal_observation_monthly.py"
+      ],
+      "entrypointFiles": {
+        "scripts/seal_observation_monthly.py": {
+          "state": "different",
+          "referenceSha256": "f14c25f2a2d1d6bb0412a8250b2f6728f725402f1e4bf7829f60d317eff6edab",
+          "installedSha256": "beaf1bee7208fca5b448b4be0a9d380d68fd3720a3c232bd30777f5c62d65066"
+        }
+      }
+    },
+    "etf-research-monthly-coverage.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "a70924f7ebcc5fd0bf3ad25f73310981adfff81e29dc4fe6e7e750883e198015",
+        "installedSha256": "a70924f7ebcc5fd0bf3ad25f73310981adfff81e29dc4fe6e7e750883e198015"
+      },
+      "triggeredUnits": [
+        "etf-research-monthly-coverage.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 21:05:00 CST",
+      "nextTrigger": "Wed 2026-12-09 21:05:00 CST"
+    },
+    "etf-research-observation-export.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "8c64d3bd4c5608616f9d48e91ca6393c3a761fd8cc13a7e78d03e9fb39202a8c",
+        "installedSha256": "8c64d3bd4c5608616f9d48e91ca6393c3a761fd8cc13a7e78d03e9fb39202a8c"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 22:20:07 CST",
+      "entrypointNames": [
+        "scripts/run_observation_export.py"
+      ],
+      "entrypointFiles": {
+        "scripts/run_observation_export.py": {
+          "state": "matched",
+          "referenceSha256": "8c82de88fc124dccb28ea04cd189a93ecd261c356fbd9bde1555a981f67f42b1",
+          "installedSha256": "8c82de88fc124dccb28ea04cd189a93ecd261c356fbd9bde1555a981f67f42b1"
+        }
+      }
+    },
+    "etf-research-observation-export.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "b135d76aa71bb6b059d95056b0fd1f5b7fb23052189681e2907efe2746e75ec4",
+        "installedSha256": "b135d76aa71bb6b059d95056b0fd1f5b7fb23052189681e2907efe2746e75ec4"
+      },
+      "triggeredUnits": [
+        "etf-research-observation-export.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 22:20:00 CST",
+      "nextTrigger": "Wed 2026-12-09 22:20:00 CST"
+    },
+    "etf-research-observation.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "c0ae79af95e482949ffbbe0af4efc1545dd4443bb3f324730ffb54b0b1fb77ce",
+        "installedSha256": "c0ae79af95e482949ffbbe0af4efc1545dd4443bb3f324730ffb54b0b1fb77ce"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 19:40:03 CST",
+      "entrypointNames": [
+        "scripts/run_research_observation.py"
+      ],
+      "entrypointFiles": {
+        "scripts/run_research_observation.py": {
+          "state": "matched",
+          "referenceSha256": "8af150e70c204d356d84afd7c22fc62ca15a47ba36a02009860352b90e53fa07",
+          "installedSha256": "8af150e70c204d356d84afd7c22fc62ca15a47ba36a02009860352b90e53fa07"
+        }
+      }
+    },
+    "etf-research-observation.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "29e2157130f02b0db0d4900b0d1cc21e8c577de94312d07b96888d9f39357fe4",
+        "installedSha256": "29e2157130f02b0db0d4900b0d1cc21e8c577de94312d07b96888d9f39357fe4"
+      },
+      "triggeredUnits": [
+        "etf-research-observation.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 19:40:00 CST",
+      "nextTrigger": "Wed 2026-12-09 08:25:00 CST"
+    },
+    "etf-research-opening.service": {
+      "loadState": "loaded",
+      "activeState": "inactive",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "ac552425920093467017a81c5d59d82801a16f091cb0cef21a94eb67564efb27",
+        "installedSha256": "ac552425920093467017a81c5d59d82801a16f091cb0cef21a94eb67564efb27"
+      },
+      "workingDirectoryMatches": true,
+      "entrypointNamesMatch": true,
+      "result": "success",
+      "mainExitStatus": "0",
+      "mainExitedAt": "Tue 2026-12-08 09:28:00 CST",
+      "entrypointNames": [
+        "scripts/observe_opening_quotes.py"
+      ],
+      "entrypointFiles": {
+        "scripts/observe_opening_quotes.py": {
+          "state": "matched",
+          "referenceSha256": "3fdc86a4cf95691837e1f125e2055198f7233c7cc95373cf98b5a4bc72062e74",
+          "installedSha256": "3fdc86a4cf95691837e1f125e2055198f7233c7cc95373cf98b5a4bc72062e74"
+        }
+      }
+    },
+    "etf-research-opening.timer": {
+      "loadState": "loaded",
+      "activeState": "active",
+      "hasDropIns": false,
+      "needsDaemonReload": false,
+      "fragment": {
+        "state": "matched",
+        "referenceSha256": "d7bf0cf8a0349ba9bab094384e7ac95bafef847186767f925a16afc047b7cf0a",
+        "installedSha256": "d7bf0cf8a0349ba9bab094384e7ac95bafef847186767f925a16afc047b7cf0a"
+      },
+      "triggeredUnits": [
+        "etf-research-opening.service"
+      ],
+      "lastTrigger": "Tue 2026-12-08 09:28:00 CST",
+      "nextTrigger": "Wed 2026-12-09 09:26:00 CST"
+    }
+  },
+  "selectedSharedFiles": {
+    "accounts_and_workbench": {
+      "PROTOCOL_V1.md": {
+        "state": "matched",
+        "referenceSha256": "c48927e3535d2d4221d2f96a8b3e9d20409d8e4bf6911b1ff414321189eacbfc",
+        "installedSha256": "c48927e3535d2d4221d2f96a8b3e9d20409d8e4bf6911b1ff414321189eacbfc"
+      },
+      "scripts/audit_sse_market_breadth.py": {
+        "state": "matched",
+        "referenceSha256": "a426b64c3a7c248ffb75db85eb28c5a63e09ac0f3de4994beab9c8c6c950364d",
+        "installedSha256": "a426b64c3a7c248ffb75db85eb28c5a63e09ac0f3de4994beab9c8c6c950364d"
+      },
+      "scripts/run_daily.py": {
+        "state": "matched",
+        "referenceSha256": "aa108a3538ebc4b2ffb9a14cd8da76aa3fee78d41a04ec8d2ef0e10c31f47d21",
+        "installedSha256": "aa108a3538ebc4b2ffb9a14cd8da76aa3fee78d41a04ec8d2ef0e10c31f47d21"
+      },
+      "scripts/verify_project.py": {
+        "state": "different",
+        "referenceSha256": "69035de240254c79b3faca5b069367c5f4e440a658abbd3ff1311e929ceddfcb",
+        "installedSha256": "b8e51e504883f90a608077de6230100a89e78eb4b2c35efcdcbfedafabb2b069"
+      },
+      "site/workbench/.vite/manifest.json": {
+        "state": "matched",
+        "referenceSha256": "cbeaff6278578b25d70dbf88a2e9b0237897c36ce7ee0127426d764d907fd5ee",
+        "installedSha256": "cbeaff6278578b25d70dbf88a2e9b0237897c36ce7ee0127426d764d907fd5ee"
+      },
+      "site/workbench/index.html": {
+        "state": "matched",
+        "referenceSha256": "1139bbee172792aa7d5657b18c63653fcebfb0696909d53069d4722739480fc4",
+        "installedSha256": "1139bbee172792aa7d5657b18c63653fcebfb0696909d53069d4722739480fc4"
+      },
+      "src/etf_research/accounting.py": {
+        "state": "matched",
+        "referenceSha256": "fb84f2a01632529287a5c24c26f3ee40f124d4717bfb902c83551036b546ad56",
+        "installedSha256": "fb84f2a01632529287a5c24c26f3ee40f124d4717bfb902c83551036b546ad56"
+      },
+      "src/etf_research/baselines.py": {
+        "state": "matched",
+        "referenceSha256": "6670f22463069640b23c1f72b3dcc0f531160781e2bc73cc61ce9cd7d24e3f5b",
+        "installedSha256": "6670f22463069640b23c1f72b3dcc0f531160781e2bc73cc61ce9cd7d24e3f5b"
+      },
+      "src/etf_research/data.py": {
+        "state": "matched",
+        "referenceSha256": "53ce725951c7ffecde8384eb838879c23b5110ddd41730519cf6eb3dddf7998c",
+        "installedSha256": "53ce725951c7ffecde8384eb838879c23b5110ddd41730519cf6eb3dddf7998c"
+      },
+      "src/etf_research/forward.py": {
+        "state": "matched",
+        "referenceSha256": "dcc7f0d7c0e043dc4d15839f002bc933092ed956fc1dbec501eafbd1f7204456",
+        "installedSha256": "dcc7f0d7c0e043dc4d15839f002bc933092ed956fc1dbec501eafbd1f7204456"
+      }
+    },
+    "independent_observation": {
+      "PROTOCOL_OBSERVATION_V1.md": {
+        "state": "matched",
+        "referenceSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+        "installedSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045"
+      },
+      "config/research_observation.json": {
+        "state": "matched",
+        "referenceSha256": "c1784343ca447dff3e482656924d5bf8329e40d483b14d4709ec09a9182b8f6d",
+        "installedSha256": "c1784343ca447dff3e482656924d5bf8329e40d483b14d4709ec09a9182b8f6d"
+      },
+      "scripts/policy_source_watch.py": {
+        "state": "matched",
+        "referenceSha256": "b4dd9ffeb5d511ec6de73869606ba82756c8b2ea74a30279d3925e4e13311b9b",
+        "installedSha256": "b4dd9ffeb5d511ec6de73869606ba82756c8b2ea74a30279d3925e4e13311b9b"
+      },
+      "scripts/observation_labels.py": {
+        "state": "matched",
+        "referenceSha256": "8375257d1d7ccef420d5387413872cfee8af1ff016e642b39dfe6860bc464d44",
+        "installedSha256": "8375257d1d7ccef420d5387413872cfee8af1ff016e642b39dfe6860bc464d44"
+      },
+      "src/etf_research/observation_experiment.py": {
+        "state": "matched",
+        "referenceSha256": "7bc47907d78ed9700691f7f4334803993d2740856793ae185abc773210d951f7",
+        "installedSha256": "7bc47907d78ed9700691f7f4334803993d2740856793ae185abc773210d951f7"
+      },
+      "src/etf_research/observation_slots.py": {
+        "state": "matched",
+        "referenceSha256": "b449b53ed4fabede060f42350389b271593d40b01035eedd564ec9a41aaeef04",
+        "installedSha256": "b449b53ed4fabede060f42350389b271593d40b01035eedd564ec9a41aaeef04"
+      }
+    }
+  },
+  "referenceCommit": "e35260b2c6f156940b21264af850d316d3872de6",
+  "hostTimeZone": "Asia/Shanghai",
+  "entrypointFunctionDifferences": {
+    "scripts/archive_evidence.py": {
+      "referenceOnly": [],
+      "installedOnly": [],
+      "changed": [
+        "main"
+      ]
+    },
+    "scripts/backup_independent_observations.py": {
+      "referenceOnly": [
+        "recovery_preflight"
+      ],
+      "installedOnly": [],
+      "changed": [
+        "main",
+        "recover"
+      ]
+    },
+    "scripts/seal_observation_monthly.py": {
+      "referenceOnly": [
+        "monthly_research_view"
+      ],
+      "installedOnly": [],
+      "changed": []
+    }
+  }
+}
