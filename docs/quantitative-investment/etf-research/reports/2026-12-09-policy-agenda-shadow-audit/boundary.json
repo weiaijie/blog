@@ -1,0 +1,55 @@
+[
+  {
+    "schemaVersion": 1,
+    "asOf": "2026-12-07T19:40:03.860106+08:00",
+    "scope": "gov_list_only",
+    "rulePatterns": {
+      "politburo_economic_agenda": "^中共中央政治局(?:召开会议|举行会议).*?(?:分析|研究|部署|讨论).{0,32}(?:经济工作|经济形势)",
+      "central_economic_work_conference": "^中央经济工作会议(?:在.{1,12})?(?:举行|召开)"
+    },
+    "archivedAttempts": 32,
+    "screenedDirectories": 32,
+    "unavailableDirectories": [],
+    "archiveIssues": {
+      "2026-12-07": [
+        {
+          "id": "20261207T114000Z-f05c78c8",
+          "status": "pending_archive"
+        }
+      ]
+    },
+    "candidates": [],
+    "admittedToFrozenInput": false
+  },
+  {
+    "schemaVersion": 1,
+    "asOf": "2026-12-07T19:40:03.860107+08:00",
+    "scope": "gov_list_only",
+    "rulePatterns": {
+      "politburo_economic_agenda": "^中共中央政治局(?:召开会议|举行会议).*?(?:分析|研究|部署|讨论).{0,32}(?:经济工作|经济形势)",
+      "central_economic_work_conference": "^中央经济工作会议(?:在.{1,12})?(?:举行|召开)"
+    },
+    "archivedAttempts": 33,
+    "screenedDirectories": 33,
+    "unavailableDirectories": [],
+    "archiveIssues": {},
+    "candidates": [
+      {
+        "url": "https://www.gov.cn/yaowen/liebiao/202612/content_7088062.htm",
+        "title": "中共中央政治局召开会议 分析研究2027年经济工作 研究部署党风廉政建设和反腐败工作 中共中央总书记习近平主持会议",
+        "indexDate": "2026-12-07",
+        "kind": "politburo_economic_agenda",
+        "appearances": [
+          {
+            "indexReceivedAt": "2026-12-07T11:40:00.902337+00:00",
+            "archiveVerifiedAt": "2026-12-07T11:40:03.860107+00:00",
+            "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+            "directorySha256": "8d097067f553d78458352cd9ef48d1552937fe62e1eac9ac7096e8b3195bb135",
+            "directoryPath": "reports/research-observation/runs/2026-12-07/20261207T114000Z-f05c78c8/inputs/20261207T114000Z-6ec85709-policy-etf-day/gov_list.body"
+          }
+        ]
+      }
+    ],
+    "admittedToFrozenInput": false
+  }
+]

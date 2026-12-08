@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-08T22:20:00.656876+08:00",
+  "scope": "gov_list_only",
+  "rulePatterns": {
+    "politburo_economic_agenda": "^中共中央政治局(?:召开会议|举行会议).*?(?:分析|研究|部署|讨论).{0,32}(?:经济工作|经济形势)",
+    "central_economic_work_conference": "^中央经济工作会议(?:在.{1,12})?(?:举行|召开)"
+  },
+  "archivedAttempts": 35,
+  "screenedDirectories": 35,
+  "unavailableDirectories": [],
+  "archiveIssues": {},
+  "candidates": [
+    {
+      "url": "https://www.gov.cn/yaowen/liebiao/202612/content_7088062.htm",
+      "title": "中共中央政治局召开会议 分析研究2027年经济工作 研究部署党风廉政建设和反腐败工作 中共中央总书记习近平主持会议",
+      "indexDate": "2026-12-07",
+      "kind": "politburo_economic_agenda",
+      "appearances": [
+        {
+          "indexReceivedAt": "2026-12-07T11:40:00.902337+00:00",
+          "archiveVerifiedAt": "2026-12-07T11:40:03.860107+00:00",
+          "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+          "directorySha256": "8d097067f553d78458352cd9ef48d1552937fe62e1eac9ac7096e8b3195bb135",
+          "directoryPath": "reports/research-observation/runs/2026-12-07/20261207T114000Z-f05c78c8/inputs/20261207T114000Z-6ec85709-policy-etf-day/gov_list.body"
+        },
+        {
+          "indexReceivedAt": "2026-12-08T00:25:00.953458+00:00",
+          "archiveVerifiedAt": "2026-12-08T00:25:05.062468+00:00",
+          "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+          "directorySha256": "822c9209eaba783e2ca2fbdfbcf85ce1005e09a4192744f2a8e4eedb4a2bb51e",
+          "directoryPath": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45/inputs/20261208T002500Z-65b45e85-policy-etf-day/gov_list.body"
+        },
+        {
+          "indexReceivedAt": "2026-12-08T11:40:00.863908+00:00",
+          "archiveVerifiedAt": "2026-12-08T11:40:03.802988+00:00",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+          "directorySha256": "5155f084c09799ab5f87b0d789a424ad3ecd33e767da202d5f143fcf1cea8ac5",
+          "directoryPath": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a/inputs/20261208T114000Z-4dea718f-policy-etf-day/gov_list.body"
+        }
+      ]
+    }
+  ],
+  "admittedToFrozenInput": false
+}
