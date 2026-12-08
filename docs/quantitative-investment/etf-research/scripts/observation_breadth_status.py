@@ -177,8 +177,12 @@ def breadth_view(project, root, primary, secondary, day, observed):
             rows.append(row)
     qualified = [row for row in rows if row.get('slot') and row['state']=='verified']
     best = max(qualified,key=lambda row:instant(row['readyAt']),default=None)
+    manual = max((row for row in rows if row['mode']=='manual' and row['state']=='verified'),
+                 key=lambda row:instant(row['readyAt']),default=None)
+    reference = (dict(manual['sample'], snapshot=manual['snapshot'], mode='manual', readyAt=manual['readyAt'])
+                 if manual is not None else reference_sample(primary,secondary,observed))
     result = dict(day=str(day),asOf=observed.isoformat(),pilotStartedOn=str(FIRST_SCHEDULED),
-                  attempts=rows,scheduledSample=best,referenceSample=reference_sample(primary,secondary,observed),
+                  attempts=rows,scheduledSample=best,referenceSample=reference,
                   slots=[],nextSlot=None)
     if day<FIRST_SCHEDULED:
         return dict(result,state='before_pilot')

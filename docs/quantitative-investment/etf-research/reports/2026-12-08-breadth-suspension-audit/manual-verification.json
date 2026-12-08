@@ -1,0 +1,149 @@
+{
+  "run": "6f60815532cf4ef890a82837b0c0130c",
+  "delivery": {
+    "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+    "checkedAt": "2026-12-08T15:35:42.548794+00:00",
+    "trigger": null,
+    "evidenceManifestSha256": "bc9b3285972589ce4ad8fcf48f120fd79fd55c096252cb877f516740dbb980db",
+    "mirrorStatus": "verified",
+    "mirrorReceiptSha256": "44dda735a825d11d74e55f6a450b9e861002904ea1a57e766b66cb9429fc3fe3"
+  },
+  "restoredFiles": 68,
+  "before": {
+    "day": "2026-12-08",
+    "asOf": "2026-12-08T15:35:42.548793+00:00",
+    "pilotStartedOn": "2026-12-04",
+    "attempts": [
+      {
+        "run": "48c53a83f5244ca6b917d9674bc8a2e3",
+        "mode": "scheduled",
+        "startedAt": "2026-12-08T10:35:00.686493+00:00",
+        "slot": "2026-12-08T18:35:00+08:00",
+        "state": "blocked",
+        "readyAt": "2026-12-08T10:35:13.340181+00:00",
+        "lastCheckedAt": "2026-12-08T10:35:13.340181+00:00",
+        "snapshot": "e619e856e113aa1af853102cb60bed4b33977bbe07e0bf774bbb85dbd7d751dd",
+        "sample": null,
+        "mirrorVerified": true
+      },
+      {
+        "run": "6f60815532cf4ef890a82837b0c0130c",
+        "mode": "manual",
+        "startedAt": "2026-12-08T15:35:23.283786+00:00",
+        "slot": null,
+        "state": "pending_receipt",
+        "readyAt": null,
+        "lastCheckedAt": null,
+        "snapshot": null,
+        "sample": null
+      },
+      {
+        "run": "bd49224059ce473cbc38195397892af8",
+        "mode": "scheduled",
+        "startedAt": "2026-12-08T10:10:00.690807+00:00",
+        "slot": "2026-12-08T18:10:00+08:00",
+        "state": "blocked",
+        "readyAt": "2026-12-08T10:10:08.236153+00:00",
+        "lastCheckedAt": "2026-12-08T10:10:08.236153+00:00",
+        "snapshot": "86bb9cc039a2674fd74e38666550db94ba88ef6aec3fceaebd183209176f2364",
+        "sample": null,
+        "mirrorVerified": true
+      }
+    ],
+    "scheduledSample": null,
+    "referenceSample": {
+      "day": "2026-12-03",
+      "quoteAt": "2026-12-03T16:29:03+08:00",
+      "eligibleStocks": 2314,
+      "movement": {
+        "up": 1533,
+        "down": 707,
+        "flat": 74
+      },
+      "advancingShare": "0.6624891961970613656006914434",
+      "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+      "mode": "manual"
+    },
+    "slots": [
+      "2026-12-08T18:10:00+08:00",
+      "2026-12-08T18:35:00+08:00"
+    ],
+    "nextSlot": null,
+    "state": "source_blocked"
+  },
+  "after": {
+    "day": "2026-12-08",
+    "asOf": "2026-12-08T15:35:42.548794+00:00",
+    "pilotStartedOn": "2026-12-04",
+    "attempts": [
+      {
+        "run": "48c53a83f5244ca6b917d9674bc8a2e3",
+        "mode": "scheduled",
+        "startedAt": "2026-12-08T10:35:00.686493+00:00",
+        "slot": "2026-12-08T18:35:00+08:00",
+        "state": "blocked",
+        "readyAt": "2026-12-08T10:35:13.340181+00:00",
+        "lastCheckedAt": "2026-12-08T10:35:13.340181+00:00",
+        "snapshot": "e619e856e113aa1af853102cb60bed4b33977bbe07e0bf774bbb85dbd7d751dd",
+        "sample": null,
+        "mirrorVerified": true
+      },
+      {
+        "run": "6f60815532cf4ef890a82837b0c0130c",
+        "mode": "manual",
+        "startedAt": "2026-12-08T15:35:23.283786+00:00",
+        "slot": null,
+        "state": "verified",
+        "readyAt": "2026-12-08T15:35:42.548794+00:00",
+        "lastCheckedAt": "2026-12-08T15:35:42.548794+00:00",
+        "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+        "sample": {
+          "day": "2026-12-08",
+          "quoteAt": "2026-12-08T16:29:07+08:00",
+          "eligibleStocks": 2315,
+          "movement": {
+            "up": 2127,
+            "down": 168,
+            "flat": 20
+          },
+          "advancingShare": "0.9187904967602591792656587473"
+        },
+        "mirrorVerified": true
+      },
+      {
+        "run": "bd49224059ce473cbc38195397892af8",
+        "mode": "scheduled",
+        "startedAt": "2026-12-08T10:10:00.690807+00:00",
+        "slot": "2026-12-08T18:10:00+08:00",
+        "state": "blocked",
+        "readyAt": "2026-12-08T10:10:08.236153+00:00",
+        "lastCheckedAt": "2026-12-08T10:10:08.236153+00:00",
+        "snapshot": "86bb9cc039a2674fd74e38666550db94ba88ef6aec3fceaebd183209176f2364",
+        "sample": null,
+        "mirrorVerified": true
+      }
+    ],
+    "scheduledSample": null,
+    "referenceSample": {
+      "day": "2026-12-08",
+      "quoteAt": "2026-12-08T16:29:07+08:00",
+      "eligibleStocks": 2315,
+      "movement": {
+        "up": 2127,
+        "down": 168,
+        "flat": 20
+      },
+      "advancingShare": "0.9187904967602591792656587473",
+      "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+      "mode": "manual",
+      "readyAt": "2026-12-08T15:35:42.548794+00:00"
+    },
+    "slots": [
+      "2026-12-08T18:10:00+08:00",
+      "2026-12-08T18:35:00+08:00"
+    ],
+    "nextSlot": null,
+    "state": "source_blocked"
+  },
+  "implementationSha256": "9c1266ea17fe20e9f653337c0de65c58215edcfe260adbcbf616fec22b84ea61"
+}
