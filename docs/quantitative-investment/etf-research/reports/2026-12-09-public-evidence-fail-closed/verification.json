@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "publicManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+  "intact": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 12,
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "liveComparison": null,
+    "restored": {
+      "asOf": "2026-12-08T14:20:00.656876+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 22,
+        "decisions": 7,
+        "evaluation": 12,
+        "labels": 3,
+        "monthly": 1,
+        "observation": 35,
+        "origin": 1,
+        "opening": 14,
+        "policy_review": 2
+      },
+      "archives": 94,
+      "files": 1077,
+      "restoredArchiveFiles": 2536,
+      "activates_services": false
+    }
+  },
+  "probes": {
+    "changedOpeningResponse": {
+      "error": "ValueError",
+      "evidence": "Exported batch 20261208T142000656876Z-5affe962 failed verification: Bundle hash mismatch: archive/objects/c4/c4f808db1a015bf76350cd76a602c39b438e7c06d6fd775f0b9748a4e7c879c8",
+      "destinationCreated": false
+    },
+    "missingLastBatchReceipt": {
+      "error": "FileNotFoundError",
+      "evidence": "[Errno 2] No such file or directory: '[isolated copy]/reports/research-observation-publication/batches/20261208T142000656876Z-5affe962/receipt.json'",
+      "destinationCreated": false
+    },
+    "omittedIntermediateBatch": {
+      "error": "ValueError",
+      "evidence": "Broken export chain: 20261208T142000656876Z-5affe962",
+      "destinationCreated": false
+    },
+    "laterThanVerifiedCutoff": {
+      "error": "ValueError",
+      "evidence": "Requested cutoff is later than verified public evidence: 2026-12-08T14:20:00.656876+00:00",
+      "destinationCreated": false
+    }
+  },
+  "preservedSource": {
+    "openingPath": "reports/research-opening/2026-12-08/aa992bcb8af0486f8046ae98717b43e0/records/510300.body",
+    "openingSha256": "c4f808db1a015bf76350cd76a602c39b438e7c06d6fd775f0b9748a4e7c879c8",
+    "receiptSha256": "886c6fc144d4375e38dd27b210e369b5bc54d6f268b3b7721cb1df1fe3f6d443"
+  }
+}

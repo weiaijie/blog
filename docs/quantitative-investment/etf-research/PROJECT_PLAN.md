@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+已用 12 批真实公开证据的隔离副本演练原件篡改、缺回执、链缺批和超水位，四种情况均在创建恢复目录前阻断。[演练与回执](reports/2026-12-09-public-evidence-fail-closed/README.md)
+
 首折已知窗口容量和最低缺口已接到正式工作台及 Agent，支持按原时点查看，桌面手机和旧接口调用已验收。[正式读回](reports/2026-12-09-training-calendar-workbench/README.md)
 
 首折训练按已核验日历及封存输入对账。已知日历最多提供 20 期，含政策比较最多 15 期，距 40 日门槛至少仍须从后续日历覆盖取得 20 或 25 期。[逐组样本缺口](reports/2026-12-09-first-fold-known-calendar-capacity/README.md)

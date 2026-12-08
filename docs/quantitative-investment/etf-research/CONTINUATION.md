@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 月 8 日公开证据恢复已复验完整副本及四种失败。继续按实际批次水位恢复，失败时核对具体回执或原件。[复现与失败原因](reports/2026-12-09-public-evidence-fail-closed/README.md)
+
 首折样本容量可从工作台「首折训练准入进度」与同源 Agent 请求查看。各组仍按冻结门槛积累样本。[上线验收](reports/2026-12-09-training-calendar-workbench/README.md)
 
 首折已知日历可以完整安排 20 个五日窗口，含政策两组的 5 个早期起点已知缺政策输入。后续实际训练以正式日历、各组封存输入和真实标签为准。[已知样本上限](reports/2026-12-09-first-fold-known-calendar-capacity/README.md)
