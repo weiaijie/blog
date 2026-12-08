@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+7 个盘前决策日的 14 个 ETF 份额净值输入全部复算一致，来源时间与计算和封存时间各自可查。[输入与时间对照](../reports/2026-12-09-fund-flow-decision-clock/README.md)
+
 7 个前瞻交易日的开盘与正式日线已通过交叉复验，14 份回执和日线的各自就绪边界可查。[跨时点核对](../reports/2026-12-09-opening-timeline-replay/README.md)
 
 12 月 8 日公开证据里的 346 条数值再次核验，相同日期字段未见数值修订。响应变化和最新缺证有单独记录。[来源版本](../reports/2026-12-09-source-versions-extension/README.md)
