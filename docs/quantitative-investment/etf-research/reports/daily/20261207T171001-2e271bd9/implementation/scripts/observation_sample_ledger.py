@@ -1,0 +1,160 @@
+"""Trace scheduled study days from source collection through the sealed assessment."""
+from collections import Counter
+from datetime import date, timedelta
+
+from observation_decision_status import FIRST_DECISION, SEALED_INPUT, decision_row
+from observation_evaluation_status import latest_evaluation
+from observation_forecast_status import forecast_row
+from observation_label_status import label_row
+from observation_out_of_sample import VARIANT_NAMES, calendar_plan
+from observation_status import archive_index, day_row, expected_days, view_attempt
+from seal_observation_decision import first_archive
+from etf_research.admission import completed_date
+from etf_research.evidence_archive import safe_path
+from etf_research.observation_decision_receipt import DECISIONS, deadline
+from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS, shifted_month
+from etf_research.policy_events import TZ, instant
+from etf_research.publication import read
+
+
+def assessment_by_day(report):
+    """Check that unique coverage rows account for each published gate count."""
+    indexed = {}
+    counts = {}
+    if report is None:
+        return indexed, counts
+    if set(report['comparisons']) != set(VARIANT_NAMES):
+        raise ValueError('Assessment does not cover the registered comparisons')
+    assessed_at = instant(report['asOf'])
+    for variant, group in report['comparisons'].items():
+        seen = set()
+        included = []
+        for item in group['coverage']:
+            day = item['entryDay']
+            if day in seen:
+                raise ValueError(f'Duplicate {variant} assessment date: {day}')
+            seen.add(day)
+            if item['reason'] is None:
+                if (item['labelStatus'] != 'evidence_complete' or not item.get('labelArchiveSha256')
+                        or item['forecastStatus'] != 'sealed_predictions' or not item.get('forecastArchiveSha256')):
+                    raise ValueError(f'Missing pair evidence for {variant} on {day}')
+                forecast_at = instant(item['forecastSealedAt'])
+                ready_at = instant(item['labelReadyAt'])
+                if not forecast_at <= deadline(date.fromisoformat(day)) < ready_at <= assessed_at:
+                    raise ValueError(f'Pair evidence falls outside the assessment clock for {variant} on {day}')
+                included.append(item)
+            indexed.setdefault(day, {})[variant] = item
+        actual = dict(completedPairs=len(included), quarters=len({item['fold'] for item in included}),
+                      independentEvents=len({event for item in included for event in item['eventIds']}))
+        if any(group['score'][key] != value for key, value in actual.items()):
+            raise ValueError(f'Daily assessment rows do not reconcile with the {variant} counts')
+        uses_policy = 'policyActiveCount' in VARIANTS[variant]
+        shortfall = dict(pairs=max(0, MIN_TEST-actual['completedPairs']),
+                         folds=max(0, MIN_QUARTERS-actual['quarters']),
+                         policyEvents=max(0, MIN_EVENTS-actual['independentEvents']) if uses_policy else 0)
+        if group['shortfall'] != shortfall:
+            raise ValueError(f'Daily assessment rows do not reconcile with the {variant} shortfall')
+        counts[variant] = actual
+    return indexed, counts
+
+
+def collection_day(day, entries, issues, observed):
+    key = day.isoformat()
+    result = day_row(key, True, entries, issues)
+    if result['status'] == 'missing' and day > completed_date(observed):
+        result['status'] = 'awaiting_market_close'
+    result['attempts'] = [view_attempt(receipt, record) for receipt, record in entries.get(key, ())]
+    result['firstQualified'] = next((item for item in result['attempts'] if item['qualified']), None)
+    return result
+
+
+def decision_inputs(root, day, decision, observed):
+    if decision['status'] not in SEALED_INPUT:
+        return dict(anchorDay=None, evidenceCutoff=None), min(observed, instant(decision['deadline']))
+    accepted = decision['latest']
+    path = safe_path(root, f'{DECISIONS}/{day}/{accepted["id"]}/records/inputs.json')
+    inputs = read(path)
+    return ({key: inputs[key] for key in ('anchorDay', 'evidenceCutoff', 'computedAt')},
+            instant(inputs['evidenceCutoff']))
+
+
+def sample_ledger(root, store, observed, *, assessment=None):
+    origin = first_archive(root, store, observed)
+    result = dict(schemaVersion=1, asOf=observed.astimezone(TZ).isoformat(), studyOrigin=origin)
+    if origin is None:
+        return dict(result, status='observation_origin_pending', rows=[])
+
+    start = date.fromisoformat(origin['date'])
+    end = shifted_month(start, 12)
+    last = min(end - timedelta(days=1), observed.astimezone(TZ).date())
+    days, unknown = expected_days(root, start, last, observed=observed)
+    before, _ = expected_days(root, start-timedelta(days=31), start-timedelta(days=1), observed=observed)
+    calendar = ([before[-1]] if before else []) + list(days)
+    anchors = dict(zip(calendar[1:], calendar))
+    config = read(root/'config/research_observation.json')
+    entries, issues = archive_index(root, store, config, observed, days=calendar)
+    collections = {day: collection_day(day, entries, issues, observed) for day in calendar}
+
+    if assessment is None:
+        assessment, assessment_issues = latest_evaluation(root, store, observed)
+    else:
+        assessment_issues = dict(unverified=0, pending=0)
+    receipt, report = assessment or (None, None)
+    if report is not None and report['studyOrigin'] not in (None, origin):
+        raise ValueError('Assessment belongs to a different study origin')
+    assessments, pairs = assessment_by_day(report) if report and report['studyOrigin'] else ({}, {})
+    phases = calendar_plan(root, start, observed)
+    fold_days = {day: fold for fold, phase in phases.items() for day in phase['calendar']}
+    eligible_windows = {window.entry for phase in phases.values() for window in phase['windows']}
+    first_fold = min(phases)
+
+    rows, model_cache = [], {}
+    for day in days:
+        collection = collections[day]
+        if day < FIRST_DECISION:
+            rows.append(dict(day=str(day), collection=collection, phase='prelaunch'))
+            continue
+        decision = decision_row(root, store, day, observed, planned=True, details=True)
+        inputs, reference_time = decision_inputs(root, day, decision, observed)
+        anchor = anchors.get(day)
+        if inputs['anchorDay'] is not None and inputs['anchorDay'] != str(anchor):
+            raise ValueError(f'Sealed decision anchor differs from the verified calendar on {day}')
+        source = collections.get(anchor)
+        first_good = source['firstQualified'] if source else None
+        source_at_decision = (instant(first_good['archivedAt']) <= reference_time) if first_good else (
+            False if source else None)
+        label = label_row(root, store, day, observed, decision)
+        forecast = forecast_row(root, store, day, observed, origin, decision, details=True, models=model_cache)
+        comparison = assessments.get(str(day), {})
+        fold = fold_days.get(day)
+        phase = ('initial_training' if day < first_fold else 'calendar_unverified' if fold is None else
+                 'out_of_sample' if day in eligible_windows else 'window_outside_fold')
+        rows.append(dict(day=str(day), phase=phase, fold=str(fold) if fold else None, collection=collection,
+                         decision=decision, inputClock=inputs, anchorDay=str(anchor) if anchor else None,
+                         anchorQualification=dict(qualifiedByReferenceTime=source_at_decision,
+                             referenceAt=reference_time.isoformat(), firstQualified=first_good),
+                         label=label, forecast=forecast, assessment=comparison))
+
+    rows_by_day = {row['day']: row for row in rows}
+    for day, comparisons in assessments.items():
+        row = rows_by_day.get(day)
+        if row is None:
+            raise ValueError(f'Assessment date outside the verified study calendar: {day}')
+        for variant, item in comparisons.items():
+            if item['reason'] is not None:
+                continue
+            label, forecast = row['label'], row['forecast']
+            if (row['phase'] != 'out_of_sample' or item['fold'] != row['fold']
+                    or label['status'] != 'evidence_complete' or forecast['status'] != 'sealed_predictions'
+                    or item['lastSession'] != label['sessions'][-1]
+                    or item['labelArchiveSha256'] != label['latest']['archiveSha256']
+                    or item['forecastArchiveSha256'] != forecast['latest']['archiveSha256']
+                    or instant(item['labelReadyAt']) != instant(label['readyAt'])
+                    or instant(item['forecastSealedAt']) != instant(forecast['readyAt'])):
+                raise ValueError(f'Qualified pair proof differs for {variant} on {day}')
+    return dict(result, status='verified', finalOn=str(end), calendarUnknownYear=unknown,
+                openingAnchor=collections.get(before[-1]) if before else None,
+                phases=dict(Counter(row['phase'] for row in rows)), assessments=pairs,
+                assessmentArchive=(dict(archiveSha256=receipt['archiveSha256'], archivedAt=receipt['archiveVerifiedAt'],
+                                        cutoffAt=report['asOf'], status=report['status']) if receipt else None),
+                assessmentIssues=assessment_issues, rows=rows)

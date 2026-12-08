@@ -8,20 +8,37 @@ ROOT = Path(__file__).resolve().parents[1]
 IMMUTABLE_MANIFEST = 'reports/2026-12-04-first-formal-five-session-label/manifest.json'
 sys.path.insert(0, str(ROOT/'src'))
 
-from etf_research.evidence_archive import compare, read_archive_manifest
+from audit_observation_repository import CATALOG, audit
+from etf_research.evidence_archive import compare, public_catalog_history_path, read_archive_manifest
 from etf_research.forward import PROTOCOL, digest, engine_digest
 from etf_research.publication import inside, read, sha, verify_bundle
 
 
-def verify(manifest, base):
+# These files advance with the repository. The historical release still pins
+# their original bytes for reproduction at its Git commit.
+VERSIONED_RELEASE_FILES = {
+    'CONTINUATION.md',
+    'PROJECT_PLAN.md',
+    'docs/CURRENT_STATUS.md',
+    'scripts/verify_project.py',
+}
+
+
+def verify(manifest, base, *, historical_release=False):
     items = json.loads(manifest.read_text())
+    checked = 0
     for name, expected in items.items():
+        if historical_release and name in VERSIONED_RELEASE_FILES:
+            continue
+        if historical_release and name == CATALOG and sha(inside(base, name)) != expected:
+            name = public_catalog_history_path(expected)
         path = base/name
         if not path.resolve().is_relative_to(base.resolve()):
             raise ValueError('Unsafe manifest path')
         if sha(path) != expected:
             raise ValueError('Hash mismatch: '+str(path))
-    return len(items)
+        checked += 1
+    return checked
 
 
 def verify_sources(root):
@@ -100,7 +117,10 @@ def verify_recovered(root, store, snapshot):
 
 def main():
     manifests, sources = verify_sources(ROOT)
-    entries = verify(ROOT/IMMUTABLE_MANIFEST, ROOT)
+    entries = verify(ROOT/IMMUTABLE_MANIFEST, ROOT, historical_release=True)
+    catalog = ROOT/CATALOG
+    if catalog.exists():
+        audit(ROOT, read(catalog))
     runtime = verify_runtime_records(ROOT)
     print('PASS integrity:', manifests, 'source manifests /', sources, 'source files;',
           entries, 'immutable entries; account', runtime['accountThrough'],

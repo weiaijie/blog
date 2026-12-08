@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-12-07T08:14:08.567337+00:00",
+  "mode": "scheduled",
+  "operation": "reports/operations/20261207T081408Z-972a2be2",
+  "unfinished_prior_operations": [],
+  "systemd_trigger": {
+    "daily_timer": true,
+    "invocation_id": "3ab5487a8b484c96bf142165e4f5ac1f",
+    "trigger_unix_usec": 1796337977715694,
+    "manager_clock": {
+      "timer": "etf-research-daily.timer",
+      "service": "etf-research-daily.service",
+      "invocation_id": "3ab5487a8b484c96bf142165e4f5ac1f",
+      "last_trigger_usec": 1796631000573368,
+      "start_limit_interval_usec": 1200000000
+    },
+    "manager_clock_error": null,
+    "manager_clock_checked_at": "2026-12-07T08:14:08.567205+00:00"
+  },
+  "finished_at_utc": "2026-12-07T08:14:12.267667+00:00",
+  "phase": "failed",
+  "exit_code": 1,
+  "result": {
+    "status": "blocked",
+    "bundle": "reports/daily/20261207T161409-995a1455",
+    "error_type": "ValueError",
+    "error": "New source has missing/extra exchange dates",
+    "account_published": false
+  },
+  "error": null,
+  "account_through": "2026-12-04",
+  "checkpoint_sha256": "9b84f53a917c3d8726e0cde83ab7b9026d41d3b0a0acd2f586b66d8112b11e28",
+  "account_changed": false,
+  "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+  "scheduler": {
+    "timer_enabled": "enabled",
+    "timer_active": "active",
+    "linger": "yes"
+  },
+  "last_success": {
+    "finished_at_utc": "2026-12-04T09:10:15.545438+00:00",
+    "operation": "reports/operations/20261204T091000Z-d26dacb8",
+    "mode": "scheduled"
+  },
+  "account_before": {
+    "schema_version": 1,
+    "as_of": "2026-12-04",
+    "checkpoint": "reports/daily/20261204T171001-25a961c9/forward_checkpoint.json",
+    "checkpoint_sha256": "9b84f53a917c3d8726e0cde83ab7b9026d41d3b0a0acd2f586b66d8112b11e28",
+    "bundle": "reports/daily/20261204T171001-25a961c9",
+    "dashboard": "reports/daily/20261204T171001-25a961c9/site/index.html",
+    "research_config": "reports/daily/20261204T171001-25a961c9/research.json",
+    "extensions_config": "reports/daily/20261204T171001-25a961c9/risk_extensions_config.json",
+    "bundle_manifest_sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+  },
+  "account_after": {
+    "schema_version": 1,
+    "as_of": "2026-12-04",
+    "checkpoint": "reports/daily/20261204T171001-25a961c9/forward_checkpoint.json",
+    "checkpoint_sha256": "9b84f53a917c3d8726e0cde83ab7b9026d41d3b0a0acd2f586b66d8112b11e28",
+    "bundle": "reports/daily/20261204T171001-25a961c9",
+    "dashboard": "reports/daily/20261204T171001-25a961c9/site/index.html",
+    "research_config": "reports/daily/20261204T171001-25a961c9/research.json",
+    "extensions_config": "reports/daily/20261204T171001-25a961c9/risk_extensions_config.json",
+    "bundle_manifest_sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+  }
+}
