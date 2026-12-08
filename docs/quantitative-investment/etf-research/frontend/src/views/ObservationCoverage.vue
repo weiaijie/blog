@@ -131,6 +131,10 @@ const trainingEndpoint = endpoint+'/training-coverage';
 type TrainingCoverage = {
   asOf:string; minimumTrainingDays:number; firstFoldStart?:string; checkedDecisionDays?:number;
   admittedBaselineDays?:number; comparisons:Record<string,{readyTrainingDays:number;remainingDays:number}>;
+  calendarCapacity?: {
+    knownThrough:string|null; missingCalendarYear:number|null; knownWindows:number;
+    comparisons:Record<string,{sealedInputExclusions:number;maximumFromKnownWindows:number;minimumBeyondKnownWindows:number}>;
+  };
 };
 const trainingCoverage = ref<TrainingCoverage>();
 const trainingLoading = ref(false);
@@ -185,7 +189,7 @@ async function loadTrainingCoverage(event:Event) {
   trainingLoading.value = true;
   trainingError.value = '';
   try {
-    trainingCoverage.value = await getJson<TrainingCoverage>(apiUrl(trainingEndpoint,{asOf}),lifecycle.signal);
+    trainingCoverage.value = await getJson<TrainingCoverage>(apiUrl(trainingEndpoint,{asOf,calendarCapacity:'1'}),lifecycle.signal);
   } catch (error) {
     if (!lifecycle.signal.aborted) trainingError.value = (error as Error).message;
   } finally {
@@ -587,16 +591,32 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
           <template v-else-if="trainingCoverage?.firstFoldStart">
             <p>已核对 {{trainingCoverage.checkedDecisionDays}} 个到点决策日 ·
               {{trainingCoverage.admittedBaselineDays}} 个日期的基础输入和五日标签均齐全。</p>
+            <p v-if="trainingCoverage.calendarCapacity">
+              已核验日历至 {{trainingCoverage.calendarCapacity.knownThrough ?? '未知'}}，
+              可排定 {{trainingCoverage.calendarCapacity.knownWindows}} 个完整五日窗口。
+              <template v-if="trainingCoverage.calendarCapacity.missingCalendarYear">
+                {{trainingCoverage.calendarCapacity.missingCalendarYear}} 年交易日历待核验。
+              </template>
+            </p>
             <dl class="attempt-sources">
               <div v-for="(group,name) in trainingCoverage.comparisons" :key="name">
                 <dt>{{variants[name] ?? name}}</dt>
                 <dd>{{group.readyTrainingDays}} / {{trainingCoverage.minimumTrainingDays}} 日</dd>
+                <template v-if="trainingCoverage.calendarCapacity?.comparisons[name]">
+                  <dd>已知窗口最多 {{trainingCoverage.calendarCapacity.comparisons[name].maximumFromKnownWindows}} 日</dd>
+                  <dd v-if="trainingCoverage.calendarCapacity.comparisons[name].sealedInputExclusions">
+                    {{trainingCoverage.calendarCapacity.comparisons[name].sealedInputExclusions}} 日已封存缺必要输入
+                  </dd>
+                  <dd v-if="trainingCoverage.calendarCapacity.missingCalendarYear">
+                    已知窗口之外至少还需 {{trainingCoverage.calendarCapacity.comparisons[name].minimumBeyondKnownWindows}} 日
+                  </dd>
+                </template>
               </div>
             </dl>
             <p class="muted">按 {{time(trainingCoverage.asOf)}} 的归档统计，首折 {{trainingCoverage.firstFoldStart}}。</p>
           </template>
           <p v-else-if="trainingCoverage">等待首个合格研究归档。</p>
-          <a :href="apiUrl(trainingEndpoint,{asOf:overview.reportedAt})" target="_blank" rel="noopener">Agent 同时点训练准入 JSON ↗</a>
+          <a :href="apiUrl(trainingEndpoint,{asOf:overview.reportedAt,calendarCapacity:'1'})" target="_blank" rel="noopener">Agent 同时点训练准入 JSON ↗</a>
         </details>
       </section>
       <section class="decision-summary" aria-labelledby="evaluation-title">

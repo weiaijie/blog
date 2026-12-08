@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "endpoint": "/api/v1/research/observation/training-coverage?calendarCapacity=1",
+  "calendarKnownThrough": "2026-12-31",
+  "missingCalendarYear": 2027,
+  "knownWindows": 20,
+  "capacity": {
+    "baseline": {"knownMaximum": 20, "minimumOutsideKnown": 20},
+    "policy": {"knownMaximum": 15, "minimumOutsideKnown": 25, "sealedInputExclusions": 5},
+    "etf": {"knownMaximum": 20, "minimumOutsideKnown": 20},
+    "margin": {"knownMaximum": 20, "minimumOutsideKnown": 20},
+    "combined": {"knownMaximum": 15, "minimumOutsideKnown": 25, "sealedInputExclusions": 5}
+  },
+  "productionBrowsers": [
+    {"viewport": [1440, 900], "asOf": "2026-12-08T17:18:37.017172+00:00", "matchesAgent": true},
+    {"viewport": [390, 844], "asOf": "2026-12-08T17:18:51.974119+00:00", "matchesAgent": true}
+  ],
+  "requestCompatibility": {
+    "currentParametersPreserveResponse": true,
+    "invalidCalendarCapacityReturns": 400,
+    "capacityBeforeStudyOrigin": "absent"
+  },
+  "pythonTests": 3,
+  "frontendTests": 6,
+  "activePointerMatchesBefore": true,
+  "matchedScheduledTimers": 14
+}

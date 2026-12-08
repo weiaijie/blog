@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+首折训练的已知日历容量、封存缺口和最低剩余天数已上线，工作台与 Agent 同源。[上线验收](../reports/2026-12-09-training-calendar-workbench/README.md)
+
 首折样本缺口已用已核验交易日历和封存输入核算。含政策设置在已知窗口内的容量至多为 15 日，其余为 20 日，训练门槛各为 40 日。[容量与剩余缺口](../reports/2026-12-09-first-fold-known-calendar-capacity/README.md)
 
 四期沪市广度已对齐各自的下一交易日，共三期可核验股票和国债 ETF 的收盘变化。[试点样本与复算](../reports/2026-12-09-breadth-next-session/README.md)

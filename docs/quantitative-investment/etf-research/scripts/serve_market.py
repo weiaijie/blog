@@ -381,15 +381,18 @@ class Handler(BaseHTTPRequestHandler):
                 from observation_status import production_paths
                 from observation_training_coverage import training_coverage
                 from etf_research.policy_events import instant
-                params = interactive.request_params(url.query, (), ('asOf',))
+                params = interactive.request_params(url.query, (), ('asOf','calendarCapacity'))
                 now = datetime.now(timezone.utc)
                 try:
                     observed = instant(params['asOf']) if 'asOf' in params else now
                     if observed > now:
                         raise ValueError('核查时点须早于或等于当前时间。')
+                    if params.get('calendarCapacity','1') != '1':
+                        raise ValueError('calendarCapacity 须为 1。')
                 except ValueError as exc:
                     raise interactive.InputError(str(exc)) from exc
-                body = interactive.encode(training_coverage(*production_paths(), observed))
+                body = interactive.encode(training_coverage(*production_paths(), observed,
+                                          include_calendar_capacity='calendarCapacity' in params))
             except interactive.InputError as exc:
                 status,body = 400,interactive.encode({'error':str(exc)})
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:

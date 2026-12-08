@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+首折已知窗口容量和最低缺口已接到正式工作台及 Agent，支持按原时点查看，桌面手机和旧接口调用已验收。[正式读回](reports/2026-12-09-training-calendar-workbench/README.md)
+
 首折训练按已核验日历及封存输入对账。已知日历最多提供 20 期，含政策比较最多 15 期，距 40 日门槛至少仍须从后续日历覆盖取得 20 或 25 期。[逐组样本缺口](reports/2026-12-09-first-fold-known-calendar-capacity/README.md)
 
 四期沪市广度按实际可查时点对到下一交易日，已有三期正式日线，人工和定时回执分列。继续按原排程积累独立试点证据。[次日行情对照](reports/2026-12-09-breadth-next-session/README.md)

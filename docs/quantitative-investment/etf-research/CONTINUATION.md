@@ -1,5 +1,7 @@
 # 自主接续入口
 
+首折样本容量可从工作台「首折训练准入进度」与同源 Agent 请求查看。各组仍按冻结门槛积累样本。[上线验收](reports/2026-12-09-training-calendar-workbench/README.md)
+
 首折已知日历可以完整安排 20 个五日窗口，含政策两组的 5 个早期起点已知缺政策输入。后续实际训练以正式日历、各组封存输入和真实标签为准。[已知样本上限](reports/2026-12-09-first-fold-known-calendar-capacity/README.md)
 
 四期沪市广度已依实际回执对齐次日 08:52，前三期有合格次日日线，12 月 8 日广度仍等待 12 月 9 日行情。两次失败和人工回执按原时点保留。[对齐和 Agent 验收](reports/2026-12-09-breadth-next-session/README.md)

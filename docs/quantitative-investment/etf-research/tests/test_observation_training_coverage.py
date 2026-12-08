@@ -6,11 +6,38 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from observation_training_coverage import training_coverage
+from observation_training_coverage import calendar_capacity, training_coverage
+from etf_research.observation_experiment import VARIANTS
 from etf_research.policy_events import instant
 
 
 class TrainingCoverageTests(unittest.TestCase):
+    def test_calendar_upper_bound_excludes_only_verified_missing_inputs(self):
+        dates = tuple(map(date.fromisoformat, (
+            '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04',
+            '2026-12-07', '2026-12-08', '2026-12-09',
+        )))
+        preview = {
+            'studyOrigin': {'date': '2026-11-28'},
+            'firstFoldStart': '2027-02-28',
+            'trainingCutoff': '2027-02-28T00:00:00+08:00',
+            'comparisons': {name: {'readyTrainingDays': 0} for name in VARIANTS},
+        }
+        sealed = {'status': 'eligible_inputs', 'latest': {
+            'availableVariants': {name: name not in ('policy','combined') for name in VARIANTS},
+        }}
+        observed = instant('2026-12-02T20:15:04+08:00')
+        with patch('observation_training_coverage.expected_days', return_value=(dates,2027)), patch(
+            'observation_training_coverage.decision_row', side_effect=(sealed,{'status':'pending'}),
+        ) as decision:
+            result = calendar_capacity(Path('.'),Path('.'),observed,preview)
+        self.assertEqual(decision.call_count, 2)
+        self.assertEqual(result['knownWindows'], 3)
+        self.assertEqual(result['comparisons']['baseline']['maximumFromKnownWindows'], 3)
+        self.assertEqual(result['comparisons']['policy'], {
+            'sealedInputExclusions':1, 'maximumFromKnownWindows':2, 'minimumBeyondKnownWindows':38,
+        })
+
     def test_preview_counts_only_decisions_due_and_verified_variant_rows(self):
         observed = instant('2026-12-02T20:15:04+08:00')
         previous, today, tomorrow = map(date.fromisoformat, ('2026-12-01', '2026-12-02', '2026-12-03'))
