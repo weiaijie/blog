@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "publicManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+  "prior": {
+    "asOf": "2026-12-03T22:20:00.673760+08:00",
+    "verifiedCaptureAttempts": 25,
+    "attemptsWithoutCoverage": 0,
+    "changedSeries": 0,
+    "valueChanges": 0,
+    "series": 48,
+    "observations": 226,
+    "byState": {
+      "first_verified_value": 48,
+      "same_response": 155,
+      "same_value_different_response": 23
+    }
+  },
+  "latest": {
+    "asOf": "2026-12-08T22:20:00.656876+08:00",
+    "verifiedCaptureAttempts": 35,
+    "attemptsWithoutCoverage": 0,
+    "changedSeries": 0,
+    "valueChanges": 0,
+    "series": 73,
+    "observations": 346,
+    "byState": {
+      "first_verified_value": 73,
+      "same_response": 234,
+      "same_value_different_response": 39
+    }
+  },
+  "priorObservationsUnchanged": true,
+  "latestValuationDay": [
+    {
+      "valuationDay": "2026-12-08",
+      "field": "stockTurnoverCny",
+      "symbol": "SSE",
+      "valueChanges": 0,
+      "observations": [
+        {
+          "value": "743720000000.00",
+          "targetDay": "2026-12-08",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+          "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+          "attempt": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a",
+          "phase": "partial",
+          "forwardEligible": false,
+          "receivedAt": "2026-12-08T11:40:02.803756+00:00",
+          "responseSha256": "6fd844cb87be156c3d1bc8614c36b61a3069c111c1ebf4b3ddc7cfb82755a74e",
+          "responsePath": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a/inputs/20261208T114002Z-4aefaea1-sse-research-day/market_20261208.body",
+          "state": "first_verified_value"
+        }
+      ]
+    },
+    {
+      "valuationDay": "2026-12-08",
+      "field": "unitNavCny",
+      "symbol": "510300",
+      "valueChanges": 0,
+      "observations": [
+        {
+          "value": "4.0896",
+          "targetDay": "2026-12-08",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+          "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+          "attempt": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a",
+          "phase": "partial",
+          "forwardEligible": false,
+          "receivedAt": "2026-12-08T11:40:01.070700+00:00",
+          "responseSha256": "ac0dcf33a0d79ac0f7261730bb8577a9f0ca7583338316e0643662bdd36c9c26",
+          "responsePath": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a/inputs/20261208T114000Z-4dea718f-policy-etf-day/nav_510300.body",
+          "state": "first_verified_value"
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "examples": [
+    {
+      "valuationDay": "2026-12-04",
+      "field": "financingBalanceCny",
+      "symbol": "SSE",
+      "samples": [
+        {
+          "value": "1145659482939",
+          "targetDay": "2026-12-04",
+          "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+          "archivedAt": "2026-12-07T00:25:04.612335+00:00",
+          "attempt": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c",
+          "phase": "complete",
+          "forwardEligible": true,
+          "receivedAt": "2026-12-07T00:25:02.850501+00:00",
+          "responseSha256": "22cb1b9f25935c8aed53ccfd07436b26d8bc875f5f94ff3ff259a7201668ec84",
+          "responsePath": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c/inputs/20261207T002502Z-d2de7c33-sse-research-day/margin.body",
+          "state": "same_response",
+          "returnedDates": [
+            "20261204",
+            "20261203"
+          ]
+        },
+        {
+          "value": "1145659482939",
+          "targetDay": "2026-12-07",
+          "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+          "archivedAt": "2026-12-08T00:25:05.062468+00:00",
+          "attempt": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45",
+          "phase": "complete",
+          "forwardEligible": true,
+          "receivedAt": "2026-12-08T00:25:03.232487+00:00",
+          "responseSha256": "3e1cebd2752d8b669b9e5dd861fb16103cf5f71bdcbedf97e0eb7c9af41c63a7",
+          "responsePath": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45/inputs/20261208T002503Z-b6336489-sse-research-day/margin.body",
+          "state": "same_value_different_response",
+          "returnedDates": [
+            "20261207",
+            "20261204"
+          ]
+        }
+      ]
+    },
+    {
+      "valuationDay": "2026-12-07",
+      "field": "unitNavCny",
+      "symbol": "510300",
+      "samples": [
+        {
+          "value": "4.0695",
+          "targetDay": "2026-12-07",
+          "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+          "archivedAt": "2026-12-08T00:25:05.062468+00:00",
+          "attempt": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45",
+          "phase": "complete",
+          "forwardEligible": true,
+          "receivedAt": "2026-12-08T00:25:01.416104+00:00",
+          "responseSha256": "d99574a8756b91aab410fc49101723d52bfaf6ba28d990defa1be24e03fd7c53",
+          "responsePath": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45/inputs/20261208T002500Z-65b45e85-policy-etf-day/nav_510300.body",
+          "state": "first_verified_value",
+          "returnedDates": [
+            "2026-12-07",
+            "2026-12-04"
+          ]
+        },
+        {
+          "value": "4.0695",
+          "targetDay": "2026-12-08",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+          "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+          "attempt": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a",
+          "phase": "partial",
+          "forwardEligible": false,
+          "receivedAt": "2026-12-08T11:40:01.070700+00:00",
+          "responseSha256": "ac0dcf33a0d79ac0f7261730bb8577a9f0ca7583338316e0643662bdd36c9c26",
+          "responsePath": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a/inputs/20261208T114000Z-4dea718f-policy-etf-day/nav_510300.body",
+          "state": "same_value_different_response",
+          "returnedDates": [
+            "2026-12-08",
+            "2026-12-07"
+          ]
+        }
+      ]
+    }
+  ]
+}
