@@ -1,5 +1,7 @@
 # 当前进度（2026-12-08 盘后）
 
+原 18 户最新风险状态已核算，三段单日波动预警均已解除。滚动波动率、夏普与 VaR 仍需样本。[风险记录](../reports/2026-12-09-forward-risk-window/README.md)
+
 12 批公开证据的四种损坏或缺证演练均按预期阻断，完整副本恢复通过。[完整与故障对照](../reports/2026-12-09-public-evidence-fail-closed/README.md)
 
 首折训练的已知日历容量、封存缺口和最低剩余天数已上线，工作台与 Agent 同源。[上线验收](../reports/2026-12-09-training-calendar-workbench/README.md)

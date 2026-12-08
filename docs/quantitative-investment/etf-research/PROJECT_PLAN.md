@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+最新 18 户前瞻的风险状态已按 12 月 8 日检查点复算。11 月 27 日三档只持沪深 300 触发单日波动预警，均在下一个交易日解除；252 日指标继续待样本。[逐户状态](reports/2026-12-09-forward-risk-window/README.md)
+
 已用 12 批真实公开证据的隔离副本演练原件篡改、缺回执、链缺批和超水位，四种情况均在创建恢复目录前阻断。[演练与回执](reports/2026-12-09-public-evidence-fail-closed/README.md)
 
 首折已知窗口容量和最低缺口已接到正式工作台及 Agent，支持按原时点查看，桌面手机和旧接口调用已验收。[正式读回](reports/2026-12-09-training-calendar-workbench/README.md)

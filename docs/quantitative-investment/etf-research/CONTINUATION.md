@@ -1,5 +1,7 @@
 # 自主接续入口
 
+18 户截至 12 月 8 日的风险报告已列出三段已解除的单日预警。期末无开启的预警区间，252 日指标仍缺样本。[首次触发和解除记录](reports/2026-12-09-forward-risk-window/README.md)
+
 12 月 8 日公开证据恢复已复验完整副本及四种失败。继续按实际批次水位恢复，失败时核对具体回执或原件。[复现与失败原因](reports/2026-12-09-public-evidence-fail-closed/README.md)
 
 首折样本容量可从工作台「首折训练准入进度」与同源 Agent 请求查看。各组仍按冻结门槛积累样本。[上线验收](reports/2026-12-09-training-calendar-workbench/README.md)
