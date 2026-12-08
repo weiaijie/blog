@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "preflight": {
+    "snapshot": "bc781e208c7b35dd6f5a7f96c10da093d63be9a487c10362c2fcd4757ce23207",
+    "snapshotFiles": 3524,
+    "ledgerFiles": 2637,
+    "ledgerLogicalBytes": 113406279,
+    "logical_bytes": 197888404,
+    "estimated_file_bytes": 212021248,
+    "required_inodes": 8737,
+    "estimated_bytes_with_directory_blocks": 222572544,
+    "fits_reported_bytes": true,
+    "fits_reported_inodes": true,
+    "available_bytes": 20391878656,
+    "available_inodes": 5938011,
+    "block_bytes": 4096,
+    "writes_performed": 0,
+    "activates_services": false
+  },
+  "recovery": {
+    "snapshot": "bc781e208c7b35dd6f5a7f96c10da093d63be9a487c10362c2fcd4757ce23207",
+    "cutoff": "2026-12-08T14:20:07.923632+00:00",
+    "nightExports": {
+      "batchCount": 12,
+      "registeredBatchCount": 12,
+      "through": "2026-12-08T14:20:00.656876+00:00",
+      "manifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 97,
+      "liveOnlyReceipts": 0,
+      "nightLabelReceipts": 3
+    },
+    "restored": {
+      "asOf": "2026-12-08T14:20:07.923632+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 22,
+        "decisions": 7,
+        "evaluation": 12,
+        "labels": 3,
+        "monthly": 1,
+        "observation": 35,
+        "origin": 1,
+        "opening": 14,
+        "policy_review": 2
+      },
+      "archives": 94,
+      "files": 1077,
+      "restoredArchiveFiles": 2536,
+      "activates_services": false
+    },
+    "exportTrigger": {
+      "unit": "etf-research-observation-export.service",
+      "invocationId": "5affe9628aed4f33afc7ed06261fc65f",
+      "batchId": "20261208T142000656876Z-5affe962"
+    }
+  },
+  "public": {
+    "schemaVersion": 1,
+    "publishedBatchCount": 12,
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "liveComparison": {
+      "sealedBatchCount": 12,
+      "sealedThrough": "2026-12-08T14:20:00.656876+00:00",
+      "registeredBatchCount": 12,
+      "stagingEntries": 0,
+      "unpublishedBatchIds": []
+    }
+  },
+  "byteMatched": {
+    "ledger": 2637,
+    "archive": 975
+  },
+  "collectionPhases": {
+    "complete": 15,
+    "partial": 20
+  },
+  "collections": [
+    {
+      "day": "2026-11-27",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 17,
+      "latest": {
+        "id": "20261130T002500Z-05c12c1d",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-11-30T00:25:00.759324+00:00",
+        "finishedAt": "2026-11-30T00:25:04.982760+00:00",
+        "archivedAt": "2026-11-30T00:25:05.304559+00:00",
+        "qualified": true,
+        "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+        "resultSha256": "58036a6a1a8b5e069af8af69c84e93b632c5602bd6d9a95bdd25f8bdc5491eee",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-11-30T00:25:05.304559+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "6352369650.000000",
+              "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-25441020.00000",
+              "featureReadyAt": "2026-11-30T00:25:02.326406+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "930379000000.00",
+              "readyAt": "2026-11-30T00:25:04.308941+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1106187770001",
+                "residualCny": "26"
+              },
+              "readyAt": "2026-11-30T00:25:04.308941+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-11-30T08:25:00+08:00",
+            "recordedTriggerAt": "2026-11-30T08:25:00.573088+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-11-30",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 2,
+      "latest": {
+        "id": "20261201T002500Z-f1f8da7a",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-01T00:25:00.762825+00:00",
+        "finishedAt": "2026-12-01T00:25:04.616233+00:00",
+        "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+        "qualified": true,
+        "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+        "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-01T00:25:05.048853+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-8273750400.000000",
+              "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-2829540.00000",
+              "featureReadyAt": "2026-12-01T00:25:01.837890+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "1095533000000.00",
+              "readyAt": "2026-12-01T00:25:03.931171+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1135798371242",
+                "residualCny": "-23"
+              },
+              "readyAt": "2026-12-01T00:25:03.931171+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-01T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-01T08:25:00.573293+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-12-01",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 2,
+      "latest": {
+        "id": "20261202T002500Z-4bb083ad",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-02T00:25:00.774135+00:00",
+        "finishedAt": "2026-12-02T00:25:05.452410+00:00",
+        "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+        "qualified": true,
+        "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+        "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-02T00:25:05.895790+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "1826676720.000000",
+              "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "318539250.00000",
+              "featureReadyAt": "2026-12-02T00:25:02.729695+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "888083000000.00",
+              "readyAt": "2026-12-02T00:25:04.787801+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1142769086521",
+                "residualCny": "567123418"
+              },
+              "readyAt": "2026-12-02T00:25:04.787801+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-02T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-02T08:25:00.573226+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-12-02",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 2,
+      "latest": {
+        "id": "20261203T002500Z-fca95fde",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-03T00:25:00.769656+00:00",
+        "finishedAt": "2026-12-03T00:25:04.442644+00:00",
+        "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+        "qualified": true,
+        "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+        "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-03T00:25:04.823721+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-1988408520.000000",
+              "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-4247430.00000",
+              "featureReadyAt": "2026-12-03T00:25:01.794942+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "836453000000.00",
+              "readyAt": "2026-12-03T00:25:03.746663+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1149830314310",
+                "residualCny": "413026187"
+              },
+              "readyAt": "2026-12-03T00:25:03.746663+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-03T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-03T08:25:00.573215+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-12-03",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 2,
+      "latest": {
+        "id": "20261204T002500Z-9dc3b830",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-04T00:25:00.792313+00:00",
+        "finishedAt": "2026-12-04T00:25:04.157408+00:00",
+        "archivedAt": "2026-12-04T00:25:04.525969+00:00",
+        "qualified": true,
+        "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+        "resultSha256": "5bab892c1de0627dc7f7edead19340bf6053a7cf4bd86b8f5564122ef3284cbd",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 11,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-04T00:25:04.525969+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "443029860.000000",
+              "featureReadyAt": "2026-12-04T00:25:01.473837+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-8495760.00000",
+              "featureReadyAt": "2026-12-04T00:25:01.473837+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "729269000000.00",
+              "readyAt": "2026-12-04T00:25:03.466023+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1151998430989",
+                "residualCny": "17"
+              },
+              "readyAt": "2026-12-04T00:25:03.466023+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-04T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-04T08:25:00.573534+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-12-04",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 6,
+      "latest": {
+        "id": "20261207T002500Z-31b1997c",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-07T00:25:00.790169+00:00",
+        "finishedAt": "2026-12-07T00:25:04.308497+00:00",
+        "archivedAt": "2026-12-07T00:25:04.612335+00:00",
+        "qualified": true,
+        "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+        "resultSha256": "f6b982249823d7a3625f9ccca8c18422478e603c561a9e11604753098eb9df2c",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 8,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-07T00:25:04.612335+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "8992140480.000000",
+              "featureReadyAt": "2026-12-07T00:25:01.730068+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "14160000.000",
+              "featureReadyAt": "2026-12-07T00:25:01.730068+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "934682000000.00",
+              "readyAt": "2026-12-07T00:25:03.651136+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1145659483026",
+                "residualCny": "-87"
+              },
+              "readyAt": "2026-12-07T00:25:03.651136+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-07T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-07T08:25:00.573340+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-12-07",
+      "expected": true,
+      "status": "qualified",
+      "archivedAttempts": 2,
+      "latest": {
+        "id": "20261208T002500Z-6b2a2a45",
+        "phase": "complete",
+        "scheduled": true,
+        "startedAt": "2026-12-08T00:25:00.808295+00:00",
+        "finishedAt": "2026-12-08T00:25:04.731798+00:00",
+        "archivedAt": "2026-12-08T00:25:05.062468+00:00",
+        "qualified": true,
+        "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+        "resultSha256": "3320a5882faf01ce98e67c206b3c8810692a2d87d3f0959272c5368fcaec1cd0",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 8,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-08T00:25:05.062468+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "7068721500.000000",
+              "featureReadyAt": "2026-12-08T00:25:02.153512+00:00"
+            },
+            "511010": {
+              "status": "verified_estimate",
+              "issues": {},
+              "estimatedNetSubscriptionCny": "-26914830.00000",
+              "featureReadyAt": "2026-12-08T00:25:02.153512+00:00"
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "733933000000.00",
+              "readyAt": "2026-12-08T00:25:04.059160+00:00"
+            },
+            "margin": {
+              "status": "verified",
+              "balanceIdentity": {
+                "status": "mismatch",
+                "expectedBalanceCny": "1143399483285",
+                "residualCny": "42"
+              },
+              "readyAt": "2026-12-08T00:25:04.059160+00:00",
+              "issues": {}
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-08T08:25:00+08:00",
+            "recordedTriggerAt": "2026-12-08T08:25:00.573728+08:00"
+          },
+          "missingSources": []
+        }
+      },
+      "issues": []
+    },
+    {
+      "day": "2026-12-08",
+      "expected": true,
+      "status": "partial",
+      "archivedAttempts": 1,
+      "latest": {
+        "id": "20261208T114000Z-e3d0a27a",
+        "phase": "partial",
+        "scheduled": true,
+        "startedAt": "2026-12-08T11:40:00.807345+00:00",
+        "finishedAt": "2026-12-08T11:40:03.498446+00:00",
+        "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+        "qualified": false,
+        "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+        "resultSha256": "b5251ba0eb09d57d6a26cd42baaff152fa438840dad821fcae43f43e887c5af6",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 8,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-08T11:40:03.802988+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "unknown",
+              "issues": {
+                "shares_20261208": "Cleared units absent or incomplete"
+              },
+              "estimatedNetSubscriptionCny": null,
+              "featureReadyAt": null
+            },
+            "511010": {
+              "status": "unknown",
+              "issues": {
+                "shares_20261208": "Cleared units absent or incomplete",
+                "nav_2026-12-08": "Same-valuation-date manager NAV is absent or unverified"
+              },
+              "estimatedNetSubscriptionCny": null,
+              "featureReadyAt": null
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "743720000000.00",
+              "readyAt": "2026-12-08T11:40:02.980088+00:00"
+            },
+            "margin": {
+              "status": "unknown",
+              "balanceIdentity": null,
+              "readyAt": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-08T19:40:00+08:00",
+            "recordedTriggerAt": "2026-12-08T19:40:00.573249+08:00"
+          },
+          "missingSources": [
+            "510300",
+            "511010",
+            "margin"
+          ]
+        }
+      },
+      "issues": []
+    }
+  ],
+  "asOf": "2026-12-08T14:20:00.656876+00:00",
+  "missingCalendarYear": null,
+  "decisionReplay": {
+    "schemaVersion": 1,
+    "decisionPath": "reports/research-decisions/2026-12-08/ddb6fc761f22437487837500bf43e8ce",
+    "archiveSha256": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+    "archiveVerifiedAt": "2026-12-08T00:52:14.886875+00:00",
+    "recordManifestSha256": "593f14d72eb3869cacd0d8340345a3ec0f34671a47c361c494f028b47aa0478b",
+    "status": "eligible_inputs",
+    "entryDay": "2026-12-08",
+    "availableVariants": {
+      "baseline": true,
+      "policy": true,
+      "etf": true,
+      "margin": true,
+      "combined": true
+    },
+    "failure": null,
+    "studyOrigin": {
+      "date": "2026-11-28",
+      "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+      "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+      "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+      "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+    },
+    "forecastProduced": false,
+    "reproducedAtCutoff": "2026-12-08T00:52:00.846511+00:00",
+    "reproducedFeatures": 11
+  },
+  "openingReceipts": [
+    {
+      "readyAt": "2026-12-08T01:28:00.896559+00:00",
+      "receipt": "reports/research-opening/2026-12-08/aa992bcb8af0486f8046ae98717b43e0/receipt.json",
+      "receiptSha256": "9da0a33a14be3499124ae9f119bcca50271c3c57dc9162ef380670285dc53294",
+      "archiveSha256": "92b48935137b11ecf29fb54a93a6dd5d8de5b42c3266c7bbde96b734a5b9ca41"
+    },
+    {
+      "readyAt": "2026-12-08T01:26:01.004952+00:00",
+      "receipt": "reports/research-opening/2026-12-08/f43caabd7a2145168cfe016651489a9c/receipt.json",
+      "receiptSha256": "94fd5c8e98b7d3498f4e3ae3eed2236f84f45f6291a339a05863efd0b9c1e1cc",
+      "archiveSha256": "e889248ce0d64efc83fda358186002c57db8608b3a3b791e787d968971e7f68a"
+    }
+  ],
+  "labels": [
+    {
+      "entryDay": "2026-11-30",
+      "readyAt": "2026-12-04T12:15:04.540142+00:00",
+      "archiveSha256": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5",
+      "accounting": {
+        "matchedCases": 6,
+        "marksPerCase": 6,
+        "verifiedAtCutoff": "2026-12-04T12:15:00.814873+00:00"
+      }
+    },
+    {
+      "entryDay": "2026-12-01",
+      "readyAt": "2026-12-07T12:15:04.584317+00:00",
+      "archiveSha256": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d",
+      "accounting": {
+        "matchedCases": 6,
+        "marksPerCase": 6,
+        "verifiedAtCutoff": "2026-12-07T12:15:00.844580+00:00"
+      }
+    },
+    {
+      "entryDay": "2026-12-02",
+      "readyAt": "2026-12-08T12:15:04.636094+00:00",
+      "archiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+      "accounting": {
+        "matchedCases": 6,
+        "marksPerCase": 6,
+        "verifiedAtCutoff": "2026-12-08T12:15:00.875700+00:00"
+      }
+    }
+  ],
+  "evaluation": {
+    "archiveSha256": "9ee2d0b78568994e64c449bdabc09f1a164d9787e5a56f4f04981d50d553815c",
+    "assessedAt": "2026-12-08T12:45:00.927510+00:00",
+    "replay": {
+      "protocolSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+      "evaluationSourceAudit": {
+        "files": [
+          {
+            "path": "PROTOCOL_OBSERVATION_V1.md",
+            "archivedSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+            "checkoutSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+            "matchesCheckout": true
+          },
+          {
+            "path": "config/research_observation.json",
+            "archivedSha256": "c1784343ca447dff3e482656924d5bf8329e40d483b14d4709ec09a9182b8f6d",
+            "checkoutSha256": "c1784343ca447dff3e482656924d5bf8329e40d483b14d4709ec09a9182b8f6d",
+            "matchesCheckout": true
+          },
+          {
+            "path": "data/snapshots/2026-11-04-calendar-08/calendar.json",
+            "archivedSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+            "checkoutSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+            "matchesCheckout": true
+          },
+          {
+            "path": "deploy/etf-research-evaluation.service",
+            "archivedSha256": "19afb955fa30101d08872cb0d07294b74a77c4614a79094719110f80b3e40f28",
+            "checkoutSha256": "19afb955fa30101d08872cb0d07294b74a77c4614a79094719110f80b3e40f28",
+            "matchesCheckout": true
+          },
+          {
+            "path": "deploy/etf-research-evaluation.timer",
+            "archivedSha256": "984ad20d63e6a17e644f618ef9345cbf3dbef90314173518f72822caa993fafa",
+            "checkoutSha256": "984ad20d63e6a17e644f618ef9345cbf3dbef90314173518f72822caa993fafa",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/observation_archive.py",
+            "archivedSha256": "37f331b7f1460a941c67be8204644ce64e155714bdefece9e20a2cef6c1a409d",
+            "checkoutSha256": "37f331b7f1460a941c67be8204644ce64e155714bdefece9e20a2cef6c1a409d",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/observation_decision_status.py",
+            "archivedSha256": "3dfe46e5d2049642b12934b6f8476a957acc310463c3d5b830c2e322454d7e31",
+            "checkoutSha256": "3dfe46e5d2049642b12934b6f8476a957acc310463c3d5b830c2e322454d7e31",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/observation_forecast_status.py",
+            "archivedSha256": "8c50bf9ecd1ff276ca316e42df01f60af5441743ca22a6734f93ce85cb433660",
+            "checkoutSha256": "8c50bf9ecd1ff276ca316e42df01f60af5441743ca22a6734f93ce85cb433660",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/observation_label_status.py",
+            "archivedSha256": "3d57dfe9d6142c2f9696a18b9800c5ef9089d2c6ab78850db10d366f4888132c",
+            "checkoutSha256": "9d949d4b126d97603b3d30d31a6a08357ffbe3cf741198b2c51aa1a4ca8508d5",
+            "matchesCheckout": false
+          },
+          {
+            "path": "scripts/observation_labels.py",
+            "archivedSha256": "8375257d1d7ccef420d5387413872cfee8af1ff016e642b39dfe6860bc464d44",
+            "checkoutSha256": "8375257d1d7ccef420d5387413872cfee8af1ff016e642b39dfe6860bc464d44",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/observation_out_of_sample.py",
+            "archivedSha256": "3256c29bac4808449db6a38bb3b25c279609ff0b3d899857cbf237f188bccba0",
+            "checkoutSha256": "3256c29bac4808449db6a38bb3b25c279609ff0b3d899857cbf237f188bccba0",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/observation_status.py",
+            "archivedSha256": "fa583a1ef1169426838d0246e56bd2288341728e231a35e8f7072ba0e351f5c9",
+            "checkoutSha256": "13af257d7bdba77ac4a4c46fc8093f758c3e5568477c50e7309003d2155ae0bc",
+            "matchesCheckout": false
+          },
+          {
+            "path": "scripts/review_policy_observations.py",
+            "archivedSha256": "f2632fc4450d1f36b392f04166f2c7318e5f0448f44f1a7f3b0639c10685b73e",
+            "checkoutSha256": "f2632fc4450d1f36b392f04166f2c7318e5f0448f44f1a7f3b0639c10685b73e",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/run_research_observation.py",
+            "archivedSha256": "8af150e70c204d356d84afd7c22fc62ca15a47ba36a02009860352b90e53fa07",
+            "checkoutSha256": "8af150e70c204d356d84afd7c22fc62ca15a47ba36a02009860352b90e53fa07",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/seal_observation_evaluation.py",
+            "archivedSha256": "38f24f36fdc32eee21995d353d82651dd9ce9f3ab6bea012aecdc68f4ee26d97",
+            "checkoutSha256": "38f24f36fdc32eee21995d353d82651dd9ce9f3ab6bea012aecdc68f4ee26d97",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/seal_observation_forecasts.py",
+            "archivedSha256": "e6a60cc3362fff8c5f36bbe5b6876cd0e943e0c193eae143c3b55cca378deab2",
+            "checkoutSha256": "e6a60cc3362fff8c5f36bbe5b6876cd0e943e0c193eae143c3b55cca378deab2",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/seal_observation_labels.py",
+            "archivedSha256": "5ca58a938cd8002fab2bc488fdd8068b89ef651c07509192e21460ec35a82c86",
+            "checkoutSha256": "5ca58a938cd8002fab2bc488fdd8068b89ef651c07509192e21460ec35a82c86",
+            "matchesCheckout": true
+          },
+          {
+            "path": "scripts/train_observation_models.py",
+            "archivedSha256": "69d1e75d2d15a2afe943a7e405f900023b5bf0a6958cee6c08939555c6bc3b4d",
+            "checkoutSha256": "69d1e75d2d15a2afe943a7e405f900023b5bf0a6958cee6c08939555c6bc3b4d",
+            "matchesCheckout": true
+          },
+          {
+            "path": "src/etf_research/evidence_archive.py",
+            "archivedSha256": "3ff5dc514014388b85be831c12a4437d99c5edba4af439c407caef02c025ae93",
+            "checkoutSha256": "d7588546d81849d218f4bafdaa700ff5e15f2e7db2fe6e8a0b619fbbc8687e29",
+            "matchesCheckout": false
+          },
+          {
+            "path": "src/etf_research/exchange_calendar.py",
+            "archivedSha256": "92f3111f6f7ddaf59e6eeec4b8daca4f16b142306228f087ef99339ce4ef1c4e",
+            "checkoutSha256": "92f3111f6f7ddaf59e6eeec4b8daca4f16b142306228f087ef99339ce4ef1c4e",
+            "matchesCheckout": true
+          },
+          {
+            "path": "src/etf_research/observation_experiment.py",
+            "archivedSha256": "7bc47907d78ed9700691f7f4334803993d2740856793ae185abc773210d951f7",
+            "checkoutSha256": "7bc47907d78ed9700691f7f4334803993d2740856793ae185abc773210d951f7",
+            "matchesCheckout": true
+          },
+          {
+            "path": "src/etf_research/policy_events.py",
+            "archivedSha256": "24536a500bdf5162300e14c145fe39f5760c11d094c12195aa2e46b184c9d283",
+            "checkoutSha256": "24536a500bdf5162300e14c145fe39f5760c11d094c12195aa2e46b184c9d283",
+            "matchesCheckout": true
+          }
+        ],
+        "matchingFiles": 19,
+        "changedOrMissingFiles": 3
+      },
+      "labelAudit": {
+        "reproduced": 0,
+        "complete": 0,
+        "missing": 0,
+        "windows": []
+      },
+      "forecastAudit": {
+        "reproducedForecasts": 0,
+        "reproducedModels": 0,
+        "forecasts": [],
+        "models": []
+      },
+      "trainingLabelAudit": {
+        "verified": 0
+      },
+      "decisionFeatureAudit": {
+        "verified": 0,
+        "decisions": []
+      },
+      "policyExclusionAudit": {
+        "verified": 0,
+        "exclusions": [],
+        "models": []
+      }
+    },
+    "thresholds": null,
+    "assessments": {
+      "policy": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "etf": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "margin": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      },
+      "combined": {
+        "completedPairs": 0,
+        "quarters": 0,
+        "independentEvents": 0
+      }
+    }
+  }
+}
