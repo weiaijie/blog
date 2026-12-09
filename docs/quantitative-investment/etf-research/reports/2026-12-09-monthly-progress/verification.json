@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 1,
+  "check": {
+    "scheduledAt": "2026-12-09T21:05:00+08:00",
+    "activatedAt": "2026-12-09T13:05:00.572999+00:00",
+    "latestStartAt": "2026-12-09T13:05:10.572999+00:00",
+    "loggedAt": "2026-12-09T13:05:00.896652+00:00",
+    "managerFinishedAt": "2026-12-09T13:05:00.929061+00:00",
+    "managerResult": "done",
+    "output": {
+      "observedAt": "2026-12-09T13:05:00.844651+00:00",
+      "sealed": [],
+      "waiting": []
+    }
+  },
+  "restored": {
+    "asOf": "2026-12-09T13:05:00.844651+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 23,
+      "decisions": 8,
+      "evaluation": 13,
+      "labels": 4,
+      "monthly": 1,
+      "observation": 37,
+      "origin": 1,
+      "opening": 16,
+      "policy_review": 2
+    },
+    "archives": 102,
+    "files": 1148,
+    "restoredArchiveFiles": 2684,
+    "activates_services": false
+  },
+  "publicThrough": "2026-12-08T14:20:00.656876+00:00",
+  "previousDecember": {
+    "schemaVersion": 1,
+    "report": {
+      "schemaVersion": 1,
+      "month": "2026-12",
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "state": "open",
+      "calendarUnknownYear": 2027,
+      "sealAfter": null,
+      "expected": 6,
+      "archived": 6,
+      "qualified": 5,
+      "noScheduledArchive": 0,
+      "qualificationGaps": [
+        {
+          "start": "2026-12-08",
+          "end": "2026-12-08",
+          "sessions": 1
+        }
+      ],
+      "sources": {
+        "policy": {
+          "available": 6,
+          "onTime": 6,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "510300": {
+          "available": 5,
+          "onTime": 5,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 1,
+          "gaps": [
+            {
+              "start": "2026-12-08",
+              "end": "2026-12-08",
+              "sessions": 1
+            }
+          ]
+        },
+        "511010": {
+          "available": 5,
+          "onTime": 5,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 1,
+          "gaps": [
+            {
+              "start": "2026-12-08",
+              "end": "2026-12-08",
+              "sessions": 1
+            }
+          ]
+        },
+        "turnover": {
+          "available": 6,
+          "onTime": 6,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "margin": {
+          "available": 5,
+          "onTime": 5,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 1,
+          "gaps": [
+            {
+              "start": "2026-12-08",
+              "end": "2026-12-08",
+              "sessions": 1
+            }
+          ]
+        }
+      },
+      "days": [
+        {
+          "day": "2026-12-01",
+          "cutoffAt": "2026-12-02T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261201T114000Z-58bbe080",
+              "phase": "partial",
+              "archivedAt": "2026-12-01T11:40:04.141120+00:00",
+              "qualified": false,
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "resultSha256": "828735718aba5d0ed7f77a741c3dd31c83ebb5cabf6f7ad30b97746dcaff845a",
+              "failedSources": []
+            },
+            {
+              "id": "20261202T002500Z-4bb083ad",
+              "phase": "complete",
+              "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+              "qualified": true,
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T11:40:04.141120+00:00",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T00:25:05.895790+00:00",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T00:25:05.895790+00:00",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T11:40:04.141120+00:00",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T00:25:05.895790+00:00",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-02",
+          "cutoffAt": "2026-12-03T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261202T114000Z-d88787d0",
+              "phase": "partial",
+              "archivedAt": "2026-12-02T11:40:03.917218+00:00",
+              "qualified": false,
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "resultSha256": "d5f5643b6a670a1b57ccaf320498d76c665dab27e2bb074902a2de6598c460a0",
+              "failedSources": []
+            },
+            {
+              "id": "20261203T002500Z-fca95fde",
+              "phase": "complete",
+              "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+              "qualified": true,
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T11:40:03.917218+00:00",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T00:25:04.823721+00:00",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T00:25:04.823721+00:00",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T11:40:03.917218+00:00",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T00:25:04.823721+00:00",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-03",
+          "cutoffAt": "2026-12-04T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261203T114000Z-fdee18d1",
+              "phase": "partial",
+              "archivedAt": "2026-12-03T11:40:09.755650+00:00",
+              "qualified": false,
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "resultSha256": "cdadd23fc49dcddbb5e6fcf348f4d6bb539caaec52a0724f4b6dd54eaba88260",
+              "failedSources": []
+            },
+            {
+              "id": "20261204T002500Z-9dc3b830",
+              "phase": "complete",
+              "archivedAt": "2026-12-04T00:25:04.525969+00:00",
+              "qualified": true,
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "resultSha256": "5bab892c1de0627dc7f7edead19340bf6053a7cf4bd86b8f5564122ef3284cbd",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T11:40:09.755650+00:00",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T00:25:04.525969+00:00",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T00:25:04.525969+00:00",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T11:40:09.755650+00:00",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T00:25:04.525969+00:00",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-04",
+          "cutoffAt": "2026-12-07T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261204T114000Z-db99f644",
+              "phase": "partial",
+              "archivedAt": "2026-12-04T11:40:04.103692+00:00",
+              "qualified": false,
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "resultSha256": "0188d24251da145784718fe8ea197d4454a19f7e693f9c3ab133628175dde70e",
+              "failedSources": []
+            },
+            {
+              "id": "20261205T002500Z-193b38f9",
+              "phase": "complete",
+              "archivedAt": "2026-12-05T00:25:04.835303+00:00",
+              "qualified": true,
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "resultSha256": "abbce657f6c33b06eda04bc97c0cd1fc3f1a27e3c7e27651ae1281b68a15c197",
+              "failedSources": []
+            },
+            {
+              "id": "20261205T114000Z-a9a6748a",
+              "phase": "partial",
+              "archivedAt": "2026-12-05T11:40:10.925647+00:00",
+              "qualified": false,
+              "archiveSha256": "cfbaece772b2bc2d5ae24a14373547e4ad42f8921ffa6b9554179dc7e37b0c52",
+              "resultSha256": "7e2b326727e6e12d1816a6f78067e153ec73ebeb325a55958b1cfc81f0529e9e",
+              "failedSources": []
+            },
+            {
+              "id": "20261206T002500Z-c428f883",
+              "phase": "complete",
+              "archivedAt": "2026-12-06T00:25:04.990894+00:00",
+              "qualified": true,
+              "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+              "resultSha256": "b7f31dc20469b998ff2e648fbab1e9684c3c056b0accde30986b040e0390d903",
+              "failedSources": []
+            },
+            {
+              "id": "20261206T114000Z-893c912a",
+              "phase": "complete",
+              "archivedAt": "2026-12-06T11:40:05.183082+00:00",
+              "qualified": true,
+              "archiveSha256": "864b10efa28555118ae0ebf92e76644ba3b4d674eb0c32307d56fd6b475cc12c",
+              "resultSha256": "fc03f6cd60e9f4b494acd5a5d7f80279e044f8b3c90efa4250f52940170a2fc6",
+              "failedSources": []
+            },
+            {
+              "id": "20261207T002500Z-31b1997c",
+              "phase": "complete",
+              "archivedAt": "2026-12-07T00:25:04.612335+00:00",
+              "qualified": true,
+              "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+              "resultSha256": "f6b982249823d7a3625f9ccca8c18422478e603c561a9e11604753098eb9df2c",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T11:40:04.103692+00:00",
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-05T00:25:04.835303+00:00",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-05T00:25:04.835303+00:00",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T11:40:04.103692+00:00",
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-05T00:25:04.835303+00:00",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-07",
+          "cutoffAt": "2026-12-08T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261207T114000Z-f05c78c8",
+              "phase": "partial",
+              "archivedAt": "2026-12-07T11:40:03.860107+00:00",
+              "qualified": false,
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "resultSha256": "2803cf703ae4913b2e0e9f59f7c3ac678a539cdf37ea340a3f458944769d0709",
+              "failedSources": []
+            },
+            {
+              "id": "20261208T002500Z-6b2a2a45",
+              "phase": "complete",
+              "archivedAt": "2026-12-08T00:25:05.062468+00:00",
+              "qualified": true,
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "resultSha256": "3320a5882faf01ce98e67c206b3c8810692a2d87d3f0959272c5368fcaec1cd0",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-07T11:40:03.860107+00:00",
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T00:25:05.062468+00:00",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T00:25:05.062468+00:00",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-07T11:40:03.860107+00:00",
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T00:25:05.062468+00:00",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-08",
+          "cutoffAt": "2026-12-09T08:55:00+08:00",
+          "status": "partial",
+          "qualified": false,
+          "attempts": [
+            {
+              "id": "20261208T114000Z-e3d0a27a",
+              "phase": "partial",
+              "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+              "qualified": false,
+              "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+              "resultSha256": "b5251ba0eb09d57d6a26cd42baaff152fa438840dad821fcae43f43e887c5af6",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T11:40:03.802988+00:00",
+              "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+              "issues": {}
+            },
+            "510300": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261208": "Cleared units absent or incomplete"
+              }
+            },
+            "511010": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261208": "Cleared units absent or incomplete",
+                "nav_2026-12-08": "Same-valuation-date manager NAV is absent or unverified"
+              }
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T11:40:03.802988+00:00",
+              "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+              "issues": {}
+            },
+            "margin": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "archive": {
+      "state": "waiting",
+      "issues": {
+        "unverified": 0,
+        "pending": 0
+      },
+      "archiveSha256": null,
+      "verifiedAt": null
+    },
+    "requestedAsOf": "2026-12-08T22:20:00.656876+08:00",
+    "sourceCoverageReproduced": false,
+    "studyProgress": {
+      "asOf": "2026-12-08T22:20:00.656876+08:00",
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "decisionCalendarDays": 6,
+      "eligibleDecisions": 6,
+      "completedLabels": 2,
+      "sealedForecasts": 0,
+      "assessmentArchive": {
+        "archiveSha256": "9ee2d0b78568994e64c449bdabc09f1a164d9787e5a56f4f04981d50d553815c",
+        "archivedAt": "2026-12-08T12:45:01.027273+00:00",
+        "cutoffAt": "2026-12-08T12:45:00.927510+00:00",
+        "status": "observation_in_progress"
+      },
+      "pairedOutOfSampleByVariant": {
+        "policy": 0,
+        "etf": 0,
+        "margin": 0,
+        "combined": 0
+      }
+    }
+  },
+  "december": {
+    "schemaVersion": 1,
+    "report": {
+      "schemaVersion": 1,
+      "month": "2026-12",
+      "asOf": "2026-12-09T21:05:00.844651+08:00",
+      "state": "open",
+      "calendarUnknownYear": 2027,
+      "sealAfter": null,
+      "expected": 7,
+      "archived": 7,
+      "qualified": 6,
+      "noScheduledArchive": 0,
+      "qualificationGaps": [
+        {
+          "start": "2026-12-09",
+          "end": "2026-12-09",
+          "sessions": 1
+        }
+      ],
+      "sources": {
+        "policy": {
+          "available": 7,
+          "onTime": 7,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "510300": {
+          "available": 6,
+          "onTime": 6,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 1,
+          "gaps": [
+            {
+              "start": "2026-12-09",
+              "end": "2026-12-09",
+              "sessions": 1
+            }
+          ]
+        },
+        "511010": {
+          "available": 6,
+          "onTime": 6,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 1,
+          "gaps": [
+            {
+              "start": "2026-12-09",
+              "end": "2026-12-09",
+              "sessions": 1
+            }
+          ]
+        },
+        "turnover": {
+          "available": 7,
+          "onTime": 7,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "margin": {
+          "available": 6,
+          "onTime": 6,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 1,
+          "gaps": [
+            {
+              "start": "2026-12-09",
+              "end": "2026-12-09",
+              "sessions": 1
+            }
+          ]
+        }
+      },
+      "days": [
+        {
+          "day": "2026-12-01",
+          "cutoffAt": "2026-12-02T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261201T114000Z-58bbe080",
+              "phase": "partial",
+              "archivedAt": "2026-12-01T11:40:04.141120+00:00",
+              "qualified": false,
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "resultSha256": "828735718aba5d0ed7f77a741c3dd31c83ebb5cabf6f7ad30b97746dcaff845a",
+              "failedSources": []
+            },
+            {
+              "id": "20261202T002500Z-4bb083ad",
+              "phase": "complete",
+              "archivedAt": "2026-12-02T00:25:05.895790+00:00",
+              "qualified": true,
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "resultSha256": "adaa9a85282a9d38d980c6fbd51c602d9d0e1f45b224d0a96239b72220890db1",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T11:40:04.141120+00:00",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T00:25:05.895790+00:00",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T00:25:05.895790+00:00",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T11:40:04.141120+00:00",
+              "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T00:25:05.895790+00:00",
+              "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-02",
+          "cutoffAt": "2026-12-03T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261202T114000Z-d88787d0",
+              "phase": "partial",
+              "archivedAt": "2026-12-02T11:40:03.917218+00:00",
+              "qualified": false,
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "resultSha256": "d5f5643b6a670a1b57ccaf320498d76c665dab27e2bb074902a2de6598c460a0",
+              "failedSources": []
+            },
+            {
+              "id": "20261203T002500Z-fca95fde",
+              "phase": "complete",
+              "archivedAt": "2026-12-03T00:25:04.823721+00:00",
+              "qualified": true,
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "resultSha256": "2484d622648dbe1553114a9a002ac34a4d55228bce8c650896beccad00a42c82",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T11:40:03.917218+00:00",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T00:25:04.823721+00:00",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T00:25:04.823721+00:00",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-02T11:40:03.917218+00:00",
+              "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T00:25:04.823721+00:00",
+              "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-03",
+          "cutoffAt": "2026-12-04T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261203T114000Z-fdee18d1",
+              "phase": "partial",
+              "archivedAt": "2026-12-03T11:40:09.755650+00:00",
+              "qualified": false,
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "resultSha256": "cdadd23fc49dcddbb5e6fcf348f4d6bb539caaec52a0724f4b6dd54eaba88260",
+              "failedSources": []
+            },
+            {
+              "id": "20261204T002500Z-9dc3b830",
+              "phase": "complete",
+              "archivedAt": "2026-12-04T00:25:04.525969+00:00",
+              "qualified": true,
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "resultSha256": "5bab892c1de0627dc7f7edead19340bf6053a7cf4bd86b8f5564122ef3284cbd",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T11:40:09.755650+00:00",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T00:25:04.525969+00:00",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T00:25:04.525969+00:00",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-03T11:40:09.755650+00:00",
+              "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T00:25:04.525969+00:00",
+              "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-04",
+          "cutoffAt": "2026-12-07T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261204T114000Z-db99f644",
+              "phase": "partial",
+              "archivedAt": "2026-12-04T11:40:04.103692+00:00",
+              "qualified": false,
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "resultSha256": "0188d24251da145784718fe8ea197d4454a19f7e693f9c3ab133628175dde70e",
+              "failedSources": []
+            },
+            {
+              "id": "20261205T002500Z-193b38f9",
+              "phase": "complete",
+              "archivedAt": "2026-12-05T00:25:04.835303+00:00",
+              "qualified": true,
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "resultSha256": "abbce657f6c33b06eda04bc97c0cd1fc3f1a27e3c7e27651ae1281b68a15c197",
+              "failedSources": []
+            },
+            {
+              "id": "20261205T114000Z-a9a6748a",
+              "phase": "partial",
+              "archivedAt": "2026-12-05T11:40:10.925647+00:00",
+              "qualified": false,
+              "archiveSha256": "cfbaece772b2bc2d5ae24a14373547e4ad42f8921ffa6b9554179dc7e37b0c52",
+              "resultSha256": "7e2b326727e6e12d1816a6f78067e153ec73ebeb325a55958b1cfc81f0529e9e",
+              "failedSources": []
+            },
+            {
+              "id": "20261206T002500Z-c428f883",
+              "phase": "complete",
+              "archivedAt": "2026-12-06T00:25:04.990894+00:00",
+              "qualified": true,
+              "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+              "resultSha256": "b7f31dc20469b998ff2e648fbab1e9684c3c056b0accde30986b040e0390d903",
+              "failedSources": []
+            },
+            {
+              "id": "20261206T114000Z-893c912a",
+              "phase": "complete",
+              "archivedAt": "2026-12-06T11:40:05.183082+00:00",
+              "qualified": true,
+              "archiveSha256": "864b10efa28555118ae0ebf92e76644ba3b4d674eb0c32307d56fd6b475cc12c",
+              "resultSha256": "fc03f6cd60e9f4b494acd5a5d7f80279e044f8b3c90efa4250f52940170a2fc6",
+              "failedSources": []
+            },
+            {
+              "id": "20261207T002500Z-31b1997c",
+              "phase": "complete",
+              "archivedAt": "2026-12-07T00:25:04.612335+00:00",
+              "qualified": true,
+              "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+              "resultSha256": "f6b982249823d7a3625f9ccca8c18422478e603c561a9e11604753098eb9df2c",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T11:40:04.103692+00:00",
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-05T00:25:04.835303+00:00",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-05T00:25:04.835303+00:00",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-04T11:40:04.103692+00:00",
+              "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-05T00:25:04.835303+00:00",
+              "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-07",
+          "cutoffAt": "2026-12-08T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261207T114000Z-f05c78c8",
+              "phase": "partial",
+              "archivedAt": "2026-12-07T11:40:03.860107+00:00",
+              "qualified": false,
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "resultSha256": "2803cf703ae4913b2e0e9f59f7c3ac678a539cdf37ea340a3f458944769d0709",
+              "failedSources": []
+            },
+            {
+              "id": "20261208T002500Z-6b2a2a45",
+              "phase": "complete",
+              "archivedAt": "2026-12-08T00:25:05.062468+00:00",
+              "qualified": true,
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "resultSha256": "3320a5882faf01ce98e67c206b3c8810692a2d87d3f0959272c5368fcaec1cd0",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-07T11:40:03.860107+00:00",
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T00:25:05.062468+00:00",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T00:25:05.062468+00:00",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-07T11:40:03.860107+00:00",
+              "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T00:25:05.062468+00:00",
+              "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-08",
+          "cutoffAt": "2026-12-09T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261208T114000Z-e3d0a27a",
+              "phase": "partial",
+              "archivedAt": "2026-12-08T11:40:03.802988+00:00",
+              "qualified": false,
+              "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+              "resultSha256": "b5251ba0eb09d57d6a26cd42baaff152fa438840dad821fcae43f43e887c5af6",
+              "failedSources": []
+            },
+            {
+              "id": "20261209T002500Z-72a01c47",
+              "phase": "complete",
+              "archivedAt": "2026-12-09T00:25:04.915770+00:00",
+              "qualified": true,
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "resultSha256": "41fc2ea217b9bef4d1065a920ad1b17555231ab18841330fcd6ee8dc327fa73e",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T11:40:03.802988+00:00",
+              "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T00:25:04.915770+00:00",
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T00:25:04.915770+00:00",
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-08T11:40:03.802988+00:00",
+              "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T00:25:04.915770+00:00",
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-12-09",
+          "cutoffAt": "2026-12-10T08:55:00+08:00",
+          "status": "partial",
+          "qualified": false,
+          "attempts": [
+            {
+              "id": "20261209T114000Z-0ba8f883",
+              "phase": "partial",
+              "archivedAt": "2026-12-09T11:40:05.600818+00:00",
+              "qualified": false,
+              "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+              "resultSha256": "42592e40ef2deebbc48b2c27668c2218899e2b41b84ebde58327ea71dee223f4",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T11:40:05.600818+00:00",
+              "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+              "issues": {}
+            },
+            "510300": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261209": "Cleared units absent or incomplete"
+              }
+            },
+            "511010": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261209": "Cleared units absent or incomplete",
+                "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+              }
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T11:40:05.600818+00:00",
+              "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+              "issues": {}
+            },
+            "margin": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "archive": {
+      "state": "waiting",
+      "issues": {
+        "unverified": 0,
+        "pending": 0
+      },
+      "archiveSha256": null,
+      "verifiedAt": null
+    },
+    "requestedAsOf": "2026-12-09T21:05:00.844651+08:00",
+    "sourceCoverageReproduced": false,
+    "studyProgress": {
+      "asOf": "2026-12-09T21:05:00.844651+08:00",
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "decisionCalendarDays": 7,
+      "eligibleDecisions": 7,
+      "completedLabels": 3,
+      "sealedForecasts": 0,
+      "assessmentArchive": {
+        "archiveSha256": "10cef071e5bd80d993af742be7baf681d72f06c22680bd45a7e4679fe24f8652",
+        "archivedAt": "2026-12-09T12:45:01.020115+00:00",
+        "cutoffAt": "2026-12-09T12:45:00.879497+00:00",
+        "status": "observation_in_progress"
+      },
+      "pairedOutOfSampleByVariant": {
+        "policy": 0,
+        "etf": 0,
+        "margin": 0,
+        "combined": 0
+      }
+    }
+  },
+  "november": {
+    "schemaVersion": 1,
+    "report": {
+      "schemaVersion": 1,
+      "month": "2026-11",
+      "asOf": "2026-12-01T21:05:00.831956+08:00",
+      "state": "ready_to_archive",
+      "calendarUnknownYear": null,
+      "sealAfter": "2026-12-01T08:55:00+08:00",
+      "expected": 2,
+      "archived": 2,
+      "qualified": 2,
+      "noScheduledArchive": 0,
+      "qualificationGaps": [],
+      "sources": {
+        "policy": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "510300": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "511010": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "turnover": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        },
+        "margin": {
+          "available": 2,
+          "onTime": 2,
+          "late": 0,
+          "cutoffUnknown": 0,
+          "missing": 0,
+          "gaps": []
+        }
+      },
+      "days": [
+        {
+          "day": "2026-11-27",
+          "cutoffAt": "2026-11-30T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261127T090329Z-f6cbc152",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T09:03:33.003911+00:00",
+              "qualified": false,
+              "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+              "resultSha256": "1bc1a6c48e7fa0fba711595b289a8b2d2d84d9c5cf43aac8e68a7e17bc9a8e06",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T090437Z-549300f6",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T09:04:40.809820+00:00",
+              "qualified": false,
+              "archiveSha256": "753df205e22f425adf24b9ee58986432121500b46e8da72b14e6a69bfbff7afe",
+              "resultSha256": "af4e9c59c673fb51896e114e04e429e35e6ce8f037daac9bf3ea2b860655007e",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T092054Z-465a8da5",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T09:20:59.334219+00:00",
+              "qualified": false,
+              "archiveSha256": "edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495",
+              "resultSha256": "17330d616013a12b430a372d0eee17adb3aa7c6c45eb3a6530971e66e128269a",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T101550Z-256804c5",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T10:15:57.390969+00:00",
+              "qualified": false,
+              "archiveSha256": "017e0acc24e5fd79e9a99656f8c8d5c7625cac9aa9bfab2ae9982a033f915455",
+              "resultSha256": "e833f77a07264672b124bfb510250121b8c8adbf4cfb29a667cc4ef2c04ed14e",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T104227Z-9666b266",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T10:42:31.751817+00:00",
+              "qualified": false,
+              "archiveSha256": "23675205778886ec1f1634e3fcfe6c853e989bb85dd7287b2e84b51efe6ed50d",
+              "resultSha256": "0ddaf3e04cfcdd64a202af6c71aaf434ff01a3ec22d685105438a5e4ca4a425b",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T110404Z-2db2bafa",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:04:07.990746+00:00",
+              "qualified": false,
+              "archiveSha256": "ddeb5c617ef5e7307030c19b77f66afd51dc300d2b435e66b75c5e476d6a9db5",
+              "resultSha256": "9c9eeae28a5ce5c758efeff7337862149efc1eeb7871787e42331529f240bdf6",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T112424Z-6c1c8aab",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:24:29.341397+00:00",
+              "qualified": false,
+              "archiveSha256": "0ae51d184a37aa56a590bbfa759e33d3b46d185f81ca30e3f121c21964045a84",
+              "resultSha256": "b9da098bf5e54433348059f2bf59222223838b01d0d269f6cec54ac832ddf104",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T114000Z-18f4f01f",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:40:04.205928+00:00",
+              "qualified": false,
+              "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+              "resultSha256": "6c44ee559cf26e7b10599b0e72c5f33d5811a26cf587ad2560f1087148995c69",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T115450Z-c4c154d1",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T11:54:54.077784+00:00",
+              "qualified": false,
+              "archiveSha256": "f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746",
+              "resultSha256": "8370310f0290257ba5154bb88592b5a403fdb84e3437cfcb324c4ef19e0e2e32",
+              "failedSources": []
+            },
+            {
+              "id": "20261128T002500Z-0c6cf3d5",
+              "phase": "complete",
+              "archivedAt": "2026-11-28T00:25:04.935958+00:00",
+              "qualified": true,
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "resultSha256": "c71112f6652049efb0bf0b9fb51dc730f3ae491b3157cae7a1244df3fcbec4ae",
+              "failedSources": []
+            },
+            {
+              "id": "20261128T114000Z-1d4a771b",
+              "phase": "complete",
+              "archivedAt": "2026-11-28T11:40:06.686039+00:00",
+              "qualified": true,
+              "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+              "resultSha256": "d593cb08ade0f46058e598851694ff56a2b55246c13d50c85fcd9926a7c8e8e9",
+              "failedSources": []
+            },
+            {
+              "id": "20261129T002500Z-d3a47cdc",
+              "phase": "complete",
+              "archivedAt": "2026-11-29T00:25:04.900981+00:00",
+              "qualified": true,
+              "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+              "resultSha256": "74eac186a25f11926257832e95435ba93bf75ceb5c3bb2fc25ef7f011d7cbfcf",
+              "failedSources": []
+            },
+            {
+              "id": "20261129T114000Z-d3053850",
+              "phase": "complete",
+              "archivedAt": "2026-11-29T11:40:04.926279+00:00",
+              "qualified": true,
+              "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+              "resultSha256": "c1e70230fc9b83a9b2f7d0124e526ff0d207d9e3f28336c960664d30b95478fe",
+              "failedSources": []
+            },
+            {
+              "id": "20261130T002500Z-05c12c1d",
+              "phase": "complete",
+              "archivedAt": "2026-11-30T00:25:05.304559+00:00",
+              "qualified": true,
+              "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+              "resultSha256": "58036a6a1a8b5e069af8af69c84e93b632c5602bd6d9a95bdd25f8bdc5491eee",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [
+            {
+              "id": "20261127T140500Z-8f740eb6",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T14:05:04.775344+00:00",
+              "qualified": false,
+              "archiveSha256": "b137196606639612ec674efcd3dde9853412af3b7319f7659fcfe174c1f68292",
+              "resultSha256": "f41b7bd9da651750970683b303a679989c8d22b7c326e0ceb6bb0bff3bd06334",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T142348Z-eb3c721f",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T14:23:51.063656+00:00",
+              "qualified": false,
+              "archiveSha256": "ad2e807dd76ea96dc62364198051b0d970537db0f3926c144ef3219953c1e02d",
+              "resultSha256": "cce7e2224066a7d4575cbd88bddc57877f33e7372edca9417726d0092f5a8292",
+              "failedSources": []
+            },
+            {
+              "id": "20261127T185612Z-23c82eeb",
+              "phase": "partial",
+              "archivedAt": "2026-11-27T18:56:15.760359+00:00",
+              "qualified": false,
+              "archiveSha256": "d10bc860babb7b106c346d2bdf3647499c4fcf152fce942a232d935597576d55",
+              "resultSha256": "30d81211dcd00683e610a51d0fc82788661e7f162681cf7967ca0fde94878f0d",
+              "failedSources": []
+            }
+          ],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-11-27T09:03:33.003911+00:00",
+              "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-11-28T00:25:04.935958+00:00",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-11-28T00:25:04.935958+00:00",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-11-27T09:03:33.003911+00:00",
+              "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-11-28T00:25:04.935958+00:00",
+              "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+              "issues": {}
+            }
+          }
+        },
+        {
+          "day": "2026-11-30",
+          "cutoffAt": "2026-12-01T08:55:00+08:00",
+          "status": "qualified",
+          "qualified": true,
+          "attempts": [
+            {
+              "id": "20261130T114000Z-0f90cff3",
+              "phase": "partial",
+              "archivedAt": "2026-11-30T11:40:03.367502+00:00",
+              "qualified": false,
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "resultSha256": "7f5c7c2273a8a0af1c5b144c63c70261cc0921b9f30bb09eef4ceecc4c980302",
+              "failedSources": []
+            },
+            {
+              "id": "20261201T002500Z-f1f8da7a",
+              "phase": "complete",
+              "archivedAt": "2026-12-01T00:25:05.048853+00:00",
+              "qualified": true,
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "resultSha256": "ccde744512d9f2a9237b7693dc2822138dfe1cfbf865cbb4952ab423d5964c7f",
+              "failedSources": []
+            }
+          ],
+          "manualAttempts": [],
+          "issues": [],
+          "sources": {
+            "policy": {
+              "status": "on_time",
+              "readyAt": "2026-11-30T11:40:03.367502+00:00",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "issues": {}
+            },
+            "510300": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T00:25:05.048853+00:00",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "issues": {}
+            },
+            "511010": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T00:25:05.048853+00:00",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "issues": {}
+            },
+            "turnover": {
+              "status": "on_time",
+              "readyAt": "2026-11-30T11:40:03.367502+00:00",
+              "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+              "issues": {}
+            },
+            "margin": {
+              "status": "on_time",
+              "readyAt": "2026-12-01T00:25:05.048853+00:00",
+              "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+              "issues": {}
+            }
+          }
+        }
+      ]
+    },
+    "archive": {
+      "state": "verified",
+      "issues": {
+        "unverified": 0,
+        "pending": 0
+      },
+      "archiveSha256": "6afe068020c69715dcd58face207c4993e80c67d03d83ff470182bfb357e885c",
+      "verifiedAt": "2026-12-01T13:05:02.618744+00:00"
+    },
+    "requestedAsOf": "2026-12-09T21:05:00.844651+08:00",
+    "sourceCoverageReproduced": true,
+    "studyProgress": {
+      "asOf": "2026-12-01T21:05:00.831956+08:00",
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "decisionCalendarDays": 1,
+      "eligibleDecisions": 1,
+      "completedLabels": 0,
+      "sealedForecasts": 0,
+      "assessmentArchive": {
+        "archiveSha256": "d51893cc32ed4f61caf69f3e1be5fbea362f52aded04d0c3e25ea1afbcc9f22e",
+        "archivedAt": "2026-12-01T12:45:00.994519+00:00",
+        "cutoffAt": "2026-12-01T12:45:00.856667+00:00",
+        "status": "observation_in_progress"
+      },
+      "pairedOutOfSampleByVariant": {
+        "policy": 0,
+        "etf": 0,
+        "margin": 0,
+        "combined": 0
+      }
+    }
+  },
+  "coverageDelta": {
+    "changes": [
+      {
+        "day": "2026-12-08",
+        "newSession": false,
+        "previousQualified": false,
+        "qualified": true,
+        "cutoffAt": "2026-12-09T08:55:00+08:00",
+        "sources": {
+          "510300": {
+            "before": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261208": "Cleared units absent or incomplete"
+              }
+            },
+            "after": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T00:25:04.915770+00:00",
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "issues": {}
+            }
+          },
+          "511010": {
+            "before": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261208": "Cleared units absent or incomplete",
+                "nav_2026-12-08": "Same-valuation-date manager NAV is absent or unverified"
+              }
+            },
+            "after": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T00:25:04.915770+00:00",
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "issues": {}
+            }
+          },
+          "margin": {
+            "before": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            },
+            "after": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T00:25:04.915770+00:00",
+              "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+              "issues": {}
+            }
+          }
+        }
+      },
+      {
+        "day": "2026-12-09",
+        "newSession": true,
+        "previousQualified": null,
+        "qualified": false,
+        "cutoffAt": "2026-12-10T08:55:00+08:00",
+        "sources": {
+          "policy": {
+            "before": null,
+            "after": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T11:40:05.600818+00:00",
+              "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+              "issues": {}
+            }
+          },
+          "510300": {
+            "before": null,
+            "after": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261209": "Cleared units absent or incomplete"
+              }
+            }
+          },
+          "511010": {
+            "before": null,
+            "after": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "shares_20261209": "Cleared units absent or incomplete",
+                "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+              }
+            }
+          },
+          "turnover": {
+            "before": null,
+            "after": {
+              "status": "on_time",
+              "readyAt": "2026-12-09T11:40:05.600818+00:00",
+              "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+              "issues": {}
+            }
+          },
+          "margin": {
+            "before": null,
+            "after": {
+              "status": "missing",
+              "readyAt": null,
+              "archiveSha256": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "gaps": [
+      {
+        "day": "2026-12-09",
+        "state": "awaiting_cutoff",
+        "cutoffAt": "2026-12-10T08:55:00+08:00",
+        "missingSources": [
+          "510300",
+          "511010",
+          "margin"
+        ]
+      }
+    ]
+  },
+  "rollingFormalLabels": [
+    {
+      "entryDay": "2026-11-30",
+      "lastSession": "2026-12-04",
+      "readyAt": "2026-12-04T12:15:04.540142+00:00",
+      "archive": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5"
+    },
+    {
+      "entryDay": "2026-12-01",
+      "lastSession": "2026-12-07",
+      "readyAt": "2026-12-07T12:15:04.584317+00:00",
+      "archive": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d"
+    },
+    {
+      "entryDay": "2026-12-02",
+      "lastSession": "2026-12-08",
+      "readyAt": "2026-12-08T12:15:04.636094+00:00",
+      "archive": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af"
+    },
+    {
+      "entryDay": "2026-12-03",
+      "lastSession": "2026-12-09",
+      "readyAt": "2026-12-09T12:15:04.639284+00:00",
+      "archive": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad"
+    }
+  ]
+}

@@ -15,39 +15,47 @@ from etf_research.policy_events import TZ, instant
 SERVICE = 'etf-research-evaluation.service'
 
 
-def completed_evaluation(day, journal, clock):
-    """Bind the timer activation and successful manager job to a single receipt."""
-    slot = datetime.combine(day, time(20, 45), TZ)
+def completed_timer_output(day, scheduled, timer, service, journal, clock):
+    """Bind one service result to its scheduled activation and manager completion."""
+    slot = datetime.combine(day, scheduled, TZ)
     activated = trigger_instant(clock['last_trigger_usec'])
     invocation = clock['invocation_id']
-    if clock['timer'] != TIMER or clock['service'] != SERVICE or activated is None:
-        raise ValueError('Unexpected assessment timer clock')
+    if clock['timer'] != timer or clock['service'] != service or activated is None:
+        raise ValueError('Unexpected service timer clock')
     window = timedelta(microseconds=clock['start_limit_interval_usec'])
     if not slot <= activated < slot+timedelta(minutes=1):
-        raise ValueError('The assessment did not belong to the scheduled slot')
+        raise ValueError('The service did not belong to the scheduled slot')
     stdout = []
     completions = []
     for entry in journal:
         logged = journal_time(entry)
         if logged < activated:
             continue
-        if entry.get('USER_UNIT') == SERVICE and entry.get('JOB_TYPE') == 'start' and 'JOB_RESULT' in entry:
+        if entry.get('USER_UNIT') == service and entry.get('JOB_TYPE') == 'start' and 'JOB_RESULT' in entry:
             completions.append((logged, entry['JOB_RESULT']))
         message = entry.get('MESSAGE', '')
-        if (entry.get('_SYSTEMD_USER_UNIT') == SERVICE and entry.get('_TRANSPORT') == 'stdout'
+        if (entry.get('_SYSTEMD_USER_UNIT') == service and entry.get('_TRANSPORT') == 'stdout'
                 and isinstance(message, str) and message.startswith('{')):
             stdout.append((logged, entry.get('_SYSTEMD_INVOCATION_ID'), json.loads(message)))
     if len(stdout) != 1 or len(completions) != 1:
-        raise ValueError('Expected one assessment stdout and one manager completion')
-    logged, producer, receipt = stdout[0]
+        raise ValueError('Expected one service stdout and one manager completion')
+    logged, producer, output = stdout[0]
     finished, result = completions[0]
+    if producer != invocation or result != 'done' or not activated <= logged <= finished:
+        raise ValueError('Service stdout or manager job differs from the completed invocation')
+    timing = dict(scheduledAt=slot.isoformat(), activatedAt=activated.isoformat(),
+                  latestStartAt=(activated+window).isoformat(), loggedAt=logged.isoformat(),
+                  managerFinishedAt=finished.isoformat(), managerResult=result)
+    return timing, output
+
+
+def completed_evaluation(day, journal, clock):
+    timing, receipt = completed_timer_output(day, time(20,45), TIMER, SERVICE, journal, clock)
     ready = instant(receipt['archiveVerifiedAt'])
-    if (producer != invocation or Path(receipt['path']).as_posix() != f'{LOG}/{day}/{invocation}'
-            or result != 'done' or not activated <= ready <= logged <= finished):
+    if (Path(receipt['path']).as_posix() != f"{LOG}/{day}/{clock['invocation_id']}"
+            or not instant(timing['activatedAt']) <= ready <= instant(timing['loggedAt'])):
         raise ValueError('Assessment stdout, timer or receipt differs from the completed invocation')
-    return dict(scheduledAt=slot.isoformat(), activatedAt=activated.isoformat(),
-                latestStartAt=(activated+window).isoformat(), loggedAt=logged.isoformat(),
-                managerFinishedAt=finished.isoformat(), managerResult=result, receipt=receipt)
+    return dict(timing, receipt=receipt)
 
 
 def assessment_stages(root, store, receipt, report):
