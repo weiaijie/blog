@@ -106,11 +106,11 @@ def compare_preseal(expectation, label, observed, code_hashes):
         raise ValueError('Expected an independent pre-seal comparison without a formal label')
     entry = expectation['entryDay']
     available = instant(expectation['marketEvidenceAvailableAt'])
+    market_cutoff = instant(expectation['marketAsOf']) if version == 2 else available
     fields_to_compare = (('terminalReturn', 'terminalReturn'), ('maxDrawdown', 'maxDrawdown'),
                          ('commission', 'commissionCny'), ('slippage', 'slippageCny'))
     if version == 2:
         prices = expectation['marketEvidence']
-        market_cutoff = instant(expectation['marketAsOf'])
         if (not prices or available != max(instant(source['readyAt']) for source in prices.values())
                 or available > market_cutoff
                 or instant(expectation['independentPublicCutoff']) > market_cutoff):
@@ -120,7 +120,9 @@ def compare_preseal(expectation, label, observed, code_hashes):
     summary = dict(entryDay=entry, expectationEvidenceAvailableAt=available.isoformat(),
                    labelArchiveSha256=None, inputDifferences=[], resultDifferences=[],
                    matchedCases=0, matchedMarks=0)
-    if available > observed:
+    if version == 2:
+        summary['expectationMarketCutoff'] = market_cutoff.isoformat()
+    if market_cutoff > observed:
         return dict(summary, status='preseal_evidence_after_cutoff')
 
     receipt = label['receipt']
@@ -132,6 +134,11 @@ def compare_preseal(expectation, label, observed, code_hashes):
         raise ValueError('Pre-seal comparison and official label refer to different decisions')
     if window['labels'] is None:
         return dict(summary, status='formal_label_missing_inputs', gaps=window['gaps'])
+    if version == 2:
+        formal_cutoff = instant(window['observedAt'])
+        summary['formalEvidenceCutoff'] = formal_cutoff.isoformat()
+        if market_cutoff >= formal_cutoff:
+            return dict(summary, status='preseal_cutoff_not_before_formal')
 
     differences = summary['inputDifferences']
     days = expectation['holdingDays']

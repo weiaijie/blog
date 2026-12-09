@@ -26,6 +26,7 @@ class PresealComparisonTests(unittest.TestCase):
         # the published pre-seal diagnostic, without writing any archive receipt.
         days = expected['holdingDays']
         payload = dict(entryDay=expected['entryDay'], anchorDay=expected['anchorDay'], sessions=days,
+                       observedAt=self.checked.isoformat(),
                        decision=dict(path=expected['decision']['decisionPath'],
                                      archiveSha256=expected['decision']['archiveSha256']),
                        openingEvidence=deepcopy(expected['openingReceipts']),
@@ -123,6 +124,21 @@ class PresealComparisonTests(unittest.TestCase):
         self.expectation['marketEvidenceAvailableAt'] = (self.ready-timedelta(microseconds=1)).isoformat()
         with self.assertRaisesRegex(ValueError, 'readiness does not match'):
             compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+
+    def test_same_inputs_do_not_make_a_late_diagnostic_preseal(self):
+        self.with_cash_fields()
+        publication = self.checked + timedelta(seconds=5)
+        for delay, status in ((-1,'matched'), (0,'preseal_cutoff_not_before_formal'),
+                              (1,'preseal_cutoff_not_before_formal'), (6,'preseal_evidence_after_cutoff')):
+            with self.subTest(delay=delay):
+                market_cutoff = self.checked + timedelta(seconds=delay)
+                self.expectation['marketAsOf'] = market_cutoff.isoformat()
+                result = compare_preseal(self.expectation, self.formal, publication, self.hashes)
+                self.assertEqual(result['status'], status)
+                self.assertEqual(result['matchedCases'], 6 if delay<0 else 0)
+                if delay<=5:
+                    self.assertEqual(result['expectationMarketCutoff'],market_cutoff.isoformat())
+                    self.assertEqual(result['formalEvidenceCutoff'],self.checked.isoformat())
 
 
 if __name__ == '__main__':

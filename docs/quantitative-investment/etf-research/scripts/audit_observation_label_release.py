@@ -1,5 +1,7 @@
 """Verify a formal label from its original timer, a portable evidence interval and public history."""
 from datetime import date, timedelta
+from hashlib import sha256
+import json
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -14,7 +16,7 @@ from observation_sample_ledger import sample_ledger
 from observation_training_coverage import training_coverage
 from pack_observation_evidence import merge_packs, restore_ledger, verify
 from etf_research.policy_events import instant
-from etf_research.publication import read, sha
+from etf_research.publication import read
 
 
 def label_training_summary(report, entry):
@@ -25,7 +27,10 @@ def label_training_summary(report, entry):
 
 
 def label_release(project, expectation_path, pack, journal, journal_cutoff):
-    expected = read(expectation_path)
+    expectation_bytes = expectation_path.read_bytes()
+    expected = json.loads(expectation_bytes)
+    if expected['schemaVersion'] != 2:
+        raise ValueError('Formal label release requires a pre-seal expectation with its own evidence cutoff')
     entry = date.fromisoformat(expected['entryDay'])
     maturity = date.fromisoformat(expected['holdingDays'][-1])
     run = completed_label_slot(journal, maturity, journal_cutoff)
@@ -64,7 +69,11 @@ def label_release(project, expectation_path, pack, journal, journal_cutoff):
             raise ValueError('The restored label differs from the scheduled and verified archive')
         if len(replay['opening']['receipts']) != 2 or replay['opening']['issues']:
             raise ValueError('The two ETF opening records could not be verified')
-        comparison = compare_verified_preseal(root, expected, label, ready)
+        comparison = dict(compare_verified_preseal(root, expected, label, ready),
+                          expectationSha256=sha256(expectation_bytes).hexdigest())
+        if comparison['status'] != 'matched':
+            raise ValueError('Formal label and pre-seal accounting did not match: '+
+                             json.dumps(comparison, ensure_ascii=False, allow_nan=False))
         decision = decision_row(root, store, entry, ready, planned=True)
         accounting = audit_label_accounting(project, root, store, entry, ready, decision, label)
         attribution = label_pnl_attribution(accounting)
@@ -74,6 +83,6 @@ def label_release(project, expectation_path, pack, journal, journal_cutoff):
         pairs = sample_ledger(root, store, ready)['assessments']
     return dict(schemaVersion=1, entryDay=str(entry), process=run, interval=interval, restored=recovery,
                 beforeArchive=dict(asOf=before.isoformat(), status=prior['status'], readyAt=prior['readyAt']),
-                accounting=label['accountingAudit'], comparison=dict(comparison, expectationSha256=sha(expectation_path)),
+                accounting=label['accountingAudit'], comparison=comparison,
                 opening=replay['opening'], label=label['reproducedPayload'], attribution=attribution,
                 firstFoldTraining=training, outOfSamplePairs=pairs)
