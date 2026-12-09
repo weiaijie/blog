@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+原 18 户的 23 次正式发布逐次复算，旧权益和成交前缀均对上。新增绑定 143 个文件的 GitHub 读回回执，分别登记 Ubuntu 发布与本次远端核验的时间。[账户证据链](reports/2026-12-10-forward-publication-anchors/README.md)
+
 结题工具新增历史公开时点复算。用第 12、13 批跨读回时点核验训练候选与旧评估归档，确认 Ubuntu 归档和 GitHub 读回分别控制各自证据可见时间。[公开时点复算](reports/2026-12-10-closeout-public-readback/README.md)
 
 逐日台账已提供盘前来源的首次合格证据和各输入实际归档。8 个决策日共 24 项已复验，首笔决策归档前后按微秒验收。[台账与原件复核](reports/2026-12-10-anchor-input-provenance/README.md)
