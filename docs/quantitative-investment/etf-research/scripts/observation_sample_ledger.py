@@ -12,9 +12,12 @@ from seal_observation_decision import first_archive
 from etf_research.admission import completed_date
 from etf_research.evidence_archive import safe_path
 from etf_research.observation_decision_receipt import DECISIONS, deadline
-from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS, shifted_month
+from etf_research.observation_experiment import GROUPS, MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS, shifted_month
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
+
+
+ANCHOR_INPUTS = dict(zip((*GROUPS['etf'], *GROUPS['margin']), ('510300', '511010', 'margin'), strict=True))
 
 
 def assessment_by_day(report):
@@ -70,12 +73,59 @@ def collection_day(day, entries, issues, observed):
 
 def decision_inputs(root, day, decision, observed):
     if decision['status'] not in SEALED_INPUT:
-        return dict(anchorDay=None, evidenceCutoff=None), min(observed, instant(decision['deadline']))
+        return dict(anchorDay=None, evidenceCutoff=None), min(observed, instant(decision['deadline'])), None
     accepted = decision['latest']
     path = safe_path(root, f'{DECISIONS}/{day}/{accepted["id"]}/records/inputs.json')
     inputs = read(path)
     return ({key: inputs[key] for key in ('anchorDay', 'evidenceCutoff', 'computedAt')},
-            instant(inputs['evidenceCutoff']))
+            instant(inputs['evidenceCutoff']), inputs)
+
+
+def anchor_input_sources(inputs, records, cutoff):
+    """Identify only source archives explicitly referenced by the sealed input."""
+    if inputs is None:
+        return {}
+    eligible = {receipt['archive']: receipt for receipt, _ in records
+                if instant(receipt['archiveVerifiedAt']) <= cutoff}
+    anchor = inputs['anchorDay']
+    evidence = {}
+    for feature, group in ANCHOR_INPUTS.items():
+        cell = inputs['cells'].get(feature)
+        item = dict(status='missing_at_decision' if cell is None else 'unverified',
+                    usedArchive=None, receivedAt=None, retryArchive=None)
+        evidence[feature] = item
+        if cell is None or cell['asOf'] != anchor or cell['verified'] is not True:
+            continue
+        refs = {(ref['root'], ref['path'], ref['sha256']) for ref in cell['evidence']}
+        identities = {digest for kind, _, digest in refs if kind == 'archive'}
+        matched = [eligible[digest] for digest in sorted(identities) if digest in eligible]
+        clocks = {instant(clock) for clock in cell['dependencyReadyAt']}
+        received = instant(cell['receivedAt'])
+        if len(matched) != len(identities) or received > cutoff or any(
+                ('archive', 'snapshots/'+receipt['archive']+'.json', receipt['archive']) not in refs or
+                ('observations', receipt['attempt']+'/manifest.json', receipt['attemptManifestSha256']) not in refs or
+                instant(receipt['archiveVerifiedAt']) not in clocks for receipt in matched):
+            continue
+        recovery = inputs.get('transportRecoveries', {}).get(anchor, {}).get(group)
+        retry = None
+        if recovery is None and len(matched) == 1:
+            used, = matched
+        elif recovery is not None and len(matched) == 2:
+            attempts = {receipt['attempt']: receipt for receipt in matched}
+            used = attempts.get(recovery['usedAttempt'])
+            retry = attempts.get(recovery['retryAttempt'])
+            if used is None or retry is None or instant(used['archiveVerifiedAt']) >= instant(retry['archiveVerifiedAt']):
+                continue
+        else:
+            continue
+        if received <= instant(used['archiveVerifiedAt']):
+            item.update(status='verified', usedArchive=source_archive(used), receivedAt=cell['receivedAt'],
+                        retryArchive=source_archive(retry) if retry else None)
+    return evidence
+
+
+def source_archive(receipt):
+    return dict(archiveSha256=receipt['archive'], archivedAt=receipt['archiveVerifiedAt'])
 
 
 def sample_ledger(root, store, observed, *, assessment=None, selected_day=None):
@@ -127,7 +177,7 @@ def sample_ledger(root, store, observed, *, assessment=None, selected_day=None):
             rows.append(dict(day=str(day), collection=collection, phase='prelaunch'))
             continue
         decision = decision_row(root, store, day, observed, planned=True, details=True)
-        inputs, reference_time = decision_inputs(root, day, decision, observed)
+        inputs, reference_time, sealed = decision_inputs(root, day, decision, observed)
         anchor = anchors.get(day)
         if inputs['anchorDay'] is not None and inputs['anchorDay'] != str(anchor):
             raise ValueError(f'Sealed decision anchor differs from the verified calendar on {day}')
@@ -145,6 +195,7 @@ def sample_ledger(root, store, observed, *, assessment=None, selected_day=None):
                          decision=decision, inputClock=inputs, anchorDay=str(anchor) if anchor else None,
                          anchorQualification=dict(qualifiedByReferenceTime=source_at_decision,
                              referenceAt=reference_time.isoformat(), firstQualified=first_good),
+                         anchorInputSources=anchor_input_sources(sealed, entries.get(str(anchor), ()), reference_time),
                          label=label, forecast=forecast, assessment=comparison))
 
     rows_by_day = {row['day']: row for row in rows}

@@ -129,9 +129,15 @@ const endpoint = '/api/v1/research/observation';
 const evaluationEndpoint = endpoint+'/evaluation';
 const trainingEndpoint = endpoint+'/training-coverage';
 const sampleLedgerEndpoint = endpoint+'/sample-ledger';
+type ArchiveReference = {archivedAt:string; archiveSha256:string};
+type AnchorInputSource = {
+  status:'verified'|'missing_at_decision'|'unverified'; usedArchive:ArchiveReference|null;
+  receivedAt:string|null; retryArchive:ArchiveReference|null;
+};
 type SampleLedgerRow = {
   day:string; phase:string; collection:{status:string;firstQualified:{archivedAt:string}|null};
-  anchorDay?:string|null; anchorQualification?:{qualifiedByReferenceTime:boolean|null};
+  anchorDay?:string|null; anchorQualification?:{qualifiedByReferenceTime:boolean|null;firstQualified?:ArchiveReference|null};
+  anchorInputSources?:Record<string,AnchorInputSource>;
   inputClock?:{evidenceCutoff:string|null}; decision?:{status:string}; label?:{status:string;readyAt:string|null};
   forecast?:{status:string}; assessment?:Record<string,{reason:string|null}>;
 };
@@ -922,6 +928,15 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();sampleLedgerReques
                   <small v-if="sampleLedgerRow.inputClock?.evidenceCutoff">证据截止
                     <time :datetime="sampleLedgerRow.inputClock.evidenceCutoff">{{time(sampleLedgerRow.inputClock.evidenceCutoff)}}</time>
                   </small>
+                  <small v-if="sampleLedgerRow.anchorQualification.firstQualified">
+                    来源日最早合格归档
+                    <time :datetime="sampleLedgerRow.anchorQualification.firstQualified.archivedAt">
+                      {{time(sampleLedgerRow.anchorQualification.firstQualified.archivedAt)}}
+                    </time>
+                    · <code class="sample-archive-sha" :title="sampleLedgerRow.anchorQualification.firstQualified.archiveSha256">
+                      {{sampleLedgerRow.anchorQualification.firstQualified.archiveSha256.slice(0,12)}}…
+                    </code>
+                  </small>
                 </dd>
               </div>
               <div v-if="sampleLedgerRow.decision"><dt>盘前决策</dt>
@@ -935,6 +950,30 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();sampleLedgerReques
               <div v-if="sampleLedgerRow.forecast"><dt>预测封存</dt>
                 <dd>{{forecastStates[sampleLedgerRow.forecast.status] ?? sampleLedgerRow.forecast.status}}</dd></div>
             </dl>
+            <section v-if="sampleLedgerRow.anchorInputSources && Object.keys(sampleLedgerRow.anchorInputSources).length"
+              class="decision-detail" aria-label="盘前决策实际引用">
+              <h4>盘前决策实际引用</h4>
+              <dl class="attempt-sources">
+                <div v-for="(source,name) in sampleLedgerRow.anchorInputSources" :key="name">
+                  <dt>{{featureNames[name] ?? name}}</dt>
+                  <dd>
+                    <template v-if="source.status==='verified' && source.usedArchive">
+                      引用归档 <time :datetime="source.usedArchive.archivedAt">{{time(source.usedArchive.archivedAt)}}</time>
+                      · <code class="sample-archive-sha" :title="source.usedArchive.archiveSha256">{{source.usedArchive.archiveSha256.slice(0,12)}}…</code>
+                      <small v-if="source.receivedAt">来源实收
+                        <time :datetime="source.receivedAt">{{time(source.receivedAt)}}</time>
+                      </small>
+                      <small v-if="source.retryArchive">补采归档
+                        <time :datetime="source.retryArchive.archivedAt">{{time(source.retryArchive.archivedAt)}}</time>
+                        · <code class="sample-archive-sha" :title="source.retryArchive.archiveSha256">{{source.retryArchive.archiveSha256.slice(0,12)}}…</code>
+                      </small>
+                    </template>
+                    <template v-else-if="source.status==='missing_at_decision'">盘前决策时缺证</template>
+                    <template v-else>引用证据待核验</template>
+                  </dd>
+                </div>
+              </dl>
+            </section>
             <ul v-if="sampleLedgerRow.assessment && Object.keys(sampleLedgerRow.assessment).length" class="decision-gaps">
               <li v-for="(assessment,variant) in sampleLedgerRow.assessment" :key="variant">
                 {{variants[variant] ?? variant}} · {{sampleAssessmentLabel(assessment.reason)}}
@@ -1193,5 +1232,6 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();sampleLedgerReques
 .attempt-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px;margin:12px 0}
 .attempt-sources dd{margin:3px 0;line-height:1.65}.attempt-sources small{display:block}
 .receipt{color:#526b7b}.receipt code{display:block;overflow-wrap:anywhere;margin-top:8px}
+.receipt .sample-archive-sha{display:inline;margin:0}
 @media(max-width:650px){.coverage-counts{grid-template-columns:repeat(2,1fr)}}
 </style>

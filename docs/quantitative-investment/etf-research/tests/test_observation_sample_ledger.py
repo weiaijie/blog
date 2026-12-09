@@ -52,6 +52,47 @@ class SampleLedgerTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, reason):
                     assessment_by_day(report)
 
+    def test_sources_use_sealed_archive_refs_and_keep_retry_distinct(self):
+        day = '2026-11-27'
+        early = '2026-11-28T08:25:05+08:00'
+        morning = '2026-11-30T08:25:05+08:00'
+        cutoff = instant('2026-11-30T08:52:00+08:00')
+        used = dict(archive='a'*64, attempt='runs/nov27/early', attemptManifestSha256='b'*64,
+                    archiveVerifiedAt=early)
+        later = dict(archive='c'*64, attempt='runs/nov27/morning', attemptManifestSha256='d'*64,
+                     archiveVerifiedAt=morning)
+
+        def refs(receipt):
+            return [dict(root='archive', path='snapshots/'+receipt['archive']+'.json', sha256=receipt['archive']),
+                    dict(root='observations', path=receipt['attempt']+'/manifest.json',
+                         sha256=receipt['attemptManifestSha256'])]
+
+        def cell(receipt, *other):
+            return dict(asOf=day, verified=True, evidence=[ref for row in (receipt,*other) for ref in refs(row)],
+                        receivedAt=receipt['archiveVerifiedAt'],
+                        dependencyReadyAt=[row['archiveVerifiedAt'] for row in (receipt,*other)])
+
+        inputs = dict(anchorDay=day, cells=dict(stockShareFlow=cell(used,later), bondShareFlow=cell(later)),
+                      transportRecoveries={day:{'510300':dict(usedAttempt=used['attempt'],
+                                                              retryAttempt=later['attempt'])}})
+        rows = [(used, {}), (later, {})]
+        result = ledger.anchor_input_sources(inputs, rows, cutoff)
+        self.assertEqual(result['stockShareFlow']['usedArchive'], dict(archiveSha256='a'*64, archivedAt=early))
+        self.assertEqual(result['stockShareFlow']['retryArchive'], dict(archiveSha256='c'*64, archivedAt=morning))
+        self.assertEqual(result['bondShareFlow']['usedArchive'], result['stockShareFlow']['retryArchive'])
+        self.assertIsNone(result['bondShareFlow']['retryArchive'])
+        self.assertEqual(result['stockFinancingBuyShare']['status'], 'missing_at_decision')
+
+        # A valid archive for the same day cannot replace a missing or late sealed reference.
+        for records, time in ((rows[:1], cutoff), (rows, instant(early))):
+            with self.subTest(records=records, time=time):
+                unresolved = ledger.anchor_input_sources(inputs, records, time)
+                self.assertEqual(unresolved['stockShareFlow']['status'], 'unverified')
+                self.assertEqual(unresolved['bondShareFlow']['status'], 'unverified')
+                self.assertIsNone(unresolved['bondShareFlow']['usedArchive'])
+        self.assertEqual(ledger.anchor_input_sources(None, rows, cutoff), {})
+
+
     def test_single_day_reuses_the_original_row_and_only_loads_its_anchor(self):
         anchor, first, second, day = map(date.fromisoformat, ('2026-11-27','2026-11-30','2026-12-01','2026-12-02'))
         observed = instant('2026-12-02T22:20:00+08:00')
@@ -66,7 +107,7 @@ class SampleLedgerTests(unittest.TestCase):
                 calendar_plan=lambda *_: {date(2027,2,28):dict(calendar=[],windows=[])},
                 decision_row=lambda *args, **kwargs: dict(status='eligible_inputs'),
                 decision_inputs=lambda _, session, decision, now: (
-                    dict(anchorDay=str({first:anchor,second:first,day:second}[session]), evidenceCutoff=cutoff.isoformat()), cutoff),
+                    dict(anchorDay=str({first:anchor,second:first,day:second}[session]), evidenceCutoff=cutoff.isoformat()), cutoff, None),
                 label_row=lambda *_: dict(status='holding_period_incomplete'),
                 forecast_row=lambda *args, **kwargs: dict(status='training_accumulation')):
             with patch.object(ledger, 'archive_index', return_value=({},{})) as archive_index:
