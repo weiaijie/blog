@@ -664,7 +664,11 @@ class StudyCloseoutTests(unittest.TestCase):
             with patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=dict(status='final_labels_pending')):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'final_labels_pending')
             self.assertFalse(output.exists())
-            ledger = dict(rows=[], status='verified')
+            ledger = dict(rows=[], status='verified', studyOrigin=ORIGIN, asOf=STAMP,
+                          finalOn='2026-10-09',calendarUnknownYear=None)
+            coverage = dict(days=[],studyOrigin=ORIGIN,asOf=STAMP,studyEndBefore='2026-10-09',
+                            calendarUnknownYear=None,qualifiedAtActualDecision={},
+                            acquisition=dict(expected=0,qualified=0,missingCalendarYear=None))
             midterm = dict(status='reproduced',cutoffAt='2026-04-09T00:00:00+08:00',verifiedCopies=3,
                            firstReceipt=dict(archiveSha256='f'*64,archiveVerifiedAt='2026-04-09T20:45:04+08:00'),
                            review=dict(acquisition=dict(expected=121,qualified=119),
@@ -672,13 +676,16 @@ class StudyCloseoutTests(unittest.TestCase):
                            missingReviewArchives=['e'*64])
             with (patch.object(closeout,'audit'),patch.object(closeout,'from_evidence',return_value=ready),
                   patch.object(closeout,'sample_ledger',return_value=ledger) as samples,
+                  patch.object(closeout,'audit_study_coverage',return_value=coverage) as annual,
                   patch.object(closeout,'verify_midterm_review',return_value=midterm) as verify_midterm):
                 self.assertEqual(closeout.run(ROOT,output)['status'],'ready')
+            self.assertEqual(annual.call_args.kwargs['study_end_before'],date(2026,10,9))
             self.assertEqual(verify_midterm.call_args.args[3].isoformat(),STAMP)
             self.assertEqual(read(output/'result.json')['midtermEvidence'],midterm)
             document = (output/'README.md').read_text(encoding='utf-8')
             self.assertIn(midterm['firstReceipt']['archiveSha256'],document)
             self.assertIn('119/121，独立政策事件数为 1',document)
+            self.assertIn('观察区间截至 2026-10-09 前，共 0 个已核应采日',document)
             self.assertIn('另有 1 份到期后的评估归档缺中期复盘',document)
             pending = dict(midterm,status='awaiting_midterm_publication',review=None,firstReceipt=None,verifiedCopies=0)
             pending_text = closeout.render(dict(ready,midtermEvidence=pending))
@@ -687,6 +694,7 @@ class StudyCloseoutTests(unittest.TestCase):
             self.assertEqual(samples.call_args.args[2].isoformat(), STAMP)
             self.assertEqual(samples.call_args.kwargs['assessment'][0], RECEIPT)
             self.assertEqual(read(output/'result.json')['sampleLedger'], ledger)
+            self.assertEqual(read(output/'result.json')['annualCollectionCoverage'],coverage)
             self.assertEqual(read(output/'result.json'),ready)
             self.assertIn(RECEIPT['archiveSha256'],(output/'README.md').read_text(encoding='utf-8'))
             origin = dict(checkpoints=[{'session':'2026-11-05'},{'session':'2026-11-06'}],
@@ -702,6 +710,7 @@ class StudyCloseoutTests(unittest.TestCase):
             with (patch.object(closeout,'audit'), patch.object(closeout,'from_evidence',return_value=with_accounts),
                   patch.object(closeout,'sample_ledger',return_value=ledger), patch.object(closeout,'render',return_value='report'),
                   patch.object(closeout,'verify_midterm_review',return_value=pending),
+                  patch.object(closeout,'audit_study_coverage',return_value=coverage),
                   patch.object(closeout,'audit_forward_accounts',return_value=accounting) as audit_accounts):
                 self.assertEqual(closeout.run(ROOT,full_output)['status'],'ready')
                 self.assertEqual(read(full_output/'result.json')['forwardAccounting'], accounting)

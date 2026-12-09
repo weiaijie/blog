@@ -140,11 +140,15 @@ def session_row(day, next_day, records, issues, observed):
                 archiveIssues=issues)
 
 
-def audit(root,store,observed,*,include_decision_timing=False,study_origin=None):
+def audit(root,store,observed,*,include_decision_timing=False,study_origin=None,study_end_before=None):
     config=read(root/'config/research_observation.json')
     start=parse_day(study_origin['date'] if study_origin else config['observationEarliestDate'])
     origin_clock=instant(study_origin['archiveVerifiedAt']) if study_origin else None
     through=completed_date(observed)
+    if study_end_before is not None:
+        if study_origin is None or study_end_before<=start:
+            raise ValueError('Study coverage end must follow its verified origin')
+        through=min(through,study_end_before-timedelta(days=1))
     # Look beyond the latest completed session only to identify the next known cutoff.
     calendar,unknown=expected_days(root,start,through+timedelta(days=31),observed=observed)
     planned=tuple(day for day in (calendar if study_origin else calendar[:WINDOW]) if day<=through)
@@ -186,7 +190,24 @@ def audit(root,store,observed,*,include_decision_timing=False,study_origin=None)
                       collecting=len(closed)<len(planned) or missing_year is not None,calendarUnknownYear=missing_year,
                       acquisition=dict(expected=len(planned),qualified=acquisition_states['qualified'],
                                        statuses=dict(acquisition_states),missingCalendarYear=missing_year))
+        if study_end_before is not None:
+            result['studyEndBefore']=str(study_end_before)
     return result
+
+
+def reconcile_study_coverage(continuity, ledger):
+    """Keep the annual trace aligned with the ledger used to support the result."""
+    if (continuity['studyOrigin']!=ledger['studyOrigin'] or continuity['asOf']!=ledger['asOf']
+            or continuity['studyEndBefore']!=ledger['finalOn']
+            or continuity['calendarUnknownYear']!=ledger['calendarUnknownYear']
+            or [row['day'] for row in continuity['days']] != [row['day'] for row in ledger['rows']]):
+        raise ValueError('Annual collection audit and sample ledger use different study dates')
+    for counted, row in zip(continuity['days'],ledger['rows'],strict=True):
+        collection = row['collection']
+        first = collection['firstQualified']
+        proof = ({key:first[key] for key in ('archiveSha256','archivedAt')} if first is not None else None)
+        if counted['acquisitionStatus']!=collection['status'] or counted['firstQualifiedArchive']!=proof:
+            raise ValueError(f"Annual collection audit differs on {row['day']}")
 
 
 def main():

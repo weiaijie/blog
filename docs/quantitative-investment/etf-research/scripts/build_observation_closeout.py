@@ -1,6 +1,6 @@
 """Reproduce the independent study closeout from the published evidence chain."""
 import argparse
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,6 +9,7 @@ from audit_observation_repository import CATALOG, audit, reproduce_evaluation, v
 from audit_forward_ledger import audit_forward_accounts
 from forward_milestones import publication_report
 from forward_public_readback import status as forward_readback_status
+from observation_continuity import audit as audit_study_coverage, reconcile_study_coverage
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
 from observation_out_of_sample import VARIANT_NAMES
 from observation_public_readback import public_readback_selection
@@ -245,6 +246,18 @@ def render(result):
                 lines.append(f"| {names[key]} | {label} | {percent(row['terminalReturn'])} | {percent(row['maxDrawdown'])} | "
                              f"{float(row['commission']):.2f} 元 | {float(row['slippage']):.2f} 元 | "
                              f"{cash} | {row['windowsWithUnfilledOrders']} |")
+    study = result.get('annualCollectionCoverage')
+    if study is not None:
+        counts = study['qualifiedAtActualDecision']
+        acquisition = study['acquisition']
+        lines.extend(['','## 全年采集覆盖','',
+                      f"观察区间截至 {study['studyEndBefore']} 前，共 {acquisition['expected']} 个已核应采日，"
+                      f"{acquisition['qualified']} 日有合格归档。"
+                      f"其中 {counts.get('available_at_decision',0)} 日的完整归档赶上实际盘前决定，"
+                      f"{counts.get('after_decision_by_deadline',0)} 日在实际决定以后、08:55 截止以前就绪。"])
+        missing = acquisition['missingCalendarYear']
+        if missing is not None:
+            lines.append(f"{missing} 年交易日历仍有待核日期，分母按当前已核日历列出。")
     accounting = result.get('sampleLedger',{}).get('holdoutAccounting')
     if accounting is not None:
         lines.extend(['','## 样本外候选日期对账','',
@@ -385,6 +398,11 @@ def run(project, destination, *, archive=None, publication_manifest=None, public
             result['midtermEvidence'] = verify_midterm_review(project,root,store,observed)
             result['sampleLedger'] = sample_ledger(root,store,observed,assessment=(result['evaluationReceipt'],report),
                                                   include_fold_accounting=True)
+            continuity = audit_study_coverage(root,store,observed,include_decision_timing=True,
+                                            study_origin=report['studyOrigin'],
+                                            study_end_before=date.fromisoformat(report['finalOn']))
+            reconcile_study_coverage(continuity,result['sampleLedger'])
+            result['annualCollectionCoverage'] = continuity
             if result['forward'] is not None:
                 forward = result['forward']
                 account_time = (observed if public_readback_as_of is None

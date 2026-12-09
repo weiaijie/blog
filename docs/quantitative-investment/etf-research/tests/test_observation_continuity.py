@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from etf_research.observation_slots import CALENDAR, TIMER
-from observation_continuity import audit, decision_timing, session_row, source_timing
+from observation_continuity import audit, decision_timing, reconcile_study_coverage, session_row, source_timing
 from observation_source_timing import BASELINE_PATH, baseline_view
 from observation_status import view_attempt
 from pack_observation_evidence import restore_ledger
@@ -149,6 +149,27 @@ class ObservationContinuityTests(unittest.TestCase):
         self.assertIsNone(full['days'][0]['firstQualifiedArchive'])
         self.assertEqual(full['days'][0]['scheduledAttempts'],1)
         self.assertEqual(startup['days'][0]['scheduledAttempts'],2)
+
+    def test_study_end_is_exclusive_even_if_assessment_is_later(self):
+        origin = dict(date=str(DAY),archiveVerifiedAt='2026-11-27T19:40:10+08:00')
+        after = receipt('2026-11-27T19:40:11',FULL)
+        observed = when('2026-12-02T22:20:00')
+        with patch('observation_continuity.archive_index',
+                   return_value=({str(DAY):[after]},{})) as indexed:
+            full = audit(ROOT,PACK,observed,study_origin=origin,study_end_before=NEXT)
+        self.assertEqual(indexed.call_args.kwargs['days'],(DAY,))
+        self.assertEqual(full['studyEndBefore'],str(NEXT))
+        self.assertEqual(full['days'][0]['cutoffAt'],'2026-11-30T08:55:00+08:00')
+        collection=dict(status='qualified',firstQualified=full['days'][0]['firstQualifiedArchive'])
+        ledger=dict(studyOrigin=origin,asOf=observed.isoformat(),finalOn=str(NEXT),calendarUnknownYear=None,
+                    rows=[dict(day=str(DAY),collection=collection)])
+        reconcile_study_coverage(full,ledger)
+        collection['firstQualified']=None
+        with self.assertRaisesRegex(ValueError,'Annual collection audit differs on 2026-11-27'):
+            reconcile_study_coverage(full,ledger)
+        ledger['rows'].append(dict(day=str(NEXT)))
+        with self.assertRaisesRegex(ValueError,'different study dates'):
+            reconcile_study_coverage(full,ledger)
 
     def test_weekend_timer_confirmed_and_first_full_data_late(self):
         initial=receipt('2026-11-27T19:40:11',('policy','market'))
