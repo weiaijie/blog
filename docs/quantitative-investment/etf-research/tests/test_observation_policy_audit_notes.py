@@ -88,3 +88,47 @@ class PolicyCoverageAuditTests(unittest.TestCase):
                     result = policy_coverage_audit(project, registered)
                     self.assertEqual(result, {'findings': [], 'invalidEvidence': 1, 'sourceFindings': []})
                     (project/path).write_bytes(captured)
+
+    def test_csrc_supplements_keep_the_notice_clock_and_draft_status(self):
+        item, = read(ROOT/REGISTRY)['csrcSourceAudits']
+        registered = instant(item['recordedAt'])
+        before = policy_coverage_audit(ROOT, registered-timedelta(microseconds=1))
+        after = policy_coverage_audit(ROOT, registered)
+        self.assertEqual(before['findings'], after['findings'])
+        self.assertEqual(len(before['sourceFindings']), 1)
+        self.assertEqual(before['sourceFindings'], after['sourceFindings'][:1])
+        self.assertEqual(after['invalidEvidence'], 0)
+        progress, insider, nonpublic = after['sourceFindings'][1:]
+        self.assertEqual(progress['classification'], 'related_progress')
+        self.assertEqual(progress['publishedAt'], '2026-12-06T18:27:39+08:00')
+        self.assertNotIn('feedbackDeadline', progress)
+        for note, suffix, published in (
+                (insider, 'c7675133/content.shtml', '2026-12-04T17:25:24+08:00'),
+                (nonpublic, 'c7675016/content.shtml', '2026-12-04T17:26:14+08:00')):
+            with self.subTest(suffix=suffix):
+                self.assertTrue(note['sourceUrl'].endswith(suffix))
+                self.assertEqual(note['publishedAt'], published)
+                self.assertEqual(note['classification'], 'public_consultation')
+                self.assertEqual(note['feedbackDeadline'], '2027-01-04')
+        self.assertTrue(all(not note['admittedToFrozenInput'] and note['effectiveOn'] is None
+                            for note in (progress, insider, nonpublic)))
+
+    def test_csrc_supplement_fails_closed_when_a_draft_changes(self):
+        registry = read(ROOT/REGISTRY)
+        registry['audits'] = []
+        registry['sourceAudits'] = []
+        item, = registry['csrcSourceAudits']
+        registered = instant(item['recordedAt'])
+        snapshot = Path('data/snapshots')/item['sourceSnapshot']
+        report = Path(item['bundle'])
+        with TemporaryDirectory() as directory:
+            project = Path(directory)
+            (project/REGISTRY).parent.mkdir()
+            (project/REGISTRY).write_bytes(encoded(registry))
+            for folder in (snapshot, report):
+                copytree(ROOT/folder, project/folder)
+            self.assertEqual(len(policy_coverage_audit(project, registered)['sourceFindings']), 3)
+            draft = project/snapshot/'insider_draft.body'
+            draft.write_bytes(draft.read_bytes()+b' ')
+            self.assertEqual(policy_coverage_audit(project, registered),
+                             {'findings': [], 'invalidEvidence': 1, 'sourceFindings': []})

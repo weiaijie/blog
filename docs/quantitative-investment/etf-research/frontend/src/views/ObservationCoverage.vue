@@ -143,7 +143,8 @@ const policyReviewEndpoint = endpoint+'/policy-review';
 const policyQueueEndpoint = endpoint+'/policy-queue';
 type PolicySourceFinding = {
   title:string; sourceUrl:string; sourceDirectoryUrls:string[]; evidenceUrl:string;
-  publishedAt:string; bodyReceivedAt:string; recordedAt:string; effectiveOn:string;
+  publishedAt:string; bodyReceivedAt:string; recordedAt:string; effectiveOn?:string|null;
+  classification?:'related_progress'|'public_consultation'; feedbackDeadline?:string|null;
   status:string; admittedToFrozenInput:boolean;
 };
 type PolicyQueue = {
@@ -170,6 +171,10 @@ type PolicyReview = {
 const policyReview = ref<PolicyReview>();
 const policyStages:Record<string,string> = {
   deployment:'部署',details:'细则',implementation:'实施',progress:'进展',adjustment:'调整',
+};
+const policySourceClassifications = {
+  related_progress:'既有行动进展',
+  public_consultation:'公开征求意见',
 };
 const policyReviewBusy = ref(false);
 const policyReviewError = ref('');
@@ -758,12 +763,14 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
           <section v-if="policySourceFindings.length" aria-label="已核实的政策来源缺口">
             <h4>已核实的政策来源缺口</h4>
             <ul class="decision-gaps">
-              <li v-for="finding in policySourceFindings" :key="finding.evidenceUrl">
+              <li v-for="finding in policySourceFindings" :key="finding.sourceUrl">
                 <a :href="finding.sourceUrl" target="_blank" rel="noopener">{{finding.title}} ↗</a>
-                <p>官方发布目录在当时的采集范围之外，补收材料用于独立覆盖审计。</p>
+                <p v-if="finding.classification">{{policySourceClassifications[finding.classification]}} · 覆盖审计补证</p>
+                <p v-else>官方发布目录在当时的采集范围之外，补收材料用于独立覆盖审计。</p>
                 <small class="queue-capture">
                   原文发布 <time :datetime="finding.publishedAt" :title="finding.publishedAt">{{time(finding.publishedAt)}}</time>
-                  · 施行 <time :datetime="finding.effectiveOn">{{finding.effectiveOn}}</time>
+                  <template v-if="finding.effectiveOn"> · 施行 <time :datetime="finding.effectiveOn">{{finding.effectiveOn}}</time></template>
+                  <template v-if="finding.feedbackDeadline"> · 反馈截止 <time :datetime="finding.feedbackDeadline">{{finding.feedbackDeadline}}</time></template>
                 </small>
                 <small class="queue-capture">
                   正文实收 <time :datetime="finding.bodyReceivedAt" :title="finding.bodyReceivedAt">{{time(finding.bodyReceivedAt)}}</time>

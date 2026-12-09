@@ -1,12 +1,12 @@
 """Verified policy discovery exceptions for display and point-in-time audit."""
 
-from datetime import date
+from datetime import date, datetime
 import re
 from urllib.parse import quote, urlsplit
 
-from policy_source_watch import Page
+from policy_source_watch import Page, TITLE
 from etf_research.evidence_archive import safe_path
-from etf_research.policy_events import instant
+from etf_research.policy_events import TZ, instant
 from etf_research.publication import read, sha, verify_bundle
 
 
@@ -71,7 +71,7 @@ def verify_source_capture(project, name, manifest_sha, sources, audited_at, *, t
             raise ValueError('Registered title differs from the official policy document')
 
 
-def verify_source_gap(project, item, recorded):
+def review_report(project, item):
     bundle = safe_path(project, item['bundle'])
     verification = safe_path(bundle, 'verification.json')
     if (not bundle.is_relative_to(project.resolve()/'reports')
@@ -79,6 +79,14 @@ def verify_source_gap(project, item, recorded):
             or sha(verification) != item['verificationSha256']):
         raise ValueError('Policy source audit registration differs from the published review')
     report = read(verification)
+    if report['schemaVersion'] != 1 or report['admittedToFrozenInput'] is not False:
+        raise ValueError('Expected a diagnostic policy source review')
+    evidence = quote(PROJECT_PATH + item['bundle'] + '/README.md')
+    return report, GITHUB + item['publishedCommit'] + '/' + evidence
+
+
+def verify_source_gap(project, item, recorded):
+    report, evidence = review_report(project, item)
     order = report['order117']
     source = order['source']
     directories = report['ministryDirectoryScreen']
@@ -87,8 +95,7 @@ def verify_source_gap(project, item, recorded):
     published = instant(order['publishedAt'])
     received = instant(source['receivedAt'])
     evidence_urls = [entry['url'] for entry in directories]
-    if (report['schemaVersion'] != 1 or report['admittedToFrozenInput'] is not False
-            or order['classification'] != 'implementation_rule_candidate_outside_v1_sources'
+    if (order['classification'] != 'implementation_rule_candidate_outside_v1_sources'
             or registered['orderTitleMatches'] is not False
             or any(row['matchedIdentifiers'] for row in registered['priorDirectoryScreen'].values())
             or not published <= received <= audited_at <= recorded or date.fromisoformat(order['effectiveOn']) < published.date()
@@ -100,11 +107,68 @@ def verify_source_gap(project, item, recorded):
     manifests = report['snapshotManifests']
     verify_source_capture(project, source_snapshot, manifests[source_snapshot], (source,), audited_at, title=item['title'])
     verify_source_capture(project, directory_snapshot, manifests[directory_snapshot], directories, audited_at)
-    evidence = quote(PROJECT_PATH + item['bundle'] + '/README.md')
     return dict(title=item['title'], sourceUrl=source['url'], publishedAt=published.isoformat(),
                 bodyReceivedAt=received.isoformat(), recordedAt=recorded.isoformat(), effectiveOn=order['effectiveOn'],
                 status='verified_source_coverage_gap', admittedToFrozenInput=False,
-                evidenceUrl=GITHUB + item['publishedCommit'] + '/' + evidence, sourceDirectoryUrls=evidence_urls)
+                evidenceUrl=evidence, sourceDirectoryUrls=evidence_urls)
+
+
+def verify_csrc_receipt(snapshot, receipts, source, started, audited):
+    request, = (row for row in receipts if row['url'] == source['url'])
+    url = urlsplit(source['url'])
+    body = safe_path(snapshot, request['name'] + '.body')
+    if (url.scheme != 'https' or url.netloc != 'www.csrc.gov.cn' or request['status'] != 200
+            or request['curl_exit'] != 0 or request['final_url'] != source['url']
+            or request['certificate_verification_enabled'] is not True or request['metrics']['ssl_verify_result'] != 0
+            or request['receivedAt'] != source['receivedAt'] or request['sha256'] != source['sha256']
+            or sha(body) != source['sha256'] or not started <= instant(request['requested_at_utc'])
+            <= instant(source['receivedAt']) <= audited):
+        raise ValueError('CSRC original response or clock differs from the published review')
+    return body
+
+
+def verify_csrc_source_gaps(project, item, recorded):
+    report, evidence = review_report(project, item)
+    audited = instant(report['asOf'])
+    snapshots = safe_path(project, 'data/snapshots')
+    snapshot = safe_path(snapshots, item['sourceSnapshot'])
+    if (snapshot.parent != snapshots or sha(snapshot/'manifest.json') != report['snapshotManifests'][snapshot.name]
+            or audited > recorded):
+        raise ValueError('CSRC source snapshot differs from the published review')
+    verify_bundle(snapshot)
+    run = read(snapshot/'run.json')
+    if run['mode'] != 'manual_source_audit' or run['forwardEligible'] is not False:
+        raise ValueError('Expected the independent CSRC source review')
+    receipts = read(snapshot/'requests.json')
+    started = instant(run['startedAt'])
+    findings = []
+    for name in ('governance', 'insider', 'nonpublic'):
+        assessment = report['shadowAssessment'][name]
+        is_consultation = name != 'governance'
+        disposition = 'draft_consultation' if is_consultation else 'existing_initiative_progress'
+        if assessment['disposition'] != disposition or assessment['independentEvent'] is not False:
+            raise ValueError('CSRC diagnostic disposition was changed')
+        source = assessment['source']
+        body = verify_csrc_receipt(snapshot, receipts, source, started, audited)
+        page = Page(body.read_bytes())
+        title = page.meta['articletitle']
+        published = datetime.strptime(page.meta['pubdate'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+        received = instant(source['receivedAt'])
+        if not title or TITLE.search(title) or published > received:
+            raise ValueError('CSRC title or publication time differs from the discovery finding')
+        finding = dict(title=title, sourceUrl=source['url'], publishedAt=published.isoformat(),
+                       bodyReceivedAt=received.isoformat(), recordedAt=recorded.isoformat(), effectiveOn=None,
+                       classification='public_consultation' if is_consultation else 'related_progress',
+                       status='verified_source_coverage_gap', admittedToFrozenInput=False,
+                       evidenceUrl=evidence, sourceDirectoryUrls=[])
+        if is_consultation:
+            verify_csrc_receipt(snapshot, receipts, assessment['draft'], started, audited)
+            feedback = date.fromisoformat(assessment['consultationClosesOn'])
+            if assessment['effectiveOn'] is not None or feedback < published.date():
+                raise ValueError('CSRC draft dates differ from the reviewed consultation')
+            finding['feedbackDeadline'] = feedback.isoformat()
+        findings.append(finding)
+    return findings
 
 
 def policy_coverage_audit(project, observed):
@@ -129,4 +193,15 @@ def policy_coverage_audit(project, observed):
                     result[field].append(verify(project, item, recorded))
             except EVIDENCE_ERRORS:
                 result['invalidEvidence'] += 1
+    supplements = registry.get('csrcSourceAudits', [])
+    if not isinstance(supplements, list):
+        raise ValueError('Invalid CSRC discovery audit registry')
+    for item in supplements:
+        try:
+            recorded = instant(item['recordedAt'])
+            if recorded <= observed:
+                findings = verify_csrc_source_gaps(project, item, recorded)
+                result.setdefault('sourceFindings', []).extend(findings)
+        except EVIDENCE_ERRORS:
+            result['invalidEvidence'] += 1
     return result
