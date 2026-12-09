@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+工作台连续采集区显示实际盘前可用与 08:55 截止的差异，Agent 链接沿用页面查询时点。Ubuntu 已完成桌面和手机验收。[线上核验](reports/2026-12-10-collection-cutoff-workbench/README.md)
+
 结题工具可以复算未产生预测的训练封存，逐折核对正式训练交易日分母、实际入样和跨折排除。继续按原冻结口径积累样本。[训练封存复算](reports/2026-12-10-training-cohort-audit/README.md)
 
 盘前两轮采集验收已支持指定日期，复核目标日、原始触发、补采结果及已封存决定截止。报告逐项保留归档身份。[实际调用和隔离回归](reports/2026-12-10-morning-retry-gate/README.md)

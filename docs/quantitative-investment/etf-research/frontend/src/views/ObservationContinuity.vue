@@ -1,14 +1,20 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { getJson } from '../state';
 
 type Slot={at:string; state:string};
 type Source={status:string;readyAt:string|null};
 type VerifiedSource={timing:string;firstVerifiedAt:string|null;archiveSha256:string|null};
+type QualifiedArchive={
+  status:string;
+  earliestArchive:{id:string;archiveSha256:string;archivedAt:string}|null;
+  scheduledDeadlineAt:string|null;
+};
 type DecisionTiming={
   entryDay:string|null; status:string; eveningCutoffAt:string;
   decision:{cutoffAt:string;availableVariants:Record<string,boolean>}|null;
   sources:Record<string,VerifiedSource>;
+  qualifiedArchiveAtDecision?:QualifiedArchive;
 };
 type Day={
   day:string; cutoffAt:string|null; qualification:string; scheduledAttempts:number; manualAttempts:number;
@@ -22,9 +28,11 @@ type Report={
   asOf:string; targetSessions:number; trackedSessions:number; completedWindows:number; collecting:boolean;
   calendarUnknownYear:number|null; daysWithScheduledArchive:number; daysWithVerifiedTimer:number;
   qualifiedOnTime:number; days:Day[]; eveningComparison?:Comparison;
+  qualifiedAtActualDecision?:Record<string,number>;
 };
 const endpoint='/api/v1/research/observation/continuity?decisionTiming=1';
 const report=ref<Report>();
+const agentEndpoint=computed(()=>report.value ? `${endpoint}&asOf=${encodeURIComponent(report.value.asOf)}` : endpoint);
 const error=ref('');
 const request=new AbortController();
 const states:Record<string,string>={
@@ -48,6 +56,13 @@ const timingLabels:Record<string,string>={
   same_evening:'当晚 22:20 前', later_before_decision:'晚间截止后、实际决定前',
   after_decision:'实际决定后', decision_not_verified:'已取得，盘前决定待核验', unverified:'暂无带定时证明的归档',
 };
+const archiveTimingLabels:Record<string,string>={
+  available_at_decision:'实际决定时已齐', after_decision_by_deadline:'决定后到齐，赶上 08:55',
+  after_deadline:'08:55 后到齐', no_qualified_archive:'完整归档仍缺', decision_unverified:'实际决定待核验',
+};
+const archiveTimingSummary=computed(()=>Object.entries(archiveTimingLabels).map(([key,label])=>({
+  key,label,count:report.value?.qualifiedAtActualDecision?.[key] ?? 0,
+})).filter(({key,count})=>count>0||key==='available_at_decision'||key==='after_decision_by_deadline'));
 const decisions:Record<string,string>={
   pending:'等待盘前决定', pending_archive:'等待决定封存', missing:'截止后未见回执',
   missed_deadline:'错过截止', failed:'决定失败', unverified:'回执待核验', incomplete:'封存未完成',
@@ -66,12 +81,15 @@ onBeforeUnmount(()=>request.abort());
   <section class="continuity" aria-labelledby="continuity-title">
     <div class="continuity-head">
       <h3 id="continuity-title">首 20 个应采交易日</h3>
-      <a :href="endpoint" target="_blank" rel="noopener">连续性 JSON ↗</a>
+      <a :href="agentEndpoint" target="_blank" rel="noopener">Agent 同时点结果 ↗</a>
     </div>
     <p v-if="error" role="alert">{{error}}</p>
     <p v-else-if="!report" role="status">正在核对采集回执…</p>
     <template v-if="report">
-      <p>已跟踪 {{report.trackedSessions}} / {{report.targetSessions}} 日 · 已过截止 {{report.completedWindows}} 日 · 按时合格 {{report.qualifiedOnTime}} 日</p>
+      <p>已跟踪 {{report.trackedSessions}} / {{report.targetSessions}} 日 · 已过截止 {{report.completedWindows}} 日 · 截至 08:55 已齐 {{report.qualifiedOnTime}} 日</p>
+      <ul v-if="report.qualifiedAtActualDecision" class="clock-totals" aria-label="实际决定时的完整归档">
+        <li v-for="row in archiveTimingSummary" :key="row.key">{{row.label}} <strong>{{row.count}} 日</strong></li>
+      </ul>
       <p class="muted">有定时归档 {{report.daysWithScheduledArchive}} 日 · 定时时点已核验 {{report.daysWithVerifiedTimer}} 日 · 以次一交易日 08:55 为截止</p>
       <p v-if="report.calendarUnknownYear" class="muted">{{report.calendarUnknownYear}} 年交易日历待核验。</p>
       <section v-if="report.eveningComparison?.status==='verified'" class="evening-comparison" aria-labelledby="timing-comparison-title">
@@ -114,6 +132,12 @@ onBeforeUnmount(()=>request.abort());
           <p class="muted">{{decisions[row.decisionTiming.status] ?? '状态待核对'}}
             <template v-if="row.decisionTiming.decision"> · 证据读取 {{time(row.decisionTiming.decision.cutoffAt)}}</template>
           </p>
+          <p v-if="row.decisionTiming.qualifiedArchiveAtDecision">
+            完整归档 · {{archiveTimingLabels[row.decisionTiming.qualifiedArchiveAtDecision.status] ?? '待核验'}}
+            <template v-if="row.decisionTiming.qualifiedArchiveAtDecision.earliestArchive">
+              · {{time(row.decisionTiming.qualifiedArchiveAtDecision.earliestArchive.archivedAt)}}
+            </template>
+          </p>
           <ul v-if="row.decisionTiming.decision" class="variant-status" aria-label="模型输入资格">
             <li v-for="(name,key) in variants" :key="key">{{name}} · {{row.decisionTiming.decision.availableVariants[key] ? '满足条件' : '未满足'}}</li>
           </ul>
@@ -134,6 +158,8 @@ onBeforeUnmount(()=>request.abort());
 .continuity-head{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
 .continuity-head h3{margin:0}
 .continuity p{margin:8px 0}
+.clock-totals{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:8px 0;color:#31465e}
+.clock-totals strong{font-variant-numeric:tabular-nums}
 .continuity summary{cursor:pointer;padding:7px 0;font-weight:600}
 .continuity-grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px 18px}
 .continuity-grids ul{margin:0 0 10px;padding-inline-start:20px}

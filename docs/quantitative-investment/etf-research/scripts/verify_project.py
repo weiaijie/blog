@@ -36,6 +36,7 @@ VERSIONED_RELEASE_FILES = {
     'frontend/src/state.ts',
     'frontend/src/views/Compare.vue',
     'frontend/src/views/NewWindows.vue',
+    'frontend/src/views/ObservationContinuity.vue',
     'frontend/src/views/ObservationCoverage.vue',
     'frontend/src/views/Overview.vue',
     'frontend/src/views/PolicyResearch.vue',
