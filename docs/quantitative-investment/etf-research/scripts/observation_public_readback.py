@@ -121,11 +121,7 @@ def public_readback_selection(project, observed):
     if (catalog['head']['manifestSha256'] != proof['manifestSha256'] or
             len(catalog['batches']) != proof['batchCount']):
         raise ValueError('Selected public catalog differs from its read-back proof')
-    if proof.get('readbackScope') == 'complete_evidence_chain':
-        files = public_file_hashes(project, catalog, expected)
-        if len(files) != proof['filesReadBack'] or (
-                'inventorySha256' in proof and evidence_inventory_sha256(files) != proof['inventorySha256']):
-            raise ValueError('Public read-back inventory differs from the selected evidence chain')
+    verify_readback_inventory(project,catalog,proof)
     return proof, catalog
 
 
@@ -224,6 +220,15 @@ def public_file_hashes(root, catalog, catalog_hash):
 def evidence_inventory_sha256(files):
     body = json.dumps(files, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     return sha256(body).hexdigest()
+
+
+def verify_readback_inventory(root, catalog, proof):
+    if proof.get('readbackScope') != 'complete_evidence_chain':
+        return
+    files = public_file_hashes(root,catalog,proof['catalogSha256'])
+    if len(files) != proof['filesReadBack'] or (
+            'inventorySha256' in proof and evidence_inventory_sha256(files) != proof['inventorySha256']):
+        raise ValueError('Public read-back inventory differs from the selected evidence chain')
 
 
 def verify_public_readback(root, commit, live_spool, *, git_remote=None, clock_host=None):

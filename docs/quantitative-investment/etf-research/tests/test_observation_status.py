@@ -18,6 +18,7 @@ from etf_research.evidence_archive import object_path, public_catalog_history_pa
 from etf_research.observation_slots import CALENDAR, TIMER
 from etf_research.publication import create, encoded, read, sha
 from pack_observation_evidence import restore_ledger
+from sync_observation_public_catalog import sync
 
 PROOF = ROOT/'reports/2026-11-27-observation-launch'
 OBSERVED = datetime.fromisoformat('2026-11-27T17:10:00+08:00')
@@ -121,6 +122,11 @@ class ObservationStatusTests(unittest.TestCase):
                 path.write_bytes(encoded(dict(result,**changes)))
                 with self.assertRaisesRegex(ValueError,'inventory differs'):
                     public_readback_selection(root,observed)
+                with tempfile.TemporaryDirectory() as directory:
+                    runtime = Path(directory)
+                    with self.assertRaisesRegex(ValueError,'inventory differs'):
+                        sync(root,runtime)
+                    self.assertEqual(list(runtime.iterdir()),[])
             with patch('observation_public_readback.readback_time',
                        return_value={'verifiedAt':'2026-11-27T17:09:59+08:00'}):
                 with self.assertRaisesRegex(ValueError,'precedes the Ubuntu archive seal'):

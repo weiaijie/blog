@@ -13,7 +13,9 @@ from etf_research.evidence_archive import (
 )
 from etf_research.policy_events import instant
 from etf_research.publication import lock, read, sha, sync_dir
-from observation_public_readback import CATALOG, checked_readback, proof_path, public_evidence
+from observation_public_readback import (
+    CATALOG, checked_readback, proof_path, public_readback_selection, verify_readback_inventory,
+)
 from pack_observation_evidence import put
 from run_observation_export import BATCH, verify_batch
 
@@ -60,10 +62,9 @@ def sync(project, runtime, *, spool=None):
     source_catalog = safe_path(project, CATALOG)
     body = source_catalog.read_bytes()
     digest = sha256(body).hexdigest()
-    proof = public_evidence(project, now)
+    proof, new = public_readback_selection(project, now)
     if proof['status'] != 'verified' or proof['catalogSha256'] != digest:
         raise ValueError('The source catalog has no matching GitHub read-back proof')
-    new = json.loads(body)
     proof_name = proof_path(digest)
     proof_bytes = safe_path(project, proof_name).read_bytes()
     destination = safe_path(runtime, CATALOG)
@@ -79,6 +80,25 @@ def sync(project, runtime, *, spool=None):
         proof_destination = safe_path(runtime, proof_name)
         if proof_destination.exists() and proof_destination.read_bytes() != proof_bytes:
             raise ValueError('The existing read-back proof differs from this copy')
+
+        history = {}
+        for key, raw, past in public_catalog_history(project, new):
+            history[public_catalog_history_path(key)] = raw
+            name = proof_path(key)
+            prior_proof = safe_path(project, name)
+            if not prior_proof.exists():
+                continue
+            historical = checked_readback(project, past, key, now)
+            if historical['status'] != 'verified':
+                raise ValueError('Unverified historical read-back: ' + key)
+            prior_bytes = prior_proof.read_bytes()
+            existing = safe_path(runtime, name)
+            if existing.exists():
+                if existing.read_bytes() != prior_bytes:
+                    raise ValueError('Public read-back history differs: ' + name)
+            else:
+                verify_readback_inventory(project,past,historical)
+            history[name] = prior_bytes
 
         installed, adopted = [], []
         with TemporaryDirectory(prefix='.workbench-publication-', dir=destination.parent) as directory:
@@ -103,14 +123,6 @@ def sync(project, runtime, *, spool=None):
                     or destination.read_bytes() != old_body):
                 raise ValueError('Evidence changed during workbench synchronization')
 
-            history = {}
-            for key, raw, past in public_catalog_history(project, new):
-                history[public_catalog_history_path(key)] = raw
-                prior_proof = safe_path(project, proof_path(key))
-                if prior_proof.exists():
-                    if checked_readback(project, past, key, now)['status'] != 'verified':
-                        raise ValueError('Unverified historical read-back: ' + key)
-                    history[proof_path(key)] = prior_proof.read_bytes()
             old_hash = sha256(old_body).hexdigest()
             if old_body != body and safe_path(runtime, proof_path(old_hash)).is_file():
                 history[public_catalog_history_path(old_hash)] = old_body
@@ -134,11 +146,12 @@ def sync(project, runtime, *, spool=None):
                 stage_pointer(stage, 'catalog.json', body).replace(destination)
                 sync_dir(destination.parent)
 
+    details = {key:proof[key] for key in ('readbackScope','filesReadBack','inventorySha256') if key in proof}
     return dict(schemaVersion=1, status='up_to_date' if old_body == body and had_proof and not installed_history else 'synchronized',
                 previousCatalogSha256=sha256(old_body).hexdigest(), catalogSha256=digest,
                 installedBatchIds=installed, verifiedExistingBatchIds=adopted, installedHistoryFiles=installed_history,
                 publishedThrough=verified['publishedThrough'], commit=proof['commit'],
-                verifiedAt=proof['verifiedAt'], batchCount=verified['publishedBatchCount'])
+                verifiedAt=proof['verifiedAt'], batchCount=verified['publishedBatchCount'], **details)
 
 
 if __name__ == '__main__':

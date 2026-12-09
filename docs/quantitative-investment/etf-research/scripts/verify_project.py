@@ -64,6 +64,7 @@ VERSIONED_RELEASE_FILES = {
     'scripts/prepare_observation_publication.py',
     'scripts/prepare_research_release.py',
     'scripts/serve_market.py',
+    'scripts/sync_observation_public_catalog.py',
     'scripts/verify_project.py',
     'site/workbench/.vite/manifest.json',
     'site/workbench/index.html',
