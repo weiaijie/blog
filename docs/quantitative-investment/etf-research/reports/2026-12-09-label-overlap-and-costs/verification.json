@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": 1,
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "priorPublishedWindowsMatched": 3,
+  "verifiedWindows": 4,
+  "allocationFeeCases": 24,
+  "dailySpreadChecks": 60,
+  "overlap": {
+    "windowSessionCount": 20,
+    "distinctSessions": 8,
+    "windowsBySession": {
+      "2026-11-30": [
+        "2026-11-30"
+      ],
+      "2026-12-01": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "2026-12-02": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "2026-12-03": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "2026-12-04": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "2026-12-07": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "2026-12-08": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "2026-12-09": [
+        "2026-12-03"
+      ]
+    },
+    "pairwise": [
+      {
+        "first": "2026-11-30",
+        "second": "2026-12-01",
+        "sharedDays": [
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ]
+      },
+      {
+        "first": "2026-11-30",
+        "second": "2026-12-02",
+        "sharedDays": [
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ]
+      },
+      {
+        "first": "2026-11-30",
+        "second": "2026-12-03",
+        "sharedDays": [
+          "2026-12-03",
+          "2026-12-04"
+        ]
+      },
+      {
+        "first": "2026-12-01",
+        "second": "2026-12-02",
+        "sharedDays": [
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07"
+        ]
+      },
+      {
+        "first": "2026-12-01",
+        "second": "2026-12-03",
+        "sharedDays": [
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07"
+        ]
+      },
+      {
+        "first": "2026-12-02",
+        "second": "2026-12-03",
+        "sharedDays": [
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08"
+        ]
+      }
+    ],
+    "firstChronologicalNonoverlappingWindows": [
+      {
+        "entryDay": "2026-11-30",
+        "lastSession": "2026-12-04"
+      }
+    ]
+  },
+  "bondOrders": {
+    "counts": {
+      "low": {
+        "stock_bond_50_50": {
+          "filled": 4
+        },
+        "bond_100": {
+          "filled": 4
+        }
+      },
+      "base": {
+        "stock_bond_50_50": {
+          "filled": 2,
+          "outside_daily_range": 2
+        },
+        "bond_100": {
+          "filled": 2,
+          "outside_daily_range": 2
+        }
+      },
+      "high": {
+        "stock_bond_50_50": {
+          "outside_daily_range": 4
+        },
+        "bond_100": {
+          "outside_daily_range": 4
+        }
+      }
+    },
+    "lowFillToRangeBlock": [
+      {
+        "entryDay": "2026-11-30",
+        "fee": "high",
+        "allocation": "stock_bond_50_50",
+        "lowFilled": 300,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.374",
+        "comparisonPriceCny": "141.501",
+        "dailyHighCny": "141.470",
+        "aboveHighCny": "0.031"
+      },
+      {
+        "entryDay": "2026-11-30",
+        "fee": "high",
+        "allocation": "bond_100",
+        "lowFilled": 700,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.374",
+        "comparisonPriceCny": "141.501",
+        "dailyHighCny": "141.470",
+        "aboveHighCny": "0.031"
+      },
+      {
+        "entryDay": "2026-12-01",
+        "fee": "high",
+        "allocation": "stock_bond_50_50",
+        "lowFilled": 300,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.489",
+        "comparisonPriceCny": "141.616",
+        "dailyHighCny": "141.604",
+        "aboveHighCny": "0.012"
+      },
+      {
+        "entryDay": "2026-12-01",
+        "fee": "high",
+        "allocation": "bond_100",
+        "lowFilled": 700,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.489",
+        "comparisonPriceCny": "141.616",
+        "dailyHighCny": "141.604",
+        "aboveHighCny": "0.012"
+      },
+      {
+        "entryDay": "2026-12-02",
+        "fee": "base",
+        "allocation": "stock_bond_50_50",
+        "lowFilled": 300,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.594",
+        "comparisonPriceCny": "141.650",
+        "dailyHighCny": "141.622",
+        "aboveHighCny": "0.028"
+      },
+      {
+        "entryDay": "2026-12-02",
+        "fee": "base",
+        "allocation": "bond_100",
+        "lowFilled": 700,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.594",
+        "comparisonPriceCny": "141.650",
+        "dailyHighCny": "141.622",
+        "aboveHighCny": "0.028"
+      },
+      {
+        "entryDay": "2026-12-02",
+        "fee": "high",
+        "allocation": "stock_bond_50_50",
+        "lowFilled": 300,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.594",
+        "comparisonPriceCny": "141.721",
+        "dailyHighCny": "141.622",
+        "aboveHighCny": "0.099"
+      },
+      {
+        "entryDay": "2026-12-02",
+        "fee": "high",
+        "allocation": "bond_100",
+        "lowFilled": 700,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.594",
+        "comparisonPriceCny": "141.721",
+        "dailyHighCny": "141.622",
+        "aboveHighCny": "0.099"
+      },
+      {
+        "entryDay": "2026-12-03",
+        "fee": "base",
+        "allocation": "stock_bond_50_50",
+        "lowFilled": 300,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.602",
+        "comparisonPriceCny": "141.658",
+        "dailyHighCny": "141.632",
+        "aboveHighCny": "0.026"
+      },
+      {
+        "entryDay": "2026-12-03",
+        "fee": "base",
+        "allocation": "bond_100",
+        "lowFilled": 700,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.602",
+        "comparisonPriceCny": "141.658",
+        "dailyHighCny": "141.632",
+        "aboveHighCny": "0.026"
+      },
+      {
+        "entryDay": "2026-12-03",
+        "fee": "high",
+        "allocation": "stock_bond_50_50",
+        "lowFilled": 300,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.602",
+        "comparisonPriceCny": "141.729",
+        "dailyHighCny": "141.632",
+        "aboveHighCny": "0.097"
+      },
+      {
+        "entryDay": "2026-12-03",
+        "fee": "high",
+        "allocation": "bond_100",
+        "lowFilled": 700,
+        "comparisonFilled": 0,
+        "lowPriceCny": "141.602",
+        "comparisonPriceCny": "141.729",
+        "dailyHighCny": "141.632",
+        "aboveHighCny": "0.097"
+      }
+    ]
+  },
+  "outOfSamplePairs": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  },
+  "windows": [
+    {
+      "entryDay": "2026-11-30",
+      "sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "readyAt": "2026-12-04T12:15:04.540142+00:00",
+      "archiveSha256": "0c84c3f230efd24d229cba85ba1cc051d0bfb69079326526f07643a483e028d5",
+      "beforeSealStatus": "pending_archive",
+      "status": "reconciled",
+      "scenarios": {
+        "low": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.145",
+                "proposedFillCny": "4.146",
+                "dailyHighCny": "4.195",
+                "fillCny": "4.146",
+                "commissionCny": "5.000",
+                "slippageCny": "12.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.359",
+                "proposedFillCny": "141.374",
+                "dailyHighCny": "141.470",
+                "fillCny": "141.374",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.359",
+                "proposedFillCny": "141.374",
+                "dailyHighCny": "141.470",
+                "fillCny": "141.374",
+                "commissionCny": "9.900",
+                "slippageCny": "10.500"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-11-30",
+              "componentsCny": {
+                "510300": "456.000",
+                "511010": "-44.400",
+                "dividends": "0.000",
+                "commission": "-0.100",
+                "slippage": "-6.000"
+              },
+              "dailyDifferenceCny": "405.500",
+              "cumulativeDifferenceCny": "405.500"
+            },
+            {
+              "day": "2026-12-01",
+              "componentsCny": {
+                "510300": "-288.000",
+                "511010": "-43.600",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-331.600",
+              "cumulativeDifferenceCny": "73.900"
+            },
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-96.000",
+                "511010": "-9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-105.200",
+              "cumulativeDifferenceCny": "-31.300"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-264.000",
+                "511010": "-6.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-270.400",
+              "cumulativeDifferenceCny": "-301.700"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-578.800",
+              "cumulativeDifferenceCny": "-880.500"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-780.000",
+            "511010": "-94.400",
+            "dividends": "0.000",
+            "commission": "-0.100",
+            "slippage": "-6.000"
+          },
+          "netPnlDifferenceCny": "-880.500"
+        },
+        "base": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.145",
+                "proposedFillCny": "4.148",
+                "dailyHighCny": "4.195",
+                "fillCny": "4.148",
+                "commissionCny": "14.930",
+                "slippageCny": "36.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.359",
+                "proposedFillCny": "141.430",
+                "dailyHighCny": "141.470",
+                "fillCny": "141.430",
+                "commissionCny": "12.730",
+                "slippageCny": "21.300"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.359",
+                "proposedFillCny": "141.430",
+                "dailyHighCny": "141.470",
+                "fillCny": "141.430",
+                "commissionCny": "29.700",
+                "slippageCny": "49.700"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-11-30",
+              "componentsCny": {
+                "510300": "456.000",
+                "511010": "-44.400",
+                "dividends": "0.000",
+                "commission": "2.040",
+                "slippage": "-7.600"
+              },
+              "dailyDifferenceCny": "406.040",
+              "cumulativeDifferenceCny": "406.040"
+            },
+            {
+              "day": "2026-12-01",
+              "componentsCny": {
+                "510300": "-288.000",
+                "511010": "-43.600",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-331.600",
+              "cumulativeDifferenceCny": "74.440"
+            },
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-96.000",
+                "511010": "-9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-105.200",
+              "cumulativeDifferenceCny": "-30.760"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-264.000",
+                "511010": "-6.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-270.400",
+              "cumulativeDifferenceCny": "-301.160"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-578.800",
+              "cumulativeDifferenceCny": "-879.960"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-780.000",
+            "511010": "-94.400",
+            "dividends": "0.000",
+            "commission": "2.040",
+            "slippage": "-7.600"
+          },
+          "netPnlDifferenceCny": "-879.960"
+        },
+        "high": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.145",
+                "proposedFillCny": "4.150",
+                "dailyHighCny": "4.195",
+                "fillCny": "4.150",
+                "commissionCny": "49.800",
+                "slippageCny": "60.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.359",
+                "proposedFillCny": "141.501",
+                "dailyHighCny": "141.470",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.359",
+                "proposedFillCny": "141.501",
+                "dailyHighCny": "141.470",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-11-30",
+              "componentsCny": {
+                "510300": "456.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "-49.800",
+                "slippage": "-60.000"
+              },
+              "dailyDifferenceCny": "346.200",
+              "cumulativeDifferenceCny": "346.200"
+            },
+            {
+              "day": "2026-12-01",
+              "componentsCny": {
+                "510300": "-288.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-288.000",
+              "cumulativeDifferenceCny": "58.200"
+            },
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-96.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-96.000",
+              "cumulativeDifferenceCny": "-37.800"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-264.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-264.000",
+              "cumulativeDifferenceCny": "-301.800"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-588.000",
+              "cumulativeDifferenceCny": "-889.800"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-780.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-49.800",
+            "slippage": "-60.000"
+          },
+          "netPnlDifferenceCny": "-889.800"
+        }
+      },
+      "feeComparisons": {
+        "baseMinusLow": {
+          "marketAndDividendsCny": "0.000",
+          "commissionAndSlippageCny": "0.540",
+          "netSpreadChangeCny": "0.540",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "2.140",
+            "slippage": "-1.600"
+          }
+        },
+        "highMinusLow": {
+          "marketAndDividendsCny": "94.400",
+          "commissionAndSlippageCny": "-103.700",
+          "netSpreadChangeCny": "-9.300",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "94.400",
+            "dividends": "0.000",
+            "commission": "-49.700",
+            "slippage": "-54.000"
+          }
+        },
+        "highMinusBase": {
+          "marketAndDividendsCny": "94.400",
+          "commissionAndSlippageCny": "-104.240",
+          "netSpreadChangeCny": "-9.840",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "94.400",
+            "dividends": "0.000",
+            "commission": "-51.840",
+            "slippage": "-52.400"
+          }
+        }
+      }
+    },
+    {
+      "entryDay": "2026-12-01",
+      "sessions": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07"
+      ],
+      "readyAt": "2026-12-07T12:15:04.584317+00:00",
+      "archiveSha256": "573d92badc9cabce86fb4a9a57ecd832980670af6c1ddd32a7b4412e57cd831d",
+      "beforeSealStatus": "pending_archive",
+      "status": "reconciled",
+      "scenarios": {
+        "low": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 11900,
+                "filled": 11900,
+                "reason": "filled",
+                "openCny": "4.154",
+                "proposedFillCny": "4.155",
+                "dailyHighCny": "4.175",
+                "fillCny": "4.155",
+                "commissionCny": "5.000",
+                "slippageCny": "11.900"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.474",
+                "proposedFillCny": "141.489",
+                "dailyHighCny": "141.604",
+                "fillCny": "141.489",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.474",
+                "proposedFillCny": "141.489",
+                "dailyHighCny": "141.604",
+                "fillCny": "141.489",
+                "commissionCny": "9.900",
+                "slippageCny": "10.500"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-01",
+              "componentsCny": {
+                "510300": "59.500",
+                "511010": "-42.000",
+                "dividends": "0.000",
+                "commission": "-0.100",
+                "slippage": "-5.900"
+              },
+              "dailyDifferenceCny": "11.500",
+              "cumulativeDifferenceCny": "11.500"
+            },
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-95.200",
+                "511010": "-9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-104.400",
+              "cumulativeDifferenceCny": "-92.900"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-261.800",
+                "511010": "-6.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-268.200",
+              "cumulativeDifferenceCny": "-361.100"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-583.100",
+                "511010": "9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-573.900",
+              "cumulativeDifferenceCny": "-935.000"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-202.300",
+                "511010": "-28.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-230.300",
+              "cumulativeDifferenceCny": "-1165.300"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-1082.900",
+            "511010": "-76.400",
+            "dividends": "0.000",
+            "commission": "-0.100",
+            "slippage": "-5.900"
+          },
+          "netPnlDifferenceCny": "-1165.300"
+        },
+        "base": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 11900,
+                "filled": 11900,
+                "reason": "filled",
+                "openCny": "4.154",
+                "proposedFillCny": "4.157",
+                "dailyHighCny": "4.175",
+                "fillCny": "4.157",
+                "commissionCny": "14.840",
+                "slippageCny": "35.700"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.474",
+                "proposedFillCny": "141.545",
+                "dailyHighCny": "141.604",
+                "fillCny": "141.545",
+                "commissionCny": "12.740",
+                "slippageCny": "21.300"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.474",
+                "proposedFillCny": "141.545",
+                "dailyHighCny": "141.604",
+                "fillCny": "141.545",
+                "commissionCny": "29.720",
+                "slippageCny": "49.700"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-01",
+              "componentsCny": {
+                "510300": "59.500",
+                "511010": "-42.000",
+                "dividends": "0.000",
+                "commission": "2.140",
+                "slippage": "-7.300"
+              },
+              "dailyDifferenceCny": "12.340",
+              "cumulativeDifferenceCny": "12.340"
+            },
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-95.200",
+                "511010": "-9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-104.400",
+              "cumulativeDifferenceCny": "-92.060"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-261.800",
+                "511010": "-6.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-268.200",
+              "cumulativeDifferenceCny": "-360.260"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-583.100",
+                "511010": "9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-573.900",
+              "cumulativeDifferenceCny": "-934.160"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-202.300",
+                "511010": "-28.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-230.300",
+              "cumulativeDifferenceCny": "-1164.460"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-1082.900",
+            "511010": "-76.400",
+            "dividends": "0.000",
+            "commission": "2.140",
+            "slippage": "-7.300"
+          },
+          "netPnlDifferenceCny": "-1164.460"
+        },
+        "high": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 11900,
+                "filled": 11900,
+                "reason": "filled",
+                "openCny": "4.154",
+                "proposedFillCny": "4.159",
+                "dailyHighCny": "4.175",
+                "fillCny": "4.159",
+                "commissionCny": "49.490",
+                "slippageCny": "59.500"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.474",
+                "proposedFillCny": "141.616",
+                "dailyHighCny": "141.604",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.474",
+                "proposedFillCny": "141.616",
+                "dailyHighCny": "141.604",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-01",
+              "componentsCny": {
+                "510300": "59.500",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "-49.490",
+                "slippage": "-59.500"
+              },
+              "dailyDifferenceCny": "-49.490",
+              "cumulativeDifferenceCny": "-49.490"
+            },
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-95.200",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-95.200",
+              "cumulativeDifferenceCny": "-144.690"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-261.800",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-261.800",
+              "cumulativeDifferenceCny": "-406.490"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-583.100",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-583.100",
+              "cumulativeDifferenceCny": "-989.590"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-202.300",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-202.300",
+              "cumulativeDifferenceCny": "-1191.890"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-1082.900",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-49.490",
+            "slippage": "-59.500"
+          },
+          "netPnlDifferenceCny": "-1191.890"
+        }
+      },
+      "feeComparisons": {
+        "baseMinusLow": {
+          "marketAndDividendsCny": "0.000",
+          "commissionAndSlippageCny": "0.840",
+          "netSpreadChangeCny": "0.840",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "2.240",
+            "slippage": "-1.400"
+          }
+        },
+        "highMinusLow": {
+          "marketAndDividendsCny": "76.400",
+          "commissionAndSlippageCny": "-102.990",
+          "netSpreadChangeCny": "-26.590",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "76.400",
+            "dividends": "0.000",
+            "commission": "-49.390",
+            "slippage": "-53.600"
+          }
+        },
+        "highMinusBase": {
+          "marketAndDividendsCny": "76.400",
+          "commissionAndSlippageCny": "-103.830",
+          "netSpreadChangeCny": "-27.430",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "76.400",
+            "dividends": "0.000",
+            "commission": "-51.630",
+            "slippage": "-52.200"
+          }
+        }
+      }
+    },
+    {
+      "entryDay": "2026-12-02",
+      "sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "readyAt": "2026-12-08T12:15:04.636094+00:00",
+      "archiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+      "beforeSealStatus": "pending_archive",
+      "status": "reconciled",
+      "scenarios": {
+        "low": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.156",
+                "proposedFillCny": "4.157",
+                "dailyHighCny": "4.168",
+                "fillCny": "4.157",
+                "commissionCny": "5.000",
+                "slippageCny": "12.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.579",
+                "proposedFillCny": "141.594",
+                "dailyHighCny": "141.622",
+                "fillCny": "141.594",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.579",
+                "proposedFillCny": "141.594",
+                "dailyHighCny": "141.622",
+                "fillCny": "141.594",
+                "commissionCny": "9.910",
+                "slippageCny": "10.500"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-60.000",
+                "511010": "-9.200",
+                "dividends": "0.000",
+                "commission": "-0.090",
+                "slippage": "-6.000"
+              },
+              "dailyDifferenceCny": "-75.290",
+              "cumulativeDifferenceCny": "-75.290"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-264.000",
+                "511010": "-6.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-270.400",
+              "cumulativeDifferenceCny": "-345.690"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-578.800",
+              "cumulativeDifferenceCny": "-924.490"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-204.000",
+                "511010": "-28.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-232.000",
+              "cumulativeDifferenceCny": "-1156.490"
+            },
+            {
+              "day": "2026-12-08",
+              "componentsCny": {
+                "510300": "300.000",
+                "511010": "-18.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "281.600",
+              "cumulativeDifferenceCny": "-874.890"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-816.000",
+            "511010": "-52.800",
+            "dividends": "0.000",
+            "commission": "-0.090",
+            "slippage": "-6.000"
+          },
+          "netPnlDifferenceCny": "-874.890"
+        },
+        "base": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.156",
+                "proposedFillCny": "4.159",
+                "dailyHighCny": "4.168",
+                "fillCny": "4.159",
+                "commissionCny": "14.970",
+                "slippageCny": "36.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.579",
+                "proposedFillCny": "141.650",
+                "dailyHighCny": "141.622",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.579",
+                "proposedFillCny": "141.650",
+                "dailyHighCny": "141.622",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-60.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "-14.970",
+                "slippage": "-36.000"
+              },
+              "dailyDifferenceCny": "-110.970",
+              "cumulativeDifferenceCny": "-110.970"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-264.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-264.000",
+              "cumulativeDifferenceCny": "-374.970"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-588.000",
+              "cumulativeDifferenceCny": "-962.970"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-204.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-204.000",
+              "cumulativeDifferenceCny": "-1166.970"
+            },
+            {
+              "day": "2026-12-08",
+              "componentsCny": {
+                "510300": "300.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "300.000",
+              "cumulativeDifferenceCny": "-866.970"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-816.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-14.970",
+            "slippage": "-36.000"
+          },
+          "netPnlDifferenceCny": "-866.970"
+        },
+        "high": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.156",
+                "proposedFillCny": "4.161",
+                "dailyHighCny": "4.168",
+                "fillCny": "4.161",
+                "commissionCny": "49.930",
+                "slippageCny": "60.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.579",
+                "proposedFillCny": "141.721",
+                "dailyHighCny": "141.622",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.579",
+                "proposedFillCny": "141.721",
+                "dailyHighCny": "141.622",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-02",
+              "componentsCny": {
+                "510300": "-60.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "-49.930",
+                "slippage": "-60.000"
+              },
+              "dailyDifferenceCny": "-169.930",
+              "cumulativeDifferenceCny": "-169.930"
+            },
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-264.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-264.000",
+              "cumulativeDifferenceCny": "-433.930"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-588.000",
+              "cumulativeDifferenceCny": "-1021.930"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-204.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-204.000",
+              "cumulativeDifferenceCny": "-1225.930"
+            },
+            {
+              "day": "2026-12-08",
+              "componentsCny": {
+                "510300": "300.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "300.000",
+              "cumulativeDifferenceCny": "-925.930"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-816.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-49.930",
+            "slippage": "-60.000"
+          },
+          "netPnlDifferenceCny": "-925.930"
+        }
+      },
+      "feeComparisons": {
+        "baseMinusLow": {
+          "marketAndDividendsCny": "52.800",
+          "commissionAndSlippageCny": "-44.880",
+          "netSpreadChangeCny": "7.920",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "52.800",
+            "dividends": "0.000",
+            "commission": "-14.880",
+            "slippage": "-30.000"
+          }
+        },
+        "highMinusLow": {
+          "marketAndDividendsCny": "52.800",
+          "commissionAndSlippageCny": "-103.840",
+          "netSpreadChangeCny": "-51.040",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "52.800",
+            "dividends": "0.000",
+            "commission": "-49.840",
+            "slippage": "-54.000"
+          }
+        },
+        "highMinusBase": {
+          "marketAndDividendsCny": "0.000",
+          "commissionAndSlippageCny": "-58.960",
+          "netSpreadChangeCny": "-58.960",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-34.960",
+            "slippage": "-24.000"
+          }
+        }
+      }
+    },
+    {
+      "entryDay": "2026-12-03",
+      "sessions": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "readyAt": "2026-12-09T12:15:04.639284+00:00",
+      "archiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+      "beforeSealStatus": "pending_archive",
+      "status": "reconciled",
+      "scenarios": {
+        "low": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.137",
+                "proposedFillCny": "4.138",
+                "dailyHighCny": "4.153",
+                "fillCny": "4.138",
+                "commissionCny": "5.000",
+                "slippageCny": "12.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.587",
+                "proposedFillCny": "141.602",
+                "dailyHighCny": "141.632",
+                "fillCny": "141.602",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.587",
+                "proposedFillCny": "141.602",
+                "dailyHighCny": "141.632",
+                "fillCny": "141.602",
+                "commissionCny": "9.910",
+                "slippageCny": "10.500"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-96.000",
+                "511010": "-12.400",
+                "dividends": "0.000",
+                "commission": "-0.090",
+                "slippage": "-6.000"
+              },
+              "dailyDifferenceCny": "-114.490",
+              "cumulativeDifferenceCny": "-114.490"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "9.200",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-578.800",
+              "cumulativeDifferenceCny": "-693.290"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-204.000",
+                "511010": "-28.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-232.000",
+              "cumulativeDifferenceCny": "-925.290"
+            },
+            {
+              "day": "2026-12-08",
+              "componentsCny": {
+                "510300": "300.000",
+                "511010": "-18.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "281.600",
+              "cumulativeDifferenceCny": "-643.690"
+            },
+            {
+              "day": "2026-12-09",
+              "componentsCny": {
+                "510300": "-228.000",
+                "511010": "-6.400",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-234.400",
+              "cumulativeDifferenceCny": "-878.090"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-816.000",
+            "511010": "-56.000",
+            "dividends": "0.000",
+            "commission": "-0.090",
+            "slippage": "-6.000"
+          },
+          "netPnlDifferenceCny": "-878.090"
+        },
+        "base": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.137",
+                "proposedFillCny": "4.140",
+                "dailyHighCny": "4.153",
+                "fillCny": "4.140",
+                "commissionCny": "14.900",
+                "slippageCny": "36.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.587",
+                "proposedFillCny": "141.658",
+                "dailyHighCny": "141.632",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.587",
+                "proposedFillCny": "141.658",
+                "dailyHighCny": "141.632",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-96.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "-14.900",
+                "slippage": "-36.000"
+              },
+              "dailyDifferenceCny": "-146.900",
+              "cumulativeDifferenceCny": "-146.900"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-588.000",
+              "cumulativeDifferenceCny": "-734.900"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-204.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-204.000",
+              "cumulativeDifferenceCny": "-938.900"
+            },
+            {
+              "day": "2026-12-08",
+              "componentsCny": {
+                "510300": "300.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "300.000",
+              "cumulativeDifferenceCny": "-638.900"
+            },
+            {
+              "day": "2026-12-09",
+              "componentsCny": {
+                "510300": "-228.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-228.000",
+              "cumulativeDifferenceCny": "-866.900"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-816.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-14.900",
+            "slippage": "-36.000"
+          },
+          "netPnlDifferenceCny": "-866.900"
+        },
+        "high": {
+          "orders": {
+            "stock_bond_50_50": {
+              "510300": {
+                "requested": 12000,
+                "filled": 12000,
+                "reason": "filled",
+                "openCny": "4.137",
+                "proposedFillCny": "4.142",
+                "dailyHighCny": "4.153",
+                "fillCny": "4.142",
+                "commissionCny": "49.700",
+                "slippageCny": "60.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.587",
+                "proposedFillCny": "141.729",
+                "dailyHighCny": "141.632",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "bond_100": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.587",
+                "proposedFillCny": "141.729",
+                "dailyHighCny": "141.632",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            }
+          },
+          "daily": [
+            {
+              "day": "2026-12-03",
+              "componentsCny": {
+                "510300": "-96.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "-49.700",
+                "slippage": "-60.000"
+              },
+              "dailyDifferenceCny": "-205.700",
+              "cumulativeDifferenceCny": "-205.700"
+            },
+            {
+              "day": "2026-12-04",
+              "componentsCny": {
+                "510300": "-588.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-588.000",
+              "cumulativeDifferenceCny": "-793.700"
+            },
+            {
+              "day": "2026-12-07",
+              "componentsCny": {
+                "510300": "-204.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-204.000",
+              "cumulativeDifferenceCny": "-997.700"
+            },
+            {
+              "day": "2026-12-08",
+              "componentsCny": {
+                "510300": "300.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "300.000",
+              "cumulativeDifferenceCny": "-697.700"
+            },
+            {
+              "day": "2026-12-09",
+              "componentsCny": {
+                "510300": "-228.000",
+                "511010": "0.000",
+                "dividends": "0.000",
+                "commission": "0",
+                "slippage": "0"
+              },
+              "dailyDifferenceCny": "-228.000",
+              "cumulativeDifferenceCny": "-925.700"
+            }
+          ],
+          "totalComponentsCny": {
+            "510300": "-816.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-49.700",
+            "slippage": "-60.000"
+          },
+          "netPnlDifferenceCny": "-925.700"
+        }
+      },
+      "feeComparisons": {
+        "baseMinusLow": {
+          "marketAndDividendsCny": "56.000",
+          "commissionAndSlippageCny": "-44.810",
+          "netSpreadChangeCny": "11.190",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "56.000",
+            "dividends": "0.000",
+            "commission": "-14.810",
+            "slippage": "-30.000"
+          }
+        },
+        "highMinusLow": {
+          "marketAndDividendsCny": "56.000",
+          "commissionAndSlippageCny": "-103.610",
+          "netSpreadChangeCny": "-47.610",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "56.000",
+            "dividends": "0.000",
+            "commission": "-49.610",
+            "slippage": "-54.000"
+          }
+        },
+        "highMinusBase": {
+          "marketAndDividendsCny": "0.000",
+          "commissionAndSlippageCny": "-58.800",
+          "netSpreadChangeCny": "-58.800",
+          "componentsCny": {
+            "510300": "0.000",
+            "511010": "0.000",
+            "dividends": "0.000",
+            "commission": "-34.800",
+            "slippage": "-24.000"
+          }
+        }
+      }
+    }
+  ]
+}
