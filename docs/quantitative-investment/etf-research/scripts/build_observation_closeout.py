@@ -254,6 +254,15 @@ def render(result):
             lines.append(f"| {fold['startOn']} | {fold['verifiedDueDays']} | {len(fold['eligibleDueEntries'])} | "
                          f"{len(fold['crossBoundaryDueEntries'])} | {len(fold['unresolvedTailDueEntries'])} |")
         lines.append('各组已配对日期、独立持有日和具体排除原因见逐日复算明细。')
+        if capacity := accounting.get('pairCapacity'):
+            lines.extend(['','| 比较组 | 已配对日 | 有封存预测待核标签 | 已过截止无可用预测 | 已知未来窗口 | 按现有预测证据推算的配对上限 |',
+                          '| --- | ---: | ---: | ---: | ---: | ---: |'])
+            for variant,row in capacity.items():
+                upper = row['pairUpperBoundWithoutForecastRecovery']
+                upper = '日历待核验' if upper is None else str(upper)
+                lines.append(f"| {VARIANTS[variant]} | {row['pairedDays']} | {row['sealedForecastsAwaitingVerifiedLabel']} | "
+                             f"{row['pastWithoutUsableForecast']} | {row['futureVerifiedEntries']} | {upper} |")
+            lines.append('上限假设未来已核验窗口均完成配对，且暂未核到的过去预测未被恢复。')
     policy_events = result.get('sampleLedger',{}).get('policyEventAccounting')
     if policy_events is not None:
         lines.extend(['','## 独立政策事件原文对账','',

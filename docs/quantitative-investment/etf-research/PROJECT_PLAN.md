@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+结题复算按实际预测和标签证据量化离 120 日及两季度门槛的差距。未核验的交易日历和已过截止的缺预测日期继续可查。[季度配对窗口核算](reports/2026-12-10-pair-capacity/README.md)
+
 新版工作台验收补充仅使用 GitHub 的恢复路径，核对页面资源、两个证据时钟及冻结检查点。干净检出的历史清单与版本路径已对齐。[独立恢复记录](reports/2026-12-10-github-workbench-recovery/README.md)
 
 工作台连续采集区显示实际盘前可用与 08:55 截止的差异，Agent 链接沿用页面查询时点。Ubuntu 已完成桌面和手机验收。[线上核验](reports/2026-12-10-collection-cutoff-workbench/README.md)

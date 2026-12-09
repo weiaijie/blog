@@ -282,6 +282,26 @@ class StudyCloseoutTests(unittest.TestCase):
         self.assertLess(group['distinctPairedHoldingDays'],sum(len(row.sessions) for row in paired))
         self.assertEqual(first['verifiedDueDays'],len(first['eligibleDueEntries'])+len(first['crossBoundaryDueEntries']))
 
+    def test_fold_capacity_excludes_past_windows_without_usable_forecasts(self):
+        from observation_sample_accounting import fold_sample_accounting
+
+        cutoff = instant('2026-01-16T20:45:00+08:00')
+        fixture = observations(cutoff)
+        fixture[date(2026,1,16)]['forecast'] = dict(status='missing',latest=None,sealedVariants=[])
+        with (patch('observation_out_of_sample.first_archive',return_value=ORIGIN),
+              patch('observation_out_of_sample.observed_days',return_value=fixture)):
+            report = evaluate(ROOT,ROOT,cutoff)
+        audit = fold_sample_accounting(ROOT,report)
+        first = audit['folds'][0]['comparisons']['combined']
+        self.assertEqual(first['pastWithoutUsableForecast'],['2026-01-16'])
+        self.assertIn('2026-01-13',first['sealedForecastsAwaitingVerifiedLabel'])
+        self.assertIn('2026-01-09',first['pairedDays'])
+        result = audit['pairCapacity']['combined']
+        scheduled = sum(fold['eligibleCalendarDays'] for fold in report['folds'])
+        self.assertEqual(result['pairUpperBoundWithoutForecastRecovery'],scheduled-1)
+        self.assertEqual(result['foldUpperBoundWithoutForecastRecovery'],3)
+        self.assertEqual(result['remainingPairedDays'],120-len(first['pairedDays']))
+
     def test_label_replay_is_required_once_per_cited_date_before_closeout(self):
         sample = self.sample()
         good = dict(entryDay='2026-04-02',labelStatus='evidence_complete',labelArchiveSha256='a'*64)

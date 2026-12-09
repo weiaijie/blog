@@ -50,6 +50,8 @@ class ObservationRepositoryTests(unittest.TestCase):
         self.assertFalse(first['crossBoundaryDueEntries'])
         self.assertEqual(len(first['unresolvedTailDueEntries']),4)
         self.assertEqual(first['verifiedDueDays'],len(first['eligibleDueEntries'])+4)
+        self.assertIsNone(accounting['pairCapacity']['combined']['pairUpperBoundWithoutForecastRecovery'])
+        self.assertIsNone(accounting['pairCapacity']['combined']['foldUpperBoundWithoutForecastRecovery'])
 
     def test_first_published_midterm_is_rebuilt_with_its_original_cutoff(self):
         from observation_out_of_sample import evaluate, midterm_review
