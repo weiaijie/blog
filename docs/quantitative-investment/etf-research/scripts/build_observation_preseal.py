@@ -47,9 +47,12 @@ def verify_window(repository, project, destination, entry, observed, published):
                   independentPublicManifestSha256=published['publishedManifestSha256'], cases={})
     if proof['status'] != 'eligible_inputs':
         return dict(result, status=proof['status'])
-    if proof['label']['receipt'] is not None:
+    label_proof = proof['label']
+    if label_proof['receipt'] is not None:
         return dict(result, status='formal_label_already_visible',
-                    scheduledLabelArchiveSha256=proof['label']['receipt']['archiveSha256'])
+                    scheduledLabelArchiveSha256=label_proof['receipt']['archiveSha256'])
+    if label_proof.get('status') == 'calendar_unverified':
+        return dict(result, status='calendar_unverified', decision=proof['decision'])
 
     root, store = destination/'ledger', destination/'pack/archive'
     options = dict(decision_folder=root/proof['decision']['decisionPath'], allow_catchup=True)

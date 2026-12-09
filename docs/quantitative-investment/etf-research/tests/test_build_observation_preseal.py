@@ -38,6 +38,18 @@ class PresealWindowTests(unittest.TestCase):
         self.assertEqual(result['cases'], {})
         assemble.assert_not_called()
 
+    @patch('build_observation_preseal.assemble_label')
+    @patch('build_observation_preseal.verify_session')
+    def test_a_verified_decision_waits_for_the_full_exchange_calendar(self, session, assemble):
+        decision = {'decisionPath': 'reports/decisions/example'}
+        session.return_value = dict(status='eligible_inputs', decision=decision,
+                                    label={'status': 'calendar_unverified', 'receipt': None})
+        result = self.run_window()
+        self.assertEqual(result['status'], 'calendar_unverified')
+        self.assertEqual(result['decision'], decision)
+        self.assertEqual(result['cases'], {})
+        assemble.assert_not_called()
+
     @patch('build_observation_preseal.audit_label_accounting')
     @patch('build_observation_preseal.input_readiness')
     @patch('build_observation_preseal.label_row')
