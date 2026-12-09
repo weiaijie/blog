@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+盘前回执读取复核实际截止，训练、标签和状态查询共用校验。时间边界验收覆盖正好到达及迟到 1 微秒，8 次正式旧决策全部通过。[时钟边界验收](reports/2026-12-10-decision-evidence-cutoff-guard/README.md)
+
 使用 12 月 3 日入场的真实封存窗口验收晚到行情与分红修订。晚到或冲突隔离，旧标签和训练证据可逐字段复算。[隔离演练](reports/2026-12-10-label-correction-boundaries/README.md)
 
 工作台总览新增 18 户 GitHub 读回状态。线上 API 与公开原件按真实时点对账，账户原指标、活动指针和定时规则已复核。[界面与运行验收](reports/2026-12-10-forward-readback-workbench/README.md)

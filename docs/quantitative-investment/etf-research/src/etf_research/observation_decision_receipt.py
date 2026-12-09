@@ -1,8 +1,10 @@
 """Verify immutable independent ETF decision receipts without running feature assembly."""
 from datetime import date, datetime, time, timezone
+from hashlib import sha256
+from json import loads
 
 from .evidence_archive import verify as verify_archive
-from .observation_experiment import DECISION_TIME
+from .observation_experiment import DECISION_TIME, VARIANTS
 from .observation_slots import manager_activation, trigger_instant
 from .policy_events import TZ, instant
 from .publication import read, sha, verify_bundle
@@ -43,6 +45,31 @@ def decision_status(record, ready_at):
     return 'eligible_inputs'
 
 
+def check_input_times(inputs, record):
+    """Bind committed source clocks to the actual decision cutoff before reuse."""
+    started, finished = map(instant,(record['startedAt'],record['finishedAt']))
+    observed, cutoff, computed = map(instant,(
+        inputs['observedAt'],inputs['evidenceCutoff'],inputs['computedAt']))
+    entry, anchor = map(date.fromisoformat,(record['entryDay'],inputs['anchorDay']))
+    limit = deadline(entry)
+    mode = 'validation' if record['mode']=='probe' else 'decision_input'
+    if (inputs['entryDay']!=record['entryDay'] or inputs['runKind']!=mode or anchor>=entry
+            or observed!=started or instant(inputs['deadline'])!=limit
+            or cutoff!=min(started,limit) or not started<=computed<=finished):
+        raise ValueError('Decision input clocks do not match the original evidence cutoff')
+    names = set()
+    for name, cell in inputs['cells'].items():
+        if cell is None:
+            continue
+        if (cell['verified'] is not True or cell['asOf']!=inputs['anchorDay']
+                or instant(cell['readyAt'])!=computed or not cell['evidence']
+                or max(map(instant,(cell['receivedAt'],*cell['dependencyReadyAt'])))>cutoff):
+            raise ValueError(f'Decision input {name} is outside the original evidence cutoff')
+        names.add(name)
+    if record['availableVariants']!={name:set(required)<=names for name,required in VARIANTS.items()}:
+        raise ValueError('Decision availability differs from its input records')
+
+
 def verify_decision(root, store, folder, *, observed=None):
     observed = datetime.now(timezone.utc) if observed is None else observed
     root,store,folder = root.resolve(),store.resolve(),folder.resolve()
@@ -56,7 +83,11 @@ def verify_decision(root, store, folder, *, observed=None):
     manifest = sha(records/'manifest.json')
     archive_entries = archived['files']
     source_hashes = record['codeSha256']
-    files = {p.relative_to(root).as_posix():sha(p) for p in records.iterdir()}
+    input_file = records/'inputs.json'
+    input_bytes = input_file.read_bytes() if input_file.is_file() else None
+    files = {p.relative_to(root).as_posix():sha(p) for p in records.iterdir() if p!=input_file}
+    if input_bytes is not None:
+        files[relative+'/inputs.json'] = sha256(input_bytes).hexdigest()
     expected_root = PROBES if record['mode']=='probe' else DECISIONS
     day = date.fromisoformat(record['entryDay'])
     if (folder.parent.parent!=root/expected_root or
@@ -72,5 +103,7 @@ def verify_decision(root, store, folder, *, observed=None):
             set(archive_entries)!=set(files)|set(source_hashes) or
             any(archive_entries[path]['sha256']!=digest for path,digest in {**files,**source_hashes}.items())):
         raise ValueError('Decision receipt, record or archive does not match')
+    if input_bytes is not None:
+        check_input_times(loads(input_bytes),record)
     return dict(receipt,entryDay=record['entryDay'],availableVariants=record['availableVariants'],
                 failure=record['failure'],studyOrigin=record['studyOrigin'],forecastProduced=False)

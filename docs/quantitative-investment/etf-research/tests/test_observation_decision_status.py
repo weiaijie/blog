@@ -102,6 +102,7 @@ class DecisionStatusTests(unittest.TestCase):
                                      upcomingPolls=[],pendingReviews=[])],
                      observedReviewedEventIds=['example-reviewed-event'])
         payload = dict(entryDay=str(DAY),anchorDay='2026-11-27',computedAt=start.isoformat(),
+                       observedAt=start.isoformat(),deadline=seal.deadline(DAY).isoformat(),
                        evidenceCutoff=start.isoformat(),cells={key:available if key in BASE else None for key in seal.FEATURES},
                        transportRecoveries=recovered,
                        gaps={'stockFinancingBuyShare':dict(reason='matched_margin_basis_missing'),
@@ -117,8 +118,11 @@ class DecisionStatusTests(unittest.TestCase):
             archive_clock.now.return_value = start
             result = seal.run(self.root,self.root,self.store)
         later = start+timedelta(minutes=1)
+        later_cells = {key:dict(cell,readyAt=later.isoformat()) if cell else None for key,cell in payload['cells'].items()}
+        later_payload = dict(payload,observedAt=later.isoformat(),evidenceCutoff=later.isoformat(),
+                             computedAt=later.isoformat(),cells=later_cells)
         with (patch.object(seal,'CODE',(seal.CALENDAR,)), patch.object(seal,'now',return_value=later),
-              patch.object(seal,'assemble',return_value=payload),patch.object(seal,'first_archive',return_value=origin),
+              patch.object(seal,'assemble',return_value=later_payload),patch.object(seal,'first_archive',return_value=origin),
               patch.object(seal,'with_manager_clock',side_effect=lambda trigger:dict(trigger,managerTimer=source,
                         managerTimerCheckedAt=later.isoformat(),managerTimerError=None)),
               patch('etf_research.evidence_archive.datetime') as archive_clock,
