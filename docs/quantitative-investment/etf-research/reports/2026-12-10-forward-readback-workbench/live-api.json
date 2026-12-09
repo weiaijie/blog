@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "case": "beforeLocalPublish",
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-09T17%3A10%3A15.281449%2B08%3A00",
+      "responseSha256": "cccced4acb94e068d0d094fff724aeeb491c6179ac3de44dd3778d333592a041",
+      "ubuntuValuationThrough": "2026-12-08",
+      "github": {
+        "status": "awaiting_readback",
+        "invalidReceipts": 0
+      }
+    },
+    {
+      "case": "atLocalPublish",
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-09T17%3A10%3A15.281450%2B08%3A00",
+      "responseSha256": "ce82c3d5ffef2cbd7c7cf067278e8767a74f5c2bf2b202cb899636d2cafc24c2",
+      "ubuntuValuationThrough": "2026-12-09",
+      "github": {
+        "status": "awaiting_readback",
+        "invalidReceipts": 0
+      }
+    },
+    {
+      "case": "beforeGitHubReadback",
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A02.168743%2B08%3A00",
+      "responseSha256": "38c2936fa41cd7796b3f2b556e2d77d85fba573cb8103751fc1501a7b43c5608",
+      "ubuntuValuationThrough": "2026-12-09",
+      "github": {
+        "status": "awaiting_readback",
+        "invalidReceipts": 0
+      }
+    },
+    {
+      "case": "atGitHubReadback",
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A02.168744%2B08%3A00",
+      "responseSha256": "cf0dfc3ad82e9891ad089ecb61a4284afeb31db33c3c6f4205b7c326d44e3ae3",
+      "ubuntuValuationThrough": "2026-12-09",
+      "github": {
+        "status": "verified",
+        "invalidReceipts": 0,
+        "valuationThrough": "2026-12-09",
+        "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+        "hostReadyAt": "2026-12-09T09:10:15.281450+00:00",
+        "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+        "commitUrl": "https://github.com/weiaijie/blog/commit/e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+        "receiptUrl": "https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+      }
+    },
+    {
+      "case": "afterGitHubReadback",
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A02.168745%2B08%3A00",
+      "responseSha256": "89213196e6218ef0705dc1bfc24c041795b474a23763ba44ec5105e0227f66be",
+      "ubuntuValuationThrough": "2026-12-09",
+      "github": {
+        "status": "verified",
+        "invalidReceipts": 0,
+        "valuationThrough": "2026-12-09",
+        "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+        "hostReadyAt": "2026-12-09T09:10:15.281450+00:00",
+        "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+        "commitUrl": "https://github.com/weiaijie/blog/commit/e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+        "receiptUrl": "https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+      }
+    },
+    {
+      "case": "afterOldBackfill",
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A31.332242%2B08%3A00",
+      "responseSha256": "a0c3ddd76a1e738ea17225a996f472fffb70583ce8ad86e83e4ca729bf4ff7e4",
+      "ubuntuValuationThrough": "2026-12-09",
+      "github": {
+        "status": "verified",
+        "invalidReceipts": 0,
+        "valuationThrough": "2026-12-09",
+        "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+        "hostReadyAt": "2026-12-09T09:10:15.281450+00:00",
+        "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+        "commitUrl": "https://github.com/weiaijie/blog/commit/e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+        "receiptUrl": "https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+      }
+    }
+  ],
+  "defaultUbuntuThrough": "2026-12-09",
+  "defaultGitHub": {
+    "status": "verified",
+    "invalidReceipts": 0,
+    "valuationThrough": "2026-12-09",
+    "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+    "hostReadyAt": "2026-12-09T09:10:15.281450+00:00",
+    "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+    "commitUrl": "https://github.com/weiaijie/blog/commit/e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+    "receiptUrl": "https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+  },
+  "earliestMissingQueryStatus": 404
+}

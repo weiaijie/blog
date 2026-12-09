@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台的 18 户复盘与 Agent 已共用 GitHub 读回状态，分别显示 Ubuntu 就绪与远端核验时刻。后续账户发布完成后继续登记独立回执并读取同源页面。[界面及原时点验收](reports/2026-12-10-forward-readback-workbench/README.md)
+
 原 18 户增加正式发布后的 GitHub 读回登记命令。12 月 9 日、12 月 8 日及 11 月 24 日检查点已有绑定操作的标准回执，实际读回时点和隔离恢复均通过。[登记方式及验收](reports/2026-12-10-forward-readback-registration/README.md)
 
 原 18 户已核对 23 次带指针的正式发布，记录 11 月 24–26 日补发时点并完成 143 个绑定文件的单独 GitHub 读回。账户截至 12 月 9 日，每户 25 次估值。继续按原周年和定时取证接续。[账户发布与读回复算](reports/2026-12-10-forward-publication-anchors/README.md)

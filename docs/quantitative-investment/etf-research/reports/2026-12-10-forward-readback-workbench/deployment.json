@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "deployedAt": "2026-12-09T16:39:32.695360+00:00",
+  "service": "etf-research-dashboard.service",
+  "previousPid": 2719557,
+  "currentPid": 2720242,
+  "verifiedReleaseFiles": 31,
+  "writtenFiles": 26,
+  "servedBuildFiles": 25,
+  "listenerWaitMs": 3877,
+  "recoveredInventoryEligibleFiles": 26491,
+  "liveRuntime": {
+    "scope": "live_runtime",
+    "sourceManifests": 463,
+    "sourceFiles": 7648,
+    "registeredWorkbenchFiles": 22,
+    "accountThrough": "2026-12-09",
+    "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+    "operationPhase": "success"
+  },
+  "preserved": {
+    "researchPointerSha256": {
+      "config/active_run.json": "87ed7fb6049695cef77500cbc399012799b9458360036ada0ef0e1b5f63703ea",
+      "site/operation_status.json": "e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb",
+      "reports/research-observation-publication/catalog.json": "9de06684933a3897e2e93e5b096483ac3332998e2e04b617341f1a536b97c19c"
+    },
+    "unchangedTimerCount": 14
+  },
+  "archiveInventorySha256": "25ad3a61cd115ace566e7aa0801fd3219f78e736c939737557f09e8ef0e02ba9",
+  "addedArchiveFile": "scripts/forward_public_readback.py",
+  "archiveAdapter": {
+    "previousSha256": "d2b8c2590ae46eb3757f3011d99d1c4c667243c5fd0b9a99a4c218a4fbe57f39",
+    "activeSha256": "e1a749e4f68a09afbf50af31cbd43a64e0f5d3a1b02c7c5ad8a4edac8c0ff1a5",
+    "change": "read-back inventory selection added to the existing runtime archive"
+  },
+  "reads": {
+    "existingTarget": "/api/v1/research/observation?day=2026-12-09&asOf=2026-12-10T00%3A26%3A02.168744%2B08%3A00",
+    "existingResponseSha256": "1bf22195fc4249cde4dd8ab10428fce4cfbf9e7bbbd012089bf0040c74ec29d3",
+    "unchangedExistingResponse": true,
+    "unchangedAccountFigures": true,
+    "currentAccountTarget": "/api/v1/research/forward-milestones",
+    "currentAccountResponseSha256": "132923770286466e18cd4393cf283dc96db95099933cb7951221d941468d26ec",
+    "verifiedSources": [
+      {
+        "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A02.168743%2B08%3A00",
+        "responseSha256": "38c2936fa41cd7796b3f2b556e2d77d85fba573cb8103751fc1501a7b43c5608",
+        "summary": {
+          "status": "awaiting_readback",
+          "invalidReceipts": 0
+        }
+      },
+      {
+        "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A02.168744%2B08%3A00",
+        "responseSha256": "cf0dfc3ad82e9891ad089ecb61a4284afeb31db33c3c6f4205b7c326d44e3ae3",
+        "summary": {
+          "status": "verified",
+          "invalidReceipts": 0,
+          "valuationThrough": "2026-12-09",
+          "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+          "hostReadyAt": "2026-12-09T09:10:15.281450+00:00",
+          "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+          "commitUrl": "https://github.com/weiaijie/blog/commit/e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+          "receiptUrl": "https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+        }
+      },
+      {
+        "target": "/api/v1/research/forward-milestones?asOf=2026-12-10T00%3A26%3A02.168745%2B08%3A00",
+        "responseSha256": "89213196e6218ef0705dc1bfc24c041795b474a23763ba44ec5105e0227f66be",
+        "summary": {
+          "status": "verified",
+          "invalidReceipts": 0,
+          "valuationThrough": "2026-12-09",
+          "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+          "hostReadyAt": "2026-12-09T09:10:15.281450+00:00",
+          "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+          "commitUrl": "https://github.com/weiaijie/blog/commit/e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+          "receiptUrl": "https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+        }
+      }
+    ]
+  }
+}

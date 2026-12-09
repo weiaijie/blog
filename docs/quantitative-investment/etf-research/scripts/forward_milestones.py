@@ -212,9 +212,9 @@ def prove_milestones(root,state,observed,result):
     return result
 
 
-def active_report(root=ROOT):
+def active_report(root=ROOT, *, observed=None):
     state=load_active(root,(root/'config/active_run.json').read_bytes())
-    observed=datetime.now(timezone.utc)
+    observed=observed if observed is not None else datetime.now(timezone.utc)
     return prove_milestones(root,state,observed,report(root,state,observed))
 
 

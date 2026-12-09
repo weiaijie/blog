@@ -76,12 +76,12 @@ class ForwardPublicReadbackTest(unittest.TestCase):
     def test_failed_remote_attempt_does_not_publish_and_retry_preserves_immutable_receipt(self):
         name = readback.receipt_path(self.current)
         with (patch.object(readback,'account_evidence',return_value=self.current),
-              patch.object(readback,'verify_fetched_objects',side_effect=ValueError('remote unavailable'))):
+              patch('observation_public_readback.verify_fetched_objects',side_effect=ValueError('remote unavailable'))):
             with self.assertRaisesRegex(ValueError,'remote unavailable'):
                 readback.register(self.root,'new',COMMIT,'origin')
         self.assertFalse((self.root/name).exists())
         with (patch.object(readback,'account_evidence',return_value=self.current),
-              patch.object(readback,'verify_fetched_objects',return_value=dict(
+              patch('observation_public_readback.verify_fetched_objects',return_value=dict(
                   readbackTransport='git',readbackBranchTip=BRANCH)) as remote):
             self.assertEqual(readback.register(self.root,'new',COMMIT,'origin')['status'],'recorded')
             before = sha(self.root/name)
@@ -90,6 +90,22 @@ class ForwardPublicReadbackTest(unittest.TestCase):
                 readback.register(self.root,'new','e'*40,'origin')
             self.assertEqual(sha(self.root/name),before)
             remote.assert_called_once()
+
+    def test_public_summary_exposes_only_read_back_account_fields(self):
+        self.save(self.current,FIRST)
+        t = instant(FIRST)
+        with patch.object(readback,'account_evidence',return_value=self.current):
+            before = readback.public_summary(self.root,t-timedelta(microseconds=1))
+            at = readback.public_summary(self.root,t)
+        self.assertEqual(before,dict(status='awaiting_readback',invalidReceipts=0))
+        self.assertEqual(at['valuationThrough'],'2026-12-09')
+        self.assertEqual(at['verifiedAt'],FIRST)
+        self.assertEqual(at['hostReadyAt'],self.current['hostReadyAt'])
+        self.assertNotIn('files',at)
+        self.assertTrue(at['receiptUrl'].endswith(readback.receipt_path(self.current)))
+        with patch.object(readback,'status',side_effect=OSError('read-back unavailable')):
+            self.assertEqual(readback.public_summary(self.root,t),dict(status='unverified',invalidReceipts=1))
+
 
     def test_archive_includes_and_restores_the_canonical_receipt(self):
         name = self.save(self.current,FIRST)

@@ -11,6 +11,7 @@ from urllib.request import urlopen
 
 from audit_forward_ledger import audit_forward_accounts
 from forward_milestones import publication_report, reconcile_milestone, report
+from forward_public_readback import public_summary
 from observation_price_inputs import published_account_bundle
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import TZ, instant
@@ -131,6 +132,8 @@ def verify_api(base,result):
             except HTTPError as reply:
                 body, status = reply.read(), reply.code
             actual = json.loads(body)
+            if expected is not None and 'githubReadback' in actual:
+                expected['githubReadback'] = public_summary(PROJECT,clock)
             if (status != (200 if expected is not None else 404) or
                     (expected is not None and actual != expected)):
                 raise ValueError(f'Live milestone API differs at {boundary} {row["valuationThrough"]}')

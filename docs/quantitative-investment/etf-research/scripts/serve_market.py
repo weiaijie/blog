@@ -191,21 +191,24 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 from forward_milestones import active_report, publication_report
                 from etf_research.policy_events import instant
+                from forward_public_readback import public_summary
                 params = interactive.request_params(url.query, (), ('asOf',))
+                now = datetime.now(timezone.utc)
+                observed = now
                 if 'asOf' in params:
                     try:
                         observed = instant(params['asOf'])
-                        if observed>datetime.now(timezone.utc):
+                        if observed>now:
                             raise ValueError('核查时点须早于或等于当前时间。')
                     except ValueError as exc:
                         raise interactive.InputError(str(exc)) from exc
                     report = publication_report(ROOT,observed)
-                    if report is None:
-                        status = 404
-                        report = {'error':'该时点没有可核验的前瞻账户发布回执。'}
                 else:
-                    report = active_report(ROOT)
-                body = interactive.encode(report)
+                    report = active_report(ROOT,observed=observed)
+                if report is None:
+                    status,body = 404,interactive.encode({'error':'该时点没有可核验的前瞻账户发布回执。'})
+                else:
+                    body = interactive.encode(dict(report,githubReadback=public_summary(ROOT,observed)))
             except interactive.InputError as exc:
                 status,body = 400,interactive.encode({'error':str(exc)})
             except (OSError,ValueError,KeyError,TypeError,ArithmeticError,ImportError) as exc:

@@ -10,7 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from observation_public_readback import COMMIT, verify_fetched_objects
+from observation_public_readback import COMMIT, PREFIX
 from etf_research.evidence_archive import FORWARD_READBACKS, forward_readback_files, safe_path
 from etf_research.forward import PROTOCOL, digest
 from etf_research.policy_events import instant
@@ -114,6 +114,8 @@ def register(root, operation, commit, remote):
     name = receipt_path(evidence)
     path = safe_path(root,name)
     if not path.exists():
+        from observation_public_readback import verify_fetched_objects
+
         transport = verify_fetched_objects(root,commit,sorted(evidence['files']),remote,
                                            expected_hashes=evidence['files'])
         proof = dict(schemaVersion=1, commit=commit, verifiedAt=datetime.now(timezone.utc).isoformat(),
@@ -153,6 +155,20 @@ def status(root, observed):
                     conflictingReceipts=sorted(name for name,_ in latest))
     name, proof = min(latest,key=lambda item:(instant(item[1]['verifiedAt']),item[0]))
     return dict(status='verified', receipt=name, invalidReceipts=invalid, proof=proof)
+
+
+def public_summary(root, observed):
+    try:
+        recorded = status(root,observed)
+    except (OSError,ValueError,KeyError,TypeError):
+        return dict(status='unverified', invalidReceipts=1)
+    summary = dict(status=recorded['status'], invalidReceipts=len(recorded['invalidReceipts']))
+    if recorded['status']=='verified':
+        proof = recorded['proof']
+        summary.update({key:proof[key] for key in ('valuationThrough','verifiedAt','hostReadyAt','commit')})
+        summary['commitUrl'] = 'https://github.com/weiaijie/blog/commit/'+proof['commit']
+        summary['receiptUrl'] = ('https://github.com/weiaijie/blog/blob/redesign-pc/'+PREFIX+recorded['receipt'])
+    return summary
 
 
 def main():

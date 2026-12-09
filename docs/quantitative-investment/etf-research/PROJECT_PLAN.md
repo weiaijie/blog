@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+工作台总览新增 18 户 GitHub 读回状态。线上 API 与公开原件按真实时点对账，账户原指标、活动指针和定时规则已复核。[界面与运行验收](reports/2026-12-10-forward-readback-workbench/README.md)
+
 原账户的日更后续增加可复用的 GitHub 读回登记。标准回执绑定检查点、操作、行情和协议，支持按真实时点查询和追加归档恢复。[三份真实回执验收](reports/2026-12-10-forward-readback-registration/README.md)
 
 原 18 户的 23 次正式发布逐次复算，旧权益和成交前缀均对上。新增绑定 143 个文件的 GitHub 读回回执，分别登记 Ubuntu 发布与本次远端核验的时间。[账户证据链](reports/2026-12-10-forward-publication-anchors/README.md)
