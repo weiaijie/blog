@@ -6,6 +6,8 @@
 
 12 月 9 日 16:10 与 16:40 两轮均因搜狐缺当日行阻断，实际执行六次，原始回执已复验。第四个五日窗口末日继续待准入，按 17:10 定时回执和实际入库时点接续。[首轮](reports/2026-12-09-first-close-attempts/README.md) · [第二轮与 16:30 诊断](reports/2026-12-09-second-close-attempts/README.md)
 
+12 月 9 日 17:00 沿用原行情 URL 复查，搜狐首次在这组诊断中返回两只 ETF 当日行情，开高低收与上交所前一轮证据逐字段一致。正式账户接续仍以定时三源采集准入为准。[17:00 诊断原件](data/snapshots/2026-12-09-sohu-availability-170000/result.json)
+
 12 月 9 日的早间补采、盘前输入与开盘回执已在 Ubuntu 从原件复验。公开链截至 12 月 8 日 22:20，12 月 9 日原件按正式夜间批次接续。[复验记录](reports/2026-12-09-morning-evidence-replay/README.md)
 
 从第四个五日窗口起，可在末日行情准入后用同一个工具生成封存前对账，并把完整结果交给夜间标签验收。[命令与首期正对照](reports/2026-12-09-reusable-preseal/README.md)
