@@ -178,7 +178,7 @@ class ForwardMilestonesTests(unittest.TestCase):
         due_day = date(2026,11,26)
         last_day = date(2026,11,27)
         previous,previous_log = admitted_operation(ROOT,prior_day,OBSERVED,require_account_binding=True)
-        _,previous_bundle,_,_ = published_account_bundle(ROOT,previous,OBSERVED)
+        _,previous_bundle,prior_available,_ = published_account_bundle(ROOT,previous,OBSERVED)
         catchup,catchup_log = admitted_operation(ROOT,last_day,OBSERVED,require_account_binding=True)
         _,catchup_bundle,available,_ = published_account_bundle(ROOT,catchup,OBSERVED)
         state = read(catchup_bundle/'forward_checkpoint.json')
@@ -211,6 +211,12 @@ class ForwardMilestonesTests(unittest.TestCase):
                 self.assertIsNone(early['accounts'])
                 self.assertIsNone(admitted_operation(root,due_day,available,require_account_binding=True))
                 result=publication_report(root,available)['milestones'][0]
+                pinned=publication_report(root,available,publication_at=prior_available)
+                self.assertEqual(pinned['asOf'],str(prior_day))
+                self.assertEqual(pinned['milestones'][0]['state'],'awaiting_valuation')
+                self.assertIsNone(pinned['milestones'][0]['accounts'])
+                with self.assertRaisesRegex(ValueError,'after the assessment'):
+                    publication_report(root,prior_available,publication_at=available)
                 expected=report(ROOT,state,available)['milestones'][0]
                 self.assertEqual(result['state'],'complete')
                 self.assertEqual(result['endSession'],str(due_day))

@@ -136,14 +136,17 @@ def register(root, operation, commit, remote):
     return dict(status='already_recorded',receipt=name,proof=proof)
 
 
-def status(root, observed):
+def status(root, observed, *, host_ready_through=None, operation=None):
     seen, invalid = {}, []
     for name in forward_readback_files(root):
         try:
             proof = read(safe_path(root,name))
-            if instant(proof['verifiedAt']) > observed:
+            if (instant(proof['verifiedAt']) > observed
+                    or operation is not None and proof['operation'] != operation):
                 continue
             verified = checked_receipt(root,name,proof)
+            if host_ready_through is not None and instant(verified['hostReadyAt']) > host_ready_through:
+                continue
             seen.setdefault(verified['valuationThrough'],[]).append((name,verified))
         except (OSError,ValueError,KeyError,TypeError,ArithmeticError):
             invalid.append(name)

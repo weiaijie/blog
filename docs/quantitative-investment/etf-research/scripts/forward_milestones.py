@@ -218,9 +218,12 @@ def active_report(root=ROOT, *, observed=None):
     return prove_milestones(root,state,observed,report(root,state,observed))
 
 
-def publication_report(root, observed, *, checkpoint=None):
+def publication_report(root, observed, *, checkpoint=None, publication_at=None):
+    """Optionally pin the account operation and assess milestones at a later cutoff."""
     anchor = date.fromisoformat(checkpoint['as_of']) if checkpoint is not None else None
-    selected = admitted_operation(root,anchor,observed,require_account_binding=True)
+    if publication_at is not None and publication_at > observed:
+        raise ValueError('Account operation cutoff is after the assessment')
+    selected = admitted_operation(root,anchor,publication_at or observed,require_account_binding=True)
     if selected is None:
         return None
     operation,folder = selected

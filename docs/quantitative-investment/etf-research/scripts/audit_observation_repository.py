@@ -1,12 +1,13 @@
 """Verify and restore the off-host record of scheduled ETF evidence exports."""
 import argparse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
+from observation_public_readback import public_readback_selection
 from etf_research.evidence_archive import restore, safe_path
 from etf_research.forward_timer import confirmed_service_activation
 from etf_research.policy_events import TZ, instant
@@ -851,6 +852,8 @@ def main():
                         help='Restore the selected sealed evaluation and its bound sources into a new directory')
     parser.add_argument('--as-of', type=instant,
                         help='Use an explicit research cutoff within the verified public evidence chain')
+    parser.add_argument('--public-readback-as-of', type=instant,
+                        help='Use only the GitHub catalog with a verified read-back by this time')
     args = parser.parse_args()
     if args.sample_ledger_day is not None and not args.sample_ledger:
         parser.error('--sample-ledger-day requires --sample-ledger')
@@ -888,11 +891,24 @@ def main():
             parse_month(args.monthly_coverage)
         except ValueError as error:
             parser.error(str(error))
-    catalog = read(ROOT/CATALOG)
+    public_clock = {}
+    if args.public_readback_as_of is not None:
+        if args.public_readback_as_of > datetime.now(timezone.utc):
+            parser.error('Public read-back time cannot be in the future')
+        proof, catalog = public_readback_selection(ROOT,args.public_readback_as_of)
+        public_clock = dict(publicReadbackAsOf=args.public_readback_as_of.isoformat(),publicReadback=proof)
+        if catalog is None:
+            print(json.dumps(dict(status='public_evidence_'+proof['status'],**public_clock),ensure_ascii=False))
+            return
+    else:
+        catalog = read(ROOT/CATALOG)
 
     def run(destination):
         result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination, audit_as_of=args.as_of,
                        include_batch_timeline=args.batch_timeline)
+        result.update(public_clock)
+        if public_clock and result['liveComparison'] is not None:
+            result['liveComparison']['scope'] = 'live_spool_at_run'
         if args.decision_day is not None:
             result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day,
                                                        result['publishedThrough'], as_of=args.as_of)

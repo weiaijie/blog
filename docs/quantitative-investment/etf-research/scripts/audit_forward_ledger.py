@@ -297,7 +297,7 @@ def audit_opening_history(root, state, data, observed):
         predecessorFileSha256=sha(prior_path)))
 
 
-def audit_forward_accounts(root, observed):
+def audit_forward_accounts(root, observed, *, milestones=None):
     selected = published_forward_inputs(root, observed)
     if selected is None:
         return dict(status='no_verified_publication', asOf=observed.astimezone(TZ).isoformat())
@@ -320,7 +320,8 @@ def audit_forward_accounts(root, observed):
             accounts[key] = reconcile_account(data, days, portfolio, metrics['progress'][key])
         except ValueError as error:
             raise ValueError(f'{key}: {error}') from error
-    milestones = prove_milestones(root,state,observed,metrics)['milestones']
+    if milestones is None:
+        milestones = prove_milestones(root,state,observed,metrics)['milestones']
     anniversaries = audit_anniversaries(accounts,milestones)
     opening = audit_opening_history(root,state,data,observed)
     return dict(schemaVersion=1, status='verified', asOf=observed.astimezone(TZ).isoformat(),

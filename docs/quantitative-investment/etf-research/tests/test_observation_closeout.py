@@ -38,7 +38,7 @@ class StudyCloseoutTests(unittest.TestCase):
         now = instant(STAMP)
         with TemporaryDirectory() as directory:
             output = Path(directory)/'closeout'
-            with (patch.object(closeout,'public_evidence',return_value=dict(status='awaiting_readback')),
+            with (patch('observation_public_readback.public_evidence',return_value=dict(status='awaiting_readback')),
                   patch.object(closeout,'audit') as audit):
                 status = closeout.run(ROOT,output,public_readback_as_of=now)
             self.assertEqual(status['status'],'public_evidence_awaiting_readback')
@@ -47,6 +47,43 @@ class StudyCloseoutTests(unittest.TestCase):
             audit.assert_not_called()
             with self.assertRaisesRegex(ValueError,'Choose a public read-back time'):
                 closeout.run(ROOT,output,publication_manifest='1'*64,public_readback_as_of=now)
+
+    def test_public_closeout_does_not_restore_a_host_only_account(self):
+        sample = self.sample()
+        now = instant('2026-10-10T23:00:00+08:00')
+        with (
+            patch.object(closeout,'first_archive',return_value=ORIGIN),
+            patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))),
+            patch.object(closeout,'reproduce_evaluation',return_value={}),
+            patch.object(closeout,'forward_readback_status',return_value=dict(status='awaiting_readback',invalidReceipts=[])) as status,
+            patch.object(closeout,'publication_report') as local_report,
+        ):
+            result = closeout.from_evidence(ROOT,ROOT,ROOT,PUBLIC,public_readback_as_of=now)
+            self.assertEqual(result['status'],'ready')
+            self.assertIsNone(result['forward'])
+            self.assertEqual(result['forwardPublicReadback']['status'],'awaiting_readback')
+            self.assertEqual(status.call_args.args,(ROOT,now))
+            self.assertEqual(status.call_args.kwargs['host_ready_through'],instant(STAMP))
+            local_report.assert_not_called()
+
+    def test_public_closeout_binds_the_account_and_each_completed_anniversary(self):
+        evaluation_at = instant(STAMP)
+        readback_at = instant('2026-10-10T23:00:00+08:00')
+        at = '2026-10-09T17:10:00+08:00'
+        proof = dict(status='verified',hostReadyAt=at,checkpointSha256='a'*64,operation='current')
+        original = dict(operation='anniversary',checkpointSha256='b'*64)
+        local = dict(checkpointSha256='a'*64,publication=dict(operation='current'),
+                     milestones=[dict(state='complete',publication=original,accounts={'account':{}})])
+        with (patch.object(closeout,'publication_report',return_value=deepcopy(local)) as report,
+              patch.object(closeout,'forward_publication_at',return_value=dict(status='awaiting_readback')) as anniversary):
+            pending = closeout.read_forward_publication(ROOT,proof,evaluation_at,readback_at)
+            report.assert_called_once_with(ROOT,evaluation_at,publication_at=instant(at))
+            anniversary.assert_called_once_with(ROOT,evaluation_at,readback_at,operation='anniversary')
+            self.assertEqual(pending['milestones'][0]['state'],'awaiting_public_readback')
+            self.assertIsNone(pending['milestones'][0]['accounts'])
+            report.return_value = dict(local,publication=dict(operation='another'))
+            with self.assertRaisesRegex(ValueError,'differs from its GitHub'):
+                closeout.read_forward_publication(ROOT,proof,evaluation_at,readback_at)
 
 
     def test_no_origin_or_unverified_evaluation_cannot_be_exported_as_result(self):
@@ -503,3 +540,17 @@ class StudyCloseoutTests(unittest.TestCase):
                 audit_accounts.return_value = dict(accounting, checkpointSha256='b'*64)
                 with self.assertRaisesRegex(ValueError, 'different published checkpoint'):
                     closeout.run(ROOT,Path(directory)/'mismatched-report')
+                account_time = '2026-10-09T17:10:00+08:00'
+                now = instant('2026-10-10T23:00:00+08:00')
+                with_accounts['forward']['milestones'] = []
+                with_accounts['forwardPublicReadback'] = dict(
+                    status='verified',hostReadyAt=account_time,operation='older')
+                audit_accounts.return_value = dict(accounting,operation='older')
+                with patch.object(closeout,'public_readback_selection',return_value=({'status':'verified'},{})):
+                    published_output = Path(directory)/'public-historical-account-report'
+                    result = closeout.run(ROOT,published_output,public_readback_as_of=now)
+                    self.assertEqual(result['forwardPublicReadback']['operation'],'older')
+                    audit_accounts.assert_called_with(ROOT,instant(account_time),milestones=[])
+                    audit_accounts.return_value = dict(accounting,operation='newer')
+                    with self.assertRaisesRegex(ValueError,'different GitHub publication'):
+                        closeout.run(ROOT,Path(directory)/'mismatched-account-operation',public_readback_as_of=now)

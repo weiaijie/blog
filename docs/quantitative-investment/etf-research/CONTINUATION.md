@@ -1,5 +1,7 @@
 # 自主接续入口
 
+结题历史查询已按评估截止及 GitHub 读回时点筛选原 18 户，并锁定账本发布操作。月结和中期可按同一 GitHub 公开时点接口复算，冻结评估口径保留。[实际时点边界](reports/2026-12-10-closeout-cross-ledger-readback/README.md)
+
 盘前回执按实际决策截止复核收报与依赖就绪时间。8 次历史正式决策、83 项有值输入和 5 项未知均按原证据复算，两种晚 1 微秒的隔离样例均被拒绝。[时钟边界与复算](reports/2026-12-10-decision-evidence-cutoff-guard/README.md)
 
 五日标签已用正式归档做晚到价格、分红及双冲突演练。旧标签和训练向量按原截止复算一致，标签就绪前后训练门槛按微秒验收。[修订与冻结证据](reports/2026-12-10-label-correction-boundaries/README.md)

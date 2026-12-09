@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+公开时点复算同时核验独立研究目录与原 18 户回执。已用 11 月正式月结及 12 月 8–9 日账户验收两条证据线，12 月 9 日 450 笔逐日估值对账通过。[跨证据链核验](reports/2026-12-10-closeout-cross-ledger-readback/README.md)
+
 盘前回执读取复核实际截止，训练、标签和状态查询共用校验。时间边界验收覆盖正好到达及迟到 1 微秒，8 次正式旧决策全部通过。[时钟边界验收](reports/2026-12-10-decision-evidence-cutoff-guard/README.md)
 
 使用 12 月 3 日入场的真实封存窗口验收晚到行情与分红修订。晚到或冲突隔离，旧标签和训练证据可逐字段复算。[隔离演练](reports/2026-12-10-label-correction-boundaries/README.md)

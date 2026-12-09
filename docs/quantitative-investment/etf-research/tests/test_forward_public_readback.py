@@ -56,6 +56,21 @@ class ForwardPublicReadbackTest(unittest.TestCase):
             for clock in (t,t+timedelta(microseconds=1),t+timedelta(seconds=10)):
                 self.assertEqual(readback.status(self.root,clock)['proof']['operation'],'new')
 
+    def test_historical_evaluation_selects_from_both_clocks(self):
+        self.earlier['hostReadyAt'] = '2026-12-08T09:10:15.281450+00:00'
+        self.save(self.current,FIRST)
+        old_readback = instant('2026-12-09T16:26:03+00:00')
+        older = self.save(self.earlier,old_readback.isoformat())
+        evaluated = instant('2026-12-08T20:45:00+08:00')
+        with patch.object(readback,'account_evidence',side_effect=lambda _,op:self.records[op]):
+            before = readback.status(self.root,old_readback-timedelta(microseconds=1),host_ready_through=evaluated)
+            at = readback.status(self.root,old_readback,host_ready_through=evaluated)
+            latest = readback.status(self.root,old_readback)
+            self.assertEqual(before['status'],'awaiting_readback')
+            self.assertEqual(at['receipt'],older)
+            self.assertEqual(latest['proof']['operation'],'new')
+            self.assertEqual(readback.status(self.root,old_readback,operation='old')['receipt'],older)
+
     def test_bad_binding_bad_clock_and_conflicting_valuation_hold(self):
         bad_clock = '2026-12-09T09:00:00+00:00'
         bad = self.save(self.current,bad_clock)

@@ -1,7 +1,6 @@
 """Reproduce the independent study closeout from the published evidence chain."""
 import argparse
 from datetime import datetime, timezone
-from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,12 +8,13 @@ from tempfile import TemporaryDirectory
 from audit_observation_repository import CATALOG, audit, reproduce_evaluation, verify_midterm_review
 from audit_forward_ledger import audit_forward_accounts
 from forward_milestones import publication_report
+from forward_public_readback import status as forward_readback_status
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
 from observation_out_of_sample import VARIANT_NAMES
-from observation_public_readback import public_evidence
+from observation_public_readback import public_readback_selection
 from observation_sample_ledger import sample_ledger
 from run_research_observation import first_archive
-from etf_research.evidence_archive import public_catalog_history_path, safe_path
+from etf_research.evidence_archive import safe_path
 from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST
 from etf_research.policy_events import instant
 from etf_research.publication import create, read
@@ -26,10 +26,44 @@ OUTCOMES = dict(insufficient_samples='样本不足',improved='有样本外改善
 FEE_NAMES = dict(low='低费',base='基准费',high='高费')
 ACCOUNT_STATES = dict(accumulating='积累中',calendar_unverified='日历待核验',awaiting_valuation='等待到期估值',
                       awaiting_publication='等待正式发布',publication_unverified='发布证据待核验',
-                      ledger_conflict='账本待对齐',complete='已核验')
+                      awaiting_public_readback='等待 GitHub 读回',ledger_conflict='账本待对齐',complete='已核验')
 
 
-def from_evidence(project, root, store, published, *, archive=None):
+def forward_publication_at(project, evaluation_at, readback_at, *, operation=None):
+    recorded = forward_readback_status(project,readback_at,host_ready_through=evaluation_at,operation=operation)
+    result = dict(status=recorded['status'],hostReadyThrough=evaluation_at.isoformat(),
+                  readbackThrough=readback_at.isoformat(),invalidReceipts=recorded['invalidReceipts'])
+    if 'conflictingReceipts' in recorded:
+        result['conflictingReceipts'] = recorded['conflictingReceipts']
+    if recorded['status']=='verified':
+        proof = recorded['proof']
+        for key in ('valuationThrough','verifiedAt','hostReadyAt','commit','checkpointSha256','operation'):
+            result[key] = proof[key]
+        result['receipt'] = recorded['receipt']
+    return result
+
+
+def read_forward_publication(project, proof, evaluation_at, readback_at):
+    if proof['status'] != 'verified':
+        return None
+    published = publication_report(project,evaluation_at,publication_at=instant(proof['hostReadyAt']))
+    if (published is None or published['checkpointSha256']!=proof['checkpointSha256']
+            or published['publication']['operation']!=proof['operation']):
+        raise ValueError('Forward report differs from its GitHub read-back')
+    for step in published['milestones']:
+        if step['state'] != 'complete':
+            continue
+        original = step['publication']
+        bound = forward_publication_at(project,evaluation_at,readback_at,operation=original['operation'])
+        step['publicReadback'] = bound
+        if bound['status'] != 'verified':
+            step.update(state='awaiting_public_readback',accounts=None,publication=None)
+        elif bound['checkpointSha256'] != original['checkpointSha256']:
+            raise ValueError('Forward anniversary differs from its GitHub read-back')
+    return published
+
+
+def from_evidence(project, root, store, published, *, archive=None, public_readback_as_of=None):
     cutoff = instant(published['publishedThrough'])
     result = dict(schemaVersion=1,publishedThrough=cutoff.isoformat(),
                   publishedManifestSha256=published['publishedManifestSha256'])
@@ -45,6 +79,9 @@ def from_evidence(project, root, store, published, *, archive=None):
         return dict(result,status='awaiting_evaluation',evaluationArchiveSha256=receipt['archiveSha256'])
     if report['studyOrigin'] != origin:
         raise ValueError('Evaluation belongs to a different published observation origin')
+    evaluation_at = instant(report['asOf'])
+    if public_readback_as_of is not None:
+        result['forwardPublicReadback'] = forward_publication_at(project,evaluation_at,public_readback_as_of)
     if report['status'] != 'evaluation_available':
         return dict(result,status=report['status'],evaluationArchiveSha256=receipt['archiveSha256'])
 
@@ -57,7 +94,10 @@ def from_evidence(project, root, store, published, *, archive=None):
         raise ValueError('Closeout evaluation is missing a registered outcome')
 
     replay = reproduce_evaluation(project, root, store, receipt, report)
-    forward = publication_report(project, instant(report['asOf']))
+    if public_readback_as_of is None:
+        forward = publication_report(project,evaluation_at)
+    else:
+        forward = read_forward_publication(project,result['forwardPublicReadback'],evaluation_at,public_readback_as_of)
     return dict(result,status='ready',evaluationReceipt=receipt,evaluation=report,forward=forward,**replay)
 
 
@@ -223,6 +263,10 @@ def render(result):
             lines.append(f"另有 {len(midterm['missingReviewArchives'])} 份到期后的评估归档缺中期复盘，"
                          "清单见复算明细。")
     lines.extend(['','## 原 18 户模拟账户',''])
+    account_readback = result.get('forwardPublicReadback')
+    if account_readback is not None and account_readback['status']=='verified':
+        lines.append(f"账户采用评估截止前已估值、查阅截止前已读回的 {account_readback['valuationThrough']} 检查点。"
+                     f"GitHub 核验时点为 {account_readback['verifiedAt']}。")
     lines.extend(forward_evidence_lines(result['forward']))
     if 'forwardAccounting' in result:
         accounting = result['forwardAccounting']
@@ -235,6 +279,8 @@ def render(result):
             lines.append(f"原始检查点 {days} 与后续账本逐户对账。"
                          f"最早可核验前后指针的发布时间为 {first['availableAt']}，"
                          f"接续 {first['predecessorSession']} 日检查点。")
+            if account_readback is not None:
+                lines.append('这段起始账本的时间来自 Ubuntu 操作回执。其 GitHub 核验范围见所选账户读回回执。')
         completed = [str(review['months']) for review in accounting.get('anniversaryEvidence', ())
                      if review['checkedAccounts']]
         if completed:
@@ -270,24 +316,6 @@ def publication_catalog_at(project, catalog, manifest):
     raise ValueError('Requested publication manifest is not in the public catalog')
 
 
-def public_readback_selection(project, observed):
-    proof = public_evidence(project, observed)
-    if proof['status'] != 'verified':
-        return proof, None
-    catalog_path = safe_path(project, CATALOG)
-    expected = proof['catalogSha256']
-    raw = catalog_path.read_bytes()
-    if sha256(raw).hexdigest() != expected:
-        raw = safe_path(project, public_catalog_history_path(expected)).read_bytes()
-    if sha256(raw).hexdigest() != expected:
-        raise ValueError('Selected public read-back catalog bytes differ')
-    catalog = json.loads(raw)
-    if (catalog['head']['manifestSha256'] != proof['manifestSha256'] or
-            len(catalog['batches']) != proof['batchCount']):
-        raise ValueError('Selected public catalog differs from its read-back proof')
-    return proof, catalog
-
-
 def run(project, destination, *, archive=None, publication_manifest=None, public_readback_as_of=None):
     readback = {}
     if public_readback_as_of is not None:
@@ -305,7 +333,7 @@ def run(project, destination, *, archive=None, publication_manifest=None, public
         evidence = Path(temp)/'evidence'
         provenance = audit(project,catalog,destination=evidence)
         root, store = evidence/'ledger', evidence/'pack/archive'
-        result=from_evidence(project,root,store,provenance,archive=archive)
+        result=from_evidence(project,root,store,provenance,archive=archive,public_readback_as_of=public_readback_as_of)
         result.update(readback)
         if result['status']=='ready':
             report = result['evaluation']
@@ -313,9 +341,16 @@ def run(project, destination, *, archive=None, publication_manifest=None, public
             result['midtermEvidence'] = verify_midterm_review(project,root,store,observed)
             result['sampleLedger'] = sample_ledger(root,store,observed,assessment=(result['evaluationReceipt'],report))
             if result['forward'] is not None:
-                accounting = audit_forward_accounts(project,observed)
+                if public_readback_as_of is None:
+                    accounting = audit_forward_accounts(project,observed)
+                else:
+                    account_time = instant(result['forwardPublicReadback']['hostReadyAt'])
+                    accounting = audit_forward_accounts(project,account_time,milestones=result['forward']['milestones'])
                 if accounting.get('checkpointSha256') != result['forward']['checkpointSha256']:
                     raise ValueError('Forward accounting audit uses a different published checkpoint')
+                if (public_readback_as_of is not None
+                        and accounting.get('operation') != result['forwardPublicReadback']['operation']):
+                    raise ValueError('Forward accounting audit uses a different GitHub publication')
                 result['forwardAccounting'] = accounting
     if result['status']!='ready':
         return result
@@ -324,6 +359,8 @@ def run(project, destination, *, archive=None, publication_manifest=None, public
     create(destination/'result.json',result)
     with (destination/'README.md').open('x',encoding='utf-8',newline='\n') as output:
         output.write(document)
+    if 'forwardPublicReadback' in result:
+        readback['forwardPublicReadback'] = result['forwardPublicReadback']
     return dict(status='ready',evaluationArchiveSha256=result['evaluationReceipt']['archiveSha256'],
                 publishedThrough=result['publishedThrough'],
                 publishedManifestSha256=result['publishedManifestSha256'],**readback)

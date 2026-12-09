@@ -11,7 +11,8 @@ from urllib.parse import quote
 from urllib.request import urlopen
 
 from etf_research.evidence_archive import (
-    PUBLIC_OBSERVATION_CATALOG as CATALOG, public_catalog_history, public_catalog_proof_path as proof_path, safe_path,
+    PUBLIC_OBSERVATION_CATALOG as CATALOG, public_catalog_history, public_catalog_history_path,
+    public_catalog_proof_path as proof_path, safe_path,
 )
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
@@ -81,6 +82,24 @@ def public_evidence(root, observed):
         return dict(status='awaiting_readback')
     except (OSError, ValueError, TypeError, KeyError, IndexError):
         return dict(status='unverified')
+
+
+def public_readback_selection(project, observed):
+    """Load the exact catalog already verified from GitHub at the requested time."""
+    proof = public_evidence(project, observed)
+    if proof['status'] != 'verified':
+        return proof, None
+    expected = proof['catalogSha256']
+    raw = safe_path(project,CATALOG).read_bytes()
+    if sha256(raw).hexdigest() != expected:
+        raw = safe_path(project,public_catalog_history_path(expected)).read_bytes()
+    if sha256(raw).hexdigest() != expected:
+        raise ValueError('Selected public read-back catalog bytes differ')
+    catalog = json.loads(raw)
+    if (catalog['head']['manifestSha256'] != proof['manifestSha256'] or
+            len(catalog['batches']) != proof['batchCount']):
+        raise ValueError('Selected public catalog differs from its read-back proof')
+    return proof, catalog
 
 
 def verify_fetched_objects(root, commit, paths, remote, *, expected_hashes=None):
