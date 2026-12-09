@@ -26,6 +26,7 @@ VERSIONED_RELEASE_FILES = {
     'README.md',
     'config/archive_inventory.json',
     'docs/CURRENT_STATUS.md',
+    'docs/DAILY_PIPELINE.md',
     'docs/OPERATIONS_CLOSURE.md',
     'docs/WORKBENCH_PLAN.md',
     'frontend/src/App.vue',

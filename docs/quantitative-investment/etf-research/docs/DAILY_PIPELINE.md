@@ -71,7 +71,7 @@ python scripts/verify_project.py
 
 ## 运行闭环补充
 
-正式账户检查点经现有验证流程推送后，在 Git 工作区使用 `PYTHONPATH=src:scripts python scripts/forward_public_readback.py record --operation reports/operations/<操作目录> --commit <已推送的完整提交 SHA>` 校验远端并新建回执。随后提交新增回执。历史查询使用 `status --as-of <带时区时间>`。[账户回执与恢复验收](../reports/2026-12-10-forward-readback-registration/README.md)
+正式账户检查点经现有验证流程推送后，在 Git 工作区使用 `PYTHONPATH=src:scripts python scripts/forward_public_readback.py record --operation reports/operations/<操作目录> --commit <已推送的完整提交 SHA>` 校验远端并新建回执。随后提交新增回执并同步原字节。历史查询使用 `status --as-of <带时区时间>`。[账户回执与恢复验收](../reports/2026-12-10-forward-readback-registration/README.md) · [23 份历史回执与 Ubuntu 对账](../reports/2026-12-10-forward-account-readback-backfill/README.md)
 
 新增交易日收盘后运行 `python scripts/check_session_transition.py --day YYYY-MM-DD --require-timer`。按北京时间扫描当天操作，核对定时触发、来源、前后指针、旧账本前缀与新增会计结果。退出2表示本日定时新增尚未证实；退出1提示数据或完整性错误。手动按封存日报路径加 `--bundle` 可只读复验历史。见[11月6日演练和后续运行说明](../reports/2026-11-07-period-review/PROGRESS.md)。
 

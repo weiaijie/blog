@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+原 18 户 11 月 9 日至 12 月 7 日的 20 份标准读回已补登，历史实际可见时间可逐项复算；原先三份回执保留。Ubuntu 运行库存已有 23 份。[回执与隔离恢复](reports/2026-12-10-forward-account-readback-backfill/README.md)
+
 长期证据发布已补齐完整读回。第 13 批按原 GitHub 提交逐件核对 2,615 个证据文件，新的公开目录准备会同时保留被替换的旧目录。[整链验收](reports/2026-12-10-verified-public-evidence-blobs/README.md)
 
 独立 12 个月研究时间表与门槛已接入工作台首页，实收日、决策日、五日标签、样本外配对及原 18 户分别核验，页面和 Agent 按同一时点对账。[工作台与完整性验收](reports/2026-12-10-research-milestones-workbench/README.md)
