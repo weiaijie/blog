@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "tradeDay": "2026-12-09",
+  "targetMarginVerified": false,
+  "formalAdmission": false,
+  "sameBytesAs0007": [
+    "detail_20261209_1",
+    "margin",
+    "margin_overview_20261209",
+    "market_20261209"
+  ],
+  "returnedDates": {
+    "margin": [
+      "20261208"
+    ],
+    "detail_20261209_1": [],
+    "exact_20261209": [],
+    "control_20261208": [
+      "20261208"
+    ]
+  },
+  "priorWorkbookMatches": true,
+  "captures": [
+    {
+      "path": "data/snapshots/20261209T183531Z-38b18277-sse-research-day",
+      "manifestSha256": "ec197e59951ed7615ac51c8afe8e5d15529dfbf18c3db423d9c38058ff60e2c9",
+      "requests": [
+        {
+          "name": "margin",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261208&endDate=20261209&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "status": 200,
+          "receivedAt": "2026-12-09T18:35:31.953713+00:00",
+          "sha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc"
+        },
+        {
+          "name": "market_20261209",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-09&isPagination=false",
+          "status": 200,
+          "receivedAt": "2026-12-09T18:35:37.221261+00:00",
+          "sha256": "4bfa5961c85dc3922d992ac985e80205593b5a198f01e37c65f74754e8a4a869"
+        },
+        {
+          "name": "detail_20261209_1",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261209&endDate=20261209&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+          "status": 200,
+          "receivedAt": "2026-12-09T18:35:37.375905+00:00",
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036"
+        }
+      ]
+    },
+    {
+      "path": "data/snapshots/20261209T183537Z-2411abad-sse-margin-workbook",
+      "manifestSha256": "1f23fa0e53738c14ebd6688e7e6117d8e49503754bbdf71f1a1d69288a9e6b52",
+      "requests": [
+        {
+          "name": "margin_overview_20261209",
+          "url": "https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20261209.xls",
+          "status": 404,
+          "receivedAt": "2026-12-09T18:35:37.701328+00:00",
+          "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb"
+        }
+      ]
+    },
+    {
+      "path": "data/snapshots/20261209T183557Z-7a375b4f-sse-margin-date-controls",
+      "manifestSha256": "7c47358a89664b9f802b7cae7a822272a23caac3a3843c7e1255ee6a37770475",
+      "requests": [
+        {
+          "name": "exact_20261209",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261209&endDate=20261209&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "status": 200,
+          "receivedAt": "2026-12-09T18:35:57.395457+00:00",
+          "sha256": "db7f5c0923589f2a130faa41357dceef52ce3d4f7cb55431cd98612e9acb9207"
+        },
+        {
+          "name": "control_20261208",
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261208&endDate=20261208&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "status": 200,
+          "receivedAt": "2026-12-09T18:35:57.461684+00:00",
+          "sha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc"
+        },
+        {
+          "name": "margin_overview_20261208",
+          "url": "https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20261208.xls",
+          "status": 200,
+          "receivedAt": "2026-12-09T18:35:57.734872+00:00",
+          "sha256": "161b6261169a5c7a517bc690bab5494a4e49f9f877861be7ba36c739976b0a9d"
+        }
+      ]
+    }
+  ]
+}
