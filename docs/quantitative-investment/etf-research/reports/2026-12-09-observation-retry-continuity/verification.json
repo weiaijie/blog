@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "journalSha256": "8caffafd4a3e19041c4b546f11b880f6c5819f52002785465e742e6c9c1fe3e5",
+  "completedServices": 24,
+  "scheduledTargetQualified": 12,
+  "distinctTargetDays": 8,
+  "retryStates": {
+    "already_qualified": 12
+  },
+  "rows": [
+    {
+      "day": "2026-11-28",
+      "exchangeSession": false,
+      "targetDay": "2026-11-27",
+      "scheduledCollection": {
+        "invocationId": "b2404b52c3c14058a8fd2eaa5fa0507d",
+        "activatedAt": "2026-11-28T08:25:00.573230+08:00",
+        "resultLoggedAt": "2026-11-28T08:25:05.093781+08:00",
+        "managerFinishedAt": "2026-11-28T08:25:05.121487+08:00",
+        "attempts": [
+          "20261128T002500Z-0c6cf3d5"
+        ],
+        "target": {
+          "attempt": "20261128T002500Z-0c6cf3d5",
+          "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "f66f5cee0c904947bdb4c50b695cbfba",
+        "activatedAt": "2026-11-28T08:34:00.573319+08:00",
+        "resultLoggedAt": "2026-11-28T08:34:00.848323+08:00",
+        "managerFinishedAt": "2026-11-28T08:34:00.874701+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261128T002500Z-0c6cf3d5",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-11-29",
+      "exchangeSession": false,
+      "targetDay": "2026-11-27",
+      "scheduledCollection": {
+        "invocationId": "9e4439d729794e3582bd63e5483337da",
+        "activatedAt": "2026-11-29T08:25:00.573217+08:00",
+        "resultLoggedAt": "2026-11-29T08:25:04.982488+08:00",
+        "managerFinishedAt": "2026-11-29T08:25:05.008859+08:00",
+        "attempts": [
+          "20261129T002500Z-d3a47cdc"
+        ],
+        "target": {
+          "attempt": "20261129T002500Z-d3a47cdc",
+          "receiptSha256": "4a4b338b960879c8214f7dafa2cf278eaa4df5021e1400f9d80378ce5fa0b704",
+          "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+          "archiveVerifiedAt": "2026-11-29T00:25:04.900981+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "4951ffd1ff704ccebbe840e5824bc19d",
+        "activatedAt": "2026-11-29T08:34:00.573234+08:00",
+        "resultLoggedAt": "2026-11-29T08:34:00.845538+08:00",
+        "managerFinishedAt": "2026-11-29T08:34:00.872995+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261128T002500Z-0c6cf3d5",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-11-30",
+      "exchangeSession": true,
+      "targetDay": "2026-11-27",
+      "scheduledCollection": {
+        "invocationId": "5d0449497b1e4ff2a0c072aa0ed4e3c1",
+        "activatedAt": "2026-11-30T08:25:00.573088+08:00",
+        "resultLoggedAt": "2026-11-30T08:25:05.387421+08:00",
+        "managerFinishedAt": "2026-11-30T08:25:05.414473+08:00",
+        "attempts": [
+          "20261130T002500Z-05c12c1d"
+        ],
+        "target": {
+          "attempt": "20261130T002500Z-05c12c1d",
+          "receiptSha256": "14ecaf84720efbc2a2aad672d6cb289c08342af3513884268aae217809fae33a",
+          "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+          "archiveVerifiedAt": "2026-11-30T00:25:05.304559+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "b31ae599ad294eeb8b30dec01ef6ccc9",
+        "activatedAt": "2026-11-30T08:34:00.573267+08:00",
+        "resultLoggedAt": "2026-11-30T08:34:00.841224+08:00",
+        "managerFinishedAt": "2026-11-30T08:34:00.865265+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261128T002500Z-0c6cf3d5",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-01",
+      "exchangeSession": true,
+      "targetDay": "2026-11-30",
+      "scheduledCollection": {
+        "invocationId": "6ea16845461f46508eba85138048176d",
+        "activatedAt": "2026-12-01T08:25:00.573293+08:00",
+        "resultLoggedAt": "2026-12-01T08:25:05.134454+08:00",
+        "managerFinishedAt": "2026-12-01T08:25:05.161140+08:00",
+        "attempts": [
+          "20261201T002500Z-f1f8da7a"
+        ],
+        "target": {
+          "attempt": "20261201T002500Z-f1f8da7a",
+          "receiptSha256": "ceca58046092c1328156bceb5e6d1473d8511f4eaff69e53d26b75d7f9208a60",
+          "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+          "archiveVerifiedAt": "2026-12-01T00:25:05.048853+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "57a6c469c73d497190161a4b6a9ff18d",
+        "activatedAt": "2026-12-01T08:34:00.573294+08:00",
+        "resultLoggedAt": "2026-12-01T08:34:00.858303+08:00",
+        "managerFinishedAt": "2026-12-01T08:34:00.882487+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261201T002500Z-f1f8da7a",
+          "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+          "archiveVerifiedAt": "2026-12-01T00:25:05.048853+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-02",
+      "exchangeSession": true,
+      "targetDay": "2026-12-01",
+      "scheduledCollection": {
+        "invocationId": "f1fbc66f92c84457b06a3638fe3242d8",
+        "activatedAt": "2026-12-02T08:25:00.573226+08:00",
+        "resultLoggedAt": "2026-12-02T08:25:05.984385+08:00",
+        "managerFinishedAt": "2026-12-02T08:25:06.015692+08:00",
+        "attempts": [
+          "20261202T002500Z-4bb083ad"
+        ],
+        "target": {
+          "attempt": "20261202T002500Z-4bb083ad",
+          "receiptSha256": "1576303787fdd4797d5d3e933f03a691ab8313d4cdabdd0965842713408038d6",
+          "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+          "archiveVerifiedAt": "2026-12-02T00:25:05.895790+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "1c075d699b374bbcb2dfb73a2238fbab",
+        "activatedAt": "2026-12-02T08:34:00.573277+08:00",
+        "resultLoggedAt": "2026-12-02T08:34:00.846814+08:00",
+        "managerFinishedAt": "2026-12-02T08:34:00.871246+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261202T002500Z-4bb083ad",
+          "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+          "archiveVerifiedAt": "2026-12-02T00:25:05.895790+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-03",
+      "exchangeSession": true,
+      "targetDay": "2026-12-02",
+      "scheduledCollection": {
+        "invocationId": "3caf02b15edd4380a0dcec2b3315cbd9",
+        "activatedAt": "2026-12-03T08:25:00.573215+08:00",
+        "resultLoggedAt": "2026-12-03T08:25:04.915360+08:00",
+        "managerFinishedAt": "2026-12-03T08:25:04.948840+08:00",
+        "attempts": [
+          "20261203T002500Z-fca95fde"
+        ],
+        "target": {
+          "attempt": "20261203T002500Z-fca95fde",
+          "receiptSha256": "558a9e714e5a399ecc906f23693b16af2a8bb67dff7b75b8421d40c73bcc8884",
+          "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+          "archiveVerifiedAt": "2026-12-03T00:25:04.823721+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "e60c15905ad54770907ada13057627c1",
+        "activatedAt": "2026-12-03T08:34:00.573145+08:00",
+        "resultLoggedAt": "2026-12-03T08:34:00.852101+08:00",
+        "managerFinishedAt": "2026-12-03T08:34:00.876729+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261203T002500Z-fca95fde",
+          "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+          "archiveVerifiedAt": "2026-12-03T00:25:04.823721+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-04",
+      "exchangeSession": true,
+      "targetDay": "2026-12-03",
+      "scheduledCollection": {
+        "invocationId": "0b73533a90184107a4b8d73d831ff99e",
+        "activatedAt": "2026-12-04T08:25:00.573534+08:00",
+        "resultLoggedAt": "2026-12-04T08:25:04.615089+08:00",
+        "managerFinishedAt": "2026-12-04T08:25:04.641781+08:00",
+        "attempts": [
+          "20261204T002500Z-9dc3b830"
+        ],
+        "target": {
+          "attempt": "20261204T002500Z-9dc3b830",
+          "receiptSha256": "c521aed0166a2dd8a39153b16b7328febc0f59b086f035ad41373a8fcf33de2e",
+          "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+          "archiveVerifiedAt": "2026-12-04T00:25:04.525969+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "fddf0e36f170429798a89921715d55a4",
+        "activatedAt": "2026-12-04T08:34:00.573361+08:00",
+        "resultLoggedAt": "2026-12-04T08:34:00.883685+08:00",
+        "managerFinishedAt": "2026-12-04T08:34:00.908221+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261204T002500Z-9dc3b830",
+          "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+          "archiveVerifiedAt": "2026-12-04T00:25:04.525969+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-05",
+      "exchangeSession": false,
+      "targetDay": "2026-12-04",
+      "scheduledCollection": {
+        "invocationId": "8e2229eef4304d9b9dc10fc5b2a97c52",
+        "activatedAt": "2026-12-05T08:25:00.573182+08:00",
+        "resultLoggedAt": "2026-12-05T08:25:04.907974+08:00",
+        "managerFinishedAt": "2026-12-05T08:25:04.935675+08:00",
+        "attempts": [
+          "20261205T002500Z-193b38f9"
+        ],
+        "target": {
+          "attempt": "20261205T002500Z-193b38f9",
+          "receiptSha256": "7c89b78eea56221a80054e1548f92afcd8cbf0808c9adbae927ba0d6e69bd246",
+          "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+          "archiveVerifiedAt": "2026-12-05T00:25:04.835303+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "a22a78dae1554c8eb7b9ef174d7febe0",
+        "activatedAt": "2026-12-05T08:34:00.573321+08:00",
+        "resultLoggedAt": "2026-12-05T08:34:00.842320+08:00",
+        "managerFinishedAt": "2026-12-05T08:34:00.866658+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261205T002500Z-193b38f9",
+          "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+          "archiveVerifiedAt": "2026-12-05T00:25:04.835303+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-06",
+      "exchangeSession": false,
+      "targetDay": "2026-12-04",
+      "scheduledCollection": {
+        "invocationId": "df36edd7c3bd4f469af6c9e6a7242a2e",
+        "activatedAt": "2026-12-06T08:25:00.573441+08:00",
+        "resultLoggedAt": "2026-12-06T08:25:05.063311+08:00",
+        "managerFinishedAt": "2026-12-06T08:25:05.091404+08:00",
+        "attempts": [
+          "20261206T002500Z-c428f883"
+        ],
+        "target": {
+          "attempt": "20261206T002500Z-c428f883",
+          "receiptSha256": "16bbd15c71bf7a80f672149a8b91b04be5d7e208f5389a236a79179a100015b8",
+          "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+          "archiveVerifiedAt": "2026-12-06T00:25:04.990894+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "5af37bff11de42f2ade06070264e88b3",
+        "activatedAt": "2026-12-06T08:34:00.573363+08:00",
+        "resultLoggedAt": "2026-12-06T08:34:00.857784+08:00",
+        "managerFinishedAt": "2026-12-06T08:34:00.882116+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261205T002500Z-193b38f9",
+          "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+          "archiveVerifiedAt": "2026-12-05T00:25:04.835303+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-07",
+      "exchangeSession": true,
+      "targetDay": "2026-12-04",
+      "scheduledCollection": {
+        "invocationId": "8100e77c96214782a4095d4913b00843",
+        "activatedAt": "2026-12-07T08:25:00.573340+08:00",
+        "resultLoggedAt": "2026-12-07T08:25:04.686575+08:00",
+        "managerFinishedAt": "2026-12-07T08:25:04.714702+08:00",
+        "attempts": [
+          "20261207T002500Z-31b1997c"
+        ],
+        "target": {
+          "attempt": "20261207T002500Z-31b1997c",
+          "receiptSha256": "c58675248b5af7a02b987acb3a1ef190cc92f978d3ccff4ddf5ffb035b56858e",
+          "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+          "archiveVerifiedAt": "2026-12-07T00:25:04.612335+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "a368744a840b483e8ed89f6411d953da",
+        "activatedAt": "2026-12-07T08:34:00.573586+08:00",
+        "resultLoggedAt": "2026-12-07T08:34:00.857600+08:00",
+        "managerFinishedAt": "2026-12-07T08:34:00.881626+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261205T002500Z-193b38f9",
+          "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+          "archiveVerifiedAt": "2026-12-05T00:25:04.835303+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-08",
+      "exchangeSession": true,
+      "targetDay": "2026-12-07",
+      "scheduledCollection": {
+        "invocationId": "ca2d8cd92a3a4ff493557cd1c92b4819",
+        "activatedAt": "2026-12-08T08:25:00.573728+08:00",
+        "resultLoggedAt": "2026-12-08T08:25:05.136805+08:00",
+        "managerFinishedAt": "2026-12-08T08:25:05.166113+08:00",
+        "attempts": [
+          "20261208T002500Z-6b2a2a45"
+        ],
+        "target": {
+          "attempt": "20261208T002500Z-6b2a2a45",
+          "receiptSha256": "39713bce0e0a55b96df70f8c3d18fa7fb473dba351a28750c60f4dbf672de0f4",
+          "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+          "archiveVerifiedAt": "2026-12-08T00:25:05.062468+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "750d3a966d1c40ee9a8d60b5a65db236",
+        "activatedAt": "2026-12-08T08:34:00.573372+08:00",
+        "resultLoggedAt": "2026-12-08T08:34:00.853327+08:00",
+        "managerFinishedAt": "2026-12-08T08:34:00.881008+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261208T002500Z-6b2a2a45",
+          "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+          "archiveVerifiedAt": "2026-12-08T00:25:05.062468+00:00"
+        }
+      }
+    },
+    {
+      "day": "2026-12-09",
+      "exchangeSession": true,
+      "targetDay": "2026-12-08",
+      "scheduledCollection": {
+        "invocationId": "ce1dea58dece48ffba86dce69cf799bc",
+        "activatedAt": "2026-12-09T08:25:00.573397+08:00",
+        "resultLoggedAt": "2026-12-09T08:25:04.995375+08:00",
+        "managerFinishedAt": "2026-12-09T08:25:05.024330+08:00",
+        "attempts": [
+          "20261209T002500Z-72a01c47"
+        ],
+        "target": {
+          "attempt": "20261209T002500Z-72a01c47",
+          "receiptSha256": "fbd7f0ab132bccab538bcb0019698c752fc8102dded96dfd2601a4f21b24ba00",
+          "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+          "archiveVerifiedAt": "2026-12-09T00:25:04.915770+00:00",
+          "phase": "complete",
+          "forwardEligible": true
+        }
+      },
+      "optionalRetry": {
+        "invocationId": "09dc79f9e4d8472f90bf7973ffec58dc",
+        "activatedAt": "2026-12-09T08:34:00.573510+08:00",
+        "resultLoggedAt": "2026-12-09T08:34:00.876572+08:00",
+        "managerFinishedAt": "2026-12-09T08:34:00.901373+08:00",
+        "state": "already_qualified",
+        "priorQualified": {
+          "attempt": "20261209T002500Z-72a01c47",
+          "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+          "archiveVerifiedAt": "2026-12-09T00:25:04.915770+00:00"
+        }
+      }
+    }
+  ]
+}

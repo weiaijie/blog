@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "journalSha256": "ada81830c30845e1795af892f7baa1e3297193c76cd5d0ffbb1d88921146f900",
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "asOf": "2026-12-09T22:20:00.661836+08:00",
+  "studyOrigin": {
+    "date": "2026-11-28",
+    "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+    "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+    "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+    "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+  },
+  "checkedNaturalDays": 10,
+  "checkedTradingDays": 8,
+  "retainedJournalRows": 60,
+  "uniqueServiceInvocations": 20,
+  "checkedModelRuns": 10,
+  "forecastStates": {
+    "training_accumulation": 8,
+    "not_scheduled": 2
+  },
+  "forecastEnvironmentDisagreements": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08"
+  ],
+  "publishedModelReceipts": 0,
+  "publishedForecastReceipts": 0,
+  "firstFoldStart": "2027-02-28",
+  "trainingCutoff": "2027-02-28T00:00:00+08:00",
+  "firstFoldComparisons": {
+    "baseline": {
+      "readyTrainingDays": 4,
+      "remainingDays": 36
+    },
+    "policy": {
+      "readyTrainingDays": 0,
+      "remainingDays": 40
+    },
+    "etf": {
+      "readyTrainingDays": 4,
+      "remainingDays": 36
+    },
+    "margin": {
+      "readyTrainingDays": 4,
+      "remainingDays": 36
+    },
+    "combined": {
+      "readyTrainingDays": 0,
+      "remainingDays": 40
+    }
+  },
+  "pairCounts": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  },
+  "runs": [
+    {
+      "day": "2026-11-30",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "archivedAt": "2026-11-30T00:52:06.878292+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        }
+      },
+      "model": {
+        "invocationId": "eca0ae5282f94574b26f2b419966721c",
+        "startedAt": "2026-11-29T23:45:00.588893+00:00",
+        "loggedAt": "2026-11-29T23:45:00.917218+00:00",
+        "finishedAt": "2026-11-29T23:45:00.954970+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-11-29T23:45:00.841374+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "94dc0224926746b2bf4e00c36409c3d6",
+        "startedAt": "2026-11-30T00:53:00.577401+00:00",
+        "loggedAt": "2026-11-30T00:53:00.887902+00:00",
+        "finishedAt": "2026-11-30T00:53:00.920553+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-11-30",
+          "startedAt": "2026-11-30T00:53:00.817501+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "94dc0224926746b2bf4e00c36409c3d6",
+            "timerRealtimeUsec": 1795913580573886,
+            "triggeredAt": "2026-11-29T00:53:00.573886+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1795999980573738,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-11-30T00:53:00.817487+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-11-30T00:53:00.573738+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-01",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "archivedAt": "2026-12-01T00:52:08.656688+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        }
+      },
+      "model": {
+        "invocationId": "99516f01f0864203b444c3aa04c6d782",
+        "startedAt": "2026-11-30T23:45:00.589007+00:00",
+        "loggedAt": "2026-11-30T23:45:00.925162+00:00",
+        "finishedAt": "2026-11-30T23:45:00.962984+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-11-30T23:45:00.853505+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "21e48b41e0b04bb0a7a4b1ace890047c",
+        "startedAt": "2026-12-01T00:53:00.577788+00:00",
+        "loggedAt": "2026-12-01T00:53:00.896647+00:00",
+        "finishedAt": "2026-12-01T00:53:00.929709+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-01",
+          "startedAt": "2026-12-01T00:53:00.825409+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "21e48b41e0b04bb0a7a4b1ace890047c",
+            "timerRealtimeUsec": 1795913580573886,
+            "triggeredAt": "2026-11-29T00:53:00.573886+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796086380574019,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-01T00:53:00.825394+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-01T00:53:00.574019+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-02",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+        "archivedAt": "2026-12-02T00:52:10.058714+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        }
+      },
+      "model": {
+        "invocationId": "ee4364d289e44322b5448b54528b0c90",
+        "startedAt": "2026-12-01T23:45:00.586877+00:00",
+        "loggedAt": "2026-12-01T23:45:00.948550+00:00",
+        "finishedAt": "2026-12-01T23:45:00.987083+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-01T23:45:00.872989+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "0c15a8129d1d40bf8af5a68eca11f7fb",
+        "startedAt": "2026-12-02T00:53:00.577501+00:00",
+        "loggedAt": "2026-12-02T00:53:00.901835+00:00",
+        "finishedAt": "2026-12-02T00:53:00.937695+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-02",
+          "startedAt": "2026-12-02T00:53:00.829436+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "0c15a8129d1d40bf8af5a68eca11f7fb",
+            "timerRealtimeUsec": 1795913580573886,
+            "triggeredAt": "2026-11-29T00:53:00.573886+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796172780573904,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-02T00:53:00.829412+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-02T00:53:00.573904+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-03",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+        "archivedAt": "2026-12-03T00:52:11.676383+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        }
+      },
+      "model": {
+        "invocationId": "7b75c183d52b4e5982fb3138c97be078",
+        "startedAt": "2026-12-02T23:45:00.586176+00:00",
+        "loggedAt": "2026-12-02T23:45:00.915153+00:00",
+        "finishedAt": "2026-12-02T23:45:00.951149+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-02T23:45:00.842429+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "62fec486f4ed48cc9e69282fa0e908cc",
+        "startedAt": "2026-12-03T00:53:00.577342+00:00",
+        "loggedAt": "2026-12-03T00:53:00.902315+00:00",
+        "finishedAt": "2026-12-03T00:53:00.941694+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-03",
+          "startedAt": "2026-12-03T00:53:00.825780+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "62fec486f4ed48cc9e69282fa0e908cc",
+            "timerRealtimeUsec": 1796259180573772,
+            "triggeredAt": "2026-12-03T00:53:00.573772+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796259180573772,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-03T00:53:00.825765+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-03T00:53:00.573772+00:00",
+      "forecastEnvironmentMatched": true
+    },
+    {
+      "day": "2026-12-04",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+        "archivedAt": "2026-12-04T00:52:13.150704+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        }
+      },
+      "model": {
+        "invocationId": "96d002a1bedb4864b3bcb3a68c8aae57",
+        "startedAt": "2026-12-03T23:45:00.591631+00:00",
+        "loggedAt": "2026-12-03T23:45:00.947495+00:00",
+        "finishedAt": "2026-12-03T23:45:00.985641+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-03T23:45:00.871548+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "8d301db8a25244e28d47047363af7f76",
+        "startedAt": "2026-12-04T00:53:00.577295+00:00",
+        "loggedAt": "2026-12-04T00:53:00.934788+00:00",
+        "finishedAt": "2026-12-04T00:53:00.968420+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-04",
+          "startedAt": "2026-12-04T00:53:00.861788+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "8d301db8a25244e28d47047363af7f76",
+            "timerRealtimeUsec": 1796345580573749,
+            "triggeredAt": "2026-12-04T00:53:00.573749+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796345580573749,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-04T00:53:00.861773+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-04T00:53:00.573749+00:00",
+      "forecastEnvironmentMatched": true
+    },
+    {
+      "day": "2026-12-05",
+      "tradingDay": false,
+      "decision": null,
+      "model": {
+        "invocationId": "6333b9ce3be94136ae021362b51422b2",
+        "startedAt": "2026-12-04T23:45:00.590279+00:00",
+        "loggedAt": "2026-12-04T23:45:00.964877+00:00",
+        "finishedAt": "2026-12-04T23:45:01.004721+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-04T23:45:00.910660+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "61a26d3e1e7b4876a7f37f96e2c668b5",
+        "startedAt": "2026-12-05T00:53:00.577168+00:00",
+        "loggedAt": "2026-12-05T00:53:00.845696+00:00",
+        "finishedAt": "2026-12-05T00:53:00.877934+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-05",
+          "startedAt": "2026-12-05T00:53:00.844613+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "61a26d3e1e7b4876a7f37f96e2c668b5",
+            "timerRealtimeUsec": 1796345580573749,
+            "triggeredAt": "2026-12-04T00:53:00.573749+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796431980573605,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-05T00:53:00.844598+00:00",
+            "managerTimerError": null
+          },
+          "status": "not_scheduled"
+        }
+      },
+      "managerForecastActivation": "2026-12-05T00:53:00.573605+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-06",
+      "tradingDay": false,
+      "decision": null,
+      "model": {
+        "invocationId": "731986fefc0e4f6d83e8afc4eec16356",
+        "startedAt": "2026-12-05T23:45:00.586936+00:00",
+        "loggedAt": "2026-12-05T23:45:00.922783+00:00",
+        "finishedAt": "2026-12-05T23:45:00.961487+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-05T23:45:00.868879+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "9eedadc7bc284761bd1ce78fc3640ec8",
+        "startedAt": "2026-12-06T00:53:00.577355+00:00",
+        "loggedAt": "2026-12-06T00:53:00.842973+00:00",
+        "finishedAt": "2026-12-06T00:53:00.878250+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-06",
+          "startedAt": "2026-12-06T00:53:00.841802+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "9eedadc7bc284761bd1ce78fc3640ec8",
+            "timerRealtimeUsec": 1796345580573749,
+            "triggeredAt": "2026-12-04T00:53:00.573749+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796518380573791,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-06T00:53:00.841788+00:00",
+            "managerTimerError": null
+          },
+          "status": "not_scheduled"
+        }
+      },
+      "managerForecastActivation": "2026-12-06T00:53:00.573791+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-07",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+        "archivedAt": "2026-12-07T00:52:14.187945+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        }
+      },
+      "model": {
+        "invocationId": "4402dbbbc2b343c48887a0f8ea7571e1",
+        "startedAt": "2026-12-06T23:45:00.590468+00:00",
+        "loggedAt": "2026-12-06T23:45:00.930262+00:00",
+        "finishedAt": "2026-12-06T23:45:00.973509+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-06T23:45:00.871299+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "1f65360459b54076ab73820df260cab3",
+        "startedAt": "2026-12-07T00:53:00.577887+00:00",
+        "loggedAt": "2026-12-07T00:53:00.896979+00:00",
+        "finishedAt": "2026-12-07T00:53:00.931685+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-07",
+          "startedAt": "2026-12-07T00:53:00.845292+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "1f65360459b54076ab73820df260cab3",
+            "timerRealtimeUsec": 1796345580573749,
+            "triggeredAt": "2026-12-04T00:53:00.573749+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796604780573871,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-07T00:53:00.845278+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-07T00:53:00.573871+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-08",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+        "archivedAt": "2026-12-08T00:52:14.886875+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        }
+      },
+      "model": {
+        "invocationId": "c816b6774db344b886dd651e5e260a37",
+        "startedAt": "2026-12-07T23:45:00.587415+00:00",
+        "loggedAt": "2026-12-07T23:45:00.928793+00:00",
+        "finishedAt": "2026-12-07T23:45:00.969074+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-07T23:45:00.873718+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "ba005d8712e0481e8d8a2d63aa75c29f",
+        "startedAt": "2026-12-08T00:53:00.577332+00:00",
+        "loggedAt": "2026-12-08T00:53:00.896618+00:00",
+        "finishedAt": "2026-12-08T00:53:00.930051+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-08",
+          "startedAt": "2026-12-08T00:53:00.842235+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "ba005d8712e0481e8d8a2d63aa75c29f",
+            "timerRealtimeUsec": 1796345580573749,
+            "triggeredAt": "2026-12-04T00:53:00.573749+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796691180573803,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-08T00:53:00.842212+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-08T00:53:00.573803+00:00",
+      "forecastEnvironmentMatched": false
+    },
+    {
+      "day": "2026-12-09",
+      "tradingDay": true,
+      "decision": {
+        "atForecastStart": "eligible_inputs",
+        "atDeadline": "eligible_inputs",
+        "archiveSha256": "734aed3615aa0a09d6acc16d71a0a3d45d8765b0b4084f81ae59aef135b23f59",
+        "archivedAt": "2026-12-09T00:52:15.311051+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        }
+      },
+      "model": {
+        "invocationId": "8702c08424154bbc9b59fdf5f78dfe29",
+        "startedAt": "2026-12-08T23:45:00.587590+00:00",
+        "loggedAt": "2026-12-08T23:45:00.928713+00:00",
+        "finishedAt": "2026-12-08T23:45:00.965755+00:00",
+        "result": "done",
+        "summary": {
+          "status": "training_accumulation",
+          "studyOrigin": {
+            "date": "2026-11-28",
+            "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+            "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+            "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+            "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+          },
+          "fold": null,
+          "firstFoldStart": "2027-02-28",
+          "observedAt": "2026-12-08T23:45:00.874673+00:00"
+        }
+      },
+      "forecast": {
+        "invocationId": "654ac906d24d44388791aa2777cb677e",
+        "startedAt": "2026-12-09T00:53:00.577469+00:00",
+        "loggedAt": "2026-12-09T00:53:00.893562+00:00",
+        "finishedAt": "2026-12-09T00:53:00.925660+00:00",
+        "result": "done",
+        "summary": {
+          "entryDay": "2026-12-09",
+          "startedAt": "2026-12-09T00:53:00.837663+00:00",
+          "trigger": {
+            "unit": "etf-research-forecast.timer",
+            "id": "654ac906d24d44388791aa2777cb677e",
+            "timerRealtimeUsec": 1796777580573682,
+            "triggeredAt": "2026-12-09T00:53:00.573682+00:00",
+            "managerTimer": {
+              "lastTriggerUsec": 1796777580573682,
+              "calendar": [
+                "*-*-* 08:53:00 Asia/Shanghai"
+              ]
+            },
+            "managerTimerCheckedAt": "2026-12-09T00:53:00.837649+00:00",
+            "managerTimerError": null
+          },
+          "status": "training_accumulation"
+        }
+      },
+      "managerForecastActivation": "2026-12-09T00:53:00.573682+00:00",
+      "forecastEnvironmentMatched": true
+    }
+  ]
+}
