@@ -78,9 +78,11 @@ def decision_inputs(root, day, decision, observed):
             instant(inputs['evidenceCutoff']))
 
 
-def sample_ledger(root, store, observed, *, assessment=None):
+def sample_ledger(root, store, observed, *, assessment=None, selected_day=None):
     origin = first_archive(root, store, observed)
     result = dict(schemaVersion=1, asOf=observed.astimezone(TZ).isoformat(), studyOrigin=origin)
+    if selected_day is not None:
+        result.update(auditScope='selected_day', requestedDay=str(selected_day))
     if origin is None:
         return dict(result, status='observation_origin_pending', rows=[])
 
@@ -89,11 +91,21 @@ def sample_ledger(root, store, observed, *, assessment=None):
     last = min(end - timedelta(days=1), observed.astimezone(TZ).date())
     days, unknown = expected_days(root, start, last, observed=observed)
     before, _ = expected_days(root, start-timedelta(days=31), start-timedelta(days=1), observed=observed)
-    calendar = ([before[-1]] if before else []) + list(days)
+    opening_anchor = before[-1] if before else None
+    calendar = ([opening_anchor] if opening_anchor else []) + list(days)
     anchors = dict(zip(calendar[1:], calendar))
+    selected_days = days
+    capture_days = calendar
+    if selected_day is not None:
+        if selected_day not in calendar:
+            status = ('outside_study' if not start <= selected_day <= last else
+                      'calendar_unverified' if unknown is not None and selected_day.year >= unknown else 'not_scheduled')
+            return dict(result, status=status, finalOn=str(end), calendarUnknownYear=unknown, rows=[])
+        selected_days = (selected_day,)
+        capture_days = sorted({day for day in (selected_day, anchors.get(selected_day)) if day is not None})
     config = read(root/'config/research_observation.json')
-    entries, issues = archive_index(root, store, config, observed, days=calendar)
-    collections = {day: collection_day(day, entries, issues, observed) for day in calendar}
+    entries, issues = archive_index(root, store, config, observed, days=capture_days)
+    collections = {day: collection_day(day, entries, issues, observed) for day in capture_days}
 
     if assessment is None:
         assessment, assessment_issues = latest_evaluation(root, store, observed)
@@ -109,9 +121,9 @@ def sample_ledger(root, store, observed, *, assessment=None):
     first_fold = min(phases)
 
     rows, model_cache = [], {}
-    for day in days:
+    for day in selected_days:
         collection = collections[day]
-        if day < FIRST_DECISION:
+        if day < FIRST_DECISION or day == opening_anchor:
             rows.append(dict(day=str(day), collection=collection, phase='prelaunch'))
             continue
         decision = decision_row(root, store, day, observed, planned=True, details=True)
@@ -136,10 +148,13 @@ def sample_ledger(root, store, observed, *, assessment=None):
                          label=label, forecast=forecast, assessment=comparison))
 
     rows_by_day = {row['day']: row for row in rows}
+    study_days = set(map(str, days))
     for day, comparisons in assessments.items():
-        row = rows_by_day.get(day)
-        if row is None:
+        if day not in study_days:
             raise ValueError(f'Assessment date outside the verified study calendar: {day}')
+        if day not in rows_by_day:
+            continue
+        row = rows_by_day[day]
         for variant, item in comparisons.items():
             if item['reason'] is not None:
                 continue
@@ -153,7 +168,7 @@ def sample_ledger(root, store, observed, *, assessment=None):
                     or instant(item['forecastSealedAt']) != instant(forecast['readyAt'])):
                 raise ValueError(f'Qualified pair proof differs for {variant} on {day}')
     return dict(result, status='verified', finalOn=str(end), calendarUnknownYear=unknown,
-                openingAnchor=collections.get(before[-1]) if before else None,
+                openingAnchor=collections.get(opening_anchor),
                 phases=dict(Counter(row['phase'] for row in rows)), assessments=pairs,
                 assessmentArchive=(dict(archiveSha256=receipt['archiveSha256'], archivedAt=receipt['archiveVerifiedAt'],
                                         cutoffAt=report['asOf'], status=report['status']) if receipt else None),

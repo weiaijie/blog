@@ -398,6 +398,27 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:
                 self.log_error('Training coverage unavailable: %s',exc)
                 status,body = 503,interactive.encode({'error':'训练准入进度暂无法核验。'})
+        elif path == '/api/v1/research/observation/sample-ledger':
+            kind = 'application/json'
+            try:
+                from observation_sample_ledger import sample_ledger
+                from observation_status import parse_day, production_paths
+                from etf_research.policy_events import TZ, instant
+                params = interactive.request_params(url.query, ('day',), ('asOf',))
+                now = datetime.now(timezone.utc)
+                try:
+                    observed = instant(params['asOf']) if 'asOf' in params else now
+                    day = parse_day(params['day'])
+                    if observed > now or day > observed.astimezone(TZ).date():
+                        raise ValueError('交易日和核查时点须已到。')
+                except ValueError as exc:
+                    raise interactive.InputError(str(exc)) from exc
+                body = interactive.encode(sample_ledger(*production_paths(), observed, selected_day=day))
+            except interactive.InputError as exc:
+                status,body = 400,interactive.encode({'error':str(exc)})
+            except (OSError,ValueError,KeyError,TypeError,ArithmeticError,ImportError) as exc:
+                self.log_error('Observation sample ledger unavailable: %s',exc)
+                status,body = 503,interactive.encode({'error':'逐日样本台账暂无法核验。'})
         elif path == '/api/v1/research/observation/evaluation':
             kind = 'application/json'
             try:

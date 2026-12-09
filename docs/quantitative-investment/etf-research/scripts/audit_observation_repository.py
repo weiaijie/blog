@@ -830,6 +830,8 @@ def main():
                         help='Reconcile the calendar and boundary exclusions of registered five-session windows')
     checks.add_argument('--sample-ledger', action='store_true',
                         help='Trace study sessions from source receipt to the sealed assessment')
+    parser.add_argument('--sample-ledger-day', type=date.fromisoformat,
+                        help='Select one trading day from the sample ledger')
     checks.add_argument('--policy-input-audit', type=date.fromisoformat,
                         help='Verify a decision or preview its required policy evidence by scheduled poll')
     checks.add_argument('--fund-flow-audit', action='store_true',
@@ -850,6 +852,8 @@ def main():
     parser.add_argument('--as-of', type=instant,
                         help='Use an explicit research cutoff within the verified public evidence chain')
     args = parser.parse_args()
+    if args.sample_ledger_day is not None and not args.sample_ledger:
+        parser.error('--sample-ledger-day requires --sample-ledger')
     if args.label_journal is not None and args.label_batch is None:
         parser.error('--label-journal requires --label-batch')
     if args.preseal_expectation is not None and args.label_accounting is None:
@@ -947,7 +951,8 @@ def main():
         if args.sample_ledger:
             from observation_sample_ledger import sample_ledger
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
-            result['sampleLedger'] = sample_ledger(destination/'ledger', destination/'pack/archive', observed)
+            result['sampleLedger'] = sample_ledger(destination/'ledger', destination/'pack/archive', observed,
+                                                   selected_day=args.sample_ledger_day)
         if args.policy_input_audit is not None:
             from observation_policy_input_audit import audit_policy_input
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)

@@ -128,6 +128,14 @@ type Overview = {
 const endpoint = '/api/v1/research/observation';
 const evaluationEndpoint = endpoint+'/evaluation';
 const trainingEndpoint = endpoint+'/training-coverage';
+const sampleLedgerEndpoint = endpoint+'/sample-ledger';
+type SampleLedgerRow = {
+  day:string; phase:string; collection:{status:string;firstQualified:{archivedAt:string}|null};
+  anchorDay?:string|null; anchorQualification?:{qualifiedByReferenceTime:boolean|null};
+  inputClock?:{evidenceCutoff:string|null}; decision?:{status:string}; label?:{status:string;readyAt:string|null};
+  forecast?:{status:string}; assessment?:Record<string,{reason:string|null}>;
+};
+type SampleLedger = {schemaVersion:number; asOf:string; status:string; rows:SampleLedgerRow[]};
 type TrainingCoverage = {
   asOf:string; minimumTrainingDays:number; firstFoldStart?:string; checkedDecisionDays?:number;
   admittedBaselineDays?:number; comparisons:Record<string,{readyTrainingDays:number;remainingDays:number}>;
@@ -194,10 +202,17 @@ const publicResult = computed(() => (publicHistory.value ?? overview.value)?.pub
 const publicReportedAt = computed(() => (publicHistory.value ?? overview.value)?.reportedAt);
 const selected = ref('');
 const detail = ref<Day & {attempts:Attempt[]}>();
+const detailReportedAt = ref('');
 const loading = ref(false);
 const detailLoading = ref(false);
 const error = ref('');
 const detailError = ref('');
+const sampleLedger = ref<SampleLedger>();
+const sampleLedgerLoading = ref(false);
+const sampleLedgerError = ref('');
+const sampleLedgerRow = computed(() => sampleLedger.value?.rows.find(row => row.day === detail.value?.day));
+const sampleLedgerUrl = computed(() => detail.value && detailReportedAt.value
+  ? apiUrl(sampleLedgerEndpoint,{day:detail.value.day,asOf:detailReportedAt.value}) : '');
 const lifecycle = new AbortController();
 async function loadTrainingCoverage(event:Event) {
   if (!(event.currentTarget as HTMLDetailsElement).open || !overview.value || trainingLoading.value) return;
@@ -214,6 +229,7 @@ async function loadTrainingCoverage(event:Event) {
   }
 }
 let detailRequest:AbortController|undefined;
+let sampleLedgerRequest:AbortController|undefined;
 const evidenceNames:Record<string,string> = {
   shares:'上交所 ETF 清算份额', huatai:'510300 管理人净值', guotai:'511010 管理人净值',
   margin:'上交所两融汇总', margin_detail:'上交所两融明细',
@@ -299,6 +315,17 @@ const evaluationStates:Record<string,string> = {
   insufficient_samples:'样本不足', improved:'达到主要检验的改善标准', not_established:'尚未达到改善标准',
   uncertain:'区间无法确定', exploratory:'探索性结果',
 };
+const samplePhases:Record<string,string> = {
+  prelaunch:'正式封存开始前', initial_training:'初期训练', out_of_sample:'样本外评估阶段',
+  window_outside_fold:'持有窗口跨折', calendar_unverified:'研究日历待核验',
+};
+function sampleAssessmentLabel(reason:string|null) {
+  if (reason === null) return '已纳入配对评估';
+  if (reason === 'label_outcome_unverified') return '标签结果待核验';
+  if (reason === 'decision_unverified') return decisionStates.unverified;
+  if (reason.startsWith('label_')) return labelStates[reason.slice('label_'.length)] ?? reason;
+  return forecastStates[reason.replace(/^forecast_/,'')] ?? reason;
+}
 const metricProgress = (value:number|null, goal:number) => value===null ? '待核验' : value+' / '+goal;
 const labelGap = (code:string|{reason:string}) => {
   const key=typeof code==='string' ? code : code.reason;
@@ -416,17 +443,26 @@ async function openLabelDay(day:string) {
 
 async function openDay(day:string) {
   detailRequest?.abort();
+  sampleLedgerRequest?.abort();
+  sampleLedgerRequest = undefined;
+  sampleLedger.value = undefined;
+  sampleLedgerLoading.value = false;
+  sampleLedgerError.value = '';
   const request = new AbortController();
   detailRequest = request;
   selected.value = day;
   detail.value = undefined;
+  detailReportedAt.value = '';
   detailLoading.value = true;
   detailError.value = '';
   try {
-    const result = await getJson<{session:Day & {attempts:Attempt[]}}>(
+    const result = await getJson<{reportedAt?:string;session:Day & {attempts:Attempt[]}}>(
       apiUrl(endpoint,{day}),request.signal,
     );
-    if (detailRequest===request) detail.value = result.session;
+    if (detailRequest===request) {
+      detailReportedAt.value = result.reportedAt ?? '';
+      detail.value = result.session;
+    }
   } catch (problem) {
     if (!request.signal.aborted) detailError.value = (problem as Error).message;
   } finally {
@@ -434,8 +470,26 @@ async function openDay(day:string) {
   }
 }
 
+async function loadSampleLedger(event:Event) {
+  const url = sampleLedgerUrl.value;
+  if (!(event.currentTarget as HTMLDetailsElement).open || !url || sampleLedger.value || sampleLedgerLoading.value) return;
+  const request = new AbortController();
+  sampleLedgerRequest = request;
+  sampleLedgerLoading.value = true;
+  sampleLedgerError.value = '';
+  try {
+    const result = await getJson<SampleLedger>(url,request.signal);
+    if (result.schemaVersion !== 1 || !Array.isArray(result.rows)) throw Error('样本台账响应待核验。');
+    if (sampleLedgerRequest===request) sampleLedger.value = result;
+  } catch (problem) {
+    if (sampleLedgerRequest===request && !request.signal.aborted) sampleLedgerError.value = (problem as Error).message;
+  } finally {
+    if (sampleLedgerRequest===request) sampleLedgerLoading.value = false;
+  }
+}
+
 onMounted(()=>load());
-onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
+onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();sampleLedgerRequest?.abort();});
 </script>
 
 <template>
@@ -840,8 +894,58 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
       <div v-if="detail" class="coverage-detail" aria-live="polite">
         <div class="section-head coverage-head">
           <h3>{{detail.day}} · 决策与采集记录</h3>
-          <a :href="apiUrl(endpoint,{day:detail.day})" target="_blank" rel="noopener">Agent 当日 JSON ↗</a>
+          <a :href="apiUrl(endpoint,detailReportedAt ? {day:detail.day,asOf:detailReportedAt} : {day:detail.day})"
+            target="_blank" rel="noopener">Agent 当日 JSON ↗</a>
         </div>
+        <details v-if="sampleLedgerUrl" :key="sampleLedgerUrl" class="receipt decision-summary" @toggle="loadSampleLedger">
+          <summary>样本资格与前瞻证据</summary>
+          <p class="muted">详情核查时点
+            <time :datetime="detailReportedAt" :title="detailReportedAt">{{time(detailReportedAt)}}</time>（北京时间）
+          </p>
+          <p v-if="sampleLedgerLoading" role="status">正在核对当日样本台账…</p>
+          <p v-if="sampleLedgerError" role="alert">{{sampleLedgerError}}</p>
+          <template v-if="sampleLedgerRow">
+            <dl class="attempt-sources">
+              <div><dt>研究阶段</dt><dd>{{samplePhases[sampleLedgerRow.phase] ?? sampleLedgerRow.phase}}</dd></div>
+              <div><dt>当日采集</dt><dd>{{phases[sampleLedgerRow.collection.status] ?? sampleLedgerRow.collection.status}}
+                <small v-if="sampleLedgerRow.collection.firstQualified">
+                  首次合格归档
+                  <time :datetime="sampleLedgerRow.collection.firstQualified.archivedAt">
+                    {{time(sampleLedgerRow.collection.firstQualified.archivedAt)}}
+                  </time>
+                </small></dd></div>
+              <div v-if="sampleLedgerRow.anchorQualification"><dt>盘前来源日期</dt>
+                <dd>{{sampleLedgerRow.anchorDay ?? '日期待核验'}}
+                  <small v-if="sampleLedgerRow.anchorQualification.qualifiedByReferenceTime===true">参考时点已有合格归档</small>
+                  <small v-else-if="sampleLedgerRow.anchorQualification.qualifiedByReferenceTime===false">参考时点暂无合格归档</small>
+                  <small v-else>参考时点的归档资格待核验</small>
+                  <small v-if="sampleLedgerRow.inputClock?.evidenceCutoff">证据截止
+                    <time :datetime="sampleLedgerRow.inputClock.evidenceCutoff">{{time(sampleLedgerRow.inputClock.evidenceCutoff)}}</time>
+                  </small>
+                </dd>
+              </div>
+              <div v-if="sampleLedgerRow.decision"><dt>盘前决策</dt>
+                <dd>{{decisionStates[sampleLedgerRow.decision.status] ?? sampleLedgerRow.decision.status}}</dd></div>
+              <div v-if="sampleLedgerRow.label"><dt>五日标签</dt>
+                <dd>{{labelStates[sampleLedgerRow.label.status] ?? sampleLedgerRow.label.status}}
+                  <small v-if="sampleLedgerRow.label.readyAt">实际就绪
+                    <time :datetime="sampleLedgerRow.label.readyAt">{{time(sampleLedgerRow.label.readyAt)}}</time>
+                  </small>
+                </dd></div>
+              <div v-if="sampleLedgerRow.forecast"><dt>预测封存</dt>
+                <dd>{{forecastStates[sampleLedgerRow.forecast.status] ?? sampleLedgerRow.forecast.status}}</dd></div>
+            </dl>
+            <ul v-if="sampleLedgerRow.assessment && Object.keys(sampleLedgerRow.assessment).length" class="decision-gaps">
+              <li v-for="(assessment,variant) in sampleLedgerRow.assessment" :key="variant">
+                {{variants[variant] ?? variant}} · {{sampleAssessmentLabel(assessment.reason)}}
+              </li>
+            </ul>
+            <p v-else-if="sampleLedgerRow.phase==='out_of_sample'">此时点暂无该日已封存的配对评估。</p>
+          </template>
+          <p v-else-if="sampleLedger">{{sampleLedger.status==='observation_origin_pending'
+            ? '等待首个合格归档。' : '此时点暂无该日样本台账。'}}</p>
+          <a :href="sampleLedgerUrl" target="_blank" rel="noopener">Agent 同时点样本台账 JSON ↗</a>
+        </details>
         <p v-if="detail.missingCollectionWindow" class="muted">
           {{collectionStatus(detail)}} · 首次定时采集 {{time(detail.missingCollectionWindow.firstPollAt)}}
           <span v-if="detail.missingCollectionWindow.cutoffAt">

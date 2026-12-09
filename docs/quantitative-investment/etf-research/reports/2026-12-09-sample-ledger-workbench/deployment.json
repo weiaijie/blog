@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "deployedAt": "2026-12-09T15:13:27.357000+00:00",
+  "service": "etf-research-dashboard.service",
+  "previousPid": 2692857,
+  "currentPid": 2693246,
+  "verifiedReleaseFiles": 26,
+  "writtenFiles": 5,
+  "servedBuildFiles": 25,
+  "listenerWaitMs": 3872,
+  "recoveredInventoryEligibleFiles": 26475,
+  "liveRuntime": {
+    "scope": "live_runtime",
+    "sourceManifests": 463,
+    "sourceFiles": 7648,
+    "registeredWorkbenchFiles": 22,
+    "accountThrough": "2026-12-09",
+    "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+    "operationPhase": "success"
+  },
+  "preserved": {
+    "researchPointerSha256": {
+      "config/active_run.json": "87ed7fb6049695cef77500cbc399012799b9458360036ada0ef0e1b5f63703ea",
+      "site/operation_status.json": "e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb",
+      "reports/research-observation-publication/catalog.json": "9de06684933a3897e2e93e5b096483ac3332998e2e04b617341f1a536b97c19c"
+    },
+    "unchangedTimerCount": 14
+  },
+  "archiveInventorySha256": "8a5a7b5f63f745cbe81680ac1a7074ba8369a551ec1ccb3ffd93d96296d992f6",
+  "addedArchiveFile": "scripts/observation_sample_ledger.py",
+  "reads": {
+    "existingTarget": "/api/v1/research/observation?day=2026-12-09&asOf=2026-12-09T14%3A20%3A00.661836%2B00%3A00",
+    "existingResponseSha256": "9ecb077a5ac31677357165e50da3a1d6f6c91ca820bd0bda1916e5e04464b7ac",
+    "unchangedExistingResponse": true,
+    "sampleTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-09&asOf=2026-12-09T14%3A20%3A00.661836%2B00%3A00",
+    "sampleResponseSha256": "0ee86e9a50481f64e9c783982234954d25443b308387ed2a9bd05071ab1a60d0",
+    "exactPublicCli": true,
+    "sampleAuditScope": "selected_day",
+    "sampleDay": "2026-12-09"
+  }
+}

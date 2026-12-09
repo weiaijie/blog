@@ -1,13 +1,17 @@
 from copy import deepcopy
+from datetime import date
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 
+import observation_sample_ledger as ledger
 from observation_sample_ledger import assessment_by_day
 from observation_out_of_sample import VARIANT_NAMES
+from etf_research.policy_events import instant
 
 
 class SampleLedgerTests(unittest.TestCase):
@@ -47,3 +51,43 @@ class SampleLedgerTests(unittest.TestCase):
                 change(report['comparisons']['combined'])
                 with self.assertRaisesRegex(ValueError, reason):
                     assessment_by_day(report)
+
+    def test_single_day_reuses_the_original_row_and_only_loads_its_anchor(self):
+        anchor, first, second, day = map(date.fromisoformat, ('2026-11-27','2026-11-30','2026-12-01','2026-12-02'))
+        observed = instant('2026-12-02T22:20:00+08:00')
+        cutoff = instant('2026-12-02T08:52:00+08:00')
+        good = dict(archivedAt='2026-12-02T08:25:00+08:00')
+        collections = {session:dict(firstQualified=good) for session in (anchor, first, second, day)}
+        with patch.multiple(
+                ledger, first_archive=lambda *_:dict(date='2026-11-28'),
+                expected_days=lambda _, start, end, observed: ((anchor,), None) if end==anchor else ((first,second,day), None),
+                read=lambda _: {}, collection_day=lambda session, *_: collections[session],
+                latest_evaluation=lambda *_: (None,dict(unverified=0,pending=0)),
+                calendar_plan=lambda *_: {date(2027,2,28):dict(calendar=[],windows=[])},
+                decision_row=lambda *args, **kwargs: dict(status='eligible_inputs'),
+                decision_inputs=lambda _, session, decision, now: (
+                    dict(anchorDay=str({first:anchor,second:first,day:second}[session]), evidenceCutoff=cutoff.isoformat()), cutoff),
+                label_row=lambda *_: dict(status='holding_period_incomplete'),
+                forecast_row=lambda *args, **kwargs: dict(status='training_accumulation')):
+            with patch.object(ledger, 'archive_index', return_value=({},{})) as archive_index:
+                full = ledger.sample_ledger(ROOT, ROOT, observed)
+                selected = ledger.sample_ledger(ROOT, ROOT, observed, selected_day=day)
+                self.assertEqual(selected['rows'], [full['rows'][-1]])
+                self.assertTrue(selected['rows'][0]['anchorQualification']['qualifiedByReferenceTime'])
+                self.assertEqual(archive_index.call_args.kwargs['days'], [second,day])
+                prelaunch = ledger.sample_ledger(ROOT, ROOT, observed, selected_day=anchor)
+                self.assertEqual(prelaunch['rows'][0]['phase'], 'prelaunch')
+                self.assertEqual(archive_index.call_args.kwargs['days'], [anchor])
+
+    def test_single_day_distinguishes_calendar_gaps_weekends_and_outside_study(self):
+        anchor = date(2026,11,27)
+        observed = instant('2027-01-04T22:20:00+08:00')
+        with patch.multiple(ledger, first_archive=lambda *_:dict(date='2026-11-28'),
+                            expected_days=lambda _, start, end, observed: (
+                                ((anchor,), None) if end==anchor else ((date(2026,11,30),), 2027))):
+            for day, wanted in ((date(2026,11,26),'outside_study'),
+                                (date(2026,12,5),'not_scheduled'),(date(2027,1,4),'calendar_unverified')):
+                with self.subTest(day=day):
+                    result = ledger.sample_ledger(ROOT,ROOT,observed,selected_day=day)
+                    self.assertEqual(result['status'],wanted)
+                    self.assertEqual(result['rows'],[])
