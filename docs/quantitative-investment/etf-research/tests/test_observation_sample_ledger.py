@@ -9,8 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 
 import observation_sample_ledger as ledger
-from observation_sample_ledger import assessment_by_day
+import observation_out_of_sample as evaluation
+from observation_sample_ledger import assessment_by_day, audit_assessment_gates
 from observation_out_of_sample import VARIANT_NAMES
+from test_observation_out_of_sample import FINAL, ORIGIN, observations
 from etf_research.policy_events import instant
 
 
@@ -51,6 +53,57 @@ class SampleLedgerTests(unittest.TestCase):
                 change(report['comparisons']['combined'])
                 with self.assertRaisesRegex(ValueError, reason):
                     assessment_by_day(report)
+
+    def test_assessment_gates_withhold_outcomes_until_the_clock_and_evidence_allow_them(self):
+        schedule = evaluation.calendar_plan(ROOT, date.fromisoformat(ORIGIN['date']), FINAL)
+        cases = (
+            (instant('2026-04-09T20:45:00+08:00'), 'observation_in_progress', None, 'observation_in_progress'),
+            (FINAL, 'calendar_unverified', None, 'calendar_unverified'),
+            (FINAL, 'final_evidence_unverified', 'unverified', 'final_evidence_unverified'),
+            (FINAL, 'final_labels_pending', 'mature_unsealed', 'final_labels_pending'),
+            (FINAL, 'evaluation_available', None, 'insufficient_samples'),
+        )
+        for cutoff, status, label_status, score_status in cases:
+            with self.subTest(status=status):
+                calendar = deepcopy(schedule)
+                if status == 'calendar_unverified':
+                    next(iter(calendar.values()))['unknownYear'] = 2026
+                rows = dict(list(observations(cutoff).items())[:2])
+                if label_status:
+                    next(iter(rows.values()))['label']['status'] = label_status
+                with (patch.object(evaluation, 'first_archive', return_value=ORIGIN),
+                      patch.object(evaluation, 'calendar_plan', return_value=calendar),
+                      patch.object(evaluation, 'observed_days', return_value=rows)):
+                    report = evaluation.evaluate(ROOT, ROOT, cutoff)
+                proof = audit_assessment_gates(report, calendar)
+                self.assertEqual(proof['status'], status)
+                self.assertEqual(proof['comparisons']['combined']['status'], score_status)
+                self.assertFalse(proof['comparisons']['combined']['publishesMetrics'])
+                score = report['comparisons']['combined']['score']
+                score['pairedImprovementInterval'] = None
+                with self.assertRaisesRegex(ValueError, 'metric presence'):
+                    audit_assessment_gates(report, calendar)
+                score.pop('pairedImprovementInterval')
+                score['status'] = 'improved'
+                with self.assertRaisesRegex(ValueError, 'outcome'):
+                    audit_assessment_gates(report, calendar)
+
+    def test_assessment_gates_require_scoring_fields_when_counts_pass(self):
+        calendar = evaluation.calendar_plan(ROOT, date.fromisoformat(ORIGIN['date']), FINAL)
+        rows = observations(FINAL)
+        for index, (day, state) in enumerate(rows.items()):
+            state['forecast']['latest']['comparisons']['policy']['eventIds'] = [str(day)] if index < 19 else []
+        with (patch.object(evaluation, 'first_archive', return_value=ORIGIN),
+              patch.object(evaluation, 'observed_days', return_value=rows)):
+            report = evaluation.evaluate(ROOT, ROOT, FINAL)
+        proof = audit_assessment_gates(report, calendar)['comparisons']
+        self.assertTrue(proof['combined']['publishesMetrics'])
+        self.assertEqual(proof['etf']['status'], 'exploratory')
+        self.assertEqual(proof['policy']['status'], 'insufficient_samples')
+        self.assertEqual(proof['policy']['shortfall'], dict(pairs=0, folds=0, policyEvents=1))
+        del report['comparisons']['combined']['score']['baselineMae']
+        with self.assertRaisesRegex(ValueError, 'metric presence'):
+            audit_assessment_gates(report, calendar)
 
     def test_sources_use_sealed_archive_refs_and_keep_retry_distinct(self):
         day = '2026-11-27'

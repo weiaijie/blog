@@ -6,13 +6,15 @@ from observation_decision_status import FIRST_DECISION, SEALED_INPUT, decision_r
 from observation_evaluation_status import latest_evaluation
 from observation_forecast_status import forecast_row
 from observation_label_status import label_row
-from observation_out_of_sample import VARIANT_NAMES, calendar_plan
+from observation_out_of_sample import UNVERIFIED_EVIDENCE, VARIANT_NAMES, WAITING_LABELS, calendar_plan
 from observation_status import archive_index, day_row, expected_days, view_attempt
 from seal_observation_decision import first_archive
 from etf_research.admission import completed_date
 from etf_research.evidence_archive import safe_path
 from etf_research.observation_decision_receipt import DECISIONS, deadline
-from etf_research.observation_experiment import GROUPS, MIN_EVENTS, MIN_QUARTERS, MIN_TEST, VARIANTS, shifted_month
+from etf_research.observation_experiment import (
+    GROUPS, MIN_EVENTS, MIN_QUARTERS, MIN_TEST, PRIMARY, VARIANTS, label_floor, shifted_month,
+)
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
 
@@ -59,6 +61,63 @@ def assessment_by_day(report):
             raise ValueError(f'Daily assessment rows do not reconcile with the {variant} shortfall')
         counts[variant] = actual
     return indexed, counts
+
+
+def audit_assessment_gates(report, schedule):
+    """Reconcile publishable outcomes with the calendar and unique paired evidence."""
+    if report['thresholds'] != dict(pairs=MIN_TEST, folds=MIN_QUARTERS, policyEvents=MIN_EVENTS):
+        raise ValueError('Assessment thresholds differ from the registered experiment')
+    origin = report['studyOrigin']
+    if origin is None:
+        if report['status'] != 'observation_origin_pending' or report['comparisons']:
+            raise ValueError('Assessment published results without a study origin')
+        return dict(status='observation_origin_pending', comparisons={})
+
+    _, counts = assessment_by_day(report)
+    observed = instant(report['asOf'])
+    final_day = shifted_month(date.fromisoformat(origin['date']), 12)
+    last_label = max((label_floor(window) for fold in schedule.values() for window in fold['windows']),
+                     default=observed)
+    if observed.astimezone(TZ).date() < final_day or observed < last_label:
+        phase = 'observation_in_progress'
+    elif any(fold['unknownYear'] is not None for fold in schedule.values()):
+        phase = 'calendar_unverified'
+    else:
+        phase = 'evaluation_available'
+
+    metrics = {'baselineMae', 'expandedMae', 'pairedImprovementInterval'}
+    groups = {}
+    for variant, group in report['comparisons'].items():
+        score = group['score']
+        reasons = {row['reason'] for row in group['coverage']}
+        shortfall = group['shortfall']
+        wanted = {phase}
+        if phase == 'evaluation_available':
+            if reasons & UNVERIFIED_EVIDENCE:
+                wanted = {'final_evidence_unverified'}
+            elif reasons & WAITING_LABELS:
+                wanted = {'final_labels_pending'}
+            elif any(shortfall.values()):
+                wanted = {'insufficient_samples'}
+            elif variant == PRIMARY:
+                wanted = {'uncertain', 'improved', 'not_established'}
+            else:
+                wanted = {'exploratory'}
+        status = score['status']
+        if status not in wanted:
+            raise ValueError(f'Assessment outcome does not follow the verified gates for {variant}')
+        publishes_metrics = status in {'uncertain', 'improved', 'not_established', 'exploratory'}
+        if metrics.intersection(score) != (metrics if publishes_metrics else set()):
+            raise ValueError(f'Assessment metric presence does not follow the verified gates for {variant}')
+        groups[variant] = dict(counts[variant], status=status, shortfall=shortfall,
+                               publishesMetrics=publishes_metrics)
+
+    states = {group['status'] for group in groups.values()}
+    status = next((blocker for blocker in ('final_evidence_unverified', 'final_labels_pending')
+                   if blocker in states), phase)
+    if status != report['status']:
+        raise ValueError('Assessment status does not reconcile with its comparison gates')
+    return dict(status=status, comparisons=groups)
 
 
 def collection_day(day, entries, issues, observed):

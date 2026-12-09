@@ -694,7 +694,8 @@ def reproduce_policy_exclusions(project, root, store, report, *, training_labels
 
 def reproduce_evaluation(project, root, store, receipt, report):
     """Check the registered protocol and rebuild the sealed report at its original cutoff."""
-    from observation_out_of_sample import evaluate, midterm_review
+    from observation_out_of_sample import calendar_plan, evaluate, midterm_review
+    from observation_sample_ledger import audit_assessment_gates
 
     folder = safe_path(root, receipt['path'])
     binding = read(safe_path(folder, 'records/evaluation.json'))
@@ -715,7 +716,10 @@ def reproduce_evaluation(project, root, store, receipt, report):
         replay['midtermReview'] = midterm_review(root, store, replay)
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
-    include_errors = any('baselineMae' in group['score'] for group in report['comparisons'].values())
+    origin = report['studyOrigin']
+    schedule = calendar_plan(root, date.fromisoformat(origin['date']), instant(report['asOf'])) if origin else {}
+    gates = audit_assessment_gates(report, schedule)
+    include_errors = any(group['publishesMetrics'] for group in gates['comparisons'].values())
     include_economics = any('averages' in group['economics'] for group in report['comparisons'].values())
     labels = reproduce_evaluation_labels(project, root, store, report, include_outcomes=include_errors)
     training_labels, decision_features = {}, {}
@@ -728,16 +732,12 @@ def reproduce_evaluation(project, root, store, receipt, report):
     result = dict(protocolSha256=source_hashes[PROTOCOL],
                   evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
                                              changedOrMissingFiles=len(sources)-len(matching)),
-                  labelAudit=labels, forecastAudit=forecasts,
+                  assessmentGateAudit=gates, labelAudit=labels, forecastAudit=forecasts,
                   trainingLabelAudit=dict(verified=len(training_labels)),
                   decisionFeatureAudit=dict(verified=len(decision_features), decisions=[
                       {key: value for key, value in proof.items() if key != 'cells'}
                       for proof in sorted(decision_features.values(), key=lambda item: (item['entryDay'],item['sealedAt']))
                   ]), policyExclusionAudit=exclusions, trainingCohortAudit=cohorts)
-    if include_errors or include_economics:
-        from observation_out_of_sample import calendar_plan
-
-        schedule = calendar_plan(root, date.fromisoformat(report['studyOrigin']['date']), instant(report['asOf']))
     if include_errors:
         from observation_fold_errors import audit_block_intervals, audit_fold_errors
 

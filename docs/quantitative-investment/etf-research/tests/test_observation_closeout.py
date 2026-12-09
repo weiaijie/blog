@@ -160,6 +160,10 @@ class StudyCloseoutTests(unittest.TestCase):
 
     def test_cutoff_replay_and_protocol_pin_are_required_before_reporting_sample_shortfall(self):
         sample=self.sample()
+        sample['thresholds'] = dict(pairs=120,folds=2,policyEvents=20)
+        for variant, group in sample['comparisons'].items():
+            group['score'].update(completedPairs=0,quarters=0)
+            group['shortfall'].update(pairs=120,folds=2,policyEvents=20 if variant in ('policy','combined') else 0)
         with TemporaryDirectory() as directory:
             root=Path(directory)
             packet=root/RECEIPT['path']/'records/evaluation.json'
@@ -168,13 +172,17 @@ class StudyCloseoutTests(unittest.TestCase):
                 patch.object(closeout,'first_archive',return_value=ORIGIN),
                 patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))) as locate,
                 patch('observation_out_of_sample.evaluate',return_value=sample) as replay,
+                patch('observation_out_of_sample.calendar_plan',return_value={}),
                 patch.object(closeout,'publication_report',return_value=None),
             ):
                 result=closeout.from_evidence(ROOT,root,root,PUBLIC,archive=RECEIPT['archiveSha256'])
                 report=closeout.render(result)
                 self.assertIn('样本不足',report)
-                self.assertIn('| 量价＋全部 | 24 | 96 | 1 | 1 | 0 | 20 | 样本不足 |',report)
-                self.assertIn('| 量价＋两融 | 24 | 96 | 1 | 1 | — | — | 样本不足 |',report)
+                self.assertIn('| 量价＋全部 | 0 | 120 | 0 | 2 | 0 | 20 | 样本不足 |',report)
+                self.assertIn('| 量价＋两融 | 0 | 120 | 0 | 2 | — | — | 样本不足 |',report)
+                gate = result['assessmentGateAudit']['comparisons']['combined']
+                self.assertEqual(gate['status'],'insufficient_samples')
+                self.assertFalse(gate['publishesMetrics'])
                 self.assertIn('账户发布证据待核验',report)
                 self.assertEqual(locate.call_args.kwargs['archive'],RECEIPT['archiveSha256'])
                 self.assertEqual(replay.call_args.args[2].isoformat(),STAMP)
@@ -182,6 +190,10 @@ class StudyCloseoutTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'does not reproduce'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
                 replay.return_value=sample
+                sample['comparisons']['combined']['score']['status'] = 'improved'
+                with self.assertRaisesRegex(ValueError,'outcome does not follow'):
+                    closeout.from_evidence(ROOT,root,root,PUBLIC)
+                sample['comparisons']['combined']['score']['status'] = 'insufficient_samples'
                 packet.write_bytes(encoded(dict(codeSha256={PROTOCOL:sha(ROOT/PROTOCOL),EXPERIMENT:'0'*64})))
                 with self.assertRaisesRegex(ValueError,'Frozen experiment implementation differs'):
                     closeout.from_evidence(ROOT,root,root,PUBLIC)
@@ -326,6 +338,8 @@ class StudyCloseoutTests(unittest.TestCase):
                 patch.object(closeout,'first_archive',return_value=ORIGIN),
                 patch.object(closeout,'latest_evaluation',return_value=((RECEIPT,sample),dict(unverified=0,pending=0))),
                 patch('observation_out_of_sample.evaluate',return_value=sample),
+                patch('observation_out_of_sample.calendar_plan',return_value={}),
+                patch('observation_sample_ledger.audit_assessment_gates',return_value=dict(comparisons={})),
                 patch('observation_decision_status.decision_row'),
                 patch('audit_observation_repository.verify_session_label',side_effect=replay_label) as verify,
                 patch.object(closeout,'publication_report',return_value=None),
@@ -453,6 +467,8 @@ class StudyCloseoutTests(unittest.TestCase):
                   patch('audit_observation_repository.reproduce_evaluation_forecasts',
                         return_value=forecasts) as forecast_replay,
                   patch('observation_out_of_sample.calendar_plan', return_value={}),
+                  patch('observation_sample_ledger.audit_assessment_gates',
+                        return_value=dict(comparisons={'combined':dict(publishesMetrics=True)})),
                   patch('observation_fold_errors.audit_block_intervals', return_value={'mocked':True}) as intervals):
                 checked = reproduce_evaluation(ROOT,root,root,RECEIPT,report)
             self.assertEqual(checked['foldErrorAudit'],audit)
