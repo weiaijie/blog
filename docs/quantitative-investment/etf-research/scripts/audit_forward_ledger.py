@@ -19,6 +19,7 @@ from etf_research.publication import inside, read, sha
 
 BENEFITS = ('carryPriceCny', 'tradePriceCny', 'dividendIncomeCny')
 COSTS = ('commissionCny', 'sellTaxCny', 'slippageCny')
+COST_METRICS = ('commissionsCny', 'taxCny', 'slippageCny')
 FIELDS = (*BENEFITS, *COSTS, 'dividendPaidCny')
 OPENING_CHECKPOINTS = (
     ('2026-11-05','reports/2026-11-05-long-history/forward_checkpoint.json'),
@@ -156,7 +157,7 @@ def reconcile_account(data, days, portfolio, metrics):
         combined.update(item)
     if (net(combined) != D(metrics['netPnlCny']) or sum(row['trades'] for row in rows) != metrics['trades']
             or any(combined[key] != D(metrics[expected_key]) for key, expected_key in
-                   zip(COSTS, ('commissionsCny','taxCny','slippageCny'), strict=True))):
+                   zip(COSTS, COST_METRICS, strict=True))):
         raise ValueError('Forward P/L or fees do not reconcile with the published account totals')
     return dict(totals=wire(combined), symbols={s:wire(totals[s]) for s in SYMBOLS}, days=rows,
                 fillsOutsideDailyRange=outside_range)
@@ -207,10 +208,7 @@ def audit_anniversaries(accounts, milestones):
             nav = [D(row['endingEquityCny']) for row in rows]
             duration = (date.fromisoformat(through)-date.fromisoformat(rows[0]['day'])).days
             gain = float((nav[-1]-nav[0])/nav[0])
-            peak, drawdown = nav[0], D(0)
-            for equity in nav:
-                peak = max(peak,equity)
-                drawdown = max(drawdown,(peak-equity)/peak)
+            drawdown, recovery = anniversary_drawdown(rows,nav)
             annualized = at_least4 = at_least5 = None
             if months>=12:
                 with localcontext() as context:
@@ -227,7 +225,16 @@ def audit_anniversaries(accounts, milestones):
                     or any(not same_rate(found[key],value) for key,value in expected.items())
                     or found['atLeast4Pct'] is not at_least4 or found['atLeast5Pct'] is not at_least5):
                 raise ValueError(f'Anniversary return, drawdown or threshold differs for {name} at {months} months')
-            checked[name] = dict(**expected,calendarDays=duration,atLeast4Pct=at_least4,atLeast5Pct=at_least5)
+            if found['recovery'] != recovery:
+                raise ValueError(f'Anniversary drawdown recovery differs for {name} at {months} months')
+            trades = sum(row['trades'] for row in rows)
+            fees = {metric:sum((D(symbol[field]) for row in rows for symbol in row['symbols'].values()),D(0))
+                    for field,metric in zip(COSTS,COST_METRICS,strict=True)}
+            fees['totalCostCny'] = sum(fees.values())
+            if trades != found['trades'] or any(value!=D(found[key]) for key,value in fees.items()):
+                raise ValueError(f'Anniversary trades or costs differ for {name} at {months} months')
+            checked[name] = dict(**expected,calendarDays=duration,atLeast4Pct=at_least4,atLeast5Pct=at_least5,
+                                 recovery=recovery,trades=trades,**{key:str(value) for key,value in fees.items()})
         for name, row in checked.items():
             found = metrics[name]
             scenario = found['scenario']
@@ -238,6 +245,31 @@ def audit_anniversaries(accounts, milestones):
         review.update(endSession=through,publication=milestone['publication'],
                       checkedAccounts=len(checked),accounts=checked)
     return checks
+
+
+def anniversary_drawdown(rows, nav):
+    peak = 0
+    worst = D(0)
+    worst_peak = trough = None
+    for index,equity in enumerate(nav):
+        if equity >= nav[peak]:
+            peak = index
+            continue
+        depth = 1-equity/nav[peak]
+        if depth > worst:
+            worst = depth
+            worst_peak, trough = peak,index
+    if trough is None:
+        return worst,None
+
+    recovery = next((index for index in range(trough+1,len(nav)) if nav[index]>=nav[worst_peak]),None)
+    elapsed = len(nav)-1 if recovery is None else recovery
+    return worst,dict(peakOn=rows[worst_peak]['day'],troughOn=rows[trough]['day'],
+                      recoveredOn=rows[recovery]['day'] if recovery is not None else None,
+                      peakToTroughSessions=trough-worst_peak,
+                      peakToRecoverySessions=recovery-worst_peak if recovery is not None else None,
+                      troughToRecoverySessions=recovery-trough if recovery is not None else None,
+                      underwaterCloses=elapsed-worst_peak-int(recovery is not None))
 
 
 def same_rate(actual, expected):

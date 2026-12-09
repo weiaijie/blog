@@ -63,6 +63,7 @@ VERSIONED_RELEASE_FILES = {
     'site/workbench/index.html',
     'src/etf_research/evidence_archive.py',
     'src/etf_research/observation_decision_receipt.py',
+    'tests/test_audit_forward_ledger.py',
     'tests/test_forward_milestones.py',
     'tests/test_observation_baseline_audit.py',
     'tests/test_observation_closeout.py',

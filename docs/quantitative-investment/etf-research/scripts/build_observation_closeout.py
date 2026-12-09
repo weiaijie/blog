@@ -305,7 +305,8 @@ def render(result):
         completed = [str(review['months']) for review in accounting.get('anniversaryEvidence', ())
                      if review['checkedAccounts']]
         if completed:
-            lines.append(f"从已核对的权益独立复算了 {'、'.join(completed)} 个月的周年指标及门槛。")
+            lines.append(f"已从逐日账本独立复算 {'、'.join(completed)} 个月的周年收益、门槛、"
+                         "最大回撤的恢复日期、成交笔数及分项费用。")
         if accounting['fillsOutsideDailyRange']:
             lines.append(f"有 {accounting['fillsOutsideDailyRange']} 笔场景成交价超出对应 ETF 当日价格范围。"
                          "逐笔价格及超出金额见账本复算明细。")

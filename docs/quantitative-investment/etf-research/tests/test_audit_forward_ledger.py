@@ -37,17 +37,26 @@ class ForwardLedgerAuditTests(unittest.TestCase):
         days = tuple(map(date.fromisoformat, ('2026-11-05','2027-05-04','2027-05-05','2027-11-04',
                                              '2027-11-05','2027-11-08','2028-11-03','2028-11-06','2028-11-07')))
         balances = {
-            'monthly_50_50': ('100000','98000','101000','88000','104000','92000','106900','107000','119000'),
+            'monthly_50_50': ('100000','98000','101000','88000','104000','92000','106900','87000','119000'),
             'bond_hold': ('100000','100300','101400','103900','105000','106000','110550','110600','111000'),
             'cash': ('100000',)*len(days),
         }
         accounts, portfolios = {}, {}
         for strategy, equities in balances.items():
             name = strategy+'_base'
-            accounts[name] = dict(days=[dict(day=str(day),endingEquityCny=equity)
-                                        for day,equity in zip(days,equities,strict=True)])
+            journal = []
+            rows = []
+            for index,(day,equity) in enumerate(zip(days,equities,strict=True)):
+                traded = strategy=='monthly_50_50' and index in (1,5)
+                commission, tax, slippage = ('5','1','0.5') if traded else ('0','0','0')
+                rows.append(dict(day=str(day),endingEquityCny=equity,trades=int(traded),
+                                 symbols={'510300':dict(commissionCny=commission,sellTaxCny=tax,slippageCny=slippage)}))
+                if traded:
+                    journal.append(dict(day=str(day),kind='trade',commission=commission,tax=tax,
+                                        fill_price='4.005', raw_price='4.000', units=100))
+            accounts[name] = dict(days=rows)
             portfolios[name] = dict(summary=dict(initial_cash='100000',strategy=strategy,scenario='base'),
-                                    daily=[dict(equity=equity) for equity in equities],journal=[])
+                                    daily=[dict(equity=equity) for equity in equities],journal=journal)
         publication = dict(checkpointSha256='a'*64)
         windows = [
             dict(months=6,anniversary=str(days[2]),state='complete',endSession=str(days[2]),valuationSessions=3,
@@ -63,6 +72,10 @@ class ForwardLedgerAuditTests(unittest.TestCase):
         self.assertTrue(year['accounts']['monthly_50_50_base']['atLeast4Pct'])
         self.assertFalse(year['accounts']['monthly_50_50_base']['atLeast5Pct'])
         self.assertTrue(year['accounts']['bond_hold_base']['atLeast5Pct'])
+        annual = year['accounts']['monthly_50_50_base']
+        self.assertEqual((annual['trades'],D(annual['totalCostCny'])),(1,D('6.5')))
+        self.assertEqual(annual['recovery']['recoveredOn'],str(days[4]))
+        self.assertEqual(annual['recovery']['troughToRecoverySessions'],1)
         self.assertEqual(two['checkedAccounts'],0)
         windows[2].update(state='complete',endSession=str(days[7]),valuationSessions=8,
                           accounts=screen(portfolios,days[:8],annualized=True),publication=publication)
@@ -70,6 +83,22 @@ class ForwardLedgerAuditTests(unittest.TestCase):
         self.assertEqual(two['endSession'],'2028-11-06')
         self.assertFalse(two['accounts']['monthly_50_50_base']['atLeast4Pct'])
         self.assertTrue(two['accounts']['bond_hold_base']['atLeast5Pct'])
+        two_year = two['accounts']['monthly_50_50_base']
+        self.assertEqual((two_year['trades'],D(two_year['totalCostCny'])),(2,D('13.0')))
+        self.assertIsNone(two_year['recovery']['recoveredOn'])
+        self.assertEqual(two_year['recovery']['troughOn'],str(days[7]))
+        row = windows[1]['accounts']['monthly_50_50_base']
+        for field in ('commissionsCny','taxCny','slippageCny','totalCostCny','trades'):
+            with self.subTest(field=field):
+                before = row[field]
+                row[field] = 2 if field=='trades' else str(D(before)+D('.01'))
+                with self.assertRaisesRegex(ValueError,'trades or costs differ'):
+                    audit_anniversaries(accounts,windows)
+                row[field] = before
+        windows[2]['accounts']['monthly_50_50_base']['recovery']['recoveredOn'] = str(days[8])
+        with self.assertRaisesRegex(ValueError,'drawdown recovery differs'):
+            audit_anniversaries(accounts,windows)
+        windows[2]['accounts']['monthly_50_50_base']['recovery']['recoveredOn'] = None
         windows[1]['accounts']['monthly_50_50_base']['atLeast4Pct'] = False
         with self.assertRaisesRegex(ValueError,'threshold differs'):
             audit_anniversaries(accounts,windows)

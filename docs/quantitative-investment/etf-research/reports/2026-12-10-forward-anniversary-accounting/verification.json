@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "evaluationAsOf": "2026-12-09T20:45:00.879497+08:00",
+  "readbackAsOf": "2026-12-10T02:20:00+08:00",
+  "actualAccountReadback": {
+    "valuationThrough": "2026-12-09",
+    "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe",
+    "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+    "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+    "receipt": "reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+  },
+  "actualMilestones": [
+    {
+      "months": 6,
+      "anniversary": "2027-05-05",
+      "state": "accumulating"
+    },
+    {
+      "months": 12,
+      "anniversary": "2027-11-05",
+      "state": "accumulating"
+    },
+    {
+      "months": 24,
+      "anniversary": "2028-11-05",
+      "state": "accumulating"
+    }
+  ],
+  "simulatedDueOn": "2026-12-03",
+  "verifiedValuations": 450,
+  "simulatedAnniversaryReadback": "reports/forward-account-publication/readbacks/c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50-76e2bce7f62f61f726196aa508958573d586f3f2bcf0130e9b7776179ed71819.json",
+  "isolatedPrefixAudit": {
+    "months": 6,
+    "anniversary": "2026-12-03",
+    "state": "complete",
+    "checkedAccounts": 18,
+    "endSession": "2026-12-03",
+    "publication": {
+      "availableAt": "2026-12-03T17:10:13.540973+08:00",
+      "checkpointAsOf": "2026-12-03",
+      "checkpointSha256": "c20ea2ea0650452d4ba99569cd4b677d41cf6252d329d01c5aff8ad41ad01e50",
+      "operation": "reports/operations/20261203T091000Z-241c4049",
+      "operationManifestSha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc",
+      "bundleManifestSha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915",
+      "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6"
+    },
+    "accounts": {
+      "cash_low": {
+        "netReturn": 0.0,
+        "maxCloseDrawdown": 0.0,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": null,
+        "trades": 0,
+        "commissionsCny": "0",
+        "taxCny": "0",
+        "slippageCny": "0",
+        "totalCostCny": "0"
+      },
+      "cash_base": {
+        "netReturn": 0.0,
+        "maxCloseDrawdown": 0.0,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": null,
+        "trades": 0,
+        "commissionsCny": "0",
+        "taxCny": "0",
+        "slippageCny": "0",
+        "totalCostCny": "0"
+      },
+      "cash_high": {
+        "netReturn": 0.0,
+        "maxCloseDrawdown": 0.0,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": null,
+        "trades": 0,
+        "commissionsCny": "0",
+        "taxCny": "0",
+        "slippageCny": "0",
+        "totalCostCny": "0"
+      },
+      "equity_hold_low": {
+        "netReturn": 0.0034721,
+        "maxCloseDrawdown": 0.04507620007772169,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 1,
+        "commissionsCny": "9.79",
+        "taxCny": "0",
+        "slippageCny": "23.800",
+        "totalCostCny": "33.590"
+      },
+      "equity_hold_base": {
+        "netReturn": 0.0028001,
+        "maxCloseDrawdown": 0.04510625689808306,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 1,
+        "commissionsCny": "29.39",
+        "taxCny": "0",
+        "slippageCny": "71.400",
+        "totalCostCny": "100.790"
+      },
+      "equity_hold_high": {
+        "netReturn": 0.0016379,
+        "maxCloseDrawdown": 0.04515833381265262,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 1,
+        "commissionsCny": "98.01",
+        "taxCny": "0",
+        "slippageCny": "119.000",
+        "totalCostCny": "217.010"
+      },
+      "bond_hold_low": {
+        "netReturn": 0.001469,
+        "maxCloseDrawdown": 0.0018053699258958624,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-09",
+          "troughOn": "2026-11-16",
+          "recoveredOn": "2026-11-30",
+          "peakToTroughSessions": 5,
+          "peakToRecoverySessions": 15,
+          "troughToRecoverySessions": 10,
+          "underwaterCloses": 14
+        },
+        "trades": 1,
+        "commissionsCny": "9.90",
+        "taxCny": "0",
+        "slippageCny": "10.500",
+        "totalCostCny": "20.400"
+      },
+      "bond_hold_base": {
+        "netReturn": 0.000879,
+        "maxCloseDrawdown": 0.002047,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-05",
+          "troughOn": "2026-11-16",
+          "recoveredOn": "2026-12-01",
+          "peakToTroughSessions": 7,
+          "peakToRecoverySessions": 18,
+          "troughToRecoverySessions": 11,
+          "underwaterCloses": 17
+        },
+        "trades": 1,
+        "commissionsCny": "29.70",
+        "taxCny": "0",
+        "slippageCny": "49.700",
+        "totalCostCny": "79.400"
+      },
+      "bond_hold_high": {
+        "netReturn": -0.0003116,
+        "maxCloseDrawdown": 0.0032376,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-05",
+          "troughOn": "2026-11-16",
+          "recoveredOn": null,
+          "peakToTroughSessions": 7,
+          "peakToRecoverySessions": null,
+          "troughToRecoverySessions": null,
+          "underwaterCloses": 20
+        },
+        "trades": 1,
+        "commissionsCny": "99.06",
+        "taxCny": "0",
+        "slippageCny": "99.400",
+        "totalCostCny": "198.460"
+      },
+      "monthly_20_80_low": {
+        "netReturn": 0.0017043,
+        "maxCloseDrawdown": 0.008735632321659824,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 2,
+        "commissionsCny": "12.07",
+        "taxCny": "0",
+        "slippageCny": "12.200",
+        "totalCostCny": "24.270"
+      },
+      "monthly_20_80_base": {
+        "netReturn": 0.0011808,
+        "maxCloseDrawdown": 0.008740201870984747,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 2,
+        "commissionsCny": "27.02",
+        "taxCny": "0",
+        "slippageCny": "49.600",
+        "totalCostCny": "76.620"
+      },
+      "monthly_20_80_high": {
+        "netReturn": 0.0001009,
+        "maxCloseDrawdown": 0.0090491,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-05",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 15,
+          "peakToRecoverySessions": 16,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 15
+        },
+        "trades": 2,
+        "commissionsCny": "90.11",
+        "taxCny": "0",
+        "slippageCny": "94.500",
+        "totalCostCny": "184.610"
+      },
+      "monthly_50_50_low": {
+        "netReturn": 0.002281,
+        "maxCloseDrawdown": 0.0225005029770264,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 3,
+        "commissionsCny": "15.00",
+        "taxCny": "0",
+        "slippageCny": "16.500",
+        "totalCostCny": "31.500"
+      },
+      "monthly_50_50_base": {
+        "netReturn": 0.0016988,
+        "maxCloseDrawdown": 0.022513512990987618,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 3,
+        "commissionsCny": "32.42",
+        "taxCny": "0",
+        "slippageCny": "57.300",
+        "totalCostCny": "89.720"
+      },
+      "monthly_50_50_high": {
+        "netReturn": 0.0006054,
+        "maxCloseDrawdown": 0.022538026622227116,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-11",
+          "troughOn": "2026-11-26",
+          "recoveredOn": "2026-11-27",
+          "peakToTroughSessions": 11,
+          "peakToRecoverySessions": 12,
+          "troughToRecoverySessions": 1,
+          "underwaterCloses": 11
+        },
+        "trades": 3,
+        "commissionsCny": "96.46",
+        "taxCny": "0",
+        "slippageCny": "102.600",
+        "totalCostCny": "199.060"
+      },
+      "trend_120_low": {
+        "netReturn": 0.001469,
+        "maxCloseDrawdown": 0.0018053699258958624,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-09",
+          "troughOn": "2026-11-16",
+          "recoveredOn": "2026-11-30",
+          "peakToTroughSessions": 5,
+          "peakToRecoverySessions": 15,
+          "troughToRecoverySessions": 10,
+          "underwaterCloses": 14
+        },
+        "trades": 1,
+        "commissionsCny": "9.90",
+        "taxCny": "0",
+        "slippageCny": "10.500",
+        "totalCostCny": "20.400"
+      },
+      "trend_120_base": {
+        "netReturn": 0.000879,
+        "maxCloseDrawdown": 0.002047,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-05",
+          "troughOn": "2026-11-16",
+          "recoveredOn": "2026-12-01",
+          "peakToTroughSessions": 7,
+          "peakToRecoverySessions": 18,
+          "troughToRecoverySessions": 11,
+          "underwaterCloses": 17
+        },
+        "trades": 1,
+        "commissionsCny": "29.70",
+        "taxCny": "0",
+        "slippageCny": "49.700",
+        "totalCostCny": "79.400"
+      },
+      "trend_120_high": {
+        "netReturn": -0.0003116,
+        "maxCloseDrawdown": 0.0032376,
+        "netAnnualized": null,
+        "calendarDays": 28,
+        "atLeast4Pct": null,
+        "atLeast5Pct": null,
+        "recovery": {
+          "peakOn": "2026-11-05",
+          "troughOn": "2026-11-16",
+          "recoveredOn": null,
+          "peakToTroughSessions": 7,
+          "peakToRecoverySessions": null,
+          "troughToRecoverySessions": null,
+          "underwaterCloses": 20
+        },
+        "trades": 1,
+        "commissionsCny": "99.06",
+        "taxCny": "0",
+        "slippageCny": "99.400",
+        "totalCostCny": "198.460"
+      }
+    }
+  }
+}
