@@ -107,7 +107,8 @@ type QualifiedEvidence = {
   }|null;
 };
 type PublicEvidence =
-  | {status:'verified'; through:string; verifiedAt:string; batchCount:number; catalogUrl:string}
+  | {status:'verified'; through:string; verifiedAt:string; batchCount:number; catalogUrl:string;
+     readbackScope?:'catalog_manifests'|'complete_evidence_chain'; filesReadBack?:number}
   | {status:'awaiting_readback'|'unverified'|'unavailable'};
 type Overview = {
   reportedAt:string; calendarUnknownYear:number|null; nextBefore:string|null;
@@ -575,6 +576,12 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();sampleLedgerReques
             <template v-if="publicResult.status==='verified'">
               <p>证据截止 <strong>{{time(publicResult.through)}}</strong>（北京时间） · {{publicResult.batchCount}} 批</p>
               <p class="muted">GitHub 读回复核 {{time(publicResult.verifiedAt)}}（北京时间）</p>
+              <p v-if="publicResult.readbackScope==='catalog_manifests'" class="muted">
+                已核对 {{publicResult.filesReadBack?.toLocaleString('zh-CN')}} 个目录、清单、索引与批次回执文件
+              </p>
+              <p v-else-if="publicResult.readbackScope==='complete_evidence_chain'" class="muted">
+                已核对 {{publicResult.filesReadBack?.toLocaleString('zh-CN')}} 个文件，包含归档原件
+              </p>
             </template>
             <p v-else class="muted">
               {{publicResult.status==='unverified' ? '公开批次校验失败，截止时间待确认。' : '当前时点没有已核对的公开截止。'}}

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+工作台和 Agent 已共享 GitHub 读回范围及文件数，目录级回执和包含归档原件的完整回执分别显示。当前与历史回看可从同一查询时点对账。[线上验收](reports/2026-12-10-workbench-readback-scope/README.md)
+
 工作台发布入口在同步公开目录前重建完整读回的文件清单，核对文件数与摘要。新增历史读回也按各自清单核验。第 12 批至第 13 批隔离演练通过，并验证摘要异常时保留旧目录。[同步验收](reports/2026-12-10-workbench-publication-guard/README.md)
 
 完整 GitHub 读回回执新增文件路径和哈希清单的摘要。结题选取新回执时，从公开目录重新推导文件数和摘要。历史回执按实际范围展示，保留原核验时点。[第 13 批整链复核](reports/2026-12-10-public-readback-inventory/README.md)
