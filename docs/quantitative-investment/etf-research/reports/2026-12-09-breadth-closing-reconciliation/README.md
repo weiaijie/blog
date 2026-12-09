@@ -2,6 +2,8 @@
 
 Ubuntu 的 18:10 原定任务于北京时间 **18:10:08.021078** 完成镜像核验。正式档案 `bb66eb6be34061864e35a1c5b4290709a44df62d5c3bff9f0323a1b8c658ca77` 的 68 份文件已从第二盘隔离恢复。正式行情截面为 **16:29:00**，股票范围及涨跌交叉表均与独立预查一致。[定时日志摘录](timer-receipt.json) · [恢复与复算](verification.json)
 
+18:35 原定任务以独立的 systemd 调用复用同一快照，最近复核时间为 **18:35:00.908413**。首次可用仍为 **18:10:08.021078**，当天计一个正式样本。复核时点前一微秒和当时的工作台与 Agent 同源读回均与归档一致。[两轮日志](recheck-journal.jsonl) · [前后一微秒读回](recheck-verification.json)
+
 工作台与 Agent 的同源接口在镜像核验前一微秒返回等待回执，在核验时显示 **2,316** 只可比股票、**508** 只上涨。公开回执保留请求路径、查询值、响应哈希与状态。12 月 9 日正式逐股原件已制成公开证据包，12 月 8 日复用已发布的人工参考包。断网恢复两日共 136 份文件，复算与正式回执一致。[同源接口读回](agent-readback.json) · [12 月 9 日正式证据包](breadth-evidence.zip) · [离线复算](public-verification.json)
 
 北京时间 17:51 的独立预查按上交所收盘报文复算，沪市主板 A 股和科创板合计 2,316 只可比股票，上涨 **508** 只、下跌 **1,772** 只、平盘 **36** 只。上涨占比为 **21.9344%**。Pandas 从原始报价和日期适用的股票名录独立重建入选范围，逐板块核对名单和方向计数。[独立预查](preflight.json) · [双盘核验](preflight-archive.json)
@@ -33,6 +35,14 @@ Ubuntu 的 18:10 原定任务于北京时间 **18:10:08.021078** 完成镜像核
 
 ```bash
 PYTHONPATH=src:scripts python reports/2026-12-09-breadth-closing-reconciliation/reproduce_public.py
+```
+
+在有正式运行回执和双盘归档权限的 Ubuntu 环境复验两轮定时。加上 `--api-base` 可同时核对工作台和 Agent 的同源接口。
+
+```bash
+PYTHONPATH=src:scripts python scripts/audit_sse_breadth_recheck.py \
+  --day 2026-12-09 --as-of '2026-12-09T18:35:11.398187+08:00' \
+  --journal reports/2026-12-09-breadth-closing-reconciliation/recheck-journal.jsonl
 ```
 
 用有正式回执和双盘归档权限的 Ubuntu 环境在项目目录复算。

@@ -4,6 +4,8 @@
 
 12 月 9 日正式逐股归档及 12 月 8 日人工对照已从公开仓库断网恢复，共 136 份文件。两日广度、同股涨跌转换和 603778 复牌记录与原核验一致。[离线复算结果](reports/2026-12-09-breadth-closing-reconciliation/public-verification.json)
 
+12 月 9 日 18:35 原定任务复用同一沪市广度快照，首次可用和最近复核分别核对。只读审计工具已用 12 月 4 日、7 日、9 日实际回执验证，Ubuntu 全量 648 项测试通过。[同源时点验收](reports/2026-12-09-breadth-closing-reconciliation/recheck-verification.json)
+
 12 月 9 日盘前政策输入按 14 次规定采集复算为 0。下午重新核对 8 份已审正文，并补证经济会议通稿的实际收报、公司治理专项进展和两份征求意见稿。[政策原件和回执](reports/2026-12-09-policy-clock-audit/README.md)
 
 12 月 8 日两融下载表 17:32 补查成功，与次晨定时封存的 2,020 只证券明细一致。12 月 9 日盘前的融资买入占比、两只 ETF 份额和净值已复算，汇总余额 +15 元差额按原口径保留。[工作簿和时点复核](reports/2026-12-09-margin-dec08-crosscheck/README.md)

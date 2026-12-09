@@ -2,6 +2,8 @@
 
 12 月 9 日的境内双 ETF 收盘已通过三源核验。18 户各有 25 次估值，工作台和 Agent 已读到 12 月 9 日。第四个五日窗已完成封存前复算，正式标签与独立公开夜间归档随后按实际回执接续。[收盘与账户](../reports/2026-12-09-forward-publication/README.md)
 
+12 月 9 日沪市广度通过 18:10 定时采集及 18:35 同份快照复核，2,316 只可比股票中 508 只上涨。公开证据已断网复算两日共 136 份原件。沪市成交额加回当天大宗与盘后固定价格后，主板和科创板各自对到账面发布精度。[原件、时点与对账](../reports/2026-12-09-breadth-closing-reconciliation/README.md)
+
 20 轮交付、线上工作台状态与 GitHub 验收集中列在阶段清单。独立研究仍在积累合格样本。[阶段清单](../reports/2026-12-09-20-round-checkpoint/README.md)
 
 12 月 7–8 日收盘更新已核对实际定时调用、拦截与三源准入。两日都在 17:10 发布 18 户检查点。[重试与来源回执](../reports/2026-12-09-close-source-retries/README.md)
@@ -28,7 +30,7 @@
 
 跨月账本共三份正式五日结果，12 月预览按入场月显示其中两份。11 月正式月报、12 月预览与 Agent 已从公开证据复算核对。[跨月对账](../reports/2026-12-09-monthly-label-reconciliation/README.md)
 
-Ubuntu 当前 14 个定时器在排程，16 个服务定义已按 Git 核验。广度上次定时失败继续可查。[实际定时器和源码对照](../reports/2026-12-09-runtime-deployment-audit/README.md)
+Ubuntu 14 个定时器及 16 个服务定义已按 Git 核验。12 月 8 日的广度定时失败已封存。[实际定时器和源码对照](../reports/2026-12-09-runtime-deployment-audit/README.md)
 
 Ubuntu 工作台的活动账户、来源、回执和前端构建清单已用新的只读命令核验，12 月 8 日检查点有效。[运行验收](../reports/2026-12-09-live-runtime-verification/README.md)
 

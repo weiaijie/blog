@@ -6,7 +6,7 @@
 
 12 月 9 日 17:10 原定采集通过。18 户已推进至 25 次估值，共 450 条，第四个五日窗口的六个情景已在封存前复算。之后按 20:15 的标签实际回执与 22:20 的夜间批次核对正式发布。[收盘与账户](reports/2026-12-09-forward-publication/README.md) · [第四窗对账](reports/2026-12-09-forward-publication/preseal.json)
 
-12 月 9 日 18:10 定时沪市广度已通过。2,316 只可比股票中有 508 只上涨，双盘恢复以及工作台和 Agent 的时点验收通过。统计成交额已与同日大宗、盘后和逐股行情对到账面发布精度。接下来核对原定 18:35 复用回执，次日对照按实际行情准入接续。[正式回执与对账](reports/2026-12-09-breadth-closing-reconciliation/README.md)
+12 月 9 日 18:10 定时沪市广度已通过，18:35 原定任务复用同一快照。两次回执均按实际时点验收，工作台和 Agent 同源状态一致。正式行情已经公开，可断网复算 2,316 只可比股票及同日成交额。次日对照按下一交易日行情准入接续。[两次回执与离线对账](reports/2026-12-09-breadth-closing-reconciliation/README.md)
 
 12 月 9 日 16:10 与 16:40 两轮均因搜狐缺当日行阻断，实际执行六次，原始回执已复验。[首轮](reports/2026-12-09-first-close-attempts/README.md) · [第二轮与 16:30 诊断](reports/2026-12-09-second-close-attempts/README.md)
 
