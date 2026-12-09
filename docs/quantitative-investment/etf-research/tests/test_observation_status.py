@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from observation_public_readback import CATALOG, proof_path, public_evidence
+from observation_public_readback import BRANCH_REF, CATALOG, proof_path, public_evidence, verify_fetched_objects
 from observation_status import attempt_evidence, report
 from etf_research.evidence_archive import object_path, public_catalog_history_path
 from etf_research.observation_slots import CALENDAR, TIMER
@@ -45,6 +45,26 @@ class ObservationStatusTests(unittest.TestCase):
         self.assertEqual(evidence['timer']['state'],'manager_clock_unavailable')
         self.assertIn('margin',evidence['missingSources'])
         self.assertIn('511010',evidence['missingSources'])
+
+    def test_git_readback_checks_fetched_branch_membership_and_exact_bytes(self):
+        path = self.store/'data.json'
+        path.write_bytes(b'published bytes\n')
+        commit, tip = 'a'*40, 'b'*40
+        replies = [b'https://github.com/weiaijie/blog.git\n',b'',tip.encode()+b'\n',path.read_bytes()]
+        checks = 'observation_public_readback.subprocess.'
+        with patch(checks+'check_output',side_effect=replies) as git, patch(checks+'run') as status:
+            status.return_value.returncode = 0
+            observed = verify_fetched_objects(self.store,commit,['data.json'],'origin')
+            self.assertEqual(observed['readbackBranchTip'],tip)
+            self.assertIn(BRANCH_REF,git.call_args_list[1].args[0])
+        with patch(checks+'check_output',side_effect=replies[:-1]), patch(checks+'run') as status:
+            status.return_value.returncode = 1
+            with self.assertRaisesRegex(ValueError,'not in the fetched'):
+                verify_fetched_objects(self.store,commit,['data.json'],'origin')
+        with patch(checks+'check_output',side_effect=[*replies[:-1],b'published bytes\r\n']), patch(checks+'run') as status:
+            status.return_value.returncode = 0
+            with self.assertRaisesRegex(ValueError,'read-back differs'):
+                verify_fetched_objects(self.store,commit,['data.json'],'origin')
 
     def test_public_readback_respects_verification_time_and_local_hashes(self):
         project = self.store

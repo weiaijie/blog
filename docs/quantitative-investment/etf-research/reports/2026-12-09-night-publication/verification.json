@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": 1,
+  "jobs": {
+    "activatedAt": "2026-12-09T14:20:00.573452+00:00",
+    "export": {
+      "invocationId": "19e2a6635a334a5d9e6426a40f7afed9",
+      "startedAt": "2026-12-09T14:20:00.577101+00:00",
+      "loggedAt": "2026-12-09T14:20:07.588039+00:00",
+      "finishedAt": "2026-12-09T14:20:07.597080+00:00",
+      "result": "done",
+      "summary": {
+        "status": "sealed",
+        "schemaVersion": 1,
+        "seedAsOf": "2026-11-27T21:10:38+08:00",
+        "seedManifestSha256": "a9a3076a7140b7b67bd1d0bf0a22f654cd27924b13d557b7d716cfeb42beb22d",
+        "batchCount": 13,
+        "verifiedBatchCount": 13,
+        "registeredBatchCount": 13,
+        "through": "2026-12-09T14:20:00.661836+00:00",
+        "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+        "latest": {
+          "schemaVersion": 1,
+          "batchId": "20261209T142000661836Z-19e2a663",
+          "after": "2026-12-08T14:20:00.656876+00:00",
+          "asOf": "2026-12-09T14:20:00.661836+00:00",
+          "sealedAt": "2026-12-09T14:20:06.398123+00:00",
+          "trigger": {
+            "unit": "etf-research-observation-export.timer",
+            "invocationId": "19e2a6635a334a5d9e6426a40f7afed9",
+            "timerRealtimeUsec": 1796826000573452,
+            "manager_clock": {
+              "timer": "etf-research-observation-export.timer",
+              "service": "etf-research-observation-export.service",
+              "invocation_id": "19e2a6635a334a5d9e6426a40f7afed9",
+              "last_trigger_usec": 1796826000573452,
+              "start_limit_interval_usec": 10000000
+            },
+            "manager_clock_error": null,
+            "manager_clock_checked_at": "2026-12-09T14:20:00.678943+00:00"
+          },
+          "previousManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+          "packManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "labels": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archives": 9
+        },
+        "stagedAttempts": 0
+      }
+    },
+    "backup": {
+      "invocationId": "b58060dd7d7b4088930d8ce4c9f99330",
+      "startedAt": "2026-12-09T14:20:07.599120+00:00",
+      "loggedAt": "2026-12-09T14:20:39.075549+00:00",
+      "finishedAt": "2026-12-09T14:20:39.084675+00:00",
+      "result": "done",
+      "summary": {
+        "snapshot": "d5ab61b404cc25badc630f0305df2c5a8f207307d3c4831ae0dece9db56951df",
+        "files": 3797,
+        "new_objects": 85,
+        "new_bytes": 1942199,
+        "schemaVersion": 1,
+        "cutoff": "2026-12-09T14:20:07.668524+00:00",
+        "seedManifestSha256": "a9a3076a7140b7b67bd1d0bf0a22f654cd27924b13d557b7d716cfeb42beb22d",
+        "livePackManifestSha256": "4287b6646a58747a8d5ce419b201cc7689266c0b7815bbb37876da82a4ddcf60",
+        "livePack": {
+          "asOf": "2026-12-09T14:20:07.668524+00:00",
+          "after": null,
+          "receipts": {
+            "calendar-watch": 24,
+            "decisions": 8,
+            "evaluation": 13,
+            "labels": 4,
+            "monthly": 1,
+            "observation": 37,
+            "origin": 1,
+            "opening": 16,
+            "policy_review": 2
+          },
+          "archives": 103,
+          "files": 1155
+        },
+        "nightExports": {
+          "batchCount": 13,
+          "registeredBatchCount": 13,
+          "through": "2026-12-09T14:20:00.661836+00:00",
+          "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08"
+        },
+        "nightReceiptCoverage": {
+          "nightReceipts": 106,
+          "liveOnlyReceipts": 0,
+          "nightLabelReceipts": 4
+        },
+        "exportTrigger": {
+          "unit": "etf-research-observation-export.service",
+          "invocationId": "19e2a6635a334a5d9e6426a40f7afed9",
+          "batchId": "20261209T142000661836Z-19e2a663"
+        }
+      }
+    }
+  },
+  "interimReceipts": {
+    "reports": [
+      {
+        "report": "2026-12-09-fourth-formal-label",
+        "cutoff": "2026-12-09T12:15:04.639284+00:00",
+        "matchedReceipts": 7
+      },
+      {
+        "report": "2026-12-09-assessment-progress",
+        "cutoff": "2026-12-09T12:45:01.020115+00:00",
+        "matchedReceipts": 1
+      },
+      {
+        "report": "2026-12-09-calendar-poll-continuity",
+        "cutoff": "2026-12-09T13:35:01.331342+00:00",
+        "matchedReceipts": 1
+      }
+    ],
+    "matchedReceipts": 9,
+    "additionalReceipts": []
+  },
+  "candidate": {
+    "schemaVersion": 1,
+    "status": "verified",
+    "candidateFiles": 195,
+    "accountThrough": "2026-12-09",
+    "verifiedAccountDays": [],
+    "verifiedFailedOperations": [],
+    "presealComparison": {
+      "entryDay": "2026-12-03",
+      "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+      "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+      "inputDifferences": [],
+      "resultDifferences": [],
+      "matchedCases": 6,
+      "matchedMarks": 36,
+      "status": "matched",
+      "expectationSha256": "c629428a9fef9ddc5781e96f067798c055d4c260520abe397ad951a00bc38938"
+    },
+    "publishedEvidence": {
+      "schemaVersion": 1,
+      "publishedBatchCount": 13,
+      "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+      "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+      "liveComparison": {
+        "sealedBatchCount": 13,
+        "sealedThrough": "2026-12-09T14:20:00.661836+00:00",
+        "registeredBatchCount": 13,
+        "stagingEntries": 0,
+        "unpublishedBatchIds": []
+      },
+      "batchTimeline": [
+        {
+          "batchId": "20261127T142000647868Z-2349c657",
+          "receiptSha256": "293af0014fa8f6515c2fe5eed3af0859946b8f1554f00b63dd54ffa6541c481a",
+          "clockState": "legacy_unrecorded",
+          "managerActivatedAt": null,
+          "previousCutoffAt": "2026-11-27T21:10:38+08:00",
+          "evidenceCutoffAt": "2026-11-27T14:20:00.647868+00:00",
+          "sealedAt": "2026-11-27T14:20:02.530925+00:00",
+          "sealDelayUsec": 1883057,
+          "packManifestSha256": "ee10d5ab24523de5cf91380566b9ab431816c516fa1bc32ac606836b8ef27e33",
+          "receipts": {
+            "observation": 1
+          },
+          "archiveCount": 1
+        },
+        {
+          "batchId": "20261128T142000653799Z-0ff96ff4",
+          "receiptSha256": "644eed3ca631e8fc88a867d895568fa2132e96e068ea75fc95b1f8368416f7d2",
+          "clockState": "legacy_unrecorded",
+          "managerActivatedAt": null,
+          "previousCutoffAt": "2026-11-27T14:20:00.647868+00:00",
+          "evidenceCutoffAt": "2026-11-28T14:20:00.653799+00:00",
+          "sealedAt": "2026-11-28T14:20:04.491149+00:00",
+          "sealDelayUsec": 3837350,
+          "packManifestSha256": "e35bc5443195ccaca50ae7db2927a262ac1cacaa84b821ef181d5abc1c844b81",
+          "receipts": {
+            "calendar-watch": 2,
+            "evaluation": 1,
+            "observation": 4,
+            "origin": 1
+          },
+          "archiveCount": 7
+        },
+        {
+          "batchId": "20261129T142000654734Z-ebc8d935",
+          "receiptSha256": "1795be3cafd8bab2c3c7f64f4034576b32f4efbab189fe95bedd1db9f00ea810",
+          "clockState": "legacy_unrecorded",
+          "managerActivatedAt": null,
+          "previousCutoffAt": "2026-11-28T14:20:00.653799+00:00",
+          "evidenceCutoffAt": "2026-11-29T14:20:00.654734+00:00",
+          "sealedAt": "2026-11-29T14:20:04.064437+00:00",
+          "sealDelayUsec": 3409703,
+          "packManifestSha256": "eafae6a983222990198230a6e22eee6873b033361774751b450e65659987cc2e",
+          "receipts": {
+            "calendar-watch": 2,
+            "evaluation": 1,
+            "observation": 2
+          },
+          "archiveCount": 5
+        },
+        {
+          "batchId": "20261130T142000650615Z-d18208b9",
+          "receiptSha256": "9b1d9ee8d83bf0198619c5f0f59292352676912f9c364f115d069d659dd56557",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-11-30T14:20:00.573422+00:00",
+          "previousCutoffAt": "2026-11-29T14:20:00.654734+00:00",
+          "evidenceCutoffAt": "2026-11-30T14:20:00.650615+00:00",
+          "sealedAt": "2026-11-30T14:20:05.261875+00:00",
+          "sealDelayUsec": 4611260,
+          "packManifestSha256": "b3224daa35275ad4c7ec320fef695bc242687e2f0b65ee6348aaa121dca5897b",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 8
+        },
+        {
+          "batchId": "20261201T142000660542Z-d13ebcb6",
+          "receiptSha256": "eae3b6c1ae7e4bf1bab318107e8bb306743ffb640c9a24d83b6b036449085a8f",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-01T14:20:00.573257+00:00",
+          "previousCutoffAt": "2026-11-30T14:20:00.650615+00:00",
+          "evidenceCutoffAt": "2026-12-01T14:20:00.660542+00:00",
+          "sealedAt": "2026-12-01T14:20:05.308530+00:00",
+          "sealDelayUsec": 4647988,
+          "packManifestSha256": "260f7c77a786d5a81cb8adeeb277d9bee4a556cfa534f21dbb4b00cb94bb7512",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "monthly": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 9
+        },
+        {
+          "batchId": "20261202T142000650816Z-583f5a79",
+          "receiptSha256": "7d348e097af4b5b1a1021ce85cef65ec3fb4f3d31e0286964b06b3e4b70480ec",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-02T14:20:00.573290+00:00",
+          "previousCutoffAt": "2026-12-01T14:20:00.660542+00:00",
+          "evidenceCutoffAt": "2026-12-02T14:20:00.650816+00:00",
+          "sealedAt": "2026-12-02T14:20:05.566476+00:00",
+          "sealDelayUsec": 4915660,
+          "packManifestSha256": "59782b9e7905f0af106ee7b8e60783bd3b77c41c0d4b8c069080187b2f118e0c",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 8
+        },
+        {
+          "batchId": "20261203T142000673760Z-61741d07",
+          "receiptSha256": "767db8393da97fd0eaf035c5ea328d63044922eb2f133a4ec17724d32af19ba6",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-03T14:20:00.573223+00:00",
+          "previousCutoffAt": "2026-12-02T14:20:00.650816+00:00",
+          "evidenceCutoffAt": "2026-12-03T14:20:00.673760+00:00",
+          "sealedAt": "2026-12-03T14:20:05.904848+00:00",
+          "sealDelayUsec": 5231088,
+          "packManifestSha256": "42ca8d181cce99bcf5080f61abf0241c631214a7b4fda306446c0813265ce4d1",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 8
+        },
+        {
+          "batchId": "20261204T142000669580Z-e2b617b4",
+          "receiptSha256": "c44b6f82ca6eb3ba1f3281a8a3f236cafc383b2cc384d159037c64bbfe54a606",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-04T14:20:00.573328+00:00",
+          "previousCutoffAt": "2026-12-03T14:20:00.673760+00:00",
+          "evidenceCutoffAt": "2026-12-04T14:20:00.669580+00:00",
+          "sealedAt": "2026-12-04T14:20:05.373799+00:00",
+          "sealDelayUsec": 4704219,
+          "packManifestSha256": "66a116980617356612ad1a78431a7eae07227799154cc2e95b90b2dea8cf723f",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "labels": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 9
+        },
+        {
+          "batchId": "20261205T142000666862Z-689e2cb1",
+          "receiptSha256": "a3bca74a19f6b7dad8a543371161607d8943f932be41915409bc09a7e8d566bf",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-05T14:20:00.573489+00:00",
+          "previousCutoffAt": "2026-12-04T14:20:00.669580+00:00",
+          "evidenceCutoffAt": "2026-12-05T14:20:00.666862+00:00",
+          "sealedAt": "2026-12-05T14:20:06.025178+00:00",
+          "sealDelayUsec": 5358316,
+          "packManifestSha256": "c4ce500bc554049ae11984dff2411169af3697f4aaf33e7afd4427886e0910c5",
+          "receipts": {
+            "calendar-watch": 2,
+            "evaluation": 1,
+            "observation": 2
+          },
+          "archiveCount": 5
+        },
+        {
+          "batchId": "20261206T142000672494Z-37f94797",
+          "receiptSha256": "62ad068b0d9398433a23b8ed75350717577b6ae73d47400f623d8979360e69ad",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-06T14:20:00.573488+00:00",
+          "previousCutoffAt": "2026-12-05T14:20:00.666862+00:00",
+          "evidenceCutoffAt": "2026-12-06T14:20:00.672494+00:00",
+          "sealedAt": "2026-12-06T14:20:05.810337+00:00",
+          "sealDelayUsec": 5137843,
+          "packManifestSha256": "1b74bf25a5f8fb0b48b3f32849de6c2e9ca0b6557ea9bf679c557a7d37b36a3b",
+          "receipts": {
+            "calendar-watch": 2,
+            "evaluation": 1,
+            "observation": 2
+          },
+          "archiveCount": 5
+        },
+        {
+          "batchId": "20261207T142000669657Z-2fe716d4",
+          "receiptSha256": "84b8606047b1047cb45674ad2a9dd5179ea554e5b9c72140d5e61d2755615bf4",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-07T14:20:00.573725+00:00",
+          "previousCutoffAt": "2026-12-06T14:20:00.672494+00:00",
+          "evidenceCutoffAt": "2026-12-07T14:20:00.669657+00:00",
+          "sealedAt": "2026-12-07T14:20:06.184960+00:00",
+          "sealDelayUsec": 5515303,
+          "packManifestSha256": "4872bbb51ab0c0f8dc73f69a78f0f9499da77e98e11e5a2ed6b55a8ff95df04b",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "labels": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 9
+        },
+        {
+          "batchId": "20261208T142000656876Z-5affe962",
+          "receiptSha256": "886c6fc144d4375e38dd27b210e369b5bc54d6f268b3b7721cb1df1fe3f6d443",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-08T14:20:00.573006+00:00",
+          "previousCutoffAt": "2026-12-07T14:20:00.669657+00:00",
+          "evidenceCutoffAt": "2026-12-08T14:20:00.656876+00:00",
+          "sealedAt": "2026-12-08T14:20:06.627117+00:00",
+          "sealDelayUsec": 5970241,
+          "packManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "labels": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 9
+        },
+        {
+          "batchId": "20261209T142000661836Z-19e2a663",
+          "receiptSha256": "1d09972745a3590bceda136a64cd3045996d2be94b7a224229ac507df90e0df0",
+          "clockState": "manager_verified",
+          "managerActivatedAt": "2026-12-09T14:20:00.573452+00:00",
+          "previousCutoffAt": "2026-12-08T14:20:00.656876+00:00",
+          "evidenceCutoffAt": "2026-12-09T14:20:00.661836+00:00",
+          "sealedAt": "2026-12-09T14:20:06.398123+00:00",
+          "sealDelayUsec": 5736287,
+          "packManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+          "receipts": {
+            "calendar-watch": 2,
+            "decisions": 1,
+            "evaluation": 1,
+            "labels": 1,
+            "observation": 2,
+            "opening": 2
+          },
+          "archiveCount": 9
+        }
+      ],
+      "restored": {
+        "asOf": "2026-12-09T14:20:00.661836+00:00",
+        "after": null,
+        "receipts": {
+          "calendar-watch": 24,
+          "decisions": 8,
+          "evaluation": 13,
+          "labels": 4,
+          "monthly": 1,
+          "observation": 37,
+          "origin": 1,
+          "opening": 16,
+          "policy_review": 2
+        },
+        "archives": 103,
+        "files": 1155,
+        "restoredArchiveFiles": 2694,
+        "activates_services": false
+      }
+    },
+    "labelBatches": [
+      {
+        "batchId": "20261209T142000661836Z-19e2a663",
+        "exportCutoff": "2026-12-09T14:20:00.661836+00:00",
+        "packManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+        "reproduced": 1,
+        "complete": 1,
+        "missing": 0,
+        "attempts": [
+          {
+            "entryDay": "2026-12-03",
+            "receipt": "reports/research-labels/2026-12-03/f2bc12d57b3545fc8c92bc34d41b50c0/receipt.json",
+            "receiptSha256": "acde933c3881bf2432ef8843c3958cbf7db0806612f669220cc2089ea5ac6f61",
+            "archiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+            "status": "evidence_complete",
+            "archivedAt": "2026-12-09T12:15:04.639284+00:00",
+            "evidenceCutoff": "2026-12-09T12:15:00.914204+00:00",
+            "gaps": {},
+            "timerEvidence": {
+              "status": "manager_clock_verified",
+              "activatedAt": "2026-12-09T12:15:00.573484+00:00",
+              "unit": "etf-research-label.timer",
+              "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+              "timerRealtimeUsec": 1796818500573484,
+              "startedAt": "2026-12-09T12:15:00.796268+00:00",
+              "manager_clock": {
+                "timer": "etf-research-label.timer",
+                "service": "etf-research-label.service",
+                "invocation_id": "f2bc12d57b3545fc8c92bc34d41b50c0",
+                "last_trigger_usec": 1796818500573484,
+                "start_limit_interval_usec": 10000000
+              },
+              "manager_clock_error": null,
+              "manager_clock_checked_at": "2026-12-09T12:15:00.813832+00:00"
+            },
+            "accountingAudit": {
+              "matchedCases": 6,
+              "marksPerCase": 6,
+              "verifiedAtCutoff": "2026-12-09T12:15:00.914204+00:00"
+            }
+          }
+        ],
+        "windowCoverage": {
+          "after": "2026-12-08T14:20:00.656876+00:00",
+          "unknownEntryCalendarYear": null,
+          "counts": {
+            "due": 4,
+            "ready": 4,
+            "gaps": 0,
+            "holding": 4,
+            "unknownCalendar": 0
+          },
+          "newlyMatured": [
+            "2026-12-03"
+          ],
+          "dueWithoutVerifiedAttempt": [],
+          "unresolved": []
+        },
+        "visible": [
+          {
+            "entryDay": "2026-12-03",
+            "status": "evidence_complete",
+            "readyAt": "2026-12-09T12:15:04.639284+00:00",
+            "selectedArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad"
+          }
+        ],
+        "labelRunAudit": {
+          "scheduledAt": "2026-12-09T20:15:00+08:00",
+          "exportCutoff": "2026-12-09T14:20:00.661836+00:00",
+          "managerJobResults": [
+            {
+              "at": "2026-12-09T12:15:04.671253+00:00",
+              "result": "done"
+            }
+          ],
+          "runs": [
+            {
+              "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+              "observedAt": "2026-12-09T12:15:00.814249+00:00",
+              "loggedAt": "2026-12-09T12:15:04.650052+00:00",
+              "due": 1,
+              "issues": [],
+              "timerEvidence": {
+                "status": "manager_clock_verified",
+                "activatedAt": "2026-12-09T12:15:00.573484+00:00",
+                "unit": "etf-research-label.timer",
+                "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+                "timerRealtimeUsec": 1796818500573484,
+                "startedAt": "2026-12-09T12:15:00.796268+00:00",
+                "manager_clock": {
+                  "timer": "etf-research-label.timer",
+                  "service": "etf-research-label.service",
+                  "invocation_id": "f2bc12d57b3545fc8c92bc34d41b50c0",
+                  "last_trigger_usec": 1796818500573484,
+                  "start_limit_interval_usec": 10000000
+                },
+                "manager_clock_error": null,
+                "manager_clock_checked_at": "2026-12-09T12:15:00.813832+00:00"
+              },
+              "results": [
+                {
+                  "path": "reports/research-labels/2026-12-03/f2bc12d57b3545fc8c92bc34d41b50c0",
+                  "manifestSha256": "a022614bb51137c44f1e8e7dfd96c2178f60df839d2a9d8c6d9b43ca378a8d2c",
+                  "archiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+                  "archiveVerifiedAt": "2026-12-09T12:15:04.639284+00:00",
+                  "status": "evidence_complete",
+                  "labelReadyAt": "2026-12-09T12:15:04.639284+00:00",
+                  "entryDay": "2026-12-03",
+                  "gaps": {},
+                  "timerEvidence": {
+                    "status": "manager_clock_verified",
+                    "activatedAt": "2026-12-09T12:15:00.573484+00:00",
+                    "unit": "etf-research-label.timer",
+                    "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+                    "timerRealtimeUsec": 1796818500573484,
+                    "startedAt": "2026-12-09T12:15:00.796268+00:00",
+                    "manager_clock": {
+                      "timer": "etf-research-label.timer",
+                      "service": "etf-research-label.service",
+                      "invocation_id": "f2bc12d57b3545fc8c92bc34d41b50c0",
+                      "last_trigger_usec": 1796818500573484,
+                      "start_limit_interval_usec": 10000000
+                    },
+                    "manager_clock_error": null,
+                    "manager_clock_checked_at": "2026-12-09T12:15:00.813832+00:00"
+                  }
+                }
+              ]
+            }
+          ],
+          "matchingArchives": [
+            {
+              "entryDay": "2026-12-03",
+              "archiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+              "status": "evidence_complete",
+              "archiveVerifiedAt": "2026-12-09T12:15:04.639284+00:00",
+              "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0"
+            }
+          ],
+          "reportedOnly": [],
+          "batchOnly": [],
+          "withoutVerifiedAttempt": []
+        }
+      }
+    ]
+  },
+  "lateDiagnostic": {
+    "funds": {
+      "schemaVersion": 1,
+      "date": "2026-12-09",
+      "previousDate": "2026-12-08",
+      "researchOnly": true,
+      "runKind": "validation",
+      "checkedAt": "2026-12-09T14:00:07.813603+00:00",
+      "receivedAt": "2026-12-09T14:00:07.808178+00:00",
+      "fundBasisSha256": "d7b9fccb9dc451646d62c61387803405e751c88b16aec7bf2a27231b1bae4b2c",
+      "policy": {
+        "status": "archived",
+        "candidates": [
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+            "title": "中国证监会传达学习贯彻国务院常务会议精神",
+            "indexDate": null,
+            "published_at": "2026-11-27T19:10:03+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+            "receivedAt": "2026-12-09T14:00:07.465063+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+            "evidence": "policy_054d847ad3b60d82979c.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+            "title": "中国证监会发布《关于资本市场支持构建房地产发展新模式的意见》",
+            "indexDate": null,
+            "published_at": "2026-08-28T19:09:54+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+            "receivedAt": "2026-12-09T14:00:07.595441+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+            "evidence": "policy_3b3b0e272950dbd4369e.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+            "title": "关于就《公开募集证券投资基金运作管理办法（征求意见稿）》及配套规则公开征求意见的通知",
+            "indexDate": null,
+            "published_at": "2026-10-09T17:55:30+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+            "receivedAt": "2026-12-09T14:00:07.520289+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+            "evidence": "policy_6b3184bd749f0575cd24.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+            "title": "《公开募集证券投资基金信息披露内容与格式准则第2号—定期报告的内容与格式》公开征求意见的反馈情况",
+            "indexDate": null,
+            "published_at": "2026-08-22T21:07:11+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+            "receivedAt": "2026-12-09T14:00:07.672418+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+            "evidence": "policy_05d9ba0886988a2e3b63.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+            "title": "《公开募集证券投资基金业绩比较基准指引》公开征求意见的反馈情况",
+            "indexDate": null,
+            "published_at": "2026-08-22T21:07:23+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+            "receivedAt": "2026-12-09T14:00:07.596482+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+            "evidence": "policy_e4981f44254ee719a4f6.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+            "title": "《公开募集证券投资基金销售费用管理规定》公开征求意见的反馈情况",
+            "indexDate": null,
+            "published_at": "2026-08-22T21:07:22+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+            "receivedAt": "2026-12-09T14:00:07.808178+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa",
+            "evidence": "policy_8270bd2602496739a236.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+            "title": "吴清主席在首届中国资本市场学术年会开幕式上的致辞",
+            "indexDate": null,
+            "published_at": "2026-11-14T11:56:08+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+            "receivedAt": "2026-12-09T14:00:07.743525+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+            "evidence": "policy_7b3766824aa5871fcba9.body"
+          },
+          {
+            "index": "csrc_home",
+            "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+            "title": "统筹发展和安全 坚持开放与合作 奋力谱写资本市场“十五五”高质量发展新篇章——吴清主席在2026金融街论坛年会上的主题演讲",
+            "indexDate": null,
+            "published_at": "2026-10-19T18:21:29+08:00",
+            "published_at_precision": "second",
+            "timezone": "Asia/Shanghai",
+            "sha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+            "receivedAt": "2026-12-09T14:00:07.791534+00:00",
+            "candidateCheckedAt": "2026-12-09T14:00:07.813603+00:00",
+            "featureReadyAt": null,
+            "signalEligible": false,
+            "status": "pending_review",
+            "revisionKey": "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+            "evidence": "policy_14fec406cea16cfe7e4b.body"
+          }
+        ],
+        "issues": {}
+      },
+      "etf": [
+        {
+          "symbol": "510300",
+          "date": "2026-12-09",
+          "previousDate": "2026-12-08",
+          "previousShares": "59453587700.00",
+          "totalShares": null,
+          "previousUnitNav": null,
+          "unitNav": null,
+          "estimatedNetSubscriptionCny": null,
+          "relativeIntensity": null,
+          "status": "unknown",
+          "featureReadyAt": null,
+          "issues": {
+            "shares_20261209": "Cleared units absent or incomplete",
+            "nav_510300": "Manager NAV series is unavailable or invalid",
+            "nav_2026-12-08": "Same-valuation-date manager NAV is absent or unverified",
+            "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+          }
+        },
+        {
+          "symbol": "511010",
+          "date": "2026-12-09",
+          "previousDate": "2026-12-08",
+          "previousShares": "74406300.00",
+          "totalShares": null,
+          "previousUnitNav": "141.691",
+          "unitNav": "141.739",
+          "estimatedNetSubscriptionCny": null,
+          "relativeIntensity": null,
+          "status": "unknown",
+          "featureReadyAt": null,
+          "issues": {
+            "shares_20261209": "Cleared units absent or incomplete"
+          }
+        }
+      ],
+      "transportFailures": {
+        "nav_510300": {
+          "httpStatus": 0,
+          "curlExit": 52,
+          "error": "curl: (52) Empty reply from server"
+        }
+      }
+    },
+    "market": {
+      "schemaVersion": 1,
+      "date": "2026-12-09",
+      "previousDate": "2026-12-08",
+      "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+      "status": "partial_capture",
+      "historicalPointInTime": false,
+      "researchOnly": true,
+      "receivedAt": "2026-12-09T14:00:01.405907+00:00",
+      "featureReadyAt": "2026-12-09T14:00:01.410159+00:00",
+      "checkedAt": "2026-12-09T14:00:01.410159+00:00",
+      "publishedAt": null,
+      "turnoverCny": "686449000000.00",
+      "margin": null,
+      "relativeTurnover20": null,
+      "breadth": null,
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    }
+  },
+  "session": {
+    "session": "2026-12-09",
+    "asOf": "2026-12-09T14:20:00.661836+00:00",
+    "decision": {
+      "schemaVersion": 1,
+      "decisionPath": "reports/research-decisions/2026-12-09/b9ba56df26b843069d52491977fbac77",
+      "archiveSha256": "734aed3615aa0a09d6acc16d71a0a3d45d8765b0b4084f81ae59aef135b23f59",
+      "archiveVerifiedAt": "2026-12-09T00:52:15.311051+00:00",
+      "recordManifestSha256": "ada0a7dbd3c1d8cbef9267bd79f1c99b1e91b6da50325a5ff999ebfbb8304634",
+      "status": "eligible_inputs",
+      "entryDay": "2026-12-09",
+      "availableVariants": {
+        "baseline": true,
+        "policy": true,
+        "etf": true,
+        "margin": true,
+        "combined": true
+      },
+      "failure": null,
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "forecastProduced": false,
+      "reproducedAtCutoff": "2026-12-09T00:52:00.861704+00:00",
+      "reproducedFeatures": 11
+    },
+    "opening": {
+      "quotes": {
+        "510300": [
+          {
+            "status": "tradable",
+            "openingPrice": "4.0710",
+            "reference": "4.0880",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-09T09:28:00+08:00",
+            "requestedAt": "2026-12-09T09:28:00.705693+08:00"
+          },
+          {
+            "status": "tradable",
+            "openingPrice": "4.0710",
+            "reference": "4.0880",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-09T09:26:00+08:00",
+            "requestedAt": "2026-12-09T09:26:00.703797+08:00"
+          }
+        ],
+        "511010": [
+          {
+            "status": "tradable",
+            "openingPrice": "141.7110",
+            "reference": "141.7110",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-09T09:28:00+08:00",
+            "requestedAt": "2026-12-09T09:28:00.705885+08:00"
+          },
+          {
+            "status": "tradable",
+            "openingPrice": "141.7110",
+            "reference": "141.7110",
+            "phase": "T111    ",
+            "exchangeAt": "2026-12-09T09:26:00+08:00",
+            "requestedAt": "2026-12-09T09:26:00.703885+08:00"
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "readyAt": "2026-12-09T01:28:00.931393+00:00",
+          "receipt": "reports/research-opening/2026-12-09/b1268304019d48879a2b80a8cbbc33cb/receipt.json",
+          "receiptSha256": "4becc47f91489f89f5993ea4e2fa1a42466c26cf3706bd361a1f53d7a7aea698",
+          "archiveSha256": "7251a06a8d4bf82d68665a0000941dbe2ba0fc203da9d72ad5eb1e10cba345e3"
+        },
+        {
+          "readyAt": "2026-12-09T01:26:00.946438+00:00",
+          "receipt": "reports/research-opening/2026-12-09/b4098ef79f57451e9414c997c338181e/receipt.json",
+          "receiptSha256": "8d676b5c2d231d5459a9f6f1864c894e47c832c9500b3e7d73494a4b3b238199",
+          "archiveSha256": "4ae143122a47500d8887141f1f835fcc45c6f5af19ce808de3967e689d64b824"
+        }
+      ],
+      "issues": []
+    },
+    "label": {
+      "sessions": [
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15"
+      ],
+      "notBefore": "2026-12-15T16:00:00+08:00",
+      "readyAt": null,
+      "latest": null,
+      "attempts": [],
+      "status": "holding_period_incomplete",
+      "receipt": null,
+      "reproducedPayload": null
+    },
+    "policyCoverage": {
+      "eventCount": 0,
+      "eventIds": []
+    },
+    "status": "eligible_inputs"
+  },
+  "assessment": {
+    "asOf": "2026-12-09T14:20:00.661836+00:00",
+    "requestedArchiveSha256": null,
+    "archiveIssues": {
+      "unverified": 0,
+      "pending": 0
+    },
+    "status": "reproduced",
+    "receipt": {
+      "path": "reports/research-evaluation/2026-12-09/b673b1787f6842378e448381522efcb3",
+      "archiveSha256": "10cef071e5bd80d993af742be7baf681d72f06c22680bd45a7e4679fe24f8652",
+      "manifestSha256": "0bc90812ec1667379cd864915ede5063bbecbee1821a81893b2cc44633c78620",
+      "archiveVerifiedAt": "2026-12-09T12:45:01.020115+00:00",
+      "status": "observation_in_progress"
+    },
+    "report": {
+      "schemaVersion": 1,
+      "asOf": "2026-12-09T12:45:00.879497+00:00",
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "thresholds": {
+        "pairs": 120,
+        "folds": 2,
+        "policyEvents": 20
+      },
+      "status": "observation_in_progress",
+      "midtermOn": "2027-05-28",
+      "finalOn": "2027-11-28",
+      "folds": [
+        {
+          "start": "2027-02-28",
+          "end": "2027-05-28",
+          "eligibleCalendarDays": 0,
+          "observedDecisionDays": 0,
+          "missingCalendarYear": 2027
+        },
+        {
+          "start": "2027-05-28",
+          "end": "2027-08-28",
+          "eligibleCalendarDays": 0,
+          "observedDecisionDays": 0,
+          "missingCalendarYear": 2027
+        },
+        {
+          "start": "2027-08-28",
+          "end": "2027-11-28",
+          "eligibleCalendarDays": 0,
+          "observedDecisionDays": 0,
+          "missingCalendarYear": 2027
+        }
+      ],
+      "comparisons": {
+        "policy": {
+          "score": {
+            "completedPairs": 0,
+            "quarters": 0,
+            "independentEvents": 0,
+            "status": "observation_in_progress"
+          },
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 20
+          },
+          "coverage": [],
+          "foldCoverage": {
+            "2027-02-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-05-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-08-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            }
+          },
+          "economics": {
+            "selectedWindows": 0,
+            "matchedWindows": 0,
+            "gaps": {}
+          }
+        },
+        "etf": {
+          "score": {
+            "completedPairs": 0,
+            "quarters": 0,
+            "independentEvents": 0,
+            "status": "observation_in_progress"
+          },
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 0
+          },
+          "coverage": [],
+          "foldCoverage": {
+            "2027-02-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-05-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-08-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            }
+          },
+          "economics": {
+            "selectedWindows": 0,
+            "matchedWindows": 0,
+            "gaps": {}
+          }
+        },
+        "margin": {
+          "score": {
+            "completedPairs": 0,
+            "quarters": 0,
+            "independentEvents": 0,
+            "status": "observation_in_progress"
+          },
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 0
+          },
+          "coverage": [],
+          "foldCoverage": {
+            "2027-02-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-05-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-08-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            }
+          },
+          "economics": {
+            "selectedWindows": 0,
+            "matchedWindows": 0,
+            "gaps": {}
+          }
+        },
+        "combined": {
+          "score": {
+            "completedPairs": 0,
+            "quarters": 0,
+            "independentEvents": 0,
+            "status": "observation_in_progress"
+          },
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 20
+          },
+          "coverage": [],
+          "foldCoverage": {
+            "2027-02-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-05-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            },
+            "2027-08-28": {
+              "sealedPairs": 0,
+              "completedPairs": 0,
+              "independentEvents": 0
+            }
+          },
+          "economics": {
+            "selectedWindows": 0,
+            "matchedWindows": 0,
+            "gaps": {}
+          }
+        }
+      }
+    },
+    "protocolSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+    "evaluationSourceAudit": {
+      "files": [
+        {
+          "path": "PROTOCOL_OBSERVATION_V1.md",
+          "archivedSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+          "checkoutSha256": "4ba1c8416a51e8b769d336dc86e4f42c034e52b7da744cde0001a319eefcc045",
+          "matchesCheckout": true
+        },
+        {
+          "path": "config/research_observation.json",
+          "archivedSha256": "c1784343ca447dff3e482656924d5bf8329e40d483b14d4709ec09a9182b8f6d",
+          "checkoutSha256": "c1784343ca447dff3e482656924d5bf8329e40d483b14d4709ec09a9182b8f6d",
+          "matchesCheckout": true
+        },
+        {
+          "path": "data/snapshots/2026-11-04-calendar-08/calendar.json",
+          "archivedSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+          "checkoutSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+          "matchesCheckout": true
+        },
+        {
+          "path": "deploy/etf-research-evaluation.service",
+          "archivedSha256": "19afb955fa30101d08872cb0d07294b74a77c4614a79094719110f80b3e40f28",
+          "checkoutSha256": "19afb955fa30101d08872cb0d07294b74a77c4614a79094719110f80b3e40f28",
+          "matchesCheckout": true
+        },
+        {
+          "path": "deploy/etf-research-evaluation.timer",
+          "archivedSha256": "984ad20d63e6a17e644f618ef9345cbf3dbef90314173518f72822caa993fafa",
+          "checkoutSha256": "984ad20d63e6a17e644f618ef9345cbf3dbef90314173518f72822caa993fafa",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/observation_archive.py",
+          "archivedSha256": "37f331b7f1460a941c67be8204644ce64e155714bdefece9e20a2cef6c1a409d",
+          "checkoutSha256": "37f331b7f1460a941c67be8204644ce64e155714bdefece9e20a2cef6c1a409d",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/observation_decision_status.py",
+          "archivedSha256": "3dfe46e5d2049642b12934b6f8476a957acc310463c3d5b830c2e322454d7e31",
+          "checkoutSha256": "3dfe46e5d2049642b12934b6f8476a957acc310463c3d5b830c2e322454d7e31",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/observation_forecast_status.py",
+          "archivedSha256": "8c50bf9ecd1ff276ca316e42df01f60af5441743ca22a6734f93ce85cb433660",
+          "checkoutSha256": "8c50bf9ecd1ff276ca316e42df01f60af5441743ca22a6734f93ce85cb433660",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/observation_label_status.py",
+          "archivedSha256": "3d57dfe9d6142c2f9696a18b9800c5ef9089d2c6ab78850db10d366f4888132c",
+          "checkoutSha256": "9d949d4b126d97603b3d30d31a6a08357ffbe3cf741198b2c51aa1a4ca8508d5",
+          "matchesCheckout": false
+        },
+        {
+          "path": "scripts/observation_labels.py",
+          "archivedSha256": "8375257d1d7ccef420d5387413872cfee8af1ff016e642b39dfe6860bc464d44",
+          "checkoutSha256": "8375257d1d7ccef420d5387413872cfee8af1ff016e642b39dfe6860bc464d44",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/observation_out_of_sample.py",
+          "archivedSha256": "3256c29bac4808449db6a38bb3b25c279609ff0b3d899857cbf237f188bccba0",
+          "checkoutSha256": "3256c29bac4808449db6a38bb3b25c279609ff0b3d899857cbf237f188bccba0",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/observation_status.py",
+          "archivedSha256": "fa583a1ef1169426838d0246e56bd2288341728e231a35e8f7072ba0e351f5c9",
+          "checkoutSha256": "13af257d7bdba77ac4a4c46fc8093f758c3e5568477c50e7309003d2155ae0bc",
+          "matchesCheckout": false
+        },
+        {
+          "path": "scripts/review_policy_observations.py",
+          "archivedSha256": "f2632fc4450d1f36b392f04166f2c7318e5f0448f44f1a7f3b0639c10685b73e",
+          "checkoutSha256": "f2632fc4450d1f36b392f04166f2c7318e5f0448f44f1a7f3b0639c10685b73e",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/run_research_observation.py",
+          "archivedSha256": "8af150e70c204d356d84afd7c22fc62ca15a47ba36a02009860352b90e53fa07",
+          "checkoutSha256": "8af150e70c204d356d84afd7c22fc62ca15a47ba36a02009860352b90e53fa07",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/seal_observation_evaluation.py",
+          "archivedSha256": "38f24f36fdc32eee21995d353d82651dd9ce9f3ab6bea012aecdc68f4ee26d97",
+          "checkoutSha256": "38f24f36fdc32eee21995d353d82651dd9ce9f3ab6bea012aecdc68f4ee26d97",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/seal_observation_forecasts.py",
+          "archivedSha256": "e6a60cc3362fff8c5f36bbe5b6876cd0e943e0c193eae143c3b55cca378deab2",
+          "checkoutSha256": "e6a60cc3362fff8c5f36bbe5b6876cd0e943e0c193eae143c3b55cca378deab2",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/seal_observation_labels.py",
+          "archivedSha256": "5ca58a938cd8002fab2bc488fdd8068b89ef651c07509192e21460ec35a82c86",
+          "checkoutSha256": "5ca58a938cd8002fab2bc488fdd8068b89ef651c07509192e21460ec35a82c86",
+          "matchesCheckout": true
+        },
+        {
+          "path": "scripts/train_observation_models.py",
+          "archivedSha256": "69d1e75d2d15a2afe943a7e405f900023b5bf0a6958cee6c08939555c6bc3b4d",
+          "checkoutSha256": "69d1e75d2d15a2afe943a7e405f900023b5bf0a6958cee6c08939555c6bc3b4d",
+          "matchesCheckout": true
+        },
+        {
+          "path": "src/etf_research/evidence_archive.py",
+          "archivedSha256": "3ff5dc514014388b85be831c12a4437d99c5edba4af439c407caef02c025ae93",
+          "checkoutSha256": "d7588546d81849d218f4bafdaa700ff5e15f2e7db2fe6e8a0b619fbbc8687e29",
+          "matchesCheckout": false
+        },
+        {
+          "path": "src/etf_research/exchange_calendar.py",
+          "archivedSha256": "92f3111f6f7ddaf59e6eeec4b8daca4f16b142306228f087ef99339ce4ef1c4e",
+          "checkoutSha256": "92f3111f6f7ddaf59e6eeec4b8daca4f16b142306228f087ef99339ce4ef1c4e",
+          "matchesCheckout": true
+        },
+        {
+          "path": "src/etf_research/observation_experiment.py",
+          "archivedSha256": "7bc47907d78ed9700691f7f4334803993d2740856793ae185abc773210d951f7",
+          "checkoutSha256": "7bc47907d78ed9700691f7f4334803993d2740856793ae185abc773210d951f7",
+          "matchesCheckout": true
+        },
+        {
+          "path": "src/etf_research/policy_events.py",
+          "archivedSha256": "24536a500bdf5162300e14c145fe39f5760c11d094c12195aa2e46b184c9d283",
+          "checkoutSha256": "24536a500bdf5162300e14c145fe39f5760c11d094c12195aa2e46b184c9d283",
+          "matchesCheckout": true
+        }
+      ],
+      "matchingFiles": 19,
+      "changedOrMissingFiles": 3
+    },
+    "labelAudit": {
+      "reproduced": 0,
+      "complete": 0,
+      "missing": 0,
+      "windows": []
+    },
+    "forecastAudit": {
+      "reproducedForecasts": 0,
+      "reproducedModels": 0,
+      "forecasts": [],
+      "models": []
+    },
+    "trainingLabelAudit": {
+      "verified": 0
+    },
+    "decisionFeatureAudit": {
+      "verified": 0,
+      "decisions": []
+    },
+    "policyExclusionAudit": {
+      "verified": 0,
+      "exclusions": [],
+      "models": []
+    }
+  },
+  "calendar": [
+    {
+      "receipt": "reports/research-calendar-watch/2027/20261209T000500Z-8d4cfd94/receipt.json",
+      "kind": "calendar-watch",
+      "sha256": "2a5230bc6ded58db456e7f06b05d446af0a697e61bba6440003bb52040fa9f5a",
+      "verifiedAt": "2026-12-09T00:05:01.328643+00:00",
+      "archive": "3454338bb4417d4d930fe1a013e7dbdc43b74103dc59efa844c9993fc70701d1"
+    },
+    {
+      "receipt": "reports/research-calendar-watch/2027/20261209T133500Z-457fc11b/receipt.json",
+      "kind": "calendar-watch",
+      "sha256": "4c0f4f5dc12d2c0855330d7f06c15450eab1369697a6eb1f706e6c1c63fb39c4",
+      "verifiedAt": "2026-12-09T13:35:01.331342+00:00",
+      "archive": "1e6096bd63cc8cced98ceb492fb9f8baa3342f7a3dbeca1d144a4d7b12ca26f3"
+    }
+  ],
+  "monthly": {
+    "sources": {
+      "policy": {
+        "available": 7,
+        "onTime": 7,
+        "late": 0,
+        "cutoffUnknown": 0,
+        "missing": 0,
+        "gaps": []
+      },
+      "510300": {
+        "available": 6,
+        "onTime": 6,
+        "late": 0,
+        "cutoffUnknown": 0,
+        "missing": 1,
+        "gaps": [
+          {
+            "start": "2026-12-09",
+            "end": "2026-12-09",
+            "sessions": 1
+          }
+        ]
+      },
+      "511010": {
+        "available": 6,
+        "onTime": 6,
+        "late": 0,
+        "cutoffUnknown": 0,
+        "missing": 1,
+        "gaps": [
+          {
+            "start": "2026-12-09",
+            "end": "2026-12-09",
+            "sessions": 1
+          }
+        ]
+      },
+      "turnover": {
+        "available": 7,
+        "onTime": 7,
+        "late": 0,
+        "cutoffUnknown": 0,
+        "missing": 0,
+        "gaps": []
+      },
+      "margin": {
+        "available": 6,
+        "onTime": 6,
+        "late": 0,
+        "cutoffUnknown": 0,
+        "missing": 1,
+        "gaps": [
+          {
+            "start": "2026-12-09",
+            "end": "2026-12-09",
+            "sessions": 1
+          }
+        ]
+      }
+    },
+    "qualified": 6,
+    "expected": 7,
+    "study": {
+      "asOf": "2026-12-09T22:20:00.661836+08:00",
+      "studyOrigin": {
+        "date": "2026-11-28",
+        "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+        "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+        "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "decisionCalendarDays": 7,
+      "eligibleDecisions": 7,
+      "completedLabels": 3,
+      "sealedForecasts": 0,
+      "assessmentArchive": {
+        "archiveSha256": "10cef071e5bd80d993af742be7baf681d72f06c22680bd45a7e4679fe24f8652",
+        "archivedAt": "2026-12-09T12:45:01.020115+00:00",
+        "cutoffAt": "2026-12-09T12:45:00.879497+00:00",
+        "status": "observation_in_progress"
+      },
+      "pairedOutOfSampleByVariant": {
+        "policy": 0,
+        "etf": 0,
+        "margin": 0,
+        "combined": 0
+      }
+    }
+  },
+  "outOfSamplePairs": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  },
+  "comparedBackupFiles": {
+    "ledger": 2804,
+    "archive": 1044
+  }
+}

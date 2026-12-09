@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -18,6 +19,7 @@ from etf_research.publication import create, read, sha
 PREFIX = 'docs/quantitative-investment/etf-research/'
 GITHUB = 'weiaijie/blog'
 COMMIT = re.compile(r'[0-9a-f]{40}')
+BRANCH_REF = 'refs/heads/redesign-pc'
 
 
 
@@ -81,7 +83,27 @@ def public_evidence(root, observed):
         return dict(status='unverified')
 
 
-def verify_public_readback(root, commit, live_spool):
+def verify_fetched_objects(root, commit, paths, remote):
+    """Read exact blobs from a commit reached through the public GitHub branch."""
+    def git(*arguments):
+        return subprocess.check_output(['git', *arguments],cwd=root)
+
+    url = git('remote','get-url','--',remote).decode('utf-8').strip()
+    if url not in (f'https://github.com/{GITHUB}.git',f'https://github.com/{GITHUB}',
+                   f'git@github.com:{GITHUB}.git',f'ssh://git@github.com/{GITHUB}.git'):
+        raise ValueError('Read-back remote must resolve to the configured public GitHub repository')
+    git('fetch','--no-tags','--no-recurse-submodules','--',remote,BRANCH_REF)
+    branch_tip = git('rev-parse','--verify','FETCH_HEAD').decode('ascii').strip()
+    contains = subprocess.run(['git','merge-base','--is-ancestor',commit,branch_tip],cwd=root,check=False)
+    if contains.returncode:
+        raise ValueError('Requested commit is not in the fetched GitHub publication branch')
+    for name in paths:
+        if git('cat-file','blob',f'{commit}:{PREFIX}{name}') != safe_path(root,name).read_bytes():
+            raise ValueError('GitHub read-back differs: '+name)
+    return dict(readbackTransport='git',readbackBranchTip=branch_tip)
+
+
+def verify_public_readback(root, commit, live_spool, *, git_remote=None):
     if not COMMIT.fullmatch(commit):
         raise ValueError('A full GitHub commit SHA is required')
     catalog_bytes = (root/CATALOG).read_bytes()
@@ -104,23 +126,28 @@ def verify_public_readback(root, commit, live_spool):
         if value != expected:
             raise ValueError('GitHub read-back differs: '+name)
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(compare, paths))
+    if git_remote is None:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(compare, paths))
+        transport = {}
+    else:
+        transport = verify_fetched_objects(root,commit,paths,git_remote)
     catalog_hash = sha256(catalog_bytes).hexdigest()
     if sha(root/CATALOG) != catalog_hash:
         raise ValueError('Local catalog advanced during read-back')
     return dict(schemaVersion=1, commit=commit, verifiedAt=datetime.now(timezone.utc).isoformat(),
                 through=receipt['asOf'], catalogSha256=catalog_hash,
                 manifestSha256=catalog['head']['manifestSha256'], batchCount=len(catalog['batches']),
-                batchId=catalog['head']['batchId'], filesReadBack=len(paths))
+                batchId=catalog['head']['batchId'], filesReadBack=len(paths), **transport)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--live-spool', type=Path, help='Also compare the Ubuntu export spool')
+    parser.add_argument('--git-remote', help='Fetch the verified GitHub branch and compare its Git blobs')
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
-    proof = verify_public_readback(project, args.commit, args.live_spool)
+    proof = verify_public_readback(project, args.commit, args.live_spool, git_remote=args.git_remote)
     create(project/proof_path(proof['catalogSha256']), proof)
     print(json.dumps(proof))
