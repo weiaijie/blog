@@ -4,7 +4,9 @@
 
 12 月 9 日目标恢复后先复核 Ubuntu 定时回执。日间工作台改版继续使用原版接口与证据。收盘后按同一发布流程核对 18 户更新、20:15 标签和 22:20 导出，并以实际归档时间作为复算边界。[工作台改版](docs/WORKBENCH_PLAN.md#2026-12-09-操作界面调整)
 
-12 月 9 日 16:10 与 16:40 两轮均因搜狐缺当日行阻断，实际执行六次，原始回执已复验。第四个五日窗口末日继续待准入，按 17:10 定时回执和实际入库时点接续。[首轮](reports/2026-12-09-first-close-attempts/README.md) · [第二轮与 16:30 诊断](reports/2026-12-09-second-close-attempts/README.md)
+12 月 9 日 17:10 原定采集通过。18 户已推进至 25 次估值，共 450 条，第四个五日窗口的六个情景已在封存前复算。之后按 20:15 的标签实际回执与 22:20 的夜间批次核对正式发布。[收盘与账户](reports/2026-12-09-forward-publication/README.md) · [第四窗对账](reports/2026-12-09-forward-publication/preseal.json)
+
+12 月 9 日 16:10 与 16:40 两轮均因搜狐缺当日行阻断，实际执行六次，原始回执已复验。[首轮](reports/2026-12-09-first-close-attempts/README.md) · [第二轮与 16:30 诊断](reports/2026-12-09-second-close-attempts/README.md)
 
 12 月 9 日 17:00 沿用原行情 URL 复查，搜狐首次在这组诊断中返回两只 ETF 当日行情，开高低收与上交所前一轮证据逐字段一致。正式账户接续仍以定时三源采集准入为准。[17:00 诊断原件](data/snapshots/2026-12-09-sohu-availability-170000/result.json)
 

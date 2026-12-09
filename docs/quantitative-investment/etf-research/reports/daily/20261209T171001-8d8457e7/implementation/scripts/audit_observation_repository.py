@@ -1,0 +1,614 @@
+"""Verify and restore the off-host record of scheduled ETF evidence exports."""
+import argparse
+from datetime import date, timedelta
+import json
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+
+from etf_research.evidence_archive import restore, safe_path
+from etf_research.forward_timer import confirmed_service_activation
+from etf_research.policy_events import TZ, instant
+from etf_research.publication import read, sha
+from pack_observation_evidence import merge_packs, restore_ledger, verify
+from run_observation_export import BATCH, SERVICE, TIMER, chain, verify_batch, verify_export_link
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = 'reports/research-observation-publication/catalog.json'
+PROTOCOL = 'PROTOCOL_OBSERVATION_V1.md'
+EXPERIMENT = 'src/etf_research/observation_experiment.py'
+
+
+def verified_cutoff(published, requested):
+    if requested is None:
+        return published
+    if requested > published:
+        raise ValueError('Requested cutoff is later than verified public evidence: ' + published.isoformat())
+    return requested
+
+
+def batch_timeline_row(receipt, receipt_sha256):
+    trigger = receipt['trigger']
+    cutoff, sealed = map(instant, (receipt['asOf'], receipt['sealedAt']))
+    activation = confirmed_service_activation(trigger, trigger['invocationId'], receipt['asOf'],
+                                               timer=TIMER, service=SERVICE, checked_through=receipt['sealedAt'])
+    if activation is not None:
+        clock_state = 'manager_verified'
+    elif 'manager_clock' in trigger:
+        clock_state = 'manager_unverified'
+    else:
+        clock_state = 'legacy_unrecorded'
+    return dict(batchId=receipt['batchId'], receiptSha256=receipt_sha256, clockState=clock_state,
+                managerActivatedAt=activation.isoformat() if activation is not None else None,
+                previousCutoffAt=receipt['after'], evidenceCutoffAt=receipt['asOf'],
+                sealedAt=receipt['sealedAt'], sealDelayUsec=(sealed-cutoff)//timedelta(microseconds=1),
+                packManifestSha256=receipt['packManifestSha256'], receipts=receipt['receipts'],
+                archiveCount=receipt['archives'])
+
+
+def audit(root, catalog, *, live_spool=None, destination=None, audit_as_of=None, include_batch_timeline=False):
+    if catalog['schemaVersion'] != 1:
+        raise ValueError('Unknown public observation catalog version')
+    seed = safe_path(root,catalog['seed']['pack'])
+    seed_sha = catalog['seed']['manifestSha256']
+    if sha(safe_path(seed,'manifest.json')) != seed_sha:
+        raise ValueError('Pinned public seed archive manifest changed')
+    ceiling = instant(verify(seed)['asOf'])
+    previous = seed_sha
+    exported = []
+    timeline = []
+    packs = [seed]
+    for row in catalog['batches']:
+        batch = row['batchId']
+        if not BATCH.fullmatch(batch) or (exported and batch <= exported[-1][0]):
+            raise ValueError('Public batch IDs must be unique and in chronological order')
+        receipt_path = safe_path(root,row['receipt'])
+        checksum = sha(receipt_path)
+        if checksum != row['receiptSha256']:
+            raise ValueError('Public batch receipt changed: '+batch)
+        receipt = read(receipt_path)
+        pack = safe_path(root,row['pack'])
+        previous,ceiling = verify_export_link(pack,receipt,batch,previous,ceiling)
+        verify_batch(pack,receipt)
+        exported.append((batch,checksum))
+        if include_batch_timeline:
+            timeline.append(batch_timeline_row(receipt, checksum))
+        packs.append(pack)
+    if catalog['head'] != dict(batchId=exported[-1][0] if exported else None,manifestSha256=previous):
+        raise ValueError('Public catalog head does not match the verified chain')
+    verified_cutoff(ceiling, audit_as_of)
+    result = dict(schemaVersion=1,publishedBatchCount=len(exported),publishedThrough=ceiling.isoformat(),
+                  publishedManifestSha256=previous,liveComparison=None)
+    if include_batch_timeline:
+        result['batchTimeline'] = timeline
+    if live_spool is not None:
+        live = chain(seed,seed_sha,live_spool,full=True)
+        batches = live_spool/'batches'
+        actual = sorted((path.name,sha(path/'receipt.json')) for path in batches.iterdir()) if batches.exists() else []
+        if len(actual) != live['batchCount']:
+            raise ValueError('Production export spool advanced during audit; retry after sealing')
+        if actual[:len(exported)] != exported:
+            raise ValueError('Public evidence is not the exact prefix of the production export chain')
+        result['liveComparison'] = dict(sealedBatchCount=live['batchCount'], sealedThrough=live['through'],
+                                        registeredBatchCount=live['registeredBatchCount'],
+                                        stagingEntries=live['stagedAttempts'],
+                                        unpublishedBatchIds=[batch for batch,_ in actual[len(exported):]])
+    if destination is not None:
+        directory = destination.resolve()
+        if any(directory.is_relative_to(pack.resolve()) for pack in packs):
+            raise ValueError('Restore outside public evidence packs')
+        directory.mkdir(parents=True,exist_ok=False)
+        merged = directory/'pack'
+        if len(packs) == 1:
+            copytree(seed,merged)
+        else:
+            merge_packs(packs,merged)
+        result['restored'] = restore_ledger(merged,directory/'ledger')
+    return result
+
+
+def verify_session(project, destination, day, through, *, as_of=None):
+    """Recompute the session's decision and outcome from evidence visible at the cutoff."""
+    observed = verified_cutoff(instant(through), as_of)
+    result = dict(session=str(day), asOf=observed.isoformat(), decision=None, opening=None, label=None)
+    if day > observed.astimezone(TZ).date():
+        status = 'after_requested_cutoff' if as_of is not None else 'after_publication_cutoff'
+        return dict(result, status=status)
+
+    from observation_decision_status import FIRST_DECISION, SEALED_INPUT, decision_row
+    from observation_labels import check_opens
+    from seal_observation_decision import reproduce_decision
+    from etf_research.admission import sessions_between
+    from etf_research.exchange_calendar import calendar_at
+    from etf_research.observation_decision_receipt import DECISIONS
+
+    if day < FIRST_DECISION:
+        return dict(result, status='prelaunch')
+    root = destination / 'ledger'
+    store = destination / 'pack/archive'
+    calendar = calendar_at(root, observed)
+    if not sessions_between(calendar.ranges, day, day):
+        return dict(result, status='not_scheduled')
+    decision = decision_row(root, store, day, observed, planned=True, details=True)
+    if decision['status'] in SEALED_INPUT:
+        latest = decision['latest']
+        folder = root / DECISIONS / str(day) / latest['id']
+        result['decision'] = reproduce_decision(root, project, store, folder)
+        if 'policyCoverage' in latest:
+            result['policyCoverage'] = latest['policyCoverage']
+    quotes, references, issues = check_opens(root, store, day, observed)
+    result['opening'] = dict(quotes=quotes, receipts=references, issues=issues)
+    result['label'] = verify_session_label(project, root, store, day, observed, decision)
+    return dict(result, status=decision['status'])
+
+
+def reproduce_label_attempt(project, root, store, folder, observed):
+    """Rebuild this exact attempt from its admitted price and opening evidence."""
+    from observation_labels import assemble_label
+    from seal_observation_labels import verified_label
+
+    receipt, saved = verified_label(root, store, folder, observed=observed)
+    record = read(folder/'records/label.json')
+    if record['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
+        raise ValueError('Research protocol differs from the sealed label')
+    decision_folder = safe_path(root, saved['decision']['path'])
+    replay = assemble_label(project, root, store, date.fromisoformat(saved['entryDay']),
+                            instant(saved['observedAt']), decision_folder=decision_folder)
+    if replay != saved:
+        raise ValueError('The published label does not reproduce at its original cutoff')
+    accounting = None
+    if receipt['status'] == 'evidence_complete':
+        from observation_label_accounting_audit import reconcile_complete_payload
+
+        accounting = reconcile_complete_payload(project, replay)
+    return receipt, replay, accounting
+
+
+def verify_session_label(project, root, store, day, observed, decision):
+    from observation_label_status import label_row
+    from seal_observation_labels import LOG
+
+    state = label_row(root, store, day, observed, decision)
+    latest = state['latest']
+    if latest is None or 'archivedAt' not in latest:
+        return dict(state, receipt=None, reproducedPayload=None)
+
+    folder = safe_path(root, f"{LOG}/{day}/{latest['id']}")
+    receipt, replay, accounting = reproduce_label_attempt(project, root, store, folder, observed)
+    return dict(state, receipt=receipt, reproducedPayload=replay, accountingAudit=accounting)
+
+
+def label_batch_coverage(root, store, cutoff, after, views):
+    from observation_decision_status import FIRST_DECISION, decision_row
+    from observation_label_status import label_counts, label_row
+    from observation_status import expected_days
+
+    through = cutoff.astimezone(TZ).date()
+    days, unknown = (expected_days(root, FIRST_DECISION, through, observed=cutoff)
+                     if through >= FIRST_DECISION else ([], None))
+    eligible = {}
+    for day in days:
+        view = views.get(day)
+        if view is None:
+            decision = decision_row(root, store, day, cutoff, planned=True)
+            if decision['status'] != 'eligible_inputs':
+                continue
+            view = label_row(root, store, day, cutoff, decision)
+        eligible[day] = view
+
+    unresolved, matured, no_attempt = [], [], []
+    for day, view in eligible.items():
+        if not view['notBefore']:
+            continue
+        floor = instant(view['notBefore'])
+        if floor > cutoff:
+            continue
+        entry = str(day)
+        if after is None or floor > after:
+            matured.append(entry)
+        if view['status'] == 'evidence_complete':
+            continue
+        latest = view['latest'] or {}
+        archive = latest.get('archiveSha256')
+        unresolved.append(dict(entryDay=entry, notBefore=view['notBefore'], status=view['status'],
+                               latestVerifiedArchiveSha256=archive))
+        if archive is None:
+            no_attempt.append(entry)
+    return dict(after=after.isoformat() if after else None, unknownEntryCalendarYear=unknown,
+                counts=label_counts(eligible.values(), cutoff), newlyMatured=matured,
+                dueWithoutVerifiedAttempt=no_attempt, unresolved=unresolved)
+
+
+def verify_label_batch(project, destination, catalog, batch_id):
+    """Replay exported attempts and audit label maturity at the batch cutoff."""
+    from observation_decision_status import decision_row
+    from observation_label_status import label_row
+    from observation_labels import EVIDENCE_ERRORS, label_window
+    from seal_observation_labels import check_label_binding
+
+    batch = next((item for item in catalog['batches'] if item['batchId'] == batch_id), None)
+    if batch is None:
+        raise ValueError(f'Label export batch is not present in the verified catalog: {batch_id}')
+    pack = safe_path(project, batch['pack'])
+    index = read(pack/'index.json')
+    cutoff = instant(index['asOf'])
+    after = instant(index['after']) if index['after'] else None
+    root, store = destination/'ledger', destination/'pack/archive'
+    attempts, views = [], {}
+    for row in index['receipts']:
+        if row['kind'] != 'labels':
+            continue
+        name = row['receipt']
+        try:
+            path = safe_path(root, name)
+            if sha(path) != row['sha256']:
+                raise ValueError('Restored label receipt differs from the export index')
+            receipt, payload, accounting = reproduce_label_attempt(project, root, store, path.parent, cutoff)
+            if (receipt['archiveSha256'] != row['archive']
+                    or instant(receipt['archiveVerifiedAt']) != instant(row['verifiedAt'])):
+                raise ValueError('Label archive or ready time differs from the export index')
+            day = date.fromisoformat(receipt['entryDay'])
+            seen = instant(payload['observedAt'])
+            original = decision_row(root, store, day, seen, planned=True)
+            if original['status'] != 'eligible_inputs':
+                raise ValueError('Label did not have an eligible decision at its original cutoff')
+            check_label_binding(payload, label_window(root, day, seen), original['latest'])
+            if day not in views:
+                selected = decision_row(root, store, day, cutoff, planned=True)
+                views[day] = label_row(root, store, day, cutoff, selected)
+            view = views[day]
+            matching = next((a for a in view['attempts'] if a['id'] == path.parent.name), None)
+            if (not matching or matching['status'] != receipt['status']
+                    or matching.get('archiveSha256') != receipt['archiveSha256']):
+                raise ValueError('Label attempt does not match the observation status at export time')
+            attempts.append(dict(entryDay=str(day), receipt=name, receiptSha256=row['sha256'],
+                                 archiveSha256=receipt['archiveSha256'], status=receipt['status'],
+                                 archivedAt=receipt['archiveVerifiedAt'],
+                                 evidenceCutoff=payload['observedAt'], gaps=payload['gaps'],
+                                 timerEvidence=receipt.get('timerEvidence'), accountingAudit=accounting))
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Label batch attempt did not reproduce ({name}): {error}') from error
+    return dict(batchId=batch_id, exportCutoff=index['asOf'], packManifestSha256=sha(pack/'manifest.json'),
+                reproduced=len(attempts), complete=sum(a['status']=='evidence_complete' for a in attempts),
+                missing=sum(a['status']=='evidence_missing' for a in attempts), attempts=attempts,
+                windowCoverage=label_batch_coverage(root, store, cutoff, after, views),
+                visible=[dict(entryDay=str(day), status=view['status'], readyAt=view['readyAt'],
+                              selectedArchiveSha256=view['latest']['archiveSha256'])
+                         for day, view in sorted(views.items())])
+
+
+def reproduce_evaluation_labels(project, root, store, report):
+    """Replay each distinct label cited by the sealed coverage or economic results."""
+    from observation_decision_status import decision_row
+    from observation_labels import EVIDENCE_ERRORS
+
+    references = {}
+    for group in report['comparisons'].values():
+        citations = [*group['coverage'], *group['economics'].get('windows', ())]
+        for row in citations:
+            archive = row.get('labelArchiveSha256')
+            if archive is None:
+                continue
+            day = date.fromisoformat(row['entryDay'])
+            candidate = (archive, row.get('labelStatus', 'evidence_complete'))
+            if references.setdefault(day, candidate) != candidate:
+                raise ValueError(f'Conflicting evaluation label references for {day}')
+
+    cutoff = instant(report['asOf'])
+    verified = []
+    for day, (archive, expected_status) in sorted(references.items()):
+        try:
+            decision = decision_row(root, store, day, cutoff, planned=True)
+            proof = verify_session_label(project, root, store, day, cutoff, decision)
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Evaluation label could not be reproduced for {day} ({archive}): {error}') from error
+        replay, receipt = proof['reproducedPayload'], proof['receipt']
+        if (replay is None or receipt is None or receipt['archiveSha256'] != archive
+                or proof['status'] != expected_status):
+            raise ValueError(f'Evaluation label did not match the restored evidence for {day} ({archive})')
+        verified.append(dict(entryDay=str(day), archiveSha256=archive, status=expected_status,
+                             evidenceCutoff=replay['observedAt'], accountingAudit=proof.get('accountingAudit')))
+    return dict(reproduced=len(verified), complete=sum(row['status']=='evidence_complete' for row in verified),
+                missing=sum(row['status']=='evidence_missing' for row in verified), windows=verified)
+
+
+def reproduce_model_cohort(project, root, store, model, observed):
+    from train_observation_models import build_cohort, verify_model
+
+    receipt, packet = verify_model(root, store, safe_path(root, model['path']), observed=observed)
+    if (receipt['archiveSha256'] != model['archiveSha256']
+            or receipt['modelSealedAt'] != model['sealedAt']):
+        raise ValueError('Forecast does not cite the restored model')
+    if packet['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
+        raise ValueError('Research protocol differs from the sealed model')
+    saved = packet['cohort']
+    start, end = (date.fromisoformat(saved['fold'][key]) for key in ('start', 'end'))
+    original_observed = instant(saved['observedAt'])
+    rebuilt = build_cohort(root, store, saved['studyOrigin'], start, end, original_observed)
+    if rebuilt != saved:
+        raise ValueError(f'Model cohort does not reproduce for the fold starting {start}')
+    return dict(archiveSha256=receipt['archiveSha256'], path=receipt['path'], fold=saved['fold'],
+                trainingCutoff=saved['trainingCutoff'], observedAt=saved['observedAt'],
+                admittedDays=len(rebuilt['rows']), excludedDays=len(rebuilt['exclusions']),
+                trainingDays={name: fit['trainingDays'] for name, fit in packet['comparisons'].items()})
+
+
+def reproduce_evaluation_forecasts(project, root, store, report):
+    """Verify cited predictions and rebuild each model from the restored pre-fold ledger."""
+    from observation_labels import EVIDENCE_ERRORS
+    from seal_observation_forecasts import LOG, reproduce_forecast
+
+    references, variants_by_day = {}, {}
+    for variant, group in report['comparisons'].items():
+        for row in group['coverage']:
+            if 'forecastArchiveSha256' not in row:
+                continue
+            day = date.fromisoformat(row['entryDay'])
+            candidate = (row['forecastArchiveSha256'], row['forecastSealedAt'],
+                         row['modelArchiveSha256'], row['fold'])
+            if references.setdefault(day, candidate) != candidate:
+                raise ValueError(f'Conflicting evaluation forecast references for {day}')
+            variants = variants_by_day.setdefault(day,{})
+            if variant in variants:
+                raise ValueError(f'Duplicate {variant} forecast citation for {day}')
+            variants[variant] = row['eventIds']
+
+    cutoff = instant(report['asOf'])
+    protocol_hash = sha(project/PROTOCOL) if references else None
+    predictions, models = [], {}
+    for day, (archive, sealed_at, model_archive, fold) in sorted(references.items()):
+        try:
+            if instant(sealed_at) > cutoff:
+                raise ValueError('Forecast was sealed after the evaluation cutoff')
+            receipts = safe_path(root, f'{LOG}/{day}').glob('*/receipt.json')
+            matches = []
+            for path in receipts:
+                path = safe_path(root, path.relative_to(root).as_posix())
+                if read(path)['archiveSha256'] == archive:
+                    matches.append(path.parent)
+            if len(matches) != 1:
+                raise ValueError('Expected exactly one receipt for the forecast archive')
+            folder = matches[0]
+            receipt = reproduce_forecast(root, store, folder)
+            packet = read(folder/'records/forecast.json')
+            if packet['codeSha256'].get(PROTOCOL) != protocol_hash:
+                raise ValueError('Research protocol differs from the sealed forecast')
+            model = packet['model']
+            if (receipt['status'] != 'sealed_predictions' or receipt['archiveSha256'] != archive
+                    or receipt['forecastSealedAt'] != sealed_at or packet['fold']['start'] != fold
+                    or model['archiveSha256'] != model_archive):
+                raise ValueError('Restored forecast differs from its citation')
+            variants = variants_by_day[day]
+            for variant, events in variants.items():
+                prediction = packet['comparisons'].get(variant,{})
+                if prediction.get('status') != 'predicted' or prediction['eventIds'] != events:
+                    raise ValueError(f'{variant} prediction or event IDs differ from the evaluation citation')
+            if model_archive not in models:
+                models[model_archive] = reproduce_model_cohort(
+                    project, root, store, model, instant(packet['computedAt']))
+            predictions.append(dict(entryDay=str(day), archiveSha256=archive,
+                                    sealedAt=sealed_at, modelArchiveSha256=model_archive,
+                                    citedVariants=variants))
+        except EVIDENCE_ERRORS as error:
+            raise ValueError(f'Evaluation forecast could not be reproduced for {day} ({archive}): {error}') from error
+    return dict(reproducedForecasts=len(predictions), reproducedModels=len(models),
+                forecasts=predictions, models=list(models.values()))
+
+
+def reproduce_evaluation(project, root, store, receipt, report):
+    """Check the registered protocol and rebuild the sealed report at its original cutoff."""
+    from observation_out_of_sample import evaluate, midterm_review
+
+    folder = safe_path(root, receipt['path'])
+    binding = read(safe_path(folder, 'records/evaluation.json'))
+    source_hashes = binding['codeSha256']
+    sources = []
+    for name, archived in sorted(source_hashes.items()):
+        path = safe_path(project, name)
+        current = sha(path) if path.is_file() else None
+        sources.append(dict(path=name, archivedSha256=archived, checkoutSha256=current,
+                            matchesCheckout=archived == current))
+    matching = {row['path'] for row in sources if row['matchesCheckout']}
+    if PROTOCOL not in matching:
+        raise ValueError('Research protocol differs from the sealed evaluation')
+    if EXPERIMENT not in matching:
+        raise ValueError('Frozen experiment implementation differs from the sealed evaluation')
+    replay = evaluate(root, store, instant(report['asOf']))
+    if 'midtermReview' in report:
+        replay['midtermReview'] = midterm_review(root, store, replay)
+    if replay != report:
+        raise ValueError('The published evaluation does not reproduce at its original cutoff')
+    return dict(protocolSha256=source_hashes[PROTOCOL],
+                evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
+                                           changedOrMissingFiles=len(sources)-len(matching)),
+                labelAudit=reproduce_evaluation_labels(project, root, store, report),
+                forecastAudit=reproduce_evaluation_forecasts(project, root, store, report))
+
+
+def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):
+    from observation_evaluation_status import latest_evaluation
+
+    observed = verified_cutoff(instant(through), as_of)
+    root, store = destination/'ledger', destination/'pack/archive'
+    selected, issues = latest_evaluation(root, store, observed, archive=archive)
+    result = dict(asOf=observed.isoformat(), requestedArchiveSha256=archive, archiveIssues=issues)
+    if issues['unverified']:
+        raise ValueError('Published evaluation archive did not verify')
+    if selected is None:
+        return dict(result, status='awaiting_evaluation', receipt=None, report=None)
+    receipt, report = selected
+    if restore_to is not None:
+        result['evaluationRestore'] = restore(store, receipt['archiveSha256'], restore_to)
+    replay = reproduce_evaluation(project, root, store, receipt, report)
+    return dict(result, status='reproduced', receipt=receipt, report=report, **replay)
+
+
+def margin_timing(destination, through, *, as_of=None):
+    """Rebuild the observed financing-data window for each exchange session."""
+    from observation_monthly import availability
+    from observation_status import archive_index, expected_days, latest_source_evidence, view_attempt
+    from etf_research.admission import completed_date
+    from etf_research.observation_decision_receipt import deadline
+
+    observed = verified_cutoff(instant(through), as_of)
+    root, store = destination/'ledger', destination/'pack/archive'
+    config = read(root/'config/research_observation.json')
+    start = date.fromisoformat(config['observationEarliestDate'])
+    completed = completed_date(observed)
+    calendar, unknown = expected_days(root, start, completed+timedelta(days=31), observed=observed)
+    days = [day for day in calendar if day<=completed]
+    following = dict(zip(calendar, calendar[1:]))
+    entries, issues = archive_index(root, store, config, observed, days=days) if days else ({}, {})
+    results = []
+    for day in days:
+        key = day.isoformat()
+        records = entries.get(key, ())
+        attempts = [view_attempt(receipt, record) for receipt, record in records]
+        scheduled = [attempt for attempt in attempts
+                     if attempt['qualificationEvidence']['timer']['state']=='scheduled_slot_verified']
+        cutoff = deadline(following[day]) if day in following else None
+        first = availability(scheduled, 'margin', cutoff, observed)
+        if first['readyAt'] is not None:
+            matched = next(attempt for attempt in scheduled if attempt['archiveSha256']==first['archiveSha256'])
+            first['plannedAt'] = matched['qualificationEvidence']['timer']['plannedAt']
+        first_time = instant(first['readyAt']) if first['readyAt'] else None
+        missing = {}
+        for (receipt, original), view in zip(records, attempts):
+            for row in latest_source_evidence(store, receipt)['requests']:
+                family = row['source']
+                if family not in ('margin','margin_detail') or row['httpStatus']!=200 or row['state'] not in (
+                        'empty_response','date_mismatch') or key not in row['expectedDates'] or key in row['returnedDates']:
+                    continue
+                response = instant(row['receivedAt'])
+                if (not instant(original['startedAt'])<=response<=instant(receipt['archiveVerifiedAt'])
+                        or (first_time is not None and response>=first_time)):
+                    continue
+                if family not in missing or response>instant(missing[family]['receivedAt']):
+                    missing[family] = dict(request=row['request'], receivedAt=row['receivedAt'],
+                                           returnedDates=row['returnedDates'], rowCount=row['rowCount'],
+                                           sha256=row['sha256'], archiveSha256=receipt['archive'],
+                                           scheduled=view['scheduled'])
+        results.append(dict(day=key, firstScheduledVerified=first, lastResponseMissingDate=missing,
+                            nextDecisionCutoffAt=cutoff.isoformat() if cutoff else None,
+                            archiveIssues=issues.get(key,[])))
+    return dict(asOf=observed.isoformat(), calendarUnknownYear=unknown, days=results)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--live-spool',type=Path,help='Compare with the Ubuntu production export spool')
+    parser.add_argument('--restore-to',type=Path,help='Recover a combined pack and ledger in a new directory')
+    parser.add_argument('--batch-timeline',action='store_true',
+                        help='List verified public batches with activation, cutoff, seal time and receipt counts')
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument('--decision-day', type=date.fromisoformat,
+                        help='Recompute a session decision and five-session outcome from public evidence')
+    checks.add_argument('--label-batch', help='Recompute every label attempt in a verified export batch')
+    checks.add_argument('--label-accounting', type=date.fromisoformat,
+                        help='Independently reconcile entry orders and available close marks for a label window')
+    checks.add_argument('--opening-audit', action='store_true',
+                        help='Check archived opening receipts against admitted daily prices')
+    checks.add_argument('--baseline-audit', action='store_true',
+                        help='Independently recompute the frozen price and turnover decision inputs')
+    checks.add_argument('--sample-ledger', action='store_true',
+                        help='Trace study sessions from source receipt to the sealed assessment')
+    checks.add_argument('--policy-input-audit', type=date.fromisoformat,
+                        help='Verify a decision or preview its required policy evidence by scheduled poll')
+    checks.add_argument('--fund-flow-audit', action='store_true',
+                        help='Reconcile sealed ETF shares, unit NAV and decision inputs')
+    checks.add_argument('--margin-timing', action='store_true',
+                        help='Rebuild when archived exchange financing data first became verifiable')
+    checks.add_argument('--margin-reconciliation', action='store_true',
+                        help='Reconcile financing balances and verify the frozen buy-share input')
+    checks.add_argument('--evaluation', action='store_true',
+                        help='Recompute the latest published evaluation available at the requested cutoff')
+    checks.add_argument('--evaluation-archive', help='Recompute a specific published evaluation by its SHA256')
+    parser.add_argument('--restore-evaluation-to', type=Path,
+                        help='Restore the selected sealed evaluation and its bound sources into a new directory')
+    parser.add_argument('--as-of', type=instant,
+                        help='Use an explicit research cutoff within the verified public evidence chain')
+    args = parser.parse_args()
+    wants_evaluation = args.evaluation or args.evaluation_archive is not None
+    if args.restore_evaluation_to is not None and not wants_evaluation:
+        parser.error('--restore-evaluation-to requires an evaluation query')
+    wants_margin = args.margin_timing or args.margin_reconciliation
+    wants_restore = (args.decision_day is not None or args.label_batch is not None or args.label_accounting
+                     or args.opening_audit
+                     or args.baseline_audit or args.sample_ledger or args.policy_input_audit is not None
+                     or args.fund_flow_audit or wants_margin or wants_evaluation)
+    if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
+        parser.error('--label-batch expects a scheduled export batch ID')
+    if args.as_of is not None and not (args.decision_day or args.label_accounting or args.opening_audit or args.baseline_audit
+                                       or args.sample_ledger or args.policy_input_audit is not None or args.fund_flow_audit
+                                       or wants_margin or wants_evaluation):
+        parser.error('--as-of requires a decision or feature evidence query')
+    if args.evaluation_archive is not None:
+        from observation_evaluation_status import ARCHIVE_ID
+
+        if not ARCHIVE_ID.fullmatch(args.evaluation_archive):
+            parser.error('--evaluation-archive expects a 64-character evaluation SHA256')
+    catalog = read(ROOT/CATALOG)
+
+    def run(destination):
+        result = audit(ROOT, catalog, live_spool=args.live_spool, destination=destination, audit_as_of=args.as_of,
+                       include_batch_timeline=args.batch_timeline)
+        if args.decision_day is not None:
+            result['sessionEvidence'] = verify_session(ROOT, destination, args.decision_day,
+                                                       result['publishedThrough'], as_of=args.as_of)
+        if args.label_batch is not None:
+            result['labelBatchEvidence'] = verify_label_batch(ROOT, destination, catalog, args.label_batch)
+        if args.label_accounting is not None:
+            from observation_decision_status import decision_row
+            from observation_label_accounting_audit import audit_label_accounting
+
+            entry = args.label_accounting
+            root, store = destination/'ledger', destination/'pack/archive'
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            decision = decision_row(root, store, entry, observed, planned=True)
+            label = verify_session_label(ROOT, root, store, entry, observed, decision)
+            result['labelAccounting'] = audit_label_accounting(ROOT, root, store, entry, observed, decision, label)
+        if args.opening_audit:
+            from observation_opening_audit import audit_openings
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['openingAudit'] = audit_openings(ROOT, destination, observed)
+        if args.baseline_audit:
+            from observation_baseline_audit import audit_baseline
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['baselineAudit'] = audit_baseline(ROOT, destination, observed)
+        if args.sample_ledger:
+            from observation_sample_ledger import sample_ledger
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['sampleLedger'] = sample_ledger(destination/'ledger', destination/'pack/archive', observed)
+        if args.policy_input_audit is not None:
+            from observation_policy_input_audit import audit_policy_input
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['policyInputAudit'] = audit_policy_input(ROOT, destination, args.policy_input_audit, observed)
+        if args.fund_flow_audit:
+            from observation_fund_flow_audit import audit_fund_flows
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['fundFlowAudit'] = audit_fund_flows(destination, observed)
+        if args.margin_timing:
+            result['marginTiming'] = margin_timing(destination, result['publishedThrough'], as_of=args.as_of)
+        if args.margin_reconciliation:
+            from observation_margin_reconciliation import margin_reconciliation
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['marginReconciliation'] = margin_reconciliation(destination, observed)
+        if wants_evaluation:
+            result['evaluationEvidence'] = verify_published_evaluation(
+                ROOT, destination, result['publishedThrough'], as_of=args.as_of, archive=args.evaluation_archive,
+                restore_to=args.restore_evaluation_to)
+        return result
+
+    try:
+        if wants_restore and args.restore_to is None:
+            with TemporaryDirectory(prefix='etf-session-evidence-') as working:
+                result = run(Path(working) / 'evidence')
+        else:
+            result = run(args.restore_to)
+    except ValueError as error:
+        parser.exit(2, str(error) + '\n')
+    print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+
+
+if __name__ == '__main__':
+    main()
