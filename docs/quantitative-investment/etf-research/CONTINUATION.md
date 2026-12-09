@@ -12,7 +12,7 @@
 
 12 月 9 日的早间补采、盘前输入与开盘回执已在 Ubuntu 从原件复验。公开链截至 12 月 8 日 22:20，12 月 9 日原件按正式夜间批次接续。[复验记录](reports/2026-12-09-morning-evidence-replay/README.md)
 
-从第四个五日窗口起，可在末日行情准入后用同一个工具生成封存前对账，并把完整结果交给夜间标签验收。[命令与首期正对照](reports/2026-12-09-reusable-preseal/README.md)
+从第四个五日窗口起，可在末日行情准入后用同一个工具生成封存前对账。正式夜间候选使用 `--require-preseal-match` 核对，遇到待封存、版本差异或数值差异时保留 JSON 状态与退出码。[封存前复算](reports/2026-12-09-reusable-preseal/README.md) · [夜间发布核验](reports/2026-12-09-release-preseal-gate/README.md)
 
 12 月 7–8 日各六次已执行采集被阻断、两次重启请求未启动进程。两天均在 17:10 完成最终三源准入，赶在 20:15 前。[正式回执与日志](reports/2026-12-09-close-source-retries/README.md)
 

@@ -308,6 +308,8 @@ def main():
                         help='Reconcile saved systemd label results with each candidate export batch')
     parser.add_argument('--preseal-expectation', type=Path,
                         help='Compare the formal label at the candidate cutoff with earlier independent accounting')
+    parser.add_argument('--require-preseal-match', action='store_true',
+                        help='Require that comparison to match, keeping the JSON diagnostics on failure')
     git_options = parser.add_mutually_exclusive_group()
     git_options.add_argument('--git-index', action='store_true', help='Check the same evidence bytes in the Git index')
     git_options.add_argument('--git-commit', metavar='REVISION', help='Check the same bytes in a pinned Git commit')
@@ -316,6 +318,8 @@ def main():
         parser.error('--label-journal requires --verify-prepared')
     if args.preseal_expectation is not None and args.verify_prepared is None:
         parser.error('--preseal-expectation requires --verify-prepared')
+    if args.require_preseal_match and args.preseal_expectation is None:
+        parser.error('--require-preseal-match requires --preseal-expectation')
     if (args.git_index or args.git_commit is not None) and args.verify_prepared is None:
         parser.error('Git evidence checks require --verify-prepared')
     try:
@@ -339,8 +343,11 @@ def main():
                            files=len(result['fileSha256']))
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, str(error)+'\n')
+    if args.require_preseal_match and summary['presealComparison']['status'] != 'matched':
+        summary['status'] = 'preseal_check_failed'
     print(json.dumps(summary, ensure_ascii=False, allow_nan=False))
+    return 2 if summary['status'] == 'preseal_check_failed' else 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

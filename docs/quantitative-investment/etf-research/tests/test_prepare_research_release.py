@@ -1,4 +1,7 @@
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, timedelta
+from io import StringIO
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -17,6 +20,38 @@ OBSERVED = instant('2026-12-03T22:30:00+08:00')
 
 
 class CombinedResearchReleaseTests(unittest.TestCase):
+    def test_strict_preseal_check_keeps_diagnostics_and_returns_failure(self):
+        with TemporaryDirectory() as temp:
+            preparation = Path(temp)/'preparation.json'
+            create(preparation, {'status': 'prepared'})
+            args = ['release', '--verify-prepared', str(preparation), '--preseal-expectation', 'preseal.json']
+            for status, strict, expected_code in (
+                ('preseal_evidence_after_cutoff', False, 0),
+                ('preseal_evidence_after_cutoff', True, 2),
+                ('awaiting_formal_label', True, 2),
+                ('different_results', True, 2),
+                ('matched', True, 0),
+            ):
+                with self.subTest(status=status, strict=strict):
+                    summary = dict(status='verified', presealComparison={'status': status})
+                    command = [*args, '--require-preseal-match'] if strict else args
+                    output = StringIO()
+                    with (patch.object(sys, 'argv', command), redirect_stdout(output),
+                          patch.object(release, 'verify_prepared', return_value=summary)):
+                        self.assertEqual(release.main(), expected_code)
+                    report = json.loads(output.getvalue())
+                    self.assertEqual(report['presealComparison']['status'], status)
+                    self.assertEqual(report['status'], 'preseal_check_failed' if expected_code else 'verified')
+
+    def test_strict_preseal_check_requires_an_expectation_file(self):
+        errors = StringIO()
+        with (patch.object(sys, 'argv', ['release', '--verify-prepared', 'preparation.json',
+                                        '--require-preseal-match']), redirect_stderr(errors),
+              self.assertRaises(SystemExit) as exit_status):
+            release.main()
+        self.assertEqual(exit_status.exception.code, 2)
+        self.assertIn('--require-preseal-match requires --preseal-expectation', errors.getvalue())
+
     def test_only_the_published_checkpoint_prefix_may_be_extended(self):
         published = dict(as_of='2026-11-30', checkpoint='published')
         unrelated = dict(as_of='2026-11-30', checkpoint='other')

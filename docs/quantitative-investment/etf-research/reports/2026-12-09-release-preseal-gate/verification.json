@@ -1,0 +1,86 @@
+{
+  "matched": {
+    "exitCode": 0,
+    "status": "verified",
+    "candidateFiles": 266,
+    "accountThrough": "2026-12-09",
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "presealComparison": {
+      "entryDay": "2026-12-02",
+      "expectationEvidenceAvailableAt": "2026-12-08T17:10:16.084589+08:00",
+      "labelArchiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+      "inputDifferences": [],
+      "resultDifferences": [],
+      "matchedCases": 6,
+      "matchedMarks": 36,
+      "status": "matched",
+      "expectationSha256": "540d9219d4b7de3de08daafc26972b6ba267c1331dcfd1f4e133e816e386dffa"
+    }
+  },
+  "different": {
+    "exitCode": 2,
+    "status": "preseal_check_failed",
+    "candidateFiles": 266,
+    "accountThrough": "2026-12-09",
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "presealComparison": {
+      "entryDay": "2026-12-02",
+      "expectationEvidenceAvailableAt": "2026-12-08T17:10:16.084589+08:00",
+      "labelArchiveSha256": "2aed65199096f4e85f13a6247f567ec3a320c495d0e00d56dfe7e7abdb0093af",
+      "inputDifferences": [],
+      "resultDifferences": [
+        {
+          "allocation": "stock_bond_50_50",
+          "scenario": "base",
+          "fields": [
+            "dividendReceivable"
+          ]
+        }
+      ],
+      "matchedCases": 5,
+      "matchedMarks": 36,
+      "status": "different_results",
+      "expectationSha256": "726b3d7d9095f2cb6eeb2430e2dc68ae0fc98fb31213a00bede3e940743c914a"
+    }
+  },
+  "early": {
+    "exitCode": 2,
+    "status": "preseal_check_failed",
+    "candidateFiles": 266,
+    "accountThrough": "2026-12-09",
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "presealComparison": {
+      "entryDay": "2026-12-03",
+      "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+      "labelArchiveSha256": null,
+      "inputDifferences": [],
+      "resultDifferences": [],
+      "matchedCases": 0,
+      "matchedMarks": 0,
+      "status": "preseal_evidence_after_cutoff",
+      "expectationSha256": "c629428a9fef9ddc5781e96f067798c055d4c260520abe397ad951a00bc38938"
+    }
+  },
+  "early-diagnostic": {
+    "exitCode": 0,
+    "status": "verified",
+    "candidateFiles": 266,
+    "accountThrough": "2026-12-09",
+    "publishedThrough": "2026-12-08T14:20:00.656876+00:00",
+    "publishedManifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+    "presealComparison": {
+      "entryDay": "2026-12-03",
+      "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+      "labelArchiveSha256": null,
+      "inputDifferences": [],
+      "resultDifferences": [],
+      "matchedCases": 0,
+      "matchedMarks": 0,
+      "status": "preseal_evidence_after_cutoff",
+      "expectationSha256": "c629428a9fef9ddc5781e96f067798c055d4c260520abe397ad951a00bc38938"
+    }
+  }
+}
