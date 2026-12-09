@@ -38,7 +38,7 @@ def calendar_capacity(root, store, observed, preview):
                 knownWindows=known_windows, comparisons=comparisons)
 
 
-def training_coverage(root, store, observed, *, include_calendar_capacity=False):
+def training_coverage(root, store, observed, *, include_calendar_capacity=False, include_candidate_inputs=False):
     origin = first_archive(root, store, observed)
     result = dict(schemaVersion=1, asOf=observed.isoformat(), studyOrigin=origin,
                   minimumTrainingDays=MIN_TRAIN, rows=[], comparisons={})
@@ -51,6 +51,8 @@ def training_coverage(root, store, observed, *, include_calendar_capacity=False)
     # Receipts at the preview instant are visible. The registered fit still
     # uses an exclusive training cutoff once the fold starts.
     cutoff = min(freeze, observed + timedelta(microseconds=1))
+    if include_candidate_inputs:
+        result['candidateInputs'] = dict(trainingCutoff=cutoff.isoformat(), rows=[])
     through = min(first_fold-timedelta(days=1), visible.astimezone(TZ).date())
     scheduled, unknown_year = expected_days(root, start, through, observed=visible)
     for entry in scheduled:
@@ -76,6 +78,8 @@ def training_coverage(root, store, observed, *, include_calendar_capacity=False)
                 problem = dict(reason='label_after_preview_cutoff')
             result['rows'].append(dict(entryDay=day, lastSession=str(window.last), **problem))
         else:
+            if include_candidate_inputs:
+                result['candidateInputs']['rows'].append(row)
             result['rows'].append(dict(entryDay=day, lastSession=row['lastSession'], reason=None,
                                        labelReadyAt=row['labelReadyAt'],
                                        decisionArchiveSha256=row['decisionArchiveSha256'],

@@ -51,9 +51,12 @@ class TrainingCoverageTests(unittest.TestCase):
             'observation_training_coverage.admitted_row',
             side_effect=((admitted,None),(None,{'reason':'label_holding_period_incomplete'})),
         ) as admit:
-            result = training_coverage(Path('.'), Path('.'), observed)
+            result = training_coverage(Path('.'), Path('.'), observed, include_candidate_inputs=True)
         self.assertEqual(result['checkedDecisionDays'], 2)
         self.assertEqual(admit.call_args.args[5], observed+timedelta(microseconds=1))
+        self.assertEqual(result['candidateInputs'], {
+            'trainingCutoff': (observed+timedelta(microseconds=1)).isoformat(), 'rows': [admitted],
+        })
         self.assertEqual(result['admittedBaselineDays'], 1)
         self.assertEqual(result['comparisons']['policy'], {'readyTrainingDays':0,'remainingDays':40})
         self.assertEqual(result['comparisons']['etf'], {'readyTrainingDays':1,'remainingDays':39})
@@ -72,3 +75,4 @@ class TrainingCoverageTests(unittest.TestCase):
         self.assertEqual(admit.call_args.args[5], cutoff)
         self.assertEqual(result['status'], 'first_fold_cutoff_elapsed')
         self.assertEqual(result['comparisons']['baseline']['readyTrainingDays'], 0)
+        self.assertNotIn('candidateInputs', result)
