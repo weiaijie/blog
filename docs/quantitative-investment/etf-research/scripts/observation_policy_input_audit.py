@@ -102,7 +102,11 @@ def compare_sealed(inputs, scope):
 
 
 def audit_policy_input(project, destination, entry, observed):
-    root, store = destination/'ledger', destination/'pack/archive'
+    return audit_policy_input_from_archive(project, destination/'ledger', destination/'pack/archive', entry, observed)
+
+
+def audit_policy_input_from_archive(project, root, store, entry, observed):
+    """Reproduce the registered input from a live or independently restored ledger."""
     cutoff = min(observed, deadline(entry))
     decision = decision_row(root,store,entry,observed,planned=True)
     inputs = None

@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-09T09:43:34.683600+00:00",
+  "formalPolicyInput": {
+    "entryDay": "2026-12-09",
+    "asOf": "2026-12-09T17:43:34.683600+08:00",
+    "evidenceCutoff": "2026-12-09T08:52:00.861704+08:00",
+    "decisionStatus": "eligible_inputs",
+    "decisionArchive": "734aed3615aa0a09d6acc16d71a0a3d45d8765b0b4084f81ae59aef135b23f59",
+    "reproduction": "sealed_decision",
+    "inputMissingReason": null,
+    "policyStatus": "complete",
+    "intervalEvents": {
+      "windowStartCheckedThrough": "2026-12-02T08:55:00+08:00",
+      "alreadyAvailableEventIds": [
+        "state-council-2026-11-27-stabilization"
+      ],
+      "intervals": [
+        {
+          "startAt": "2026-12-02T08:55:00+08:00",
+          "endAt": "2026-12-03T08:55:00+08:00",
+          "checkedThrough": "2026-12-03T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-03T08:55:00+08:00",
+          "endAt": "2026-12-04T08:55:00+08:00",
+          "checkedThrough": "2026-12-04T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-04T08:55:00+08:00",
+          "endAt": "2026-12-07T08:55:00+08:00",
+          "checkedThrough": "2026-12-07T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-07T08:55:00+08:00",
+          "endAt": "2026-12-08T08:55:00+08:00",
+          "checkedThrough": "2026-12-08T08:55:00+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        },
+        {
+          "startAt": "2026-12-08T08:55:00+08:00",
+          "endAt": "2026-12-09T08:55:00+08:00",
+          "checkedThrough": "2026-12-09T08:52:00.861704+08:00",
+          "complete": true,
+          "newlyAvailableEventIds": [],
+          "coveredEventCount": 0
+        }
+      ]
+    },
+    "eventCount": 0,
+    "observedReviewedEventIds": [],
+    "coveredIntervals": 5,
+    "expectedIntervals": 5,
+    "statusCounts": {
+      "complete": 14
+    },
+    "slots": [
+      {
+        "slot": "2026-12-02T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-02/20261202T114000Z-d88787d0",
+            "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+            "startedAt": "2026-12-02T11:40:00.769720+00:00",
+            "verifiedAt": "2026-12-02T11:40:03.917218+00:00",
+            "verifiedSlot": "2026-12-02T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-02T19:40:00.573170+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-03T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-03T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+            "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+            "startedAt": "2026-12-03T00:25:00.769656+00:00",
+            "verifiedAt": "2026-12-03T00:25:04.823721+00:00",
+            "verifiedSlot": "2026-12-03T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-03T08:25:00.573215+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-03T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-04T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-03/20261203T114000Z-fdee18d1",
+            "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+            "startedAt": "2026-12-03T11:40:00.770975+00:00",
+            "verifiedAt": "2026-12-03T11:40:09.755650+00:00",
+            "verifiedSlot": "2026-12-03T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-03T19:40:00.573146+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-04T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-04T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+            "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+            "startedAt": "2026-12-04T00:25:00.792313+00:00",
+            "verifiedAt": "2026-12-04T00:25:04.525969+00:00",
+            "verifiedSlot": "2026-12-04T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-04T08:25:00.573534+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-04T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-04/20261204T114000Z-db99f644",
+            "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+            "startedAt": "2026-12-04T11:40:00.791687+00:00",
+            "verifiedAt": "2026-12-04T11:40:04.103692+00:00",
+            "verifiedSlot": "2026-12-04T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-04T19:40:00.573614+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-05T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-04/20261205T002500Z-193b38f9",
+            "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+            "startedAt": "2026-12-05T00:25:00.781656+00:00",
+            "verifiedAt": "2026-12-05T00:25:04.835303+00:00",
+            "verifiedSlot": "2026-12-05T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-05T08:25:00.573182+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-05T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-04/20261205T114000Z-a9a6748a",
+            "archiveSha256": "cfbaece772b2bc2d5ae24a14373547e4ad42f8921ffa6b9554179dc7e37b0c52",
+            "startedAt": "2026-12-05T11:40:00.795471+00:00",
+            "verifiedAt": "2026-12-05T11:40:10.925647+00:00",
+            "verifiedSlot": "2026-12-05T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-05T19:40:00.573362+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-06T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-04/20261206T002500Z-c428f883",
+            "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+            "startedAt": "2026-12-06T00:25:00.790887+00:00",
+            "verifiedAt": "2026-12-06T00:25:04.990894+00:00",
+            "verifiedSlot": "2026-12-06T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-06T08:25:00.573441+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-06T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-04/20261206T114000Z-893c912a",
+            "archiveSha256": "864b10efa28555118ae0ebf92e76644ba3b4d674eb0c32307d56fd6b475cc12c",
+            "startedAt": "2026-12-06T11:40:00.810930+00:00",
+            "verifiedAt": "2026-12-06T11:40:05.183082+00:00",
+            "verifiedSlot": "2026-12-06T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-06T19:40:00.573405+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-07T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-07T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c",
+            "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+            "startedAt": "2026-12-07T00:25:00.790169+00:00",
+            "verifiedAt": "2026-12-07T00:25:04.612335+00:00",
+            "verifiedSlot": "2026-12-07T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-07T08:25:00.573340+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-07T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-08T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-07/20261207T114000Z-f05c78c8",
+            "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+            "startedAt": "2026-12-07T11:40:00.798899+00:00",
+            "verifiedAt": "2026-12-07T11:40:03.860107+00:00",
+            "verifiedSlot": "2026-12-07T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-07T19:40:00.573305+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-08T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-08T08:55:00+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45",
+            "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+            "startedAt": "2026-12-08T00:25:00.808295+00:00",
+            "verifiedAt": "2026-12-08T00:25:05.062468+00:00",
+            "verifiedSlot": "2026-12-08T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-08T08:25:00.573728+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-08T19:40:00+08:00",
+        "usableAtOrBefore": "2026-12-09T08:52:00.861704+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-08/20261208T114000Z-e3d0a27a",
+            "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+            "startedAt": "2026-12-08T11:40:00.807345+00:00",
+            "verifiedAt": "2026-12-08T11:40:03.802988+00:00",
+            "verifiedSlot": "2026-12-08T19:40:00+08:00",
+            "timerRecordedAt": "2026-12-08T19:40:00.573249+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "partial",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      },
+      {
+        "slot": "2026-12-09T08:25:00+08:00",
+        "usableAtOrBefore": "2026-12-09T08:52:00.861704+08:00",
+        "status": "complete",
+        "attempts": [
+          {
+            "attempt": "reports/research-observation/runs/2026-12-08/20261209T002500Z-72a01c47",
+            "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+            "startedAt": "2026-12-09T00:25:00.815714+00:00",
+            "verifiedAt": "2026-12-09T00:25:04.915770+00:00",
+            "verifiedSlot": "2026-12-09T08:25:00+08:00",
+            "timerRecordedAt": "2026-12-09T08:25:00.573397+08:00",
+            "clockSource": "manager",
+            "triggerUnit": "etf-research-observation.timer",
+            "phase": "complete",
+            "sourceStatus": "archived"
+          }
+        ],
+        "pendingReview": null
+      }
+    ],
+    "archiveIssues": {}
+  },
+  "registeredBodies": [
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+        "title": "中国证监会传达学习贯彻国务院常务会议精神",
+        "indexDate": null,
+        "published_at": "2026-11-27T19:10:03+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+        "receivedAt": "2026-12-09T09:41:34.883289+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:34.883289+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-11-27T19:10:03+08:00",
+        "capturedAt": "2026-11-27T11:54:51.387800+00:00",
+        "sourceSha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1",
+        "disposition": "related_followup",
+        "reviewedAt": "2026-11-27T12:25:15.443387+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-evening-followup/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+        "title": "中国证监会发布《关于资本市场支持构建房地产发展新模式的意见》",
+        "indexDate": null,
+        "published_at": "2026-08-28T19:09:54+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+        "receivedAt": "2026-12-09T09:41:34.885826+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:34.885826+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-08-28T19:09:54+08:00",
+        "capturedAt": "2026-11-27T09:20:55.551966+00:00",
+        "sourceSha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+        "title": "关于就《公开募集证券投资基金运作管理办法（征求意见稿）》及配套规则公开征求意见的通知",
+        "indexDate": null,
+        "published_at": "2026-10-09T17:55:30+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+        "receivedAt": "2026-12-09T09:41:34.961152+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:34.961152+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-10-09T17:55:30+08:00",
+        "capturedAt": "2026-11-27T09:20:55.547717+00:00",
+        "sourceSha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+        "title": "《公开募集证券投资基金信息披露内容与格式准则第2号—定期报告的内容与格式》公开征求意见的反馈情况",
+        "indexDate": null,
+        "published_at": "2026-08-22T21:07:11+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+        "receivedAt": "2026-12-09T09:41:34.940669+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:34.940669+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-08-22T21:07:11+08:00",
+        "capturedAt": "2026-11-27T09:20:55.611085+00:00",
+        "sourceSha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+        "title": "《公开募集证券投资基金业绩比较基准指引》公开征求意见的反馈情况",
+        "indexDate": null,
+        "published_at": "2026-08-22T21:07:23+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+        "receivedAt": "2026-12-09T09:41:35.010987+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:35.010987+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-08-22T21:07:23+08:00",
+        "capturedAt": "2026-11-27T09:20:55.629726+00:00",
+        "sourceSha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+        "title": "《公开募集证券投资基金销售费用管理规定》公开征求意见的反馈情况",
+        "indexDate": null,
+        "published_at": "2026-08-22T21:07:22+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+        "receivedAt": "2026-12-09T09:41:35.101616+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:35.101616+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-08-22T21:07:22+08:00",
+        "capturedAt": "2026-11-27T09:20:55.628224+00:00",
+        "sourceSha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+        "title": "吴清主席在首届中国资本市场学术年会开幕式上的致辞",
+        "indexDate": null,
+        "published_at": "2026-11-14T11:56:08+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+        "receivedAt": "2026-12-09T09:41:35.014330+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:35.014330+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-11-14T11:56:08+08:00",
+        "capturedAt": "2026-11-27T09:20:55.713278+00:00",
+        "sourceSha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    },
+    {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+        "title": "统筹发展和安全 坚持开放与合作 奋力谱写资本市场“十五五”高质量发展新篇章——吴清主席在2026金融街论坛年会上的主题演讲",
+        "indexDate": null,
+        "published_at": "2026-10-19T18:21:29+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+        "receivedAt": "2026-12-09T09:41:35.031581+00:00",
+        "candidateCheckedAt": "2026-12-09T09:41:35.031581+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04"
+      },
+      "exactArchivedReview": {
+        "publication": "2026-10-19T18:21:29+08:00",
+        "capturedAt": "2026-11-27T09:20:55.742692+00:00",
+        "sourceSha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826",
+        "disposition": "historical_reference",
+        "reviewedAt": "2026-11-27T09:54:55.276535+00:00",
+        "reviewReceipt": "reports/research-policy-reviews/2026-11-27-capture-092054/receipt.json"
+      }
+    }
+  ],
+  "governmentAgenda": {
+    "article": {
+      "index": "gov_list",
+      "url": "https://www.gov.cn/yaowen/liebiao/202612/content_7088062.htm",
+      "title": "中共中央政治局召开会议 分析研究2027年经济工作 研究部署党风廉政建设和反腐败工作 中共中央总书记习近平主持会议",
+      "indexDate": "2026-12-07",
+      "published_at": "2026-12-07T14:11:00+08:00",
+      "published_at_precision": "second",
+      "timezone": "Asia/Shanghai",
+      "sha256": "bb86a7fca41ebf9a0301c12ccc70c1063625fb13d29e87fb9b1515e6c2dc75fa",
+      "receivedAt": "2026-12-09T09:41:35.071725+00:00",
+      "candidateCheckedAt": "2026-12-09T09:41:35.071725+00:00",
+      "featureReadyAt": null,
+      "signalEligible": false,
+      "status": "pending_review",
+      "revisionKey": "28660c0edc2afe00fd3069aa0bcf2992c8eef7118122bb22d1cb0bd24f9da788"
+    },
+    "firstBodyReceivedAt": "2026-12-08T15:41:39.396829+00:00",
+    "sameAsFirstBody": true,
+    "formalReviewAtCutoff": false,
+    "classification": "macro_agenda_candidate"
+  },
+  "csrcDocuments": {
+    "governance": {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7675583/content.shtml",
+        "title": "中国证监会有关部门负责人就公司治理专项行动进展情况答记者问",
+        "indexDate": null,
+        "published_at": "2026-12-06T18:27:39+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "53068b31f14e77f8f85db1ed9c2715682f15b54ee7ab481319f5590a1f1807d4",
+        "receivedAt": "2026-12-09T09:43:34.422472+00:00",
+        "candidateCheckedAt": "2026-12-09T09:43:34.422472+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "5202f87dc1bc4f99551fda0662beda7652aa5c3a7d437ce705fa14a1b0928c18"
+      },
+      "listedAt": "2026-12-06 17:30:47",
+      "registeredTitleMatched": false,
+      "classification": "existing_initiative_progress"
+    },
+    "insider_news": {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7675085/content.shtml",
+        "title": "中国证监会就《证券市场内幕交易案件行政处罚实施规则（征求意见稿）》公开征求意见",
+        "indexDate": null,
+        "published_at": "2026-12-04T17:25:32+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "4d6be5722e9a98a032ef2662707dd253e727e67925898e512f5a7e6a320e2492",
+        "receivedAt": "2026-12-09T09:43:34.419703+00:00",
+        "candidateCheckedAt": "2026-12-09T09:43:34.419703+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "dfdd4c65478a4547e0b06a72918a29ce441b9c7764ffec9f9ce43d42c700709f"
+      },
+      "listedAt": "2026-12-04 15:25:05",
+      "registeredTitleMatched": false,
+      "classification": "draft_consultation",
+      "consultationClosesOn": "2027-01-04",
+      "effectiveOn": null,
+      "noticeLink": "http://www.csrc.gov.cn/csrc/c101981/c7675133/content.shtml",
+      "notice": {
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7675133/content.shtml",
+        "receivedAt": "2026-12-09T09:43:34.550459+00:00",
+        "sha256": "393e15857e8e9b315aa1b0455848087a2c3b0e80accdfc656df117078b8460bd"
+      },
+      "draft": {
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7675133/7675133/files/%E9%99%84%E4%BB%B61%EF%BC%9A%E3%80%8A%E8%AF%81%E5%88%B8%E5%B8%82%E5%9C%BA%E5%86%85%E5%B9%95%E4%BA%A4%E6%98%93%E6%A1%88%E4%BB%B6%E8%A1%8C%E6%94%BF%E5%A4%84%E7%BD%9A%E5%AE%9E%E6%96%BD%E8%A7%84%E5%88%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89%E3%80%8B.pdf",
+        "receivedAt": "2026-12-09T09:43:34.682578+00:00",
+        "sha256": "0850281fd25c3dc9268f0bac7319c987295f220443502585ff11d8f3030a683b",
+        "pages": 11
+      },
+      "explanation": {
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7675133/7675133/files/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%B3%E4%BA%8E%E3%80%8A%E8%AF%81%E5%88%B8%E5%B8%82%E5%9C%BA%E5%86%85%E5%B9%95%E4%BA%A4%E6%98%93%E6%A1%88%E4%BB%B6%E8%A1%8C%E6%94%BF%E5%A4%84%E7%BD%9A%E5%AE%9E%E6%96%BD%E8%A7%84%E5%88%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89%E3%80%8B%E7%9A%84%E8%B5%B7%E8%8D%89%E8%AF%B4%E6%98%8E.pdf",
+        "receivedAt": "2026-12-09T09:43:34.671570+00:00",
+        "sha256": "d946339683bf2425ae291f1452f28a48f071b2df5668a4f121cba028b4fc10e7",
+        "pages": 7
+      }
+    },
+    "nonpublic_news": {
+      "article": {
+        "index": "csrc_home",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7675034/content.shtml",
+        "title": "中国证监会就《利用未公开信息交易案件行政处罚实施规则（征求意见稿）》公开征求意见",
+        "indexDate": null,
+        "published_at": "2026-12-04T17:26:24+08:00",
+        "published_at_precision": "second",
+        "timezone": "Asia/Shanghai",
+        "sha256": "b0de691b14e092cf373eda8b7050c93b48d5b718bade65ee05284094690b0417",
+        "receivedAt": "2026-12-09T09:43:34.431672+00:00",
+        "candidateCheckedAt": "2026-12-09T09:43:34.431672+00:00",
+        "featureReadyAt": null,
+        "signalEligible": false,
+        "status": "pending_review",
+        "revisionKey": "a5593d1e29302d44d5741af52ffd5392f39ec33fb236071947e34d801ba50bfd"
+      },
+      "listedAt": "2026-12-04 14:35:15",
+      "registeredTitleMatched": false,
+      "classification": "draft_consultation",
+      "consultationClosesOn": "2027-01-04",
+      "effectiveOn": null,
+      "noticeLink": "http://www.csrc.gov.cn/csrc/c101981/c7675016/content.shtml",
+      "notice": {
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7675016/content.shtml",
+        "receivedAt": "2026-12-09T09:43:34.565235+00:00",
+        "sha256": "3b49c560c01f6a52ccb34ff06f84c14121099b7579b4bbc798da14eda061f47a"
+      },
+      "draft": {
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7675016/7675016/files/%E9%99%84%E4%BB%B61%EF%BC%9A%E5%88%A9%E7%94%A8%E6%9C%AA%E5%85%AC%E5%BC%80%E4%BF%A1%E6%81%AF%E4%BA%A4%E6%98%93%E6%A1%88%E4%BB%B6%E8%A1%8C%E6%94%BF%E5%A4%84%E7%BD%9A%E5%AE%9E%E6%96%BD%E8%A7%84%E5%88%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89.pdf",
+        "receivedAt": "2026-12-09T09:43:34.672696+00:00",
+        "sha256": "f913090bb40541510b102a7374d03f9c34b1863b84e51802cac60aaf3534eb23",
+        "pages": 8
+      },
+      "explanation": {
+        "url": "https://www.csrc.gov.cn/csrc/c101981/c7675016/7675016/files/%E9%99%84%E4%BB%B62%EF%BC%9A%E3%80%8A%E5%88%A9%E7%94%A8%E6%9C%AA%E5%85%AC%E5%BC%80%E4%BF%A1%E6%81%AF%E4%BA%A4%E6%98%93%E6%A1%88%E4%BB%B6%E8%A1%8C%E6%94%BF%E5%A4%84%E7%BD%9A%E5%AE%9E%E6%96%BD%E8%A7%84%E5%88%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89%E3%80%8B%E8%B5%B7%E8%8D%89%E8%AF%B4%E6%98%8E.pdf",
+        "receivedAt": "2026-12-09T09:43:34.683600+00:00",
+        "sha256": "57c3460f5092b3b6dfe944bfde42de9c3a5086df96dd649a9e4dd420df2a038b",
+        "pages": 5
+      }
+    }
+  },
+  "csrcFeedRows": 18,
+  "csrcFeedNewest": "2026-12-06 17:30:47",
+  "forwardEligible": false,
+  "manifests": {
+    "20261209T094134Z-policy-dec09-crosscheck": "9ba1550cb740757e85204285183e8b55967b543ca7a6d747e482917ecc86d3ed",
+    "20261209T094334Z-csrc-dec09-documents": "6e7f64589d84e3efa383d553379a1e0f6fa858b3356426aa4267f6d7f35e3c40"
+  }
+}
