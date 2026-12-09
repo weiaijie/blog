@@ -100,7 +100,9 @@ PYTHONPATH=src "$etf_closeout_env/venv/bin/python" scripts/build_observation_clo
 
 结题复算可指定原公开批次清单哈希，并核对该批可见的评估归档。后续夜间发布不会进入这次复算。[固定公开批次验收](../reports/2026-12-04-closeout-publication-pin/README.md)
 
-用指定评估归档复算时，追加 `--archive` 和该归档的 SHA256。结题就绪时生成 `closeout/README.md` 和 `closeout/result.json`。截至北京时间 2026 年 12 月 3 日 22:20 的公开证据，结题工具返回 `observation_in_progress`，结题目录尚未生成。 [原字节全量验收](../reports/2026-12-04-clean-checkout-reproduction/README.md)
+需按历史查询时刻还原 GitHub 已读回的版本时，使用 `--public-readback-as-of`，传入带时区的时间。工具先核对公开目录回执，再使用所选批次的导出时点复算。[第 12 批切换至第 13 批的实际验收](../reports/2026-12-10-closeout-public-readback/README.md)
+
+用指定评估归档复算时，追加 `--archive` 和该归档的 SHA256。结题就绪时生成 `closeout/README.md` 和 `closeout/result.json`。第 13 批证据于 2026 年 12 月 9 日 22:26 完成 GitHub 读回核验，结题工具返回 `observation_in_progress`，结题目录尚未生成。[原时点复算](../reports/2026-12-10-closeout-public-readback/README.md)
 
 ## 里程碑
 

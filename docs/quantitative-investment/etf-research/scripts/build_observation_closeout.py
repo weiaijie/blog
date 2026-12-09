@@ -1,5 +1,7 @@
 """Reproduce the independent study closeout from the published evidence chain."""
 import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,9 +11,10 @@ from audit_forward_ledger import audit_forward_accounts
 from forward_milestones import publication_report
 from observation_evaluation_status import ARCHIVE_ID, latest_evaluation
 from observation_out_of_sample import VARIANT_NAMES
+from observation_public_readback import public_evidence
 from observation_sample_ledger import sample_ledger
 from run_research_observation import first_archive
-from etf_research.evidence_archive import safe_path
+from etf_research.evidence_archive import public_catalog_history_path, safe_path
 from etf_research.observation_experiment import MIN_EVENTS, MIN_QUARTERS, MIN_TEST
 from etf_research.policy_events import instant
 from etf_research.publication import create, read
@@ -116,10 +119,18 @@ def render(result):
              f"正式观察起点 {report['studyOrigin']['date']}，结题周年 {report['finalOn']}。"
              f"本报告按 {report['asOf']} 的封存评估复算。",'',
              f"评估归档 SHA256 `{result['evaluationReceipt']['archiveSha256']}`。"
-             f"公开证据链末端清单 SHA256 `{result['publishedManifestSha256']}`。",'',
-             f'正式比较每组至少需要 {MIN_TEST} 个成对日期、{MIN_QUARTERS} 个样本外季度，含政策组另需 {MIN_EVENTS} 个独立事件。','',
-             '| 比较 | 成对日期 | 尚缺日期 | 样本外季度 | 尚缺季度 | 独立政策事件 | 尚缺事件 | 结果 |',
-             '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |']
+             f"公开证据链末端清单 SHA256 `{result['publishedManifestSha256']}`。",'']
+    if 'publicReadback' in result:
+        proof = result['publicReadback']
+        lines.extend([
+            f"按 {result['publicReadbackAsOf']} 查询，公开证据共 {proof['batchCount']} 批，"
+            f"末批由 GitHub 于 {proof['verifiedAt']} 读回核验。", '',
+        ])
+    lines.extend([
+        f'正式比较每组至少需要 {MIN_TEST} 个成对日期、{MIN_QUARTERS} 个样本外季度，含政策组另需 {MIN_EVENTS} 个独立事件。','',
+        '| 比较 | 成对日期 | 尚缺日期 | 样本外季度 | 尚缺季度 | 独立政策事件 | 尚缺事件 | 结果 |',
+        '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
+    ])
     for name,group in report['comparisons'].items():
         row, missing = group['score'], group['shortfall']
         events = f"{row['independentEvents']} | {missing['policyEvents']}" if name in ('policy','combined') else '— | —'
@@ -259,15 +270,43 @@ def publication_catalog_at(project, catalog, manifest):
     raise ValueError('Requested publication manifest is not in the public catalog')
 
 
-def run(project, destination, *, archive=None, publication_manifest=None):
-    catalog = read(project/CATALOG)
-    if publication_manifest is not None:
-        catalog = publication_catalog_at(project,catalog,publication_manifest)
+def public_readback_selection(project, observed):
+    proof = public_evidence(project, observed)
+    if proof['status'] != 'verified':
+        return proof, None
+    catalog_path = safe_path(project, CATALOG)
+    expected = proof['catalogSha256']
+    raw = catalog_path.read_bytes()
+    if sha256(raw).hexdigest() != expected:
+        raw = safe_path(project, public_catalog_history_path(expected)).read_bytes()
+    if sha256(raw).hexdigest() != expected:
+        raise ValueError('Selected public read-back catalog bytes differ')
+    catalog = json.loads(raw)
+    if (catalog['head']['manifestSha256'] != proof['manifestSha256'] or
+            len(catalog['batches']) != proof['batchCount']):
+        raise ValueError('Selected public catalog differs from its read-back proof')
+    return proof, catalog
+
+
+def run(project, destination, *, archive=None, publication_manifest=None, public_readback_as_of=None):
+    readback = {}
+    if public_readback_as_of is not None:
+        if publication_manifest is not None:
+            raise ValueError('Choose a public read-back time or an explicit publication manifest')
+        proof, catalog = public_readback_selection(project,public_readback_as_of)
+        readback = dict(publicReadbackAsOf=public_readback_as_of.isoformat(), publicReadback=proof)
+        if catalog is None:
+            return dict(status='public_evidence_'+proof['status'],**readback)
+    else:
+        catalog = read(project/CATALOG)
+        if publication_manifest is not None:
+            catalog = publication_catalog_at(project,catalog,publication_manifest)
     with TemporaryDirectory(prefix='etf-closeout-') as temp:
         evidence = Path(temp)/'evidence'
         provenance = audit(project,catalog,destination=evidence)
         root, store = evidence/'ledger', evidence/'pack/archive'
         result=from_evidence(project,root,store,provenance,archive=archive)
+        result.update(readback)
         if result['status']=='ready':
             report = result['evaluation']
             observed = instant(report['asOf'])
@@ -287,20 +326,26 @@ def run(project, destination, *, archive=None, publication_manifest=None):
         output.write(document)
     return dict(status='ready',evaluationArchiveSha256=result['evaluationReceipt']['archiveSha256'],
                 publishedThrough=result['publishedThrough'],
-                publishedManifestSha256=result['publishedManifestSha256'])
+                publishedManifestSha256=result['publishedManifestSha256'],**readback)
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,type=Path,help='New directory for the reproducible closeout')
     parser.add_argument('--archive',help='Reproduce a published evaluation by its archive SHA256')
-    parser.add_argument('--publication-manifest',help='Restore only through this public evidence manifest SHA256')
+    publication = parser.add_mutually_exclusive_group()
+    publication.add_argument('--publication-manifest',help='Restore only through this public evidence manifest SHA256')
+    publication.add_argument('--public-readback-as-of',type=instant,
+                             help='Use only the GitHub catalog already verified at this timestamp')
     args=parser.parse_args()
     if args.archive is not None and not ARCHIVE_ID.fullmatch(args.archive):
         parser.error('Expected a 64-character evaluation SHA256')
     if args.publication_manifest is not None and not ARCHIVE_ID.fullmatch(args.publication_manifest):
         parser.error('Expected a 64-character publication manifest SHA256')
-    result=run(ROOT,args.output,archive=args.archive,publication_manifest=args.publication_manifest)
+    if args.public_readback_as_of is not None and args.public_readback_as_of > datetime.now(timezone.utc):
+        parser.error('Public read-back time cannot be in the future')
+    result=run(ROOT,args.output,archive=args.archive,publication_manifest=args.publication_manifest,
+               public_readback_as_of=args.public_readback_as_of)
     print(json.dumps(result,ensure_ascii=False,allow_nan=False))
 
 

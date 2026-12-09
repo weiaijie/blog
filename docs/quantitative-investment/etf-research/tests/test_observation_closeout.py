@@ -17,6 +17,7 @@ from observation_economic_audit import audit_economic_windows
 from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
 from observation_out_of_sample import calendar_plan, evaluate
 from test_observation_out_of_sample import FINAL, observations
+from etf_research.policy_events import instant
 from etf_research.publication import create, encoded, read, sha
 
 ORIGIN = dict(date='2025-10-09',archiveVerifiedAt='2025-10-09T19:40:03+08:00')
@@ -32,6 +33,21 @@ class StudyCloseoutTests(unittest.TestCase):
                      economics=dict(selectedWindows=38,matchedWindows=9,gaps={}),coverage=[])
         return dict(status='evaluation_available',studyOrigin=ORIGIN,finalOn='2026-10-09',asOf=STAMP,
                     comparisons={key:deepcopy(group) for key in closeout.VARIANT_NAMES})
+
+    def test_readback_waiting_does_not_fall_back_to_current_catalog(self):
+        now = instant(STAMP)
+        with TemporaryDirectory() as directory:
+            output = Path(directory)/'closeout'
+            with (patch.object(closeout,'public_evidence',return_value=dict(status='awaiting_readback')),
+                  patch.object(closeout,'audit') as audit):
+                status = closeout.run(ROOT,output,public_readback_as_of=now)
+            self.assertEqual(status['status'],'public_evidence_awaiting_readback')
+            self.assertEqual(status['publicReadbackAsOf'],STAMP)
+            self.assertFalse(output.exists())
+            audit.assert_not_called()
+            with self.assertRaisesRegex(ValueError,'Choose a public read-back time'):
+                closeout.run(ROOT,output,publication_manifest='1'*64,public_readback_as_of=now)
+
 
     def test_no_origin_or_unverified_evaluation_cannot_be_exported_as_result(self):
         with patch.object(closeout,'first_archive',return_value=None):
