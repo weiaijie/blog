@@ -681,6 +681,7 @@ def verify_midterm_review(project, root, store, observed):
     """Rebuild the first published six-month review and check its later copies."""
     from datetime import datetime, time
 
+    from observation_continuity import audit as audit_continuity
     from observation_out_of_sample import evaluate, midterm_review
     from observation_policy_event_accounting import audit_policy_events
     from observation_sample_accounting import fold_sample_accounting, verify_midterm_denominator
@@ -738,7 +739,8 @@ def verify_midterm_review(project, root, store, observed):
     if policy is not None and policy['reviewedDuringStudy'] != saved['policy']['independentEventIds']:
         raise ValueError('Midterm policy event inventory differs from its source receipts')
     return dict(view, status='reproduced', review=saved, firstReceipt=first, verifiedCopies=len(sealed),
-                holdoutAccounting=accounting, policyEventAccounting=policy)
+                holdoutAccounting=accounting, policyEventAccounting=policy,
+                collectionContinuity=audit_continuity(root,store,cutoff,include_decision_timing=True))
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):
@@ -971,7 +973,8 @@ def main():
             from observation_continuity import audit as audit_continuity
 
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
-            result['continuity'] = audit_continuity(destination/'ledger', destination/'pack/archive', observed)
+            result['continuity'] = audit_continuity(destination/'ledger', destination/'pack/archive', observed,
+                                                    include_decision_timing=True)
         if args.calendar_window_audit:
             from observation_calendar_window_audit import audit as audit_calendar_windows
 

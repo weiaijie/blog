@@ -50,6 +50,31 @@ def receipt(ready, fields, *, manual=False, slot=False):
 
 
 class ObservationContinuityTests(unittest.TestCase):
+    def test_full_archive_timing_distinguishes_actual_decision_from_deadline(self):
+        actual = when('2026-11-30T08:52:01')
+        observed = when('2026-11-30T09:00:00')
+        latest = dict(startedAt=actual.isoformat(),archivedAt='2026-11-30T08:52:05+08:00',
+                      archiveSha256='a'*64,receiptSha256='b'*64,availableVariants={'baseline':True},featureGaps={})
+        legacy = receipt('2026-11-27T19:40:04',FULL)
+        cases = ((actual,'available_at_decision'), (actual+timedelta(microseconds=1),'after_decision_by_deadline'),
+                 (when('2026-11-30T08:55:00'),'after_decision_by_deadline'),
+                 (when('2026-11-30T08:55:00.000001'),'after_deadline'), (None,'no_qualified_archive'))
+        with patch('observation_decision_status.decision_row',return_value=dict(status='eligible_inputs',latest=latest)):
+            for ready,status in cases:
+                with self.subTest(status=status,ready=ready):
+                    entries = [legacy]
+                    if ready is not None:
+                        proof,record = receipt('2026-11-30T08:25:06',FULL,slot=True)
+                        proof['archiveVerifiedAt'] = ready.isoformat()
+                        entries.append((proof,record))
+                    result = decision_timing(ROOT,PACK,DAY,NEXT,entries,observed)['qualifiedArchiveAtDecision']
+                    self.assertEqual(result['status'],status)
+                    self.assertEqual(result['scheduledDeadlineAt'],'2026-11-30T08:55:00+08:00')
+                    if ready is not None:
+                        self.assertEqual(result['earliestArchive']['archivedAt'],ready.isoformat())
+                    else:
+                        self.assertIsNone(result['earliestArchive'])
+
     def test_sealed_decision_cutoff_controls_live_source_timing(self):
         records = [receipt('2026-11-30T08:25:05',FULL,slot=True)]
         latest = dict(startedAt='2026-11-30T00:24:00+00:00',archivedAt='2026-11-30T00:26:00+00:00',

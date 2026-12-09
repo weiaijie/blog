@@ -283,6 +283,12 @@ def render(result):
             unknown = sum(len(row['unresolvedTailDueEntries']) for row in rows)
             lines.append(f"中期截止时另有 {cross} 个已核跨季度日期，"
                          f"以及 {unknown} 个因日历缺证待核的已知尾部日期。")
+        continuity = midterm.get('collectionContinuity')
+        if continuity is not None:
+            counts = continuity['qualifiedAtActualDecision']
+            lines.append(f"首 {continuity['targetSessions']} 个应采交易日已核 {continuity['trackedSessions']} 日。"
+                         f"其中 {counts.get('available_at_decision',0)} 日在实际决定前已取得完整归档，"
+                         f"{counts.get('after_decision_by_deadline',0)} 日在决定之后仍赶上 08:55 截止。")
     lines.extend(['','## 原 18 户模拟账户',''])
     account_readback = result.get('forwardPublicReadback')
     if account_readback is not None and account_readback['status']=='verified':

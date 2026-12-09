@@ -1,5 +1,6 @@
 """Audit the initial 20 scheduled exchange sessions against archived evidence."""
 import argparse
+from collections import Counter
 from datetime import datetime, time, timedelta, timezone
 import json
 from pathlib import Path
@@ -86,9 +87,28 @@ def decision_timing(root, store, session, next_day, records, observed):
                             archiveSha256=receipt['archiveSha256'], receiptSha256=receipt['receiptSha256'],
                             availableVariants=receipt['availableVariants'], featureGaps=receipt['featureGaps'])
     attempts = [view_attempt(receipt,record) for receipt,record in records]
+    first = min((attempt for attempt in attempts if attempt['qualified']
+                 and attempt['qualificationEvidence']['timer']['state']=='scheduled_slot_verified'
+                 and instant(attempt['archivedAt'])<=observed),
+                key=lambda attempt:instant(attempt['archivedAt']),default=None)
+    full = None if first is None else {key:first[key] for key in ('id','archiveSha256','archivedAt')}
+    ready = instant(first['archivedAt']) if first else None
+    nominal = deadline(next_day) if next_day is not None else None
+    if cutoff is None:
+        full_state = 'decision_unverified'
+    elif ready is None:
+        full_state = 'no_qualified_archive'
+    elif ready<=cutoff:
+        full_state = 'available_at_decision'
+    elif ready<=nominal:
+        full_state = 'after_decision_by_deadline'
+    else:
+        full_state = 'after_deadline'
     return dict(entryDay=next_day.isoformat() if next_day else None,
                 status=state,eveningCutoffAt=evening.isoformat(),decision=accepted,
-                sources=source_timing(attempts,evening,cutoff,observed))
+                sources=source_timing(attempts,evening,cutoff,observed),
+                qualifiedArchiveAtDecision=dict(status=full_state, earliestArchive=full,
+                                                scheduledDeadlineAt=nominal.isoformat() if nominal else None))
 
 
 def session_row(day, next_day, records, issues, observed):
@@ -138,17 +158,20 @@ def audit(root,store,observed,*,include_decision_timing=False):
             row['decisionTiming']=decision_timing(root,store,day,following,records,observed)
         rows.append(row)
     closed=[row for row in rows if row['cutoffPassed']]
-    return dict(schemaVersion=1,asOf=observed.astimezone(TZ).isoformat(),
-                targetSessions=WINDOW,trackedSessions=len(rows),completedWindows=len(closed),
-                collecting=len(closed)<WINDOW,
-                calendarUnknownYear=unknown if len(calendar)<=WINDOW else None,
-                daysWithScheduledArchive=sum(row['scheduledAttempts']>0 for row in rows),
-                daysWithVerifiedTimer=sum(row['verifiedSlots']>0 for row in rows),
-                qualifiedOnTime=sum(row['qualification']=='on_time' for row in rows),
-                missedCutoffRuns=gap_runs(closed,lambda row:row['qualification']!='on_time'),
-                notOnTimeBySource={key:sum(row['sources'][key]['status']!='on_time' for row in closed)
-                                 for key in SOURCES},
-                days=rows)
+    result = dict(schemaVersion=1,asOf=observed.astimezone(TZ).isoformat(),
+                  targetSessions=WINDOW,trackedSessions=len(rows),completedWindows=len(closed),
+                  collecting=len(closed)<WINDOW,
+                  calendarUnknownYear=unknown if len(calendar)<=WINDOW else None,
+                  daysWithScheduledArchive=sum(row['scheduledAttempts']>0 for row in rows),
+                  daysWithVerifiedTimer=sum(row['verifiedSlots']>0 for row in rows),
+                  qualifiedOnTime=sum(row['qualification']=='on_time' for row in rows),
+                  missedCutoffRuns=gap_runs(closed,lambda row:row['qualification']!='on_time'),
+                  notOnTimeBySource={key:sum(row['sources'][key]['status']!='on_time' for row in closed)
+                                     for key in SOURCES},days=rows)
+    if include_decision_timing:
+        counts = Counter(row['decisionTiming']['qualifiedArchiveAtDecision']['status'] for row in rows)
+        result['qualifiedAtActualDecision'] = dict(sorted(counts.items()))
+    return result
 
 
 def main():
