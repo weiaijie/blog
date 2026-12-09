@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-09T19:02:28.983879+00:00",
+  "publicManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "accountReadbackReceipt": "reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json",
+  "readOnlyLoopback": true,
+  "staticResponses": 25,
+  "publicBatchClock": [
+    {
+      "queriedAt": "2026-12-09T22:26:16.488897+08:00",
+      "batchCount": 12
+    },
+    {
+      "queriedAt": "2026-12-09T22:26:16.488898+08:00",
+      "batchCount": 13
+    }
+  ],
+  "qualifiedAtDecision": {
+    "available_at_decision": 8,
+    "decision_unverified": 1
+  },
+  "fourthLabelClock": [
+    {
+      "queriedAt": "2026-12-09T20:15:04.639283+08:00",
+      "status": "pending_archive",
+      "readyAt": null
+    },
+    {
+      "queriedAt": "2026-12-09T20:15:04.639284+08:00",
+      "status": "evidence_complete",
+      "readyAt": "2026-12-09T12:15:04.639284+00:00"
+    }
+  ],
+  "accounts": {
+    "through": "2026-12-09",
+    "accounts": 18,
+    "valuationSessions": 25,
+    "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc"
+  },
+  "sourceCommit": "04f31aa8f8d7b89ad8656ffa0583103fccd95caa",
+  "rawSourceArchiveSha256": "cf7ef395a21bec6dc0e3a6f3fc75ef44b56418f9cf78ab1d4c32b6f08bbc09c6",
+  "historicalSourceVersions": {
+    "originalCommit": "d95d1222c84ce36c2569eb4091109500b648d63f",
+    "files": {
+      ".gitattributes": {
+        "original": "01cbc65b90edeb4c1d5c0bdb288f884d04c944de82fd6c034b44a6fc3dd39eee",
+        "recovered": "974f8b21cec59c988f099935f27e6fa96c0cd9618d42c3a92416cf072c7a679c"
+      },
+      "docs/LONG_TERM_RESEARCH.md": {
+        "original": "02b1d4ca8cb1f9a3be9b2ef396f1da22f2373fc70aef21db7eff652183d73da4",
+        "recovered": "9d81f8a0e5922368693a42efe6d256d52e6ec45ce76892e00523313f9488c0de"
+      },
+      "frontend/src/views/ForwardMilestones.vue": {
+        "original": "0c758718a0a4800433ac0b21a94f25ae8597df411d2c6b5b691d1542a0c5e352",
+        "recovered": "b35bfa5cc1c8077b3f6976debd37ae2bd78a7932d294e419e26d8c910daa51de"
+      }
+    }
+  },
+  "deployedFilesKnownToScheduledArchive": 24
+}

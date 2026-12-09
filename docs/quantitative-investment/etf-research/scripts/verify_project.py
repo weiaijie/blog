@@ -20,6 +20,7 @@ ENGINE_FILES = ('forward.py', 'baselines.py', 'accounting.py', 'data.py')
 # These files advance with the repository. The historical release still pins
 # their original bytes for reproduction at its Git commit.
 VERSIONED_RELEASE_FILES = {
+    '.gitattributes',
     'CONTINUATION.md',
     'DATA_SOURCES.md',
     'PROJECT_PLAN.md',
@@ -27,6 +28,7 @@ VERSIONED_RELEASE_FILES = {
     'config/archive_inventory.json',
     'docs/CURRENT_STATUS.md',
     'docs/DAILY_PIPELINE.md',
+    'docs/LONG_TERM_RESEARCH.md',
     'docs/OPERATIONS_CLOSURE.md',
     'docs/WORKBENCH_PLAN.md',
     'frontend/src/App.vue',
@@ -35,6 +37,7 @@ VERSIONED_RELEASE_FILES = {
     'frontend/src/main.ts',
     'frontend/src/state.ts',
     'frontend/src/views/Compare.vue',
+    'frontend/src/views/ForwardMilestones.vue',
     'frontend/src/views/NewWindows.vue',
     'frontend/src/views/ObservationContinuity.vue',
     'frontend/src/views/ObservationCoverage.vue',
