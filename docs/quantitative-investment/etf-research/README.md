@@ -32,18 +32,23 @@
 
 ## 使用方式
 
-在工作台右上角设置日期、本金、费用和配比。模型回放使用所选模型；配比比较与固定模型比较明确分开。方案默认只保存在当前浏览器，可导出JSON或生成链接，Agent请求清单由同一份参数生成并携带数据版本。旧方案恢复为原冻结样本；近期版含公告开盘停牌约束，见[近期数据准入与操作验收](reports/2026-11-13-recent-data/README.md)。
+在「模型回测」页面设置模型、日期、本金、费用和配比，选择逐日回放或计算完整区间。在回测和比较页面均可通过「研究设置与保存」保存、导入方案或生成 Agent 请求清单。方案默认只保存在当前浏览器，复现链接携带数据版本和方案参数。旧方案恢复为原冻结样本；近期版含公告开盘停牌约束，见[近期数据准入与操作验收](reports/2026-11-13-recent-data/README.md)。
 
 旧 [行情页](http://10.1.1.120:18766/market.html) 和 [完整研究页](http://10.1.1.120:18766/backtest.html) 保留。报告使用其自身归档参数，不能当作新方案运行结果。
 
 ## 本地验证
 
-项目Python依赖见requirements-lock.txt；本次验证为Ubuntu Python 3.12.16。前端在frontend目录使用Node 22.12以上，执行npm ci、npm test、npm run build。
+全项目验证在独立 Ubuntu 的 Python 3.12.16 环境中进行。分析依赖和 PDF 证据解析依赖分别锁在 `requirements-lock.txt` 和 `requirements-evidence.txt`，完整性检查、公开证据复算和全量测试均使用两份锁文件。跨主机复制时按[结题复算](docs/LONG_TERM_RESEARCH.md#结题复算)导出原始 Git 字节。
 
-    python verify_snapshot.py
-    python scripts/verify_project.py
-    PYTHONPATH=src python -m unittest discover -s tests -v
-    python scripts/reproduce.py
+```bash
+python -m pip install -r requirements-lock.txt -r requirements-evidence.txt
+python verify_snapshot.py
+python scripts/verify_project.py
+PYTHONPATH=src:scripts python -m unittest discover -s tests -v
+python scripts/reproduce.py
+```
+
+前端在 `frontend/` 使用 Node 22.12 以上，执行 `npm ci`、`npm test`、`npm run build`。
 
 build_risk_report.py默认使用固定research.json，不会猜测最新前瞻目录；新检查点须显式指定输入。旧清单应在对应提交核验。
 
