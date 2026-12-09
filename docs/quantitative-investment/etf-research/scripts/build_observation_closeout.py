@@ -295,7 +295,10 @@ def render(result):
         continuity = midterm.get('collectionContinuity')
         if continuity is not None:
             counts = continuity['qualifiedAtActualDecision']
-            lines.append(f"首 {continuity['targetSessions']} 个应采交易日已核 {continuity['trackedSessions']} 日。"
+            scope = ("从研究起点至中期截止，"
+                     if continuity.get('scope')=='from_study_origin'
+                     else f"首 {continuity['targetSessions']} 个应采交易日中，")
+            lines.append(f"{scope}已核 {continuity['trackedSessions']} 个应采日。"
                          f"其中 {counts.get('available_at_decision',0)} 日在实际决定前已取得完整归档，"
                          f"{counts.get('after_decision_by_deadline',0)} 日在决定之后仍赶上 08:55 截止。")
     lines.extend(['','## 原 18 户模拟账户',''])

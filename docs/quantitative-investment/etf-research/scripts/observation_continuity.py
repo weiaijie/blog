@@ -1,4 +1,4 @@
-"""Audit the initial 20 scheduled exchange sessions against archived evidence."""
+"""Audit scheduled exchange sessions against archived evidence."""
 import argparse
 from collections import Counter
 from datetime import datetime, time, timedelta, timezone
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from observation_monthly import SOURCES, availability, gap_runs
 from observation_policy_inputs import expected_slots
-from observation_status import archive_index, expected_days, parse_day, production_paths, view_attempt
+from observation_status import archive_index, day_row, expected_days, parse_day, production_paths, view_attempt
 from etf_research.admission import completed_date
 from etf_research.observation_decision_receipt import deadline
 from etf_research.observation_slots import POLL_TIMES, RETRY_TIME, scheduled_slot
@@ -140,20 +140,29 @@ def session_row(day, next_day, records, issues, observed):
                 archiveIssues=issues)
 
 
-def audit(root,store,observed,*,include_decision_timing=False):
+def audit(root,store,observed,*,include_decision_timing=False,study_origin=None):
     config=read(root/'config/research_observation.json')
-    start=parse_day(config['observationEarliestDate'])
+    start=parse_day(study_origin['date'] if study_origin else config['observationEarliestDate'])
+    origin_clock=instant(study_origin['archiveVerifiedAt']) if study_origin else None
     through=completed_date(observed)
     # Look beyond the latest completed session only to identify the next known cutoff.
     calendar,unknown=expected_days(root,start,through+timedelta(days=31),observed=observed)
-    planned=tuple(day for day in calendar[:WINDOW] if day<=through)
+    planned=tuple(day for day in (calendar if study_origin else calendar[:WINDOW]) if day<=through)
     entries,errors=archive_index(root,store,config,observed,days=planned) if planned else ({},{})
-    rows=[]
+    rows,acquisition_states=[],Counter()
     for i,day in enumerate(planned):
         following=calendar[i+1] if i+1<len(calendar) else None
         key=day.isoformat()
         records=entries.get(key,())
+        if origin_clock is not None:
+            records=[pair for pair in records if instant(pair[0]['archiveVerifiedAt'])>=origin_clock]
         row=session_row(day,following,records,errors.get(key,[]),observed)
+        if study_origin:
+            status=day_row(key,True,{key:records},errors)['status']
+            acquisition_states[status]+=1
+            first=next((receipt for receipt,_ in records if receipt['forwardEligible']),None)
+            row.update(acquisitionStatus=status, firstQualifiedArchive=None if first is None else
+                       dict(archiveSha256=first['archive'],archivedAt=first['archiveVerifiedAt']))
         if include_decision_timing:
             row['decisionTiming']=decision_timing(root,store,day,following,records,observed)
         rows.append(row)
@@ -171,6 +180,12 @@ def audit(root,store,observed,*,include_decision_timing=False):
     if include_decision_timing:
         counts = Counter(row['decisionTiming']['qualifiedArchiveAtDecision']['status'] for row in rows)
         result['qualifiedAtActualDecision'] = dict(sorted(counts.items()))
+    if study_origin:
+        missing_year=unknown if unknown is not None and unknown<=through.year else None
+        result.update(scope='from_study_origin',studyOrigin=study_origin,targetSessions=len(planned),
+                      collecting=len(closed)<len(planned) or missing_year is not None,calendarUnknownYear=missing_year,
+                      acquisition=dict(expected=len(planned),qualified=acquisition_states['qualified'],
+                                       statuses=dict(acquisition_states),missingCalendarYear=missing_year))
     return result
 
 

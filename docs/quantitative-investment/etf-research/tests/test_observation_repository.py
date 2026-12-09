@@ -113,6 +113,16 @@ class ObservationRepositoryTests(unittest.TestCase):
                 self.assertEqual(checked['firstReceipt'],first_receipt)
                 self.assertEqual(checked['verifiedCopies'],2)
                 self.assertEqual(checked['review'],snap['midtermReview'])
+                continuity = checked['collectionContinuity']
+                self.assertEqual(continuity['scope'],'from_study_origin')
+                self.assertGreater(continuity['trackedSessions'],20)
+                self.assertEqual(continuity['days'][0]['day'],'2026-05-28')
+                self.assertEqual(continuity['days'][-1]['day'],'2026-11-27')
+                self.assertEqual(continuity['acquisition'],snap['midtermReview']['acquisition'])
+                with patch('observation_continuity.audit',
+                           return_value=dict(acquisition=dict(continuity['acquisition'],qualified=1))):
+                    with self.assertRaisesRegex(ValueError,'Midterm acquisition differs'):
+                        verify_midterm_review(ROOT,restored,pack/'archive',second)
                 self.assertEqual(instant(policy_audit.call_args.args[2]['asOf']),boundary)
                 self.assertEqual(checked['policyEventAccounting']['reviewedDuringStudy'],['after-start'])
                 policy_audit.return_value = {'reviewedDuringStudy':['late']}

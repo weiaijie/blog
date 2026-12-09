@@ -815,9 +815,12 @@ def verify_midterm_review(project, root, store, observed):
     policy = audit_policy_events(root,store,at_midterm) if saved['policy']['status']=='verified' else None
     if policy is not None and policy['reviewedDuringStudy'] != saved['policy']['independentEventIds']:
         raise ValueError('Midterm policy event inventory differs from its source receipts')
+    continuity = audit_continuity(root,store,cutoff,include_decision_timing=True,study_origin=origin)
+    if continuity['acquisition'] != saved['acquisition']:
+        raise ValueError('Midterm acquisition differs from the daily evidence inventory')
     return dict(view, status='reproduced', review=saved, firstReceipt=first, verifiedCopies=len(sealed),
                 holdoutAccounting=accounting, policyEventAccounting=policy,
-                collectionContinuity=audit_continuity(root,store,cutoff,include_decision_timing=True))
+                collectionContinuity=continuity)
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):
@@ -915,6 +918,8 @@ def main():
                         help='Reproduce a month and count study stages at the archived cutoff')
     checks.add_argument('--continuity', action='store_true',
                         help='Reproduce coverage of the first 20 scheduled sessions from public evidence')
+    parser.add_argument('--since-study-origin', action='store_true',
+                        help='With --continuity, check every due session from the verified study origin')
     checks.add_argument('--calendar-window-audit', action='store_true',
                         help='Reconcile the calendar and boundary exclusions of registered five-session windows')
     checks.add_argument('--sample-ledger', action='store_true',
@@ -947,6 +952,8 @@ def main():
     args = parser.parse_args()
     if args.sample_ledger_day is not None and not args.sample_ledger:
         parser.error('--sample-ledger-day requires --sample-ledger')
+    if args.since_study_origin and not args.continuity:
+        parser.error('--since-study-origin requires --continuity')
     if args.label_journal is not None and args.label_batch is None:
         parser.error('--label-journal requires --label-batch')
     if args.preseal_expectation is not None and args.label_accounting is None:
@@ -1048,10 +1055,16 @@ def main():
                 destination/'ledger', destination/'pack/archive', args.monthly_coverage, observed)
         if args.continuity:
             from observation_continuity import audit as audit_continuity
+            from run_research_observation import first_archive
 
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
-            result['continuity'] = audit_continuity(destination/'ledger', destination/'pack/archive', observed,
-                                                    include_decision_timing=True)
+            ledger, store = destination/'ledger', destination/'pack/archive'
+            origin = first_archive(ledger,store,observed) if args.since_study_origin else None
+            if args.since_study_origin and origin is None:
+                result['continuity'] = dict(status='observation_origin_pending',asOf=observed.isoformat())
+            else:
+                result['continuity'] = audit_continuity(ledger,store,observed,include_decision_timing=True,
+                                                        study_origin=origin)
         if args.calendar_window_audit:
             from observation_calendar_window_audit import audit as audit_calendar_windows
 

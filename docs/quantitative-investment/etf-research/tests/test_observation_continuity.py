@@ -137,6 +137,19 @@ class ObservationContinuityTests(unittest.TestCase):
         self.assertEqual(row['slots'][0]['unconfirmed'][0]['id'],'20261127T114000Z-18f4f01f')
         self.assertEqual(row['slots'][1]['state'],'upcoming')
 
+    def test_study_scope_ignores_preorigin_archive_on_the_origin_session(self):
+        origin = dict(date=str(DAY),archiveVerifiedAt='2026-11-27T19:40:10+08:00')
+        before = receipt('2026-11-27T19:40:09',FULL)
+        after = receipt('2026-11-27T19:40:11',('policy','market'))
+        with patch('observation_continuity.archive_index',return_value=({str(DAY):[before,after]},{})):
+            full = audit(ROOT,PACK,when('2026-11-27T22:20:00'),study_origin=origin)
+            startup = audit(ROOT,PACK,when('2026-11-27T22:20:00'))
+        self.assertEqual(full['acquisition'],dict(expected=1,qualified=0,statuses={'partial':1},
+                                                  missingCalendarYear=None))
+        self.assertIsNone(full['days'][0]['firstQualifiedArchive'])
+        self.assertEqual(full['days'][0]['scheduledAttempts'],1)
+        self.assertEqual(startup['days'][0]['scheduledAttempts'],2)
+
     def test_weekend_timer_confirmed_and_first_full_data_late(self):
         initial=receipt('2026-11-27T19:40:11',('policy','market'))
         weekend=receipt('2026-11-28T08:25:05',('policy','510300','market'),slot=True)
