@@ -7,7 +7,7 @@ from decimal import Decimal as D, ROUND_HALF_UP, localcontext
 from fractions import Fraction
 import json
 
-from forward_milestones import ROOT, prove_milestones, reconcile_milestone, report
+from forward_milestones import ROOT, WINDOWS, anniversary, prove_milestones, reconcile_milestone, report
 from observation_price_inputs import admitted_operation, admitted_prices, published_account_bundle
 from etf_research.accounting import money
 from etf_research.baselines import RULES, SCENARIOS, SYMBOLS, fill_price
@@ -186,6 +186,60 @@ def published_forward_inputs(root, observed):
     return state, metrics, prices, days, folder
 
 
+def audit_period_metrics(rows, found, subject, *, annualized=False):
+    nav = [D(row['endingEquityCny']) for row in rows]
+    duration = (date.fromisoformat(rows[-1]['day'])-date.fromisoformat(rows[0]['day'])).days
+    gain = float((nav[-1]-nav[0])/nav[0])
+    drawdown, recovery = anniversary_drawdown(rows,nav)
+    rate = at_least4 = at_least5 = None
+    if annualized:
+        with localcontext() as context:
+            context.prec = 40
+            rate = float(((nav[-1]/nav[0]).ln()*D('365.25')/duration).exp()-1)
+        # Integer powers preserve exact comparisons at the return thresholds.
+        wealth = (Fraction(nav[-1])/Fraction(nav[0]))**1461
+        at_least4 = wealth>=Fraction('1.04')**(4*duration)
+        at_least5 = wealth>=Fraction('1.05')**(4*duration)
+    expected = dict(netReturn=gain,maxCloseDrawdown=float(drawdown),netAnnualized=rate)
+    if (D(found['initialCny'])!=nav[0] or D(found['endingCny'])!=nav[-1]
+            or D(found['netPnlCny'])!=nav[-1]-nav[0]
+            or any(not same_rate(found[key], value) for key,value in expected.items())
+            or found['atLeast4Pct'] is not at_least4 or found['atLeast5Pct'] is not at_least5):
+        raise ValueError(f'{subject} return, drawdown or threshold differs')
+    if found['recovery'] != recovery:
+        raise ValueError(f'{subject} drawdown recovery differs')
+    trades = sum(row['trades'] for row in rows)
+    fees = {metric:sum((D(symbol[field]) for row in rows for symbol in row['symbols'].values()),D(0))
+            for field,metric in zip(COSTS,COST_METRICS,strict=True)}
+    fees['totalCostCny'] = sum(fees.values())
+    if trades != found['trades'] or any(value!=D(found[key]) for key,value in fees.items()):
+        raise ValueError(f'{subject} trades or costs differ')
+    return dict(**expected,calendarDays=duration,atLeast4Pct=at_least4,atLeast5Pct=at_least5,
+                recovery=recovery,trades=trades,**{key:str(value) for key,value in fees.items()})
+
+
+def audit_benchmarks(checked, metrics, subject):
+    for name, row in checked.items():
+        found = metrics[name]
+        strategy, scenario = name.rsplit('_',1)
+        if (found['strategy'],found['scenario']) != (strategy,scenario):
+            raise ValueError(f'{subject} strategy or fee scenario differs for {name}')
+        for key, comparator in (('netReturnVsBond','bond_hold_'),('netReturnVsCash','cash_')):
+            difference = row['netReturn']-checked[comparator+scenario]['netReturn']
+            if not same_rate(found[key],difference):
+                raise ValueError(f'{subject} benchmark differs for {name}')
+            row[key] = difference
+
+
+def audit_progress(accounts, metrics):
+    if set(metrics)!=set(accounts):
+        raise ValueError('Progress accounts differ from the audited ledger')
+    checked = {name:audit_period_metrics(account['days'],metrics[name],f'Progress for {name}')
+               for name,account in accounts.items()}
+    audit_benchmarks(checked,metrics,'Progress')
+    return dict(checkedAccounts=len(checked),accounts=checked)
+
+
 def audit_anniversaries(accounts, milestones):
     checks = []
     for milestone in milestones:
@@ -193,6 +247,8 @@ def audit_anniversaries(accounts, milestones):
         review = dict(months=months,anniversary=milestone['anniversary'],state=state,checkedAccounts=0)
         checks.append(review)
         if state!='complete':
+            if milestone.get('accounts') is not None:
+                raise ValueError(f'Incomplete anniversary exposes account results at {months} months')
             continue
         through = milestone['endSession']
         metrics = milestone['accounts']
@@ -205,43 +261,9 @@ def audit_anniversaries(accounts, milestones):
             if (len(rows)!=count or count<2 or rows[-1]['day']!=through or through<milestone['anniversary']
                     or rows[-2]['day']>=milestone['anniversary']):
                 raise ValueError('Anniversary valuation does not end on the first eligible close')
-            nav = [D(row['endingEquityCny']) for row in rows]
-            duration = (date.fromisoformat(through)-date.fromisoformat(rows[0]['day'])).days
-            gain = float((nav[-1]-nav[0])/nav[0])
-            drawdown, recovery = anniversary_drawdown(rows,nav)
-            annualized = at_least4 = at_least5 = None
-            if months>=12:
-                with localcontext() as context:
-                    context.prec = 40
-                    annualized = float(((nav[-1]/nav[0]).ln()*D('365.25')/duration).exp()-1)
-                # Raise both sides to integer powers to compare against the targets exactly.
-                wealth = (Fraction(nav[-1])/Fraction(nav[0]))**1461
-                at_least4 = wealth>=Fraction('1.04')**(4*duration)
-                at_least5 = wealth>=Fraction('1.05')**(4*duration)
-            found = metrics[name]
-            expected = dict(netReturn=gain,maxCloseDrawdown=float(drawdown),netAnnualized=annualized)
-            if (D(found['initialCny'])!=nav[0] or D(found['endingCny'])!=nav[-1]
-                    or D(found['netPnlCny'])!=nav[-1]-nav[0]
-                    or any(not same_rate(found[key],value) for key,value in expected.items())
-                    or found['atLeast4Pct'] is not at_least4 or found['atLeast5Pct'] is not at_least5):
-                raise ValueError(f'Anniversary return, drawdown or threshold differs for {name} at {months} months')
-            if found['recovery'] != recovery:
-                raise ValueError(f'Anniversary drawdown recovery differs for {name} at {months} months')
-            trades = sum(row['trades'] for row in rows)
-            fees = {metric:sum((D(symbol[field]) for row in rows for symbol in row['symbols'].values()),D(0))
-                    for field,metric in zip(COSTS,COST_METRICS,strict=True)}
-            fees['totalCostCny'] = sum(fees.values())
-            if trades != found['trades'] or any(value!=D(found[key]) for key,value in fees.items()):
-                raise ValueError(f'Anniversary trades or costs differ for {name} at {months} months')
-            checked[name] = dict(**expected,calendarDays=duration,atLeast4Pct=at_least4,atLeast5Pct=at_least5,
-                                 recovery=recovery,trades=trades,**{key:str(value) for key,value in fees.items()})
-        for name, row in checked.items():
-            found = metrics[name]
-            scenario = found['scenario']
-            for key, comparator in (('netReturnVsBond','bond_hold_'),('netReturnVsCash','cash_')):
-                difference = row['netReturn']-checked[comparator+scenario]['netReturn']
-                if not same_rate(found[key],difference):
-                    raise ValueError(f'Anniversary benchmark differs for {name} at {months} months')
+            checked[name] = audit_period_metrics(rows,metrics[name],f'Anniversary for {name} at {months} months',
+                                                 annualized=months>=12)
+        audit_benchmarks(checked,metrics,'Anniversary')
         review.update(endSession=through,publication=milestone['publication'],
                       checkedAccounts=len(checked),accounts=checked)
     return checks
@@ -329,7 +351,7 @@ def audit_opening_history(root, state, data, observed):
         predecessorFileSha256=sha(prior_path)))
 
 
-def audit_forward_accounts(root, observed, *, milestones=None):
+def audit_forward_accounts(root, observed, *, milestones=None, progress=None):
     selected = published_forward_inputs(root, observed)
     if selected is None:
         return dict(status='no_verified_publication', asOf=observed.astimezone(TZ).isoformat())
@@ -354,7 +376,11 @@ def audit_forward_accounts(root, observed, *, milestones=None):
             raise ValueError(f'{key}: {error}') from error
     if milestones is None:
         milestones = prove_milestones(root,state,observed,metrics)['milestones']
+    expected_windows = [(months,anniversary(START,months).isoformat()) for months in WINDOWS]
+    if [(row['months'],row['anniversary']) for row in milestones] != expected_windows:
+        raise ValueError('Anniversary dates differ from the frozen forward account schedule')
     anniversaries = audit_anniversaries(accounts,milestones)
+    progress_evidence = audit_progress(accounts,metrics['progress'] if progress is None else progress)
     opening = audit_opening_history(root,state,data,observed)
     return dict(schemaVersion=1, status='verified', asOf=observed.astimezone(TZ).isoformat(),
                 through=state['as_of'], valuationSessions=len(days), returnIntervals=len(days)-1,
@@ -363,7 +389,7 @@ def audit_forward_accounts(root, observed, *, milestones=None):
                 fillsOutsideDailyRange=sum(len(row['fillsOutsideDailyRange']) for row in accounts.values()),
                 publicationAvailableAt=instant(prices['availableAt']).astimezone(TZ).isoformat(),
                 operation=folder.relative_to(root).as_posix(), sourceEvidence=prices['evidence'], accounts=accounts,
-                anniversaryEvidence=anniversaries, openingEvidence=opening)
+                progressEvidence=progress_evidence, anniversaryEvidence=anniversaries, openingEvidence=opening)
 
 
 def main():

@@ -383,12 +383,12 @@ def run(project, destination, *, archive=None, publication_manifest=None, public
             result['sampleLedger'] = sample_ledger(root,store,observed,assessment=(result['evaluationReceipt'],report),
                                                   include_fold_accounting=True)
             if result['forward'] is not None:
-                if public_readback_as_of is None:
-                    accounting = audit_forward_accounts(project,observed)
-                else:
-                    account_time = instant(result['forwardPublicReadback']['hostReadyAt'])
-                    accounting = audit_forward_accounts(project,account_time,milestones=result['forward']['milestones'])
-                if accounting.get('checkpointSha256') != result['forward']['checkpointSha256']:
+                forward = result['forward']
+                account_time = (observed if public_readback_as_of is None
+                                else instant(result['forwardPublicReadback']['hostReadyAt']))
+                accounting = audit_forward_accounts(project,account_time,milestones=forward['milestones'],
+                                                    progress=forward['progress'])
+                if accounting.get('checkpointSha256') != forward['checkpointSha256']:
                     raise ValueError('Forward accounting audit uses a different published checkpoint')
                 if (public_readback_as_of is not None
                         and accounting.get('operation') != result['forwardPublicReadback']['operation']):

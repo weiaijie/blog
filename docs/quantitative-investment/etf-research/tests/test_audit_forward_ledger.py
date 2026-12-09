@@ -9,7 +9,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 
-from audit_forward_ledger import audit_anniversaries, audit_opening_history, published_forward_inputs, reconcile_account
+from audit_forward_ledger import (
+    audit_anniversaries, audit_opening_history, audit_progress, published_forward_inputs, reconcile_account,
+)
 from etf_research.accounting import Dividend
 from etf_research.policy_events import instant
 from forward_milestones import screen
@@ -77,6 +79,22 @@ class ForwardLedgerAuditTests(unittest.TestCase):
         self.assertEqual(annual['recovery']['recoveredOn'],str(days[4]))
         self.assertEqual(annual['recovery']['troughToRecoverySessions'],1)
         self.assertEqual(two['checkedAccounts'],0)
+        progress = screen(portfolios,days)
+        self.assertIsNone(audit_progress(accounts,progress)['accounts']['monthly_50_50_base']['netAnnualized'])
+        cases = (
+            ('netAnnualized', .04, 'return, drawdown or threshold differs'),
+            ('maxCloseDrawdown', 0.0, 'return, drawdown or threshold differs'),
+            ('recovery', None, 'drawdown recovery differs'),
+            ('netReturnVsBond', 0.0, 'Progress benchmark differs'),
+        )
+        for field, altered, reason in cases:
+            with self.subTest(progress=field):
+                changed = deepcopy(progress)
+                changed['monthly_50_50_base'][field] = altered
+                with self.assertRaisesRegex(ValueError, reason):
+                    audit_progress(accounts,changed)
+        with self.assertRaisesRegex(ValueError,'Incomplete anniversary exposes account results'):
+            audit_anniversaries(accounts,[dict(windows[2],accounts=progress)])
         windows[2].update(state='complete',endSession=str(days[7]),valuationSessions=8,
                           accounts=screen(portfolios,days[:8],annualized=True),publication=publication)
         two = audit_anniversaries(accounts,windows)[2]

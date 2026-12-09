@@ -616,7 +616,7 @@ class StudyCloseoutTests(unittest.TestCase):
                 verifiedValuations=378,fillsOutsideDailyRange=0,openingEvidence=origin)))
             self.assertIn('原始检查点 2026-11-05、2026-11-06 与后续账本逐户对账',origin_text)
             self.assertIn('2026-11-09T17:10:08+08:00，接续 2026-11-06 日检查点',origin_text)
-            with_accounts = dict(ready, forward=dict(checkpointSha256='a'*64))
+            with_accounts = dict(ready, forward=dict(checkpointSha256='a'*64,progress={},milestones=[]))
             accounting = dict(checkpointSha256='a'*64, verifiedValuations=378)
             full_output = Path(directory)/'report-with-forward-accounts'
             with (patch.object(closeout,'audit'), patch.object(closeout,'from_evidence',return_value=with_accounts),
@@ -639,7 +639,7 @@ class StudyCloseoutTests(unittest.TestCase):
                     published_output = Path(directory)/'public-historical-account-report'
                     result = closeout.run(ROOT,published_output,public_readback_as_of=now)
                     self.assertEqual(result['forwardPublicReadback']['operation'],'older')
-                    audit_accounts.assert_called_with(ROOT,instant(account_time),milestones=[])
+                    audit_accounts.assert_called_with(ROOT,instant(account_time),milestones=[],progress={})
                     audit_accounts.return_value = dict(accounting,operation='newer')
                     with self.assertRaisesRegex(ValueError,'different GitHub publication'):
                         closeout.run(ROOT,Path(directory)/'mismatched-account-operation',public_readback_as_of=now)
