@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "journalSha256": "8caffafd4a3e19041c4b546f11b880f6c5819f52002785465e742e6c9c1fe3e5",
+  "completedMorningInvocations": 24,
+  "distinctTargetDays": 8,
+  "verifiedRetries": {
+    "already_qualified": 12
+  },
+  "qualifiedAtDecision": {
+    "available_at_decision": 8
+  },
+  "rejectedMissingFutureMorning": "2026-12-10",
+  "lastMorning": {
+    "day": "2026-12-09",
+    "targetSession": "2026-12-08",
+    "initial": "fbd7f0ab132bccab538bcb0019698c752fc8102dded96dfd2601a4f21b24ba00",
+    "retry": {
+      "receiptPath": "reports/research-observation/archives/2026-12-08/20261209T002500Z-72a01c47.json",
+      "receiptSha256": "fbd7f0ab132bccab538bcb0019698c752fc8102dded96dfd2601a4f21b24ba00",
+      "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+      "archivedAt": "2026-12-09T00:25:04.915770+00:00"
+    },
+    "decisionTiming": {
+      "entryDay": "2026-12-09",
+      "status": "eligible_inputs",
+      "eveningCutoffAt": "2026-12-08T22:20:00+08:00",
+      "decision": {
+        "cutoffAt": "2026-12-09T08:52:00.861704+08:00",
+        "archivedAt": "2026-12-09T00:52:15.311051+00:00",
+        "archiveSha256": "734aed3615aa0a09d6acc16d71a0a3d45d8765b0b4084f81ae59aef135b23f59",
+        "receiptSha256": "fe633486792ddd831580e9542d10afe8343dbe51b5cf90a8ecc8840037d950a7",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        },
+        "featureGaps": {}
+      },
+      "sources": {
+        "policy": {
+          "timing": "same_evening",
+          "firstVerifiedAt": "2026-12-08T19:40:03.802988+08:00",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b"
+        },
+        "510300": {
+          "timing": "later_before_decision",
+          "firstVerifiedAt": "2026-12-09T08:25:04.915770+08:00",
+          "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07"
+        },
+        "511010": {
+          "timing": "later_before_decision",
+          "firstVerifiedAt": "2026-12-09T08:25:04.915770+08:00",
+          "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07"
+        },
+        "turnover": {
+          "timing": "same_evening",
+          "firstVerifiedAt": "2026-12-08T19:40:03.802988+08:00",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b"
+        },
+        "margin": {
+          "timing": "later_before_decision",
+          "firstVerifiedAt": "2026-12-09T08:25:04.915770+08:00",
+          "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07"
+        }
+      },
+      "qualifiedArchiveAtDecision": {
+        "status": "available_at_decision",
+        "earliestArchive": {
+          "id": "20261209T002500Z-72a01c47",
+          "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+          "archivedAt": "2026-12-09T00:25:04.915770+00:00"
+        },
+        "scheduledDeadlineAt": "2026-12-09T08:55:00+08:00"
+      }
+    }
+  }
+}
