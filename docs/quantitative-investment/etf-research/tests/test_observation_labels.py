@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from audit_observation_repository import PROTOCOL, reproduce_training_labels
 from observation_label_accounting_audit import audit_book, match_sealed_book, reconcile_complete_payload
+from observation_label_pnl import daily_components, label_pnl_attribution
 from observation_labels import assemble_label, check_opens, label_window, match_opening, serial_results
 from etf_research.baselines import SCENARIOS
 from etf_research.accounting import Dividend
@@ -222,12 +223,39 @@ class OpeningAndLabelTests(unittest.TestCase):
                     match_sealed_book(book,sealed[allocation][scenario])
                     dividend=D(book['orders'].get('510300',{}).get('filled',0))*event.per_share
                     self.assertEqual(D(book['daily'][2]['dividendReceivableCny']),dividend)
+                    attribution=daily_components(book)
+                    self.assertEqual(attribution[2][2]['dividends'],dividend)
+                    self.assertEqual(attribution[3][2]['dividends'],D(0))
                     payment=book['daily'][3]
                     self.assertEqual(D(payment['cashCny'])-D(payment['availableCashCny']),dividend)
                     self.assertEqual(D(book['daily'][4]['cashCny']),D(book['daily'][4]['availableCashCny']))
                     sealed[allocation][scenario]['marks'][4] = '1'
                     with self.assertRaisesRegex(ValueError,'disagree with the sealed label'):
                         match_sealed_book(book,sealed[allocation][scenario])
+
+    def test_paired_pnl_reconciles_all_scenarios_and_rejects_unsealed_or_misaligned_marks(self):
+        window=label_window(ROOT,DAY)
+        data=admitted_prices(ROOT,window.last,instant(read(PROOF)['observedAt']))['data']
+        tradable={'510300':'tradable','511010':'tradable'}
+        cases={
+            allocation:{scenario:audit_book(data,window.anchor,window.sessions,tradable,weight,cost)
+                        for scenario,cost in SCENARIOS.items()}
+            for allocation,weight in (('stock_bond_50_50',D('.5')),('bond_100',D(0)))
+        }
+        accounting=dict(status='sealed_label_reconciled', verifiedPrefix=list(map(str,window.sessions)),cases=cases)
+        result=label_pnl_attribution(accounting)
+        self.assertEqual(set(result['scenarios']),set(SCENARIOS))
+        for scenario, attribution in result['scenarios'].items():
+            with self.subTest(scenario=scenario):
+                mix, bond = (cases[name][scenario] for name in ('stock_bond_50_50','bond_100'))
+                expected=D(mix['daily'][-1]['equityCny'])-D(bond['daily'][-1]['equityCny'])
+                self.assertEqual(D(attribution['netPnlDifferenceCny']),expected)
+                self.assertEqual(sum(map(D,attribution['totalComponentsCny'].values())),expected)
+        unsealed=label_pnl_attribution(dict(accounting,status='diagnostic_marks_only'))
+        self.assertIsNone(unsealed['scenarios'])
+        cases['bond_100']['base']['daily'][-1]['day']='2027-01-01'
+        with self.assertRaisesRegex(ValueError,'identical trading sessions'):
+            label_pnl_attribution(accounting)
 
     def test_scheduled_archive_retains_actual_ready_clock_and_rejects_damage(self):
         with tempfile.TemporaryDirectory() as directory:
