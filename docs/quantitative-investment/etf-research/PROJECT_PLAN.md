@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+工作台首屏已并列显示 18 户估值日、四只 ETF 回测行情截止和独立研究最近合格日。桌面、手机和 Agent 已同源核验，缺证与刷新失败有明确状态。[上线与对账](reports/2026-12-10-workbench-data-status/README.md)
+
 独立财政部试采已能跨批次追踪候选版本、正文实收、归档就绪及同哈希审核。12 月 10 日新取证从第二盘恢复，归并为原第 117 号令的同一版本。[逐次回执](reports/2026-12-10-mof-policy-version-timeline/README.md)
 
 从 GitHub 原字节在独立 Ubuntu 目录复算冻结历史、核对工作台构建和第 13 批前瞻证据。前瞻预测集成测试补齐正式截止时间与实验代码哈希。[全量回归](reports/2026-12-10-full-regression/README.md)

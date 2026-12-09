@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { apiUrl } from '../domain';
-import { getJson } from '../state';
+import { getJson, market, options } from '../state';
 
 type Comparison = 'policy' | 'etf' | 'margin' | 'combined';
 type Gates = { pairs: number; folds: number; policyEvents: number };
@@ -14,6 +14,8 @@ type Assessment = {
 type Progress = {
   reportedAt: string;
   firstQualifiedArchive: { date: string; midtermOn: string; finalOn: string } | null;
+  latestQualifiedEvidence: { session: string; status: string } | null;
+  sessions: { day: string; expected: boolean; status: string }[];
   counts: { expected: number; qualified: number };
   decisionCounts: { expected: number; eligibleInputDays: number };
   labelCounts: { due: number; ready: number; holding: number };
@@ -48,6 +50,18 @@ const data = ref<Progress>();
 const busy = ref(false);
 const failed = ref(false);
 const lifecycle = new AbortController();
+const admittedThrough = computed(() => {
+  const through = options.value?.evidence?.through;
+  return through === options.value?.last ? through : undefined;
+});
+const qualifiedThrough = computed(() => {
+  const archive = data.value?.latestQualifiedEvidence;
+  return archive?.status === 'verified' ? archive.session : undefined;
+});
+const awaitingDay = computed(() => {
+  const latest = data.value?.sessions.find(row => row.expected);
+  return latest?.status !== 'qualified' ? latest?.day : undefined;
+});
 const milestones = computed(() => {
   const origin = data.value?.firstQualifiedArchive;
   return origin ? [
@@ -115,6 +129,31 @@ onBeforeUnmount(() => lifecycle.abort());
 </script>
 
 <template>
+  <section class="home-data-status" aria-labelledby="home-data-heading">
+    <h2 id="home-data-heading">当前数据状态</h2>
+    <dl class="data-cutoffs">
+      <div>
+        <dt>18 户前瞻估值</dt>
+        <dd><time v-if="market?.asOf" :datetime="market.asOf">{{ market.asOf }}</time><span v-else>待核验</span></dd>
+        <dd v-if="market" class="cutoff-note">{{ market.sessions }} 个收盘估值日</dd>
+      </div>
+      <div>
+        <dt>四只 ETF 回测行情</dt>
+        <dd><time v-if="admittedThrough" :datetime="admittedThrough">{{ admittedThrough }}</time><span v-else>待核验</span></dd>
+        <dd v-if="admittedThrough" class="cutoff-note">最新核验版截止日</dd>
+      </div>
+      <div aria-live="polite">
+        <dt>独立研究资料</dt>
+        <dd><time v-if="qualifiedThrough" :datetime="qualifiedThrough">{{ qualifiedThrough }}</time><span v-else>待核验</span></dd>
+        <dd v-if="data || failed" class="cutoff-note">
+          <span v-if="data">{{ data.counts.qualified }} / {{ data.counts.expected }} 日合格</span>
+          <span v-if="awaitingDay"> · {{ awaitingDay }} 尚未合格</span>
+          <span v-if="data?.latestQualifiedEvidence?.status === 'unverified'"> · 原件待核验</span>
+          <span v-if="failed">{{ data ? ' · 刷新失败，显示上次读数' : '读取失败' }}</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
   <section class="panel" aria-labelledby="research-checklist-title" :aria-busy="busy">
     <div class="section-head">
       <h2 id="research-checklist-title">独立前瞻研究</h2>
@@ -191,6 +230,21 @@ onBeforeUnmount(() => lifecycle.abort());
 </template>
 
 <style scoped>
+.home-data-status { margin-block: 0 18px; }
+.home-data-status h2 { color: var(--workbench-muted); font-size: .91rem; margin: 0 0 7px; }
+.data-cutoffs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--workbench-border);
+  border-radius: 6px;
+  background: var(--workbench-surface);
+}
+.data-cutoffs > div { min-width: 0; padding: 10px 14px; }
+.data-cutoffs > div + div { border-inline-start: 1px solid var(--workbench-border); }
+.data-cutoffs dt { font-size: .87rem; font-weight: 600; }
+.data-cutoffs dd { margin: 3px 0 0; font-weight: 700; font-size: 1.17rem; font-variant-numeric: tabular-nums; }
+.data-cutoffs .cutoff-note { color: var(--workbench-muted); font-weight: 400; font-size: .82rem; }
 .study-timeline {
   padding: 14px;
   margin-block: 0 10px;
@@ -229,6 +283,11 @@ onBeforeUnmount(() => lifecycle.abort());
 .gate-metrics { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; }
 .gate-metrics small { display: block; color: var(--workbench-muted); }
 @media (max-width: 740px) {
+  .data-cutoffs { grid-template-columns: minmax(0, 1fr); }
+  .data-cutoffs > div { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 8px; align-items: baseline; }
+  .data-cutoffs > div + div { border-inline-start: 0; border-block-start: 1px solid var(--workbench-border); }
+  .data-cutoffs dd { margin: 0; }
+  .data-cutoffs .cutoff-note { grid-column: 1 / -1; margin-top: 2px; }
   .study-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .checklist, .gate-groups { grid-template-columns: minmax(0, 1fr); }
 }
