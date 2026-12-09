@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "testedAt": "2026-12-09T19:52:29.025811+00:00",
+  "preparationSha256": "743805e43fa51a5ed5cbdc9b51b964f391d890f3bee60ebeafc9fbb3d663c076",
+  "originalExpectationSha256": "c629428a9fef9ddc5781e96f067798c055d4c260520abe397ad951a00bc38938",
+  "results": {
+    "original": {
+      "exitCode": 0,
+      "status": "verified",
+      "comparison": {
+        "entryDay": "2026-12-03",
+        "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+        "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "inputDifferences": [],
+        "resultDifferences": [],
+        "matchedCases": 6,
+        "matchedMarks": 36,
+        "expectationMarketCutoff": "2026-12-09T17:10:15.281450+08:00",
+        "formalEvidenceCutoff": "2026-12-09T12:15:00.914204+00:00",
+        "status": "matched",
+        "publicPrefix": {
+          "manifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+          "citedCutoff": "2026-12-08T22:20:00.656876+08:00",
+          "batchId": "20261208T142000656876Z-5affe962",
+          "evidenceCutoff": "2026-12-08T14:20:00.656876+00:00",
+          "sealedAt": "2026-12-08T14:20:06.627117+00:00",
+          "status": "verified"
+        },
+        "expectationSha256": "c629428a9fef9ddc5781e96f067798c055d4c260520abe397ad951a00bc38938"
+      }
+    },
+    "unknown_manifest": {
+      "exitCode": 2,
+      "status": "preseal_check_failed",
+      "comparison": {
+        "entryDay": "2026-12-03",
+        "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+        "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "inputDifferences": [],
+        "resultDifferences": [],
+        "matchedCases": 6,
+        "matchedMarks": 36,
+        "expectationMarketCutoff": "2026-12-09T17:10:15.281450+08:00",
+        "formalEvidenceCutoff": "2026-12-09T12:15:00.914204+00:00",
+        "status": "preseal_public_prefix_unknown",
+        "publicPrefix": {
+          "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "citedCutoff": "2026-12-08T22:20:00.656876+08:00",
+          "status": "preseal_public_prefix_unknown"
+        },
+        "expectationSha256": "86f61ba3e4ee8bed333a083c118dc24ec1405a4a22bdf41fe0cdbf78e89ae562"
+      }
+    },
+    "incorrect_cutoff": {
+      "exitCode": 2,
+      "status": "preseal_check_failed",
+      "comparison": {
+        "entryDay": "2026-12-03",
+        "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+        "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "inputDifferences": [],
+        "resultDifferences": [],
+        "matchedCases": 6,
+        "matchedMarks": 36,
+        "expectationMarketCutoff": "2026-12-09T17:10:15.281450+08:00",
+        "formalEvidenceCutoff": "2026-12-09T12:15:00.914204+00:00",
+        "status": "preseal_public_prefix_cutoff_mismatch",
+        "publicPrefix": {
+          "manifestSha256": "97eb644e8ce2c6b6d6e847f3fbb5505b718d72e8a2d2192d6e4f1de2705055b6",
+          "citedCutoff": "2026-11-27T00:00:00+08:00",
+          "batchId": "20261208T142000656876Z-5affe962",
+          "evidenceCutoff": "2026-12-08T14:20:00.656876+00:00",
+          "sealedAt": "2026-12-08T14:20:06.627117+00:00",
+          "status": "preseal_public_prefix_cutoff_mismatch"
+        },
+        "expectationSha256": "29020ef9c13b6ca54c156725ce581fbb570a608334a30879a7a8f95eb16f42b1"
+      }
+    },
+    "earlier_real_prefix": {
+      "exitCode": 2,
+      "status": "preseal_check_failed",
+      "comparison": {
+        "entryDay": "2026-12-03",
+        "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+        "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "inputDifferences": [],
+        "resultDifferences": [],
+        "matchedCases": 6,
+        "matchedMarks": 36,
+        "expectationMarketCutoff": "2026-12-09T17:10:15.281450+08:00",
+        "formalEvidenceCutoff": "2026-12-09T12:15:00.914204+00:00",
+        "status": "preseal_public_prefix_decision_mismatch",
+        "publicPrefix": {
+          "manifestSha256": "59782b9e7905f0af106ee7b8e60783bd3b77c41c0d4b8c069080187b2f118e0c",
+          "citedCutoff": "2026-12-02T14:20:00.650816+00:00",
+          "batchId": "20261202T142000650816Z-583f5a79",
+          "evidenceCutoff": "2026-12-02T14:20:00.650816+00:00",
+          "sealedAt": "2026-12-02T14:20:05.566476+00:00",
+          "status": "preseal_public_prefix_decision_mismatch"
+        },
+        "expectationSha256": "b4a58cc361734d927b40815a8edbb365d14fc19f94cb10cce989f5d9de4de2a6"
+      }
+    }
+  },
+  "fifthWindow": {
+    "agentPath": "/api/v1/research/observation?day=2026-12-04&asOf=2026-12-09T19%3A50%3A54.475414%2B00%3A00",
+    "apiSha256": "bdde4f4df70bb30fb407b90d03636a145533216581f100618f40c119beec57de",
+    "sourceAsOf": "2026-12-09T19:50:54.475414+00:00",
+    "entryDay": "2026-12-04",
+    "holdingDays": [
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10"
+    ],
+    "status": "holding_period_incomplete",
+    "verifiedCloses": 4,
+    "opening": "opening_matched",
+    "notBefore": "2026-12-10T16:00:00+08:00",
+    "readyAt": null
+  },
+  "targetedTests": 15,
+  "sourceFiles": 8891
+}

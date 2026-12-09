@@ -8,7 +8,9 @@ from pathlib import Path
 from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
-from audit_observation_repository import CATALOG, audit, compare_verified_preseal, verify_label_batch, verify_session_label
+from audit_observation_repository import (
+    CATALOG, audit, compare_verified_preseal, verify_label_batch, verify_session, verify_session_label,
+)
 from check_session_transition import check_operation
 from observation_decision_status import decision_row
 from observation_label_run_audit import audit_run, read_journal
@@ -212,6 +214,35 @@ def git_evidence_objects(project, revision):
     return object_format, commit, objects
 
 
+def preseal_public_prefix(project, destination, catalog, checked, expected, entry):
+    """Bind a matching calculation to the earlier archive it claims to have used."""
+    manifest = expected['independentPublicManifestSha256']
+    cited_cutoff = instant(expected['independentPublicCutoff'])
+    proof = dict(manifestSha256=manifest, citedCutoff=cited_cutoff.isoformat())
+    batch = next((row for row in checked['batchTimeline'] if row['packManifestSha256'] == manifest), None)
+    if batch is not None:
+        proof.update(batchId=batch['batchId'], evidenceCutoff=batch['evidenceCutoffAt'], sealedAt=batch['sealedAt'])
+    elif manifest == catalog['seed']['manifestSha256']:
+        seed = safe_path(project, catalog['seed']['pack'])
+        proof.update(batchId=None, evidenceCutoff=read(seed/'index.json')['asOf'], sealedAt=None)
+    else:
+        return dict(proof, status='preseal_public_prefix_unknown')
+    if instant(proof['evidenceCutoff']) != cited_cutoff:
+        return dict(proof, status='preseal_public_prefix_cutoff_mismatch')
+    if proof['sealedAt'] is not None and instant(proof['sealedAt']) > instant(expected['marketAsOf']):
+        return dict(proof, status='preseal_public_prefix_sealed_late')
+
+    earlier = verify_session(project, destination, entry, proof['evidenceCutoff'])
+    if earlier['status'] != 'eligible_inputs' or earlier['decision'] != expected['decision']:
+        return dict(proof, status='preseal_public_prefix_decision_mismatch')
+    actual_opening = sorted(earlier['opening']['receipts'], key=lambda row: row['receipt'])
+    if actual_opening != sorted(expected['openingReceipts'], key=lambda row: row['receipt']):
+        return dict(proof, status='preseal_public_prefix_opening_mismatch')
+    if earlier['label']['receipt'] is not None:
+        return dict(proof, status='preseal_public_prefix_already_has_label')
+    return dict(proof, status='verified')
+
+
 def verify_prepared(project, report, *, spool=None, label_journal=None, preseal_expectation=None,
                     git_index=False, git_commit=None):
     """Check a candidate after the prepared raw-byte delta has been overlaid."""
@@ -287,6 +318,11 @@ def verify_prepared(project, report, *, spool=None, label_journal=None, preseal_
             decision = decision_row(root, store, entry, cutoff, planned=True)
             formal = verify_session_label(project, root, store, entry, cutoff, decision)
             comparison = compare_verified_preseal(root, expected, formal, cutoff)
+            if comparison['status'] == 'matched' and expected.get('schemaVersion') == 2:
+                prefix = preseal_public_prefix(project, destination, catalog, checked, expected, entry)
+                comparison['publicPrefix'] = prefix
+                if prefix['status'] != 'verified':
+                    comparison['status'] = prefix['status']
             result['presealComparison'] = dict(comparison, expectationSha256=sha256(body).hexdigest())
     result.update(publishedEvidence=checked, labelBatches=labels)
     if git_check:

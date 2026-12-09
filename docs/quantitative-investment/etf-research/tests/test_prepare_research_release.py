@@ -30,6 +30,8 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                 ('preseal_evidence_after_cutoff', True, 2),
                 ('awaiting_formal_label', True, 2),
                 ('different_results', True, 2),
+                ('preseal_public_prefix_unknown', True, 2),
+                ('preseal_public_prefix_cutoff_mismatch', True, 2),
                 ('matched', True, 0),
             ):
                 with self.subTest(status=status, strict=strict):
@@ -42,6 +44,38 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                     report = json.loads(output.getvalue())
                     self.assertEqual(report['presealComparison']['status'], status)
                     self.assertEqual(report['status'], 'preseal_check_failed' if expected_code else 'verified')
+
+    def test_prefix_binds_the_original_cutoff_and_inputs(self):
+        entry = date(2026, 11, 30)
+        cutoff = '2026-11-30T22:20:00+08:00'
+        sealed = '2026-11-30T22:20:06+08:00'
+        manifest = '1'*64
+        batch = dict(packManifestSha256=manifest, batchId='prior-batch',
+                     evidenceCutoffAt=cutoff, sealedAt=sealed)
+        catalog = dict(seed=dict(manifestSha256='2'*64))
+        checked = dict(batchTimeline=[batch])
+        expected = dict(independentPublicManifestSha256=manifest, independentPublicCutoff=cutoff,
+                        marketAsOf='2026-12-04T17:10:00+08:00', decision={'archiveSha256':'3'*64},
+                        openingReceipts=[{'receipt':'b'}, {'receipt':'a'}])
+        earlier = dict(status='eligible_inputs', decision=expected['decision'],
+                       opening={'receipts':list(reversed(expected['openingReceipts']))}, label={'receipt':None})
+
+        def check(value):
+            return release.preseal_public_prefix(ROOT, ROOT, catalog, checked, value, entry)['status']
+
+        with patch.object(release, 'verify_session', return_value=earlier) as restore:
+            self.assertEqual(check(dict(expected, independentPublicManifestSha256='0'*64)),
+                             'preseal_public_prefix_unknown')
+            self.assertEqual(check(dict(expected, independentPublicCutoff='2026-11-29T22:20:00+08:00')),
+                             'preseal_public_prefix_cutoff_mismatch')
+            self.assertEqual(check(dict(expected, marketAsOf=cutoff)), 'preseal_public_prefix_sealed_late')
+            restore.assert_not_called()
+            self.assertEqual(check(expected), 'verified')
+            restore.assert_called_once_with(ROOT, ROOT, entry, cutoff)
+            self.assertEqual(check(dict(expected, openingReceipts=[])), 'preseal_public_prefix_opening_mismatch')
+            earlier['label']['receipt'] = {'archiveSha256':'4'*64}
+            self.assertEqual(check(expected), 'preseal_public_prefix_already_has_label')
+
 
     def test_strict_preseal_check_requires_an_expectation_file(self):
         errors = StringIO()
@@ -189,6 +223,18 @@ class CombinedResearchReleaseTests(unittest.TestCase):
                 compare.assert_called_once_with(ledger, expected, formal, cutoff)
                 self.assertEqual(with_comparison['presealComparison'],
                                  dict(status='preseal_evidence_after_cutoff', expectationSha256=sha(expectation)))
+                expected['schemaVersion'] = 2
+                expectation.write_text(json.dumps(expected),encoding='utf-8')
+                unknown = {'status':'preseal_public_prefix_unknown'}
+                with (patch.object(release, 'decision_row', return_value=decision),
+                      patch.object(release, 'verify_session_label', return_value=formal),
+                      patch.object(release, 'compare_verified_preseal', return_value={'status':'matched'}),
+                      patch.object(release, 'preseal_public_prefix', return_value=unknown) as check_prefix):
+                    with_bad_origin = release.verify_prepared(project,report,preseal_expectation=expectation)
+                check_prefix.assert_called_once_with(project, check.call_args.kwargs['destination'],
+                                                     read(catalog), audited, expected, entry)
+                self.assertEqual(with_bad_origin['presealComparison'],
+                                 dict(status=unknown['status'], publicPrefix=unknown, expectationSha256=sha(expectation)))
                 late = dict(audited['batchTimeline'][-1],
                             sealedAt=(OBSERVED+timedelta(microseconds=1)).isoformat())
                 audited['batchTimeline'][-1] = late
