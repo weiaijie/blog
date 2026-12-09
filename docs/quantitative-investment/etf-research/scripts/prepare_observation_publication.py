@@ -7,7 +7,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from audit_observation_repository import CATALOG, audit
-from etf_research.evidence_archive import public_catalog_history_path, public_catalog_proof_path, safe_path
+from etf_research.evidence_archive import public_catalog_history_path, safe_path
 from etf_research.policy_events import instant
 from etf_research.publication import create, lock, read, sha
 from pack_observation_evidence import put
@@ -77,14 +77,13 @@ def prepare(project, spool, output, *, catalog_path=None, observed=None):
             raise ValueError('Verified preparation differs from the selected publication boundary')
         prepared = dict(catalog,batches=rows,head=dict(batchId=pending[-1],manifestSha256=latest))
         create(output/CATALOG,prepared)
-        if safe_path(project, public_catalog_proof_path(base_hash)).is_file():
-            history_name = public_catalog_history_path(base_hash)
-            existing = safe_path(project, history_name)
-            if existing.exists():
-                if sha(existing) != base_hash:
-                    raise ValueError('Public catalog history hash mismatch')
-            else:
-                put(source_catalog, safe_path(output, history_name), base_hash)
+        history_name = public_catalog_history_path(base_hash)
+        existing = safe_path(project, history_name)
+        if existing.exists():
+            if sha(existing) != base_hash:
+                raise ValueError('Public catalog history hash mismatch')
+        else:
+            put(source_catalog, safe_path(output, history_name), base_hash)
         result = dict(outcome,status='prepared',preparedCatalogSha256=sha(output/CATALOG),
                       preparedThrough=through.isoformat(),preparedManifestSha256=latest)
         create(output/'preparation.json',result)

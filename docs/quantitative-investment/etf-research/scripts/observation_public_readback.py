@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from tempfile import TemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -53,6 +54,9 @@ def checked_readback(root, catalog, catalog_hash, observed):
             return dict(status='awaiting_readback')
         result = {key: proof[key] for key in ('through', 'verifiedAt', 'batchCount', 'batchId',
                                              'commit', 'catalogSha256', 'manifestSha256')}
+        if proof.get('readbackScope') == 'complete_evidence_chain':
+            result['readbackScope'] = proof['readbackScope']
+            result['filesReadBack'] = proof['filesReadBack']
         return dict(status='verified', **result,
                     catalogUrl=f"https://github.com/{GITHUB}/blob/{proof['commit']}/{PREFIX}{CATALOG}")
     except (OSError, ValueError, TypeError, KeyError, IndexError):
@@ -116,36 +120,85 @@ def verify_fetched_objects(root, commit, paths, remote, *, expected_hashes=None)
     contains = subprocess.run(['git','merge-base','--is-ancestor',commit,branch_tip],cwd=root,check=False)
     if contains.returncode:
         raise ValueError('Requested commit is not in the fetched GitHub publication branch')
-    for name in paths:
-        blob = git('cat-file','blob',f'{commit}:{PREFIX}{name}')
-        matches = (blob == safe_path(root,name).read_bytes() if expected_hashes is None
-                   else sha256(blob).hexdigest() == expected_hashes[name])
-        if not matches:
-            raise ValueError('GitHub read-back differs: '+name)
+    compare_git_blobs(root,commit,paths,expected_hashes)
     return dict(readbackTransport='git',readbackBranchTip=branch_tip)
+
+
+def compare_git_blobs(root, commit, paths, expected_hashes):
+    def compare(stream, name):
+        header = stream.readline().split()
+        if len(header)!=3 or header[1]!=b'blob' or not header[2].isdigit():
+            raise ValueError('GitHub read-back differs: '+name)
+        remaining = int(header[2])
+        digest = sha256()
+        while remaining:
+            block = stream.read(min(remaining,256*1024))
+            if not block:
+                raise ValueError('GitHub read-back ended early: '+name)
+            digest.update(block)
+            remaining -= len(block)
+        expected = sha(safe_path(root,name)) if expected_hashes is None else expected_hashes[name]
+        if stream.read(1)!=b'\n' or digest.hexdigest()!=expected:
+            raise ValueError('GitHub read-back differs: '+name)
+
+    paths = tuple(paths)
+    with TemporaryFile() as requests:
+        for name in paths:
+            if '\n' in name or '\r' in name:
+                raise ValueError('Invalid Git evidence path')
+            requests.write(f'{commit}:{PREFIX}{name}\n'.encode('utf-8'))
+        requests.seek(0)
+        with subprocess.Popen(['git','cat-file','--batch'],cwd=root,stdin=requests,stdout=subprocess.PIPE) as process:
+            try:
+                for name in paths:
+                    compare(process.stdout,name)
+                if process.stdout.read(1) or process.wait():
+                    raise ValueError('GitHub read-back did not return the requested blobs')
+            except BaseException:
+                process.kill()
+                raise
+
+
+def public_file_hashes(root, catalog, catalog_hash):
+    files = {CATALOG:catalog_hash}
+    packs = [(catalog['seed']['pack'],catalog['seed']['manifestSha256'])]
+    for batch in catalog['batches']:
+        name = batch['receipt']
+        body = safe_path(root,name).read_bytes()
+        if sha256(body).hexdigest()!=batch['receiptSha256']:
+            raise ValueError('Public batch receipt changed during GitHub read-back: '+name)
+        files[name] = batch['receiptSha256']
+        packs.append((batch['pack'],json.loads(body)['packManifestSha256']))
+    for pack, expected in packs:
+        manifest = pack+'/manifest.json'
+        body = safe_path(root,manifest).read_bytes()
+        if sha256(body).hexdigest()!=expected:
+            raise ValueError('Public evidence manifest changed during GitHub read-back: '+manifest)
+        files[manifest] = expected
+        files.update({pack+'/'+path:digest for path,digest in json.loads(body).items()})
+    return files
 
 
 def verify_public_readback(root, commit, live_spool, *, git_remote=None):
     if not COMMIT.fullmatch(commit):
         raise ValueError('A full GitHub commit SHA is required')
-    catalog_bytes = (root/CATALOG).read_bytes()
+    catalog_bytes = safe_path(root,CATALOG).read_bytes()
     catalog = json.loads(catalog_bytes)
     if live_spool is not None:
         from audit_observation_repository import audit
-        audit(root, catalog, live_spool=live_spool)
+
+        audit(root,catalog,live_spool=live_spool)
     head = catalog['batches'][-1]
     receipt = read(safe_path(root, head['receipt']))
-    paths = [CATALOG]
-    for pack in [catalog['seed']['pack'], *(batch['pack'] for batch in catalog['batches'])]:
-        paths.extend((pack+'/manifest.json', pack+'/index.json'))
-    paths.extend(batch['receipt'] for batch in catalog['batches'])
+    catalog_hash = sha256(catalog_bytes).hexdigest()
+    files = public_file_hashes(root,catalog,catalog_hash)
+    paths = sorted(files)
     base = f'https://raw.githubusercontent.com/{GITHUB}/{commit}/{PREFIX}'
 
     def compare(name):
         with urlopen(base+quote(name), timeout=20) as response:
             value = response.read()
-        expected = catalog_bytes if name == CATALOG else safe_path(root, name).read_bytes()
-        if value != expected:
+        if sha256(value).hexdigest()!=files[name]:
             raise ValueError('GitHub read-back differs: '+name)
 
     if git_remote is None:
@@ -153,14 +206,14 @@ def verify_public_readback(root, commit, live_spool, *, git_remote=None):
             list(pool.map(compare, paths))
         transport = {}
     else:
-        transport = verify_fetched_objects(root,commit,paths,git_remote)
-    catalog_hash = sha256(catalog_bytes).hexdigest()
+        transport = verify_fetched_objects(root,commit,paths,git_remote,expected_hashes=files)
     if sha(root/CATALOG) != catalog_hash:
         raise ValueError('Local catalog advanced during read-back')
     return dict(schemaVersion=1, commit=commit, verifiedAt=datetime.now(timezone.utc).isoformat(),
                 through=receipt['asOf'], catalogSha256=catalog_hash,
                 manifestSha256=catalog['head']['manifestSha256'], batchCount=len(catalog['batches']),
-                batchId=catalog['head']['batchId'], filesReadBack=len(paths), **transport)
+                batchId=catalog['head']['batchId'], readbackScope='complete_evidence_chain',
+                filesReadBack=len(paths), **transport)
 
 
 if __name__ == '__main__':
@@ -168,8 +221,10 @@ if __name__ == '__main__':
     parser.add_argument('--commit', required=True)
     parser.add_argument('--live-spool', type=Path, help='Also compare the Ubuntu export spool')
     parser.add_argument('--git-remote', help='Fetch the verified GitHub branch and compare its Git blobs')
+    parser.add_argument('--recheck', action='store_true', help='Print a full verification without registering a new receipt')
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
     proof = verify_public_readback(project, args.commit, args.live_spool, git_remote=args.git_remote)
-    create(project/proof_path(proof['catalogSha256']), proof)
+    if not args.recheck:
+        create(project/proof_path(proof['catalogSha256']), proof)
     print(json.dumps(proof))

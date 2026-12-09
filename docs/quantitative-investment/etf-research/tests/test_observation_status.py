@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -7,7 +9,10 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from observation_public_readback import BRANCH_REF, CATALOG, proof_path, public_evidence, verify_fetched_objects
+from observation_public_readback import (
+    BRANCH_REF, CATALOG, PREFIX, compare_git_blobs, proof_path, public_evidence,
+    verify_fetched_objects, verify_public_readback,
+)
 from observation_status import attempt_evidence, report
 from etf_research.evidence_archive import object_path, public_catalog_history_path
 from etf_research.observation_slots import CALENDAR, TIMER
@@ -50,21 +55,59 @@ class ObservationStatusTests(unittest.TestCase):
         path = self.store/'data.json'
         path.write_bytes(b'published bytes\n')
         commit, tip = 'a'*40, 'b'*40
-        replies = [b'https://github.com/weiaijie/blog.git\n',b'',tip.encode()+b'\n',path.read_bytes()]
+        replies = [b'https://github.com/weiaijie/blog.git\n',b'',tip.encode()+b'\n']
         checks = 'observation_public_readback.subprocess.'
-        with patch(checks+'check_output',side_effect=replies) as git, patch(checks+'run') as status:
+        with (patch(checks+'check_output',side_effect=replies) as git, patch(checks+'run') as status,
+              patch('observation_public_readback.compare_git_blobs') as compare):
             status.return_value.returncode = 0
             observed = verify_fetched_objects(self.store,commit,['data.json'],'origin')
             self.assertEqual(observed['readbackBranchTip'],tip)
             self.assertIn(BRANCH_REF,git.call_args_list[1].args[0])
-        with patch(checks+'check_output',side_effect=replies[:-1]), patch(checks+'run') as status:
+            compare.assert_called_once_with(self.store,commit,['data.json'],None)
+        with patch(checks+'check_output',side_effect=replies), patch(checks+'run') as status:
             status.return_value.returncode = 1
             with self.assertRaisesRegex(ValueError,'not in the fetched'):
                 verify_fetched_objects(self.store,commit,['data.json'],'origin')
-        with patch(checks+'check_output',side_effect=[*replies[:-1],b'published bytes\r\n']), patch(checks+'run') as status:
-            status.return_value.returncode = 0
-            with self.assertRaisesRegex(ValueError,'read-back differs'):
-                verify_fetched_objects(self.store,commit,['data.json'],'origin')
+
+    def test_git_batch_reads_full_blobs_and_rejects_an_omitted_or_changed_object(self):
+        def git(*args):
+            return subprocess.check_output(['git','-C',str(self.store),*args])
+
+        git('init','-q')
+        present, missing = 'pack/archive/objects/present', 'pack/archive/objects/omitted'
+        original = b'header\0\r\n'+b'research\n'*46000
+        path = self.store/PREFIX/present
+        path.parent.mkdir(parents=True)
+        path.write_bytes(original)
+        git('-c','core.autocrlf=false','add','--',PREFIX)
+        git('-c','user.name=ETF Test','-c','user.email=etf-test@example.com','commit','-qm','fixture')
+        commit = git('rev-parse','HEAD').decode().strip()
+        matching = {present:sha256(original).hexdigest()}
+        compare_git_blobs(self.store,commit,[present],matching)
+        with self.assertRaisesRegex(ValueError,'read-back differs: '+present):
+            compare_git_blobs(self.store,commit,[present],{present:'0'*64})
+        with self.assertRaisesRegex(ValueError,'read-back differs: '+missing):
+            compare_git_blobs(self.store,commit,[present,missing],{**matching,missing:'0'*64})
+
+    def test_public_readback_does_not_skip_manifest_leaf_objects(self):
+        root = self.store
+        seed, batch = 'reports/exports/seed', 'reports/exports/batch/pack'
+        leaf = 'archive/objects/aa/example'
+        for pack in (seed,batch):
+            create(root/pack/'index.json',dict(schemaVersion=1))
+            create(root/pack/'manifest.json',{'index.json':sha(root/pack/'index.json'), leaf:'e'*64})
+        receipt = 'reports/exports/batch/receipt.json'
+        create(root/receipt,dict(asOf=OBSERVED.isoformat(),packManifestSha256=sha(root/batch/'manifest.json')))
+        create(root/CATALOG,dict(seed=dict(pack=seed,manifestSha256=sha(root/seed/'manifest.json')),
+                                 batches=[dict(pack=batch,receipt=receipt,receiptSha256=sha(root/receipt))],
+                                 head=dict(batchId='batch',manifestSha256=sha(root/batch/'manifest.json'))))
+        with (patch('audit_observation_repository.audit'),
+              patch('observation_public_readback.verify_fetched_objects',return_value={}) as fetch):
+            result = verify_public_readback(root,'a'*40,None,git_remote='origin')
+            self.assertEqual(fetch.call_args.kwargs['expected_hashes'][batch+'/'+leaf],'e'*64)
+            self.assertEqual(fetch.call_args.kwargs['expected_hashes'][seed+'/'+leaf],'e'*64)
+            self.assertEqual(result['filesReadBack'],8)
+            self.assertEqual(result['readbackScope'],'complete_evidence_chain')
 
     def test_public_readback_respects_verification_time_and_local_hashes(self):
         project = self.store

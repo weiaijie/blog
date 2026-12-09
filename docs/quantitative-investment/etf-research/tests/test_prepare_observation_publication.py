@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 
 from audit_observation_repository import CATALOG, audit
+from etf_research.evidence_archive import public_catalog_history_path, public_catalog_proof_path
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, sha
 from prepare_observation_publication import prepare
@@ -44,6 +45,8 @@ class PrepareObservationPublicationTests(unittest.TestCase):
         self.assertEqual(result['unpublishedBatchIds'],[self.row['batchId']])
         self.assertEqual(result['preparedManifestSha256'],self.receipt['packManifestSha256'])
         self.assertEqual(read(catalog),self.before)
+        self.assertFalse((ROOT/public_catalog_proof_path(sha(catalog))).exists())
+        self.assertEqual((stage/public_catalog_history_path(sha(catalog))).read_bytes(),catalog.read_bytes())
         self.assertEqual((stage/batch['receipt']).read_bytes(),self.original.read_bytes())
         seed=self.before['seed']['pack']
         copytree(ROOT/seed,stage/seed)

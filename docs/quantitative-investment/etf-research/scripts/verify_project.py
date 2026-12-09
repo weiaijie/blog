@@ -53,6 +53,7 @@ VERSIONED_RELEASE_FILES = {
     'scripts/observation_policy_input_audit.py',
     'scripts/observation_public_readback.py',
     'scripts/observation_sample_ledger.py',
+    'scripts/prepare_observation_publication.py',
     'scripts/prepare_research_release.py',
     'scripts/serve_market.py',
     'scripts/verify_project.py',
@@ -70,6 +71,7 @@ VERSIONED_RELEASE_FILES = {
     'tests/test_observation_sample_ledger.py',
     'tests/test_observation_status.py',
     'tests/test_prepare_research_release.py',
+    'tests/test_prepare_observation_publication.py',
     'tests/test_runtime_integrity.py',
     'tests/test_seal_observation_decision.py',
 }

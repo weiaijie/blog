@@ -1,5 +1,7 @@
 # 自主接续入口
 
+GitHub 读回已覆盖公开批次声明的全部证据文件，第 13 批实测核验 2,615 件。目录被新批次替换时保留前版原字节，已登记旧时点仍可复算。[完整读回与失败样例](reports/2026-12-10-verified-public-evidence-blobs/README.md)
+
 工作台首页先展示独立研究的起点、样本外首折、半年和一年时间表，并分组显示配对日、季度与政策事件门槛。Agent 链接保留页面原查询时点，原 18 户单列。[桌面、手机和上线验收](reports/2026-12-10-research-milestones-workbench/README.md)
 
 结题历史查询已按评估截止及 GitHub 读回时点筛选原 18 户，并锁定账本发布操作。月结和中期可按同一 GitHub 公开时点接口复算，冻结评估口径保留。[实际时点边界](reports/2026-12-10-closeout-cross-ledger-readback/README.md)
