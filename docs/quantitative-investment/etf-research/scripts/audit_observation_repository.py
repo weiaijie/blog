@@ -445,20 +445,92 @@ def reproduce_model_cohort(project, root, store, model, observed, *, training_la
         raise ValueError('Forecast does not cite the restored model')
     if packet['codeSha256'].get(PROTOCOL) != sha(project/PROTOCOL):
         raise ValueError('Research protocol differs from the sealed model')
+    if packet['codeSha256'].get(EXPERIMENT) != sha(project/EXPERIMENT):
+        raise ValueError('Frozen experiment implementation differs from the sealed model')
     saved = packet['cohort']
     start, end = (date.fromisoformat(saved['fold'][key]) for key in ('start', 'end'))
     original_observed = instant(saved['observedAt'])
     rebuilt = build_cohort(root, store, saved['studyOrigin'], start, end, original_observed)
     if rebuilt != saved:
         raise ValueError(f'Model cohort does not reproduce for the fold starting {start}')
+    denominator = audit_training_denominator(root,rebuilt)
     checked = {} if training_labels is None else training_labels
     feature_checks = {} if decision_features is None else decision_features
     label_audit = reproduce_training_labels(project, root, store, rebuilt, checked, decision_features=feature_checks)
     return dict(archiveSha256=receipt['archiveSha256'], path=receipt['path'], fold=saved['fold'],
+                studyOrigin=saved['studyOrigin'], sealedAt=receipt['modelSealedAt'],
                 trainingCutoff=saved['trainingCutoff'], observedAt=saved['observedAt'],
                 admittedDays=len(rebuilt['rows']), excludedDays=len(rebuilt['exclusions']),
                 trainingDays={name: fit['trainingDays'] for name, fit in packet['comparisons'].items()},
-                trainingLabelAudit=label_audit)
+                fitStatus={name: fit['status'] for name,fit in packet['comparisons'].items()},
+                trainingCalendar=denominator, trainingLabelAudit=label_audit)
+
+
+def audit_training_denominator(root, cohort):
+    from collections import Counter
+    from datetime import timedelta
+
+    from etf_research.admission import sessions_between
+    from etf_research.exchange_calendar import calendar_at
+    from etf_research.observation_experiment import HORIZON
+
+    cutoff = instant(cohort['trainingCutoff'])
+    start = date.fromisoformat(cohort['studyOrigin']['date'])
+    fold = date.fromisoformat(cohort['fold']['start'])
+    verified = calendar_at(root,cutoff)
+    sessions = sessions_between(verified.ranges,start,fold-timedelta(days=1))
+    included = {row['entryDay']:row['lastSession'] for row in cohort['rows']}
+    excluded = cohort['exclusions']
+    crossing = {day for day,row in excluded.items() if row['reason']=='holding_window_crosses_fold'}
+    allowed = {str(entry):str(last) for entry,last in zip(sessions,sessions[HORIZON-1:])}
+    registered = set(map(str,sessions))
+    if (cohort['expectedTradingDays']!=len(sessions) or len(included)!=len(cohort['rows'])
+            or included.keys()&excluded.keys() or (included.keys()|excluded.keys())!=registered
+            or crossing!=registered-allowed.keys()
+            or any(allowed.get(day)!=last for day,last in included.items())):
+        raise ValueError('Sealed cohort does not cover the registered training calendar')
+    return dict(calendarSha256=verified.digest,expectedTradingDays=len(sessions),
+                includedDays=sorted(included),crossingDays=sorted(crossing),
+                exclusionsByReason=dict(sorted(Counter(row['reason'] for row in excluded.values()).items())))
+
+
+def audit_archived_training_models(project, root, store, report, *, models, training_labels, decision_features):
+    """Verify each sealed fold, including those that produced no usable forecast."""
+    from train_observation_models import LOG, fold_cutoff
+    from etf_research.observation_experiment import holdouts
+
+    observed = instant(report['asOf'])
+    origin = report['studyOrigin']
+    if origin is None:
+        return dict(asOf=report['asOf'],folds=[],verifiedModels=0)
+    replayed = {model['archiveSha256']:model for model in models}
+    folds = []
+    for start,end in holdouts(date.fromisoformat(origin['date'])):
+        cutoff = fold_cutoff(start)
+        archive_rows = []
+        for pointer in sorted(safe_path(root,f'{LOG}/{start}').glob('*/receipt.json')):
+            receipt = read(pointer)
+            sealed = instant(receipt['modelSealedAt'])
+            if sealed>observed:
+                continue
+            path = pointer.parent.relative_to(root).as_posix()
+            archive = receipt['archiveSha256']
+            if sealed<cutoff or receipt['path']!=path:
+                raise ValueError('Model receipt lies outside the registered fold or its archive path')
+            proof = replayed.get(archive)
+            if proof is None:
+                model = dict(path=path,archiveSha256=archive,sealedAt=receipt['modelSealedAt'])
+                proof = reproduce_model_cohort(project,root,store,model,observed,training_labels=training_labels,
+                                               decision_features=decision_features)
+            if (proof['studyOrigin']!=origin or proof['fold']!=dict(start=str(start),end=str(end))
+                    or instant(proof['trainingCutoff'])!=cutoff or proof['path']!=path
+                    or instant(proof['sealedAt'])!=sealed):
+                raise ValueError('Restored model does not belong to the registered training fold')
+            archive_rows.append(proof)
+        state = 'verified' if archive_rows else 'awaiting_cutoff' if observed<cutoff else 'no_verified_model'
+        folds.append(dict(start=str(start),end=str(end),trainingCutoff=cutoff.isoformat(),status=state,
+                          models=sorted(archive_rows,key=lambda row:(instant(row['sealedAt']),row['path']))))
+    return dict(asOf=report['asOf'],folds=folds,verifiedModels=sum(len(row['models']) for row in folds))
 
 
 def reproduce_evaluation_forecasts(project, root, store, report, *, include_predictions=False,
@@ -651,6 +723,8 @@ def reproduce_evaluation(project, root, store, receipt, report):
                                                training_labels=training_labels, decision_features=decision_features)
     exclusions = reproduce_policy_exclusions(project, root, store, report, training_labels=training_labels,
                                              decision_features=decision_features)
+    cohorts = audit_archived_training_models(project,root,store,report,models=[*forecasts.get('models',()),*exclusions['models']],
+                                            training_labels=training_labels,decision_features=decision_features)
     result = dict(protocolSha256=source_hashes[PROTOCOL],
                   evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
                                              changedOrMissingFiles=len(sources)-len(matching)),
@@ -659,7 +733,7 @@ def reproduce_evaluation(project, root, store, receipt, report):
                   decisionFeatureAudit=dict(verified=len(decision_features), decisions=[
                       {key: value for key, value in proof.items() if key != 'cells'}
                       for proof in sorted(decision_features.values(), key=lambda item: (item['entryDay'],item['sealedAt']))
-                  ]), policyExclusionAudit=exclusions)
+                  ]), policyExclusionAudit=exclusions, trainingCohortAudit=cohorts)
     if include_errors or include_economics:
         from observation_out_of_sample import calendar_plan
 

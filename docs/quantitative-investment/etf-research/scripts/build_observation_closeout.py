@@ -321,6 +321,10 @@ def render(result):
     lines.extend(['','## 模型、预测和标签复算','',
                   f"复算 {forecast_audit['reproducedForecasts']} 份预测，"
                   f"并从封存的决策和标签重建 {forecast_audit['reproducedModels']} 份模型的训练样本。"])
+    cohorts = result.get('trainingCohortAudit')
+    if cohorts is not None:
+        lines.append(f"按三个预登记折核验了 {cohorts['verifiedModels']} 份训练封存。"
+                     "各折的训练日期、跨折排除、其他缺口及未产出预测的封存见复算明细。")
     if 'trainingLabelAudit' in result:
         lines.append(f"从各模型训练引用的行情与费用原件独立复算 "
                      f"{result['trainingLabelAudit']['verified']} 个不同标签归档。")

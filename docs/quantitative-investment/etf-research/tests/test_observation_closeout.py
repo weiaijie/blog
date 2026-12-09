@@ -11,7 +11,8 @@ sys.path.insert(0,str(ROOT/'scripts'))
 
 import build_observation_closeout as closeout
 from audit_observation_repository import (
-    EXPERIMENT, PROTOCOL, reproduce_evaluation, reproduce_training_labels, training_feature_evidence,
+    EXPERIMENT, PROTOCOL, audit_archived_training_models, audit_training_denominator, reproduce_evaluation,
+    reproduce_training_labels, training_feature_evidence,
 )
 from observation_economic_audit import audit_economic_windows
 from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
@@ -27,6 +28,58 @@ RECEIPT = dict(path='reports/research-evaluation/2026-10-10/'+'a'*32,archiveSha2
 
 
 class StudyCloseoutTests(unittest.TestCase):
+    def test_audits_a_sealed_fold_even_without_a_forecast_citation(self):
+        from train_observation_models import CALENDAR, archive_model, build_cohort
+
+        origin = dict(date='2026-08-01',archiveVerifiedAt='2026-08-01T19:40:40+08:00')
+        start,end = date(2026,11,1),date(2027,2,1)
+        sealed = instant('2026-11-01T07:45:03+08:00')
+        report = dict(studyOrigin=origin,asOf='2026-11-01T20:45:00+08:00')
+        with TemporaryDirectory() as directory:
+            root,store = Path(directory)/'root',Path(directory)/'archive'
+            sources = PROTOCOL,EXPERIMENT,CALENDAR
+            for name in sources:
+                target = root/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes((ROOT/name).read_bytes())
+            cohort = build_cohort(root,store,origin,start,end,sealed)
+            self.assertEqual(cohort['rows'],[])
+            with (patch('train_observation_models.CODE',sources),patch('train_observation_models.now',return_value=sealed),
+                  patch('etf_research.evidence_archive.datetime') as clock):
+                clock.now.return_value=sealed
+                receipt,_ = archive_model(root,store,'b'*32,cohort)
+            pending = dict(report,asOf=(sealed-timedelta(microseconds=1)).isoformat())
+            result = audit_archived_training_models(ROOT,root,store,pending,models=[],
+                                                    training_labels={},decision_features={})
+            self.assertEqual(result['folds'][0]['status'],'no_verified_model')
+            result = audit_archived_training_models(ROOT,root,store,report,models=[],
+                                                    training_labels={},decision_features={})
+            self.assertEqual(result['verifiedModels'],1)
+            self.assertEqual(result['folds'][1]['status'],'awaiting_cutoff')
+            proof, = result['folds'][0]['models']
+            self.assertEqual(proof['archiveSha256'],receipt['archiveSha256'])
+            self.assertEqual(set(proof['fitStatus'].values()),{'insufficient_training'})
+
+    def test_training_calendar_rejects_missing_days_and_wrong_last_session(self):
+        from train_observation_models import build_cohort
+
+        origin = dict(date='2026-08-01',archiveVerifiedAt='2026-08-01T19:40:40+08:00')
+        start,end = date(2026,11,1),date(2027,2,1)
+        with patch('train_observation_models.admitted_row',return_value=(None,{'reason':'decision_missing'})):
+            cohort = build_cohort(ROOT,ROOT,origin,start,end,instant('2026-11-01T07:45:00+08:00'))
+        counts = audit_training_denominator(ROOT,cohort)
+        self.assertEqual(len(counts['crossingDays']),4)
+        self.assertEqual(sum(counts['exclusionsByReason'].values()),counts['expectedTradingDays'])
+        missing = deepcopy(cohort)
+        del missing['exclusions']['2026-10-26']
+        with self.assertRaisesRegex(ValueError,'registered training calendar'):
+            audit_training_denominator(ROOT,missing)
+        missing['rows'] = [dict(entryDay='2026-10-26',lastSession='2026-10-29')]
+        with self.assertRaisesRegex(ValueError,'registered training calendar'):
+            audit_training_denominator(ROOT,missing)
+        missing['rows'][0]['lastSession'] = '2026-10-30'
+        self.assertEqual(audit_training_denominator(ROOT,missing)['includedDays'],['2026-10-26'])
+
     def sample(self):
         group = dict(score=dict(status='insufficient_samples',completedPairs=24,quarters=1,independentEvents=0),
                      shortfall=dict(pairs=96,folds=1,policyEvents=20),
