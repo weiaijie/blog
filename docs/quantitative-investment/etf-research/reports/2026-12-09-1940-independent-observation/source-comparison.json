@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-09",
+  "previousDay": "2026-12-08",
+  "comparisonOnly": true,
+  "baseline": {
+    "sseManifestSha256": "0b2df6779e0338a8591ba0d2a347bfef5b8123a978971608e0c4b4b563c82299",
+    "policyEtfManifestSha256": "532dabce2bdc96526b39735ca17a8186a5c1c1764149aa36a68831887470f0fe",
+    "sseCheckedAt": "2026-12-09T10:37:36.727923+00:00",
+    "policyEtfCheckedAt": "2026-12-09T10:37:37.317330+00:00",
+    "forwardEligible": false
+  },
+  "evening": {
+    "attempt": "reports/research-observation/runs/2026-12-09/20261209T114000Z-0ba8f883",
+    "phase": "partial",
+    "invocationId": "3ce3f898fb4840fe8490aa4a895bb5cf",
+    "scheduledAt": "2026-12-09T19:40:00+08:00",
+    "timerTriggeredAt": "2026-12-09T19:40:00.061044+08:00",
+    "startedAt": "2026-12-09T11:40:00.283774+00:00",
+    "finishedAt": "2026-12-09T11:40:05.192228+00:00",
+    "archiveCreatedAt": "2026-12-09T11:40:05.529954+00:00",
+    "archiveVerifiedAt": "2026-12-09T11:40:05.600818+00:00",
+    "receiptSha256": "66ad239c52edff1bd261031733ae281cf6297b394957d1b9cbdf72c61f3b7ae5",
+    "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+    "evidence": {
+      "policyEtf": {
+        "path": "reports/research-observation/runs/2026-12-09/20261209T114000Z-0ba8f883/inputs/20261209T114000Z-4a75cc0b-policy-etf-day",
+        "manifestSha256": "5610c9b22def3823091535f87769b3957ee18c7f1808f46f34c10f295e51f945"
+      },
+      "sse": {
+        "path": "reports/research-observation/runs/2026-12-09/20261209T114000Z-0ba8f883/inputs/20261209T114004Z-1f1744d7-sse-research-day",
+        "manifestSha256": "59c6db804c5282511e34fccff7d8e026c720108221ed379fc118a6e3a80556d5"
+      }
+    },
+    "forwardEligible": false
+  },
+  "market": {
+    "before": {
+      "checkedAt": "2026-12-09T10:37:36.727923+00:00",
+      "status": "partial_capture",
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      },
+      "turnover": {
+        "value": "686449000000.00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-09&isPagination=false",
+        "requestedAt": "2026-12-09T10:37:36.525420+00:00",
+        "receivedAt": "2026-12-09T10:37:36.572516+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "responseSha256": "4bfa5961c85dc3922d992ac985e80205593b5a198f01e37c65f74754e8a4a869"
+      },
+      "margin": {
+        "summary": {
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261208&endDate=20261209&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "requestedAt": "2026-12-09T10:37:36.455477+00:00",
+          "receivedAt": "2026-12-09T10:37:36.525285+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc",
+          "valuationDays": [
+            "20261208"
+          ]
+        },
+        "detail": [
+          {
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261209&endDate=20261209&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "requestedAt": "2026-12-09T10:37:36.572639+00:00",
+            "receivedAt": "2026-12-09T10:37:36.725474+00:00",
+            "httpStatus": 200,
+            "curlExit": 0,
+            "responseSha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+            "page": {
+              "number": 1,
+              "reportedRows": 0,
+              "rowsInResponse": 0,
+              "valuationDays": []
+            }
+          }
+        ],
+        "verified": null
+      }
+    },
+    "after": {
+      "checkedAt": "2026-12-09T11:40:04.661637+00:00",
+      "status": "partial_capture",
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      },
+      "turnover": {
+        "value": "686449000000.00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-09&isPagination=false",
+        "requestedAt": "2026-12-09T11:40:04.439899+00:00",
+        "receivedAt": "2026-12-09T11:40:04.499901+00:00",
+        "httpStatus": 200,
+        "curlExit": 0,
+        "responseSha256": "4bfa5961c85dc3922d992ac985e80205593b5a198f01e37c65f74754e8a4a869"
+      },
+      "margin": {
+        "summary": {
+          "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261208&endDate=20261209&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+          "requestedAt": "2026-12-09T11:40:04.386525+00:00",
+          "receivedAt": "2026-12-09T11:40:04.439764+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc",
+          "valuationDays": [
+            "20261208"
+          ]
+        },
+        "detail": [
+          {
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261209&endDate=20261209&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "requestedAt": "2026-12-09T11:40:04.500105+00:00",
+            "receivedAt": "2026-12-09T11:40:04.656789+00:00",
+            "httpStatus": 200,
+            "curlExit": 0,
+            "responseSha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+            "page": {
+              "number": 1,
+              "reportedRows": 0,
+              "rowsInResponse": 0,
+              "valuationDays": []
+            }
+          }
+        ],
+        "verified": null
+      }
+    },
+    "turnover": {
+      "before": "686449000000.00",
+      "after": "686449000000.00",
+      "state": "unchanged",
+      "sameResponseBytes": true
+    },
+    "financingBuyShare": {
+      "before": null,
+      "after": null,
+      "state": "unknown_both"
+    }
+  },
+  "etf": {
+    "510300": {
+      "before": {
+        "symbol": "510300",
+        "date": "2026-12-09",
+        "previousDate": "2026-12-08",
+        "previousShares": "59453587700.00",
+        "totalShares": null,
+        "previousUnitNav": "4.0896",
+        "unitNav": null,
+        "estimatedNetSubscriptionCny": null,
+        "relativeIntensity": null,
+        "status": "unknown",
+        "featureReadyAt": null,
+        "issues": {
+          "shares_20261209": "Cleared units absent or incomplete",
+          "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+        },
+        "sharesRequest": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-09&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requestedAt": "2026-12-09T10:37:36.604400+00:00",
+          "receivedAt": "2026-12-09T10:37:36.657496+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543"
+        },
+        "navRequest": {
+          "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-08&to=2026-12-09&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+          "requestedAt": "2026-12-09T10:37:36.643615+00:00",
+          "receivedAt": "2026-12-09T10:37:36.775735+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "46a6f6e6d1919623e8a243a6fdd9b807a660a114a04da162d4a9b0a3ceb9203b"
+        }
+      },
+      "after": {
+        "symbol": "510300",
+        "date": "2026-12-09",
+        "previousDate": "2026-12-08",
+        "previousShares": "59453587700.00",
+        "totalShares": null,
+        "previousUnitNav": "4.0896",
+        "unitNav": "4.0716",
+        "estimatedNetSubscriptionCny": null,
+        "relativeIntensity": null,
+        "status": "unknown",
+        "featureReadyAt": null,
+        "issues": {
+          "shares_20261209": "Cleared units absent or incomplete"
+        },
+        "sharesRequest": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-09&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requestedAt": "2026-12-09T11:40:00.402889+00:00",
+          "receivedAt": "2026-12-09T11:40:00.459827+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543"
+        },
+        "navRequest": {
+          "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-08&to=2026-12-09&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+          "requestedAt": "2026-12-09T11:40:02.469070+00:00",
+          "receivedAt": "2026-12-09T11:40:02.611780+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "e5a3a3169929f9fc0abb3466fc9d06f92c95f116fd2d4375a1ca636df45b2b35"
+        }
+      },
+      "changes": {
+        "totalShares": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        },
+        "unitNav": {
+          "before": null,
+          "after": "4.0716",
+          "state": "new_value"
+        },
+        "estimatedNetSubscriptionCny": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        },
+        "relativeIntensity": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        }
+      }
+    },
+    "511010": {
+      "before": {
+        "symbol": "511010",
+        "date": "2026-12-09",
+        "previousDate": "2026-12-08",
+        "previousShares": "74406300.00",
+        "totalShares": null,
+        "previousUnitNav": "141.691",
+        "unitNav": null,
+        "estimatedNetSubscriptionCny": null,
+        "relativeIntensity": null,
+        "status": "unknown",
+        "featureReadyAt": null,
+        "issues": {
+          "shares_20261209": "Cleared units absent or incomplete",
+          "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+        },
+        "sharesRequest": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-09&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requestedAt": "2026-12-09T10:37:36.604400+00:00",
+          "receivedAt": "2026-12-09T10:37:36.657496+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543"
+        },
+        "navRequest": {
+          "url": "https://m.gtfund.com/cochin/etf/download/511010/20261210",
+          "requestedAt": "2026-12-09T10:37:36.657695+00:00",
+          "receivedAt": "2026-12-09T10:37:36.722231+00:00",
+          "httpStatus": 404,
+          "curlExit": 0,
+          "responseSha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded"
+        }
+      },
+      "after": {
+        "symbol": "511010",
+        "date": "2026-12-09",
+        "previousDate": "2026-12-08",
+        "previousShares": "74406300.00",
+        "totalShares": null,
+        "previousUnitNav": "141.691",
+        "unitNav": null,
+        "estimatedNetSubscriptionCny": null,
+        "relativeIntensity": null,
+        "status": "unknown",
+        "featureReadyAt": null,
+        "issues": {
+          "shares_20261209": "Cleared units absent or incomplete",
+          "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+        },
+        "sharesRequest": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-09&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+          "requestedAt": "2026-12-09T11:40:00.402889+00:00",
+          "receivedAt": "2026-12-09T11:40:00.459827+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543"
+        },
+        "navRequest": {
+          "url": "https://m.gtfund.com/cochin/etf/download/511010/20261210",
+          "requestedAt": "2026-12-09T11:40:00.460090+00:00",
+          "receivedAt": "2026-12-09T11:40:00.532744+00:00",
+          "httpStatus": 404,
+          "curlExit": 0,
+          "responseSha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded"
+        }
+      },
+      "changes": {
+        "totalShares": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        },
+        "unitNav": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        },
+        "estimatedNetSubscriptionCny": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        },
+        "relativeIntensity": {
+          "before": null,
+          "after": null,
+          "state": "unknown_both"
+        }
+      }
+    }
+  },
+  "policy": {
+    "beforeStatus": "archived",
+    "afterStatus": "archived",
+    "beforeIssues": {},
+    "afterIssues": {},
+    "addedToCapture": {},
+    "absentFromCapture": {},
+    "revised": {},
+    "unchanged": {
+      "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+          "requestedAt": "2026-12-09T10:37:36.883154+00:00",
+          "receivedAt": "2026-12-09T10:37:37.094583+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+          "requestedAt": "2026-12-09T11:40:02.660310+00:00",
+          "receivedAt": "2026-12-09T11:40:02.868727+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "1fd332eb2e4276b9afae971d81618d558004eef80be21a47a48c663efaa35a5c"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+          "requestedAt": "2026-12-09T10:37:36.882987+00:00",
+          "receivedAt": "2026-12-09T10:37:37.009039+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7673674/content.shtml",
+          "requestedAt": "2026-12-09T11:40:02.661147+00:00",
+          "receivedAt": "2026-12-09T11:40:02.807937+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "6fdb865ccdbd2037c13d0bd0d5b6907db54f9c7a1ded75e1280712c5bede65f1"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+          "requestedAt": "2026-12-09T10:37:37.030962+00:00",
+          "receivedAt": "2026-12-09T10:37:37.091505+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617524/content.shtml",
+          "requestedAt": "2026-12-09T11:40:02.874183+00:00",
+          "receivedAt": "2026-12-09T11:40:03.061504+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "db1600b90fbdd6a44b9af6b493b39e7adc78f23db7aabdde6bb783ee23d7061f"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+          "requestedAt": "2026-12-09T10:37:37.009268+00:00",
+          "receivedAt": "2026-12-09T10:37:37.069634+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7617528/content.shtml",
+          "requestedAt": "2026-12-09T11:40:02.869151+00:00",
+          "receivedAt": "2026-12-09T11:40:03.017225+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "99e1bd8170cc8686976f21abde7c32b8b15288dedbdabc49c66871d86d4b7b99"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+          "requestedAt": "2026-12-09T10:37:36.952202+00:00",
+          "receivedAt": "2026-12-09T10:37:37.030773+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c100114/c7638326/content.shtml",
+          "requestedAt": "2026-12-09T11:40:02.808308+00:00",
+          "receivedAt": "2026-12-09T11:40:03.028133+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "f583adc143e7da57ce9d2590328ccd0cf2ddb50fb2495be660fd02caead14dde"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+          "requestedAt": "2026-12-09T10:37:36.882526+00:00",
+          "receivedAt": "2026-12-09T10:37:36.951887+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c101981/c7663407/content.shtml",
+          "requestedAt": "2026-12-09T11:40:02.660504+00:00",
+          "receivedAt": "2026-12-09T11:40:02.873962+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "c8dee6d007156429c6bc35c20bb801b22486fb66f21297ba8582e2a4bca15021"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+          "requestedAt": "2026-12-09T10:37:37.091690+00:00",
+          "receivedAt": "2026-12-09T10:37:37.309058+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7665578/content.shtml",
+          "requestedAt": "2026-12-09T11:40:03.028348+00:00",
+          "receivedAt": "2026-12-09T11:40:03.168628+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "8ea2f24a8308074fa96942aa3d72fd7270b8d74853461258841eb514a1ba0826"
+        }
+      },
+      "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml": {
+        "before": {
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+          "requestedAt": "2026-12-09T10:37:37.069843+00:00",
+          "receivedAt": "2026-12-09T10:37:37.222228+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26"
+        },
+        "after": {
+          "url": "https://www.csrc.gov.cn/csrc/c106311/c7670983/content.shtml",
+          "requestedAt": "2026-12-09T11:40:03.017483+00:00",
+          "receivedAt": "2026-12-09T11:40:03.293108+00:00",
+          "httpStatus": 200,
+          "curlExit": 0,
+          "responseSha256": "027af961883dcac727a0e1d0cc26d691fb9a0c932308b6e0e7de8ba975a4ea26"
+        }
+      }
+    }
+  }
+}

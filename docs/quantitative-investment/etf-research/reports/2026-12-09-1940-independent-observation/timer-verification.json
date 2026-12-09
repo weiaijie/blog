@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-09",
+  "asOf": "2026-12-09T11:40:12.438736+00:00",
+  "scheduledAt": "2026-12-09T19:40:00+08:00",
+  "invocationId": "3ce3f898fb4840fe8490aa4a895bb5cf",
+  "activatedAt": "2026-12-09T11:40:00.061044+00:00",
+  "loggedAt": "2026-12-09T11:40:05.678946+00:00",
+  "managerFinishedAt": "2026-12-09T11:40:05.709119+00:00",
+  "managerResult": "done",
+  "attempts": [
+    {
+      "day": "2026-12-09",
+      "attempt": "20261209T114000Z-0ba8f883",
+      "receiptPath": "reports/research-observation/archives/2026-12-09/20261209T114000Z-0ba8f883.json",
+      "receiptSha256": "66ad239c52edff1bd261031733ae281cf6297b394957d1b9cbdf72c61f3b7ae5",
+      "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+      "archiveVerifiedAt": "2026-12-09T11:40:05.600818+00:00",
+      "phase": "partial",
+      "forwardEligible": false,
+      "files": 135,
+      "errors": {},
+      "coverage": {
+        "policy": {
+          "status": "archived",
+          "candidateCount": 8,
+          "uniqueRevisionKeys": [
+            "0a82550147de886734dd1bd3353d21afd53fa39885ccbfc3e66257e66bafd675",
+            "2f40401cbd0cd4b8ef3318b91e2f92e2c83a433a3ed13c32eb195d092ccfc978",
+            "39bf642c38907031839b80ce0426fa2d267b77a91c72b48a1a3af17bc6555f9a",
+            "7dcd6194fc8bc0ae5505b1f7a19ffa30b96feaf72ea19c03fd842fa52d5ebc8f",
+            "8c7f46c8042cb2bcef4c8eb556d64d9efe0ab65bdf45b92c54ae8fea14febd3f",
+            "986a5f3621a19b3bde44367ed8bbf7567c2f0bdbdeb951e2af21b77f73e58b53",
+            "b9c825722eff1ee5d1c5e3663d8a0d814833b7201633affb4cb49412184dee04",
+            "fc55e371391118189f9f9d5dc6b6379530609624ddca9aa0cc4a954fc85c26fa"
+          ],
+          "signalEligibleCount": 0,
+          "issues": {}
+        },
+        "etf": {
+          "510300": {
+            "status": "unknown",
+            "issues": {
+              "shares_20261209": "Cleared units absent or incomplete"
+            },
+            "estimatedNetSubscriptionCny": null,
+            "featureReadyAt": null
+          },
+          "511010": {
+            "status": "unknown",
+            "issues": {
+              "shares_20261209": "Cleared units absent or incomplete",
+              "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+            },
+            "estimatedNetSubscriptionCny": null,
+            "featureReadyAt": null
+          }
+        },
+        "market": {
+          "status": "partial_capture",
+          "turnoverCny": "686449000000.00",
+          "margin": null,
+          "featureReadyAt": "2026-12-09T11:40:04.661637+00:00",
+          "issues": {
+            "margin": "Incomplete or inconsistent adjacent-session financing summary"
+          }
+        },
+        "evidence": {
+          "policyEtf": {
+            "path": "reports/research-observation/runs/2026-12-09/20261209T114000Z-0ba8f883/inputs/20261209T114000Z-4a75cc0b-policy-etf-day",
+            "manifestSha256": "5610c9b22def3823091535f87769b3957ee18c7f1808f46f34c10f295e51f945"
+          },
+          "sse": {
+            "path": "reports/research-observation/runs/2026-12-09/20261209T114000Z-0ba8f883/inputs/20261209T114004Z-1f1744d7-sse-research-day",
+            "manifestSha256": "59c6db804c5282511e34fccff7d8e026c720108221ed379fc118a6e3a80556d5"
+          }
+        }
+      }
+    }
+  ],
+  "targetAttempt": "20261209T114000Z-0ba8f883",
+  "sharedApi": [
+    {
+      "requestTarget": "/api/v1/research/observation?day=2026-12-09&asOf=2026-12-09T11%3A40%3A05.600817%2B00%3A00",
+      "responseSha256": "4ef31db700189f4c44290e84a052e39523b82eaf5e0dd23ac427531ad8e1fefd",
+      "status": "pending_archive",
+      "archivedAttempts": 0,
+      "selectedAttempt": null
+    },
+    {
+      "requestTarget": "/api/v1/research/observation?day=2026-12-09&asOf=2026-12-09T11%3A40%3A05.600818%2B00%3A00",
+      "responseSha256": "19a8ad21b870c7d0b636934fadb8969fed2e5ab0326ae02d9eecc9e3d7b3eba4",
+      "status": "partial",
+      "archivedAttempts": 1,
+      "selectedAttempt": {
+        "id": "20261209T114000Z-0ba8f883",
+        "phase": "partial",
+        "scheduled": true,
+        "startedAt": "2026-12-09T11:40:00.283774+00:00",
+        "finishedAt": "2026-12-09T11:40:05.192228+00:00",
+        "archivedAt": "2026-12-09T11:40:05.600818+00:00",
+        "qualified": false,
+        "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+        "resultSha256": "42592e40ef2deebbc48b2c27668c2218899e2b41b84ebde58327ea71dee223f4",
+        "sources": {
+          "policy": {
+            "status": "archived",
+            "candidateCount": 8,
+            "reviewedCount": 0,
+            "issues": {},
+            "readyAt": "2026-12-09T11:40:05.600818+00:00"
+          },
+          "etf": {
+            "510300": {
+              "status": "unknown",
+              "issues": {
+                "shares_20261209": "Cleared units absent or incomplete"
+              },
+              "estimatedNetSubscriptionCny": null,
+              "featureReadyAt": null
+            },
+            "511010": {
+              "status": "unknown",
+              "issues": {
+                "shares_20261209": "Cleared units absent or incomplete",
+                "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+              },
+              "estimatedNetSubscriptionCny": null,
+              "featureReadyAt": null
+            }
+          },
+          "market": {
+            "turnover": {
+              "status": "verified",
+              "cny": "686449000000.00",
+              "readyAt": "2026-12-09T11:40:04.661637+00:00"
+            },
+            "margin": {
+              "status": "unknown",
+              "balanceIdentity": null,
+              "readyAt": null,
+              "issues": {
+                "margin": "Incomplete or inconsistent adjacent-session financing summary"
+              }
+            }
+          }
+        },
+        "failedSources": [],
+        "qualificationEvidence": {
+          "timer": {
+            "state": "scheduled_slot_verified",
+            "plannedAt": "2026-12-09T19:40:00+08:00",
+            "recordedTriggerAt": "2026-12-09T19:40:00.061044+08:00"
+          },
+          "missingSources": [
+            "510300",
+            "511010",
+            "margin"
+          ]
+        }
+      }
+    }
+  ],
+  "journalSha256": "acbad2663d0cf09fa0606cefc765a7d69d35212cd6ef2d39e16dd6dcc2ef3083",
+  "originalJournalSha256": "393feccfaf9a671bbf1053d1a7dfb17a6aba5e2968bfa2cd8028020ad1b39173",
+  "systemdObservedTerminal": {
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Wed 2026-12-09 19:40:00 CST",
+    "ExecMainStartTimestampMonotonic": "3288586919817",
+    "ExecMainExitTimestamp": "Wed 2026-12-09 19:40:05 CST",
+    "ExecMainExitTimestampMonotonic": "3288592566599",
+    "ExecMainStatus": "0"
+  }
+}
