@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+原账户的日更后续增加可复用的 GitHub 读回登记。标准回执绑定检查点、操作、行情和协议，支持按真实时点查询和追加归档恢复。[三份真实回执验收](reports/2026-12-10-forward-readback-registration/README.md)
+
 原 18 户的 23 次正式发布逐次复算，旧权益和成交前缀均对上。新增绑定 143 个文件的 GitHub 读回回执，分别登记 Ubuntu 发布与本次远端核验的时间。[账户证据链](reports/2026-12-10-forward-publication-anchors/README.md)
 
 结题工具新增历史公开时点复算。用第 12、13 批跨读回时点核验训练候选与旧评估归档，确认 Ubuntu 归档和 GitHub 读回分别控制各自证据可见时间。[公开时点复算](reports/2026-12-10-closeout-public-readback/README.md)

@@ -83,7 +83,7 @@ def public_evidence(root, observed):
         return dict(status='unverified')
 
 
-def verify_fetched_objects(root, commit, paths, remote):
+def verify_fetched_objects(root, commit, paths, remote, *, expected_hashes=None):
     """Read exact blobs from a commit reached through the public GitHub branch."""
     def git(*arguments):
         return subprocess.check_output(['git', *arguments],cwd=root)
@@ -98,7 +98,10 @@ def verify_fetched_objects(root, commit, paths, remote):
     if contains.returncode:
         raise ValueError('Requested commit is not in the fetched GitHub publication branch')
     for name in paths:
-        if git('cat-file','blob',f'{commit}:{PREFIX}{name}') != safe_path(root,name).read_bytes():
+        blob = git('cat-file','blob',f'{commit}:{PREFIX}{name}')
+        matches = (blob == safe_path(root,name).read_bytes() if expected_hashes is None
+                   else sha256(blob).hexdigest() == expected_hashes[name])
+        if not matches:
             raise ValueError('GitHub read-back differs: '+name)
     return dict(readbackTransport='git',readbackBranchTip=branch_tip)
 

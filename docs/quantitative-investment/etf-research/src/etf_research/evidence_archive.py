@@ -15,6 +15,9 @@ POINTERS = ('config/active_run.json', 'site/operation_status.json', 'site/health
 EXTENSIONS = {'.json', '.body', '.py', '.txt', '.md', '.csv', '.html', '.css', '.js', '.log', '.pdf', '.png', '.svg', '.headers'}
 MIN_ARCHIVE_FREE_BYTES = 100 * 1024 * 1024
 
+FORWARD_READBACKS = 'reports/forward-account-publication/readbacks'
+FORWARD_READBACK_NAME = re.compile(r'[a-f0-9]{64}-[a-f0-9]{64}\.json')
+
 PUBLIC_OBSERVATION_DIR = 'reports/research-observation-publication'
 PUBLIC_OBSERVATION_CATALOG = PUBLIC_OBSERVATION_DIR + '/catalog.json'
 PUBLIC_OBSERVATION_LOCK = PUBLIC_OBSERVATION_DIR + '/.workbench-sync.lock'
@@ -139,11 +142,25 @@ def public_observation_files(root):
     return files
 
 
+def forward_readback_files(root):
+    folder = safe_path(root, FORWARD_READBACKS)
+    if not folder.exists():
+        return ()
+    paths = []
+    for path in sorted(folder.iterdir()):
+        name = path.relative_to(Path(root).resolve()).as_posix()
+        if not FORWARD_READBACK_NAME.fullmatch(path.name) or not safe_path(root,name).is_file():
+            raise ValueError('Unexpected forward read-back evidence path: ' + name)
+        paths.append(name)
+    return tuple(paths)
+
+
 def inventory(root, *, public_files=None):
     from .workbench_assets import WORKBENCH_MANIFEST, workbench_assets
 
     root = Path(root); names = set(read(root / 'config/archive_inventory.json')['files'])
     names.update(public_observation_files(root) if public_files is None else public_files)
+    names.update(forward_readback_files(root))
     manifest = 'site/' + WORKBENCH_MANIFEST
     if safe_path(root, manifest).exists():
         names.add(manifest)

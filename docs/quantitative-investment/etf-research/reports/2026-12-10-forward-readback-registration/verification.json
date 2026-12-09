@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "caseCount": 4,
+  "cases": [
+    {
+      "boundary": "beforeFirst",
+      "observedAt": "2026-12-10T00:26:02.168743+08:00",
+      "status": "awaiting_readback",
+      "accountDay": null,
+      "checkpointSha256": null,
+      "receipt": null
+    },
+    {
+      "boundary": "atFirst",
+      "observedAt": "2026-12-10T00:26:02.168744+08:00",
+      "status": "verified",
+      "accountDay": "2026-12-09",
+      "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+      "receipt": "reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+    },
+    {
+      "boundary": "afterFirst",
+      "observedAt": "2026-12-10T00:26:02.168745+08:00",
+      "status": "verified",
+      "accountDay": "2026-12-09",
+      "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+      "receipt": "reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+    },
+    {
+      "boundary": "afterOlderReceipts",
+      "observedAt": "2026-12-10T00:26:31.332242+08:00",
+      "status": "verified",
+      "accountDay": "2026-12-09",
+      "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+      "receipt": "reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json"
+    }
+  ],
+  "checkedFiles": 127,
+  "restoredFiles": 127,
+  "receipts": {
+    "reports/forward-account-publication/readbacks/2d61f8053283f2f4eb7ce1ca58cecea174236de00daa78a39f80d179d0fc45df-6480b068315e6b72d291f7ec370958251efc3297850bad2c9d80842f8ef6b399.json": {
+      "operation": "reports/operations/20261127T063503Z-65cc26fb",
+      "verifiedAt": "2026-12-09T16:26:31.332241+00:00",
+      "valuationThrough": "2026-11-24",
+      "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe"
+    },
+    "reports/forward-account-publication/readbacks/d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc-e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb.json": {
+      "operation": "reports/operations/20261209T091000Z-80e3068f",
+      "verifiedAt": "2026-12-09T16:26:02.168744+00:00",
+      "valuationThrough": "2026-12-09",
+      "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe"
+    },
+    "reports/forward-account-publication/readbacks/dc307f1640687e25107bd2b422cb78a940d6d09e24243354a738a2df22f43698-db18b68f6b25145b34806679784eb7cf281e2985a607d5330836c690098b13ba.json": {
+      "operation": "reports/operations/20261208T091000Z-da54dd0c",
+      "verifiedAt": "2026-12-09T16:26:28.276681+00:00",
+      "valuationThrough": "2026-12-08",
+      "commit": "e2b0744c8e4f2dc242efe5ff372f28f0e433a2fe"
+    }
+  }
+}
