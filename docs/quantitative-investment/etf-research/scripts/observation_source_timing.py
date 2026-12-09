@@ -1,18 +1,18 @@
 """Compare scheduled source readiness with sealed decisions and an evening-only replay."""
 import argparse
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 
 from observation_continuity import EVENING, audit as continuity, source_timing
 from observation_decision_status import SEALED_INPUT, decision_row
-from observation_inputs import assemble
+from observation_inputs import assemble, date_context
 from observation_monthly import SOURCES
 from observation_status import archive_index, production_paths, view_attempt
 from seal_observation_decision import feature_state, reproduce_decision
-from etf_research.observation_decision_receipt import DECISIONS
+from etf_research.observation_decision_receipt import DECISIONS, deadline
 from etf_research.policy_events import TZ, instant
 from etf_research.publication import read
 
@@ -66,6 +66,51 @@ def replay_comparison(project, root, store, day, evening, observed):
                 actualGaps=latest['featureGaps'])
 
 
+def variant_readiness(project, root, store, day, observed):
+    """Replay which groups were available around verified anchor receipts."""
+    decision = decision_row(root,store,day,observed,planned=True)
+    ceiling = min(observed,deadline(day))
+    formal = None
+    recovery = True
+    if decision['status'] in SEALED_INPUT:
+        latest = decision['latest']
+        folder = root/DECISIONS/day.isoformat()/latest['id']
+        saved = read(folder/'records/inputs.json')
+        ceiling = instant(saved['evidenceCutoff'])
+        recovery = saved.get('transportRecoveryVersion')==1
+        formal = dict(status=decision['status'], archiveSha256=latest['archiveSha256'],
+                      cutoffAt=saved['evidenceCutoff'], availableVariants=latest['availableVariants'])
+
+    anchor = date_context(project,day,ceiling)[-1]
+    config = read(root/'config/research_observation.json')
+    archives, issues = archive_index(root,store,config,ceiling,days=[anchor])
+    roots = dict(prices=project,observations=root,archive=store)
+    verified = archives.get(str(anchor),[])
+    clocks = {ceiling}
+    for receipt,_ in verified:
+        at = instant(receipt['archiveVerifiedAt'])
+        clocks.update((at-timedelta(microseconds=1),at))
+
+    states = {}
+    for cutoff in sorted(clocks):
+        inputs = assemble(project,root,store,day,cutoff,computed=cutoff,recover_transport=recovery)
+        variants = feature_state(inputs,roots)
+        reasons = {name:gap.get('reason') if isinstance(gap,dict) else gap
+                   for name,gap in inputs['gaps'].items()}
+        states[cutoff] = dict(at=cutoff.astimezone(TZ).isoformat(), availableVariants=variants,
+                             missingFeatures=reasons, transportRecoveries=inputs.get('transportRecoveries',{}))
+    if formal and states[ceiling]['availableVariants']!=formal['availableVariants']:
+        raise ValueError('Decision variants do not reproduce at the original cutoff')
+    boundaries = []
+    for receipt,_ in verified:
+        at = instant(receipt['archiveVerifiedAt'])
+        boundaries.append(dict(archiveSha256=receipt['archive'],forwardEligible=receipt['forwardEligible'],
+                               before=states[at-timedelta(microseconds=1)],at=states[at]))
+    return dict(schemaVersion=1,entryDay=str(day),anchorDay=str(anchor),queriedAt=observed.isoformat(),
+                formalDecision=formal,cutoffReplay=states[ceiling],archiveBoundaries=boundaries,
+                archiveIssues=issues.get(str(anchor),[]))
+
+
 def audit(project, root, store, observed):
     tracked = continuity(root,store,observed)['days']
     entries,_ = archive_index(root,store,read(root/'config/research_observation.json'),observed,
@@ -97,13 +142,16 @@ def main():
     parser.add_argument('--observation-root',type=Path,default=root)
     parser.add_argument('--archive-store',type=Path,default=store)
     parser.add_argument('--as-of',type=instant)
+    parser.add_argument('--decision-day',type=date.fromisoformat,help='Replay group readiness around the anchor archives')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     observed = args.as_of or now
     if observed>now:
         parser.error('Audit cutoff cannot be in the future')
-    print(json.dumps(audit(PROJECT,args.observation_root.resolve(),args.archive_store.resolve(),observed),
-                     ensure_ascii=False,allow_nan=False,indent=2))
+    root,store = args.observation_root.resolve(),args.archive_store.resolve()
+    result = (audit(PROJECT,root,store,observed) if args.decision_day is None else
+              variant_readiness(PROJECT,root,store,args.decision_day,observed))
+    print(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2))
 
 
 if __name__=='__main__':

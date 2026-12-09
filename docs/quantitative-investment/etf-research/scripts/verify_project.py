@@ -54,6 +54,7 @@ VERSIONED_RELEASE_FILES = {
     'scripts/observation_policy_input_audit.py',
     'scripts/observation_public_readback.py',
     'scripts/observation_sample_ledger.py',
+    'scripts/observation_source_timing.py',
     'scripts/prepare_observation_publication.py',
     'scripts/prepare_research_release.py',
     'scripts/serve_market.py',

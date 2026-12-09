@@ -843,6 +843,8 @@ def main():
                         help='Reconcile financing balances and verify the frozen buy-share input')
     checks.add_argument('--source-versions', action='store_true',
                         help='Compare same-date numeric versions across verified source receipts')
+    checks.add_argument('--variant-readiness', type=date.fromisoformat,
+                        help='Replay feature groups around verified anchor archives for a decision date')
     checks.add_argument('--midterm', action='store_true',
                         help='Reproduce the first published six-month review and verify later copies')
     checks.add_argument('--evaluation', action='store_true',
@@ -871,13 +873,15 @@ def main():
                      or args.opening_audit
                      or args.baseline_audit or args.sample_ledger or args.continuity or args.calendar_window_audit or args.monthly_coverage is not None
                      or args.policy_input_audit is not None
-                     or args.fund_flow_audit or args.source_versions or args.midterm or wants_margin or wants_evaluation)
+                     or args.fund_flow_audit or args.source_versions or args.variant_readiness is not None
+                     or args.midterm or wants_margin or wants_evaluation)
     if args.label_batch is not None and not BATCH.fullmatch(args.label_batch):
         parser.error('--label-batch expects a scheduled export batch ID')
     if args.as_of is not None and not (args.decision_day or args.label_accounting or args.opening_audit or args.baseline_audit
                                        or args.sample_ledger or args.continuity or args.calendar_window_audit or args.monthly_coverage is not None
                                        or args.policy_input_audit is not None or args.fund_flow_audit
-                                       or args.source_versions or args.midterm or wants_margin or wants_evaluation):
+                                       or args.source_versions or args.variant_readiness or args.midterm or wants_margin
+                                       or wants_evaluation):
         parser.error('--as-of requires a decision or feature evidence query')
     if args.evaluation_archive is not None:
         from observation_evaluation_status import ARCHIVE_ID
@@ -987,6 +991,11 @@ def main():
             from observation_source_versions import audit_source_versions
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['sourceVersions'] = audit_source_versions(destination, observed)
+        if args.variant_readiness is not None:
+            from observation_source_timing import variant_readiness
+            observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
+            result['variantReadiness'] = variant_readiness(
+                ROOT, destination/'ledger', destination/'pack/archive', args.variant_readiness, observed)
         if args.midterm:
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['midtermEvidence'] = verify_midterm_review(

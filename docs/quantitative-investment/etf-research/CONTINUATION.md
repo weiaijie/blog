@@ -1,5 +1,7 @@
 # 自主接续入口
 
+公开归档已能逐次复演锚点证据对五个分组的实际影响。12 月 9 日晚的部分归档只让量价基线可用，12 月 10 日正式结果继续按早间回执核对。[分组时点和原证据](reports/2026-12-10-variant-readiness/README.md)
+
 原 18 户 23 份正式发布已全部登记 GitHub 读回。新增 20 份按实际读回时点补录，23 份回执及 944 个来源文件隔离恢复通过。后续正式发布继续逐日登记。[历史补登与 Ubuntu 对账](reports/2026-12-10-forward-account-readback-backfill/README.md)
 
 GitHub 读回已覆盖公开批次声明的全部证据文件，第 13 批实测核验 2,615 件。目录被新批次替换时保留前版原字节，已登记旧时点仍可复算。[完整读回与失败样例](reports/2026-12-10-verified-public-evidence-blobs/README.md)

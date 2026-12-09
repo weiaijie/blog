@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+新增盘前分组的归档时点复演入口。用第 13 批核验 ETF 先就绪、两融晚到、纯传输失败回退及仅量价基线通过的实际案例，沿用冻结输入门槛。[逐项复算](reports/2026-12-10-variant-readiness/README.md)
+
 原 18 户 11 月 9 日至 12 月 7 日的 20 份标准读回已补登，历史实际可见时间可逐项复算；原先三份回执保留。Ubuntu 运行库存已有 23 份。[回执与隔离恢复](reports/2026-12-10-forward-account-readback-backfill/README.md)
 
 长期证据发布已补齐完整读回。第 13 批按原 GitHub 提交逐件核对 2,615 个证据文件，新的公开目录准备会同时保留被替换的旧目录。[整链验收](reports/2026-12-10-verified-public-evidence-blobs/README.md)

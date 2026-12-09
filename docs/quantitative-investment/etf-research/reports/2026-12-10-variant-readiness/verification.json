@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 1,
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "comparisons": {
+    "2026-11-30": {
+      "schemaVersion": 1,
+      "entryDay": "2026-11-30",
+      "anchorDay": "2026-11-27",
+      "queriedAt": "2026-12-09T14:20:00.661836+00:00",
+      "formalDecision": {
+        "status": "eligible_inputs",
+        "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "cutoffAt": "2026-11-30T00:52:00.819318+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        }
+      },
+      "cutoffReplay": {
+        "at": "2026-11-30T08:52:00.819318+08:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": true,
+          "margin": true,
+          "combined": false
+        },
+        "missingFeatures": {
+          "policyActiveCount": "five_decision_intervals_without_certified_review"
+        },
+        "transportRecoveries": {}
+      },
+      "archiveBoundaries": [
+        {
+          "archiveSha256": "b7ba94df2e50df7348874b44bbb2b44cbb14a40a9584900a86a5a1cc90c0a18a",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T17:03:33.003910+08:00",
+            "availableVariants": {
+              "baseline": false,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "turnover20": "required_turnover_not_ready",
+              "stockShareFlow": "archive_not_ready",
+              "bondShareFlow": "archive_not_ready",
+              "stockFinancingBuyShare": "archive_not_ready",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T17:03:33.003911+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "753df205e22f425adf24b9ee58986432121500b46e8da72b14e6a69bfbff7afe",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T17:04:40.809819+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T17:04:40.809820+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "edfe0c5bcded6feefe0cb2b14b8907eec2ebba7e6929582cc1546e2e5963e495",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T17:20:59.334218+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T17:20:59.334219+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "017e0acc24e5fd79e9a99656f8c8d5c7625cac9aa9bfab2ae9982a033f915455",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T18:15:57.390968+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T18:15:57.390969+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "23675205778886ec1f1634e3fcfe6c853e989bb85dd7287b2e84b51efe6ed50d",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T18:42:31.751816+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T18:42:31.751817+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "ddeb5c617ef5e7307030c19b77f66afd51dc300d2b435e66b75c5e476d6a9db5",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T19:04:07.990745+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T19:04:07.990746+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "0ae51d184a37aa56a590bbfa759e33d3b46d185f81ca30e3f121c21964045a84",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T19:24:29.341396+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T19:24:29.341397+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "5576362cd470d4c6f473ab2bd6270a551a529670d5994e29b7931f9284cb761b",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T19:40:04.205927+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T19:40:04.205928+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "f1720ee003dbe33d7b6286245e5c0ecac3bd442eef31c946b9fca23660c6b746",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T19:54:54.077783+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T19:54:54.077784+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "b137196606639612ec674efcd3dde9853412af3b7319f7659fcfe174c1f68292",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T22:05:04.775343+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T22:05:04.775344+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "ad2e807dd76ea96dc62364198051b0d970537db0f3926c144ef3219953c1e02d",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-27T22:23:51.063655+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-27T22:23:51.063656+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "d10bc860babb7b106c346d2bdf3647499c4fcf152fce942a232d935597576d55",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-11-28T02:56:15.760358+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-28T02:56:15.760359+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-11-28T08:25:04.935957+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-28T08:25:04.935958+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "16beac439ca9a7173a254799c6b21b9203c52801a9ecc372a6ec34d7ca1cebb5",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-11-28T19:40:06.686038+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-28T19:40:06.686039+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-11-29T08:25:04.900980+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-29T08:25:04.900981+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "854cd319ce351b824f93ba5bd0798caf954c5a9bfbfffbc2ebbf89251a808f4b",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-11-29T19:40:04.926278+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-29T19:40:04.926279+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-11-30T08:25:05.304558+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-11-30T08:25:05.304559+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        }
+      ],
+      "archiveIssues": []
+    },
+    "2026-12-07": {
+      "schemaVersion": 1,
+      "entryDay": "2026-12-07",
+      "anchorDay": "2026-12-04",
+      "queriedAt": "2026-12-09T14:20:00.661836+00:00",
+      "formalDecision": {
+        "status": "eligible_inputs",
+        "archiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+        "cutoffAt": "2026-12-07T00:52:00.859661+00:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        }
+      },
+      "cutoffReplay": {
+        "at": "2026-12-07T08:52:00.859661+08:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": true,
+          "etf": true,
+          "margin": true,
+          "combined": true
+        },
+        "missingFeatures": {},
+        "transportRecoveries": {}
+      },
+      "archiveBoundaries": [
+        {
+          "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-12-04T19:40:04.103691+08:00",
+            "availableVariants": {
+              "baseline": false,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "turnover20": "required_turnover_not_ready",
+              "stockShareFlow": "archive_not_ready",
+              "bondShareFlow": "archive_not_ready",
+              "stockFinancingBuyShare": "archive_not_ready",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-12-04T19:40:04.103692+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-12-05T08:25:04.835302+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-12-05T08:25:04.835303+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "cfbaece772b2bc2d5ae24a14373547e4ad42f8921ffa6b9554179dc7e37b0c52",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-12-05T19:40:10.925646+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-12-05T19:40:10.925647+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {
+              "2026-12-04": {
+                "510300": {
+                  "usedAttempt": "reports/research-observation/runs/2026-12-04/20261205T002500Z-193b38f9",
+                  "retryAttempt": "reports/research-observation/runs/2026-12-04/20261205T114000Z-a9a6748a",
+                  "failedRequests": [
+                    "nav_510300"
+                  ],
+                  "dependencyReadyAt": [
+                    "2026-12-05T00:25:01.943470+00:00",
+                    "2026-12-05T00:25:04.835303+00:00",
+                    "2026-12-05T11:40:10.925647+00:00"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-12-06T08:25:04.990893+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {
+              "2026-12-04": {
+                "510300": {
+                  "usedAttempt": "reports/research-observation/runs/2026-12-04/20261205T002500Z-193b38f9",
+                  "retryAttempt": "reports/research-observation/runs/2026-12-04/20261205T114000Z-a9a6748a",
+                  "failedRequests": [
+                    "nav_510300"
+                  ],
+                  "dependencyReadyAt": [
+                    "2026-12-05T00:25:01.943470+00:00",
+                    "2026-12-05T00:25:04.835303+00:00",
+                    "2026-12-05T11:40:10.925647+00:00"
+                  ]
+                }
+              }
+            }
+          },
+          "at": {
+            "at": "2026-12-06T08:25:04.990894+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "864b10efa28555118ae0ebf92e76644ba3b4d674eb0c32307d56fd6b475cc12c",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-12-06T19:40:05.183081+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-12-06T19:40:05.183082+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        },
+        {
+          "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+          "forwardEligible": true,
+          "before": {
+            "at": "2026-12-07T08:25:04.612334+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": true,
+              "margin": true,
+              "combined": false
+            },
+            "missingFeatures": {
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-12-07T08:25:04.612335+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": true,
+              "etf": true,
+              "margin": true,
+              "combined": true
+            },
+            "missingFeatures": {},
+            "transportRecoveries": {}
+          }
+        }
+      ],
+      "archiveIssues": []
+    },
+    "2026-12-10": {
+      "schemaVersion": 1,
+      "entryDay": "2026-12-10",
+      "anchorDay": "2026-12-09",
+      "queriedAt": "2026-12-09T14:20:00.661836+00:00",
+      "formalDecision": null,
+      "cutoffReplay": {
+        "at": "2026-12-09T22:20:00.661836+08:00",
+        "availableVariants": {
+          "baseline": true,
+          "policy": false,
+          "etf": false,
+          "margin": false,
+          "combined": false
+        },
+        "missingFeatures": {
+          "stockShareFlow": "same_valuation_day_basis_missing",
+          "bondShareFlow": "same_valuation_day_basis_missing",
+          "stockFinancingBuyShare": "matched_margin_basis_missing",
+          "policyActiveCount": "five_decision_intervals_without_certified_review"
+        },
+        "transportRecoveries": {}
+      },
+      "archiveBoundaries": [
+        {
+          "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+          "forwardEligible": false,
+          "before": {
+            "at": "2026-12-09T19:40:05.600817+08:00",
+            "availableVariants": {
+              "baseline": false,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "turnover20": "required_turnover_not_ready",
+              "stockShareFlow": "archive_not_ready",
+              "bondShareFlow": "archive_not_ready",
+              "stockFinancingBuyShare": "archive_not_ready",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          },
+          "at": {
+            "at": "2026-12-09T19:40:05.600818+08:00",
+            "availableVariants": {
+              "baseline": true,
+              "policy": false,
+              "etf": false,
+              "margin": false,
+              "combined": false
+            },
+            "missingFeatures": {
+              "stockShareFlow": "same_valuation_day_basis_missing",
+              "bondShareFlow": "same_valuation_day_basis_missing",
+              "stockFinancingBuyShare": "matched_margin_basis_missing",
+              "policyActiveCount": "five_decision_intervals_without_certified_review"
+            },
+            "transportRecoveries": {}
+          }
+        }
+      ],
+      "archiveIssues": []
+    }
+  }
+}
