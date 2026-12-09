@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "4653a73bef8a03930cdb21a1f6de80f1829e36b8",
+  "rawSourceArchiveSha256": "f855c6c74ff292c418d4aea65deee559dca74f725cc716da958b86cf0057e78c",
+  "python": "3.12.16",
+  "pinnedRequirements": 19,
+  "verifiedSnapshots": 36,
+  "integrity": {
+    "baseline": "PASS integrity: 548 source manifests / 8880 source files; 23196 immutable entries; account 2026-12-09 operation phase success",
+    "candidate": "PASS integrity: 548 source manifests / 8880 source files; 23195 immutable entries; account 2026-12-09 operation phase success"
+  },
+  "pythonTests": {
+    "baseline": {
+      "tests": 699,
+      "seconds": 301.684,
+      "passed": false,
+      "errors": 1,
+      "failingTest": "test_full_timed_path_uses_frozen_inputs_and_reproduces_without_holdout_labels",
+      "error": "KeyError: 'deadline'"
+    },
+    "updatedFixture": {
+      "tests": 699,
+      "seconds": 295.877,
+      "passed": true
+    },
+    "changedFileChecks": {
+      "tests": 13,
+      "seconds": 0.822,
+      "passed": true
+    }
+  },
+  "candidateFiles": {
+    "scripts/verify_project.py": "03429a82153e3e8951001a98062d017613e178f27bcc1dce507217064525b49a",
+    "tests/test_seal_observation_forecasts.py": "601af7a3dd42db34fcb9ee978577ae5733bab95c3405721db8314da324eb4a8f"
+  },
+  "historicalFixture": {
+    "commit": "d95d1222c84ce36c2569eb4091109500b648d63f",
+    "sha256": "3faa3443e283b1a7c039f5564ebcbbf1b3c7b4ca2f19378162acf7ee9ae5bc8f"
+  },
+  "frontend": {
+    "tests": 6,
+    "exactBuildArtifacts": 23,
+    "exactServedArtifacts": 22
+  },
+  "offline": {
+    "risk_report_and_page_byte_identical": true,
+    "suspension_audit_byte_identical": true,
+    "saved_intent_byte_identical": true,
+    "first_forward_day_byte_identical": true,
+    "medium_core_result_files_unchanged": 23,
+    "review_packet_byte_identical": true,
+    "admission_and_checkpoint_byte_identical": true,
+    "checkpoint_retry_idempotent": true,
+    "old_core_result_files_unchanged": 23,
+    "offline_reproduction_passed": true,
+    "research_files_byte_identical": 24,
+    "dashboard_byte_identical": true,
+    "network_used_by_pipeline": false,
+    "second_forward_day_byte_identical": true,
+    "second_forward_retry_idempotent": true,
+    "first_execution_audits_byte_identical": true
+  },
+  "offlineNetworkAudit": {
+    "method": "strace -f -e trace=network",
+    "ipSocketOrAddressEvents": 0
+  },
+  "study": {
+    "manifest": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+    "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+    "evaluation": "reproduced",
+    "verifiedModels": 0,
+    "midterm": "awaiting_midterm",
+    "midtermCutoff": "2027-05-28T00:00:00+08:00",
+    "closeout": "observation_in_progress",
+    "pairCapacity": {
+      "policy": {
+        "pairedDays": 0,
+        "pairedFolds": 0,
+        "sealedForecastsAwaitingVerifiedLabel": 0,
+        "pastWithoutUsableForecast": 0,
+        "futureVerifiedEntries": 0,
+        "remainingPairedDays": 120,
+        "remainingPairedFolds": 2,
+        "pairUpperBoundWithoutForecastRecovery": null,
+        "foldUpperBoundWithoutForecastRecovery": null
+      },
+      "etf": {
+        "pairedDays": 0,
+        "pairedFolds": 0,
+        "sealedForecastsAwaitingVerifiedLabel": 0,
+        "pastWithoutUsableForecast": 0,
+        "futureVerifiedEntries": 0,
+        "remainingPairedDays": 120,
+        "remainingPairedFolds": 2,
+        "pairUpperBoundWithoutForecastRecovery": null,
+        "foldUpperBoundWithoutForecastRecovery": null
+      },
+      "margin": {
+        "pairedDays": 0,
+        "pairedFolds": 0,
+        "sealedForecastsAwaitingVerifiedLabel": 0,
+        "pastWithoutUsableForecast": 0,
+        "futureVerifiedEntries": 0,
+        "remainingPairedDays": 120,
+        "remainingPairedFolds": 2,
+        "pairUpperBoundWithoutForecastRecovery": null,
+        "foldUpperBoundWithoutForecastRecovery": null
+      },
+      "combined": {
+        "pairedDays": 0,
+        "pairedFolds": 0,
+        "sealedForecastsAwaitingVerifiedLabel": 0,
+        "pastWithoutUsableForecast": 0,
+        "futureVerifiedEntries": 0,
+        "remainingPairedDays": 120,
+        "remainingPairedFolds": 2,
+        "pairUpperBoundWithoutForecastRecovery": null,
+        "foldUpperBoundWithoutForecastRecovery": null
+      }
+    },
+    "reviewedBeforeOrigin": [
+      "state-council-2026-11-27-stabilization"
+    ]
+  }
+}

@@ -11,7 +11,7 @@ from etf_research.publication import create, read, seal, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from audit_observation_repository import reproduce_evaluation_forecasts, reproduce_policy_exclusions
+from audit_observation_repository import EXPERIMENT, reproduce_evaluation_forecasts, reproduce_policy_exclusions
 from observation_forecast_status import forecast_row, forecast_counts
 from pack_observation_evidence import export, merge_packs, restore_ledger
 import observation_status
@@ -83,6 +83,9 @@ class SealObservationForecastsTests(unittest.TestCase):
             shutil.copyfile(ROOT/trainer.CALENDAR,calendar)
             protocol = 'PROTOCOL_OBSERVATION_V1.md'
             shutil.copyfile(ROOT/protocol, root/protocol)
+            experiment = root/EXPERIMENT
+            experiment.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT/EXPERIMENT, experiment)
             create(root/'config/research_observation.json', {'observationEarliestDate': '2026-08-01'})
             fixture = fixture_cohort()['rows']
             fixture[39]['vectors']['margin'] = fixture[39]['vectors']['baseline']+[0.054]
@@ -110,7 +113,7 @@ class SealObservationForecastsTests(unittest.TestCase):
                 return (row, None) if row else (None, {'reason': 'decision_missing'})
 
             with (patch.object(trainer,'now',return_value=FIT_TIME),
-                  patch.object(trainer,'CODE',(protocol, trainer.CALENDAR)),
+                  patch.object(trainer,'CODE',(protocol, trainer.CALENDAR, EXPERIMENT)),
                   patch.object(trainer,'admitted_row',side_effect=admission),
                   patch('etf_research.evidence_archive.datetime') as archive):
                 archive.now.return_value=FIT_TIME
@@ -126,7 +129,8 @@ class SealObservationForecastsTests(unittest.TestCase):
             phases={name:value for name in decision.FEATURES}
             phases['policyActiveCount']=dict(value,value=1,eventIds=['event-0'])
             probe=dict(entryDay=str(DAY),anchorDay=anchor,computedAt=before.isoformat(),
-                       observedAt=before.isoformat(),evidenceCutoff=before.isoformat(),cells=phases,gaps={})
+                       observedAt=before.isoformat(),deadline=decision.deadline(DAY).isoformat(),
+                       evidenceCutoff=before.isoformat(),cells=phases,gaps={})
             with (patch.object(decision,'now',return_value=before),patch.object(decision,'CODE',()),
                   patch.object(decision,'first_archive',return_value=ORIGIN),
                   patch.object(decision,'assemble',return_value=probe),

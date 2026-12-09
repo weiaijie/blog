@@ -85,6 +85,7 @@ VERSIONED_RELEASE_FILES = {
     'tests/test_prepare_observation_publication.py',
     'tests/test_runtime_integrity.py',
     'tests/test_seal_observation_decision.py',
+    'tests/test_seal_observation_forecasts.py',
 }
 
 
