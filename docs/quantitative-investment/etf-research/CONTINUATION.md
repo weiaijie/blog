@@ -24,6 +24,8 @@
 
 工作台与 Agent 已能在同一政策队列查看第 117 号令的审计、原文与官方目录。诊断于 18:48:44.485766 起可查，正式独立事件数仍沿用原证据，归档运行按原排程接续。[线上时点与恢复清单](reports/2026-12-09-policy-source-gap-workbench/README.md)
 
+财政部两份首页可用独立采集器重复核验。12 月 9 日 19:07 首次用该工具实采，两源命中同一第 117 号令，正文与 18:40 原件一致。后续可按实际收报比较新版本和未知，并继续按原 V1 归档核对正式输入。[原件、复算和双盘回执](reports/2026-12-09-mof-policy-shadow-collector/README.md)
+
 从第四个五日窗口起，可在末日行情准入后用同一个工具生成封存前对账。正式夜间候选使用 `--require-preseal-match` 核对，遇到待封存、版本差异或数值差异时保留 JSON 状态与退出码。[封存前复算](reports/2026-12-09-reusable-preseal/README.md) · [夜间发布核验](reports/2026-12-09-release-preseal-gate/README.md)
 
 12 月 7–8 日各六次已执行采集被阻断、两次重启请求未启动进程。两天均在 17:10 完成最终三源准入，赶在 20:15 前。[正式回执与日志](reports/2026-12-09-close-source-retries/README.md)
