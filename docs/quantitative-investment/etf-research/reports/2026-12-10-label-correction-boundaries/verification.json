@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "hypotheticalChangesWereOnlyInMemory": true,
+  "audit": {
+    "entryDay": "2026-12-03",
+    "holdingSessions": [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
+    ],
+    "originalCutoff": "2026-12-03T08:52:00.828647+08:00",
+    "originalLabelObservedAt": "2026-12-09T20:15:00.914204+08:00",
+    "originalLabelReadyAt": "2026-12-09T20:15:04.639284+08:00",
+    "decisionArchiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+    "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+    "sourceAnchor": {
+      "day": "2026-12-02",
+      "originalClose": "4.151",
+      "hypotheticalClose": "4.152",
+      "introducedAt": "2026-12-03T08:52:00.828648+08:00",
+      "originalLabelReproduced": true,
+      "cutoffProofMismatch": {
+        "2026-12-02": {
+          "reason": "anchor_price_version_differs_from_sealed_decision"
+        }
+      }
+    },
+    "sourceHolding": {
+      "day": "2026-12-04",
+      "originalClose": "4.080",
+      "hypotheticalClose": "4.081",
+      "priceConflict": {
+        "2026-12-04": {
+          "reason": "published_price_revision_or_missing_day"
+        }
+      },
+      "dividendConflict": {
+        "2026-12-04": {
+          "reason": "published_dividend_version_conflict"
+        },
+        "2026-12-07": {
+          "reason": "published_dividend_version_conflict"
+        },
+        "2026-12-08": {
+          "reason": "published_dividend_version_conflict"
+        }
+      },
+      "jointLabelGaps": {
+        "2026-12-04": {
+          "reason": "published_dividend_version_conflict"
+        },
+        "2026-12-07": {
+          "reason": "published_dividend_version_conflict"
+        },
+        "2026-12-08": {
+          "reason": "published_dividend_version_conflict"
+        }
+      },
+      "jointReadinessConflicts": [
+        "published_price_revision_or_missing_day",
+        "published_dividend_version_conflict"
+      ],
+      "consistentPriceControlMarks": [
+        "100000",
+        "99853.100",
+        "99277.100",
+        "99061.100",
+        "99361.100",
+        "99133.100"
+      ]
+    },
+    "sourceDividend": {
+      "symbol": "510300",
+      "announcement": "2026-12-04",
+      "registration": "2026-12-04",
+      "exDate": "2026-12-07",
+      "payDate": "2026-12-08",
+      "amountPerUnit": "0.01"
+    },
+    "afterOriginalLabel": {
+      "simulatedLaterAttempt": "evidence_missing",
+      "blocked": {
+        "2026-12-04": {
+          "reason": "published_dividend_version_conflict"
+        },
+        "2026-12-07": {
+          "reason": "published_dividend_version_conflict"
+        },
+        "2026-12-08": {
+          "reason": "published_dividend_version_conflict"
+        }
+      },
+      "originalLabelAndAuditIdentical": true,
+      "didNotRequeueSealedWindow": true,
+      "originalTrainingRowIdentical": true,
+      "originalFeaturesAndTargetsReplayed": true,
+      "trainingRowSha256": "305d1f983501297c966c521aa2942e6a424c53ad6ea886d2d663688e74b91e42"
+    },
+    "strictTrainingCutoff": {
+      "beforeReady": {
+        "cutoff": "2026-12-09T20:15:04.639283+08:00",
+        "admitted": false,
+        "reason": "label_ready_after_fold_cutoff"
+      },
+      "atReady": {
+        "cutoff": "2026-12-09T20:15:04.639284+08:00",
+        "admitted": false,
+        "reason": "label_ready_after_fold_cutoff"
+      },
+      "afterReady": {
+        "cutoff": "2026-12-09T20:15:04.639285+08:00",
+        "admitted": true,
+        "reason": null
+      }
+    },
+    "originalBaseFee": {
+      "terminalReturn": "-0.008669",
+      "maxDrawdown": "0.009389",
+      "marks": [
+        "100000",
+        "99853.100",
+        "99265.100",
+        "99061.100",
+        "99361.100",
+        "99133.100"
+      ]
+    }
+  }
+}

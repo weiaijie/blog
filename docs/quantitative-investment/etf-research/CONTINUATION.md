@@ -1,5 +1,7 @@
 # 自主接续入口
 
+五日标签已用正式归档做晚到价格、分红及双冲突演练。旧标签和训练向量按原截止复算一致，标签就绪前后训练门槛按微秒验收。[修订与冻结证据](reports/2026-12-10-label-correction-boundaries/README.md)
+
 工作台的 18 户复盘与 Agent 已共用 GitHub 读回状态，分别显示 Ubuntu 就绪与远端核验时刻。后续账户发布完成后继续登记独立回执并读取同源页面。[界面及原时点验收](reports/2026-12-10-forward-readback-workbench/README.md)
 
 原 18 户增加正式发布后的 GitHub 读回登记命令。12 月 9 日、12 月 8 日及 11 月 24 日检查点已有绑定操作的标准回执，实际读回时点和隔离恢复均通过。[登记方式及验收](reports/2026-12-10-forward-readback-registration/README.md)
