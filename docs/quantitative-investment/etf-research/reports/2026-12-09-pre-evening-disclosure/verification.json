@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-09",
+  "forwardEligible": false,
+  "workbench": {
+    "requestTarget": "/api/v1/research/observation?day=2026-12-09",
+    "responseSha256": "7402fa9f3234cfd9a29e3be9b027ecbbdc376037a8c8ab8c88a62c17e4376b09",
+    "reportedAt": "2026-12-09T10:40:06.619534+00:00",
+    "day": "2026-12-09",
+    "status": "missing",
+    "archivedAttempts": 0,
+    "collectionWindow": {
+      "state": "awaiting_first_poll",
+      "firstPollAt": "2026-12-09T19:40:00+08:00",
+      "cutoffAt": "2026-12-10T08:55:00+08:00"
+    }
+  },
+  "manifests": {
+    "20261209T103736Z-ff6d826f-sse-research-day": "0b2df6779e0338a8591ba0d2a347bfef5b8123a978971608e0c4b4b563c82299",
+    "20261209T103736Z-95db23a5-policy-etf-day": "532dabce2bdc96526b39735ca17a8186a5c1c1764149aa36a68831887470f0fe",
+    "20261209T103736Z-ca58c3a1-pcf": "726c47241f417251b05b9dd951caa28f39e219a1947c59f3409ded7e4e89fdb9",
+    "20261209T103736Z-16c7b1df-pcf": "03e83344aabaf529f7c2332bf1c64f28561b5cb122ee54fbff4d06eb4d47cc91",
+    "20261209T103815Z-sse-margin-dec09-pre-evening": "56d2edbccbdb55b10977b5a05f88273617c647f3089b493a6ab6afd9aef21b38"
+  },
+  "market": {
+    "schemaVersion": 1,
+    "date": "2026-12-09",
+    "previousDate": "2026-12-08",
+    "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+    "status": "partial_capture",
+    "historicalPointInTime": false,
+    "researchOnly": true,
+    "receivedAt": "2026-12-09T10:37:36.725474+00:00",
+    "featureReadyAt": "2026-12-09T10:37:36.727923+00:00",
+    "checkedAt": "2026-12-09T10:37:36.727923+00:00",
+    "publishedAt": null,
+    "turnoverCny": "686449000000.00",
+    "margin": null,
+    "relativeTurnover20": null,
+    "breadth": null,
+    "issues": {
+      "margin": "Incomplete or inconsistent adjacent-session financing summary"
+    }
+  },
+  "marketReceipts": {
+    "margin": {
+      "status": 200,
+      "receivedAt": "2026-12-09T10:37:36.525285+00:00",
+      "sha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc"
+    },
+    "market_20261209": {
+      "status": 200,
+      "receivedAt": "2026-12-09T10:37:36.572516+00:00",
+      "sha256": "4bfa5961c85dc3922d992ac985e80205593b5a198f01e37c65f74754e8a4a869"
+    },
+    "detail_20261209_1": {
+      "status": 200,
+      "receivedAt": "2026-12-09T10:37:36.725474+00:00",
+      "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036"
+    }
+  },
+  "marginSummaryDates": [
+    "20261208"
+  ],
+  "marginDetailRows": 0,
+  "marginWorkbookReceipt": {
+    "status": 404,
+    "receivedAt": "2026-12-09T10:38:15.654489+00:00",
+    "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb"
+  },
+  "etf": [
+    {
+      "symbol": "510300",
+      "date": "2026-12-09",
+      "previousDate": "2026-12-08",
+      "previousShares": "59453587700.00",
+      "totalShares": null,
+      "previousUnitNav": "4.0896",
+      "unitNav": null,
+      "estimatedNetSubscriptionCny": null,
+      "relativeIntensity": null,
+      "status": "unknown",
+      "featureReadyAt": null,
+      "issues": {
+        "shares_20261209": "Cleared units absent or incomplete",
+        "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+      }
+    },
+    {
+      "symbol": "511010",
+      "date": "2026-12-09",
+      "previousDate": "2026-12-08",
+      "previousShares": "74406300.00",
+      "totalShares": null,
+      "previousUnitNav": "141.691",
+      "unitNav": null,
+      "estimatedNetSubscriptionCny": null,
+      "relativeIntensity": null,
+      "status": "unknown",
+      "featureReadyAt": null,
+      "issues": {
+        "shares_20261209": "Cleared units absent or incomplete",
+        "nav_2026-12-09": "Same-valuation-date manager NAV is absent or unverified"
+      }
+    }
+  ],
+  "sharesRows": 0,
+  "huataiNavDates": [
+    "2026-12-08"
+  ],
+  "fundReceipts": {
+    "shares_20261209": {
+      "status": 200,
+      "receivedAt": "2026-12-09T10:37:36.657496+00:00",
+      "sha256": "16cef32ea2026cf12441c8d32d7ece571c87f837733a05a1234e18023c044543"
+    },
+    "nav_510300": {
+      "status": 200,
+      "receivedAt": "2026-12-09T10:37:36.775735+00:00",
+      "sha256": "46a6f6e6d1919623e8a243a6fdd9b807a660a114a04da162d4a9b0a3ceb9203b"
+    },
+    "nav_511010_20261210": {
+      "status": 404,
+      "receivedAt": "2026-12-09T10:37:36.722231+00:00",
+      "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded"
+    }
+  },
+  "pcf": {
+    "510300": {
+      "schemaVersion": 1,
+      "researchOnly": true,
+      "valuationOn": "2026-12-09",
+      "effectiveOn": "2026-12-10",
+      "checkedAt": "2026-12-09T10:37:36.755705+00:00",
+      "exchange": {
+        "state": "different_dates",
+        "valuationOn": "2026-12-08",
+        "effectiveOn": "2026-12-09",
+        "navCny": "4.0896",
+        "httpStatus": 200,
+        "sha256": "6521fdfb28b590ba708e62509fd2f2e7bcb24438daf7236e492166d789ef83ec",
+        "receivedAt": "2026-12-09T10:37:36.591897+00:00"
+      },
+      "manager": {
+        "state": "unverified",
+        "reason": "datetime.date(2026, 12, 9)",
+        "httpStatus": 200,
+        "sha256": "46a6f6e6d1919623e8a243a6fdd9b807a660a114a04da162d4a9b0a3ceb9203b",
+        "receivedAt": "2026-12-09T10:37:36.750972+00:00"
+      },
+      "matched": null,
+      "symbol": "510300"
+    },
+    "511010": {
+      "schemaVersion": 1,
+      "researchOnly": true,
+      "valuationOn": "2026-12-09",
+      "effectiveOn": "2026-12-10",
+      "checkedAt": "2026-12-09T10:37:36.681808+00:00",
+      "exchange": {
+        "state": "different_dates",
+        "valuationOn": "2026-12-08",
+        "effectiveOn": "2026-12-09",
+        "navCny": "141.6910",
+        "httpStatus": 200,
+        "sha256": "3faf704dc19eb473f5522f6a7abea6888ebd5511ff5a4c8f6336601a1d712679",
+        "receivedAt": "2026-12-09T10:37:36.588914+00:00"
+      },
+      "manager": {
+        "state": "unavailable",
+        "httpStatus": 404,
+        "sha256": "55c79e9067ac3bf48b919aa68a5866c4e886a81c2d0ed21cd1f2433e6408eded",
+        "receivedAt": "2026-12-09T10:37:36.677644+00:00"
+      },
+      "matched": null,
+      "symbol": "511010"
+    }
+  },
+  "policyCandidateCount": 8,
+  "exactReviewedArticleBytes": 8
+}

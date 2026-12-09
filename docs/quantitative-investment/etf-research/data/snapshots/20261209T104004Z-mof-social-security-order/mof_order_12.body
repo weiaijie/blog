@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="SiteName" content="中华人民共和国财政部">
+<meta name="SiteDomain" content="http://www.mof.gov.cn">
+<meta name="SiteIDCode" content="bm14000001">
+    <meta name="ArticleTitle" content="财政部劳动和社会保障部令第12号"/>
+    <meta name="PubDate" content="2005-06-01 15:19:00"/>
+    <meta name="ContentSource" content=""/>
+    <meta name="Keywords" content=""/>
+    <title>财政部劳动和社会保障部令第12号</title>
+    <link href="../../../../../images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <!--<script src="../../../../../images/jquery_7_1_3.min.js"></script>-->
+    <link href="../../../../../images/common_11_2_3.css" rel="stylesheet" type="text/css">
+    <link href="../../../../../images/czbstyle_5_1_3.css" rel="stylesheet" type="text/css">
+    <style>
+        body{  background:#fff url(../../../../../images/czb_bgbig2.jpg) center top no-repeat; }
+        .conboxdown{width:100%; text-align:right; margin-bottom:20px}
+        .conboxdown span a{ font-size:12px; cursor:pointer}
+        .qrcode_wrap {
+    position: absolute;
+    left: 585.5px;
+    top: 338.5px;
+    padding: 10px;
+    width: 240px;
+    height: 270px;
+    background: #fff;
+    border: solid 1px #d8d8d8;
+    z-index: 11001;
+    font-size: 12px;
+    margin: 0 auto
+}
+
+.qrcode_header_left {
+    float: left
+}
+
+.qrcode_header_right {
+    float: right
+}
+
+.qrcode {
+    margin-left: 40px
+}
+    </style>
+    <style media=print>
+        @media print { .noprint { display: none;color:green } }
+    </style>
+</head>
+<body>
+
+<!-- 头部-->
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+
+<meta name="viewport" content="width=1000"/>
+
+<link href="/images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+<!--<script src="/images/jquery_1.min.js"></script>-->
+
+<script src="/images/jquery-3.6.0.min.js"></script>
+<script src="/images/jquery-migrate-3.4.0.min.js"></script>
+<script src="/images/jquery.SuperSlide.js"></script>
+<link href="/images/common_7.css" rel="stylesheet" type="text/css">
+<link href="/images/czbstyle_1.css" rel="stylesheet" type="text/css">
+<!--网站变灰Begin -->
+
+
+</head>
+<body>
+<div class="logodiv" style="height:140px;">
+<script>
+      String.prototype.trim = function () {
+            return this.replace(/^\s*/, "").replace(/\s*$/, "");
+        };
+        function checkInput() {
+            var andsen = document.getElementById("andsen").value.trim();
+			//var scope= $(".select_box span").html();
+			//setSearchScope(scope);
+            if (andsen != '') {
+                var form = document.getElementById('searchform');
+                form.submit();
+            } else {
+                document.getElementById("andsen").focus();
+                alert("检索词不能为空");
+                return false;
+            }
+        }
+document.onkeydown = function (e) { // 回车提交表单
+// 兼容FF和IE和Opera
+    var theEvent = window.event || e;
+    var code = theEvent.keyCode || theEvent.which || theEvent.charCode;
+    if (code == 13) {
+        checkInput();
+    }
+}
+
+
+
+
+
+
+function goSearch(searchword){
+if(searchword==1){
+document.getElementById("andsen").value="财政收支";
+}
+if(searchword==2){
+document.getElementById("andsen").value="积极财政政策";
+}
+if(searchword==3){
+document.getElementById("andsen").value="减税降费";
+}
+if(searchword==0){
+var swd=document.getElementById("swd").value;
+if(swd=="" || swd==null || swd=="请输入关键字"){
+   alert("请输入关键词后再查询！");
+   return false;
+}
+document.getElementById("andsen").value=swd;
+}
+
+var form = document.getElementById('searchform');
+form.submit();
+}
+</script>
+<h2><a href='http://www.mof.gov.cn'><img class="logoimgred" src="http://www.mof.gov.cn/images/czb_logo_zwnew.png" alt="中华人民共和国财政部" /></a></h2>
+<div class="top_sear">
+<span style="padding-left:280px;;">
+<img src="/images/langiconnew.png" />
+<a href="http://www.mof.gov.cn/en/">EN</a>
+</span>
+
+
+<form id="searchform" name="searchform" action="https://search.mof.gov.cn/was5/web/search" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';" target="_blank">
+<!--<form id="searchform" name="searchform" action="http://search.mof.gov.cn/was5/web/search" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';" target="_blank">-->
+   <input id="hidechannelid" type="hidden" name="channelid" value="295890" />
+    <input type="hidden" name="searchword" id="searchword" value="" />
+    <input type="hidden" name="searchscope" id="searchscope" value="doctitle" />
+    <input type="hidden" name="orderby" value="-PUBORDER,-DOCRELTIME" />
+<div style="margin-top:5px;"><input id="andsen" name="andsen" type="text" placeholder="请输入关键字" value="" /><a href="javascript:void(0)" onclick="javascript:checkInput();"><img src="/images/czb_searicon_1.png" alt="" /></a></div>
+<p>热门检索：<a href="javascript:void(0)" onclick="javascript:goSearch('1');" >财政收支</a><a href="javascript:void(0)" onclick="javascript:goSearch('2');">积极财政政策</a><a href="javascript:void(0)" onclick="javascript:goSearch('3');">减税降费</a></p></div>
+</form>
+</div>
+<div id="navbar">
+<!--<ul>
+<li><a href="http://www.mof.gov.cn/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav1_1.png" alt="" />首页</a></li>
+<li><a href="http://www.mof.gov.cn/znjg/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav2_1.png" alt="" />职能机构</a></li>
+<li><a href="http://www.mof.gov.cn/zhengwuxinxi/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav3_1.png" alt="" />新闻报道</a></li>
+<li><a href="http://www.mof.gov.cn/gkml/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav4_1.png" alt="" />信息公开</a></li>
+<li><a href="http://www.mof.gov.cn/zaixianfuwu/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav5_1.png" alt="" />政务服务</a></li>
+<li><a href="http://www.mof.gov.cn/gongzhongcanyu/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav6_1.png" alt="" />交流互动</a></li>
+<li><a href="http://www.mof.gov.cn/zhuantihuigu/" class="hvr-wobble-vertical"><img src="/images/czb_iconnav7_1.png" alt="" />专题专栏</a></li>
+</ul>-->
+<ul>
+<li style="width:12%"><a href="http://www.mof.gov.cn/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav1_1.png" alt="" />首页</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/znjg/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav2_1.png" alt="" />职能机构</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/zhengwuxinxi/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav3_1.png" alt="" />新闻报道</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/gkml/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav4_1.png" alt="" />信息公开</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/zaixianfuwu/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav5_1.png" alt="" />政务服务</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/gongzhongcanyu/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav6_1.png" alt="" />交流互动</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/zhuantihuigu/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav7_1.png" alt="" />专题专栏</a></li>
+<li style="width:12%"><a href="http://www.mof.gov.cn/caizhengshipin/" class="hvr-wobble-vertical"><img src="http://www.mof.gov.cn/images/czb_iconnav3_1.png" alt="" />财政视频</a></li>
+</ul>
+</div>
+</body>
+</html>
+
+<!--当前位置-->
+<div class="dangqian">
+<p>您现在的位置：<a href="../../../../../" title="首页" class="CurrChnlCls">首页</a>><a href="../../../../" title="信息公开" class="CurrChnlCls">信息公开</a>><a href="../../../" title="财政文告" class="CurrChnlCls">财政文告</a>><a href="../../" title="2002年财政部文告" class="CurrChnlCls">2002年财政部文告</a>><a href="../" title="财政部文告2002年第一期" class="CurrChnlCls">财政部文告2002年第一期</a></p>
+</div>
+
+<div class="mainboxerji">
+    <div class="box_content">
+        <h2 class="title_con">财政部劳动和社会保障部令第12号</h2>
+        <div class="laiyuan"><p>发布日期：2008年05月19日</p>
+            <div class="sharebox noprint">
+                <div class="bdsharebuttonbox sharebar">
+                    <span><img src="../../../../../images/fenxiang_2_3.png" alt="" /></span>
+                    <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"><img src="../../../../../images/wb.png" /></a>
+                    <a class="bds_weixin" data-cmd="weixin" title="分享到微信"><img src="../../../../../images/wx.png" /></a>
+                </div>
+                <div class="qrcode_wrap" style="display: none">
+                    <div class="qrcode_header_tips">
+                        <span class="qrcode_header_left">分享到微信朋友圈</span>
+                        <span class="qrcode_header_right">x</span>
+                    </div>
+                    <div id="qrcode" class="qrcode"></div>
+                    <div class="qrcode_footer_tips">打开微信，点击底部的“发现”，<br>使用“扫一扫”即可将网页分享至朋友圈。</div>
+                </div>
+                <script src="../../../../../images/qrcode_share.js"></script>
+                <script src="../../../../../images/utils_share.js"></script>
+                <script type="text/javascript">
+                    //分享
+                
+                
+                
+                
+                
+                    $(function () {
+                
+                        // 分享按钮事件
+                
+                        $(".bds_weixin").on("click", function (e) {
+                            e.preventDefault();
+                            $(".qrcode_wrap").show();
+                        });
+                        $(".qrcode_header_right").on("click", function (e) {
+                            e.preventDefault();
+                            $(".qrcode_wrap").hide();
+                        });
+                        // 微信生成二维码
+                        var qrcode = new QRCode(document.getElementById("qrcode"), {
+                            width: 150,//设置宽高
+                            height: 150
+                        });
+                
+                        qrcode.makeCode(window.location.href);
+                
+                        // 微博分享
+                        $(".bds_tsina").on("click", function () {
+                            var url = window.location.href;
+                            var opts = {
+                                url: url,
+                                title: document.title,
+                                pic: ''
+                            };
+                            weiboShare(opts);
+                        });
+                
+                    })
+                
+                
+                    function weiboShare(opts) {
+                        var sinaUrl = "http://service.weibo.com/share/" + "share.php";
+                        sinaUrl = Util.appendParam(sinaUrl, opts);
+                        try {
+                            window.open(sinaUrl)
+                        } catch (e) { }
+                    }
+                </script>
+                
+            </div>
+        </div>
+        <div class="my_conboxzw">
+            <div class="my_doccontent">
+            <P><BR>　　经国务院批准，现公布《全国社会保障基金投资管理暂行办法》，自公布之日起施行。</P><P align=right>部长：项怀诚&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>部长：张左己&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>2001年12月13日&nbsp; &nbsp;&nbsp; </P><P align=center><STRONG>全国社会保障基金投资管理暂行办法</STRONG></P><P align=center><STRONG>第一章　总　则</STRONG></P><P><STRONG>　　第一条</STRONG>　为了规范全国社会保障基金投资运作行为，根据国家有关法律法规，制定本办法。<BR>　　<STRONG>第二条</STRONG>　本办法所称全国社会保障基金(以下简称社保基金)是指全国社会保障基金理事会(以下简称理事会)负责管理的由国有股减持划入资金及股权资产、中央财政拨入资金、经国务院批准以其他方式筹集的资金及其投资收益形成的由中央政府集中的社会保障基金。<BR>　　<STRONG>第三条</STRONG>　社保基金投资运作的基本原则是，在保证基金资产安全性、流动性的前提下，实现基金资产的增值。<BR>　　<STRONG>第四条</STRONG>　社保基金资产是独立于理事会、社保基金投资管理人、社保基金托管人的资产。<BR>　　<STRONG>第五条</STRONG>　财政部会同劳动和社会保障部拟订社保基金管理运作的有关政策，对社保基金的投资运作和托管情况进行监督。<BR>　　中国证券监督管理委员会(以下简称中国证监会)和中国人民银行按照各自的职权对社保基金投资管理人和托管人的经营活动进行监督。</P><P align=center><STRONG>第二章　理事会</STRONG></P><P>　　<STRONG>第六条</STRONG>　理事会负责管理社保基金，履行以下职责：<BR>　　(一)制定社保基金的投资经营策略并组织实施。<BR>　　(二)选择并委托社保基金投资管理人、托管人对社保基金资产进行投资运作和托管；对投资运作和托管情况进行检查。<BR>　　(三)负责社保基金的财务管理与会计核算，编制定期财务会计报表，起草财务会计报告。<BR>　　(四)定期向社会公布社保基金资产、收益、现金流量等财务状况。<BR>　　<STRONG>第七条</STRONG>　理事会应严格执行本办法。对理事会的违法违规行为按照国家有关法律法规进行处罚。</P><P align=center><STRONG>第三章　社保基金投资管理人</STRONG></P><P>　　<STRONG>第八条</STRONG>　本办法所称社保基金投资管理人是指依照本办法第十条规定取得社保基金投资管理业务资格、根据合同受托运作和管理社保基金的专业性投资管理机构。<BR>　　<STRONG>第九条</STRONG>　申请办理社保基金投资管理业务应具备以下条件：<BR>　　(一)在中国注册，经中国证监会批准具有基金管理业务资格的基金管理公司及国务院规定的其他专业性投资管理机构。<BR>　　(二)基金管理公司实收资本不少于5000万元人民币，在任何时候都维持不少于5000万元人民币的净资产。其他专业性投资管理机构需具备的最低资本规模另行规定。<BR>　　(三)具有2年以上的在中国境内从事证券投资管理业务的经验，且管理审慎，信誉较高。具有规范的国际运作经验的机构，其经营时间可不受此款的限制。<BR>　　(四)最近3年没有重大的违规行为。<BR>　　(五)具有完善的法人治理结构。<BR>　　(六)有与从事社保基金投资管理业务相适应的专业投资人员。<BR>　　(七)具有完整有效的内部风险控制制度，内设独立的监察稽核部门，并配备足够数量的称职的专业人员。<BR>　　<STRONG>第十条</STRONG>　社保基金投资管理人由理事会确定。申请社保基金投资管理业务，需向理事会提交申请书以及由中国证监会出具的申请人是否满足本办法第九条规定的基本条件的意见。理事会成立包括足够数量的独立人士参加的专家评审委员会，参照公开招标的原则对具备条件的社保基金投资管理业务申请人进行评审。评审委员会经投票提出社保基金投资管理人建议名单，报理事会确定。评审办法由理事会制定。评审办法及评审结果报财政部、劳动和社会保障部、中国证监会备案。<BR>　　<STRONG>第十一条</STRONG>　社保基金投资管理人履行下列职责：<BR>　　(一)按照投资管理政策及社保基金委托资产管理合同，管理并运用社保基金资产进行投资。<BR>　　(二)建立社保基金投资管理风险准备金。<BR>　　(三)完整保存社保基金委托资产的会计凭证、会计账簿和年度财务会计报告15年以上。<BR>　　(四)编制社保基金委托资产财务会计报告，出具社保基金委托资产投资运作报告。<BR>　　(五)保存社保基金投资记录15年以上。<BR>　　(六)社保基金委托资产管理合同规定的其他职责。<BR>　　<STRONG>第十二条</STRONG>　有下列情形之一的，社保基金投资管理人应当及时向理事会报告：<BR>　　(一)社保基金资产市场价值大幅度波动。<BR>　　(二)社保基金投资管理人减资、合并、分立、解散、依法被撤销、决定申请破产或被申请破产。<BR>　　(三)社保基金投资管理人涉及重大诉讼或者仲裁。<BR>　　(四)社保基金投资管理人的董事、监事、经理及其他高级管理人员发生重大变动。<BR>　　(五)有可能使社保基金委托资产的价值受到重大影响的其他事项。<BR>　　(六)委托资产管理合同规定的其他报告事项。<BR>　　<STRONG>第十三条</STRONG>　社保基金投资管理人应适应社保基金管理的要求，建立、健全相关内部管理制度和风险管理制度。<BR>　　<STRONG>第十四条</STRONG>　有下列情形之一的，社保基金投资管理人必须退任：<BR>　　(一)社保基金投资管理人解散、依法被撤销、破产或者由接管人接管其资产。<BR>　　(二)理事会有充分理由认为更换社保基金投资管理人符合社保基金利益。<BR>　　(三)托管人有充分理由认为更换社保基金投资管理人符合社保基金利益并征得理事会同意。<BR>　　(四)财政部、劳动和社会保障部或中国证监会有充分理由认为社保基金投资管理人不能继续履行委托资产管理职责。<BR>　　(五)社保基金委托资产管理合同规定的其他情形。<BR>　　<STRONG>第十五条</STRONG>　当社保基金投资管理人更换或退任时，理事会必须尽快委任新投资管理人，并报财政部、劳动和社会保障部、中国证监会备案；新任投资管理人确定并履行职责后，原任投资管理人方可退任。<BR>　　<STRONG>第十六条</STRONG>　禁止社保基金投资管理人从事下列活动：<BR>　　(一)以社保基金的名义使用不属于社保基金名下的资金从事投资活动，或以他人的名义使用属于社保基金名下的资金从事投资活动。<BR>　　(二)不公平地对待社保基金账户的资产。<BR>　　(三)挪用社保基金的委托资产。<BR>　　(四)从事可能使社保基金委托资产承担无限责任的投资。<BR>　　(五)用社保基金委托资产从事信用交易。<BR>　　(六)法律、法规和社保基金委托资产管理合同规定禁止从事的其他活动。</P><P align=center><STRONG>第四章　社保基金托管人</STRONG></P><P>　　<STRONG>第十七条</STRONG>　本办法所称社保基金托管人是指按照本办法第十九条规定取得社保基金托管业务资格、根据合同安全保管社保基金资产的商业银行。<BR>　　<STRONG>第十八条</STRONG>　申请办理社保基金托管业务应具备以下条件：<BR>　　(一)设有专门的基金托管部。<BR>　　(二)实收资本不少于80亿元。<BR>　　(三)有足够的熟悉托管业务的专职人员。<BR>　　(四)具备安全保管基金全部资产的条件。<BR>　　(五)具备安全、高效的清算、交割能力。<BR>　　<STRONG>第十九条</STRONG>　社保基金托管人由理事会确定。申请社保基金托管业务，需向理事会提交申请书以及由中国人民银行批准其从事社保基金托管业务的证明。理事会按照招标原则评选社保基金托管人，评选办法及评选结果报财政部、劳动和社会保障部、中国人民银行备案。理事会应逐步创造条件采用招标方式确定社保基金托管人。<BR>　　<STRONG>第二十条</STRONG>　社保基金托管人履行下列职责：<BR>　　(一)尽职保管社保基金的托管资产。<BR>　　(二)执行社保基金投资管理人的投资指令，并负责办理社保基金名下的资金结算。<BR>　　(三)监督社保基金投资管理人的投资运作。发现社保基金投资管理人的投资指令违法违规的，向理事会报告。<BR>　　(四)完整保存社保基金会计账簿、会计凭证和年度财务会计报告15年以上。<BR>　　(五)社保基金托管合同规定的其他职责。<BR>　　<STRONG>第二十一条</STRONG>　社保基金托管人应适应社保基金托管的要求，建立、健全相关内部管理制度和风险管理制度。<BR>　　<STRONG>第二十二条</STRONG>　有下列情形之一的，社保基金托管人必须退任：<BR>　　(一)社保基金托管人解散、依法被撤销、破产或者由接管人接管其资产。<BR>　　(二)理事会有充分理由认为社保基金托管人应当退任。<BR>　　(三)财政部、劳动和社会保障部或中国人民银行有充分理由认为托管人不能继续履行社保基金托管职责。<BR>　　(四)社保基金托管合同规定的其他情形。<BR>　　<STRONG>第二十三条</STRONG>　当社保基金托管人更换或退任时，理事会必须尽快委任新的托管人，并报财政部、劳动和社会保障部、中国人民银行备案；新任托管人确定并履行职责后，原任托管人方可退任。<BR>　　<STRONG>第二十四条</STRONG>　禁止社保基金托管人从事下列活动：<BR>　　(一)将其托管的社保基金资产与托管的其他资产混合管理。<BR>　　(二)托管的社保基金资产与其自有资产混合管理。<BR>　　(三)挪用其托管的社保基金资产。<BR>　　(四)有关法律法规禁止从事的其他活动。</P><P align=center><STRONG>第五章　社保基金的投资</STRONG></P><P>　　<STRONG>第二十五条</STRONG>　社保基金投资的范围限于银行存款、买卖国债和其他具有良好流动性的金融工具，包括上市流通的证券投资基金、股票、信用等级在投资级以上的企业债、金融债等有价证券。<BR>　　理事会直接运作的社保基金的投资范围限于银行存款、在一级市场购买国债，其他投资需委托社保基金投资管理人管理和运作并委托社保基金托管人托管。<BR>　　<STRONG>第二十六条</STRONG>　社保基金投资管理人与社保基金托管人须在人事、财务和资产上相互独立，其高级管理人员不得在对方兼任任何职务。<BR>　　<STRONG>第二十七条</STRONG>　理事会持有的国债在二级市场的交易，需委托符合本办法第九条规定的专业性投资管理机构办理。<BR>　　<STRONG>第二十八条</STRONG>　划入社保基金的货币资产的投资，按成本计算，应符合下列规定：<BR>　　(一)银行存款和国债投资的比例不得低于50%。其中，银行存款的比例不得低于10%。在一家银行的存款不得高于社保基金银行存款总额的50%。<BR>　　(二)企业债、金融债投资的比例不得高于10%。<BR>　　(三)证券投资基金、股票投资的比例不得高于40%。<BR>　　<STRONG>第二十九条</STRONG>　单个投资管理人管理的社保基金资产投资于1家企业所发行的证券或单只证券投资基金，不得超过该企业所发行证券或该基金份额的5%；按成本计算，不得超过其管理的社保基金资产总值的10%。<BR>　　投资管理人管理的社保基金资产投资于自己管理的基金须经理事会认可。<BR>　　<STRONG>第三十条</STRONG>　委托单个社保基金投资管理人进行管理的资产，不得超过年度社保基金委托资产总值的20%。<BR>　　<STRONG>第三十一条</STRONG>　社保基金建立的初始阶段，减持国有股所获资金以外的中央预算拨款仅限投资于银行存款和国债。条件成熟时由财政部会同劳动和社会保障部商理事会报国务院批准后，改按本办法第二十八条所规定比例进行投资。<BR>　　<STRONG>第三十二条</STRONG>　划入社保基金的股权资产纳入社保基金统一核算，按照国家有关规定进行管理。股权资产变现后的投资比例按本办法第二十八条的规定执行。<BR>　　<STRONG>第三十三条</STRONG>　根据金融市场的变化和社保基金投资运作的情况，财政部会同劳动和社会保障部商有关部门适时报请国务院对第二十八条所规定的社保基金投资比例进行调整。<BR>　　<STRONG>第三十四条</STRONG>　经中国人民银行批准，理事会可按照有关规定，与商业银行办理协议存款。</P><P align=center><STRONG>第六章　社保基金委托投资管理合同和托管合同</STRONG></P><P>　　<STRONG>第三十五条</STRONG>　理事会与社保基金投资管理人必须签订委托资产管理合同，对双方的权利义务、委托资产管理方式、投资范围、收益分配等内容做出规定，并报财政部、劳动和社会保障部、中国证监会备案。<BR>　　社保基金委托资产管理合同到期或中止时，相关事宜的处理办法另行制定。<BR>　　<STRONG>第三十六条</STRONG>　理事会与社保基金托管人必须签订社保基金委托资产托管合同，明确双方的权利、义务，并报财政部、劳动和社会保障部、中国证监会、中国人民银行备案。<BR>　　社保基金委托资产托管合同到期或中止时，相关事宜的处理办法另行制定。</P><P align=center><STRONG>第七章　社保基金投资的收益分配和费用</STRONG></P><P align=left>&nbsp;&nbsp;&nbsp; <STRONG>第三十七条　</STRONG>社保基金净收益全额纳入社保基金，按国家有关规定分配使用和投资。<BR>　　<STRONG>第三十八条</STRONG>　社保基金投资管理人提取的委托资产管理手续费的年费率不高于社保基金委托资产净值的1.5%。<BR>　　理事会可在委托资产管理合同中规定对社保基金投资管理人的业绩奖励措施。具体方案由财政部会同劳动和社会保障部批准。<BR>　　<STRONG>第三十九条</STRONG>　社保基金托管人提取的托管费年费率不高于社保基金托管资产净值的0.25%。<BR>　　<STRONG>第四十条</STRONG>　社保基金投资管理人按当年收取的社保基金委托资产管理手续费的20%，提取社保基金投资管理风险准备金，专项用于弥补社保基金投资的亏损。社保基金投资管理风险准备金在托管银行专户存储，余额达到社保基金委托管理资产净值的10%时可不再提取。<BR>　　理事会按社保基金净收益的20%提取一般风险准备金，专项用于弥补社保基金投资发生重大亏损时社保基金投资管理人所提管理风险准备金不足以弥补的亏损。一般风险准备金余额达到社保基金资产净值的20%时可不再提取。</P><P align=center><STRONG>第八章　社保基金投资的账户和财务管理</STRONG></P><P>　　<STRONG>第四十一条</STRONG>　社保基金投资管理人的社保基金委托资产管理业务必须与该管理人的其他业务在财务、账户上分开，不得混合操作和核算。<BR>　　<STRONG>第四十二条</STRONG>　社保基金托管人必须为社保基金开设独立的证券账户和资金账户。<BR>　　<STRONG>第四十三条</STRONG>　社保基金与理事会单位财务分别建账，分别核算。<BR>　　<STRONG>第四十四条</STRONG>　社保基金投资管理人和托管人应认真进行日常会计核算，严格按照有关规定编制会计报表，定期就社保基金的会计核算、报表编制等进行核对。</P><P align=center><STRONG>第九章　报告制度</STRONG></P><P>　　<STRONG>第四十五条</STRONG>　理事会、社保基金投资管理人、社保基金托管人应当按照本办法的要求报告社保基金投资运作的情况，保证报告内容没有虚假、误导性陈述或者重大遗漏，并对所报告内容的真实性、完整性负责。<BR>　　<STRONG>第四十六条</STRONG>　理事会的信息披露和报告应符合以下要求：<BR>　　(一)每年一次向社会公布社保基金资产、收益、现金流量等财务状况。<BR>　　(二)每季度一次向财政部、劳动和社会保障部提交社保基金财务会计报告、投资管理报告。<BR>　　(三)单个社保基金委托资产管理合同到期后，向财政部、劳动和社会保障部提交经具备证券从业资格的会计师事务所审计的报告，对社保基金委托资产的投资情况做出说明。<BR>　　(四)社保基金发生重大事件，立即报告财政部、劳动和社会保障部，并编制临时报告书，经核准后予以公告。<BR>　　<STRONG>第四十七条</STRONG>　社保基金投资管理人应按社保基金委托资产管理合同及理事会的要求定期和不定期向理事会提供社保基金委托资产投资运作报告。<BR>　　<STRONG>第四十八条</STRONG>　社保基金托管人应按托管合同和理事会要求定期和不定期向理事会提供社保基金托管资产报告，并对第四十七条社保基金投资管理人编制的报告的有关内容复核，向理事会出具书面复核意见。</P><P align=center><STRONG>第十章　罚　则</STRONG></P><P>　　<STRONG>第四十九条</STRONG>　社保基金投资管理人违反本办法第十二条规定，不及时或者未向理事会报告该条所列情形之一的，责令改正，给予警告，并处5万元以下的罚款。<BR>　　<STRONG>第五十条</STRONG>　社保基金投资管理人或者托管人有本办法第十六条和第二十四条所列行为之一的应退任，有违法所得的，没收违法所得，处以违法所得1倍以上5倍以下的罚款；没有违法所得的，处50万元以下的罚款。<BR>　　<STRONG>第五十一条</STRONG>　社保基金投资管理人违反本办法第二十五条规定，超出范围进行投资的应退任，并处以50万元以下的罚款。<BR>　　<STRONG>第五十二条</STRONG>　社保基金投资管理人和托管人违反本办法第二十六条规定的，责令限期改正，并给予警告，逾期不改的应退任。<BR>　　<STRONG>第五十三条</STRONG>　社保基金投资管理人违反本办法第二十九条规定，责令限期改正，给予警告，并处10万元以下罚款，逾期不改的应退任。<BR>　　<STRONG>第五十四条</STRONG>　社保基金投资管理人违反本办法第四十七条规定，托管人违反本办法第四十八条规定，未能按照要求提供报告的，责令限期改正，给予警告，并处5万元以下的罚款，逾期不改的应退任。<BR>　　<STRONG>第五十五条</STRONG>　社保基金投资管理人或者托管人营私舞弊，违规操作，不履行其委托资产管理或托管职责的，或者严重失职，造成社保基金经营不善或重大损失的，除依法给予处罚外，予以更换或退任。<BR>　　<STRONG>第五十六条</STRONG>　本办法第四十九条至第五十五条规定的处罚，由财政部会同劳动和社会保障部，或由中国证监会、中国人民银行，按照各自职权做出处罚决定；对违反本办法的同一行为不得给予两次以上的处罚。<BR>　　<STRONG>第五十七条</STRONG>　本办法自发布之日起施行。</P>
+            </div>
+            <div class="gu-download">
+                <p id="down-tit1">附件下载:</p>
+                <ul id="down1">
+                    <li>
+          <span id="appendix1" >
+           
+          </span>
+
+                        <SCRIPT LANGUAGE="JavaScript">
+
+                            {
+
+                                var handel=document.getElementById("appendix1")
+                                var handel1=document.getElementById("down1")
+                                var handel2=document.getElementById("down-tit1")
+
+                                if(handel.innerText=="")
+                                {
+                                    handel1.style.display="none";
+                                    handel2.style.display="none";
+                                }
+                            }
+
+                        </SCRIPT>
+                    </li>
+                </ul>
+            </div>
+            <div class="gu-download">
+                <p id="down-tit">相关文章:</p>
+                <ul id="down">
+                    
+                </ul>
+                <SCRIPT LANGUAGE="JavaScript">
+
+                    {
+
+
+                        var handel1=document.getElementById("down")
+                        var handel2=document.getElementById("down-tit")
+
+                        if(handel1.innerText=="")
+                        {
+                            handel1.style.display="none";
+                            handel2.style.display="none";
+                        }
+                    }
+
+                </SCRIPT>
+
+
+            </div>
+
+
+        </div>
+        <div class="conboxdown">
+            <span>【<a class="content_big"> 大 </a><a class="content_middle"> 中 </a> <a class="content_small"> 小 </a>】</span>
+            <span><a href="javascript:window.print()">【打印此页】</a></span>
+            <span><a href="javascript:close()">【关闭窗口】</a></span>
+        </div>
+    </div>
+    <div class="clear"></div>
+</div>
+<!-- 底部-->
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=1000"/>
+
+<link href="/images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+
+<link href="/images/common_7.css" rel="stylesheet" type="text/css">
+<link href="/images/czbstyle_1.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<style media=print>
+ @media print { .noprint { display: none;color:green } }
+</style>
+<style>
+@media screen and (max-width:1270px){ .popfr{ right:0 !important; } }
+@media screen and (max-width:1220px){ .popfr{display:none !important; } }
+.footerconfr ul li{float:none;display: inline-block;border-left: 1px solid #999;border-right:0;}
+.footerconfr ul li:first-child{border-left:0;}
+
+</style>
+<div id="footer">
+  <div class="footercon">
+  <div class="footerconfl">
+<a href="https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=bm14000001&url=http%3A%2F%2Fwww.mof.gov.cn%2Findex.htm" target="_blank"><img src="http://www.mof.gov.cn/images/czb_jiucuo_2.png" /></a>
+<a href="http://bszs.conac.cn/sitename?method=show&id=266EB2A9742A78D5E053022819ACC6F4" target="_blank"><img src="http://www.mof.gov.cn/images/czb_dangzh.png" /></a>
+</div>
+<div class="footerconfr">
+ <ul>
+  <li><a href="http://www.mof.gov.cn/wzdt/"target="_blank" >网站地图</a></li>
+  <li><a href="http://www.mof.gov.cn/gywm/" target="_blank">联系我们</a></li>
+  <div class="clear"></div>
+ </ul>
+ <p>主办单位：中华人民共和国财政部<br />
+网站标识码：bm14000001&nbsp;&nbsp;<a href="https://beian.miit.gov.cn/#/Integrated/index"  style="color: #777;">京ICP备05002860号</a> &nbsp;&nbsp;<a  href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010202000006" target="_blank" style="color: #777;"><img src="http://www.mof.gov.cn/images/czb_beian.png" />京公网安备11010202000006号</a><br />
+技术支持：财政部信息网络中心<br />
+中华人民共和国财政部&nbsp;&nbsp;版权所有，如需转载，请注明来源</p>	
+</div>
+<div class="clear"></div>
+</div> 
+</div>
+<!--<div class="popfr noprint" style="top:574px;">-->
+<div class="popfr noprint" style="top:232px;">
+<ul>
+<!--
+<p>
+
+
+<a href="https://liuyan.www.gov.cn/2024wwzfgzbgtjy/bmdf.html?q=czb" target="_blank"><img src="../gwyds/202312/W020240311348193035198.jpg" alt="" /></a>
+
+</p>
+-->
+    <!--<img src="../images/weixinsph.jpg" alt="" />
+    <img src="../images/douyin.jpg" alt="" />
+    <img src="../images/douyinh.png" alt="" />-->
+<li><img src="http://www.mof.gov.cn/images/czb_pop3.jpg" /><h3>财政部微信</h3></li>
+<li><img style="width:88px;height:88px" src="http://www.mof.gov.cn/images/weixinsph.jpg" alt="" /><h3>财政部视频号</h3></li>
+<li><img style="width:88px;height:108px" src="http://www.mof.gov.cn/images/dyhao.jpg" alt="" /><h3>财政部<br/>官方抖音号</h3></li>
+<!--<li><img style="width:88px;height:88px" src="../images/douyinh.png" alt="" /><h3>财政部<br/>官方抖音号</h3></li>-->
+<li><img style="width:88px;height:88px" src="http://www.mof.gov.cn/images/czb_pop_android.png" /><h3>移动客户端</h3><span>Android下载</span></li>
+<li><img src="http://www.mof.gov.cn/images/czb_pop5.jpg" /><h3>移动客户端</h3><span>iphone下载</span></li>
+
+</ul>
+</div>
+</body>
+</html>
+<div class="clear"></div>
+
+
+
+
+
+
+</div>
+</div>
+<script type="text/javascript">
+    //分享
+    
+    /*细览的字号变化*/
+    $(".content_big").click(function(){
+        $(".my_conboxzw p").css("font-size","16px");
+        $(".my_conboxzw").css("font-size","16px");
+        $(".my_conboxzw div").css("font-size","16px");
+    })
+
+    $(".content_small").click(function(){
+        $(".my_conboxzw p").css("font-size","12px");
+        $(".my_conboxzw").css("font-size","12px");
+        $(".my_conboxzw div").css("font-size","12px");
+    })
+
+    $(".content_middle").click(function(){
+        $(".my_conboxzw p").css("font-size","14px");
+        $(".my_conboxzw").css("font-size","14px");
+        $(".my_conboxzw div").css("font-size","14px");
+    })
+</script>
+</body>
+</html>
