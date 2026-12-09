@@ -1,0 +1,1351 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-09T14:20:00.661836+00:00",
+  "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "outOfSamplePairs": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  },
+  "holdingWindows": [
+    {
+      "entryDay": "2026-12-04",
+      "anchorDay": "2026-12-03",
+      "holdingDays": [
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10"
+      ],
+      "verifiedHoldingDays": [
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "notBefore": "2026-12-10T16:00:00+08:00",
+      "decisionArchive": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+      "inputGroups": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      },
+      "openingReceipts": [
+        {
+          "readyAt": "2026-12-04T01:28:00.929785+00:00",
+          "receipt": "reports/research-opening/2026-12-04/51d4d88833f24f06b6520640407316b3/receipt.json",
+          "receiptSha256": "65f23e867ed380dbbef559c8ad60839cc9733eb74c812bb3cc2edca3d66cc1b5",
+          "archiveSha256": "579aa816958f0fc8c093bed483d402414367ec0b45d65abb902e4d13394eee4d"
+        },
+        {
+          "readyAt": "2026-12-04T01:26:00.926652+00:00",
+          "receipt": "reports/research-opening/2026-12-04/e5e474861a2f47dfa8c9759b5e704685/receipt.json",
+          "receiptSha256": "384739a200c358dba9a4ecb1534070631da0beb8481f2479c61a2697af2f7b1c",
+          "archiveSha256": "9f2af3b550d035257602bc34fdbf74b9425743dc5bfd70541ad58879f5e01e15"
+        }
+      ],
+      "verifiedPrices": {
+        "2026-12-03": {
+          "day": "2026-12-03",
+          "role": "anchor",
+          "readyAt": "2026-12-03T09:10:13.540973+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+              "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+              "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+              "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+              "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+            }
+          ]
+        },
+        "2026-12-04": {
+          "day": "2026-12-04",
+          "role": "holding",
+          "readyAt": "2026-12-04T09:10:15.545438+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261204T091000Z-d26dacb8/manifest.json",
+              "sha256": "d910df71c1af5988669b0a1e16f5e4305f73923b549a1c39e8bfc2ed577f792c"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261204T171001-25a961c9/manifest.json",
+              "sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261204T171001-25a961c9-prices/manifest.json",
+              "sha256": "3da2b95bc62121bdb7bc139d007e67541b1671172c2645cf54cf738931fb967d"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261204T171001-25a961c9-official/manifest.json",
+              "sha256": "215d9bc1e5bb7c27ab50d92020cbd931011a368b0067816738203dca15c7c570"
+            }
+          ]
+        },
+        "2026-12-07": {
+          "day": "2026-12-07",
+          "role": "holding",
+          "readyAt": "2026-12-07T09:10:15.484478+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261207T091000Z-05bd9d8c/manifest.json",
+              "sha256": "0ee7744fafb89a7c76814d660c215c930001d72c984128c2878936e2e78c7e3d"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261207T171001-2e271bd9/manifest.json",
+              "sha256": "aa8e6354057281335e00a0b3e7de0c38e47f50796d515e2c87161451e2bf9da1"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-prices/manifest.json",
+              "sha256": "c9c10f8d8bfd2441609829702a336e7011a3b1ab651e2102d08a9455fcfc94f0"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-official/manifest.json",
+              "sha256": "765f114dc19e3b9eb1bb87b3456b3f1404d80cb13726c9949465cd925d797ee4"
+            }
+          ]
+        },
+        "2026-12-08": {
+          "day": "2026-12-08",
+          "role": "holding",
+          "readyAt": "2026-12-08T09:10:16.084589+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261208T091000Z-da54dd0c/manifest.json",
+              "sha256": "e34cc1a1736a3e04506e0122a0ea2225894f17e74be87bbd2c90bd75d9d75605"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261208T171001-df281ad4/manifest.json",
+              "sha256": "a63c8ae636e819db4af96fcdfd27d8e2301ea7d77d6d2b86cc6b4bd7e415c47a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-prices/manifest.json",
+              "sha256": "cbd5ba48d6471f8fa5d127f97af2b907d4695e907b66fa3b65f9c88d73a76fd7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-official/manifest.json",
+              "sha256": "905debfdaee06c7aa3c9ae132fc0cd62c716cc59f31ac23e7907ecde7734999d"
+            }
+          ]
+        },
+        "2026-12-09": {
+          "day": "2026-12-09",
+          "role": "holding",
+          "readyAt": "2026-12-09T09:10:15.281450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261209T091000Z-80e3068f/manifest.json",
+              "sha256": "87a55618ac42b593b5c5bb8ed554f51aae40720265a0777238dc038f4f8b9c6b"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261209T171001-8d8457e7/manifest.json",
+              "sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-prices/manifest.json",
+              "sha256": "312cd8b7e835f6cc115ee2d1a20829c0e0cd416545600202872d60afd87202be"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-official/manifest.json",
+              "sha256": "be4e2e6fbea161f50f1c73252ea65aeae838625a49b8d50e26b3845b34c21ec0"
+            }
+          ]
+        }
+      },
+      "outstandingPrices": [
+        {
+          "day": "2026-12-10",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "formalLabelArchive": null,
+      "prefixCases": {
+        "stock_bond_50_50": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-04": "99103.370",
+              "2026-12-07": "98918.670",
+              "2026-12-08": "99234.970",
+              "2026-12-09": "99009.870"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12100,
+                "filled": 12100,
+                "reason": "filled",
+                "openCny": "4.152",
+                "proposedFillCny": "4.153",
+                "dailyHighCny": "4.154",
+                "fillCny": "4.153",
+                "commissionCny": "5.030",
+                "slippageCny": "12.100"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.591",
+                "proposedFillCny": "141.606",
+                "dailyHighCny": "141.623",
+                "fillCny": "141.606",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "commissionCny": "10.030",
+            "slippageCny": "16.600"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-04": "100000.000",
+              "2026-12-07": "100000.000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12100,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "4.152",
+                "proposedFillCny": "4.155",
+                "dailyHighCny": "4.154",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.591",
+                "proposedFillCny": "141.662",
+                "dailyHighCny": "141.623",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-04": "100000.000",
+              "2026-12-07": "100000.000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12100,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "4.152",
+                "proposedFillCny": "4.157",
+                "dailyHighCny": "4.154",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.591",
+                "proposedFillCny": "141.733",
+                "dailyHighCny": "141.623",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          }
+        },
+        "bond_100": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-04": "99982.390",
+              "2026-12-07": "100031.390",
+              "2026-12-08": "100063.590",
+              "2026-12-09": "100074.790"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.591",
+                "proposedFillCny": "141.606",
+                "dailyHighCny": "141.623",
+                "fillCny": "141.606",
+                "commissionCny": "9.910",
+                "slippageCny": "10.500"
+              }
+            },
+            "commissionCny": "9.910",
+            "slippageCny": "10.500"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-04": "100000.000",
+              "2026-12-07": "100000.000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.591",
+                "proposedFillCny": "141.662",
+                "dailyHighCny": "141.623",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-04": "100000.000",
+              "2026-12-07": "100000.000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.591",
+                "proposedFillCny": "141.733",
+                "dailyHighCny": "141.623",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          }
+        }
+      }
+    },
+    {
+      "entryDay": "2026-12-07",
+      "anchorDay": "2026-12-04",
+      "holdingDays": [
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "verifiedHoldingDays": [
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "notBefore": "2026-12-11T16:00:00+08:00",
+      "decisionArchive": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+      "inputGroups": {
+        "baseline": true,
+        "policy": true,
+        "etf": true,
+        "margin": true,
+        "combined": true
+      },
+      "openingReceipts": [
+        {
+          "readyAt": "2026-12-07T01:28:00.899430+00:00",
+          "receipt": "reports/research-opening/2026-12-07/2d9064ab483c47b381833ae86a8fd96b/receipt.json",
+          "receiptSha256": "c5cd7e8a0098bf7550c2e92b3836c3eee33f366682535d4b36d28e7824846ed8",
+          "archiveSha256": "f0e164be42f295726c546ac2042befc5389ee04faf9288d80a69be9267fcf9af"
+        },
+        {
+          "readyAt": "2026-12-07T01:26:00.930178+00:00",
+          "receipt": "reports/research-opening/2026-12-07/494bab38e4134d3ba9738b7712c1762c/receipt.json",
+          "receiptSha256": "bd30f820496f6b297395fba3c8c41ef1cbddca5900d7d02632bea437faa6eb63",
+          "archiveSha256": "23270436f84da0e62c8e04c98969b313685720b217797d1069ca51cc5c69c6ee"
+        }
+      ],
+      "verifiedPrices": {
+        "2026-12-04": {
+          "day": "2026-12-04",
+          "role": "anchor",
+          "readyAt": "2026-12-04T09:10:15.545438+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261204T091000Z-d26dacb8/manifest.json",
+              "sha256": "d910df71c1af5988669b0a1e16f5e4305f73923b549a1c39e8bfc2ed577f792c"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261204T171001-25a961c9/manifest.json",
+              "sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261204T171001-25a961c9-prices/manifest.json",
+              "sha256": "3da2b95bc62121bdb7bc139d007e67541b1671172c2645cf54cf738931fb967d"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261204T171001-25a961c9-official/manifest.json",
+              "sha256": "215d9bc1e5bb7c27ab50d92020cbd931011a368b0067816738203dca15c7c570"
+            }
+          ]
+        },
+        "2026-12-07": {
+          "day": "2026-12-07",
+          "role": "holding",
+          "readyAt": "2026-12-07T09:10:15.484478+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261207T091000Z-05bd9d8c/manifest.json",
+              "sha256": "0ee7744fafb89a7c76814d660c215c930001d72c984128c2878936e2e78c7e3d"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261207T171001-2e271bd9/manifest.json",
+              "sha256": "aa8e6354057281335e00a0b3e7de0c38e47f50796d515e2c87161451e2bf9da1"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-prices/manifest.json",
+              "sha256": "c9c10f8d8bfd2441609829702a336e7011a3b1ab651e2102d08a9455fcfc94f0"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-official/manifest.json",
+              "sha256": "765f114dc19e3b9eb1bb87b3456b3f1404d80cb13726c9949465cd925d797ee4"
+            }
+          ]
+        },
+        "2026-12-08": {
+          "day": "2026-12-08",
+          "role": "holding",
+          "readyAt": "2026-12-08T09:10:16.084589+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261208T091000Z-da54dd0c/manifest.json",
+              "sha256": "e34cc1a1736a3e04506e0122a0ea2225894f17e74be87bbd2c90bd75d9d75605"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261208T171001-df281ad4/manifest.json",
+              "sha256": "a63c8ae636e819db4af96fcdfd27d8e2301ea7d77d6d2b86cc6b4bd7e415c47a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-prices/manifest.json",
+              "sha256": "cbd5ba48d6471f8fa5d127f97af2b907d4695e907b66fa3b65f9c88d73a76fd7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-official/manifest.json",
+              "sha256": "905debfdaee06c7aa3c9ae132fc0cd62c716cc59f31ac23e7907ecde7734999d"
+            }
+          ]
+        },
+        "2026-12-09": {
+          "day": "2026-12-09",
+          "role": "holding",
+          "readyAt": "2026-12-09T09:10:15.281450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261209T091000Z-80e3068f/manifest.json",
+              "sha256": "87a55618ac42b593b5c5bb8ed554f51aae40720265a0777238dc038f4f8b9c6b"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261209T171001-8d8457e7/manifest.json",
+              "sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-prices/manifest.json",
+              "sha256": "312cd8b7e835f6cc115ee2d1a20829c0e0cd416545600202872d60afd87202be"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-official/manifest.json",
+              "sha256": "be4e2e6fbea161f50f1c73252ea65aeae838625a49b8d50e26b3845b34c21ec0"
+            }
+          ]
+        }
+      },
+      "outstandingPrices": [
+        {
+          "day": "2026-12-10",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-11",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "formalLabelArchive": null,
+      "prefixCases": {
+        "stock_bond_50_50": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-07": "99991.300",
+              "2026-12-08": "100310.100",
+              "2026-12-09": "100083.100"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12200,
+                "filled": 12200,
+                "reason": "filled",
+                "openCny": "4.063",
+                "proposedFillCny": "4.064",
+                "dailyHighCny": "4.084",
+                "fillCny": "4.064",
+                "commissionCny": "5.000",
+                "slippageCny": "12.200"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.605",
+                "proposedFillCny": "141.620",
+                "dailyHighCny": "141.672",
+                "fillCny": "141.620",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "commissionCny": "10.000",
+            "slippageCny": "16.700"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-07": "99948.520",
+              "2026-12-08": "100253.520",
+              "2026-12-09": "100021.720"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12200,
+                "filled": 12200,
+                "reason": "filled",
+                "openCny": "4.063",
+                "proposedFillCny": "4.066",
+                "dailyHighCny": "4.084",
+                "fillCny": "4.066",
+                "commissionCny": "14.880",
+                "slippageCny": "36.600"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.605",
+                "proposedFillCny": "141.676",
+                "dailyHighCny": "141.672",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "14.880",
+            "slippageCny": "36.600"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-07": "99889.370",
+              "2026-12-08": "100194.370",
+              "2026-12-09": "99962.570"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12200,
+                "filled": 12200,
+                "reason": "filled",
+                "openCny": "4.063",
+                "proposedFillCny": "4.068",
+                "dailyHighCny": "4.084",
+                "fillCny": "4.068",
+                "commissionCny": "49.630",
+                "slippageCny": "61.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.605",
+                "proposedFillCny": "141.747",
+                "dailyHighCny": "141.672",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "49.630",
+            "slippageCny": "61.000"
+          }
+        },
+        "bond_100": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-07": "100021.590",
+              "2026-12-08": "100053.790",
+              "2026-12-09": "100064.990"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.605",
+                "proposedFillCny": "141.620",
+                "dailyHighCny": "141.672",
+                "fillCny": "141.620",
+                "commissionCny": "9.910",
+                "slippageCny": "10.500"
+              }
+            },
+            "commissionCny": "9.910",
+            "slippageCny": "10.500"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-07": "100000.000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.605",
+                "proposedFillCny": "141.676",
+                "dailyHighCny": "141.672",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-07": "100000.000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.605",
+                "proposedFillCny": "141.747",
+                "dailyHighCny": "141.672",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          }
+        }
+      }
+    },
+    {
+      "entryDay": "2026-12-08",
+      "anchorDay": "2026-12-07",
+      "holdingDays": [
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14"
+      ],
+      "verifiedHoldingDays": [
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "notBefore": "2026-12-14T16:00:00+08:00",
+      "decisionArchive": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+      "inputGroups": {
+        "baseline": true,
+        "policy": true,
+        "etf": true,
+        "margin": true,
+        "combined": true
+      },
+      "openingReceipts": [
+        {
+          "readyAt": "2026-12-08T01:28:00.896559+00:00",
+          "receipt": "reports/research-opening/2026-12-08/aa992bcb8af0486f8046ae98717b43e0/receipt.json",
+          "receiptSha256": "9da0a33a14be3499124ae9f119bcca50271c3c57dc9162ef380670285dc53294",
+          "archiveSha256": "92b48935137b11ecf29fb54a93a6dd5d8de5b42c3266c7bbde96b734a5b9ca41"
+        },
+        {
+          "readyAt": "2026-12-08T01:26:01.004952+00:00",
+          "receipt": "reports/research-opening/2026-12-08/f43caabd7a2145168cfe016651489a9c/receipt.json",
+          "receiptSha256": "94fd5c8e98b7d3498f4e3ae3eed2236f84f45f6291a339a05863efd0b9c1e1cc",
+          "archiveSha256": "e889248ce0d64efc83fda358186002c57db8608b3a3b791e787d968971e7f68a"
+        }
+      ],
+      "verifiedPrices": {
+        "2026-12-07": {
+          "day": "2026-12-07",
+          "role": "anchor",
+          "readyAt": "2026-12-07T09:10:15.484478+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261207T091000Z-05bd9d8c/manifest.json",
+              "sha256": "0ee7744fafb89a7c76814d660c215c930001d72c984128c2878936e2e78c7e3d"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261207T171001-2e271bd9/manifest.json",
+              "sha256": "aa8e6354057281335e00a0b3e7de0c38e47f50796d515e2c87161451e2bf9da1"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-prices/manifest.json",
+              "sha256": "c9c10f8d8bfd2441609829702a336e7011a3b1ab651e2102d08a9455fcfc94f0"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-official/manifest.json",
+              "sha256": "765f114dc19e3b9eb1bb87b3456b3f1404d80cb13726c9949465cd925d797ee4"
+            }
+          ]
+        },
+        "2026-12-08": {
+          "day": "2026-12-08",
+          "role": "holding",
+          "readyAt": "2026-12-08T09:10:16.084589+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261208T091000Z-da54dd0c/manifest.json",
+              "sha256": "e34cc1a1736a3e04506e0122a0ea2225894f17e74be87bbd2c90bd75d9d75605"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261208T171001-df281ad4/manifest.json",
+              "sha256": "a63c8ae636e819db4af96fcdfd27d8e2301ea7d77d6d2b86cc6b4bd7e415c47a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-prices/manifest.json",
+              "sha256": "cbd5ba48d6471f8fa5d127f97af2b907d4695e907b66fa3b65f9c88d73a76fd7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-official/manifest.json",
+              "sha256": "905debfdaee06c7aa3c9ae132fc0cd62c716cc59f31ac23e7907ecde7734999d"
+            }
+          ]
+        },
+        "2026-12-09": {
+          "day": "2026-12-09",
+          "role": "holding",
+          "readyAt": "2026-12-09T09:10:15.281450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261209T091000Z-80e3068f/manifest.json",
+              "sha256": "87a55618ac42b593b5c5bb8ed554f51aae40720265a0777238dc038f4f8b9c6b"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261209T171001-8d8457e7/manifest.json",
+              "sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-prices/manifest.json",
+              "sha256": "312cd8b7e835f6cc115ee2d1a20829c0e0cd416545600202872d60afd87202be"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-official/manifest.json",
+              "sha256": "be4e2e6fbea161f50f1c73252ea65aeae838625a49b8d50e26b3845b34c21ec0"
+            }
+          ]
+        }
+      },
+      "outstandingPrices": [
+        {
+          "day": "2026-12-10",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-11",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-14",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "formalLabelArchive": null,
+      "prefixCases": {
+        "stock_bond_50_50": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-08": "100331.100",
+              "2026-12-09": "100102.200"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12300,
+                "filled": 12300,
+                "reason": "filled",
+                "openCny": "4.060",
+                "proposedFillCny": "4.061",
+                "dailyHighCny": "4.100",
+                "fillCny": "4.061",
+                "commissionCny": "5.000",
+                "slippageCny": "12.300"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.666",
+                "proposedFillCny": "141.681",
+                "dailyHighCny": "141.725",
+                "fillCny": "141.681",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "commissionCny": "10.000",
+            "slippageCny": "16.800"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-08": "100292.510",
+              "2026-12-09": "100058.810"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12300,
+                "filled": 12300,
+                "reason": "filled",
+                "openCny": "4.060",
+                "proposedFillCny": "4.063",
+                "dailyHighCny": "4.100",
+                "fillCny": "4.063",
+                "commissionCny": "14.990",
+                "slippageCny": "36.900"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.666",
+                "proposedFillCny": "141.737",
+                "dailyHighCny": "141.725",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "14.990",
+            "slippageCny": "36.900"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-08": "100232.900",
+              "2026-12-09": "99999.200"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12300,
+                "filled": 12300,
+                "reason": "filled",
+                "openCny": "4.060",
+                "proposedFillCny": "4.065",
+                "dailyHighCny": "4.100",
+                "fillCny": "4.065",
+                "commissionCny": "50.000",
+                "slippageCny": "61.500"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.666",
+                "proposedFillCny": "141.808",
+                "dailyHighCny": "141.725",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "50.000",
+            "slippageCny": "61.500"
+          }
+        },
+        "bond_100": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-08": "100011.080",
+              "2026-12-09": "100022.280"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.666",
+                "proposedFillCny": "141.681",
+                "dailyHighCny": "141.725",
+                "fillCny": "141.681",
+                "commissionCny": "9.920",
+                "slippageCny": "10.500"
+              }
+            },
+            "commissionCny": "9.920",
+            "slippageCny": "10.500"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.666",
+                "proposedFillCny": "141.737",
+                "dailyHighCny": "141.725",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-08": "100000.000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.666",
+                "proposedFillCny": "141.808",
+                "dailyHighCny": "141.725",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          }
+        }
+      }
+    },
+    {
+      "entryDay": "2026-12-09",
+      "anchorDay": "2026-12-08",
+      "holdingDays": [
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15"
+      ],
+      "verifiedHoldingDays": [
+        "2026-12-09"
+      ],
+      "notBefore": "2026-12-15T16:00:00+08:00",
+      "decisionArchive": "734aed3615aa0a09d6acc16d71a0a3d45d8765b0b4084f81ae59aef135b23f59",
+      "inputGroups": {
+        "baseline": true,
+        "policy": true,
+        "etf": true,
+        "margin": true,
+        "combined": true
+      },
+      "openingReceipts": [
+        {
+          "readyAt": "2026-12-09T01:28:00.931393+00:00",
+          "receipt": "reports/research-opening/2026-12-09/b1268304019d48879a2b80a8cbbc33cb/receipt.json",
+          "receiptSha256": "4becc47f91489f89f5993ea4e2fa1a42466c26cf3706bd361a1f53d7a7aea698",
+          "archiveSha256": "7251a06a8d4bf82d68665a0000941dbe2ba0fc203da9d72ad5eb1e10cba345e3"
+        },
+        {
+          "readyAt": "2026-12-09T01:26:00.946438+00:00",
+          "receipt": "reports/research-opening/2026-12-09/b4098ef79f57451e9414c997c338181e/receipt.json",
+          "receiptSha256": "8d676b5c2d231d5459a9f6f1864c894e47c832c9500b3e7d73494a4b3b238199",
+          "archiveSha256": "4ae143122a47500d8887141f1f835fcc45c6f5af19ce808de3967e689d64b824"
+        }
+      ],
+      "verifiedPrices": {
+        "2026-12-08": {
+          "day": "2026-12-08",
+          "role": "anchor",
+          "readyAt": "2026-12-08T09:10:16.084589+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261208T091000Z-da54dd0c/manifest.json",
+              "sha256": "e34cc1a1736a3e04506e0122a0ea2225894f17e74be87bbd2c90bd75d9d75605"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261208T171001-df281ad4/manifest.json",
+              "sha256": "a63c8ae636e819db4af96fcdfd27d8e2301ea7d77d6d2b86cc6b4bd7e415c47a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-prices/manifest.json",
+              "sha256": "cbd5ba48d6471f8fa5d127f97af2b907d4695e907b66fa3b65f9c88d73a76fd7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-official/manifest.json",
+              "sha256": "905debfdaee06c7aa3c9ae132fc0cd62c716cc59f31ac23e7907ecde7734999d"
+            }
+          ]
+        },
+        "2026-12-09": {
+          "day": "2026-12-09",
+          "role": "holding",
+          "readyAt": "2026-12-09T09:10:15.281450+00:00",
+          "status": "verified",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261209T091000Z-80e3068f/manifest.json",
+              "sha256": "87a55618ac42b593b5c5bb8ed554f51aae40720265a0777238dc038f4f8b9c6b"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261209T171001-8d8457e7/manifest.json",
+              "sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-prices/manifest.json",
+              "sha256": "312cd8b7e835f6cc115ee2d1a20829c0e0cd416545600202872d60afd87202be"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-official/manifest.json",
+              "sha256": "be4e2e6fbea161f50f1c73252ea65aeae838625a49b8d50e26b3845b34c21ec0"
+            }
+          ]
+        }
+      },
+      "outstandingPrices": [
+        {
+          "day": "2026-12-10",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-11",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-14",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        },
+        {
+          "day": "2026-12-15",
+          "role": "holding",
+          "readyAt": null,
+          "status": "before_close_check"
+        }
+      ],
+      "formalLabelArchive": null,
+      "prefixCases": {
+        "stock_bond_50_50": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-09": "99953.700"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12200,
+                "filled": 12200,
+                "reason": "filled",
+                "openCny": "4.071",
+                "proposedFillCny": "4.072",
+                "dailyHighCny": "4.080",
+                "fillCny": "4.072",
+                "commissionCny": "5.000",
+                "slippageCny": "12.200"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 300,
+                "reason": "filled",
+                "openCny": "141.711",
+                "proposedFillCny": "141.726",
+                "dailyHighCny": "141.734",
+                "fillCny": "141.726",
+                "commissionCny": "5.000",
+                "slippageCny": "4.500"
+              }
+            },
+            "commissionCny": "10.000",
+            "slippageCny": "16.700"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-09": "99924.090"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12200,
+                "filled": 12200,
+                "reason": "filled",
+                "openCny": "4.071",
+                "proposedFillCny": "4.074",
+                "dailyHighCny": "4.080",
+                "fillCny": "4.074",
+                "commissionCny": "14.910",
+                "slippageCny": "36.600"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.711",
+                "proposedFillCny": "141.782",
+                "dailyHighCny": "141.734",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "14.910",
+            "slippageCny": "36.600"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-09": "99864.870"
+            },
+            "orders": {
+              "510300": {
+                "requested": 12200,
+                "filled": 12200,
+                "reason": "filled",
+                "openCny": "4.071",
+                "proposedFillCny": "4.076",
+                "dailyHighCny": "4.080",
+                "fillCny": "4.076",
+                "commissionCny": "49.730",
+                "slippageCny": "61.000"
+              },
+              "511010": {
+                "requested": 300,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.711",
+                "proposedFillCny": "141.853",
+                "dailyHighCny": "141.734",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "49.730",
+            "slippageCny": "61.000"
+          }
+        },
+        "bond_100": {
+          "low": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-09": "99990.780"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 700,
+                "reason": "filled",
+                "openCny": "141.711",
+                "proposedFillCny": "141.726",
+                "dailyHighCny": "141.734",
+                "fillCny": "141.726",
+                "commissionCny": "9.920",
+                "slippageCny": "10.500"
+              }
+            },
+            "commissionCny": "9.920",
+            "slippageCny": "10.500"
+          },
+          "base": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.711",
+                "proposedFillCny": "141.782",
+                "dailyHighCny": "141.734",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          },
+          "high": {
+            "marks": {
+              "initial_cash": "100000",
+              "2026-12-09": "100000.000"
+            },
+            "orders": {
+              "511010": {
+                "requested": 700,
+                "filled": 0,
+                "reason": "outside_daily_range",
+                "openCny": "141.711",
+                "proposedFillCny": "141.853",
+                "dailyHighCny": "141.734",
+                "fillCny": null,
+                "commissionCny": "0",
+                "slippageCny": "0.000"
+              }
+            },
+            "commissionCny": "0",
+            "slippageCny": "0.000"
+          }
+        }
+      }
+    }
+  ]
+}

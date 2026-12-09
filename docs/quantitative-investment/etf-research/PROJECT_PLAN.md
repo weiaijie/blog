@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+四个仍在持有窗口的盘前输入、开盘与可见收盘已对账。封存前比较已用历史实值完成正向和修订检测验收，供后续末日准入时验证同一前段。[前段及比较验收](reports/2026-12-09-holding-window-prefix/README.md)
+
 整库镜像、独立备份和 GitHub 工作台文件已组合完成隔离恢复。18 户检查点、第 13 批、政策审计和逐日样本台账均通过实际接口复核。[恢复演练](reports/2026-12-09-workbench-isolated-recovery/README.md)
 
 逐日样本台账已与工作台和 Agent 接通。查询日和盘前锚点按原时点读取，标签归档边界与公开复算一致。原结题账本保留全期审核。[验收与复现](reports/2026-12-09-sample-ledger-workbench/README.md)

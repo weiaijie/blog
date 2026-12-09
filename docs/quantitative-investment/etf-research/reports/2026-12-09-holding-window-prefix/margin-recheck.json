@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "tradeDay": "2026-12-09",
+  "newVerifiedMargin": false,
+  "originalResponses": [
+    {
+      "name": "margin",
+      "source": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261208&endDate=20261209&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+      "receivedAt": "2026-12-09T15:29:51.509555+00:00",
+      "status": 200,
+      "sourceManifestSha256": "a441985e2d6f9fa044ceb851b60e5bc4296fa1df3904a178d0be22837aa47713",
+      "sha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc",
+      "unchangedFrom": "data/snapshots/20261209T144001Z-6168b868-sse-research-day/margin.body"
+    },
+    {
+      "name": "detail_20261209_1",
+      "source": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261209&endDate=20261209&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+      "receivedAt": "2026-12-09T15:29:51.717895+00:00",
+      "status": 200,
+      "sourceManifestSha256": "a441985e2d6f9fa044ceb851b60e5bc4296fa1df3904a178d0be22837aa47713",
+      "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+      "unchangedFrom": "data/snapshots/20261209T144001Z-6168b868-sse-research-day/detail_20261209_1.body"
+    },
+    {
+      "name": "market_20261209",
+      "source": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-09&isPagination=false",
+      "receivedAt": "2026-12-09T15:29:51.561518+00:00",
+      "status": 200,
+      "sourceManifestSha256": "a441985e2d6f9fa044ceb851b60e5bc4296fa1df3904a178d0be22837aa47713",
+      "sha256": "4bfa5961c85dc3922d992ac985e80205593b5a198f01e37c65f74754e8a4a869",
+      "unchangedFrom": "data/snapshots/20261209T144001Z-6168b868-sse-research-day/market_20261209.body"
+    },
+    {
+      "name": "margin_overview_20261209",
+      "source": "https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20261209.xls",
+      "receivedAt": "2026-12-09T15:29:51.755639+00:00",
+      "status": 404,
+      "sourceManifestSha256": "e75d9c0d0db0031a6816d174e3f73e5cc74828c4ad6f11be4bba439cff00aff2",
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "unchangedFrom": "data/snapshots/20261209T144001Z-sse-shares-margin-workbook-dec09/margin_overview_20261209.body"
+    }
+  ]
+}
