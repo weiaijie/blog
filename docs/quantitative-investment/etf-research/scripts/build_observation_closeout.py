@@ -163,9 +163,15 @@ def render(result):
              f"公开证据链末端清单 SHA256 `{result['publishedManifestSha256']}`。",'']
     if 'publicReadback' in result:
         proof = result['publicReadback']
+        scope = proof.get('readbackScope')
+        details = ''
+        if scope == 'catalog_manifests':
+            details = f"登记的 {proof['filesReadBack']} 个文件覆盖公开目录、清单、索引和批次回执。"
+        elif scope == 'complete_evidence_chain':
+            details = f"登记的 {proof['filesReadBack']} 个文件包含归档原件。"
         lines.extend([
             f"按 {result['publicReadbackAsOf']} 查询，公开证据共 {proof['batchCount']} 批，"
-            f"末批由 GitHub 于 {proof['verifiedAt']} 读回核验。", '',
+            f"末批由 GitHub 于 {proof['verifiedAt']} 读回核验。{details}", '',
         ])
     lines.extend([
         f'正式比较每组至少需要 {MIN_TEST} 个成对日期、{MIN_QUARTERS} 个样本外季度，含政策组另需 {MIN_EVENTS} 个独立事件。','',

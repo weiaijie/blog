@@ -10,8 +10,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from observation_public_readback import (
-    BRANCH_REF, CATALOG, PREFIX, compare_git_blobs, proof_path, public_evidence,
-    verify_fetched_objects, verify_public_readback,
+    BRANCH_REF, CATALOG, PREFIX, compare_git_blobs, evidence_inventory_sha256, proof_path, public_evidence,
+    public_readback_selection, verify_fetched_objects, verify_public_readback,
 )
 from observation_status import attempt_evidence, report
 from etf_research.evidence_archive import object_path, public_catalog_history_path
@@ -97,10 +97,10 @@ class ObservationStatusTests(unittest.TestCase):
             create(root/pack/'index.json',dict(schemaVersion=1))
             create(root/pack/'manifest.json',{'index.json':sha(root/pack/'index.json'), leaf:'e'*64})
         receipt = 'reports/exports/batch/receipt.json'
-        create(root/receipt,dict(asOf=OBSERVED.isoformat(),sealedAt=OBSERVED.isoformat(),
+        create(root/receipt,dict(batchId='batch',asOf=OBSERVED.isoformat(),sealedAt=OBSERVED.isoformat(),
                                  packManifestSha256=sha(root/batch/'manifest.json')))
-        create(root/CATALOG,dict(seed=dict(pack=seed,manifestSha256=sha(root/seed/'manifest.json')),
-                                 batches=[dict(pack=batch,receipt=receipt,receiptSha256=sha(root/receipt))],
+        create(root/CATALOG,dict(schemaVersion=1,seed=dict(pack=seed,manifestSha256=sha(root/seed/'manifest.json')),
+                                 batches=[dict(batchId='batch',pack=batch,receipt=receipt,receiptSha256=sha(root/receipt))],
                                  head=dict(batchId='batch',manifestSha256=sha(root/batch/'manifest.json'))))
         with (patch('audit_observation_repository.audit'),
               patch('observation_public_readback.verify_fetched_objects',return_value={}) as fetch):
@@ -109,6 +109,18 @@ class ObservationStatusTests(unittest.TestCase):
             self.assertEqual(fetch.call_args.kwargs['expected_hashes'][seed+'/'+leaf],'e'*64)
             self.assertEqual(result['filesReadBack'],8)
             self.assertEqual(result['readbackScope'],'complete_evidence_chain')
+            self.assertEqual(result['inventorySha256'],
+                             evidence_inventory_sha256(fetch.call_args.kwargs['expected_hashes']))
+            path = root/proof_path(result['catalogSha256'])
+            create(path,result)
+            observed = datetime.fromisoformat(result['verifiedAt'])
+            selected, catalog = public_readback_selection(root,observed)
+            self.assertEqual(selected['inventorySha256'],result['inventorySha256'])
+            self.assertEqual(catalog,read(root/CATALOG))
+            for changes in (dict(filesReadBack=9), dict(inventorySha256='0'*64)):
+                path.write_bytes(encoded(dict(result,**changes)))
+                with self.assertRaisesRegex(ValueError,'inventory differs'):
+                    public_readback_selection(root,observed)
             with patch('observation_public_readback.readback_time',
                        return_value={'verifiedAt':'2026-11-27T17:09:59+08:00'}):
                 with self.assertRaisesRegex(ValueError,'precedes the Ubuntu archive seal'):
@@ -133,11 +145,12 @@ class ObservationStatusTests(unittest.TestCase):
         self.assertEqual(public_evidence(project, check_at), dict(status='awaiting_readback'))
         create(project/proof_path(sha(catalog)), dict(schemaVersion=1, commit='a'*40,
                verifiedAt=verified, through=cutoff, catalogSha256=sha(catalog), manifestSha256=sha(manifest),
-               batchCount=1, batchId=batch_id))
+               batchCount=1, batchId=batch_id, filesReadBack=6))
         self.assertEqual(public_evidence(project, check_at - timedelta(microseconds=1)),
                          dict(status='awaiting_readback'))
         now = public_evidence(project, check_at)
         self.assertEqual((now['status'], now['through'], now['batchCount']), ('verified', cutoff, 1))
+        self.assertEqual((now['readbackScope'],now['filesReadBack']),('catalog_manifests',6))
         self.assertIn('a'*40, now['catalogUrl'])
         manifest.write_text('modified', encoding='utf-8')
         self.assertEqual(public_evidence(project, check_at), dict(status='unverified'))

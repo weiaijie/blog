@@ -21,6 +21,7 @@ from etf_research.publication import create, read, sha
 PREFIX = 'docs/quantitative-investment/etf-research/'
 GITHUB = 'weiaijie/blog'
 COMMIT = re.compile(r'[0-9a-f]{40}')
+CHECKSUM = re.compile(r'[0-9a-f]{64}')
 BRANCH_REF = 'refs/heads/redesign-pc'
 
 
@@ -57,9 +58,23 @@ def checked_readback(root, catalog, catalog_hash, observed):
                                              'commit', 'catalogSha256', 'manifestSha256')}
         if 'verificationClock' in proof:
             result['clockSource'] = proof['verificationClock']['source']
-        if proof.get('readbackScope') == 'complete_evidence_chain':
-            result['readbackScope'] = proof['readbackScope']
-            result['filesReadBack'] = proof['filesReadBack']
+        scope = proof.get('readbackScope')
+        count = proof.get('filesReadBack')
+        inventory = proof.get('inventorySha256')
+        if scope == 'complete_evidence_chain':
+            if (type(count) is not int or count <= 0
+                    or (inventory is not None and not CHECKSUM.fullmatch(inventory))):
+                return dict(status='unverified')
+            result.update(readbackScope=scope, filesReadBack=count)
+            if inventory is not None:
+                result['inventorySha256'] = inventory
+        elif scope is not None or inventory is not None:
+            return dict(status='unverified')
+        elif count is not None:
+            # Older receipts checked the catalog, pack manifests and indexes, and batch receipts.
+            if type(count) is not int or count != 3 + 3 * result['batchCount']:
+                return dict(status='unverified')
+            result.update(readbackScope='catalog_manifests', filesReadBack=count)
         return dict(status='verified', **result,
                     catalogUrl=f"https://github.com/{GITHUB}/blob/{proof['commit']}/{PREFIX}{CATALOG}")
     except (OSError, ValueError, TypeError, KeyError, IndexError):
@@ -106,6 +121,11 @@ def public_readback_selection(project, observed):
     if (catalog['head']['manifestSha256'] != proof['manifestSha256'] or
             len(catalog['batches']) != proof['batchCount']):
         raise ValueError('Selected public catalog differs from its read-back proof')
+    if proof.get('readbackScope') == 'complete_evidence_chain':
+        files = public_file_hashes(project, catalog, expected)
+        if len(files) != proof['filesReadBack'] or (
+                'inventorySha256' in proof and evidence_inventory_sha256(files) != proof['inventorySha256']):
+            raise ValueError('Public read-back inventory differs from the selected evidence chain')
     return proof, catalog
 
 
@@ -201,6 +221,11 @@ def public_file_hashes(root, catalog, catalog_hash):
     return files
 
 
+def evidence_inventory_sha256(files):
+    body = json.dumps(files, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    return sha256(body).hexdigest()
+
+
 def verify_public_readback(root, commit, live_spool, *, git_remote=None, clock_host=None):
     if not COMMIT.fullmatch(commit):
         raise ValueError('A full GitHub commit SHA is required')
@@ -238,7 +263,7 @@ def verify_public_readback(root, commit, live_spool, *, git_remote=None, clock_h
                 through=receipt['asOf'], catalogSha256=catalog_hash,
                 manifestSha256=catalog['head']['manifestSha256'], batchCount=len(catalog['batches']),
                 batchId=catalog['head']['batchId'], readbackScope='complete_evidence_chain',
-                filesReadBack=len(paths), **transport, **clock)
+                filesReadBack=len(paths), inventorySha256=evidence_inventory_sha256(files), **transport, **clock)
 
 
 if __name__ == '__main__':
