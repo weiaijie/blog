@@ -141,6 +141,11 @@ const trainingLoading = ref(false);
 const trainingError = ref('');
 const policyReviewEndpoint = endpoint+'/policy-review';
 const policyQueueEndpoint = endpoint+'/policy-queue';
+type PolicySourceFinding = {
+  title:string; sourceUrl:string; sourceDirectoryUrls:string[]; evidenceUrl:string;
+  publishedAt:string; bodyReceivedAt:string; recordedAt:string; effectiveOn:string;
+  status:string; admittedToFrozenInput:boolean;
+};
 type PolicyQueue = {
   asOf:string; completeCaptures:number; reviewSummary:PolicyReview;
   pending:{revisionKey:string;title:string;url:string;receivedAt:string;appearances:number;previousVersions:string[];
@@ -149,6 +154,7 @@ type PolicyQueue = {
   coverageAudit?: {
     findings:{decisionDay:string;title:string;sourceUrl:string;catalogArchivedAt:string;
       bodyReceivedAt:string;recordedAt:string;evidenceUrl:string;sealedPolicyEventCount:number}[];
+    sourceFindings?:PolicySourceFinding[];
     invalidEvidence:number;
   };
 };
@@ -167,6 +173,12 @@ const policyStages:Record<string,string> = {
 };
 const policyReviewBusy = ref(false);
 const policyReviewError = ref('');
+const policySourceFindings = computed(() => {
+  const findings = policyQueue.value?.coverageAudit?.sourceFindings;
+  if (policyReviewError.value || !Array.isArray(findings)) return [];
+  return findings.filter(finding =>
+    finding?.status==='verified_source_coverage_gap' && finding.admittedToFrozenInput===false);
+});
 
 const overview = ref<Overview>();
 const publicAsOf = ref('');
@@ -743,8 +755,30 @@ onBeforeUnmount(()=>{lifecycle.abort();detailRequest?.abort();});
               </li>
             </ul>
           </section>
+          <section v-if="policySourceFindings.length" aria-label="已核实的政策来源缺口">
+            <h4>已核实的政策来源缺口</h4>
+            <ul class="decision-gaps">
+              <li v-for="finding in policySourceFindings" :key="finding.evidenceUrl">
+                <a :href="finding.sourceUrl" target="_blank" rel="noopener">{{finding.title}} ↗</a>
+                <p>官方发布目录在当时的采集范围之外，补收材料用于独立覆盖审计。</p>
+                <small class="queue-capture">
+                  原文发布 <time :datetime="finding.publishedAt" :title="finding.publishedAt">{{time(finding.publishedAt)}}</time>
+                  · 施行 <time :datetime="finding.effectiveOn">{{finding.effectiveOn}}</time>
+                </small>
+                <small class="queue-capture">
+                  正文实收 <time :datetime="finding.bodyReceivedAt" :title="finding.bodyReceivedAt">{{time(finding.bodyReceivedAt)}}</time>
+                  · 审计登记 <time :datetime="finding.recordedAt" :title="finding.recordedAt">{{time(finding.recordedAt)}}</time>（北京时间）
+                </small>
+                <div class="policy-review-links">
+                  <a :href="finding.evidenceUrl" target="_blank" rel="noopener">查看复算证据 ↗</a>
+                  <a v-for="(url,index) in finding.sourceDirectoryUrls" :key="url" :href="url"
+                    target="_blank" rel="noopener">官方目录 {{index+1}} ↗</a>
+                </div>
+              </li>
+            </ul>
+          </section>
           <p v-if="policyQueue.coverageAudit?.invalidEvidence" class="muted">
-            {{policyQueue.coverageAudit.invalidEvidence}} 条政策漏检审计证据待核对
+            {{policyQueue.coverageAudit.invalidEvidence}} 条政策覆盖审计证据待核对
           </p>
           <ul v-if="policyQueue.pending.length" class="decision-gaps">
             <li v-for="item in policyQueue.pending" :key="item.revisionKey">

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "deployedAt": "2026-12-09T10:56:39.483285+00:00",
+  "service": "etf-research-dashboard.service",
+  "previousPid": 2618089,
+  "currentPid": 2618390,
+  "verifiedReleaseFiles": 60,
+  "writtenFiles": 5,
+  "servedBuildFiles": 25,
+  "listenerWaitMs": 3877,
+  "recoveredInventoryEligibleFiles": 26222,
+  "liveRuntime": {
+    "scope": "live_runtime",
+    "sourceManifests": 462,
+    "sourceFiles": 7626,
+    "registeredWorkbenchFiles": 22,
+    "accountThrough": "2026-12-09",
+    "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+    "operationPhase": "success"
+  },
+  "preserved": {
+    "researchPointerSha256": {
+      "config/active_run.json": "87ed7fb6049695cef77500cbc399012799b9458360036ada0ef0e1b5f63703ea",
+      "site/operation_status.json": "e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb",
+      "reports/research-observation-publication/catalog.json": "f685a6b74136cf485934e9393c0b7695bf437d29fcc19b26a462d4f4508740aa"
+    },
+    "unchangedTimerCount": 14
+  },
+  "reads": [
+    {
+      "requestTarget": "/api/v1/research/observation/policy-queue?asOf=2026-12-09T10%3A48%3A44.485765%2B00%3A00",
+      "responseSha256": "083458aa74d1849f9662169015b33c9f00c6deae4660fb8a11f25987a459d6e3",
+      "sourceFindings": [],
+      "unchangedFormalQueue": true,
+      "legacyAuditFindings": 1
+    },
+    {
+      "requestTarget": "/api/v1/research/observation/policy-queue?asOf=2026-12-09T10%3A48%3A44.485766%2B00%3A00",
+      "responseSha256": "5ace05f8d68c0b3e4b1900298976d8e72a467504342dab704beec924ce1688f0",
+      "sourceFindings": [
+        {
+          "title": "全国社会保障基金境内投资管理办法",
+          "sourceUrl": "https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm",
+          "publishedAt": "2026-12-07T16:59:00+08:00",
+          "bodyReceivedAt": "2026-12-09T10:40:04.321936+00:00",
+          "recordedAt": "2026-12-09T10:48:44.485766+00:00",
+          "effectiveOn": "2027-01-01",
+          "status": "verified_source_coverage_gap",
+          "admittedToFrozenInput": false,
+          "evidenceUrl": "https://github.com/weiaijie/blog/blob/180469c4ac71132d6ef48300b24fd6459e827dda/docs/quantitative-investment/etf-research/reports/2026-12-09-policy-source-gap-review/README.md",
+          "sourceDirectoryUrls": [
+            "https://tfs.mof.gov.cn/caizhengbuling/",
+            "https://www.mof.gov.cn/gkml/bulinggonggao/czbl/index.htm"
+          ]
+        }
+      ],
+      "unchangedFormalQueue": true,
+      "legacyAuditFindings": 1
+    }
+  ]
+}

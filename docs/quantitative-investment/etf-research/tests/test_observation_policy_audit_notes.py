@@ -18,7 +18,7 @@ class PolicyCoverageAuditTests(unittest.TestCase):
         registration = read(ROOT/REGISTRY)['audits'][0]
         ready = instant(registration['recordedAt'])
         before = policy_coverage_audit(ROOT, ready-timedelta(microseconds=1))
-        self.assertEqual(before, {'findings': [], 'invalidEvidence': 0})
+        self.assertEqual(before, {'findings': [], 'invalidEvidence': 0, 'sourceFindings': []})
         after = policy_coverage_audit(ROOT, ready)
         self.assertEqual(after['invalidEvidence'], 0)
         self.assertEqual(len(after['findings']), 1)
@@ -28,9 +28,11 @@ class PolicyCoverageAuditTests(unittest.TestCase):
         self.assertFalse(note['admittedToFrozenInput'])
         self.assertLess(instant(note['catalogArchivedAt']), instant(note['bodyReceivedAt']))
         self.assertLess(instant(note['bodyReceivedAt']), ready)
+        self.assertEqual(after['sourceFindings'], [])
 
     def test_modified_body_is_reported_as_unverified(self):
         registry = read(ROOT/REGISTRY)
+        registry.pop('sourceAudits')
         item = registry['audits'][0]
         with TemporaryDirectory() as directory:
             project = Path(directory)
@@ -41,3 +43,48 @@ class PolicyCoverageAuditTests(unittest.TestCase):
             (bundle/'gov-cn.body').write_bytes(b'altered')
             result = policy_coverage_audit(project, instant(item['recordedAt']))
             self.assertEqual(result, {'findings': [], 'invalidEvidence': 1})
+
+    def test_source_gap_appears_at_registration_without_changing_the_old_finding(self):
+        item, = read(ROOT/REGISTRY)['sourceAudits']
+        registered = instant(item['recordedAt'])
+        before = policy_coverage_audit(ROOT, registered-timedelta(microseconds=1))
+        self.assertEqual(before['sourceFindings'], [])
+        after = policy_coverage_audit(ROOT, registered)
+        self.assertEqual(after['findings'], before['findings'])
+        self.assertEqual(after['invalidEvidence'], 0)
+        note, = after['sourceFindings']
+        self.assertEqual(note['title'], item['title'])
+        self.assertEqual(note['status'], 'verified_source_coverage_gap')
+        self.assertFalse(note['admittedToFrozenInput'])
+        self.assertEqual(note['publishedAt'], '2026-12-07T16:59:00+08:00')
+        self.assertEqual(note['bodyReceivedAt'], '2026-12-09T10:40:04.321936+00:00')
+        self.assertEqual(note['recordedAt'], item['recordedAt'])
+        self.assertEqual(note['effectiveOn'], '2027-01-01')
+        self.assertEqual(note['sourceDirectoryUrls'], [
+            'https://tfs.mof.gov.cn/caizhengbuling/',
+            'https://www.mof.gov.cn/gkml/bulinggonggao/czbl/index.htm',
+        ])
+        self.assertIn(item['publishedCommit'], note['evidenceUrl'])
+
+    def test_source_gap_rejects_changed_report_and_either_snapshot(self):
+        registry = read(ROOT/REGISTRY)
+        registry['audits'] = []
+        item, = registry['sourceAudits']
+        registered = instant(item['recordedAt'])
+        primary = Path('data/snapshots')/item['sourceSnapshot']
+        directories = Path('data/snapshots')/item['directorySnapshot']
+        report = Path(item['bundle'])
+        with TemporaryDirectory() as directory:
+            project = Path(directory)
+            (project/REGISTRY).parent.mkdir()
+            (project/REGISTRY).write_bytes(encoded(registry))
+            for folder in (primary, directories, report):
+                copytree(ROOT/folder, project/folder)
+            self.assertEqual(len(policy_coverage_audit(project, registered)['sourceFindings']), 1)
+            for path in (report/'verification.json', primary/'mof_order_117.body', directories/'requests.json'):
+                with self.subTest(path=path):
+                    captured = (project/path).read_bytes()
+                    (project/path).write_bytes(captured + b' ')
+                    result = policy_coverage_audit(project, registered)
+                    self.assertEqual(result, {'findings': [], 'invalidEvidence': 1, 'sourceFindings': []})
+                    (project/path).write_bytes(captured)

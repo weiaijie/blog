@@ -8,6 +8,8 @@
 
 已取得财政部、人社部第 117 号令及旧规对照，并确认财政部目录可发现该正式政策。该诊断保留实际收报时间，正式独立事件数沿用已封存队列。[政策来源缺口](../reports/2026-12-09-policy-source-gap-review/README.md)
 
+政策研究页与 Agent 已上线「已核实的政策来源缺口」，可查看第 117 号令的原文、两份财政部目录、实际收报与登记时点。[工作台与 Agent 验收](../reports/2026-12-09-policy-source-gap-workbench/README.md)
+
 20 轮交付、线上工作台状态与 GitHub 验收集中列在阶段清单。独立研究仍在积累合格样本。[阶段清单](../reports/2026-12-09-20-round-checkpoint/README.md)
 
 12 月 7–8 日收盘更新已核对实际定时调用、拦截与三源准入。两日都在 17:10 发布 18 户检查点。[重试与来源回执](../reports/2026-12-09-close-source-retries/README.md)

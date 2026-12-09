@@ -21,8 +21,10 @@ ENGINE_FILES = ('forward.py', 'baselines.py', 'accounting.py', 'data.py')
 # their original bytes for reproduction at its Git commit.
 VERSIONED_RELEASE_FILES = {
     'CONTINUATION.md',
+    'DATA_SOURCES.md',
     'PROJECT_PLAN.md',
     'README.md',
+    'config/archive_inventory.json',
     'docs/CURRENT_STATUS.md',
     'docs/OPERATIONS_CLOSURE.md',
     'docs/WORKBENCH_PLAN.md',
@@ -43,12 +45,15 @@ VERSIONED_RELEASE_FILES = {
     'scripts/observation_baseline_audit.py',
     'scripts/observation_breadth_status.py',
     'scripts/observation_label_accounting_audit.py',
+    'scripts/observation_policy_input_audit.py',
+    'scripts/prepare_research_release.py',
     'scripts/serve_market.py',
     'scripts/verify_project.py',
     'site/workbench/.vite/manifest.json',
     'site/workbench/index.html',
     'tests/test_observation_baseline_audit.py',
     'tests/test_observation_preseal_comparison.py',
+    'tests/test_prepare_research_release.py',
     'tests/test_runtime_integrity.py',
 }
 
