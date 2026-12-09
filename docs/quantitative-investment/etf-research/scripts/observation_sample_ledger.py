@@ -215,13 +215,16 @@ def sample_ledger(root, store, observed, *, assessment=None, selected_day=None, 
                     or item['lastSession'] != label['sessions'][-1]
                     or item['labelArchiveSha256'] != label['latest']['archiveSha256']
                     or item['forecastArchiveSha256'] != forecast['latest']['archiveSha256']
+                    or item['eventIds'] != forecast['latest']['comparisons'].get(variant,{}).get('eventIds')
                     or instant(item['labelReadyAt']) != instant(label['readyAt'])
                     or instant(item['forecastSealedAt']) != instant(forecast['readyAt'])):
                 raise ValueError(f'Qualified pair proof differs for {variant} on {day}')
     if include_fold_accounting and report is not None and report['studyOrigin'] is not None:
+        from observation_policy_event_accounting import audit_policy_events
         from observation_sample_accounting import fold_sample_accounting
 
         result['holdoutAccounting'] = fold_sample_accounting(root,report)
+        result['policyEventAccounting'] = audit_policy_events(root,store,report)
     return dict(result, status='verified', finalOn=str(end), calendarUnknownYear=unknown,
                 openingAnchor=collections.get(opening_anchor),
                 phases=dict(Counter(row['phase'] for row in rows)), assessments=pairs,

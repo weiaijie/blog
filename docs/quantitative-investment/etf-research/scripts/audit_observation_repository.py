@@ -682,6 +682,7 @@ def verify_midterm_review(project, root, store, observed):
     from datetime import datetime, time
 
     from observation_out_of_sample import evaluate, midterm_review
+    from observation_policy_event_accounting import audit_policy_events
     from observation_sample_accounting import fold_sample_accounting, verify_midterm_denominator
     from run_research_observation import first_archive
     from seal_observation_evaluation import LOG, verify_evaluation
@@ -730,10 +731,14 @@ def verify_midterm_review(project, root, store, observed):
     for receipt, copy, _ in sealed:
         if copy['midtermReview']!=saved:
             raise ValueError(f'Published midterm review changed in {receipt["archiveSha256"]}')
-    accounting = fold_sample_accounting(root,evaluate(root,store,cutoff))
+    at_midterm = evaluate(root,store,cutoff)
+    accounting = fold_sample_accounting(root,at_midterm)
     verify_midterm_denominator(accounting,saved)
+    policy = audit_policy_events(root,store,at_midterm) if saved['policy']['status']=='verified' else None
+    if policy is not None and policy['reviewedDuringStudy'] != saved['policy']['independentEventIds']:
+        raise ValueError('Midterm policy event inventory differs from its source receipts')
     return dict(view, status='reproduced', review=saved, firstReceipt=first, verifiedCopies=len(sealed),
-                holdoutAccounting=accounting)
+                holdoutAccounting=accounting, policyEventAccounting=policy)
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):

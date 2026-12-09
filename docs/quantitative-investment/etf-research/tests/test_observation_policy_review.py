@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 from observation_archive import open_attempt
 from observation_policy_inputs import assess, expected_slots, scheduled_slot
 from observation_policy_input_audit import interval_events
+from observation_policy_event_accounting import audit_policy_events
 from review_policy_observations import build_review, event_ledger, policy_ids, seal_review, summarize_reviews, verify_review
 from observation_inputs import assemble
 from pack_observation_evidence import restore_ledger
@@ -36,6 +37,36 @@ class ObservationPolicyReviewTests(unittest.TestCase):
         sealed = instant(review['sealedAt'])
         self.assertEqual(policy_ids(ledger, sealed-timedelta(microseconds=1)), set())
         self.assertEqual(policy_ids(ledger, sealed), {EVENT})
+
+    def test_policy_event_counts_need_a_first_eligible_review_and_one_fold(self):
+        review = verify_review(ROOT, STORE, REVIEW)
+        sealed = instant(review['sealedAt'])
+        cutoff = sealed+timedelta(days=365)
+        first = dict(entryDay='2027-04-01',fold='2027-03-01',eventIds=[EVENT],reason=None,
+                     forecastSealedAt='2027-04-01T08:53:00+08:00',forecastArchiveSha256='a'*64)
+        second = dict(first,entryDay='2027-04-02')
+        comparison = dict(coverage=[first,second],score={'independentEvents':1},shortfall={'policyEvents':19})
+        report = dict(asOf=cutoff.isoformat(),studyOrigin={'archiveVerifiedAt':sealed.isoformat()},
+                      comparisons={'policy':comparison})
+        sources = [(REVIEW/'receipt.json',review)]
+        with patch('observation_policy_event_accounting.reviews_as_of',return_value=sources):
+            result = audit_policy_events(ROOT,STORE,report)
+            self.assertEqual(result['reviewedDuringStudy'],[EVENT])
+            event = result['events'][EVENT]
+            self.assertEqual(instant(event['firstAvailableAt']),sealed)
+            self.assertEqual(len(event['firstSources']),2)
+            self.assertEqual(event['reviewReceipts'][0]['manifestSha256'],review['manifestSha256'])
+            self.assertEqual(len(result['comparisons']['policy']['eventDays'][EVENT]),2)
+            second['fold'] = '2027-06-01'
+            with self.assertRaisesRegex(ValueError,'was reused across folds'):
+                audit_policy_events(ROOT,STORE,report)
+            second['fold'] = first['fold']
+            second['forecastSealedAt'] = (sealed-timedelta(microseconds=1)).isoformat()
+            with self.assertRaisesRegex(ValueError,'Unverified paired policy event'):
+                audit_policy_events(ROOT,STORE,report)
+            comparison.update(coverage=[],score={'independentEvents':0},shortfall={'policyEvents':20})
+            report['studyOrigin']['archiveVerifiedAt'] = (sealed+timedelta(microseconds=1)).isoformat()
+            self.assertEqual(audit_policy_events(ROOT,STORE,report)['reviewedBeforeOrigin'],[EVENT])
 
     def test_interval_event_attribution_keeps_missing_distinct_from_zero(self):
         review = verify_review(ROOT, STORE, REVIEW)
@@ -181,6 +212,17 @@ class ObservationPolicyReviewTests(unittest.TestCase):
         self.assertEqual(observed['independentEvents'][0]['revision'],2)
         self.assertEqual(earlier['independentEvents'][0]['revision'],1)
         self.assertNotIn(revised['sha256'],{row['sha256'] for row in earlier['independentEvents'][0]['sources']})
+
+        sources = [(REVIEW/'receipt.json',original),
+                   (REVIEW.parent/'later/receipt.json',dict(same_identity,manifestSha256='4'*64))]
+        report = dict(asOf=later.isoformat(),studyOrigin={'archiveVerifiedAt':later.isoformat()},comparisons={})
+        with patch('observation_policy_event_accounting.reviews_as_of',return_value=sources):
+            accounting = audit_policy_events(ROOT,STORE,report)
+        self.assertEqual(accounting['reviewedBeforeOrigin'],[EVENT])
+        event = accounting['events'][EVENT]
+        self.assertEqual(event['latestRevision'],2)
+        self.assertEqual(event['firstRevision'],1)
+        self.assertEqual(instant(event['firstAvailableAt']),instant(original['sealedAt']))
 
         new_id=dict(d,revisionKey='3'*64,eventId='duplicate-event')
         with self.assertRaisesRegex(ValueError,'multiple policy events'):

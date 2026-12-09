@@ -85,7 +85,9 @@ class ObservationRepositoryTests(unittest.TestCase):
             origin_clock=instant(origin['archiveVerifiedAt'])
             with (patch('run_research_observation.first_archive',return_value=origin),
                   patch('observation_out_of_sample.first_archive',return_value=origin),
-                  patch('observation_out_of_sample.review_progress',side_effect=policy_review)):
+                  patch('observation_out_of_sample.review_progress',side_effect=policy_review),
+                  patch('observation_policy_event_accounting.audit_policy_events',
+                        return_value={'reviewedDuringStudy':['after-start']}) as policy_audit):
                 before=verify_midterm_review(ROOT,root,store,boundary-timedelta(microseconds=1))
                 self.assertEqual(before['status'],'awaiting_midterm')
                 self.assertIsNone(before['review'])
@@ -109,6 +111,12 @@ class ObservationRepositoryTests(unittest.TestCase):
                 self.assertEqual(checked['firstReceipt'],first_receipt)
                 self.assertEqual(checked['verifiedCopies'],2)
                 self.assertEqual(checked['review'],snap['midtermReview'])
+                self.assertEqual(instant(policy_audit.call_args.args[2]['asOf']),boundary)
+                self.assertEqual(checked['policyEventAccounting']['reviewedDuringStudy'],['after-start'])
+                policy_audit.return_value = {'reviewedDuringStudy':['late']}
+                with self.assertRaisesRegex(ValueError,'Midterm policy event inventory differs'):
+                    verify_midterm_review(ROOT,restored,pack/'archive',second)
+                policy_audit.return_value = {'reviewedDuringStudy':['after-start']}
                 first_fold = checked['holdoutAccounting']['folds'][0]
                 self.assertEqual(len(first_fold['crossBoundaryDueEntries']),4)
                 self.assertFalse(first_fold['unresolvedTailDueEntries'])

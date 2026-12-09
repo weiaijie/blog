@@ -69,6 +69,7 @@ VERSIONED_RELEASE_FILES = {
     'tests/test_observation_decision_status.py',
     'tests/test_observation_label_run_audit.py',
     'tests/test_observation_labels.py',
+    'tests/test_observation_policy_review.py',
     'tests/test_observation_preseal_comparison.py',
     'tests/test_observation_repository.py',
     'tests/test_observation_sample_ledger.py',

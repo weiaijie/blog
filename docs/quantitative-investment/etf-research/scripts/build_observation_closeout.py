@@ -254,6 +254,12 @@ def render(result):
             lines.append(f"| {fold['startOn']} | {fold['verifiedDueDays']} | {len(fold['eligibleDueEntries'])} | "
                          f"{len(fold['crossBoundaryDueEntries'])} | {len(fold['unresolvedTailDueEntries'])} |")
         lines.append('各组已配对日期、独立持有日和具体排除原因见逐日复算明细。')
+    policy_events = result.get('sampleLedger',{}).get('policyEventAccounting')
+    if policy_events is not None:
+        lines.extend(['','## 独立政策事件原文对账','',
+                      f"研究开始前已有 {len(policy_events['reviewedBeforeOrigin'])} 个审核事件。"
+                      f"观察期间首次可用的审核事件共 {len(policy_events['reviewedDuringStudy'])} 个。",
+                      '各比较组计入的事件、关联预测日期和首版官方原文见复算明细。'])
     midterm = result.get('midtermEvidence')
     if midterm is not None:
         lines.extend(['','## 六个月中期复盘','',f"固定证据截止为 {midterm['cutoffAt']}。"])
