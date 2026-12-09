@@ -20,6 +20,11 @@ export function loadBase(force=false){if(force)bootstrap=undefined;return bootst
   if(failures.length){bootstrap=undefined;throw Error('部分状态加载失败，请重试。');}
 })();}
 export function applyPlan(value:unknown){Object.assign(plan,parsePlan(value));}
+export function setDataset(dataset:Plan['dataset']){
+  const through=dataset.slice(-10);
+  if(plan.end===plan.dataset.slice(-10)||plan.end>through)plan.end=through;
+  plan.dataset=dataset;
+}
 export function storedPlans():Plan[]{
   const value:unknown=JSON.parse(localStorage.getItem('etf.workbench.plans.v1')||'[]');
   if(!Array.isArray(value)||value.length>20)throw Error('本机方案列表损坏，请先导出当前方案。');

@@ -130,7 +130,6 @@ onBeforeUnmount(() => lifecycle.abort());
   </div>
   <ObservationRuntimeHealth />
   <ObservationBreadthCoverage />
-  <ObservationCoverage />
   <el-alert v-if="loadError" type="error" :title="loadError" :closable="false"/>
   <el-button v-if="loadError" @click="load">重新加载</el-button>
   <p v-if="loading" role="status" class="muted">正在读取研究证据…</p>
@@ -219,6 +218,7 @@ onBeforeUnmount(() => lifecycle.abort());
       </ul>
     </section>
   </template>
+  <ObservationCoverage />
 </template>
 
 <style scoped>

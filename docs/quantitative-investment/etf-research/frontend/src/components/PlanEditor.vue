@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref} from 'vue';
-import {plan,savePlan,storedPlans,applyPlan,download,notice} from '../state';
+import {plan,savePlan,storedPlans,applyPlan,download,notice,setDataset} from '../state';
 import {parsePlan,agentManifest,datasets,symbols,names,models,type Plan} from '../domain';
 const emit=defineEmits<{done:[]}>();
 const error=ref(''),saved=ref<Plan[]>([]),selected=ref(''),link=ref('');
@@ -16,10 +16,7 @@ function setWeight(i:number,j:number,value:string){const parts=plan.portfolios[i
 function share(){attempt(()=>{const p=parsePlan(plan);link.value=location.origin+'/workbench/#/research?'+new URLSearchParams({plan:JSON.stringify(p)});});}
 async function importFile(e:Event){try{const file=(e.target as HTMLInputElement).files?.[0];if(!file)return;if(file.size>262144)throw Error('方案文件超过256KB。');applyPlan(JSON.parse(await file.text()));error.value='';notice.value='已导入方案，请检查参数后运行。';}catch(e){error.value=(e as Error).message;}finally{(e.target as HTMLInputElement).value='';}}
 function changeDataset(event:Event){
-  const next=(event.target as HTMLSelectElement).value as Plan['dataset'];
-  const through=next.slice(-10);
-  if(plan.end===plan.dataset.slice(-10)||plan.end>through)plan.end=through;
-  plan.dataset=next;
+  setDataset((event.target as HTMLSelectElement).value as Plan['dataset']);
 }
 function done(){attempt(()=>{parsePlan(plan);notice.value='研究设置已应用。已有结果会失效，请重新运行。';emit('done');});}
 </script>
@@ -31,11 +28,11 @@ function done(){attempt(()=>{parsePlan(plan);notice.value='研究设置已应用
     <p class="muted">旧方案恢复时保留原样本。近期版按公告阻止停牌日开盘成交，不假设10:30补单；原历史报告与前瞻账户独立保留。</p>
     <label>方案名称<input v-model="plan.name" maxlength="80" name="plan-name" autocomplete="off"></label>
     <div class="two-col"><label>开始日期<input v-model="plan.start" type="date" name="start"></label><label>结束日期<input v-model="plan.end" type="date" name="end" :max="plan.dataset.slice(-10)" ></label></div>
-    <div class="two-col"><label>本金（元）<input v-model="plan.capital" type="number" min="1" max="1000000000" step="0.01" name="capital"></label><label>费用与滑点<select v-model="plan.fees" name="fees"><option value="low">低：万一 / 1bp</option><option value="base">基准：万三 / 5bp</option><option value="high">高：千一 / 10bp</option></select></label></div>
+    <div class="two-col"><label>本金（元）<input :value="plan.capital" @input="plan.capital=($event.target as HTMLInputElement).value" type="number" min="1" max="1000000000" step="0.01" name="capital"></label><label>费用与滑点<select v-model="plan.fees" name="fees"><option value="low">低：万一 / 1bp</option><option value="base">基准：万三 / 5bp</option><option value="high">高：千一 / 10bp</option></select></label></div>
     <p class="muted">单边佣金最低5元；滑点单边计入，完整口径与旧版相同。</p>
     <label>固定配比与分批建仓后的调仓<select v-model="plan.rebalance" name="rebalance"><option value="hold">建仓后持有</option><option value="monthly">每月调回目标配比</option></select></label>
     <label>逐日回放模型<select v-model="plan.model" name="model"><option v-for="(label,key) in models" :key="key" :value="key">{{label}}</option></select></label>
-    <label>分批期数<input v-model="plan.installments" name="installments" type="number" min="2" max="12" step="1"></label>
+    <label>分批期数<input :value="plan.installments" @input="plan.installments=($event.target as HTMLInputElement).value" name="installments" type="number" min="2" max="12" step="1"></label>
     <p class="muted">趋势和多因子固定用沪深300、国债，按各自规则在股债各半与全债之间切换；不会使用下方自定义配比。固定配比和分批回放使用组合A。</p>
     <fieldset v-for="(vector,i) in plan.portfolios" :key="i"><legend>组合 {{'ABC'[i]}}</legend><div class="weights"><label v-for="(symbol,j) in symbols" :key="symbol">{{names[symbol]}}<input :value="vector.split(',')[j]" @input="setWeight(i,j,($event.target as HTMLInputElement).value)" type="number" min="0" max="99999.99" step="0.01" :name="'weight-'+i+'-'+symbol"></label></div><p class="muted">相对配比；1 / 0 / 0 / 1 表示沪深300与国债各50%。</p></fieldset>
     <div class="actions"><el-button v-if="plan.portfolios.length<3" @click="plan.portfolios.push('1,0,0,1')">添加组合</el-button><el-button v-if="plan.portfolios.length>1" @click="plan.portfolios.pop()">移除末组</el-button><el-button type="primary" native-type="submit">应用设置</el-button></div>

@@ -1,20 +1,20 @@
 {
-  "_AttributionTable-C7durASg.js": {
-    "file": "assets/AttributionTable-C7durASg.js",
+  "_AttributionTable-VeqvC2DH.js": {
+    "file": "assets/AttributionTable-VeqvC2DH.js",
     "name": "AttributionTable",
     "imports": [
       "index.html"
     ]
   },
-  "_Chart-B6fTXQwb.js": {
-    "file": "assets/Chart-B6fTXQwb.js",
+  "_Chart-DlN3ip3b.js": {
+    "file": "assets/Chart-DlN3ip3b.js",
     "name": "Chart",
     "imports": [
       "index.html"
     ]
   },
-  "_DayDetail-DxcZnwqh.js": {
-    "file": "assets/DayDetail-DxcZnwqh.js",
+  "_DayDetail-CfLW-mcE.js": {
+    "file": "assets/DayDetail-CfLW-mcE.js",
     "name": "DayDetail",
     "imports": [
       "index.html"
@@ -25,11 +25,12 @@
     "name": "_plugin-vue_export-helper"
   },
   "index.html": {
-    "file": "assets/index-DcyTxEAd.js",
+    "file": "assets/index-oTx6jiA1.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "dynamicImports": [
+      "src/components/PlanEditor.vue",
       "src/views/Overview.vue",
       "src/views/PolicyResearch.vue",
       "src/views/Market.vue",
@@ -42,11 +43,20 @@
       "src/views/Reports.vue"
     ],
     "css": [
-      "assets/index-C2tJo7GT.css"
+      "assets/index-BE5p26J0.css"
+    ]
+  },
+  "src/components/PlanEditor.vue": {
+    "file": "assets/PlanEditor-D4JkwxWi.js",
+    "name": "PlanEditor",
+    "src": "src/components/PlanEditor.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
     ]
   },
   "src/views/Catalog.vue": {
-    "file": "assets/Catalog-C64uoWfq.js",
+    "file": "assets/Catalog-Cy5WogZC.js",
     "name": "Catalog",
     "src": "src/views/Catalog.vue",
     "isDynamicEntry": true,
@@ -59,59 +69,63 @@
     ]
   },
   "src/views/Compare.vue": {
-    "file": "assets/Compare-B9yBL4-P.js",
+    "file": "assets/Compare-BHyZQn9_.js",
     "name": "Compare",
     "src": "src/views/Compare.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Chart-B6fTXQwb.js",
-      "_AttributionTable-C7durASg.js",
-      "_DayDetail-DxcZnwqh.js"
+      "_AttributionTable-VeqvC2DH.js",
+      "_DayDetail-CfLW-mcE.js"
+    ],
+    "dynamicImports": [
+      "_Chart-DlN3ip3b.js"
     ]
   },
   "src/views/DataChanges.vue": {
-    "file": "assets/DataChanges-D-uUif2B.js",
+    "file": "assets/DataChanges-BJYU9NNZ.js",
     "name": "DataChanges",
     "src": "src/views/DataChanges.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Chart-B6fTXQwb.js",
-      "_DayDetail-DxcZnwqh.js",
-      "_AttributionTable-C7durASg.js"
+      "_Chart-DlN3ip3b.js",
+      "_DayDetail-CfLW-mcE.js",
+      "_AttributionTable-VeqvC2DH.js"
     ]
   },
   "src/views/Market.vue": {
-    "file": "assets/Market-BtyMY8oi.js",
+    "file": "assets/Market-DVjbIF0p.js",
     "name": "Market",
     "src": "src/views/Market.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Chart-B6fTXQwb.js"
+      "_Chart-DlN3ip3b.js"
     ]
   },
   "src/views/NewWindows.vue": {
-    "file": "assets/NewWindows-Bqvy0TuF.js",
+    "file": "assets/NewWindows-Bfr6-o41.js",
     "name": "NewWindows",
     "src": "src/views/NewWindows.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Chart-B6fTXQwb.js",
-      "_DayDetail-DxcZnwqh.js",
-      "_AttributionTable-C7durASg.js"
+      "_DayDetail-CfLW-mcE.js",
+      "_AttributionTable-VeqvC2DH.js"
+    ],
+    "dynamicImports": [
+      "_Chart-DlN3ip3b.js"
     ]
   },
   "src/views/Overview.vue": {
-    "file": "assets/Overview--p7eIWKi.js",
+    "file": "assets/Overview-WNH5PPHe.js",
     "name": "Overview",
     "src": "src/views/Overview.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Chart-B6fTXQwb.js",
+      "_Chart-DlN3ip3b.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
@@ -119,21 +133,21 @@
     ]
   },
   "src/views/PolicyResearch.vue": {
-    "file": "assets/PolicyResearch-Cg7FLHw5.js",
+    "file": "assets/PolicyResearch-9LEojOZ-.js",
     "name": "PolicyResearch",
     "src": "src/views/PolicyResearch.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "__plugin-vue_export-helper-BDNMzG2s.js",
-      "_Chart-B6fTXQwb.js"
+      "_Chart-DlN3ip3b.js"
     ],
     "css": [
-      "assets/PolicyResearch-DwvV8Smw.css"
+      "assets/PolicyResearch-ByIVukjB.css"
     ]
   },
   "src/views/Reports.vue": {
-    "file": "assets/Reports-Bb-Z9kNH.js",
+    "file": "assets/Reports-Bw7D5ULn.js",
     "name": "Reports",
     "src": "src/views/Reports.vue",
     "isDynamicEntry": true,
@@ -142,18 +156,20 @@
     ]
   },
   "src/views/Research.vue": {
-    "file": "assets/Research-fjN91ohc.js",
+    "file": "assets/Research-8AkMZ-_5.js",
     "name": "Research",
     "src": "src/views/Research.vue",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_Chart-B6fTXQwb.js",
-      "_DayDetail-DxcZnwqh.js"
+      "_DayDetail-CfLW-mcE.js"
+    ],
+    "dynamicImports": [
+      "_Chart-DlN3ip3b.js"
     ]
   },
   "src/views/StrategyGraph.vue": {
-    "file": "assets/StrategyGraph-Di83-3WN.js",
+    "file": "assets/StrategyGraph-QG6xe4us.js",
     "name": "StrategyGraph",
     "src": "src/views/StrategyGraph.vue",
     "isDynamicEntry": true,

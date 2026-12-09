@@ -30,6 +30,8 @@ with sync_playwright() as pw:
             page.goto(args.base+'/workbench/#/'+route+'?'+urlencode({'plan':json.dumps(p,ensure_ascii=False)}))
             expect(page.get_by_role('button',name='研究设置与保存')).to_be_visible()
         open_plan('research',plan)
+        expect(page.get_by_role('combobox',name='回测模型',exact=True)).to_have_value(plan['model'])
+        expect(page.get_by_label('回测起始日',exact=True)).to_have_value(plan['start'])
         page.get_by_role('button',name='从第一天开始',exact=True).click()
         expect(page.get_by_text('已展示 1 /',exact=False)).to_be_visible(timeout=120000)
         endpoint=page.get_by_role('link',name='Agent：当前请求JSON').get_attribute('href')
@@ -91,6 +93,12 @@ with sync_playwright() as pw:
         page.get_by_role('combobox',name='统计区间',exact=True).select_option('drawdown')
         expected=overlay['attribution']['peakToTrough']['A']['differences']['B-A']['totals']['net']
         expect(page.get_by_text(f'净贡献合计 {float(expected):,.2f} 元。',exact=False)).to_be_visible()
+        shared=context.new_page()
+        shared.goto(args.base+page.get_by_role('link',name='本期复现链接').get_attribute('href'))
+        expect(shared.get_by_role('link',name='明细JSON',exact=True)).to_have_attribute('href',endpoint,timeout=120000)
+        expect(shared.get_by_role('combobox',name='核对交易日',exact=True)).to_have_value(selected)
+        expect(shared.get_by_role('combobox',name='统计区间',exact=True)).to_have_value('drawdown')
+        shared.close()
         page.get_by_role('button',name='查看所选组合当日买卖与因子').click()
         expect(page.get_by_role('heading',name=selected+' · 交易与决策')).to_be_visible(timeout=120000)
         box=page.locator('.el-drawer.open').bounding_box()
@@ -106,7 +114,8 @@ with sync_playwright() as pw:
         expect(page.get_by_role('heading',name='今天收盘后的决定')).to_be_visible(timeout=120000)
         page.get_by_role('button',name='Close this dialog').click()
         page.get_by_role('link',name='研究总览',exact=True).click()
-        expect(page.get_by_text('真正前瞻观察',exact=True)).to_be_visible()
+        expect(page.get_by_text('前瞻收盘估值',exact=True)).to_be_visible()
+        expect(page.get_by_text('历史回测截止',exact=True)).to_be_visible()
         page.screenshot(path=str(args.output/f'overview-{width}.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_role('link',name='行情与数据',exact=True).click()
@@ -114,8 +123,8 @@ with sync_playwright() as pw:
         assert page.locator('tbody tr').count()==4
         assert not errors,errors
         # Only one options request throughout all page transitions.
-        assert sum('/api/v2/backtest/options' in u for u in requests)==1
-        checks.append(dict(width=width,firstStepNoFuture=True,fullReplayExactBaseline=True,comparisonCountsExact=True,overlayExactBaseline=True,savedPlanRestored=True,agentExport=True,attributionAndTradingDrawer=True,modelWorstFactors=True,noOverflow=True,noPageErrors=True,optionsRequests=1))
+        assert sum('/backtest/options' in u for u in requests)==1
+        checks.append(dict(width=width,firstStepNoFuture=True,fullReplayExactBaseline=True,comparisonCountsExact=True,overlayExactBaseline=True,savedPlanRestored=True,agentExport=True,attributionAndTradingDrawer=True,shareRestoresWindowAndDate=True,modelWorstFactors=True,noOverflow=True,noPageErrors=True,optionsRequests=1))
         context.close()
     browser.close()
 (args.output/'browser-checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
