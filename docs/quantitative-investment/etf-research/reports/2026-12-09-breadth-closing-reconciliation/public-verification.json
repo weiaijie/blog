@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "researchOnly": true,
+  "asOf": "2026-12-09T18:10:13+08:00",
+  "originalVerificationSha256": "bccd83bf3c51add7cf1581da6aeff2af7541747f5120d69987cd72050ec41c1e",
+  "packageSha256": {
+    "previous": "961d01dadc6ca60b79707769dbab750f1f845f14b5f092890ca4ded0d74c8e9a",
+    "current": "3b31404fcf6e4aa4cfbfb9891c5933c1d57d68f0cfb002e54a6f51192e8eb28c"
+  },
+  "restoration": {
+    "previous": {
+      "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+      "verified_files": 68,
+      "destination_was_new": true,
+      "activates_services": false
+    },
+    "current": {
+      "snapshot": "bb66eb6be34061864e35a1c5b4290709a44df62d5c3bff9f0323a1b8c658ca77",
+      "verified_files": 68,
+      "destination_was_new": true,
+      "activates_services": false
+    }
+  },
+  "scheduled": {
+    "run": "ec9f0a46b7fc421f92b76023c00fc50c",
+    "snapshot": "bb66eb6be34061864e35a1c5b4290709a44df62d5c3bff9f0323a1b8c658ca77",
+    "scheduledAt": "2026-12-09T18:10:00+08:00",
+    "readyAt": "2026-12-09T10:10:08.021078+00:00",
+    "beforeReadyAt": "2026-12-09T10:10:08.021077+00:00",
+    "beforeReadyState": "awaiting_receipt",
+    "readyState": "verified"
+  },
+  "samples": {
+    "previous": {
+      "day": "2026-12-08",
+      "quoteAt": "2026-12-08T16:29:07+08:00",
+      "eligibleStocks": 2315,
+      "movement": {
+        "up": 2127,
+        "down": 168,
+        "flat": 20
+      },
+      "advancingShare": "0.9187904967602591792656587473"
+    },
+    "current": {
+      "day": "2026-12-09",
+      "quoteAt": "2026-12-09T16:29:00+08:00",
+      "eligibleStocks": 2316,
+      "movement": {
+        "up": 508,
+        "down": 1772,
+        "flat": 36
+      },
+      "advancingShare": "0.2193436960276338514680483592"
+    }
+  },
+  "comparison": {
+    "commonStocks": 2315,
+    "admittedToday": [
+      "603778"
+    ],
+    "absentToday": [],
+    "transitions": {
+      "up": {
+        "up": 442,
+        "down": 1659,
+        "flat": 26
+      },
+      "down": {
+        "up": 62,
+        "down": 99,
+        "flat": 7
+      },
+      "flat": {
+        "up": 4,
+        "down": 13,
+        "flat": 3
+      }
+    }
+  },
+  "control": {
+    "previous": {
+      "symbol": "603778",
+      "name": "国晟科技",
+      "close": "5.0300",
+      "previousClose": "5.0300",
+      "volume": 0,
+      "phase": "E010",
+      "inBreadth": false
+    },
+    "current": {
+      "symbol": "603778",
+      "name": "ST国晟",
+      "close": "4.5300",
+      "previousClose": "5.0300",
+      "volume": 758100,
+      "phase": "E110",
+      "inBreadth": true
+    }
+  },
+  "marketTurnoverDiagnostic": {
+    "receivedAt": "2026-12-09T09:57:15.577248+00:00",
+    "responseSha256": "4bfa5961c85dc3922d992ac985e80205593b5a198f01e37c65f74754e8a4a869",
+    "forwardEligible": false,
+    "manifestSha256": "820f96a5eacbdac47b7089fd04b472189e96c75ef7d74393ee41fc191a2b297f",
+    "statisticsScope": [
+      "主板A",
+      "科创板"
+    ],
+    "officialStatisticsCny": "686449000000.00",
+    "quotesCnyByBoard": {
+      "ashare": "448052103171",
+      "kshare": "237786588075"
+    },
+    "quoteSumCny": "685838691246",
+    "officialMinusQuoteSumCny": "610308754.00",
+    "boardDifferences": {
+      "ashare": {
+        "name": "主板A",
+        "securities": 1700,
+        "officialCny": "448459000000.00",
+        "quoteSumCny": "448052103171",
+        "officialMinusQuoteSumCny": "406896829.00"
+      },
+      "kshare": {
+        "name": "科创板",
+        "securities": 619,
+        "officialCny": "237990000000.0",
+        "quoteSumCny": "237786588075",
+        "officialMinusQuoteSumCny": "203411925.0"
+      }
+    }
+  }
+}
