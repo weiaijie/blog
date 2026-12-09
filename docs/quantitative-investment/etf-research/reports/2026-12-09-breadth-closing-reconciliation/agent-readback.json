@@ -1,0 +1,69 @@
+{
+  "before": {
+    "responseSha256": "d54502b1b215d9fa5c3afb20ed3f7a8325b78f6763b3a46280c7028bb8359193",
+    "state": "awaiting_receipt",
+    "scheduledSample": null,
+    "requestTarget": "/api/v1/research/observation/breadth?day=2026-12-09&asOf=2026-12-09T10%3A10%3A08.021077%2B00%3A00"
+  },
+  "after": {
+    "responseSha256": "293dc37c5843bc29b7059eae434d854a2da05e6e0e1a788b554b2bcfcbd6cd91",
+    "state": "verified",
+    "scheduledSample": {
+      "run": "ec9f0a46b7fc421f92b76023c00fc50c",
+      "mode": "scheduled",
+      "startedAt": "2026-12-09T10:10:00.678987+00:00",
+      "slot": "2026-12-09T18:10:00+08:00",
+      "state": "verified",
+      "readyAt": "2026-12-09T10:10:08.021078+00:00",
+      "lastCheckedAt": "2026-12-09T10:10:08.021078+00:00",
+      "snapshot": "bb66eb6be34061864e35a1c5b4290709a44df62d5c3bff9f0323a1b8c658ca77",
+      "sample": {
+        "day": "2026-12-09",
+        "quoteAt": "2026-12-09T16:29:00+08:00",
+        "eligibleStocks": 2316,
+        "movement": {
+          "up": 508,
+          "down": 1772,
+          "flat": 36
+        },
+        "advancingShare": "0.2193436960276338514680483592"
+      },
+      "mirrorVerified": true
+    },
+    "requestTarget": "/api/v1/research/observation/breadth?day=2026-12-09&asOf=2026-12-09T10%3A10%3A08.021078%2B00%3A00"
+  },
+  "serviceResult": {
+    "day": "2026-12-09",
+    "run": "ec9f0a46b7fc421f92b76023c00fc50c",
+    "mode": "scheduled",
+    "status": "verified_pilot",
+    "delivery": {
+      "snapshot": "bb66eb6be34061864e35a1c5b4290709a44df62d5c3bff9f0323a1b8c658ca77",
+      "checkedAt": "2026-12-09T10:10:08.021078+00:00",
+      "trigger": {
+        "unit": "etf-research-breadth-pilot.timer",
+        "invocationId": "ec9f0a46b7fc421f92b76023c00fc50c",
+        "timerRealtimeUsec": 1796811000573361,
+        "manager_clock": {
+          "timer": "etf-research-breadth-pilot.timer",
+          "service": "etf-research-breadth-pilot.service",
+          "invocation_id": "ec9f0a46b7fc421f92b76023c00fc50c",
+          "last_trigger_usec": 1796811000573361,
+          "start_limit_interval_usec": 60000000
+        },
+        "manager_clock_error": null,
+        "manager_clock_checked_at": "2026-12-09T10:10:00.678965+00:00",
+        "activatedAt": "2026-12-09T10:10:00.573361+00:00"
+      },
+      "evidenceManifestSha256": "3d527a09853d134c11d33f9c40ff33fdc59030653f17ce5844b47794e39f06e5",
+      "mirrorStatus": "verified",
+      "mirrorReceiptSha256": "cb4bffd3d732c664ee917a149cfa21b9f5d0edc3bfc803860599a4f30a1aeabc"
+    }
+  },
+  "preflightComparison": {
+    "snapshot": "8b5e003a599e5d9e3dcaac0a236cab9ce6aa0de6db1ea6794ce8504a04045a46",
+    "breadthEqual": true,
+    "stockTransitionsEqual": true
+  },
+  "originalReadbackSha256": "bc5e9ded9a119f160a0e272a3fd13fdcad3b2f2cceab9a3341efbfd45928d0b6"
+}

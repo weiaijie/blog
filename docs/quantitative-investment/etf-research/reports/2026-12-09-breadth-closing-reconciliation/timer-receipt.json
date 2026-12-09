@@ -1,0 +1,46 @@
+{
+  "systemd": {
+    "ActiveState": "inactive",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Wed 2026-12-09 18:10:00 CST",
+    "ExecMainExitTimestamp": "Wed 2026-12-09 18:10:08 CST",
+    "ExecMainStatus": "0"
+  },
+  "events": [
+    {
+      "__REALTIME_TIMESTAMP": "1796811000576282",
+      "_TRANSPORT": "journal",
+      "USER_UNIT": "etf-research-breadth-pilot.service",
+      "_SYSTEMD_USER_UNIT": "init.scope",
+      "MESSAGE_ID": "7d4958e842da4a758f6c1cdc7b36dcc5",
+      "JOB_TYPE": "start",
+      "MESSAGE": "Starting etf-research-breadth-pilot.service - Collect and mirror the independent Shanghai stock breadth pilot..."
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796811008022935",
+      "_TRANSPORT": "stdout",
+      "_SYSTEMD_USER_UNIT": "etf-research-breadth-pilot.service",
+      "_SYSTEMD_INVOCATION_ID": "ec9f0a46b7fc421f92b76023c00fc50c",
+      "MESSAGE": "{\"day\": \"2026-12-09\", \"run\": \"ec9f0a46b7fc421f92b76023c00fc50c\", \"mode\": \"scheduled\", \"status\": \"verified_pilot\", \"delivery\": {\"snapshot\": \"bb66eb6be34061864e35a1c5b4290709a44df62d5c3bff9f0323a1b8c658ca77\", \"checkedAt\": \"2026-12-09T10:10:08.021078+00:00\", \"trigger\": {\"unit\": \"etf-research-breadth-pilot.timer\", \"invocationId\": \"ec9f0a46b7fc421f92b76023c00fc50c\", \"timerRealtimeUsec\": 1796811000573361, \"manager_clock\": {\"timer\": \"etf-research-breadth-pilot.timer\", \"service\": \"etf-research-breadth-pilot.service\", \"invocation_id\": \"ec9f0a46b7fc421f92b76023c00fc50c\", \"last_trigger_usec\": 1796811000573361, \"start_limit_interval_usec\": 60000000}, \"manager_clock_error\": null, \"manager_clock_checked_at\": \"2026-12-09T10:10:00.678965+00:00\", \"activatedAt\": \"2026-12-09T10:10:00.573361+00:00\"}, \"evidenceManifestSha256\": \"3d527a09853d134c11d33f9c40ff33fdc59030653f17ce5844b47794e39f06e5\", \"mirrorStatus\": \"verified\", \"mirrorReceiptSha256\": \"cb4bffd3d732c664ee917a149cfa21b9f5d0edc3bfc803860599a4f30a1aeabc\"}}"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796811008041247",
+      "_TRANSPORT": "journal",
+      "USER_UNIT": "etf-research-breadth-pilot.service",
+      "_SYSTEMD_USER_UNIT": "init.scope",
+      "MESSAGE_ID": "39f53479d3a045ac8e11786248231fbf",
+      "JOB_TYPE": "start",
+      "JOB_RESULT": "done",
+      "MESSAGE": "Finished etf-research-breadth-pilot.service - Collect and mirror the independent Shanghai stock breadth pilot."
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796811008041640",
+      "_TRANSPORT": "journal",
+      "USER_UNIT": "etf-research-breadth-pilot.service",
+      "_SYSTEMD_USER_UNIT": "init.scope",
+      "MESSAGE_ID": "ae8f7b866b0347b9af31fe1c80b127c0",
+      "MESSAGE": "etf-research-breadth-pilot.service: Consumed 1.741s CPU time over 7.464s wall clock time, 34M memory peak."
+    }
+  ],
+  "originalJournalSha256": "e174450815abfc216277be141d9e1b1612660b4e3b83dd8280bbf7acf965cd8b"
+}

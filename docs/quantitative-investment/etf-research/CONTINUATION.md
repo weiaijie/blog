@@ -6,6 +6,8 @@
 
 12 月 9 日 17:10 原定采集通过。18 户已推进至 25 次估值，共 450 条，第四个五日窗口的六个情景已在封存前复算。之后按 20:15 的标签实际回执与 22:20 的夜间批次核对正式发布。[收盘与账户](reports/2026-12-09-forward-publication/README.md) · [第四窗对账](reports/2026-12-09-forward-publication/preseal.json)
 
+12 月 9 日 18:10 定时沪市广度已通过。2,316 只可比股票中有 508 只上涨，双盘恢复以及工作台和 Agent 的时点验收通过。统计成交额已与同日大宗、盘后和逐股行情对到账面发布精度。接下来核对原定 18:35 复用回执，次日对照按实际行情准入接续。[正式回执与对账](reports/2026-12-09-breadth-closing-reconciliation/README.md)
+
 12 月 9 日 16:10 与 16:40 两轮均因搜狐缺当日行阻断，实际执行六次，原始回执已复验。[首轮](reports/2026-12-09-first-close-attempts/README.md) · [第二轮与 16:30 诊断](reports/2026-12-09-second-close-attempts/README.md)
 
 12 月 9 日 17:00 沿用原行情 URL 复查，搜狐首次在这组诊断中返回两只 ETF 当日行情，开高低收与上交所前一轮证据逐字段一致。正式账户接续仍以定时三源采集准入为准。[17:00 诊断原件](data/snapshots/2026-12-09-sohu-availability-170000/result.json)
@@ -42,7 +44,7 @@
 
 11 月正式月报与 12 月预览已回读并逐字段复算。研究账本的三份五日结果中，12 月入场有两份，11 月 30 日入场的一份晚于 11 月月报截止。[时点与回执对账](reports/2026-12-09-monthly-label-reconciliation/README.md)
 
-Ubuntu 14 个定时器和 16 份服务定义与 Git 对齐，运行入口与共享源码的具体版差已核对。广度服务仍保留上次定时失败，下一触发已经排程。[真实单元和源码对照](reports/2026-12-09-runtime-deployment-audit/README.md)
+Ubuntu 14 个定时器和 16 份服务定义与 Git 对齐，运行入口与共享源码的具体版差已核对。该次审计保留了 12 月 8 日广度定时失败的原回执。[真实单元和源码对照](reports/2026-12-09-runtime-deployment-audit/README.md)
 
 工作台活动目录可从可信 Git 检出用 `verify_project.py --live-root` 核验，已对 12 月 8 日账户检查点和真实运行目录实测。历史发布和归档恢复各使用原核验方式。[命令与实测](reports/2026-12-09-live-runtime-verification/README.md)
 

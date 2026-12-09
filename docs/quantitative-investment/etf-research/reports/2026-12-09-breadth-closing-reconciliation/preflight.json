@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-09T17:51:41.849770+08:00",
+  "researchOnly": true,
+  "scheduled": null,
+  "previousSnapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+  "restoration": {
+    "previous": {
+      "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+      "verified_files": 68,
+      "destination_was_new": true,
+      "activates_services": false
+    }
+  },
+  "currentCollectionManifestSha256": "108b875f21c607aba7f795a489562fd1d2a6b9b3f8aa7939ab702ba7055e34bf",
+  "previous": {
+    "day": "2026-12-08",
+    "startedAt": "2026-12-08T15:35:23.341059+00:00",
+    "checkedAt": "2026-12-08T15:35:41.531104+00:00",
+    "researchOnly": true,
+    "status": "verified_pilot",
+    "breadth": {
+      "exchangeSnapshotAt": "2026-12-08T16:29:07+08:00",
+      "exchangeSecurityCounts": {
+        "股票": 2360,
+        "主板": 1741,
+        "科创板": 619
+      },
+      "excludedBShare": 41,
+      "boards": {
+        "ashare": {
+          "quoted": 1700,
+          "listedStocks": 1700,
+          "movement": {
+            "up": 1542,
+            "down": 138,
+            "flat": 18
+          },
+          "excluded": {
+            "depositaryReceipts": [],
+            "suspended": [
+              "603213",
+              "603778"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {}
+        },
+        "kshare": {
+          "quoted": 619,
+          "listedStocks": 618,
+          "movement": {
+            "up": 585,
+            "down": 30,
+            "flat": 2
+          },
+          "excluded": {
+            "depositaryReceipts": [
+              "689009"
+            ],
+            "suspended": [
+              "688496"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {}
+        }
+      },
+      "movement": {
+        "up": 2127,
+        "down": 168,
+        "flat": 20
+      },
+      "eligibleStocks": 2315,
+      "advancingShare": "0.9187904967602591792656587473"
+    }
+  },
+  "current": {
+    "day": "2026-12-09",
+    "startedAt": "2026-12-09T09:51:35.828148+00:00",
+    "checkedAt": "2026-12-09T09:51:41.849770+00:00",
+    "researchOnly": true,
+    "status": "verified_pilot",
+    "breadth": {
+      "exchangeSnapshotAt": "2026-12-09T16:29:00+08:00",
+      "exchangeSecurityCounts": {
+        "股票": 2360,
+        "主板": 1741,
+        "科创板": 619
+      },
+      "excludedBShare": 41,
+      "boards": {
+        "ashare": {
+          "quoted": 1700,
+          "listedStocks": 1700,
+          "movement": {
+            "up": 359,
+            "down": 1313,
+            "flat": 27
+          },
+          "excluded": {
+            "depositaryReceipts": [],
+            "suspended": [
+              "603213"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {}
+        },
+        "kshare": {
+          "quoted": 619,
+          "listedStocks": 618,
+          "movement": {
+            "up": 149,
+            "down": 459,
+            "flat": 9
+          },
+          "excluded": {
+            "depositaryReceipts": [
+              "689009"
+            ],
+            "suspended": [
+              "688496"
+            ],
+            "firstListingDay": [],
+            "withoutPositiveReference": []
+          },
+          "recoveredFromTerminatedList": {}
+        }
+      },
+      "movement": {
+        "up": 508,
+        "down": 1772,
+        "flat": 36
+      },
+      "eligibleStocks": 2316,
+      "advancingShare": "0.2193436960276338514680483592"
+    }
+  },
+  "control": {
+    "previous": {
+      "symbol": "603778",
+      "name": "国晟科技",
+      "close": "5.0300",
+      "previousClose": "5.0300",
+      "volume": 0,
+      "phase": "E010",
+      "inBreadth": false
+    },
+    "current": {
+      "symbol": "603778",
+      "name": "ST国晟",
+      "close": "4.5300",
+      "previousClose": "5.0300",
+      "volume": 758100,
+      "phase": "E110",
+      "inBreadth": true
+    }
+  },
+  "comparison": {
+    "commonStocks": 2315,
+    "admittedToday": [
+      "603778"
+    ],
+    "absentToday": [],
+    "transitions": {
+      "up": {
+        "up": 442,
+        "down": 1659,
+        "flat": 26
+      },
+      "down": {
+        "up": 62,
+        "down": 99,
+        "flat": 7
+      },
+      "flat": {
+        "up": 4,
+        "down": 13,
+        "flat": 3
+      }
+    }
+  }
+}
