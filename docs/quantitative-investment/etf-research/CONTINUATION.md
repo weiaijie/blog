@@ -12,6 +12,8 @@
 
 12 月 9 日的早间补采、盘前输入与开盘回执已在 Ubuntu 从原件复验。公开链截至 12 月 8 日 22:20，12 月 9 日原件按正式夜间批次接续。[复验记录](reports/2026-12-09-morning-evidence-replay/README.md)
 
+17:32 取得的 12 月 8 日上海两融下载表已对账至 2,020 只证券。接续时按晚间批次恢复 08:25 补采和 08:52 决策，并可重跑对应的融资买入占比与两只 ETF 估算净申购。[逐券与盘前输入复核](reports/2026-12-09-margin-dec08-crosscheck/README.md)
+
 从第四个五日窗口起，可在末日行情准入后用同一个工具生成封存前对账。正式夜间候选使用 `--require-preseal-match` 核对，遇到待封存、版本差异或数值差异时保留 JSON 状态与退出码。[封存前复算](reports/2026-12-09-reusable-preseal/README.md) · [夜间发布核验](reports/2026-12-09-release-preseal-gate/README.md)
 
 12 月 7–8 日各六次已执行采集被阻断、两次重启请求未启动进程。两天均在 17:10 完成最终三源准入，赶在 20:15 前。[正式回执与日志](reports/2026-12-09-close-source-retries/README.md)
