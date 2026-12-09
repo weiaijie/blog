@@ -1,5 +1,6 @@
 """Apply the existing risk thresholds to the latest published forward ledger."""
 
+import argparse
 from decimal import Decimal
 from itertools import pairwise
 import json
@@ -34,8 +35,8 @@ def daily_checks(rows, settings):
                 maxDrawdown=str(max(drawdowns)), currentDrawdown=str(drawdowns[-1]))
 
 
-def reproduce():
-    state, metrics, prices, days, _ = published_forward_inputs(PROJECT,CUTOFF)
+def reproduce(observed=CUTOFF):
+    state, metrics, prices, days, _ = published_forward_inputs(PROJECT,observed)
     settings = load_config(CONFIG,PROJECT)['risk']
     accounts = {}
     for name, account in state['portfolios'].items():
@@ -60,7 +61,7 @@ def reproduce():
         if set(risk['alerts']) != {key for key,row in rules.items() if row['endState']=='active'}:
             raise ValueError(f'End-of-period risk warnings differ for {name}')
         accounts[name] = dict(risk, **independent, ruleEpisodes=rules)
-    return dict(schemaVersion=1, accountThrough=state['as_of'], asOf=CUTOFF.isoformat(),
+    return dict(schemaVersion=1, accountThrough=state['as_of'], asOf=observed.isoformat(),
                 checkpointSha256=state['checkpoint_sha256'], settingsSha256=sha(CONFIG), riskSettings=settings,
                 storedValuations=len(days), observedReturnIntervals=len(days)-1,
                 riskWindowShortfall=max(0,settings['lookback_returns']-len(days)+1),
@@ -68,4 +69,7 @@ def reproduce():
 
 
 if __name__ == '__main__':
-    print(json.dumps(reproduce(), ensure_ascii=False, indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of', type=instant, default=CUTOFF)
+    args = parser.parse_args()
+    print(json.dumps(reproduce(args.as_of), ensure_ascii=False, indent=2, allow_nan=False))

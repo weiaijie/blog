@@ -1,0 +1,1547 @@
+{
+  "schemaVersion": 1,
+  "researchOnly": true,
+  "breadth": {
+    "previousPreviewAsOf": "2026-12-09T01:08:27+08:00",
+    "outcomeCheckedAt": "2026-12-09T17:10:15.281450+08:00",
+    "latestBeforePublication": {
+      "asOf": "2026-12-09T17:10:15.281449+08:00",
+      "outcome": {
+        "state": "awaiting_admitted_close"
+      }
+    },
+    "publicRawEvidence": {
+      "schemaVersion": 1,
+      "packageSha256": "961d01dadc6ca60b79707769dbab750f1f845f14b5f092890ca4ded0d74c8e9a",
+      "attempts": [
+        {
+          "run": "bd49224059ce473cbc38195397892af8",
+          "snapshot": "86bb9cc039a2674fd74e38666550db94ba88ef6aec3fceaebd183209176f2364",
+          "mode": "scheduled",
+          "restoredFiles": 68,
+          "deliverySha256": "f55d2ba2107d6b47c674bbba08734c72414df8bab3af5b9f1d60b2455dcad2a4",
+          "readyAt": "2026-12-08T10:10:08.236153+00:00",
+          "timerActivatedAt": "2026-12-08T10:10:00.573239+00:00",
+          "originalStatus": "blocked",
+          "originalFailure": "ValueError: Trade status or suspension evidence conflicts: 603778",
+          "replayStatus": "rechecked_pilot",
+          "sample": {
+            "day": "2026-12-08",
+            "quoteAt": "2026-12-08T16:29:07+08:00",
+            "eligibleStocks": 2315,
+            "movement": {
+              "up": 2127,
+              "down": 168,
+              "flat": 20
+            },
+            "advancingShare": "0.9187904967602591792656587473"
+          }
+        },
+        {
+          "run": "48c53a83f5244ca6b917d9674bc8a2e3",
+          "snapshot": "e619e856e113aa1af853102cb60bed4b33977bbe07e0bf774bbb85dbd7d751dd",
+          "mode": "scheduled",
+          "restoredFiles": 68,
+          "deliverySha256": "2f5085c9eb70f4d15d058616da91eb2961745dec9f17995dc317282ad54bc91f",
+          "readyAt": "2026-12-08T10:35:13.340181+00:00",
+          "timerActivatedAt": "2026-12-08T10:35:00.573274+00:00",
+          "originalStatus": "blocked",
+          "originalFailure": "ValueError: Trade status or suspension evidence conflicts: 603778",
+          "replayStatus": "rechecked_pilot",
+          "sample": {
+            "day": "2026-12-08",
+            "quoteAt": "2026-12-08T16:29:07+08:00",
+            "eligibleStocks": 2315,
+            "movement": {
+              "up": 2127,
+              "down": 168,
+              "flat": 20
+            },
+            "advancingShare": "0.9187904967602591792656587473"
+          }
+        },
+        {
+          "run": "6f60815532cf4ef890a82837b0c0130c",
+          "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+          "mode": "manual",
+          "restoredFiles": 68,
+          "deliverySha256": "be5a386cd04aa0b8df95b1f6e133dbde8f09e351a23d163ab0ec1faf2bc4b06d",
+          "readyAt": "2026-12-08T15:35:42.548794+00:00",
+          "timerActivatedAt": null,
+          "originalStatus": "verified_pilot",
+          "originalFailure": null,
+          "replayStatus": "verified_pilot",
+          "sample": {
+            "day": "2026-12-08",
+            "quoteAt": "2026-12-08T16:29:07+08:00",
+            "eligibleStocks": 2315,
+            "movement": {
+              "up": 2127,
+              "down": 168,
+              "flat": 20
+            },
+            "advancingShare": "0.9187904967602591792656587473"
+          }
+        }
+      ],
+      "researchOnly": true
+    },
+    "preview": [
+      {
+        "day": "2026-12-03",
+        "nextSession": "2026-12-04",
+        "comparisonCutoff": "2026-12-04T08:52:00+08:00",
+        "observedThrough": "2026-12-04T08:52:00+08:00",
+        "breadthState": "before_pilot",
+        "breadth": {
+          "day": "2026-12-03",
+          "quoteAt": "2026-12-03T16:29:03+08:00",
+          "eligibleStocks": 2314,
+          "movement": {
+            "up": 1533,
+            "down": 707,
+            "flat": 74
+          },
+          "advancingShare": "0.6624891961970613656006914434",
+          "snapshot": "8fafbc9288de01d2f565e870196c3cc90ba18c4a3d5fe0023d8bbf109fbb3c52",
+          "mode": "manual"
+        },
+        "earliestVerifiedOrKnownVisibleAt": "2026-12-04T04:50:22+08:00",
+        "knownVisibleOnly": true,
+        "outcome": {
+          "state": "verified",
+          "availableAt": "2026-12-04T09:10:15.545438+00:00",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261204T091000Z-d26dacb8/manifest.json",
+              "sha256": "d910df71c1af5988669b0a1e16f5e4305f73923b549a1c39e8bfc2ed577f792c"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261204T171001-25a961c9/manifest.json",
+              "sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261204T171001-25a961c9-prices/manifest.json",
+              "sha256": "3da2b95bc62121bdb7bc139d007e67541b1671172c2645cf54cf738931fb967d"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261204T171001-25a961c9-official/manifest.json",
+              "sha256": "215d9bc1e5bb7c27ab50d92020cbd931011a368b0067816738203dca15c7c570"
+            }
+          ],
+          "etf": {
+            "510300": {
+              "previousClose": "4.129",
+              "close": "4.080",
+              "dividendPerShare": "0",
+              "returnWithDividend": "-0.0118672802131266650520707193"
+            },
+            "511010": {
+              "previousClose": "141.618",
+              "close": "141.595",
+              "dividendPerShare": "0",
+              "returnWithDividend": "-0.0001624087333531048313067548"
+            }
+          }
+        }
+      },
+      {
+        "day": "2026-12-04",
+        "nextSession": "2026-12-07",
+        "comparisonCutoff": "2026-12-07T08:52:00+08:00",
+        "observedThrough": "2026-12-07T08:52:00+08:00",
+        "breadthState": "verified",
+        "breadth": {
+          "day": "2026-12-04",
+          "quoteAt": "2026-12-04T16:29:01+08:00",
+          "eligibleStocks": 2315,
+          "movement": {
+            "up": 232,
+            "down": 2076,
+            "flat": 7
+          },
+          "advancingShare": "0.1002159827213822894168466523",
+          "snapshot": "91e8bf72441f8815ab6fa7d1b131145538fe80f1ea17074389fa20362ed3d3d4",
+          "mode": "scheduled",
+          "readyAt": "2026-12-04T10:10:08.471793+00:00"
+        },
+        "earliestVerifiedOrKnownVisibleAt": "2026-12-04T10:10:08.471793+00:00",
+        "knownVisibleOnly": false,
+        "outcome": {
+          "state": "verified",
+          "availableAt": "2026-12-07T09:10:15.484478+00:00",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261207T091000Z-05bd9d8c/manifest.json",
+              "sha256": "0ee7744fafb89a7c76814d660c215c930001d72c984128c2878936e2e78c7e3d"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261207T171001-2e271bd9/manifest.json",
+              "sha256": "aa8e6354057281335e00a0b3e7de0c38e47f50796d515e2c87161451e2bf9da1"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-prices/manifest.json",
+              "sha256": "c9c10f8d8bfd2441609829702a336e7011a3b1ab651e2102d08a9455fcfc94f0"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261207T171001-2e271bd9-official/manifest.json",
+              "sha256": "765f114dc19e3b9eb1bb87b3456b3f1404d80cb13726c9949465cd925d797ee4"
+            }
+          ],
+          "etf": {
+            "510300": {
+              "previousClose": "4.080",
+              "close": "4.063",
+              "dividendPerShare": "0",
+              "returnWithDividend": "-0.0041666666666666666666666667"
+            },
+            "511010": {
+              "previousClose": "141.595",
+              "close": "141.665",
+              "dividendPerShare": "0",
+              "returnWithDividend": "0.000494367738973833821815742"
+            }
+          }
+        }
+      },
+      {
+        "day": "2026-12-07",
+        "nextSession": "2026-12-08",
+        "comparisonCutoff": "2026-12-08T08:52:00+08:00",
+        "observedThrough": "2026-12-08T08:52:00+08:00",
+        "breadthState": "verified",
+        "breadth": {
+          "day": "2026-12-07",
+          "quoteAt": "2026-12-07T16:29:05+08:00",
+          "eligibleStocks": 2316,
+          "movement": {
+            "up": 729,
+            "down": 1519,
+            "flat": 68
+          },
+          "advancingShare": "0.3147668393782383419689119171",
+          "snapshot": "39dcf0cdc56ff43628a122e060417da640c6ab7b08bf3400c8e4d9ce08e18cf0",
+          "mode": "scheduled",
+          "readyAt": "2026-12-07T10:10:08.158878+00:00"
+        },
+        "earliestVerifiedOrKnownVisibleAt": "2026-12-07T10:10:08.158878+00:00",
+        "knownVisibleOnly": false,
+        "outcome": {
+          "state": "verified",
+          "availableAt": "2026-12-08T09:10:16.084589+00:00",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261208T091000Z-da54dd0c/manifest.json",
+              "sha256": "e34cc1a1736a3e04506e0122a0ea2225894f17e74be87bbd2c90bd75d9d75605"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261208T171001-df281ad4/manifest.json",
+              "sha256": "a63c8ae636e819db4af96fcdfd27d8e2301ea7d77d6d2b86cc6b4bd7e415c47a"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-prices/manifest.json",
+              "sha256": "cbd5ba48d6471f8fa5d127f97af2b907d4695e907b66fa3b65f9c88d73a76fd7"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261208T171001-df281ad4-official/manifest.json",
+              "sha256": "905debfdaee06c7aa3c9ae132fc0cd62c716cc59f31ac23e7907ecde7734999d"
+            }
+          ],
+          "etf": {
+            "510300": {
+              "previousClose": "4.063",
+              "close": "4.088",
+              "dividendPerShare": "0",
+              "returnWithDividend": "0.006153088850603002707359094"
+            },
+            "511010": {
+              "previousClose": "141.665",
+              "close": "141.711",
+              "dividendPerShare": "0",
+              "returnWithDividend": "0.000324709702467087848092330"
+            }
+          }
+        }
+      },
+      {
+        "day": "2026-12-08",
+        "nextSession": "2026-12-09",
+        "comparisonCutoff": "2026-12-09T08:52:00+08:00",
+        "observedThrough": "2026-12-09T01:08:27+08:00",
+        "breadthState": "source_blocked",
+        "breadth": {
+          "day": "2026-12-08",
+          "quoteAt": "2026-12-08T16:29:07+08:00",
+          "eligibleStocks": 2315,
+          "movement": {
+            "up": 2127,
+            "down": 168,
+            "flat": 20
+          },
+          "advancingShare": "0.9187904967602591792656587473",
+          "snapshot": "a6929dd0713ed79a2fa2c9bedcc4b7822165a1b24fa58130a2ecb5cea9cd2cdc",
+          "mode": "manual",
+          "readyAt": "2026-12-08T15:35:42.548794+00:00"
+        },
+        "earliestVerifiedOrKnownVisibleAt": "2026-12-08T15:35:42.548794+00:00",
+        "knownVisibleOnly": false,
+        "outcome": {
+          "state": "verified",
+          "availableAt": "2026-12-09T09:10:15.281450+00:00",
+          "evidence": [
+            {
+              "root": "prices",
+              "path": "reports/operations/20261209T091000Z-80e3068f/manifest.json",
+              "sha256": "87a55618ac42b593b5c5bb8ed554f51aae40720265a0777238dc038f4f8b9c6b"
+            },
+            {
+              "root": "prices",
+              "path": "reports/daily/20261209T171001-8d8457e7/manifest.json",
+              "sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-prices/manifest.json",
+              "sha256": "312cd8b7e835f6cc115ee2d1a20829c0e0cd416545600202872d60afd87202be"
+            },
+            {
+              "root": "prices",
+              "path": "data/snapshots/20261209T171001-8d8457e7-official/manifest.json",
+              "sha256": "be4e2e6fbea161f50f1c73252ea65aeae838625a49b8d50e26b3845b34c21ec0"
+            }
+          ],
+          "etf": {
+            "510300": {
+              "previousClose": "4.088",
+              "close": "4.069",
+              "dividendPerShare": "0",
+              "returnWithDividend": "-0.0046477495107632093933463796"
+            },
+            "511010": {
+              "previousClose": "141.711",
+              "close": "141.727",
+              "dividendPerShare": "0",
+              "returnWithDividend": "0.000112905843583066946108630"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "risk": {
+    "previousAccountThrough": "2026-12-08",
+    "previousCheckpointSha256": "dc307f1640687e25107bd2b422cb78a940d6d09e24243354a738a2df22f43698",
+    "beforePublicationAsOf": "2026-12-09T17:10:15.281449+08:00",
+    "changedRules": [],
+    "schemaVersion": 1,
+    "accountThrough": "2026-12-09",
+    "asOf": "2026-12-09T17:10:15.281450+08:00",
+    "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+    "settingsSha256": "6d53fe70951d0bd0418c358124d732714540e6d1605d12ea0c26d2236e5b76fc",
+    "riskSettings": {
+      "action": "report_only",
+      "drawdown_warning": 0.15,
+      "annual_drawdown_limit": 0.2,
+      "annual_volatility_limit": 0.25,
+      "annual_volatility_warning": 0.3,
+      "sharpe_target": 1.0,
+      "daily_var_limit": 0.03,
+      "daily_move_warning": 0.05,
+      "var_confidence": 0.95,
+      "lookback_returns": 252,
+      "annualization_sessions": 252,
+      "annual_risk_free_assumption": 0.0
+    },
+    "storedValuations": 25,
+    "observedReturnIntervals": 24,
+    "riskWindowShortfall": 228,
+    "publicationReadyAt": "2026-12-09T09:10:15.281450+00:00",
+    "accounts": {
+      "cash_low": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0,
+        "max_close_drawdown": 0.0,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.0,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.0,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-06",
+          "value": "0"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "cash_base": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0,
+        "max_close_drawdown": 0.0,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.0,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.0,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-06",
+          "value": "0"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "cash_high": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0,
+        "max_close_drawdown": 0.0,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.0,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.0,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-06",
+          "value": "0"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "equity_hold_low": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.010807899999999981,
+        "max_close_drawdown": 0.04507620007772162,
+        "current_drawdown": 0.026696208424064727,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.00455060464574264,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.04507620007772162,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.050169670765299833719638621"
+        },
+        "dailyWarningDates": [
+          "2026-11-27"
+        ],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0450762000777216895176168337",
+        "currentDrawdown": "0.0266962084240647250222640593",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": [
+              {
+                "run": "equity_hold_low",
+                "rule": "daily_move_warning",
+                "start": "2026-11-27",
+                "last_active": "2026-11-27",
+                "sessions": 1,
+                "status": "cleared",
+                "cleared": "2026-11-30",
+                "clearance_reason": "threshold"
+              }
+            ]
+          }
+        }
+      },
+      "equity_hold_base": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.011479900000000098,
+        "max_close_drawdown": 0.04510625689808312,
+        "current_drawdown": 0.026713871807088396,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.0045536840784495825,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.04510625689808312,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.050204704137341881524005910"
+        },
+        "dailyWarningDates": [
+          "2026-11-27"
+        ],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0451062568980830585014994571",
+        "currentDrawdown": "0.0267138718070882736322801873",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": [
+              {
+                "run": "equity_hold_base",
+                "rule": "daily_move_warning",
+                "start": "2026-11-27",
+                "last_active": "2026-11-27",
+                "sessions": 1,
+                "status": "cleared",
+                "cleared": "2026-11-30",
+                "clearance_reason": "threshold"
+              }
+            ]
+          }
+        }
+      },
+      "equity_hold_high": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.0126421000000001,
+        "max_close_drawdown": 0.04515833381265266,
+        "current_drawdown": 0.026744475228388298,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.004559019695832278,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.04515833381265266,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.050265408724024969779267709"
+        },
+        "dailyWarningDates": [
+          "2026-11-27"
+        ],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0451583338126526184889690503",
+        "currentDrawdown": "0.0267444752283881781376039328",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": [
+              {
+                "run": "equity_hold_high",
+                "rule": "daily_move_warning",
+                "start": "2026-11-27",
+                "last_active": "2026-11-27",
+                "sessions": 1,
+                "status": "cleared",
+                "cleared": "2026-11-30",
+                "clearance_reason": "threshold"
+              }
+            ]
+          }
+        }
+      },
+      "bond_hold_low": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0022320000000000118,
+        "max_close_drawdown": 0.00180536992589575,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.00011176306230797906,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.00180536992589575,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-17",
+          "value": "0.001198746573757965355522997"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0018053699258958623440419294",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "bond_hold_base": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0016419999999999213,
+        "max_close_drawdown": 0.002047000000000021,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.00011182890178029758,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.002047000000000021,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-17",
+          "value": "0.001199455284968330171861801"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.002047",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "bond_hold_high": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0004513999999999907,
+        "max_close_drawdown": 0.0032375999999999516,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.00011196200009710999,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.0032375999999999516,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-06",
+          "value": "-0.0014946"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0032376",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "monthly_20_80_low": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.0005707000000000351,
+        "max_close_drawdown": 0.00873563232165997,
+        "current_drawdown": 0.004058784917583158,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.000812803057819167,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.00873563232165997,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.009184384169208677046686514"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0087356323216598240709364903",
+        "currentDrawdown": "0.0040587849175831485388723075",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "monthly_20_80_base": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.0010941999999999341,
+        "max_close_drawdown": 0.008740201870984676,
+        "current_drawdown": 0.004060903381008729,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.0008132286799048538,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.008740201870984676,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.009189230818236691844648372"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0087402018709847480629566323",
+        "currentDrawdown": "0.0040609033810086514291229286",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "monthly_20_80_high": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.0021741000000000676,
+        "max_close_drawdown": 0.009049100000000032,
+        "current_drawdown": 0.004065280438974472,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.0008141080825111446,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.009049100000000032,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.009199244886906102007677676"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0090491",
+        "currentDrawdown": "0.0040652804389744314521155777",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "monthly_50_50_low": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.0045919999999999295,
+        "max_close_drawdown": 0.022500502977026327,
+        "current_drawdown": 0.012824060162306417,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.002237279980754514,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.022500502977026327,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.024354233766816006423273771"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0225005029770263998199242646",
+        "currentDrawdown": "0.0128240601623065258806810011",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "monthly_50_50_base": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.005174200000000018,
+        "max_close_drawdown": 0.022513512990987583,
+        "current_drawdown": 0.012833427998842573,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.0022385863688142438,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.022513512990987583,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.024368639960328319047096663"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0225135129909876188135674635",
+        "currentDrawdown": "0.0128334279988425801888308988",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "monthly_50_50_high": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": -0.006267599999999929,
+        "max_close_drawdown": 0.022538026622227036,
+        "current_drawdown": 0.012849328387906422,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": -0.002241043956992761,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.022538026622227036,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-27",
+          "value": "0.024395785332603086022956248"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0225380266222271173833022863",
+        "currentDrawdown": "0.0128493283879064723860134936",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "trend_120_low": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0022320000000000118,
+        "max_close_drawdown": 0.00180536992589575,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.00011176306230797906,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.00180536992589575,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-17",
+          "value": "0.001198746573757965355522997"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0018053699258958623440419294",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "trend_120_base": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0016419999999999213,
+        "max_close_drawdown": 0.002047000000000021,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.00011182890178029758,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.002047000000000021,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-17",
+          "value": "0.001199455284968330171861801"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.002047",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      },
+      "trend_120_high": {
+        "sessions": 25,
+        "as_of": "2026-12-09",
+        "total_return": 0.0004513999999999907,
+        "max_close_drawdown": 0.0032375999999999516,
+        "current_drawdown": 0.0,
+        "annualized_return": null,
+        "rolling_volatility": null,
+        "rolling_sharpe": null,
+        "daily_var": null,
+        "latest_daily_return": 0.00011196200009710999,
+        "risk_window_complete": false,
+        "years": [
+          {
+            "year": 2026,
+            "observed_start": "2026-11-05",
+            "observed_end": "2026-12-09",
+            "previous_close_anchor": false,
+            "max_drawdown": 0.0032375999999999516,
+            "limit_breached": false,
+            "coverage": "observed dates only; boundary years may be partial"
+          }
+        ],
+        "alerts": [],
+        "biggestDailyMove": {
+          "day": "2026-11-06",
+          "value": "-0.0014946"
+        },
+        "dailyWarningDates": [],
+        "drawdownWarningDates": [],
+        "maxDrawdown": "0.0032376",
+        "currentDrawdown": "0",
+        "ruleEpisodes": {
+          "current_drawdown_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "observed_year_drawdown_limit": {
+            "endState": "clear",
+            "warningEpisodes": []
+          },
+          "volatility_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "volatility_warning": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "var_limit": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "sharpe_below_or_equal_target": {
+            "endState": "unknown",
+            "warningEpisodes": []
+          },
+          "daily_move_warning": {
+            "endState": "clear",
+            "warningEpisodes": []
+          }
+        }
+      }
+    }
+  }
+}

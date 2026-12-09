@@ -1,5 +1,6 @@
 """Pair verified Shanghai breadth with the following session, without scoring a model."""
 
+import argparse
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 import json
@@ -18,8 +19,8 @@ CUTOFF = instant('2026-12-09T01:08:27+08:00')
 DATES = tuple(date(2026, 12, day) for day in (3, 4, 7, 8))
 
 
-def following_returns(next_day, previous_day):
-    publication = admitted_prices(PROJECT, next_day, CUTOFF)
+def following_returns(next_day, previous_day, observed=CUTOFF):
+    publication = admitted_prices(PROJECT, next_day, observed)
     if publication is None:
         return dict(state='awaiting_admitted_close')
     data = publication['data']
@@ -35,14 +36,15 @@ def following_returns(next_day, previous_day):
                 evidence=publication['evidence'], etf=values)
 
 
-def reproduce():
-    calendars = calendar_at(PROJECT, CUTOFF).ranges
+def reproduce(observed=CUTOFF):
+    calendars = calendar_at(PROJECT, observed).ranges
     paths = production_paths()
     rows = []
     for day in DATES:
         next_day = sessions_between(calendars, day+timedelta(days=1), day+timedelta(days=7))[0]
         prior_cutoff = datetime.combine(next_day, time(8,52), TZ)
-        view = breadth_view(PROJECT, *paths, day, min(CUTOFF, prior_cutoff))
+        input_cutoff = min(observed, prior_cutoff)
+        view = breadth_view(PROJECT, *paths, day, input_cutoff)
         scheduled = view['scheduledSample']
         if scheduled:
             sample = dict(scheduled['sample'], snapshot=scheduled['snapshot'],
@@ -52,15 +54,18 @@ def reproduce():
         if sample is None or sample['day'] != str(day):
             raise ValueError(f'No verified breadth sample for {day}')
         availability = instant(sample['readyAt']) if sample.get('readyAt') else REFERENCE_VISIBLE
-        if availability > min(CUTOFF, prior_cutoff):
+        if availability > input_cutoff:
             raise ValueError(f'Breadth sample is from after the available cutoff for {day}')
         rows.append(dict(day=str(day), nextSession=str(next_day), comparisonCutoff=prior_cutoff.isoformat(),
-                         observedThrough=min(CUTOFF, prior_cutoff).isoformat(), breadthState=view['state'],
+                         observedThrough=input_cutoff.isoformat(), breadthState=view['state'],
                          breadth=sample, earliestVerifiedOrKnownVisibleAt=availability.isoformat(),
                          knownVisibleOnly=sample.get('readyAt') is None,
-                         outcome=following_returns(next_day,day)))
-    return dict(schemaVersion=1, asOf=CUTOFF.isoformat(), researchOnly=True, preview=rows)
+                         outcome=following_returns(next_day,day,observed)))
+    return dict(schemaVersion=1, asOf=observed.isoformat(), researchOnly=True, preview=rows)
 
 
 if __name__ == '__main__':
-    print(json.dumps(reproduce(), ensure_ascii=False, indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of', type=instant, default=CUTOFF)
+    args = parser.parse_args()
+    print(json.dumps(reproduce(args.as_of), ensure_ascii=False, indent=2, allow_nan=False))
