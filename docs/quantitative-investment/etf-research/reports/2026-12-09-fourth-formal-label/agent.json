@@ -1,0 +1,250 @@
+[
+  {
+    "asOf": "2026-12-09T12:15:04.639283+00:00",
+    "labelCounts": {
+      "due": 4,
+      "ready": 3,
+      "gaps": 1,
+      "holding": 4,
+      "unknownCalendar": 0
+    },
+    "overviewResponseSha256": "779ec2b49a615faf9686c4fdc354e2aefab4d71c6048bbf7190e1ff17ea926e1",
+    "decisionCounts": {
+      "expected": 8,
+      "sealedOnTime": 8,
+      "eligibleInputDays": 8,
+      "gaps": 0
+    },
+    "labelStatus": "pending_archive",
+    "labelReadyAt": null,
+    "labelArchiveSha256": null,
+    "labelResults": null,
+    "detailResponseSha256": "3105f53908f38558da98aafd3d0c81401300fb866119a78eee85ee7909308a6b",
+    "trainingCoverage": {
+      "minimumTrainingDays": 40,
+      "readyDays": {
+        "baseline": 3,
+        "policy": 0,
+        "etf": 3,
+        "margin": 3,
+        "combined": 0
+      },
+      "entry": {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": "label_after_preview_cutoff"
+      }
+    },
+    "trainingResponseSha256": "761267294fe9fb3b6f99155355a54bfa4a98b708c25e02c434c8db3037c1afcf"
+  },
+  {
+    "asOf": "2026-12-09T12:15:04.639284+00:00",
+    "labelCounts": {
+      "due": 4,
+      "ready": 4,
+      "gaps": 0,
+      "holding": 4,
+      "unknownCalendar": 0
+    },
+    "overviewResponseSha256": "fdaafad06ba8c7d9092cdc756c21a4b02f3270030b09ba40b5a07219a8ccfb7c",
+    "decisionCounts": {
+      "expected": 8,
+      "sealedOnTime": 8,
+      "eligibleInputDays": 8,
+      "gaps": 0
+    },
+    "labelStatus": "evidence_complete",
+    "labelReadyAt": "2026-12-09T12:15:04.639284+00:00",
+    "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+    "labelResults": {
+      "stock_bond_50_50": {
+        "low": {
+          "terminalReturn": "-0.008005",
+          "maxDrawdown": "0.008911",
+          "marks": [
+            "100000",
+            "99886.800",
+            "99291.900",
+            "99108.900",
+            "99422.700",
+            "99199.500"
+          ],
+          "commission": "10.00",
+          "slippage": "16.500",
+          "orders": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 300,
+              "reason": "filled"
+            }
+          },
+          "endingCash": "7853.400",
+          "availableCash": "7853.400",
+          "dividendReceivable": "0"
+        },
+        "base": {
+          "terminalReturn": "-0.008669",
+          "maxDrawdown": "0.009389",
+          "marks": [
+            "100000",
+            "99853.100",
+            "99265.100",
+            "99061.100",
+            "99361.100",
+            "99133.100"
+          ],
+          "commission": "14.90",
+          "slippage": "36.000",
+          "orders": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "50305.100",
+          "availableCash": "50305.100",
+          "dividendReceivable": "0"
+        },
+        "high": {
+          "terminalReturn": "-0.009257",
+          "maxDrawdown": "0.009977",
+          "marks": [
+            "100000",
+            "99794.300",
+            "99206.300",
+            "99002.300",
+            "99302.300",
+            "99074.300"
+          ],
+          "commission": "49.70",
+          "slippage": "60.000",
+          "orders": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "50246.300",
+          "availableCash": "50246.300",
+          "dividendReceivable": "0"
+        }
+      },
+      "bond_100": {
+        "low": {
+          "terminalReturn": "0.0007759",
+          "maxDrawdown": "0.0001609979231267916643875294",
+          "marks": [
+            "100000",
+            "100001.290",
+            "99985.190",
+            "100034.190",
+            "100066.390",
+            "100077.590"
+          ],
+          "commission": "9.91",
+          "slippage": "10.500",
+          "orders": {
+            "511010": {
+              "requested": 700,
+              "filled": 700,
+              "reason": "filled"
+            }
+          },
+          "endingCash": "868.690",
+          "availableCash": "868.690",
+          "dividendReceivable": "0"
+        },
+        "base": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "marks": [
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000"
+          ],
+          "commission": "0",
+          "slippage": "0",
+          "orders": {
+            "511010": {
+              "requested": 700,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "100000",
+          "availableCash": "100000",
+          "dividendReceivable": "0"
+        },
+        "high": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "marks": [
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000"
+          ],
+          "commission": "0",
+          "slippage": "0",
+          "orders": {
+            "511010": {
+              "requested": 700,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "100000",
+          "availableCash": "100000",
+          "dividendReceivable": "0"
+        }
+      }
+    },
+    "detailResponseSha256": "8b69165819097b50b6b6c15568f3a171a3af629f304c9f3c5f4ed1fd27ca9cba",
+    "trainingCoverage": {
+      "minimumTrainingDays": 40,
+      "readyDays": {
+        "baseline": 4,
+        "policy": 0,
+        "etf": 4,
+        "margin": 4,
+        "combined": 0
+      },
+      "entry": {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": null,
+        "labelReadyAt": "2026-12-09T12:15:04.639284+00:00",
+        "decisionArchiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+        "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      }
+    },
+    "trainingResponseSha256": "b6f31cd5b036d98055b311e583669d2c1506a79eaacb9d825ab763cf3fd881f4"
+  }
+]

@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 from etf_research.policy_events import TZ, instant
-from seal_observation_labels import SERVICE
+from seal_observation_labels import SERVICE, verified_label_clock
 
 
 INVOCATION = re.compile(r'[0-9a-f]{32}')
@@ -20,10 +20,14 @@ def result_key(record):
     return record['entryDay'], record['archiveSha256'], record['status'], instant(record['archiveVerifiedAt'])
 
 
-def audit_run(batch, journal_entries):
-    """Cross-check process results and export attempts without changing label eligibility."""
-    cutoff = instant(batch['exportCutoff'])
-    slot = datetime.combine(cutoff.astimezone(TZ).date(), time(20, 15), TZ)
+def checked_clock(clock, invocation, observed):
+    if clock is None:
+        return False
+    raw = {key: value for key, value in clock.items() if key not in ('status', 'activatedAt')}
+    return verified_label_clock(raw, invocation, observed) == clock and clock['status'] == 'manager_clock_verified'
+
+
+def label_runs(journal_entries, slot, cutoff):
     invocations, job_results = {}, []
     for item in journal_entries:
         logged = journal_time(item)
@@ -48,6 +52,44 @@ def audit_run(batch, journal_entries):
         invocations[invocation] = dict(invocationId=invocation, observedAt=result['observedAt'],
                                        loggedAt=logged.isoformat(), due=result['due'], issues=result['issues'],
                                        timerEvidence=clock, results=result['results'])
+    return invocations, job_results
+
+
+def completed_label_slot(journal_entries, day, cutoff):
+    """Verify the original 20:15 invocation, including manager completion and receipt clocks."""
+    slot = datetime.combine(day, time(20, 15), TZ)
+    entries = [entry for entry in journal_entries
+               if entry.get('USER_UNIT') != SERVICE or entry.get('JOB_TYPE') == 'start']
+    invocations, jobs = label_runs(entries, slot, cutoff)
+    if len(invocations) != 1 or len(jobs) != 1:
+        raise ValueError('Expected one label invocation and one manager completion')
+    run, = invocations.values()
+    job, = jobs
+    observed, logged, finished = map(instant, (run['observedAt'], run['loggedAt'], job['at']))
+    invocation = run['invocationId']
+    clock = run['timerEvidence']
+    if not checked_clock(clock, invocation, observed):
+        raise ValueError('Label invocation has no verified systemd timer activation')
+    activated = instant(clock['activatedAt'])
+    if (job['result'] != 'done' or not slot <= activated < slot+timedelta(minutes=1)
+            or not activated <= observed <= logged <= finished):
+        raise ValueError('Original label timer activation or manager completion did not verify')
+    days = set()
+    for receipt in run['results']:
+        entry = receipt['entryDay']
+        if (entry in days or Path(receipt['path']).name != invocation
+                or not observed <= instant(receipt['archiveVerifiedAt']) <= logged
+                or receipt['timerEvidence'] != clock):
+            raise ValueError('A label receipt disagrees with its original invocation')
+        days.add(entry)
+    return dict(scheduledAt=slot.isoformat(), managerFinishedAt=job['at'], managerResult=job['result'], **run)
+
+
+def audit_run(batch, journal_entries):
+    """Cross-check process results and export attempts without changing label eligibility."""
+    cutoff = instant(batch['exportCutoff'])
+    slot = datetime.combine(cutoff.astimezone(TZ).date(), time(20, 15), TZ)
+    invocations, job_results = label_runs(journal_entries, slot, cutoff)
 
     reported = {
         (*result_key(record), inv['invocationId'])

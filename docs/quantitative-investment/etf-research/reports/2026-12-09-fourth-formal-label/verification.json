@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 1,
+  "entryDay": "2026-12-03",
+  "process": {
+    "scheduledAt": "2026-12-09T20:15:00+08:00",
+    "managerFinishedAt": "2026-12-09T12:15:04.671253+00:00",
+    "managerResult": "done",
+    "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+    "observedAt": "2026-12-09T12:15:00.814249+00:00",
+    "loggedAt": "2026-12-09T12:15:04.650052+00:00",
+    "due": 1,
+    "issues": [],
+    "timerEvidence": {
+      "status": "manager_clock_verified",
+      "activatedAt": "2026-12-09T12:15:00.573484+00:00",
+      "unit": "etf-research-label.timer",
+      "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+      "timerRealtimeUsec": 1796818500573484,
+      "startedAt": "2026-12-09T12:15:00.796268+00:00",
+      "manager_clock": {
+        "timer": "etf-research-label.timer",
+        "service": "etf-research-label.service",
+        "invocation_id": "f2bc12d57b3545fc8c92bc34d41b50c0",
+        "last_trigger_usec": 1796818500573484,
+        "start_limit_interval_usec": 10000000
+      },
+      "manager_clock_error": null,
+      "manager_clock_checked_at": "2026-12-09T12:15:00.813832+00:00"
+    },
+    "results": [
+      {
+        "path": "reports/research-labels/2026-12-03/f2bc12d57b3545fc8c92bc34d41b50c0",
+        "manifestSha256": "a022614bb51137c44f1e8e7dfd96c2178f60df839d2a9d8c6d9b43ca378a8d2c",
+        "archiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "archiveVerifiedAt": "2026-12-09T12:15:04.639284+00:00",
+        "status": "evidence_complete",
+        "labelReadyAt": "2026-12-09T12:15:04.639284+00:00",
+        "entryDay": "2026-12-03",
+        "gaps": {},
+        "timerEvidence": {
+          "status": "manager_clock_verified",
+          "activatedAt": "2026-12-09T12:15:00.573484+00:00",
+          "unit": "etf-research-label.timer",
+          "invocationId": "f2bc12d57b3545fc8c92bc34d41b50c0",
+          "timerRealtimeUsec": 1796818500573484,
+          "startedAt": "2026-12-09T12:15:00.796268+00:00",
+          "manager_clock": {
+            "timer": "etf-research-label.timer",
+            "service": "etf-research-label.service",
+            "invocation_id": "f2bc12d57b3545fc8c92bc34d41b50c0",
+            "last_trigger_usec": 1796818500573484,
+            "start_limit_interval_usec": 10000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-09T12:15:00.813832+00:00"
+        }
+      }
+    ]
+  },
+  "interval": {
+    "asOf": "2026-12-09T12:15:04.639284+00:00",
+    "after": "2026-12-08T22:20:00.656876+08:00",
+    "receipts": {
+      "calendar-watch": 1,
+      "decisions": 1,
+      "labels": 1,
+      "observation": 2,
+      "opening": 2
+    },
+    "archives": 7,
+    "files": 171
+  },
+  "restored": {
+    "asOf": "2026-12-09T12:15:04.639284+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 23,
+      "decisions": 8,
+      "evaluation": 12,
+      "labels": 4,
+      "monthly": 1,
+      "observation": 37,
+      "origin": 1,
+      "opening": 16,
+      "policy_review": 2
+    },
+    "archives": 101,
+    "files": 1144,
+    "restoredArchiveFiles": 2682,
+    "activates_services": false
+  },
+  "beforeArchive": {
+    "asOf": "2026-12-09T12:15:04.639283+00:00",
+    "status": "pending_archive",
+    "readyAt": null
+  },
+  "accounting": {
+    "matchedCases": 6,
+    "marksPerCase": 6,
+    "verifiedAtCutoff": "2026-12-09T12:15:00.914204+00:00"
+  },
+  "comparison": {
+    "entryDay": "2026-12-03",
+    "expectationEvidenceAvailableAt": "2026-12-09T17:10:15.281450+08:00",
+    "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+    "inputDifferences": [],
+    "resultDifferences": [],
+    "matchedCases": 6,
+    "matchedMarks": 36,
+    "status": "matched",
+    "expectationSha256": "4ae3b7f0bcd59c1bb77be4002027aa25077a65ba5a051d6da124a6e7e96aedaa"
+  },
+  "opening": {
+    "quotes": {
+      "510300": [
+        {
+          "status": "tradable",
+          "openingPrice": "4.1370",
+          "reference": "4.1510",
+          "phase": "T111    ",
+          "exchangeAt": "2026-12-03T09:26:00+08:00",
+          "requestedAt": "2026-12-03T09:26:00.696921+08:00"
+        },
+        {
+          "status": "tradable",
+          "openingPrice": "4.1370",
+          "reference": "4.1510",
+          "phase": "T111    ",
+          "exchangeAt": "2026-12-03T09:28:00+08:00",
+          "requestedAt": "2026-12-03T09:28:00.698002+08:00"
+        }
+      ],
+      "511010": [
+        {
+          "status": "tradable",
+          "openingPrice": "141.5870",
+          "reference": "141.6020",
+          "phase": "T111    ",
+          "exchangeAt": "2026-12-03T09:26:00+08:00",
+          "requestedAt": "2026-12-03T09:26:00.696687+08:00"
+        },
+        {
+          "status": "tradable",
+          "openingPrice": "141.5870",
+          "reference": "141.6020",
+          "phase": "T111    ",
+          "exchangeAt": "2026-12-03T09:28:00+08:00",
+          "requestedAt": "2026-12-03T09:28:00.697831+08:00"
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "readyAt": "2026-12-03T01:26:00.973772+00:00",
+        "receipt": "reports/research-opening/2026-12-03/2421eb161ee54a4e8eed116cbf53945e/receipt.json",
+        "receiptSha256": "1aface878f668d44b1a84f3068550af6007ea7193c286c79517004fab5369fd2",
+        "archiveSha256": "ad8c5cdeeba9f9995fdbb6812257a5c8dc520f47af93dab94085ff0abcf06ee1"
+      },
+      {
+        "readyAt": "2026-12-03T01:28:00.926021+00:00",
+        "receipt": "reports/research-opening/2026-12-03/8459207cd2b04d3e92c3b8f73b6cb323/receipt.json",
+        "receiptSha256": "4c0fed1d8dc77c6d9aaf7060c587a3e002da8633b2550826e3e52fea5b041485",
+        "archiveSha256": "39cad967103b0cbbdbb420bc0bf6887e6bec4a19e55195e150674f9137cf7811"
+      }
+    ],
+    "issues": []
+  },
+  "label": {
+    "schemaVersion": 1,
+    "mode": "scheduled_candidate",
+    "entryDay": "2026-12-03",
+    "anchorDay": "2026-12-02",
+    "sessions": [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
+    ],
+    "lastSession": "2026-12-09",
+    "observedAt": "2026-12-09T12:15:00.914204+00:00",
+    "notBefore": "2026-12-09T16:00:00+08:00",
+    "decision": {
+      "path": "reports/research-decisions/2026-12-03/b5c244770fce417b8e655565bbf89fe1",
+      "archiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+      "receiptSha256": "0d6b7db9a9291d91e64cf3a887de8b3695b6b8604c6117367cbce434849797ff",
+      "availableVariants": {
+        "baseline": true,
+        "policy": false,
+        "etf": true,
+        "margin": true,
+        "combined": false
+      }
+    },
+    "prices": {
+      "2026-12-02": {
+        "readyAt": "2026-12-02T09:10:13.780811+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261202T091000Z-28803f79/manifest.json",
+            "sha256": "364d318fe5c21bd118561bee1b8f55a16fe23bbfa6e17a6b77ee48cf5e15ee10"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261202T171001-f55b608f/manifest.json",
+            "sha256": "9a776a06e2febd99d1239fb0c156b7b2459286f69f3ee9b523a552d268909335"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261202T171001-f55b608f-prices/manifest.json",
+            "sha256": "03605968f84e5092314f9c4a8544592a1460544a8294912b72e909a4adace8b6"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261202T171001-f55b608f-official/manifest.json",
+            "sha256": "871fdbfd0b0ca359700553485470ac21db3b5552b3786c8a3b3083f9978b443d"
+          }
+        ]
+      },
+      "2026-12-03": {
+        "readyAt": "2026-12-03T09:10:13.540973+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261203T091000Z-241c4049/manifest.json",
+            "sha256": "d7dcd1b87cac29d61e8b6c5d471fbcd21c6fa1f5ed0e4b3f60a4962f12e19ffc"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261203T171001-f9b9e152/manifest.json",
+            "sha256": "579ca2828e408d29dc3f7c024fc86187ee9af776366a36f554ecf1655dc5b915"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-prices/manifest.json",
+            "sha256": "e792c1e97dc5b973ba1d881eff578bcce79166702363c3cb9425854fce1ba6e7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261203T171001-f9b9e152-official/manifest.json",
+            "sha256": "d8b399240016456952c9bea452d0e8ee18fd6144fef1e54a9a59c008c6431e33"
+          }
+        ]
+      },
+      "2026-12-04": {
+        "readyAt": "2026-12-04T09:10:15.545438+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261204T091000Z-d26dacb8/manifest.json",
+            "sha256": "d910df71c1af5988669b0a1e16f5e4305f73923b549a1c39e8bfc2ed577f792c"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261204T171001-25a961c9/manifest.json",
+            "sha256": "ee10eee624dec61341fc48848f10e363316fd5ff2d898dc43e97361d0109ec3a"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261204T171001-25a961c9-prices/manifest.json",
+            "sha256": "3da2b95bc62121bdb7bc139d007e67541b1671172c2645cf54cf738931fb967d"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261204T171001-25a961c9-official/manifest.json",
+            "sha256": "215d9bc1e5bb7c27ab50d92020cbd931011a368b0067816738203dca15c7c570"
+          }
+        ]
+      },
+      "2026-12-07": {
+        "readyAt": "2026-12-07T09:10:15.484478+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261207T091000Z-05bd9d8c/manifest.json",
+            "sha256": "0ee7744fafb89a7c76814d660c215c930001d72c984128c2878936e2e78c7e3d"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261207T171001-2e271bd9/manifest.json",
+            "sha256": "aa8e6354057281335e00a0b3e7de0c38e47f50796d515e2c87161451e2bf9da1"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261207T171001-2e271bd9-prices/manifest.json",
+            "sha256": "c9c10f8d8bfd2441609829702a336e7011a3b1ab651e2102d08a9455fcfc94f0"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261207T171001-2e271bd9-official/manifest.json",
+            "sha256": "765f114dc19e3b9eb1bb87b3456b3f1404d80cb13726c9949465cd925d797ee4"
+          }
+        ]
+      },
+      "2026-12-08": {
+        "readyAt": "2026-12-08T09:10:16.084589+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261208T091000Z-da54dd0c/manifest.json",
+            "sha256": "e34cc1a1736a3e04506e0122a0ea2225894f17e74be87bbd2c90bd75d9d75605"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261208T171001-df281ad4/manifest.json",
+            "sha256": "a63c8ae636e819db4af96fcdfd27d8e2301ea7d77d6d2b86cc6b4bd7e415c47a"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261208T171001-df281ad4-prices/manifest.json",
+            "sha256": "cbd5ba48d6471f8fa5d127f97af2b907d4695e907b66fa3b65f9c88d73a76fd7"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261208T171001-df281ad4-official/manifest.json",
+            "sha256": "905debfdaee06c7aa3c9ae132fc0cd62c716cc59f31ac23e7907ecde7734999d"
+          }
+        ]
+      },
+      "2026-12-09": {
+        "readyAt": "2026-12-09T09:10:15.281450+00:00",
+        "evidence": [
+          {
+            "root": "prices",
+            "path": "reports/operations/20261209T091000Z-80e3068f/manifest.json",
+            "sha256": "87a55618ac42b593b5c5bb8ed554f51aae40720265a0777238dc038f4f8b9c6b"
+          },
+          {
+            "root": "prices",
+            "path": "reports/daily/20261209T171001-8d8457e7/manifest.json",
+            "sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261209T171001-8d8457e7-prices/manifest.json",
+            "sha256": "312cd8b7e835f6cc115ee2d1a20829c0e0cd416545600202872d60afd87202be"
+          },
+          {
+            "root": "prices",
+            "path": "data/snapshots/20261209T171001-8d8457e7-official/manifest.json",
+            "sha256": "be4e2e6fbea161f50f1c73252ea65aeae838625a49b8d50e26b3845b34c21ec0"
+          }
+        ]
+      }
+    },
+    "openingEvidence": [
+      {
+        "readyAt": "2026-12-03T01:26:00.973772+00:00",
+        "receipt": "reports/research-opening/2026-12-03/2421eb161ee54a4e8eed116cbf53945e/receipt.json",
+        "receiptSha256": "1aface878f668d44b1a84f3068550af6007ea7193c286c79517004fab5369fd2",
+        "archiveSha256": "ad8c5cdeeba9f9995fdbb6812257a5c8dc520f47af93dab94085ff0abcf06ee1"
+      },
+      {
+        "readyAt": "2026-12-03T01:28:00.926021+00:00",
+        "receipt": "reports/research-opening/2026-12-03/8459207cd2b04d3e92c3b8f73b6cb323/receipt.json",
+        "receiptSha256": "4c0fed1d8dc77c6d9aaf7060c587a3e002da8633b2550826e3e52fea5b041485",
+        "archiveSha256": "39cad967103b0cbbdbb420bc0bf6887e6bec4a19e55195e150674f9137cf7811"
+      }
+    ],
+    "openingIssues": [],
+    "opening": {
+      "510300": "tradable",
+      "511010": "tradable"
+    },
+    "gaps": {},
+    "labels": {
+      "stock_bond_50_50": {
+        "low": {
+          "terminalReturn": "-0.008005",
+          "maxDrawdown": "0.008911",
+          "marks": [
+            "100000",
+            "99886.800",
+            "99291.900",
+            "99108.900",
+            "99422.700",
+            "99199.500"
+          ],
+          "commission": "10.00",
+          "slippage": "16.500",
+          "orders": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 300,
+              "reason": "filled"
+            }
+          },
+          "endingCash": "7853.400",
+          "availableCash": "7853.400",
+          "dividendReceivable": "0"
+        },
+        "base": {
+          "terminalReturn": "-0.008669",
+          "maxDrawdown": "0.009389",
+          "marks": [
+            "100000",
+            "99853.100",
+            "99265.100",
+            "99061.100",
+            "99361.100",
+            "99133.100"
+          ],
+          "commission": "14.90",
+          "slippage": "36.000",
+          "orders": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "50305.100",
+          "availableCash": "50305.100",
+          "dividendReceivable": "0"
+        },
+        "high": {
+          "terminalReturn": "-0.009257",
+          "maxDrawdown": "0.009977",
+          "marks": [
+            "100000",
+            "99794.300",
+            "99206.300",
+            "99002.300",
+            "99302.300",
+            "99074.300"
+          ],
+          "commission": "49.70",
+          "slippage": "60.000",
+          "orders": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "50246.300",
+          "availableCash": "50246.300",
+          "dividendReceivable": "0"
+        }
+      },
+      "bond_100": {
+        "low": {
+          "terminalReturn": "0.0007759",
+          "maxDrawdown": "0.0001609979231267916643875294",
+          "marks": [
+            "100000",
+            "100001.290",
+            "99985.190",
+            "100034.190",
+            "100066.390",
+            "100077.590"
+          ],
+          "commission": "9.91",
+          "slippage": "10.500",
+          "orders": {
+            "511010": {
+              "requested": 700,
+              "filled": 700,
+              "reason": "filled"
+            }
+          },
+          "endingCash": "868.690",
+          "availableCash": "868.690",
+          "dividendReceivable": "0"
+        },
+        "base": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "marks": [
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000"
+          ],
+          "commission": "0",
+          "slippage": "0",
+          "orders": {
+            "511010": {
+              "requested": 700,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "100000",
+          "availableCash": "100000",
+          "dividendReceivable": "0"
+        },
+        "high": {
+          "terminalReturn": "0",
+          "maxDrawdown": "0",
+          "marks": [
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000",
+            "100000"
+          ],
+          "commission": "0",
+          "slippage": "0",
+          "orders": {
+            "511010": {
+              "requested": 700,
+              "filled": 0,
+              "reason": "outside_daily_range"
+            }
+          },
+          "endingCash": "100000",
+          "availableCash": "100000",
+          "dividendReceivable": "0"
+        }
+      }
+    },
+    "priceEvidenceVersion": 2,
+    "status": "evidence_complete"
+  },
+  "attribution": {
+    "status": "reconciled",
+    "scenarios": {
+      "low": {
+        "orders": {
+          "stock_bond_50_50": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled",
+              "openCny": "4.137",
+              "proposedFillCny": "4.138",
+              "dailyHighCny": "4.153",
+              "fillCny": "4.138",
+              "commissionCny": "5.000",
+              "slippageCny": "12.000"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 300,
+              "reason": "filled",
+              "openCny": "141.587",
+              "proposedFillCny": "141.602",
+              "dailyHighCny": "141.632",
+              "fillCny": "141.602",
+              "commissionCny": "5.000",
+              "slippageCny": "4.500"
+            }
+          },
+          "bond_100": {
+            "511010": {
+              "requested": 700,
+              "filled": 700,
+              "reason": "filled",
+              "openCny": "141.587",
+              "proposedFillCny": "141.602",
+              "dailyHighCny": "141.632",
+              "fillCny": "141.602",
+              "commissionCny": "9.910",
+              "slippageCny": "10.500"
+            }
+          }
+        },
+        "daily": [
+          {
+            "day": "2026-12-03",
+            "componentsCny": {
+              "510300": "-96.000",
+              "511010": "-12.400",
+              "dividends": "0.000",
+              "commission": "-0.090",
+              "slippage": "-6.000"
+            },
+            "dailyDifferenceCny": "-114.490",
+            "cumulativeDifferenceCny": "-114.490"
+          },
+          {
+            "day": "2026-12-04",
+            "componentsCny": {
+              "510300": "-588.000",
+              "511010": "9.200",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-578.800",
+            "cumulativeDifferenceCny": "-693.290"
+          },
+          {
+            "day": "2026-12-07",
+            "componentsCny": {
+              "510300": "-204.000",
+              "511010": "-28.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-232.000",
+            "cumulativeDifferenceCny": "-925.290"
+          },
+          {
+            "day": "2026-12-08",
+            "componentsCny": {
+              "510300": "300.000",
+              "511010": "-18.400",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "281.600",
+            "cumulativeDifferenceCny": "-643.690"
+          },
+          {
+            "day": "2026-12-09",
+            "componentsCny": {
+              "510300": "-228.000",
+              "511010": "-6.400",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-234.400",
+            "cumulativeDifferenceCny": "-878.090"
+          }
+        ],
+        "totalComponentsCny": {
+          "510300": "-816.000",
+          "511010": "-56.000",
+          "dividends": "0.000",
+          "commission": "-0.090",
+          "slippage": "-6.000"
+        },
+        "netPnlDifferenceCny": "-878.090"
+      },
+      "base": {
+        "orders": {
+          "stock_bond_50_50": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled",
+              "openCny": "4.137",
+              "proposedFillCny": "4.140",
+              "dailyHighCny": "4.153",
+              "fillCny": "4.140",
+              "commissionCny": "14.900",
+              "slippageCny": "36.000"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 0,
+              "reason": "outside_daily_range",
+              "openCny": "141.587",
+              "proposedFillCny": "141.658",
+              "dailyHighCny": "141.632",
+              "fillCny": null,
+              "commissionCny": "0",
+              "slippageCny": "0.000"
+            }
+          },
+          "bond_100": {
+            "511010": {
+              "requested": 700,
+              "filled": 0,
+              "reason": "outside_daily_range",
+              "openCny": "141.587",
+              "proposedFillCny": "141.658",
+              "dailyHighCny": "141.632",
+              "fillCny": null,
+              "commissionCny": "0",
+              "slippageCny": "0.000"
+            }
+          }
+        },
+        "daily": [
+          {
+            "day": "2026-12-03",
+            "componentsCny": {
+              "510300": "-96.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "-14.900",
+              "slippage": "-36.000"
+            },
+            "dailyDifferenceCny": "-146.900",
+            "cumulativeDifferenceCny": "-146.900"
+          },
+          {
+            "day": "2026-12-04",
+            "componentsCny": {
+              "510300": "-588.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-588.000",
+            "cumulativeDifferenceCny": "-734.900"
+          },
+          {
+            "day": "2026-12-07",
+            "componentsCny": {
+              "510300": "-204.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-204.000",
+            "cumulativeDifferenceCny": "-938.900"
+          },
+          {
+            "day": "2026-12-08",
+            "componentsCny": {
+              "510300": "300.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "300.000",
+            "cumulativeDifferenceCny": "-638.900"
+          },
+          {
+            "day": "2026-12-09",
+            "componentsCny": {
+              "510300": "-228.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-228.000",
+            "cumulativeDifferenceCny": "-866.900"
+          }
+        ],
+        "totalComponentsCny": {
+          "510300": "-816.000",
+          "511010": "0.000",
+          "dividends": "0.000",
+          "commission": "-14.900",
+          "slippage": "-36.000"
+        },
+        "netPnlDifferenceCny": "-866.900"
+      },
+      "high": {
+        "orders": {
+          "stock_bond_50_50": {
+            "510300": {
+              "requested": 12000,
+              "filled": 12000,
+              "reason": "filled",
+              "openCny": "4.137",
+              "proposedFillCny": "4.142",
+              "dailyHighCny": "4.153",
+              "fillCny": "4.142",
+              "commissionCny": "49.700",
+              "slippageCny": "60.000"
+            },
+            "511010": {
+              "requested": 300,
+              "filled": 0,
+              "reason": "outside_daily_range",
+              "openCny": "141.587",
+              "proposedFillCny": "141.729",
+              "dailyHighCny": "141.632",
+              "fillCny": null,
+              "commissionCny": "0",
+              "slippageCny": "0.000"
+            }
+          },
+          "bond_100": {
+            "511010": {
+              "requested": 700,
+              "filled": 0,
+              "reason": "outside_daily_range",
+              "openCny": "141.587",
+              "proposedFillCny": "141.729",
+              "dailyHighCny": "141.632",
+              "fillCny": null,
+              "commissionCny": "0",
+              "slippageCny": "0.000"
+            }
+          }
+        },
+        "daily": [
+          {
+            "day": "2026-12-03",
+            "componentsCny": {
+              "510300": "-96.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "-49.700",
+              "slippage": "-60.000"
+            },
+            "dailyDifferenceCny": "-205.700",
+            "cumulativeDifferenceCny": "-205.700"
+          },
+          {
+            "day": "2026-12-04",
+            "componentsCny": {
+              "510300": "-588.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-588.000",
+            "cumulativeDifferenceCny": "-793.700"
+          },
+          {
+            "day": "2026-12-07",
+            "componentsCny": {
+              "510300": "-204.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-204.000",
+            "cumulativeDifferenceCny": "-997.700"
+          },
+          {
+            "day": "2026-12-08",
+            "componentsCny": {
+              "510300": "300.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "300.000",
+            "cumulativeDifferenceCny": "-697.700"
+          },
+          {
+            "day": "2026-12-09",
+            "componentsCny": {
+              "510300": "-228.000",
+              "511010": "0.000",
+              "dividends": "0.000",
+              "commission": "0",
+              "slippage": "0"
+            },
+            "dailyDifferenceCny": "-228.000",
+            "cumulativeDifferenceCny": "-925.700"
+          }
+        ],
+        "totalComponentsCny": {
+          "510300": "-816.000",
+          "511010": "0.000",
+          "dividends": "0.000",
+          "commission": "-49.700",
+          "slippage": "-60.000"
+        },
+        "netPnlDifferenceCny": "-925.700"
+      }
+    }
+  },
+  "firstFoldTraining": [
+    {
+      "minimumTrainingDays": 40,
+      "readyDays": {
+        "baseline": 3,
+        "policy": 0,
+        "etf": 3,
+        "margin": 3,
+        "combined": 0
+      },
+      "entry": {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": "label_after_preview_cutoff"
+      }
+    },
+    {
+      "minimumTrainingDays": 40,
+      "readyDays": {
+        "baseline": 4,
+        "policy": 0,
+        "etf": 4,
+        "margin": 4,
+        "combined": 0
+      },
+      "entry": {
+        "entryDay": "2026-12-03",
+        "lastSession": "2026-12-09",
+        "reason": null,
+        "labelReadyAt": "2026-12-09T12:15:04.639284+00:00",
+        "decisionArchiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+        "labelArchiveSha256": "fefd9020b33e699a1b1e208f256ae018ff7ce112dd19805a879e6830eb6882ad",
+        "available": [
+          "baseline",
+          "etf",
+          "margin"
+        ]
+      }
+    }
+  ],
+  "outOfSamplePairs": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  }
+}

@@ -7,8 +7,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 
-from observation_label_run_audit import SERVICE, audit_run
+from observation_label_run_audit import SERVICE, audit_run, completed_label_slot
 from etf_research.policy_events import instant
+from seal_observation_labels import TIMER
 
 
 SLOT = instant('2026-12-04T20:15:00+08:00')
@@ -36,6 +37,35 @@ def evidence(*, attempts=(), unresolved=()):
 
 
 class LabelRunAuditTests(unittest.TestCase):
+    def test_completed_slot_requires_the_original_manager_and_reported_archive_clocks(self):
+        activated = SLOT-timedelta(milliseconds=50)
+        start = SLOT-timedelta(milliseconds=20)
+        clock = dict(status='manager_clock_verified', activatedAt=activated.astimezone(timezone.utc).isoformat(), unit=TIMER,
+                     invocationId=INVOCATION, startedAt=start.isoformat(), manager_clock_error=None,
+                     manager_clock_checked_at=SLOT.isoformat(), manager_clock={
+                         'timer': TIMER, 'service': SERVICE, 'invocation_id': INVOCATION,
+                         'last_trigger_usec': int(journal_row(activated)['__REALTIME_TIMESTAMP']),
+                         'start_limit_interval_usec': 10_000_000,
+                     })
+        receipt = dict(entryDay=ENTRY, path=f'reports/research-labels/{ENTRY}/{INVOCATION}',
+                       archiveVerifiedAt=(SLOT+timedelta(seconds=1)).isoformat(), timerEvidence=clock)
+        done = journal_row(SLOT+timedelta(seconds=3), USER_UNIT=SERVICE, JOB_TYPE='start', JOB_RESULT='done')
+        prematurely = summary(results=[receipt], clock=clock)
+        with self.assertRaisesRegex(ValueError, 'timer activation or manager completion'):
+            completed_label_slot([prematurely, done], SLOT.date(), instant(CUTOFF))
+        clock['activatedAt'] = SLOT.astimezone(timezone.utc).isoformat()
+        clock['startedAt'] = SLOT.isoformat()
+        clock['manager_clock']['last_trigger_usec'] = int(journal_row(SLOT)['__REALTIME_TIMESTAMP'])
+        stdout = summary(results=[receipt], clock=clock)
+        with self.assertRaisesRegex(ValueError, 'one manager completion'):
+            completed_label_slot([stdout], SLOT.date(), instant(CUTOFF))
+        accepted = completed_label_slot([stdout, done], SLOT.date(), instant(CUTOFF))
+        self.assertEqual(accepted['managerResult'], 'done')
+        self.assertEqual(accepted['results'], [receipt])
+        receipt['archiveVerifiedAt'] = (SLOT+timedelta(seconds=4)).isoformat()
+        with self.assertRaisesRegex(ValueError, 'disagrees with its original invocation'):
+            completed_label_slot([summary(results=[receipt], clock=clock), done], SLOT.date(), instant(CUTOFF))
+
     def test_archive_matches_the_process_invocation_and_ready_time(self):
         receipt = dict(entryDay=ENTRY, archiveSha256='b'*64, status='evidence_missing',
                        archiveVerifiedAt=(SLOT+timedelta(seconds=1)).isoformat())
