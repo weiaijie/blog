@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-09T15:21:18.525584+00:00",
+  "verifiedAt": "2026-12-09T15:25:25.461343+00:00",
+  "fullArchive": {
+    "snapshot": "76abe3b3b3ecc0bf21c4ab9a85c579b235dfb41feff07c73ba8a02d38b467ddb",
+    "verified_files": 26178,
+    "destination_was_new": true,
+    "activates_services": false
+  },
+  "mirrorReceiptSha256": "c1a94c22a216bb62fdd93476b94ffb26154233be363711abc1c9eefabfd4f359",
+  "filesMatchingPrimary": 26178,
+  "independentBackup": {
+    "snapshot": "d5ab61b404cc25badc630f0305df2c5a8f207307d3c4831ae0dece9db56951df",
+    "cutoff": "2026-12-09T14:20:07.668524+00:00",
+    "nightExports": {
+      "batchCount": 13,
+      "registeredBatchCount": 13,
+      "through": "2026-12-09T14:20:00.661836+00:00",
+      "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 106,
+      "liveOnlyReceipts": 0,
+      "nightLabelReceipts": 4
+    },
+    "restored": {
+      "asOf": "2026-12-09T14:20:07.668524+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 24,
+        "decisions": 8,
+        "evaluation": 13,
+        "labels": 4,
+        "monthly": 1,
+        "observation": 37,
+        "origin": 1,
+        "opening": 16,
+        "policy_review": 2
+      },
+      "archives": 103,
+      "files": 1155,
+      "restoredArchiveFiles": 2694,
+      "activates_services": false
+    },
+    "exportTrigger": {
+      "unit": "etf-research-observation-export.service",
+      "invocationId": "19e2a6635a334a5d9e6426a40f7afed9",
+      "batchId": "20261209T142000661836Z-19e2a663"
+    }
+  },
+  "overlay": {
+    "releaseFiles": 25,
+    "totalFiles": 84,
+    "releaseManifestSha256": "a7bc6360df7cc6638f1f7762fb11ee38931a45bb4c076f6e6af83d2248aff55c"
+  },
+  "publicReadback": {
+    "schemaVersion": 1,
+    "status": "synchronized",
+    "previousCatalogSha256": "f685a6b74136cf485934e9393c0b7695bf437d29fcc19b26a462d4f4508740aa",
+    "catalogSha256": "9de06684933a3897e2e93e5b096483ac3332998e2e04b617341f1a536b97c19c",
+    "installedBatchIds": [
+      "20261209T142000661836Z-19e2a663"
+    ],
+    "verifiedExistingBatchIds": [],
+    "installedHistoryFiles": [
+      "reports/research-observation-publication/catalog-history/f685a6b74136cf485934e9393c0b7695bf437d29fcc19b26a462d4f4508740aa.json"
+    ],
+    "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+    "commit": "ae99b464b7cefdf89c52e419f23ffe3827500fe0",
+    "verifiedAt": "2026-12-09T14:26:16.488898+00:00",
+    "batchCount": 13
+  },
+  "sharedReadback": {
+    "fixture": "loopback_only",
+    "staticResponses": 25,
+    "sampleLedger": {
+      "schemaVersion": 1,
+      "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+      "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+      "validated": [
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-09&asOf=2026-12-09T14%3A20%3A00.661836%2B00%3A00",
+          "responseSha256": "0ee86e9a50481f64e9c783982234954d25443b308387ed2a9bd05071ab1a60d0",
+          "status": "verified",
+          "day": "2026-12-09",
+          "state": "initial_training",
+          "collectionStatus": "partial",
+          "anchorDay": "2026-12-08",
+          "decisionStatus": "eligible_inputs",
+          "decisionEvidenceCutoff": "2026-12-09T00:52:00.861704+00:00",
+          "labelStatus": "holding_period_incomplete",
+          "labelReadyAt": null,
+          "forecastStatus": "training_accumulation"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-03&asOf=2026-12-09T20%3A15%3A04.639283%2B08%3A00",
+          "responseSha256": "b6898307304ebc17be9e9db4463bb27edb1a9de92b21aef37cdfbb4d13c0068f",
+          "status": "verified",
+          "day": "2026-12-03",
+          "state": "initial_training",
+          "collectionStatus": "qualified",
+          "anchorDay": "2026-12-02",
+          "decisionStatus": "eligible_inputs",
+          "decisionEvidenceCutoff": "2026-12-03T00:52:00.828647+00:00",
+          "labelStatus": "pending_archive",
+          "labelReadyAt": null,
+          "forecastStatus": "training_accumulation"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-03&asOf=2026-12-09T20%3A15%3A04.639284%2B08%3A00",
+          "responseSha256": "d7d6ace349966255379e9f69402978ef3264efd93a480f910d20bf2e8f0e66d1",
+          "status": "verified",
+          "day": "2026-12-03",
+          "state": "initial_training",
+          "collectionStatus": "qualified",
+          "anchorDay": "2026-12-02",
+          "decisionStatus": "eligible_inputs",
+          "decisionEvidenceCutoff": "2026-12-03T00:52:00.828647+00:00",
+          "labelStatus": "evidence_complete",
+          "labelReadyAt": "2026-12-09T12:15:04.639284+00:00",
+          "forecastStatus": "training_accumulation"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-05&asOf=2026-12-09T14%3A20%3A00.661836%2B00%3A00",
+          "responseSha256": "5d46d0fad4c431674d5c4a025d9b58ca47a9728afc0f8b43cb39bb24a3594591",
+          "status": "not_scheduled",
+          "day": "2026-12-05",
+          "state": null,
+          "collectionStatus": null,
+          "anchorDay": null,
+          "decisionStatus": null,
+          "decisionEvidenceCutoff": null,
+          "labelStatus": null,
+          "labelReadyAt": null,
+          "forecastStatus": null
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-11-27&asOf=2026-12-09T14%3A20%3A00.661836%2B00%3A00",
+          "responseSha256": "c84684bb4c71e2d76bd3d2d8347f8a302bca69bd1ad564c40dedaba39efcab76",
+          "status": "verified",
+          "day": "2026-11-27",
+          "state": "prelaunch",
+          "collectionStatus": "qualified",
+          "anchorDay": null,
+          "decisionStatus": null,
+          "decisionEvidenceCutoff": null,
+          "labelStatus": null,
+          "labelReadyAt": null,
+          "forecastStatus": null
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-11-26&asOf=2026-12-09T14%3A20%3A00.661836%2B00%3A00",
+          "responseSha256": "33724122d8fc4afeed0c943984b19f00406e51303fc235007e3b62ba637f8843",
+          "status": "outside_study",
+          "day": "2026-11-26",
+          "state": null,
+          "collectionStatus": null,
+          "anchorDay": null,
+          "decisionStatus": null,
+          "decisionEvidenceCutoff": null,
+          "labelStatus": null,
+          "labelReadyAt": null,
+          "forecastStatus": null
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-11-28&asOf=2026-11-28T08%3A25%3A04.935957%2B08%3A00",
+          "responseSha256": "ac2406578d51962da1ec7b537c87eb18298d1c60d04d3e91f61a60ba5f8dd418",
+          "status": "observation_origin_pending",
+          "day": "2026-11-28",
+          "state": null,
+          "collectionStatus": null,
+          "anchorDay": null,
+          "decisionStatus": null,
+          "decisionEvidenceCutoff": null,
+          "labelStatus": null,
+          "labelReadyAt": null,
+          "forecastStatus": null
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-11-28&asOf=2026-11-28T08%3A25%3A04.935958%2B08%3A00",
+          "responseSha256": "b6812d321fbe3f695ab3cc214d6e2b7d7c659bbeebb8290e583424e9c2b110d1",
+          "status": "not_scheduled",
+          "day": "2026-11-28",
+          "state": null,
+          "collectionStatus": null,
+          "anchorDay": null,
+          "decisionStatus": null,
+          "decisionEvidenceCutoff": null,
+          "labelStatus": null,
+          "labelReadyAt": null,
+          "forecastStatus": null
+        }
+      ],
+      "rejected": [
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger",
+          "status": 400,
+          "responseSha256": "1f4f4d171f9476d65d2552d1026a05e9f52a364cd09d216e30210d8877799378"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=20261209",
+          "status": 400,
+          "responseSha256": "e80ba604e5ad2954f7e4dc11193b0df9a556966ae2b4eacaa6c18bf453c36d56"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-10&asOf=2026-12-09T22%3A20%3A00%2B08%3A00",
+          "status": 400,
+          "responseSha256": "3d33a162d925e95f30009c34a428d5c775657f656dddbe8382decbb693ee674e"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-09&day=2026-12-09",
+          "status": 400,
+          "responseSha256": "1f4f4d171f9476d65d2552d1026a05e9f52a364cd09d216e30210d8877799378"
+        },
+        {
+          "requestTarget": "/api/v1/research/observation/sample-ledger?day=2026-12-09&asOf=2026-12-10T15%3A25%3A24.566354%2B00%3A00",
+          "status": 400,
+          "responseSha256": "3d33a162d925e95f30009c34a428d5c775657f656dddbe8382decbb693ee674e"
+        }
+      ]
+    },
+    "observation": {
+      "target": "/api/v1/research/observation?asOf=2026-12-09T23%3A16%3A00%2B08%3A00",
+      "sha256": "26deeacbfb6ee85ea2a2fb910568e310f4fab88aa2b8c592e6ba18d0b78d0ece"
+    },
+    "policy": {
+      "target": "/api/v1/research/observation/policy-queue?asOf=2026-12-09T23%3A16%3A00%2B08%3A00",
+      "sha256": "d9f5cb111d7d9b766e9a7e023098d7cb496142754ff1d3c3d41f053da42bb4aa"
+    },
+    "forward": {
+      "target": "/api/v1/research/forward-milestones?asOf=2026-12-09T23%3A16%3A00%2B08%3A00",
+      "sha256": "70eace749e5de5589d65cefa9810f4071e6a06d6745fbb8932bc4c4331f0bd35",
+      "day": "2026-12-09",
+      "accounts": 18,
+      "valuationSessions": 25,
+      "checkpointSha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc"
+    },
+    "publicBatches": 13,
+    "officialPolicyEvents": 1,
+    "reviewedSourceGaps": 4
+  },
+  "pointers": {
+    "config/active_run.json": "87ed7fb6049695cef77500cbc399012799b9458360036ada0ef0e1b5f63703ea",
+    "site/operation_status.json": "e0b3c5cf5456acaf53a7d6d8d3393c4372994a4c8179e259842057fb22ea21bb"
+  }
+}

@@ -6,7 +6,7 @@
 
 已复核两盘余量和最新快照的恢复条件，四份重复隔离验收副本逐字节核对后释放约 427 MiB。正式证据的两盘读回及现有定时回执继续核验。[容量及恢复预检](../reports/2026-12-04-volume-headroom/README.md)
 
-夜间独立研究备份已接入工作台与 Agent 的同源运行健康。12 月 9 日 22:20 自动备份与同一导出调用对上，第二盘隔离恢复通过。[运行健康验收](../reports/2026-12-04-independent-backup-health/README.md) · [12 月 9 日正式备份](../reports/2026-12-09-night-publication/README.md)
+夜间独立研究备份已接入工作台与 Agent 的同源运行健康。12 月 9 日 22:20 自动备份与同一导出调用对上，第二盘隔离恢复通过。同日 23:25 用 17:45 的整库镜像、22:20 的独立备份和 GitHub 工作台文件恢复并启动了隔离工作台，可查 18 户和逐日样本台账。[运行健康验收](../reports/2026-12-04-independent-backup-health/README.md) · [组合恢复验收](../reports/2026-12-09-workbench-isolated-recovery/README.md)
 
 08:25、08:34、19:40 共用独立观察定时器。`systemctl --user list-timers` 显示最近的一项，`systemctl --user show etf-research-observation.timer -p TimersCalendar` 列出三条排程。判断 08:34 是否成功跳过，要核对同次调用成功日志与触发前已经合格的目标日归档。[逐次运行复算](../reports/2026-12-09-observation-retry-continuity/README.md)
 
