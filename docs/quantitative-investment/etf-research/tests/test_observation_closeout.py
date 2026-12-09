@@ -14,9 +14,10 @@ from audit_observation_repository import (
     EXPERIMENT, PROTOCOL, audit_archived_training_models, audit_training_denominator, reproduce_evaluation,
     reproduce_training_labels, training_feature_evidence,
 )
-from observation_economic_audit import audit_economic_windows
+from observation_economic_audit import audit_economic_coverage, audit_economic_windows, selected_windows
 from observation_fold_errors import audit_block_intervals, audit_fold_errors, replay_interval
 from observation_out_of_sample import calendar_plan, evaluate
+from observation_sample_ledger import audit_assessment_gates
 from test_observation_out_of_sample import FINAL, observations
 from etf_research.policy_events import instant
 from etf_research.publication import create, encoded, read, sha
@@ -164,6 +165,7 @@ class StudyCloseoutTests(unittest.TestCase):
         for variant, group in sample['comparisons'].items():
             group['score'].update(completedPairs=0,quarters=0)
             group['shortfall'].update(pairs=120,folds=2,policyEvents=20 if variant in ('policy','combined') else 0)
+            group['economics'] = dict(selectedWindows=0,matchedWindows=0,gaps={})
         with TemporaryDirectory() as directory:
             root=Path(directory)
             packet=root/RECEIPT['path']/'records/evaluation.json'
@@ -241,6 +243,10 @@ class StudyCloseoutTests(unittest.TestCase):
             report = evaluate(ROOT,ROOT,FINAL)
         calendar=calendar_plan(ROOT,date.fromisoformat(ORIGIN['date']),FINAL)
         label_audit,forecast_audit = dict(windows=labels),dict(forecasts=forecasts)
+        selected = selected_windows(calendar, FINAL)
+        gates = audit_assessment_gates(report, calendar)
+        coverage = audit_economic_coverage(report,label_audit,selected,gates)['comparisons']['combined']
+        self.assertTrue(coverage['publishesEconomics'])
         proof=audit_economic_windows(report,label_audit,forecast_audit,calendar)
         totals=proof['reconciledComparisons']['combined']
         group=report['comparisons']['combined']
@@ -248,6 +254,7 @@ class StudyCloseoutTests(unittest.TestCase):
         self.assertNotIn('baselineMae',group['score'])
         self.assertGreater(totals['missingWindows'],0)
         self.assertGreater(totals['matchedWindows'],0)
+        self.assertEqual(coverage['matchedWindows'],totals['matchedWindows'])
         self.assertEqual(totals['checkedOutcomes'],totals['matchedWindows']*12)
         effect=totals['pairedEffects']
         changed=effect['allocationChangedWindows']
@@ -277,6 +284,61 @@ class StudyCloseoutTests(unittest.TestCase):
         group['economics']['averages']['bond_only']['high']['availableCashKnownWindows'] = 1
         with self.assertRaisesRegex(ValueError,'Economic summary does not reconcile'):
             audit_economic_windows(report,label_audit,forecast_audit,calendar)
+        group['economics'].pop('averages')
+        with self.assertRaisesRegex(ValueError,'Economic publication'):
+            audit_economic_coverage(report,label_audit,selected,gates)
+
+    def test_economic_coverage_counts_known_matches_before_publishing_results(self):
+        cutoff = instant('2026-01-16T20:45:00+08:00')
+        calendar = calendar_plan(ROOT,date.fromisoformat(ORIGIN['date']),cutoff)
+        selected = selected_windows(calendar,cutoff)
+        fixture = observations(cutoff)
+        labels = dict(windows=[
+            dict(entryDay=day, archiveSha256=fixture[date.fromisoformat(day)]['label']['latest']['archiveSha256'],
+                 economicOutcomes=fixture[date.fromisoformat(day)]['label']['latest']['results'])
+            for day in selected
+        ])
+        with (patch('observation_out_of_sample.first_archive',return_value=ORIGIN),
+              patch('observation_out_of_sample.observed_days',return_value=fixture)):
+            report = evaluate(ROOT,ROOT,cutoff)
+        gates = audit_assessment_gates(report,calendar)
+        checked = audit_economic_coverage(report,labels,selected,gates)['comparisons']['combined']
+        self.assertGreater(checked['matchedWindows'],0)
+        self.assertFalse(checked['publishesEconomics'])
+        report['comparisons']['combined']['economics']['averages'] = {}
+        with self.assertRaisesRegex(ValueError,'Economic publication'):
+            audit_economic_coverage(report,labels,selected,gates)
+
+    def test_economic_coverage_reconstructs_gaps_even_without_published_averages(self):
+        calendar = calendar_plan(ROOT,date.fromisoformat(ORIGIN['date']),FINAL)
+        selected = selected_windows(calendar,FINAL)
+        fixture = observations(FINAL)
+        first, second, third = map(date.fromisoformat,list(selected)[:3])
+        fixture[first]['forecast'] = dict(status='missing',latest=None,sealedVariants=[])
+        fixture[second]['label'] = dict(status='evidence_missing',latest=None,readyAt=None)
+        fixture[third]['label']['latest']['results']['bond_100']['high']['availableCash'] = '481'
+        labels = dict(windows=[
+            dict(entryDay=str(day), archiveSha256=state['label']['latest']['archiveSha256'],
+                 economicOutcomes=state['label']['latest']['results'])
+            for day, state in fixture.items() if state['label']['latest'] is not None
+        ])
+        with (patch('observation_out_of_sample.first_archive',return_value=ORIGIN),
+              patch('observation_out_of_sample.observed_days',return_value=fixture)):
+            report = evaluate(ROOT,ROOT,FINAL)
+        gates = audit_assessment_gates(report,calendar)
+        checked = audit_economic_coverage(report,labels,selected,gates)['comparisons']['combined']
+        self.assertFalse(checked['publishesEconomics'])
+        self.assertEqual(checked['gaps'][str(first)],'paired_forecast_missing')
+        self.assertEqual(checked['gaps'][str(second)],'label_evidence_missing')
+        self.assertEqual(checked['gaps'][str(third)],'economic_outcome_unverified')
+        economics = report['comparisons']['combined']['economics']
+        del economics['status']
+        with self.assertRaisesRegex(ValueError,'Economic publication'):
+            audit_economic_coverage(report,labels,selected,gates)
+        economics['status'] = 'economic_evidence_unverified'
+        economics['gaps'][str(second)] = 'paired_forecast_missing'
+        with self.assertRaisesRegex(ValueError,'Economic coverage'):
+            audit_economic_coverage(report,labels,selected,gates)
 
     def test_fold_accounting_deduplicates_the_holding_days_of_overlapping_pairs(self):
         from observation_sample_accounting import fold_sample_accounting
@@ -340,6 +402,7 @@ class StudyCloseoutTests(unittest.TestCase):
                 patch('observation_out_of_sample.evaluate',return_value=sample),
                 patch('observation_out_of_sample.calendar_plan',return_value={}),
                 patch('observation_sample_ledger.audit_assessment_gates',return_value=dict(comparisons={})),
+                patch('observation_economic_audit.audit_economic_coverage',return_value=dict(comparisons={})),
                 patch('observation_decision_status.decision_row'),
                 patch('audit_observation_repository.verify_session_label',side_effect=replay_label) as verify,
                 patch.object(closeout,'publication_report',return_value=None),
@@ -469,12 +532,13 @@ class StudyCloseoutTests(unittest.TestCase):
                   patch('observation_out_of_sample.calendar_plan', return_value={}),
                   patch('observation_sample_ledger.audit_assessment_gates',
                         return_value=dict(comparisons={'combined':dict(publishesMetrics=True)})),
+                  patch('observation_economic_audit.audit_economic_coverage',return_value=dict(comparisons={})),
                   patch('observation_fold_errors.audit_block_intervals', return_value={'mocked':True}) as intervals):
                 checked = reproduce_evaluation(ROOT,root,root,RECEIPT,report)
             self.assertEqual(checked['foldErrorAudit'],audit)
             self.assertEqual(checked['blockIntervalAudit'],{'mocked':True})
             intervals.assert_called_once_with(report,labels,forecasts,{})
-            label_replay.assert_called_once_with(ROOT,root,root,report,include_outcomes=True)
+            label_replay.assert_called_once_with(ROOT,root,root,report,include_outcomes=True,economic_days={})
             forecast_replay.assert_called_once_with(ROOT,root,root,report,include_predictions=True,training_labels={},decision_features={})
         rows = audit['reconciledComparisons']['combined']
         self.assertEqual([row['pairedDays'] for row in rows],[2,1,0])

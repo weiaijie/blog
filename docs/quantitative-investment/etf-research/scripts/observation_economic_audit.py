@@ -1,6 +1,8 @@
 """Reconcile the registered nonoverlapping economy comparison from original rows."""
 from decimal import Decimal
 
+from observation_labels import EVIDENCE_ERRORS
+from observation_out_of_sample import audit_outcome
 from etf_research.baselines import SCENARIOS
 from etf_research.observation_experiment import label_floor
 from etf_research.policy_events import instant
@@ -23,6 +25,59 @@ def selected_windows(schedule, cutoff):
             if label_floor(window)<=cutoff:
                 selected[str(window.entry)] = str(window.last)
     return selected
+
+
+def audit_economic_coverage(report, labels, selected, gates):
+    """Account for every due nonoverlapping window, even when no average is published."""
+    restored = {row['entryDay']: row for row in labels['windows'] if 'economicOutcomes' in row}
+    groups = {}
+    for variant, group in report['comparisons'].items():
+        covered = {row['entryDay']: row for row in group['coverage']}
+        matches, gaps = [], {}
+        for day, last in sorted(selected.items()):
+            row = covered.get(day)
+            if row is None or row['lastSession'] != last or not row['nonoverlapSelected']:
+                raise ValueError(f'Missing registered economic window for {variant} on {day}')
+            if not row.get('forecastArchiveSha256'):
+                gaps[day] = 'paired_forecast_missing'
+                continue
+            reason = row['reason']
+            if reason is not None and reason != 'label_outcome_unverified':
+                if not reason.startswith('label_'):
+                    raise ValueError(f'Inconsistent economic label gap for {variant} on {day}')
+                gaps[day] = reason
+                continue
+            evidence = restored.get(day)
+            if evidence is None or evidence['archiveSha256'] != row['labelArchiveSha256']:
+                raise ValueError(f'Missing restored economic label for {variant} on {day}')
+            try:
+                for allocation in BOOKS.values():
+                    for fee in SCENARIOS:
+                        audit_outcome(evidence['economicOutcomes'][allocation][fee])
+            except EVIDENCE_ERRORS:
+                gaps[day] = 'economic_outcome_unverified'
+            else:
+                if reason is not None:
+                    raise ValueError(f'Economic label gap disagrees with restored outcomes for {variant} on {day}')
+                matches.append(day)
+
+        economics = group['economics']
+        if (economics['selectedWindows'] != len(selected) or economics['matchedWindows'] != len(matches)
+                or economics['gaps'] != gaps):
+            raise ValueError(f'Economic coverage does not reconcile for {variant}')
+        gate = gates['comparisons'][variant]
+        eligible = gate['publishesMetrics'] or gate['status'] == 'insufficient_samples'
+        blocked = eligible and 'economic_outcome_unverified' in gaps.values()
+        publishes = eligible and not blocked and bool(matches)
+        fields = {'windows', 'averages'}
+        if (economics.get('status') != ('economic_evidence_unverified' if blocked else None)
+                or fields.intersection(economics) != (fields if publishes else set())):
+            raise ValueError(f'Economic publication does not follow the verified coverage for {variant}')
+        if publishes and [row['entryDay'] for row in economics['windows']] != matches:
+            raise ValueError(f'Published economic matches differ for {variant}')
+        groups[variant] = dict(selectedWindows=len(selected), matchedWindows=len(matches),
+                               matchedDays=matches, gaps=gaps, publishesEconomics=publishes)
+    return dict(comparisons=groups)
 
 
 def checked_outcome(label):

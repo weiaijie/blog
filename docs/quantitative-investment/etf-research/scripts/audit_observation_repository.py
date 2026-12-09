@@ -293,18 +293,15 @@ def verify_label_batch(project, destination, catalog, batch_id):
                          for day, view in sorted(views.items())])
 
 
-def reproduce_evaluation_labels(project, root, store, report, *, include_outcomes=False):
+def reproduce_evaluation_labels(project, root, store, report, *, include_outcomes=False, economic_days=()):
     """Replay each distinct label cited by the sealed coverage or economic results."""
     from observation_decision_status import decision_row
     from observation_labels import EVIDENCE_ERRORS
 
     references = {}
-    economic_days = set()
     for group in report['comparisons'].values():
         economics = group['economics']
         windows = economics.get('windows', ())
-        if 'averages' in economics:
-            economic_days.update(row['entryDay'] for row in windows)
         citations = [*group['coverage'], *windows]
         for row in citations:
             archive = row.get('labelArchiveSha256')
@@ -694,6 +691,7 @@ def reproduce_policy_exclusions(project, root, store, report, *, training_labels
 
 def reproduce_evaluation(project, root, store, receipt, report):
     """Check the registered protocol and rebuild the sealed report at its original cutoff."""
+    from observation_economic_audit import audit_economic_coverage, selected_windows
     from observation_out_of_sample import calendar_plan, evaluate, midterm_review
     from observation_sample_ledger import audit_assessment_gates
 
@@ -717,11 +715,15 @@ def reproduce_evaluation(project, root, store, receipt, report):
     if replay != report:
         raise ValueError('The published evaluation does not reproduce at its original cutoff')
     origin = report['studyOrigin']
-    schedule = calendar_plan(root, date.fromisoformat(origin['date']), instant(report['asOf'])) if origin else {}
+    observed = instant(report['asOf'])
+    schedule = calendar_plan(root, date.fromisoformat(origin['date']), observed) if origin else {}
     gates = audit_assessment_gates(report, schedule)
     include_errors = any(group['publishesMetrics'] for group in gates['comparisons'].values())
-    include_economics = any('averages' in group['economics'] for group in report['comparisons'].values())
-    labels = reproduce_evaluation_labels(project, root, store, report, include_outcomes=include_errors)
+    selected = selected_windows(schedule, observed)
+    labels = reproduce_evaluation_labels(project, root, store, report, include_outcomes=include_errors,
+                                         economic_days=selected)
+    economic_coverage = audit_economic_coverage(report, labels, selected, gates)
+    include_economics = any(group['publishesEconomics'] for group in economic_coverage['comparisons'].values())
     training_labels, decision_features = {}, {}
     forecasts = reproduce_evaluation_forecasts(project, root, store, report, include_predictions=include_errors,
                                                training_labels=training_labels, decision_features=decision_features)
@@ -732,7 +734,8 @@ def reproduce_evaluation(project, root, store, receipt, report):
     result = dict(protocolSha256=source_hashes[PROTOCOL],
                   evaluationSourceAudit=dict(files=sources, matchingFiles=len(matching),
                                              changedOrMissingFiles=len(sources)-len(matching)),
-                  assessmentGateAudit=gates, labelAudit=labels, forecastAudit=forecasts,
+                  assessmentGateAudit=gates, economicCoverageAudit=economic_coverage,
+                  labelAudit=labels, forecastAudit=forecasts,
                   trainingLabelAudit=dict(verified=len(training_labels)),
                   decisionFeatureAudit=dict(verified=len(decision_features), decisions=[
                       {key: value for key, value in proof.items() if key != 'cells'}

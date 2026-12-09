@@ -54,6 +54,7 @@ VERSIONED_RELEASE_FILES = {
     'scripts/observation_baseline_audit.py',
     'scripts/observation_breadth_status.py',
     'scripts/observation_continuity.py',
+    'scripts/observation_economic_audit.py',
     'scripts/observation_label_accounting_audit.py',
     'scripts/observation_label_run_audit.py',
     'scripts/observation_policy_input_audit.py',
