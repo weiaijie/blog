@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+独立 12 个月研究时间表与门槛已接入工作台首页，实收日、决策日、五日标签、样本外配对及原 18 户分别核验，页面和 Agent 按同一时点对账。[工作台与完整性验收](reports/2026-12-10-research-milestones-workbench/README.md)
+
 公开时点复算同时核验独立研究目录与原 18 户回执。已用 11 月正式月结及 12 月 8–9 日账户验收两条证据线，12 月 9 日 450 笔逐日估值对账通过。[跨证据链核验](reports/2026-12-10-closeout-cross-ledger-readback/README.md)
 
 盘前回执读取复核实际截止，训练、标签和状态查询共用校验。时间边界验收覆盖正好到达及迟到 1 微秒，8 次正式旧决策全部通过。[时钟边界验收](reports/2026-12-10-decision-evidence-cutoff-guard/README.md)

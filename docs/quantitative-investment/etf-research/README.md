@@ -2,7 +2,7 @@
 
 [当前进度](docs/CURRENT_STATUS.md)可查看原 18 户、独立采集、五日标签和样本外评估。工作台和 Agent 使用同一组归档与检查点。
 
-[工作台首页](http://10.1.1.120:18766/workbench/#/)的前瞻研究清单可直接查看资料采集、盘前输入、五日结果和样本外检验四项进度。[清单验收](reports/2026-12-09-workbench-research-checklist/README.md)
+[工作台首页](http://10.1.1.120:18766/workbench/#/)先展示独立研究时间表和资料采集、盘前输入、五日标签、样本外检验四项进度。Agent 链接沿用页面的数据时点，原 18 户另列。[桌面与手机验收](reports/2026-12-10-research-milestones-workbench/README.md)
 
 已核对模拟交易、前瞻、风控、回测与运维共 34 项。[功能清单与验收证据](reports/2026-11-27-system-audit/README.md)
 

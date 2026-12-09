@@ -1,0 +1,279 @@
+{
+  "live": [
+    {
+      "source": "live_api",
+      "width": 1440,
+      "reportedAt": "2026-12-09T17:16:18.992840+00:00",
+      "archive": {
+        "session": "2026-11-27",
+        "date": "2026-11-28",
+        "at": "2026-11-28T00:25:04.935958+00:00",
+        "midtermOn": "2027-05-28",
+        "finalOn": "2027-11-28",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "schedule": {
+        "originOn": "2026-11-28",
+        "phase": "initial_training",
+        "firstHoldoutOn": "2027-02-28",
+        "finalOn": "2027-11-28",
+        "calendarUpperBound": null,
+        "folds": [
+          {
+            "startOn": "2027-02-28",
+            "endBefore": "2027-05-28",
+            "verifiedCalendarDays": 0,
+            "calendarComplete": false,
+            "missingCalendarYear": 2027
+          },
+          {
+            "startOn": "2027-05-28",
+            "endBefore": "2027-08-28",
+            "verifiedCalendarDays": 0,
+            "calendarComplete": false,
+            "missingCalendarYear": 2027
+          },
+          {
+            "startOn": "2027-08-28",
+            "endBefore": "2027-11-28",
+            "verifiedCalendarDays": 0,
+            "calendarComplete": false,
+            "missingCalendarYear": 2027
+          }
+        ]
+      },
+      "thresholds": {
+        "pairs": 120,
+        "folds": 2,
+        "policyEvents": 20
+      },
+      "comparisons": {
+        "policy": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": 0,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 20
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        },
+        "etf": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": null,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 0
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        },
+        "margin": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": null,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 0
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        },
+        "combined": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": 0,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 20
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        }
+      },
+      "agentPath": "/api/v1/research/observation?asOf=2026-12-09T17%3A16%3A18.992840%2B00%3A00",
+      "collection": {
+        "expected": 9,
+        "archived": 9,
+        "qualified": 8,
+        "missing": 0
+      },
+      "decisions": {
+        "expected": 8,
+        "sealedOnTime": 8,
+        "eligibleInputDays": 8,
+        "gaps": 0
+      },
+      "labels": {
+        "due": 4,
+        "ready": 4,
+        "gaps": 0,
+        "holding": 4,
+        "unknownCalendar": 0
+      },
+      "account": {
+        "asOf": "2026-12-09",
+        "anchorOn": "2026-11-05",
+        "year": "2027-11-05",
+        "valuationSessions": 25
+      },
+      "screenshot": "research-milestones-1440.png",
+      "pageOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "source": "live_api",
+      "width": 390,
+      "reportedAt": "2026-12-09T17:16:19.009820+00:00",
+      "archive": {
+        "session": "2026-11-27",
+        "date": "2026-11-28",
+        "at": "2026-11-28T00:25:04.935958+00:00",
+        "midtermOn": "2027-05-28",
+        "finalOn": "2027-11-28",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+      },
+      "schedule": {
+        "originOn": "2026-11-28",
+        "phase": "initial_training",
+        "firstHoldoutOn": "2027-02-28",
+        "finalOn": "2027-11-28",
+        "calendarUpperBound": null,
+        "folds": [
+          {
+            "startOn": "2027-02-28",
+            "endBefore": "2027-05-28",
+            "verifiedCalendarDays": 0,
+            "calendarComplete": false,
+            "missingCalendarYear": 2027
+          },
+          {
+            "startOn": "2027-05-28",
+            "endBefore": "2027-08-28",
+            "verifiedCalendarDays": 0,
+            "calendarComplete": false,
+            "missingCalendarYear": 2027
+          },
+          {
+            "startOn": "2027-08-28",
+            "endBefore": "2027-11-28",
+            "verifiedCalendarDays": 0,
+            "calendarComplete": false,
+            "missingCalendarYear": 2027
+          }
+        ]
+      },
+      "thresholds": {
+        "pairs": 120,
+        "folds": 2,
+        "policyEvents": 20
+      },
+      "comparisons": {
+        "policy": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": 0,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 20
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        },
+        "etf": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": null,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 0
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        },
+        "margin": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": null,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 0
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        },
+        "combined": {
+          "status": "observation_in_progress",
+          "completedPairs": 0,
+          "folds": 0,
+          "policyEvents": 0,
+          "shortfall": {
+            "pairs": 120,
+            "folds": 2,
+            "policyEvents": 20
+          },
+          "selectedWindows": 0,
+          "matchedWindows": 0
+        }
+      },
+      "agentPath": "/api/v1/research/observation?asOf=2026-12-09T17%3A16%3A19.009820%2B00%3A00",
+      "collection": {
+        "expected": 9,
+        "archived": 9,
+        "qualified": 8,
+        "missing": 0
+      },
+      "decisions": {
+        "expected": 8,
+        "sealedOnTime": 8,
+        "eligibleInputDays": 8,
+        "gaps": 0
+      },
+      "labels": {
+        "due": 4,
+        "ready": 4,
+        "gaps": 0,
+        "holding": 4,
+        "unknownCalendar": 0
+      },
+      "account": {
+        "asOf": "2026-12-09",
+        "anchorOn": "2026-11-05",
+        "year": "2027-11-05",
+        "valuationSessions": 25
+      },
+      "screenshot": "research-milestones-390.png",
+      "pageOverflow": false,
+      "pageErrors": []
+    }
+  ],
+  "synthetic": {
+    "source": "synthetic_fixtures",
+    "cases": [
+      {
+        "name": "waiting_archive",
+        "label": "等待评估归档"
+      },
+      {
+        "name": "counts_reached_before_closeout",
+        "label": "数量达到门槛，继续观察"
+      }
+    ]
+  }
+}

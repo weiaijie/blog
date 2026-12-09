@@ -16,12 +16,12 @@ async function refresh(){refreshing.value=true;error.value='';try{await loadBase
     <RouterLink class="primary-link" to="/compare">比较组合</RouterLink>
     <RouterLink class="primary-link" :to="{path:'/',hash:'#forward-accounts'}">查看模拟账户</RouterLink>
   </div>
+  <ResearchChecklist/>
   <section id="forward-accounts" class="panel"><div class="section-head"><h2>模拟账户与回测范围</h2><el-button :loading="refreshing" @click="refresh">刷新状态</el-button></div><el-alert v-if="error" :title="error" type="error" :closable="false"/>
     <dl v-if="market" class="stats"><div><dt>前瞻账户截止</dt><dd>{{market.asOf}}</dd></div><div><dt>前瞻收盘估值</dt><dd>{{market.sessions}} 个交易日</dd></div><div><dt>月度50/50权益</dt><dd>{{money(market.curve.at(-1)?.[1])}} 元</dd></div><div><dt>历史回测截止</dt><dd>{{market.coverage['510300']?.backtestWindows.at(-1)?.[1]}}</dd></div></dl>
     <p class="muted">此处权益仅展示18户中的月度50/50基准账户。前瞻从2026-11-05开始，不把历史回测接入前瞻收益，样本不足不展示前瞻年化。</p>
-    <Chart v-if="market" :lines="lines" :height="250" label="独立前瞻模拟账户权益"/>
+    <Chart v-if="market" :lines="lines" :height="250" label="前瞻模拟账户权益"/>
   </section>
-  <ResearchChecklist/>
   <DailySourceTiming/>
   <ForwardMilestones/>
   <section v-if="options?.evidence" class="panel"><h2>近期数据核验 · {{options.evidence.through}}</h2><p>相对 {{options.evidence.priorThrough}} 版，四只 ETF 新增 {{options.evidence.addedSessions.length}} 个交易日。日期为 {{options.evidence.addedSessions.join('、')}}。</p><p v-if="options.evidence.openingHalts.length">标普 ETF 新增开盘停牌日为 {{options.evidence.openingHalts.join('、')}}，回放保留被拦的开盘单。</p><ul><li v-for="item in options.evidence.unknown" :key="item">{{item}}</li></ul><a :href="latestApi+'/backtest/evidence'" target="_blank" rel="noopener">查看逐份公告、来源哈希与核验明细（JSON）</a></section>

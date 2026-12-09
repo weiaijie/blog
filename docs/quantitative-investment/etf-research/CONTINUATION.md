@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台首页先展示独立研究的起点、样本外首折、半年和一年时间表，并分组显示配对日、季度与政策事件门槛。Agent 链接保留页面原查询时点，原 18 户单列。[桌面、手机和上线验收](reports/2026-12-10-research-milestones-workbench/README.md)
+
 结题历史查询已按评估截止及 GitHub 读回时点筛选原 18 户，并锁定账本发布操作。月结和中期可按同一 GitHub 公开时点接口复算，冻结评估口径保留。[实际时点边界](reports/2026-12-10-closeout-cross-ledger-readback/README.md)
 
 盘前回执按实际决策截止复核收报与依赖就绪时间。8 次历史正式决策、83 项有值输入和 5 项未知均按原证据复算，两种晚 1 微秒的隔离样例均被拒绝。[时钟边界与复算](reports/2026-12-10-decision-evidence-cutoff-guard/README.md)
