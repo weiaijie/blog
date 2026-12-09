@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 1,
+  "publishedThrough": "2026-12-09T22:20:00.661836+08:00",
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "verifiedDecisions": 8,
+  "rawVerifiedRequests": 32,
+  "verifiedByEveningCutoff": 0,
+  "minimumArchiveLeadSeconds": 1614.936626,
+  "maximumArchiveLeadSeconds": 1616.310642,
+  "calendarUnknownYear": 2027,
+  "archiveIssues": {},
+  "days": [
+    {
+      "anchorDay": "2026-11-27",
+      "entryDay": "2026-11-30",
+      "eveningCutoffAt": "2026-11-27T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-11-28T08:25:04.935958+08:00",
+        "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+        "issues": {},
+        "plannedAt": "2026-11-28T08:25:00+08:00",
+        "financingBuyShare": "0.07507999329950482545285308460",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-11-28T02:56:14.406275+08:00",
+          "returnedDates": [
+            "2026-11-26"
+          ],
+          "rowCount": 1,
+          "sha256": "1d3752234778f91dc0e5865d08d25c36068c909f3fbd6c76ca16f6aa7017ed05",
+          "archiveSha256": "d10bc860babb7b106c346d2bdf3647499c4fcf152fce942a232d935597576d55",
+          "scheduled": false
+        },
+        "margin_detail": {
+          "request": "detail_20261127_1",
+          "receivedAt": "2026-11-28T02:56:14.611880+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "d10bc860babb7b106c346d2bdf3647499c4fcf152fce942a232d935597576d55",
+          "scheduled": false
+        }
+      },
+      "source": {
+        "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+        "attempt": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d",
+        "scheduledAt": "2026-11-30T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-11-27/20261130T002500Z-05c12c1d/manifest.json",
+            "sha256": "a0ed45b91fcb063c7b28c6c283645a7183bc2c8e468a7d767dfcb4286711d2d6"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d.json",
+            "sha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d"
+          }
+        ],
+        "receivedAt": "2026-11-30T08:25:04.305826+08:00",
+        "checkedAt": "2026-11-30T08:25:04.308941+08:00",
+        "archiveVerifiedAt": "2026-11-30T08:25:05.304559+08:00",
+        "requests": [
+          {
+            "name": "market_20261127",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-11-27&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-11-27&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-11-30T08:25:03.485137+08:00",
+            "receivedAt": "2026-11-30T08:25:03.537100+08:00",
+            "sha256": "e8c4cb6c8c310ca2f8c0c42f8a891bec32acf90d14c442312c53db2c5d942803"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261126&endDate=20261127&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261126&endDate=20261127&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-11-30T08:25:03.416898+08:00",
+            "receivedAt": "2026-11-30T08:25:03.484991+08:00",
+            "sha256": "caca7decbc750bc90a235241ef1d7b5e16f4b99765755fad20ade15bab2ffe57"
+          },
+          {
+            "name": "detail_20261127_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261127&endDate=20261127&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261127&endDate=20261127&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-11-30T08:25:03.537312+08:00",
+            "receivedAt": "2026-11-30T08:25:03.945360+08:00",
+            "sha256": "237a2f8d25ed1da4ff2c795f359e66e7d04212c778c3a637306709c1d93896e7"
+          },
+          {
+            "name": "detail_20261127_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261127&endDate=20261127&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261127&endDate=20261127&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-11-30T08:25:03.990381+08:00",
+            "receivedAt": "2026-11-30T08:25:04.305826+08:00",
+            "sha256": "b0700b17a44e0636f0d235162922a24bcc056cf42acdc9ae59a6a2deccafa87d"
+          }
+        ],
+        "detailRows": 2019,
+        "stockFinancingBuyCny": "69852849086",
+        "turnoverCny": "930379000000.00",
+        "financingBuyShare": "0.07507999329950482545285308460",
+        "balanceResidualCny": "26",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+        "receiptSha256": "a4354aa057d5ac3bf2a95dc2797c9cc86951da57f4ed1cb54698ee029dffd6fd",
+        "inputsSha256": "cf3fd00cefefeb31cf097250aa48537dc3dea91016193e7f159a1182b2a29e47",
+        "evidenceCutoffAt": "2026-11-30T08:52:00.819318+08:00",
+        "computedAt": "2026-11-30T08:52:06.762468+08:00",
+        "archivedAt": "2026-11-30T08:52:06.878292+08:00",
+        "sealDeadlineAt": "2026-11-30T08:55:00+08:00",
+        "archiveLeadSeconds": 1615.514759
+      }
+    },
+    {
+      "anchorDay": "2026-11-30",
+      "entryDay": "2026-12-01",
+      "eveningCutoffAt": "2026-11-30T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-01T08:25:05.048853+08:00",
+        "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+        "issues": {},
+        "plannedAt": "2026-12-01T08:25:00+08:00",
+        "financingBuyShare": "0.1006750152473727400270005559",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-11-30T19:40:02.291534+08:00",
+          "returnedDates": [
+            "2026-11-27"
+          ],
+          "rowCount": 1,
+          "sha256": "80fecedde1f72bac6b9d3138fa226836e220279e2f483f40f63cf79077548692",
+          "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261130_1",
+          "receivedAt": "2026-11-30T19:40:02.509810+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "956f06a22d0ff3d2c4c8e2911cf4ee4bae89e25581f82ddcf727d443374a484b",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be",
+        "attempt": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a",
+        "scheduledAt": "2026-12-01T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-11-30/20261201T002500Z-f1f8da7a/manifest.json",
+            "sha256": "af8e5d813fc5711dd62eacd698a0006f29539f790f0526534bbc40f2f9befb04"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be.json",
+            "sha256": "6ad07a4e98ca0bf96d629c425314281c4aeb3a0cc14fc41c6e9e4aeb17e9b0be"
+          }
+        ],
+        "receivedAt": "2026-12-01T08:25:03.927516+08:00",
+        "checkedAt": "2026-12-01T08:25:03.931171+08:00",
+        "archiveVerifiedAt": "2026-12-01T08:25:05.048853+08:00",
+        "requests": [
+          {
+            "name": "market_20261130",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-11-30&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-11-30&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-01T08:25:03.113879+08:00",
+            "receivedAt": "2026-12-01T08:25:03.164266+08:00",
+            "sha256": "23e87554b03afee9066054f836b51c25693dce0d64114021d2da46b29d84afd1"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261127&endDate=20261130&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261127&endDate=20261130&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-01T08:25:03.053439+08:00",
+            "receivedAt": "2026-12-01T08:25:03.113717+08:00",
+            "sha256": "8e0a6327fc096cfa717c104d33b05291e75840553ac6820c8f1222a87ebee4cb"
+          },
+          {
+            "name": "detail_20261130_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261130&endDate=20261130&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261130&endDate=20261130&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-01T08:25:03.164466+08:00",
+            "receivedAt": "2026-12-01T08:25:03.550283+08:00",
+            "sha256": "023f6cc2556da5803a0dd83f0270068cdcddf0e895603807f0bc4aad8ed90bfa"
+          },
+          {
+            "name": "detail_20261130_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261130&endDate=20261130&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261130&endDate=20261130&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-01T08:25:03.590768+08:00",
+            "receivedAt": "2026-12-01T08:25:03.927516+08:00",
+            "sha256": "42a62743ee5dd915ac2a2faef917af2cfdb6ad304dda38df8484ff0f17dda749"
+          }
+        ],
+        "detailRows": 2019,
+        "stockFinancingBuyCny": "110292801479",
+        "turnoverCny": "1095533000000.00",
+        "financingBuyShare": "0.1006750152473727400270005559",
+        "balanceResidualCny": "-23",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "e32f7143f9e38e9b3ae8e1e7306d59894fcea228c93bd2e47f0bc618d83099cd",
+        "receiptSha256": "6f2451f4367b78399e8c860f16a0e6d524299caf6cb9acba28b943bd3c39df17",
+        "inputsSha256": "81723071c7e21b05e2587f2bbed50a1fd3e529b12d7d39cd502024af1430cbcd",
+        "evidenceCutoffAt": "2026-12-01T08:52:00.819271+08:00",
+        "computedAt": "2026-12-01T08:52:08.540559+08:00",
+        "archivedAt": "2026-12-01T08:52:08.656688+08:00",
+        "sealDeadlineAt": "2026-12-01T08:55:00+08:00",
+        "archiveLeadSeconds": 1615.770418
+      }
+    },
+    {
+      "anchorDay": "2026-12-01",
+      "entryDay": "2026-12-02",
+      "eveningCutoffAt": "2026-12-01T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-02T08:25:05.895790+08:00",
+        "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+        "issues": {},
+        "plannedAt": "2026-12-02T08:25:00+08:00",
+        "financingBuyShare": "0.09160250310950665647242431169",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-01T19:40:03.094420+08:00",
+          "returnedDates": [
+            "2026-11-30"
+          ],
+          "rowCount": 1,
+          "sha256": "cd0d213da1eaea9b291207f7188dc4e8569180a3c256864c55a4bbb4cfa3ef96",
+          "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261201_1",
+          "receivedAt": "2026-12-01T19:40:03.331066+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "a9fd6ff1cc09f74dff434790855dea16b75474158357ed2173babe33d1bfae63",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705",
+        "attempt": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad",
+        "scheduledAt": "2026-12-02T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-01/20261202T002500Z-4bb083ad/manifest.json",
+            "sha256": "1384618e923c9683907ea4d4ae4157eccd74f222726a349516d42dda1319d670"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705.json",
+            "sha256": "f75cf0090f3b34275c7ffa4d875d3a8f93969a9f8ae4586193caa9f0f1385705"
+          }
+        ],
+        "receivedAt": "2026-12-02T08:25:04.781969+08:00",
+        "checkedAt": "2026-12-02T08:25:04.787801+08:00",
+        "archiveVerifiedAt": "2026-12-02T08:25:05.895790+08:00",
+        "requests": [
+          {
+            "name": "market_20261201",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-01&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-01&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-02T08:25:03.931762+08:00",
+            "receivedAt": "2026-12-02T08:25:03.985641+08:00",
+            "sha256": "8bfb6b61be200ad0ce1abd7218482daaafd3f69407d612e1b634dd5de300f1f4"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261130&endDate=20261201&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261130&endDate=20261201&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-02T08:25:03.870480+08:00",
+            "receivedAt": "2026-12-02T08:25:03.931619+08:00",
+            "sha256": "0030fd4e2dde2daeff517eed1af18ce5112819a4275581b387866ed733f42311"
+          },
+          {
+            "name": "detail_20261201_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261201&endDate=20261201&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261201&endDate=20261201&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-02T08:25:03.985854+08:00",
+            "receivedAt": "2026-12-02T08:25:04.419555+08:00",
+            "sha256": "5b14a6bf7c8a87def89ba4c3612403cad23db9e3c40f663a5f9a638f5ea18f5b"
+          },
+          {
+            "name": "detail_20261201_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261201&endDate=20261201&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261201&endDate=20261201&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-02T08:25:04.460361+08:00",
+            "receivedAt": "2026-12-02T08:25:04.781969+08:00",
+            "sha256": "32a509754dc9514f15d9d446e8ae30557c8eb112afeb23493f48791e09a01f91"
+          }
+        ],
+        "detailRows": 2019,
+        "stockFinancingBuyCny": "81350625769",
+        "turnoverCny": "888083000000.00",
+        "financingBuyShare": "0.09160250310950665647242431169",
+        "balanceResidualCny": "567123418",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "23fe2a0f734a4c807fdc91f4e264416d3c1334c23006b3fc127e6cedf26f2f5b",
+        "receiptSha256": "5b66f53c3d3350ecb3ae1234e878089a5762afc9ee2ae847455c57c1bfd9565e",
+        "inputsSha256": "ceda69376a5836a830ef4fd186301e62a1d7fc9da4968a5514068037ecb1fb25",
+        "evidenceCutoffAt": "2026-12-02T08:52:00.832416+08:00",
+        "computedAt": "2026-12-02T08:52:09.971653+08:00",
+        "archivedAt": "2026-12-02T08:52:10.058714+08:00",
+        "sealDeadlineAt": "2026-12-02T08:55:00+08:00",
+        "archiveLeadSeconds": 1614.936626
+      }
+    },
+    {
+      "anchorDay": "2026-12-02",
+      "entryDay": "2026-12-03",
+      "eveningCutoffAt": "2026-12-02T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-03T08:25:04.823721+08:00",
+        "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+        "issues": {},
+        "plannedAt": "2026-12-03T08:25:00+08:00",
+        "financingBuyShare": "0.09668700073405200292186171847",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-02T19:40:02.904463+08:00",
+          "returnedDates": [
+            "2026-12-01"
+          ],
+          "rowCount": 1,
+          "sha256": "bcabe28eebbe915e255eae267f82b02b1cc60eba843690f7b5c653b8d6b9493c",
+          "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261202_1",
+          "receivedAt": "2026-12-02T19:40:03.119928+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "81a8ddcdd419d193af2c3940254b0ef95bc410983c9fdffaa4a72ab2bb12458b",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350",
+        "attempt": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde",
+        "scheduledAt": "2026-12-03T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-02/20261203T002500Z-fca95fde/manifest.json",
+            "sha256": "c781cb4ae6a59e6ee6ec64c159978954d3b081f580c037cfa0cab8527f2ff36c"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350.json",
+            "sha256": "2c47d78ceb552f5acb78037fa9fb22eaeca6a57a93932fb8f41a992b50589350"
+          }
+        ],
+        "receivedAt": "2026-12-03T08:25:03.742981+08:00",
+        "checkedAt": "2026-12-03T08:25:03.746663+08:00",
+        "archiveVerifiedAt": "2026-12-03T08:25:04.823721+08:00",
+        "requests": [
+          {
+            "name": "market_20261202",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-02&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-02&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-03T08:25:02.922839+08:00",
+            "receivedAt": "2026-12-03T08:25:02.978613+08:00",
+            "sha256": "e33928be00a891386397419ad7fbf45dc3477447b0d17f81798fd53591e2cbd3"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261201&endDate=20261202&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261201&endDate=20261202&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-03T08:25:02.857769+08:00",
+            "receivedAt": "2026-12-03T08:25:02.922697+08:00",
+            "sha256": "4fac91a951b9337460bf60cc1e071726536d403068c8d49010f71f3cd4f990bf"
+          },
+          {
+            "name": "detail_20261202_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261202&endDate=20261202&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261202&endDate=20261202&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-03T08:25:02.978899+08:00",
+            "receivedAt": "2026-12-03T08:25:03.357997+08:00",
+            "sha256": "5e90987f57a5ff38f7e4c9986d4afed0154855fa84a8f2f1dfad24d4da804388"
+          },
+          {
+            "name": "detail_20261202_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261202&endDate=20261202&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261202&endDate=20261202&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-03T08:25:03.406762+08:00",
+            "receivedAt": "2026-12-03T08:25:03.742981+08:00",
+            "sha256": "22905965c14fe57b93d06736b410968e2a2e3e60fc55212ca08a14582a57c648"
+          }
+        ],
+        "detailRows": 2020,
+        "stockFinancingBuyCny": "80874131825",
+        "turnoverCny": "836453000000.00",
+        "financingBuyShare": "0.09668700073405200292186171847",
+        "balanceResidualCny": "413026187",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "4aaeaa700c56ad387d6dcc6aebb0f0966bb5c8c6e4ee8a72bf84382d15406068",
+        "receiptSha256": "0d6b7db9a9291d91e64cf3a887de8b3695b6b8604c6117367cbce434849797ff",
+        "inputsSha256": "95569a6c90e6c293bd9d1ed1bc55d3aa4b560561e539ccbeaacfac5d510afae4",
+        "evidenceCutoffAt": "2026-12-03T08:52:00.828647+08:00",
+        "computedAt": "2026-12-03T08:52:11.606949+08:00",
+        "archivedAt": "2026-12-03T08:52:11.676383+08:00",
+        "sealDeadlineAt": "2026-12-03T08:55:00+08:00",
+        "archiveLeadSeconds": 1616.004926
+      }
+    },
+    {
+      "anchorDay": "2026-12-03",
+      "entryDay": "2026-12-04",
+      "eveningCutoffAt": "2026-12-03T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-04T08:25:04.525969+08:00",
+        "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+        "issues": {},
+        "plannedAt": "2026-12-04T08:25:00+08:00",
+        "financingBuyShare": "0.09382530357933766552534112927",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-03T19:40:08.719638+08:00",
+          "returnedDates": [
+            "2026-12-02"
+          ],
+          "rowCount": 1,
+          "sha256": "19d9aede1efcc0822c7b1d8ebbc2f9d4ae90edd463539b2cd27b130f5593027b",
+          "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261203_1",
+          "receivedAt": "2026-12-03T19:40:08.939635+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "07ddf11b8870359ed3a6b346c33789f3ae674d2fef6155c976b465427c221aa6",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379",
+        "attempt": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830",
+        "scheduledAt": "2026-12-04T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-03/20261204T002500Z-9dc3b830/manifest.json",
+            "sha256": "75d72c3092af7f1368ed4ddd34333fb6adac50fbf22663e4f7d527dea18895a9"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379.json",
+            "sha256": "9dbc448a7ab760e58539dee94e9e10b936808168af7994395454ef5398f59379"
+          }
+        ],
+        "receivedAt": "2026-12-04T08:25:03.460234+08:00",
+        "checkedAt": "2026-12-04T08:25:03.466023+08:00",
+        "archiveVerifiedAt": "2026-12-04T08:25:04.525969+08:00",
+        "requests": [
+          {
+            "name": "market_20261203",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-03&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-03&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-04T08:25:02.657133+08:00",
+            "receivedAt": "2026-12-04T08:25:02.711749+08:00",
+            "sha256": "9deb41a59866bb713bcaa48aec10ca7bfe40440c0005016d3078c9fedaff1b7e"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261202&endDate=20261203&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261202&endDate=20261203&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-04T08:25:02.592385+08:00",
+            "receivedAt": "2026-12-04T08:25:02.656993+08:00",
+            "sha256": "02de7b42e086e5d4f5540f53edd2b89a9fefc3a22da50bc12a30cf5cda95bd4f"
+          },
+          {
+            "name": "detail_20261203_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261203&endDate=20261203&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261203&endDate=20261203&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-04T08:25:02.711959+08:00",
+            "receivedAt": "2026-12-04T08:25:03.099071+08:00",
+            "sha256": "057946742218609e6f0b4feb2769c01ad51aebdfcf4ee9a8d4a6cf54de1c00f1"
+          },
+          {
+            "name": "detail_20261203_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261203&endDate=20261203&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261203&endDate=20261203&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-04T08:25:03.142475+08:00",
+            "receivedAt": "2026-12-04T08:25:03.460234+08:00",
+            "sha256": "94e2eb2690c270f2f321c63f36d9c64e19ddb63ff8fdc43cae09808a871247e3"
+          }
+        ],
+        "detailRows": 2020,
+        "stockFinancingBuyCny": "68423885316",
+        "turnoverCny": "729269000000.00",
+        "financingBuyShare": "0.09382530357933766552534112927",
+        "balanceResidualCny": "17",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "cdbbf5270c254e87db67fec17ae0dc154e6b641c0d062660b018500137ded0d1",
+        "receiptSha256": "d11de92d70de9a69cb09d1acb49fef50d8cfad68818512144068d83ef989caf5",
+        "inputsSha256": "884eb6d075a7eecc0e08704bbb2afe12e3604983e8fb8a5b4f87fd0b4f91b1a7",
+        "evidenceCutoffAt": "2026-12-04T08:52:00.836611+08:00",
+        "computedAt": "2026-12-04T08:52:12.953485+08:00",
+        "archivedAt": "2026-12-04T08:52:13.150704+08:00",
+        "sealDeadlineAt": "2026-12-04T08:55:00+08:00",
+        "archiveLeadSeconds": 1616.310642
+      }
+    },
+    {
+      "anchorDay": "2026-12-04",
+      "entryDay": "2026-12-07",
+      "eveningCutoffAt": "2026-12-04T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-05T08:25:04.835303+08:00",
+        "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+        "issues": {},
+        "plannedAt": "2026-12-05T08:25:00+08:00",
+        "financingBuyShare": "0.08760657740493558236919080500",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-04T19:40:03.022741+08:00",
+          "returnedDates": [
+            "2026-12-03"
+          ],
+          "rowCount": 1,
+          "sha256": "ba84fad159cd6d0974358fb9754a1a0ebb17c4201ff0c39602fab3cb5100489c",
+          "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261204_1",
+          "receivedAt": "2026-12-04T19:40:03.220817+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "de42c28dd162379c9d52b41c8ab7fc0811560473fa313a9ee4c6a2544d7f31d6",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+        "attempt": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c",
+        "scheduledAt": "2026-12-07T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-04/20261207T002500Z-31b1997c/manifest.json",
+            "sha256": "b6cb7420848b634d41f9a09f6702fa37b6d55f06ce32635a74527b688d143bae"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf.json",
+            "sha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf"
+          }
+        ],
+        "receivedAt": "2026-12-07T08:25:03.647653+08:00",
+        "checkedAt": "2026-12-07T08:25:03.651136+08:00",
+        "archiveVerifiedAt": "2026-12-07T08:25:04.612335+08:00",
+        "requests": [
+          {
+            "name": "market_20261204",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-04&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-04&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-07T08:25:02.850667+08:00",
+            "receivedAt": "2026-12-07T08:25:02.901156+08:00",
+            "sha256": "fcfae67241ffcc3509478cca51cbaef0648f572291baf40768534ce03cf086b6"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261203&endDate=20261204&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261203&endDate=20261204&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-07T08:25:02.789724+08:00",
+            "receivedAt": "2026-12-07T08:25:02.850501+08:00",
+            "sha256": "22cb1b9f25935c8aed53ccfd07436b26d8bc875f5f94ff3ff259a7201668ec84"
+          },
+          {
+            "name": "detail_20261204_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261204&endDate=20261204&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261204&endDate=20261204&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-07T08:25:02.901376+08:00",
+            "receivedAt": "2026-12-07T08:25:03.292909+08:00",
+            "sha256": "7c01a755fc98f110fd305e3f3055fcf8cb4f8751dcc056be11f2b0fbdc5a7ac9"
+          },
+          {
+            "name": "detail_20261204_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261204&endDate=20261204&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261204&endDate=20261204&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-07T08:25:03.335217+08:00",
+            "receivedAt": "2026-12-07T08:25:03.647653+08:00",
+            "sha256": "74730c80903b6ba392fda0a74c3ecaeb351f078c35f63e2d0e1ee298b09d2b59"
+          }
+        ],
+        "detailRows": 2020,
+        "stockFinancingBuyCny": "81884290982",
+        "turnoverCny": "934682000000.00",
+        "financingBuyShare": "0.08760657740493558236919080500",
+        "balanceResidualCny": "-87",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+        "receiptSha256": "31cec52a36be115d077934d9a38201ef326c14a96dcc9d21fb764f07a31cb721",
+        "inputsSha256": "46a5d99d1b76f266777daf4c878db4e1ce3a79647772d15a4e6e2103ebfef653",
+        "evidenceCutoffAt": "2026-12-07T08:52:00.859661+08:00",
+        "computedAt": "2026-12-07T08:52:14.110640+08:00",
+        "archivedAt": "2026-12-07T08:52:14.187945+08:00",
+        "sealDeadlineAt": "2026-12-07T08:55:00+08:00",
+        "archiveLeadSeconds": 1616.247326
+      }
+    },
+    {
+      "anchorDay": "2026-12-07",
+      "entryDay": "2026-12-08",
+      "eveningCutoffAt": "2026-12-07T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-08T08:25:05.062468+08:00",
+        "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+        "issues": {},
+        "plannedAt": "2026-12-08T08:25:00+08:00",
+        "financingBuyShare": "0.08005148056021462449569647366",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-07T19:40:02.872691+08:00",
+          "returnedDates": [
+            "2026-12-04"
+          ],
+          "rowCount": 1,
+          "sha256": "ea815ed6b744071aa3a32ea73ce100955791409e5578a9cbbe2d456c4c88b1e5",
+          "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261207_1",
+          "receivedAt": "2026-12-07T19:40:03.081235+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "736486c2cc8d6a59ca71907bc7c04f9083728439443bfd1f00f9378daa2f5f66",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271",
+        "attempt": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45",
+        "scheduledAt": "2026-12-08T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-07/20261208T002500Z-6b2a2a45/manifest.json",
+            "sha256": "13906ea4750cc8b4277b6eca7e97d022f716fcd9d8367929ec7a130f61ba4750"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271.json",
+            "sha256": "d37ec579f5fd6d92e87a40f620872a3cec8c7adde0236910d8b85ba44f9bf271"
+          }
+        ],
+        "receivedAt": "2026-12-08T08:25:04.055065+08:00",
+        "checkedAt": "2026-12-08T08:25:04.059160+08:00",
+        "archiveVerifiedAt": "2026-12-08T08:25:05.062468+08:00",
+        "requests": [
+          {
+            "name": "market_20261207",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-07&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-07&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-08T08:25:03.232695+08:00",
+            "receivedAt": "2026-12-08T08:25:03.291259+08:00",
+            "sha256": "7825ee5e81c63ec3a3742d6761e2574a2fa4ef6b4d8b294a0f0d72cfafc9a55e"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261204&endDate=20261207&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261204&endDate=20261207&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-08T08:25:03.169529+08:00",
+            "receivedAt": "2026-12-08T08:25:03.232487+08:00",
+            "sha256": "3e1cebd2752d8b669b9e5dd861fb16103cf5f71bdcbedf97e0eb7c9af41c63a7"
+          },
+          {
+            "name": "detail_20261207_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261207&endDate=20261207&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261207&endDate=20261207&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-08T08:25:03.291484+08:00",
+            "receivedAt": "2026-12-08T08:25:03.674930+08:00",
+            "sha256": "724d634f3c896fb5a71209e5e20a55bb8d9fbfeaa797e5a41f3380f7b231435c"
+          },
+          {
+            "name": "detail_20261207_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261207&endDate=20261207&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261207&endDate=20261207&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-08T08:25:03.722107+08:00",
+            "receivedAt": "2026-12-08T08:25:04.055065+08:00",
+            "sha256": "7d02ee02dc9b9fed5ee42c8774c0df2499ffafa8b1083a4740635a26f9c5b833"
+          }
+        ],
+        "detailRows": 2020,
+        "stockFinancingBuyCny": "58752423282",
+        "turnoverCny": "733933000000.00",
+        "financingBuyShare": "0.08005148056021462449569647366",
+        "balanceResidualCny": "42",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "a28ed6b77c62a0eae436d87f258372d506a21baedae0ef98140bf534b41d7351",
+        "receiptSha256": "301fd30f59131dfa4faa8cb11397e93c860fbe7fcd596ef4df4f43d7e4737422",
+        "inputsSha256": "f41a92d64fdb38be1695457d7dd793d72066b4ce42ad5215f66cdda41bb6053b",
+        "evidenceCutoffAt": "2026-12-08T08:52:00.846511+08:00",
+        "computedAt": "2026-12-08T08:52:14.812124+08:00",
+        "archivedAt": "2026-12-08T08:52:14.886875+08:00",
+        "sealDeadlineAt": "2026-12-08T08:55:00+08:00",
+        "archiveLeadSeconds": 1615.784043
+      }
+    },
+    {
+      "anchorDay": "2026-12-08",
+      "entryDay": "2026-12-09",
+      "eveningCutoffAt": "2026-12-08T22:20:00+08:00",
+      "verifiedByEveningCutoff": false,
+      "firstScheduledArchive": {
+        "status": "on_time",
+        "readyAt": "2026-12-09T08:25:04.915770+08:00",
+        "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+        "issues": {},
+        "plannedAt": "2026-12-09T08:25:00+08:00",
+        "financingBuyShare": "0.08723151514951863604582369709",
+        "shareMatchesUsedArchive": true
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-08T19:40:02.751432+08:00",
+          "returnedDates": [
+            "2026-12-07"
+          ],
+          "rowCount": 1,
+          "sha256": "7b514845472f9c4df1ac5bca2ad74e0adcaf26d084b3f7e603503460eb32f3e4",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261208_1",
+          "receivedAt": "2026-12-08T19:40:02.977314+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "bed1ab20e1719830bc84f2f3d42bbccad61aa02a11e53a38b031ff1ddbddf32b",
+          "scheduled": true
+        }
+      },
+      "source": {
+        "archiveSha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07",
+        "attempt": "reports/research-observation/runs/2026-12-08/20261209T002500Z-72a01c47",
+        "scheduledAt": "2026-12-09T08:25:00+08:00",
+        "evidence": [
+          {
+            "root": "observations",
+            "path": "reports/research-observation/runs/2026-12-08/20261209T002500Z-72a01c47/manifest.json",
+            "sha256": "164bdf5590b075120689afa7821bdcadf7c78336a944ed59d13afcb25d4439ed"
+          },
+          {
+            "root": "archive",
+            "path": "snapshots/d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07.json",
+            "sha256": "d3690d2b3618596b5c84acd2f26e692a6e1cf3b574bf1571fcfa5f79aba82e07"
+          }
+        ],
+        "receivedAt": "2026-12-09T08:25:03.888007+08:00",
+        "checkedAt": "2026-12-09T08:25:03.894161+08:00",
+        "archiveVerifiedAt": "2026-12-09T08:25:04.915770+08:00",
+        "requests": [
+          {
+            "name": "market_20261208",
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-08&isPagination=false",
+            "finalUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-08&isPagination=false",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-09T08:25:03.067700+08:00",
+            "receivedAt": "2026-12-09T08:25:03.115126+08:00",
+            "sha256": "6fd844cb87be156c3d1bc8614c36b61a3069c111c1ebf4b3ddc7cfb82755a74e"
+          },
+          {
+            "name": "margin",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261207&endDate=20261208&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261207&endDate=20261208&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-09T08:25:03.002687+08:00",
+            "receivedAt": "2026-12-09T08:25:03.067544+08:00",
+            "sha256": "a673c69350bd09161469c4e286ffdc1f8fa977abc0ef53c28a700bda220194b6"
+          },
+          {
+            "name": "detail_20261208_1",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261208&endDate=20261208&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261208&endDate=20261208&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-09T08:25:03.115346+08:00",
+            "receivedAt": "2026-12-09T08:25:03.521723+08:00",
+            "sha256": "d5f7f48ed484e5076f6bf57a95a4ab508605e099a4e1e289e63826475e5aae93"
+          },
+          {
+            "name": "detail_20261208_2",
+            "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261208&endDate=20261208&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261208&endDate=20261208&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=2",
+            "httpStatus": 200,
+            "requestedAt": "2026-12-09T08:25:03.565259+08:00",
+            "receivedAt": "2026-12-09T08:25:03.888007+08:00",
+            "sha256": "6333cf8857d5f4baf5f8318cd2d7f6149c53bf58179d8aa49914ca8b0cbfd29b"
+          }
+        ],
+        "detailRows": 2020,
+        "stockFinancingBuyCny": "64875822447",
+        "turnoverCny": "743720000000.00",
+        "financingBuyShare": "0.08723151514951863604582369709",
+        "balanceResidualCny": "15",
+        "reconciledFinancingNetCny": null
+      },
+      "decision": {
+        "archiveSha256": "734aed3615aa0a09d6acc16d71a0a3d45d8765b0b4084f81ae59aef135b23f59",
+        "receiptSha256": "fe633486792ddd831580e9542d10afe8343dbe51b5cf90a8ecc8840037d950a7",
+        "inputsSha256": "7dde894a83827fa2fb1f6128f9432fbc75ce823e25037b0e442968169b3bfe2a",
+        "evidenceCutoffAt": "2026-12-09T08:52:00.861704+08:00",
+        "computedAt": "2026-12-09T08:52:15.231554+08:00",
+        "archivedAt": "2026-12-09T08:52:15.311051+08:00",
+        "sealDeadlineAt": "2026-12-09T08:55:00+08:00",
+        "archiveLeadSeconds": 1615.945934
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "anchorDay": "2026-12-09",
+      "entryDay": "2026-12-10",
+      "decisionStatus": "pending",
+      "scheduledSealDeadlineAt": "2026-12-10T08:55:00+08:00",
+      "firstScheduledArchive": {
+        "status": "missing",
+        "readyAt": null,
+        "archiveSha256": null,
+        "issues": {
+          "margin": "Incomplete or inconsistent adjacent-session financing summary"
+        }
+      },
+      "lastHttp200MissingDate": {
+        "margin": {
+          "request": "margin",
+          "receivedAt": "2026-12-09T19:40:04.439764+08:00",
+          "returnedDates": [
+            "2026-12-08"
+          ],
+          "rowCount": 1,
+          "sha256": "edfc49331a73ce91ec73a406bd72d4b50030469f1e5fefdb1835680c4bfc42cc",
+          "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+          "scheduled": true
+        },
+        "margin_detail": {
+          "request": "detail_20261209_1",
+          "receivedAt": "2026-12-09T19:40:04.656789+08:00",
+          "returnedDates": [],
+          "rowCount": 0,
+          "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036",
+          "archiveSha256": "d9cf6b8c3a44f6cadd66bc25a08f583df7e28d62cac8b423573f29d1859d18c5",
+          "scheduled": true
+        }
+      },
+      "archiveIssues": []
+    }
+  ]
+}
