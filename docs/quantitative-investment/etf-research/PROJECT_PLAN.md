@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+Ubuntu 封存、GitHub 原件和读回回执可通过同一条只读对账核验。已用账户及独立批次各三个真实 Git 提交复验阶段差异。[发布阶段报告](reports/2026-12-10-publication-progress-audit/README.md)
+
 新增盘前分组的归档时点复演入口。用第 13 批核验 ETF 先就绪、两融晚到、纯传输失败回退及仅量价基线通过的实际案例，沿用冻结输入门槛。[逐项复算](reports/2026-12-10-variant-readiness/README.md)
 
 原 18 户 11 月 9 日至 12 月 7 日的 20 份标准读回已补登，历史实际可见时间可逐项复算；原先三份回执保留。Ubuntu 运行库存已有 23 份。[回执与隔离恢复](reports/2026-12-10-forward-account-readback-backfill/README.md)

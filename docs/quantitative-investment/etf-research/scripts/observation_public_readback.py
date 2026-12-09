@@ -106,8 +106,7 @@ def public_readback_selection(project, observed):
     return proof, catalog
 
 
-def verify_fetched_objects(root, commit, paths, remote, *, expected_hashes=None):
-    """Read exact blobs from a commit reached through the public GitHub branch."""
+def fetch_public_tip(root, remote):
     def git(*arguments):
         return subprocess.check_output(['git', *arguments],cwd=root)
 
@@ -116,17 +115,37 @@ def verify_fetched_objects(root, commit, paths, remote, *, expected_hashes=None)
                    f'git@github.com:{GITHUB}.git',f'ssh://git@github.com/{GITHUB}.git'):
         raise ValueError('Read-back remote must resolve to the configured public GitHub repository')
     git('fetch','--no-tags','--no-recurse-submodules','--',remote,BRANCH_REF)
-    branch_tip = git('rev-parse','--verify','FETCH_HEAD').decode('ascii').strip()
+    return git('rev-parse','--verify','FETCH_HEAD').decode('ascii').strip()
+
+
+def require_public_ancestor(root, commit, branch_tip):
     contains = subprocess.run(['git','merge-base','--is-ancestor',commit,branch_tip],cwd=root,check=False)
     if contains.returncode:
         raise ValueError('Requested commit is not in the fetched GitHub publication branch')
+
+
+def verify_fetched_objects(root, commit, paths, remote, *, expected_hashes=None):
+    """Read exact blobs from a commit reached through the public GitHub branch."""
+    branch_tip = fetch_public_tip(root,remote)
+    require_public_ancestor(root,commit,branch_tip)
     compare_git_blobs(root,commit,paths,expected_hashes)
     return dict(readbackTransport='git',readbackBranchTip=branch_tip)
 
 
 def compare_git_blobs(root, commit, paths, expected_hashes):
+    for name, digest in git_blob_hashes(root,commit,paths).items():
+        expected = sha(safe_path(root,name)) if expected_hashes is None else expected_hashes[name]
+        if digest != expected:
+            raise ValueError('GitHub read-back differs: '+name)
+
+
+def git_blob_hashes(root, commit, paths):
+    """Hash one pinned Git tree's blobs, preserving absent paths as unknown."""
     def compare(stream, name):
-        header = stream.readline().split()
+        line = stream.readline()
+        if line.endswith(b' missing\n'):
+            return None
+        header = line.split()
         if len(header)!=3 or header[1]!=b'blob' or not header[2].isdigit():
             raise ValueError('GitHub read-back differs: '+name)
         remaining = int(header[2])
@@ -137,9 +156,9 @@ def compare_git_blobs(root, commit, paths, expected_hashes):
                 raise ValueError('GitHub read-back ended early: '+name)
             digest.update(block)
             remaining -= len(block)
-        expected = sha(safe_path(root,name)) if expected_hashes is None else expected_hashes[name]
-        if stream.read(1)!=b'\n' or digest.hexdigest()!=expected:
+        if stream.read(1)!=b'\n':
             raise ValueError('GitHub read-back differs: '+name)
+        return digest.hexdigest()
 
     paths = tuple(paths)
     with TemporaryFile() as requests:
@@ -150,10 +169,10 @@ def compare_git_blobs(root, commit, paths, expected_hashes):
         requests.seek(0)
         with subprocess.Popen(['git','cat-file','--batch'],cwd=root,stdin=requests,stdout=subprocess.PIPE) as process:
             try:
-                for name in paths:
-                    compare(process.stdout,name)
+                hashes = {name:compare(process.stdout,name) for name in paths}
                 if process.stdout.read(1) or process.wait():
                     raise ValueError('GitHub read-back did not return the requested blobs')
+                return hashes
             except BaseException:
                 process.kill()
                 raise

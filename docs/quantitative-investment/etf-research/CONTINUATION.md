@@ -1,5 +1,9 @@
 # 自主接续入口
 
+发布接续新增 Ubuntu 与 GitHub 的三阶段只读对账。可定位封存待发布、原件已有但读回未登记或回执尚未同步。当前 13 个独立批次及 23 次正式账户发布均已核对。[实际 Git 历史复验](reports/2026-12-10-publication-progress-audit/README.md)
+
+两端墙钟往返复核约差 42 秒。Ubuntu 定时记录、Windows 的 Git 核验记录仍按各自原时点保存，跨主机发布用时等待同一时钟基准核验。[时钟读数](reports/2026-12-10-publication-progress-audit/clock-comparison.json)
+
 公开归档已能逐次复演锚点证据对五个分组的实际影响。12 月 9 日晚的部分归档只让量价基线可用，12 月 10 日正式结果继续按早间回执核对。[分组时点和原证据](reports/2026-12-10-variant-readiness/README.md)
 
 原 18 户 23 份正式发布已全部登记 GitHub 读回。新增 20 份按实际读回时点补录，23 份回执及 944 个来源文件隔离恢复通过。后续正式发布继续逐日登记。[历史补登与 Ubuntu 对账](reports/2026-12-10-forward-account-readback-backfill/README.md)

@@ -142,5 +142,7 @@ PYTHONPATH=src:scripts python scripts/sync_observation_public_catalog.py \
 
 命令核对当前目录前缀、读回回执、完整批次和 Ubuntu 封存链。批次和回执落盘后才原子替换目录。中断后，复验前一次已复制的批次，再继续补齐。发生冲突时保留原目录和现有文件。公开目录同步由发布工作流调用，工作台即时读取。收尾在 `/api/v1/research/observation` 核对 `publicEvidence`，并在工作台核对时间。[真实批次及失败演练](../reports/2026-12-04-public-catalog-sync/README.md)
 
+日常接续可先用 `capture_publication_inventory.py` 生成 Ubuntu 只读清单，再用 `audit_publication_progress.py` 对照 GitHub，核实原件、目录与读回回执各自完成到哪一步。两条命令共用现有封存和原件核验逻辑。[日常对账命令和真实历史验收](../reports/2026-12-10-publication-progress-audit/README.md)
+
 
 发布准备和工作台同步会保留上一版已有 GitHub 读回证明的目录原字节。历史目录以 SHA256 命名，恢复时与读回回执一并验收。工作台的「GitHub 公开证据」可按北京时间回看，Agent 在同一接口传入 `asOf`。查询只能使用该时点已经完成 GitHub 读回复核的目录。批次取证截止与 GitHub 实际读回时间分别记录。[历史切换验收](../reports/2026-12-04-public-readback-history/README.md)
