@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+夜间备份可从原 systemd 回执自动选取实际第二盘快照，与已读回 GitHub 的证据逐项对账，并报告截止前漏导出的回执。第 13 批 106 份回执与恢复原件匹配。[隔离恢复验收](reports/2026-12-10-night-backup-reconciliation/README.md)
+
 夜间五日标签严格验收已核对封存前对账引用的实际归档、截止及当时可见的盘前决定与开盘回执。第四窗原件和三种引用错误已复算。[归档链验收](reports/2026-12-10-preseal-public-prefix/README.md)
 
 工作台首屏已并列显示 18 户估值日、四只 ETF 回测行情截止和独立研究最近合格日。桌面、手机和 Agent 已同源核验，缺证与刷新失败有明确状态。[上线与对账](reports/2026-12-10-workbench-data-status/README.md)

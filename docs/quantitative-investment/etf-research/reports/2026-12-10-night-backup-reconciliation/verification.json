@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "verified",
+  "asOf": "2026-12-09T14:26:16.488898+00:00",
+  "publication": {
+    "status": "verified",
+    "through": "2026-12-09T14:20:00.661836+00:00",
+    "verifiedAt": "2026-12-09T14:26:16.488898+00:00",
+    "batchCount": 13,
+    "batchId": "20261209T142000661836Z-19e2a663",
+    "commit": "ae99b464b7cefdf89c52e419f23ffe3827500fe0",
+    "catalogSha256": "9de06684933a3897e2e93e5b096483ac3332998e2e04b617341f1a536b97c19c",
+    "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+    "catalogUrl": "https://github.com/weiaijie/blog/blob/ae99b464b7cefdf89c52e419f23ffe3827500fe0/docs/quantitative-investment/etf-research/reports/research-observation-publication/catalog.json"
+  },
+  "batchId": "20261209T142000661836Z-19e2a663",
+  "scheduledExportAt": "2026-12-09T14:20:00.573452+00:00",
+  "backupInvocation": "b58060dd7d7b4088930d8ce4c9f99330",
+  "backupFinishedAt": "2026-12-09T14:20:39.084675+00:00",
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "recovered": {
+    "snapshot": "d5ab61b404cc25badc630f0305df2c5a8f207307d3c4831ae0dece9db56951df",
+    "cutoff": "2026-12-09T14:20:07.668524+00:00",
+    "nightExports": {
+      "batchCount": 13,
+      "registeredBatchCount": 13,
+      "through": "2026-12-09T14:20:00.661836+00:00",
+      "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08"
+    },
+    "nightReceiptCoverage": {
+      "nightReceipts": 106,
+      "liveOnlyReceipts": 0,
+      "nightLabelReceipts": 4
+    },
+    "restored": {
+      "asOf": "2026-12-09T14:20:07.668524+00:00",
+      "after": null,
+      "receipts": {
+        "calendar-watch": 24,
+        "decisions": 8,
+        "evaluation": 13,
+        "labels": 4,
+        "monthly": 1,
+        "observation": 37,
+        "origin": 1,
+        "opening": 16,
+        "policy_review": 2
+      },
+      "archives": 103,
+      "files": 1155,
+      "restoredArchiveFiles": 2694,
+      "activates_services": false
+    },
+    "exportTrigger": {
+      "unit": "etf-research-observation-export.service",
+      "invocationId": "19e2a6635a334a5d9e6426a40f7afed9",
+      "batchId": "20261209T142000661836Z-19e2a663"
+    }
+  },
+  "matchedPublicFiles": {
+    "ledger": 2804,
+    "archive": 1044
+  },
+  "receiptCoverage": {
+    "matchingReceipts": 106,
+    "readyButAbsentFromExport": [],
+    "readyAfterExportCutoff": []
+  },
+  "sourceStates": {
+    "observationPhases": {
+      "complete": 16,
+      "partial": 21
+    },
+    "labelStatuses": {
+      "evidence_complete": 4
+    }
+  },
+  "validation": {
+    "checkedAt": "2026-12-09T20:00:29.309083+00:00",
+    "tests": 13,
+    "storedSnapshotFiles": 3797,
+    "productionJournalsMatch": true,
+    "preReadbackRejected": true,
+    "sourceManifests": 549,
+    "sourceFiles": 8891,
+    "journalSha256": {
+      "export-journal.jsonl": "2c4ca1478d4440a672e8ea23681b0160d1171eb497d2b2ddd1e2b6521303c56f",
+      "backup-journal.jsonl": "52bef038810d17b9b3ce6bce552053830540dfaaf6091a35377e35f3aac91ac8"
+    }
+  }
+}
