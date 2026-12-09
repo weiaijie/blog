@@ -130,6 +130,8 @@ python scripts/run_scheduled.py --through 2026-11-24 \
 每次更新公开批次后，从 redesign-pc 读回确切提交。在能够连接 GitHub 的工作副本运行
 `python scripts/observation_public_readback.py --commit <完整提交SHA> --git-remote origin`。命令逐件核对公开目录、批次回执及基础包和各批清单声明的全部文件，完成后以真实读回时间登记。已登记目录可用 `--recheck` 补验并输出独立结果。新批次覆盖目录前会保存旧目录的原始字节。可以在 Ubuntu 用 `audit_observation_repository.py --live-spool` 单独复核封存链和恢复能力，也可在执行读回时传入 `--live-spool <目录>`。[第 13 批完整补验](../reports/2026-12-10-verified-public-evidence-blobs/README.md)
 
+Windows 完成 GitHub 原件核验后，加 `--clock-host ubuntu-server` 以 Ubuntu 已同步的 UTC 登记时点。回执保留 Windows 发起取样及收到响应的时间，跨主机比较使用相同基准。[实测取样和回执](../reports/2026-12-10-readback-clock-reference/README.md)
+
 如 GitHub 原文下载超时，可在有 GitHub 连接的工作副本加 `--git-remote origin`。命令从 GitHub 拉取 `redesign-pc`，验证提交位于该分支后逐字节核对对应的 Git 对象，读回回执登记实际使用的传输方式和分支头。
 
 到账户发布候选、Git 提交和 GitHub 读回均已核对后，将完整发布副本及相应读回回执放到 Ubuntu 的隔离目录。现行夜间流程可用下列命令同步公开证据：

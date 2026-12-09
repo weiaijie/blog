@@ -1,7 +1,6 @@
 """GitHub read-back proof for the public independent observation catalog."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -11,6 +10,7 @@ from tempfile import TemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
 
+from readback_clock import check_readback_clock, readback_time
 from etf_research.evidence_archive import (
     PUBLIC_OBSERVATION_CATALOG as CATALOG, public_catalog_history, public_catalog_history_path,
     public_catalog_proof_path as proof_path, safe_path,
@@ -33,6 +33,7 @@ def checked_readback(root, catalog, catalog_hash, observed):
     except (OSError, ValueError):
         return dict(status='unverified')
     try:
+        check_readback_clock(proof)
         head = catalog['batches'][-1]
         receipt_path = safe_path(root, head['receipt'])
         receipt_bytes = receipt_path.read_bytes()
@@ -54,6 +55,8 @@ def checked_readback(root, catalog, catalog_hash, observed):
             return dict(status='awaiting_readback')
         result = {key: proof[key] for key in ('through', 'verifiedAt', 'batchCount', 'batchId',
                                              'commit', 'catalogSha256', 'manifestSha256')}
+        if 'verificationClock' in proof:
+            result['clockSource'] = proof['verificationClock']['source']
         if proof.get('readbackScope') == 'complete_evidence_chain':
             result['readbackScope'] = proof['readbackScope']
             result['filesReadBack'] = proof['filesReadBack']
@@ -198,7 +201,7 @@ def public_file_hashes(root, catalog, catalog_hash):
     return files
 
 
-def verify_public_readback(root, commit, live_spool, *, git_remote=None):
+def verify_public_readback(root, commit, live_spool, *, git_remote=None, clock_host=None):
     if not COMMIT.fullmatch(commit):
         raise ValueError('A full GitHub commit SHA is required')
     catalog_bytes = safe_path(root,CATALOG).read_bytes()
@@ -226,13 +229,16 @@ def verify_public_readback(root, commit, live_spool, *, git_remote=None):
         transport = {}
     else:
         transport = verify_fetched_objects(root,commit,paths,git_remote,expected_hashes=files)
+    clock = readback_time(clock_host)
     if sha(root/CATALOG) != catalog_hash:
         raise ValueError('Local catalog advanced during read-back')
-    return dict(schemaVersion=1, commit=commit, verifiedAt=datetime.now(timezone.utc).isoformat(),
+    if instant(clock['verifiedAt']) < instant(receipt['sealedAt']):
+        raise ValueError('GitHub read-back time precedes the Ubuntu archive seal')
+    return dict(schemaVersion=1, commit=commit,
                 through=receipt['asOf'], catalogSha256=catalog_hash,
                 manifestSha256=catalog['head']['manifestSha256'], batchCount=len(catalog['batches']),
                 batchId=catalog['head']['batchId'], readbackScope='complete_evidence_chain',
-                filesReadBack=len(paths), **transport)
+                filesReadBack=len(paths), **transport, **clock)
 
 
 if __name__ == '__main__':
@@ -241,9 +247,20 @@ if __name__ == '__main__':
     parser.add_argument('--live-spool', type=Path, help='Also compare the Ubuntu export spool')
     parser.add_argument('--git-remote', help='Fetch the verified GitHub branch and compare its Git blobs')
     parser.add_argument('--recheck', action='store_true', help='Print a full verification without registering a new receipt')
+    parser.add_argument('--clock-host', help='Sample a synchronized Ubuntu SSH clock after GitHub verification')
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
-    proof = verify_public_readback(project, args.commit, args.live_spool, git_remote=args.git_remote)
-    if not args.recheck:
-        create(project/proof_path(proof['catalogSha256']), proof)
+    raw = safe_path(project,CATALOG).read_bytes()
+    digest = sha256(raw).hexdigest()
+    original = safe_path(project,proof_path(digest))
+    if not args.recheck and original.is_file():
+        proof = read(original)
+        if (proof['commit']!=args.commit or checked_readback(project,json.loads(raw),digest,
+                                                             instant(proof['verifiedAt']))['status']!='verified'):
+            parser.error('The existing catalog read-back does not match the requested commit')
+    else:
+        proof = verify_public_readback(project,args.commit,args.live_spool,git_remote=args.git_remote,
+                                       clock_host=args.clock_host)
+        if not args.recheck:
+            create(project/proof_path(proof['catalogSha256']),proof)
     print(json.dumps(proof))

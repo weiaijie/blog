@@ -1,5 +1,7 @@
 # 自主接续入口
 
+后续 Windows GitHub 读回用 `--clock-host ubuntu-server` 取得已同步的 UTC。账户和独立整链已用真实 Git 对象只读复验，原回执继续按原时点保留。[两类复核与时间证据](reports/2026-12-10-readback-clock-reference/README.md)
+
 发布接续新增 Ubuntu 与 GitHub 的三阶段只读对账。可定位封存待发布、原件已有但读回未登记或回执尚未同步。当前 13 个独立批次及 23 次正式账户发布均已核对。[实际 Git 历史复验](reports/2026-12-10-publication-progress-audit/README.md)
 
 两端墙钟往返复核约差 42 秒。Ubuntu 定时记录、Windows 的 Git 核验记录仍按各自原时点保存，跨主机发布用时等待同一时钟基准核验。[时钟读数](reports/2026-12-10-publication-progress-audit/clock-comparison.json)

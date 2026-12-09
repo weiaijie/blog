@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+GitHub 读回可在原件核验完成后登记 Ubuntu UTC，并留存 Windows 往返时间。第 13 批整链和原账户 12 月 9 日检查点已真实复验，旧回执时点保持原值。[时钟基准验收](reports/2026-12-10-readback-clock-reference/README.md)
+
 Ubuntu 封存、GitHub 原件和读回回执可通过同一条只读对账核验。已用账户及独立批次各三个真实 Git 提交复验阶段差异。[发布阶段报告](reports/2026-12-10-publication-progress-audit/README.md)
 
 新增盘前分组的归档时点复演入口。用第 13 批核验 ETF 先就绪、两融晚到、纯传输失败回退及仅量价基线通过的实际案例，沿用冻结输入门槛。[逐项复算](reports/2026-12-10-variant-readiness/README.md)

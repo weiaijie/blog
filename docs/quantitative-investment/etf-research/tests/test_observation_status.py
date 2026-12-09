@@ -97,7 +97,8 @@ class ObservationStatusTests(unittest.TestCase):
             create(root/pack/'index.json',dict(schemaVersion=1))
             create(root/pack/'manifest.json',{'index.json':sha(root/pack/'index.json'), leaf:'e'*64})
         receipt = 'reports/exports/batch/receipt.json'
-        create(root/receipt,dict(asOf=OBSERVED.isoformat(),packManifestSha256=sha(root/batch/'manifest.json')))
+        create(root/receipt,dict(asOf=OBSERVED.isoformat(),sealedAt=OBSERVED.isoformat(),
+                                 packManifestSha256=sha(root/batch/'manifest.json')))
         create(root/CATALOG,dict(seed=dict(pack=seed,manifestSha256=sha(root/seed/'manifest.json')),
                                  batches=[dict(pack=batch,receipt=receipt,receiptSha256=sha(root/receipt))],
                                  head=dict(batchId='batch',manifestSha256=sha(root/batch/'manifest.json'))))
@@ -108,6 +109,10 @@ class ObservationStatusTests(unittest.TestCase):
             self.assertEqual(fetch.call_args.kwargs['expected_hashes'][seed+'/'+leaf],'e'*64)
             self.assertEqual(result['filesReadBack'],8)
             self.assertEqual(result['readbackScope'],'complete_evidence_chain')
+            with patch('observation_public_readback.readback_time',
+                       return_value={'verifiedAt':'2026-11-27T17:09:59+08:00'}):
+                with self.assertRaisesRegex(ValueError,'precedes the Ubuntu archive seal'):
+                    verify_public_readback(root,'a'*40,None,git_remote='origin',clock_host='ubuntu-server')
 
     def test_public_readback_respects_verification_time_and_local_hashes(self):
         project = self.store

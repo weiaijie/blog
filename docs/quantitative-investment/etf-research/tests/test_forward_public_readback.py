@@ -106,6 +106,33 @@ class ForwardPublicReadbackTest(unittest.TestCase):
             self.assertEqual(sha(self.root/name),before)
             remote.assert_called_once()
 
+    def test_existing_receipt_keeps_its_clock_and_explicit_recheck_is_read_only(self):
+        name = self.save(self.current,FIRST)
+        digest = sha(self.root/name)
+        later = '2026-12-09T16:26:33.000000+00:00'
+        events = []
+
+        def fetch(*args, **kwargs):
+            events.append('blobs')
+            return dict(readbackTransport='git',readbackBranchTip=BRANCH)
+
+        def sample(host):
+            self.assertEqual(host,'ubuntu-server')
+            events.append('clock')
+            return dict(verifiedAt=later)
+
+        with (patch.object(readback,'account_evidence',return_value=self.current),
+              patch('observation_public_readback.verify_fetched_objects',side_effect=fetch),
+              patch.object(readback,'readback_time',side_effect=sample)):
+            old = readback.register(self.root,'new',COMMIT,'origin',clock_host='ubuntu-server')
+            self.assertEqual(old['proof']['verifiedAt'],FIRST)
+            self.assertEqual(events,[])
+            refreshed = readback.register(self.root,'new',COMMIT,'origin',clock_host='ubuntu-server',recheck=True)
+        self.assertEqual(events,['blobs','clock'])
+        self.assertEqual(refreshed['status'],'verified_read_only')
+        self.assertEqual(refreshed['proof']['verifiedAt'],later)
+        self.assertEqual(sha(self.root/name),digest)
+
     def test_public_summary_exposes_only_read_back_account_fields(self):
         self.save(self.current,FIRST)
         t = instant(FIRST)

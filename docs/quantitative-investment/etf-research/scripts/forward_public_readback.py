@@ -1,7 +1,7 @@
 """Register GitHub read-back of identified, sealed forward-account publications."""
 
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date
 from hashlib import sha256
 import json
 import os
@@ -11,6 +11,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from observation_public_readback import COMMIT, PREFIX
+from readback_clock import check_readback_clock, readback_time
 from etf_research.evidence_archive import FORWARD_READBACKS, forward_readback_files, safe_path
 from etf_research.forward import PROTOCOL, digest
 from etf_research.policy_events import instant
@@ -97,6 +98,7 @@ def receipt_path(evidence):
 
 
 def checked_receipt(root, name, proof):
+    check_readback_clock(proof)
     evidence = account_evidence(root,proof['operation'])
     if (name != receipt_path(evidence) or proof['schemaVersion'] != 1
             or proof['readbackTransport'] != 'git' or proof['establishesFirstGitHubAvailability'] is not False
@@ -107,20 +109,23 @@ def checked_receipt(root, name, proof):
     return proof
 
 
-def register(root, operation, commit, remote):
+def register(root, operation, commit, remote, *, clock_host=None, recheck=False):
     if not COMMIT.fullmatch(commit):
         raise ValueError('A full GitHub commit SHA is required')
     evidence = account_evidence(root,operation)
     name = receipt_path(evidence)
     path = safe_path(root,name)
-    if not path.exists():
+    if recheck or not path.exists():
         from observation_public_readback import verify_fetched_objects
 
         transport = verify_fetched_objects(root,commit,sorted(evidence['files']),remote,
                                            expected_hashes=evidence['files'])
-        proof = dict(schemaVersion=1, commit=commit, verifiedAt=datetime.now(timezone.utc).isoformat(),
-                     establishesFirstGitHubAvailability=False, **transport, **evidence)
+        clock = readback_time(clock_host)
+        proof = dict(schemaVersion=1, commit=commit, establishesFirstGitHubAvailability=False,
+                     **transport, **evidence, **clock)
         checked_receipt(root,name,proof)
+        if recheck:
+            return dict(status='verified_read_only',receipt=name,proof=proof)
         try:
             path.parent.mkdir(parents=True,exist_ok=True)
             with TemporaryDirectory(prefix='.forward-readback-',dir=path.parent.parent) as scratch:
@@ -169,6 +174,8 @@ def public_summary(root, observed):
     if recorded['status']=='verified':
         proof = recorded['proof']
         summary.update({key:proof[key] for key in ('valuationThrough','verifiedAt','hostReadyAt','commit')})
+        if 'verificationClock' in proof:
+            summary['clockSource'] = proof['verificationClock']['source']
         summary['commitUrl'] = 'https://github.com/weiaijie/blog/commit/'+proof['commit']
         summary['receiptUrl'] = ('https://github.com/weiaijie/blog/blob/redesign-pc/'+PREFIX+recorded['receipt'])
     return summary
@@ -181,14 +188,18 @@ def main():
     registration.add_argument('--operation', required=True)
     registration.add_argument('--commit', required=True)
     registration.add_argument('--git-remote', default='origin')
+    registration.add_argument('--clock-host', help='Sample a synchronized Ubuntu SSH clock after GitHub verification')
+    registration.add_argument('--recheck', action='store_true', help='Verify again without changing the original receipt')
     query = command.add_parser('status', help='List the latest account date known remotely at the requested time')
     query.add_argument('--as-of', type=instant)
+    query.add_argument('--clock-host', help='Use a synchronized Ubuntu SSH clock for the query ceiling')
     args = parser.parse_args()
     try:
         if args.command == 'record':
-            result = register(ROOT,args.operation,args.commit,args.git_remote)
+            result = register(ROOT,args.operation,args.commit,args.git_remote,
+                              clock_host=args.clock_host,recheck=args.recheck)
         else:
-            now = datetime.now(timezone.utc)
+            now = instant(readback_time(args.clock_host)['verifiedAt'])
             if args.as_of and args.as_of > now:
                 parser.error('Read-back cutoff cannot be in the future')
             result = status(ROOT,args.as_of or now)
