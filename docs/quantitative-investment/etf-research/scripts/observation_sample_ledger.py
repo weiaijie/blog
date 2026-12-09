@@ -128,7 +128,7 @@ def source_archive(receipt):
     return dict(archiveSha256=receipt['archive'], archivedAt=receipt['archiveVerifiedAt'])
 
 
-def sample_ledger(root, store, observed, *, assessment=None, selected_day=None):
+def sample_ledger(root, store, observed, *, assessment=None, selected_day=None, include_fold_accounting=False):
     origin = first_archive(root, store, observed)
     result = dict(schemaVersion=1, asOf=observed.astimezone(TZ).isoformat(), studyOrigin=origin)
     if selected_day is not None:
@@ -218,6 +218,10 @@ def sample_ledger(root, store, observed, *, assessment=None, selected_day=None):
                     or instant(item['labelReadyAt']) != instant(label['readyAt'])
                     or instant(item['forecastSealedAt']) != instant(forecast['readyAt'])):
                 raise ValueError(f'Qualified pair proof differs for {variant} on {day}')
+    if include_fold_accounting and report is not None and report['studyOrigin'] is not None:
+        from observation_sample_accounting import fold_sample_accounting
+
+        result['holdoutAccounting'] = fold_sample_accounting(root,report)
     return dict(result, status='verified', finalOn=str(end), calendarUnknownYear=unknown,
                 openingAnchor=collections.get(opening_anchor),
                 phases=dict(Counter(row['phase'] for row in rows)), assessments=pairs,

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+中期和结题补充季度分母与排除原因核验，配对决策日及去重持有日分别报告。真实公开批次仍处初期训练积累。[样本台账与边界验收](reports/2026-12-10-fold-sample-accounting/README.md)
+
 GitHub 读回可在原件核验完成后登记 Ubuntu UTC，并留存 Windows 往返时间。第 13 批整链和原账户 12 月 9 日检查点已真实复验，旧回执时点保持原值。[时钟基准验收](reports/2026-12-10-readback-clock-reference/README.md)
 
 Ubuntu 封存、GitHub 原件和读回回执可通过同一条只读对账核验。已用账户及独立批次各三个真实 Git 提交复验阶段差异。[发布阶段报告](reports/2026-12-10-publication-progress-audit/README.md)

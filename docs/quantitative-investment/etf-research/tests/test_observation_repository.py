@@ -29,6 +29,28 @@ def first_published_batch():
 
 
 class ObservationRepositoryTests(unittest.TestCase):
+    def test_sample_denominator_preserves_tail_with_unpublished_next_year(self):
+        from observation_out_of_sample import evaluate
+        from observation_sample_accounting import fold_sample_accounting
+        from seal_observation_evaluation import CALENDAR
+
+        origin = dict(date='2026-07-10',archiveVerifiedAt='2026-07-10T08:25:00+08:00')
+        observed = instant('2026-12-31T22:20:00+08:00')
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root/CALENDAR
+            target.parent.mkdir(parents=True)
+            copyfile(ROOT/CALENDAR,target)
+            with patch('observation_out_of_sample.first_archive',return_value=origin):
+                report = evaluate(root,root,observed)
+            accounting = fold_sample_accounting(root,report)
+        first = accounting['folds'][0]
+        self.assertEqual(accounting['status'],'calendar_incomplete')
+        self.assertEqual(first['calendarMissingYear'],2027)
+        self.assertFalse(first['crossBoundaryDueEntries'])
+        self.assertEqual(len(first['unresolvedTailDueEntries']),4)
+        self.assertEqual(first['verifiedDueDays'],len(first['eligibleDueEntries'])+4)
+
     def test_first_published_midterm_is_rebuilt_with_its_original_cutoff(self):
         from observation_out_of_sample import evaluate, midterm_review
         from pack_observation_evidence import export, restore_ledger
@@ -87,6 +109,19 @@ class ObservationRepositoryTests(unittest.TestCase):
                 self.assertEqual(checked['firstReceipt'],first_receipt)
                 self.assertEqual(checked['verifiedCopies'],2)
                 self.assertEqual(checked['review'],snap['midtermReview'])
+                first_fold = checked['holdoutAccounting']['folds'][0]
+                self.assertEqual(len(first_fold['crossBoundaryDueEntries']),4)
+                self.assertFalse(first_fold['unresolvedTailDueEntries'])
+                self.assertEqual(first_fold['verifiedDueDays'],len(first_fold['eligibleDueEntries'])+4)
+                self.assertEqual(sum(first_fold['comparisons']['combined']['exclusions'].values()),
+                                 len(first_fold['eligibleDueEntries']))
+
+                from observation_sample_accounting import fold_sample_accounting
+
+                missing_day = evaluate(root,store,boundary)
+                missing_day['comparisons']['combined']['coverage'].pop()
+                with self.assertRaisesRegex(ValueError,'Missing or inconsistent combined assessment window'):
+                    fold_sample_accounting(root,missing_day)
                 third=second+timedelta(seconds=1)
                 modified=deepcopy(newer)
                 modified['asOf']=third.isoformat()

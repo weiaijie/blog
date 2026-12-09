@@ -245,6 +245,15 @@ def render(result):
                 lines.append(f"| {names[key]} | {label} | {percent(row['terminalReturn'])} | {percent(row['maxDrawdown'])} | "
                              f"{float(row['commission']):.2f} 元 | {float(row['slippage']):.2f} 元 | "
                              f"{cash} | {row['windowsWithUnfilledOrders']} |")
+    accounting = result.get('sampleLedger',{}).get('holdoutAccounting')
+    if accounting is not None:
+        lines.extend(['','## 样本外候选日期对账','',
+                      '| 季度起点 | 已到截止的核验交易日 | 可评估窗口 | 跨季度 | 日历待核的已知尾部 |',
+                      '| --- | ---: | ---: | ---: | ---: |'])
+        for fold in accounting['folds']:
+            lines.append(f"| {fold['startOn']} | {fold['verifiedDueDays']} | {len(fold['eligibleDueEntries'])} | "
+                         f"{len(fold['crossBoundaryDueEntries'])} | {len(fold['unresolvedTailDueEntries'])} |")
+        lines.append('各组已配对日期、独立持有日和具体排除原因见逐日复算明细。')
     midterm = result.get('midtermEvidence')
     if midterm is not None:
         lines.extend(['','## 六个月中期复盘','',f"固定证据截止为 {midterm['cutoffAt']}。"])
@@ -262,6 +271,12 @@ def render(result):
         if midterm['missingReviewArchives']:
             lines.append(f"另有 {len(midterm['missingReviewArchives'])} 份到期后的评估归档缺中期复盘，"
                          "清单见复算明细。")
+        if midterm.get('holdoutAccounting') is not None:
+            rows = midterm['holdoutAccounting']['folds']
+            cross = sum(len(row['crossBoundaryDueEntries']) for row in rows)
+            unknown = sum(len(row['unresolvedTailDueEntries']) for row in rows)
+            lines.append(f"中期截止时另有 {cross} 个已核跨季度日期，"
+                         f"以及 {unknown} 个因日历缺证待核的已知尾部日期。")
     lines.extend(['','## 原 18 户模拟账户',''])
     account_readback = result.get('forwardPublicReadback')
     if account_readback is not None and account_readback['status']=='verified':
@@ -339,7 +354,8 @@ def run(project, destination, *, archive=None, publication_manifest=None, public
             report = result['evaluation']
             observed = instant(report['asOf'])
             result['midtermEvidence'] = verify_midterm_review(project,root,store,observed)
-            result['sampleLedger'] = sample_ledger(root,store,observed,assessment=(result['evaluationReceipt'],report))
+            result['sampleLedger'] = sample_ledger(root,store,observed,assessment=(result['evaluationReceipt'],report),
+                                                  include_fold_accounting=True)
             if result['forward'] is not None:
                 if public_readback_as_of is None:
                     accounting = audit_forward_accounts(project,observed)

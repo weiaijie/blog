@@ -213,6 +213,22 @@ class StudyCloseoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Economic summary does not reconcile'):
             audit_economic_windows(report,label_audit,forecast_audit,calendar)
 
+    def test_fold_accounting_deduplicates_the_holding_days_of_overlapping_pairs(self):
+        from observation_sample_accounting import fold_sample_accounting
+
+        fixture = observations(FINAL)
+        with (patch('observation_out_of_sample.first_archive',return_value=ORIGIN),
+              patch('observation_out_of_sample.observed_days',return_value=fixture)):
+            report = evaluate(ROOT,ROOT,FINAL)
+        accounting = fold_sample_accounting(ROOT,report)
+        first = accounting['folds'][0]
+        group = first['comparisons']['combined']
+        paired = [fixture[date.fromisoformat(day)]['window'] for day in group['pairedDays']]
+        self.assertGreater(len(paired),1)
+        self.assertEqual(group['distinctPairedHoldingDays'],len({day for row in paired for day in row.sessions}))
+        self.assertLess(group['distinctPairedHoldingDays'],sum(len(row.sessions) for row in paired))
+        self.assertEqual(first['verifiedDueDays'],len(first['eligibleDueEntries'])+len(first['crossBoundaryDueEntries']))
+
     def test_label_replay_is_required_once_per_cited_date_before_closeout(self):
         sample = self.sample()
         good = dict(entryDay='2026-04-02',labelStatus='evidence_complete',labelArchiveSha256='a'*64)

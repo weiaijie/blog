@@ -1,5 +1,7 @@
 # 自主接续入口
 
+中期及结题复算已对账样本外分母，分别列出明确跨季度日期、日历待核尾部和可评估窗口。第 13 批的四个训练候选与逐日回执相符，另四个窗口待到期。[同一截止的样本核验](reports/2026-12-10-fold-sample-accounting/README.md)
+
 后续 Windows GitHub 读回用 `--clock-host ubuntu-server` 取得已同步的 UTC。账户和独立整链已用真实 Git 对象只读复验，原回执继续按原时点保留。[两类复核与时间证据](reports/2026-12-10-readback-clock-reference/README.md)
 
 发布接续新增 Ubuntu 与 GitHub 的三阶段只读对账。可定位封存待发布、原件已有但读回未登记或回执尚未同步。当前 13 个独立批次及 23 次正式账户发布均已核对。[实际 Git 历史复验](reports/2026-12-10-publication-progress-audit/README.md)

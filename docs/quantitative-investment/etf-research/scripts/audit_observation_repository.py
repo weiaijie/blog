@@ -681,7 +681,8 @@ def verify_midterm_review(project, root, store, observed):
     """Rebuild the first published six-month review and check its later copies."""
     from datetime import datetime, time
 
-    from observation_out_of_sample import midterm_review
+    from observation_out_of_sample import evaluate, midterm_review
+    from observation_sample_accounting import fold_sample_accounting, verify_midterm_denominator
     from run_research_observation import first_archive
     from seal_observation_evaluation import LOG, verify_evaluation
     from etf_research.observation_experiment import shifted_month
@@ -729,7 +730,10 @@ def verify_midterm_review(project, root, store, observed):
     for receipt, copy, _ in sealed:
         if copy['midtermReview']!=saved:
             raise ValueError(f'Published midterm review changed in {receipt["archiveSha256"]}')
-    return dict(view, status='reproduced', review=saved, firstReceipt=first, verifiedCopies=len(sealed))
+    accounting = fold_sample_accounting(root,evaluate(root,store,cutoff))
+    verify_midterm_denominator(accounting,saved)
+    return dict(view, status='reproduced', review=saved, firstReceipt=first, verifiedCopies=len(sealed),
+                holdoutAccounting=accounting)
 
 
 def verify_published_evaluation(project, destination, through, *, as_of=None, archive=None, restore_to=None):
@@ -972,7 +976,8 @@ def main():
             from observation_sample_ledger import sample_ledger
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
             result['sampleLedger'] = sample_ledger(destination/'ledger', destination/'pack/archive', observed,
-                                                   selected_day=args.sample_ledger_day)
+                                                   selected_day=args.sample_ledger_day,
+                                                   include_fold_accounting=args.sample_ledger_day is None)
         if args.policy_input_audit is not None:
             from observation_policy_input_audit import audit_policy_input
             observed = verified_cutoff(instant(result['publishedThrough']), args.as_of)
