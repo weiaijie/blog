@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 1,
+  "publishedThrough": "2026-12-09T14:20:00.661836+00:00",
+  "publishedManifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+  "pollingEvidenceSha256": "de641a88478ba038c0351bd1ac61bdd584125470220ce2382b5f53e1274ef89b",
+  "studyOrigin": {
+    "date": "2026-11-28",
+    "archiveVerifiedAt": "2026-11-28T00:25:04.935958+00:00",
+    "receiptPath": "reports/research-observation/archives/2026-11-27/20261128T002500Z-0c6cf3d5.json",
+    "receiptSha256": "0ef20de15195cc8da1e8ab9e3dc42c7d29050fb54b4dbd7bc7ffae544d14ba79",
+    "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7"
+  },
+  "sealedDecisionDays": 8,
+  "completeLabels": 4,
+  "trainingCoverage": {
+    "baseline": {
+      "readyTrainingDays": 4,
+      "remainingDays": 36
+    },
+    "policy": {
+      "readyTrainingDays": 0,
+      "remainingDays": 40
+    },
+    "etf": {
+      "readyTrainingDays": 4,
+      "remainingDays": 36
+    },
+    "margin": {
+      "readyTrainingDays": 4,
+      "remainingDays": 36
+    },
+    "combined": {
+      "readyTrainingDays": 0,
+      "remainingDays": 40
+    }
+  },
+  "assessmentPairs": {
+    "policy": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "etf": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "margin": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    },
+    "combined": {
+      "completedPairs": 0,
+      "quarters": 0,
+      "independentEvents": 0
+    }
+  },
+  "distinctTurnoverArchiveDaysByDecision": {
+    "2026-11-30": 2,
+    "2026-12-01": 3,
+    "2026-12-02": 4,
+    "2026-12-03": 5,
+    "2026-12-04": 6,
+    "2026-12-07": 7,
+    "2026-12-08": 8,
+    "2026-12-09": 9
+  },
+  "weekends": [
+    {
+      "anchorDay": "2026-11-27",
+      "decisionDay": "2026-11-30",
+      "decisionArchiveSha256": "e6e64344ee1c374c84285fc1273562fb56163e3273020a3fbcde999814b6b7b2",
+      "decisionCutoff": "2026-11-30T00:52:00.819318+00:00",
+      "turnoverLookbackConsumers": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "sameFinancingFields": true,
+      "sameFundBasis": true,
+      "comparison": {
+        "margin": {
+          "sameAllValues": true,
+          "matchingRawRequests": [
+            "market_20261127",
+            "margin",
+            "detail_20261127_1",
+            "detail_20261127_2"
+          ]
+        },
+        "510300": {
+          "sameAllValues": true,
+          "matchingRawRequests": [
+            "shares_20261127",
+            "shares_20261126",
+            "nav_510300"
+          ],
+          "sameNormalizedNotices": true,
+          "changingCatalogFields": [
+            "pageData",
+            "result"
+          ]
+        },
+        "511010": {
+          "sameAllValues": true,
+          "matchingRawRequests": [
+            "shares_20261127",
+            "shares_20261126",
+            "nav_511010_20261127",
+            "nav_511010_20261130"
+          ],
+          "sameNormalizedNotices": true,
+          "changingCatalogFields": [
+            "pageData",
+            "result"
+          ]
+        }
+      },
+      "captures": [
+        {
+          "pollDay": "2026-11-28",
+          "tradingDay": false,
+          "scheduledAt": "2026-11-28T08:25:00+08:00",
+          "archiveVerifiedAt": "2026-11-28T08:25:04.935958+08:00",
+          "archiveSha256": "79d5094393b2c2ab13b6d254fe38122d30f46be3cad789dcd02da75d3cdd9ad7",
+          "attempt": "20261128T002500Z-0c6cf3d5",
+          "sourceGroups": {
+            "510300": {
+              "value": "0.02849126653002043548967104516",
+              "bodies": {
+                "shares_20261127": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "shares_20261126": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "catalog_510300": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "nav_510300": "7d80897a3fe4d826b6cddfef88d0cbc636f10740b9a2b271e32b3bc01b07226c"
+              },
+              "normalizedNotices": {
+                "count": 261,
+                "admissionSha256": "00f2d1f64e826c53c6d778d42fe7290eb8c6b0a5750e6d48bbed34ba227a28be",
+                "noticeFieldsExcludingSequenceSha256": "a2ca3a87e0f4198cc3d8d447f11b0b2527476afdfb600f9cb597dd1f9bb6e4e0"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "2b443d55edaa737d870fca65df59662cdf4e8b878bb9963ab8faf5a5bf4e6754",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "5e135ad47dbfc73811ec8c68aea66de19e2ba92ab2b627e1fd4e88681738ecb2",
+                "pageData": "2b443d55edaa737d870fca65df59662cdf4e8b878bb9963ab8faf5a5bf4e6754"
+              }
+            },
+            "511010": {
+              "value": "-0.002500604534923172324934924993",
+              "bodies": {
+                "shares_20261127": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "shares_20261126": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "catalog_511010": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "nav_511010_20261127": "c131ab194adc07989aa1d09461811666026924c96c33578f522cf100779c7cb8",
+                "nav_511010_20261130": "1eff3a61044964cc1908b5b0e25f11606811279a4148e033837416cfbb8863ee"
+              },
+              "normalizedNotices": {
+                "count": 230,
+                "admissionSha256": "8bd89f9e84710b787a284dec0ab20fc560f0f8485f69c3d69e205f48106e031a",
+                "noticeFieldsExcludingSequenceSha256": "0d74d71548e6dc7761db05b6fe181e0d9a2b6ceb81e46988851a5ca3bc53e8e1"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "bb7d470d6d79601eb69c50c349947c0a3fc038baab6af9eb329d4aada7f57c03",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "102f946c2a9bd0f35c7cb5886a09615e9534aafc876c6dec341205c91fac9aef",
+                "pageData": "bb7d470d6d79601eb69c50c349947c0a3fc038baab6af9eb329d4aada7f57c03"
+              }
+            },
+            "margin": {
+              "value": "0.07507999329950482545285308460",
+              "bodies": {
+                "market_20261127": "e8c4cb6c8c310ca2f8c0c42f8a891bec32acf90d14c442312c53db2c5d942803",
+                "margin": "caca7decbc750bc90a235241ef1d7b5e16f4b99765755fad20ade15bab2ffe57",
+                "detail_20261127_1": "237a2f8d25ed1da4ff2c795f359e66e7d04212c778c3a637306709c1d93896e7",
+                "detail_20261127_2": "b0700b17a44e0636f0d235162922a24bcc056cf42acdc9ae59a6a2deccafa87d"
+              }
+            }
+          },
+          "funds": {
+            "510300": {
+              "previousShares": "56102887700.00",
+              "totalShares": "57637387700.00",
+              "previousUnitNav": "3.9741",
+              "unitNav": "4.1397",
+              "relativeIntensity": "0.02849126653002043548967104516"
+            },
+            "511010": {
+              "previousShares": "71966300.00",
+              "totalShares": "71786300.00",
+              "previousUnitNav": "141.371",
+              "unitNav": "141.339",
+              "relativeIntensity": "-0.002500604534923172324934924993"
+            }
+          },
+          "turnoverCny": "930379000000.00",
+          "margin": {
+            "financingBalanceCny": 1106187770027,
+            "financingBuyCny": 100065891407,
+            "financingRepaymentCny": 94948541728,
+            "balanceIdentity": {
+              "status": "mismatch",
+              "expectedBalanceCny": "1106187770001",
+              "residualCny": "26"
+            },
+            "reconciledFinancingNetCny": null,
+            "stockFinancingBuyCny": 69852849086,
+            "financingBuyShare": "0.07507999329950482545285308460"
+          }
+        },
+        {
+          "pollDay": "2026-11-29",
+          "tradingDay": false,
+          "scheduledAt": "2026-11-29T08:25:00+08:00",
+          "archiveVerifiedAt": "2026-11-29T08:25:04.900981+08:00",
+          "archiveSha256": "17ec90344b1938471447f53edef027e4c1b6a1fc5505386b749444957a4b1a65",
+          "attempt": "20261129T002500Z-d3a47cdc",
+          "sourceGroups": {
+            "510300": {
+              "value": "0.02849126653002043548967104516",
+              "bodies": {
+                "shares_20261127": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "shares_20261126": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "catalog_510300": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767",
+                "nav_510300": "7d80897a3fe4d826b6cddfef88d0cbc636f10740b9a2b271e32b3bc01b07226c"
+              },
+              "normalizedNotices": {
+                "count": 261,
+                "admissionSha256": "00f2d1f64e826c53c6d778d42fe7290eb8c6b0a5750e6d48bbed34ba227a28be",
+                "noticeFieldsExcludingSequenceSha256": "a2ca3a87e0f4198cc3d8d447f11b0b2527476afdfb600f9cb597dd1f9bb6e4e0"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "566deb52e9285625e8363f4a476ea79cdc34e5d537a69a44e0c676242ce79413",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "5e135ad47dbfc73811ec8c68aea66de19e2ba92ab2b627e1fd4e88681738ecb2",
+                "pageData": "566deb52e9285625e8363f4a476ea79cdc34e5d537a69a44e0c676242ce79413"
+              }
+            },
+            "511010": {
+              "value": "-0.002500604534923172324934924993",
+              "bodies": {
+                "shares_20261127": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "shares_20261126": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "catalog_511010": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef",
+                "nav_511010_20261127": "c131ab194adc07989aa1d09461811666026924c96c33578f522cf100779c7cb8",
+                "nav_511010_20261130": "1eff3a61044964cc1908b5b0e25f11606811279a4148e033837416cfbb8863ee"
+              },
+              "normalizedNotices": {
+                "count": 230,
+                "admissionSha256": "8bd89f9e84710b787a284dec0ab20fc560f0f8485f69c3d69e205f48106e031a",
+                "noticeFieldsExcludingSequenceSha256": "0d74d71548e6dc7761db05b6fe181e0d9a2b6ceb81e46988851a5ca3bc53e8e1"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "c2f92aa170318149940f0d0e66cedafe73f0adf98e8a8904293590608a7eda97",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "102f946c2a9bd0f35c7cb5886a09615e9534aafc876c6dec341205c91fac9aef",
+                "pageData": "c2f92aa170318149940f0d0e66cedafe73f0adf98e8a8904293590608a7eda97"
+              }
+            },
+            "margin": {
+              "value": "0.07507999329950482545285308460",
+              "bodies": {
+                "market_20261127": "e8c4cb6c8c310ca2f8c0c42f8a891bec32acf90d14c442312c53db2c5d942803",
+                "margin": "caca7decbc750bc90a235241ef1d7b5e16f4b99765755fad20ade15bab2ffe57",
+                "detail_20261127_1": "237a2f8d25ed1da4ff2c795f359e66e7d04212c778c3a637306709c1d93896e7",
+                "detail_20261127_2": "b0700b17a44e0636f0d235162922a24bcc056cf42acdc9ae59a6a2deccafa87d"
+              }
+            }
+          },
+          "funds": {
+            "510300": {
+              "previousShares": "56102887700.00",
+              "totalShares": "57637387700.00",
+              "previousUnitNav": "3.9741",
+              "unitNav": "4.1397",
+              "relativeIntensity": "0.02849126653002043548967104516"
+            },
+            "511010": {
+              "previousShares": "71966300.00",
+              "totalShares": "71786300.00",
+              "previousUnitNav": "141.371",
+              "unitNav": "141.339",
+              "relativeIntensity": "-0.002500604534923172324934924993"
+            }
+          },
+          "turnoverCny": "930379000000.00",
+          "margin": {
+            "financingBalanceCny": 1106187770027,
+            "financingBuyCny": 100065891407,
+            "financingRepaymentCny": 94948541728,
+            "balanceIdentity": {
+              "status": "mismatch",
+              "expectedBalanceCny": "1106187770001",
+              "residualCny": "26"
+            },
+            "reconciledFinancingNetCny": null,
+            "stockFinancingBuyCny": 69852849086,
+            "financingBuyShare": "0.07507999329950482545285308460"
+          }
+        },
+        {
+          "pollDay": "2026-11-30",
+          "tradingDay": true,
+          "scheduledAt": "2026-11-30T08:25:00+08:00",
+          "archiveVerifiedAt": "2026-11-30T08:25:05.304559+08:00",
+          "archiveSha256": "b3c08cc883896dcaf143a9a256e50b8a48c476409e81d6daa56b28a96da79c9d",
+          "attempt": "20261130T002500Z-05c12c1d",
+          "sourceGroups": {
+            "510300": {
+              "value": "0.02849126653002043548967104516",
+              "bodies": {
+                "shares_20261127": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "shares_20261126": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "catalog_510300": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "nav_510300": "7d80897a3fe4d826b6cddfef88d0cbc636f10740b9a2b271e32b3bc01b07226c"
+              },
+              "normalizedNotices": {
+                "count": 261,
+                "admissionSha256": "00f2d1f64e826c53c6d778d42fe7290eb8c6b0a5750e6d48bbed34ba227a28be",
+                "noticeFieldsExcludingSequenceSha256": "a2ca3a87e0f4198cc3d8d447f11b0b2527476afdfb600f9cb597dd1f9bb6e4e0"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "2b443d55edaa737d870fca65df59662cdf4e8b878bb9963ab8faf5a5bf4e6754",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "5e135ad47dbfc73811ec8c68aea66de19e2ba92ab2b627e1fd4e88681738ecb2",
+                "pageData": "2b443d55edaa737d870fca65df59662cdf4e8b878bb9963ab8faf5a5bf4e6754"
+              }
+            },
+            "511010": {
+              "value": "-0.002500604534923172324934924993",
+              "bodies": {
+                "shares_20261127": "a9014234a2b9718f144c0091b9cfd2467d8c993fc283736299155f262ee2c98f",
+                "shares_20261126": "af12630802dec153110a4c1a67afb0ae6cf216f6eaf2d684678a3560cec1a397",
+                "catalog_511010": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "nav_511010_20261127": "c131ab194adc07989aa1d09461811666026924c96c33578f522cf100779c7cb8",
+                "nav_511010_20261130": "1eff3a61044964cc1908b5b0e25f11606811279a4148e033837416cfbb8863ee"
+              },
+              "normalizedNotices": {
+                "count": 230,
+                "admissionSha256": "8bd89f9e84710b787a284dec0ab20fc560f0f8485f69c3d69e205f48106e031a",
+                "noticeFieldsExcludingSequenceSha256": "0d74d71548e6dc7761db05b6fe181e0d9a2b6ceb81e46988851a5ca3bc53e8e1"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "bb7d470d6d79601eb69c50c349947c0a3fc038baab6af9eb329d4aada7f57c03",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "102f946c2a9bd0f35c7cb5886a09615e9534aafc876c6dec341205c91fac9aef",
+                "pageData": "bb7d470d6d79601eb69c50c349947c0a3fc038baab6af9eb329d4aada7f57c03"
+              }
+            },
+            "margin": {
+              "value": "0.07507999329950482545285308460",
+              "bodies": {
+                "market_20261127": "e8c4cb6c8c310ca2f8c0c42f8a891bec32acf90d14c442312c53db2c5d942803",
+                "margin": "caca7decbc750bc90a235241ef1d7b5e16f4b99765755fad20ade15bab2ffe57",
+                "detail_20261127_1": "237a2f8d25ed1da4ff2c795f359e66e7d04212c778c3a637306709c1d93896e7",
+                "detail_20261127_2": "b0700b17a44e0636f0d235162922a24bcc056cf42acdc9ae59a6a2deccafa87d"
+              }
+            }
+          },
+          "funds": {
+            "510300": {
+              "previousShares": "56102887700.00",
+              "totalShares": "57637387700.00",
+              "previousUnitNav": "3.9741",
+              "unitNav": "4.1397",
+              "relativeIntensity": "0.02849126653002043548967104516"
+            },
+            "511010": {
+              "previousShares": "71966300.00",
+              "totalShares": "71786300.00",
+              "previousUnitNav": "141.371",
+              "unitNav": "141.339",
+              "relativeIntensity": "-0.002500604534923172324934924993"
+            }
+          },
+          "turnoverCny": "930379000000.00",
+          "margin": {
+            "financingBalanceCny": 1106187770027,
+            "financingBuyCny": 100065891407,
+            "financingRepaymentCny": 94948541728,
+            "balanceIdentity": {
+              "status": "mismatch",
+              "expectedBalanceCny": "1106187770001",
+              "residualCny": "26"
+            },
+            "reconciledFinancingNetCny": null,
+            "stockFinancingBuyCny": 69852849086,
+            "financingBuyShare": "0.07507999329950482545285308460"
+          }
+        }
+      ]
+    },
+    {
+      "anchorDay": "2026-12-04",
+      "decisionDay": "2026-12-07",
+      "decisionArchiveSha256": "99631bc99f1f409ce4b18592abdd7434ec304d463c64cff7d0df5f44e1877aa9",
+      "decisionCutoff": "2026-12-07T00:52:00.859661+00:00",
+      "turnoverLookbackConsumers": [
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "sameFinancingFields": true,
+      "sameFundBasis": true,
+      "comparison": {
+        "margin": {
+          "sameAllValues": true,
+          "matchingRawRequests": [
+            "market_20261204",
+            "margin",
+            "detail_20261204_1",
+            "detail_20261204_2"
+          ]
+        },
+        "510300": {
+          "sameAllValues": true,
+          "matchingRawRequests": [
+            "shares_20261204",
+            "shares_20261203",
+            "nav_510300"
+          ],
+          "sameNormalizedNotices": true,
+          "changingCatalogFields": [
+            "pageData",
+            "result"
+          ]
+        },
+        "511010": {
+          "sameAllValues": true,
+          "matchingRawRequests": [
+            "shares_20261204",
+            "shares_20261203",
+            "nav_511010_20261204",
+            "nav_511010_20261207"
+          ],
+          "sameNormalizedNotices": true,
+          "changingCatalogFields": [
+            "pageData",
+            "result"
+          ]
+        }
+      },
+      "captures": [
+        {
+          "pollDay": "2026-12-05",
+          "tradingDay": false,
+          "scheduledAt": "2026-12-05T08:25:00+08:00",
+          "archiveVerifiedAt": "2026-12-05T08:25:04.835303+08:00",
+          "archiveSha256": "15e1de9d5c6fd2c40237d79154d253afee2f6a0b02d289b22fd9a165b629ea29",
+          "attempt": "20261205T002500Z-193b38f9",
+          "sourceGroups": {
+            "510300": {
+              "value": "0.03900508754011971873759921130",
+              "bodies": {
+                "shares_20261204": "feaf564efeff9a2455a7ad1794a340b6359adab3a38e67a5ecdd83e65cf8220c",
+                "shares_20261203": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+                "catalog_510300": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767",
+                "nav_510300": "61a36632ef3012c5108bee51b8aed39dd79dbca91f69b663e6e8a5e4e4d24464"
+              },
+              "normalizedNotices": {
+                "count": 261,
+                "admissionSha256": "00f2d1f64e826c53c6d778d42fe7290eb8c6b0a5750e6d48bbed34ba227a28be",
+                "noticeFieldsExcludingSequenceSha256": "a2ca3a87e0f4198cc3d8d447f11b0b2527476afdfb600f9cb597dd1f9bb6e4e0"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "566deb52e9285625e8363f4a476ea79cdc34e5d537a69a44e0c676242ce79413",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "5e135ad47dbfc73811ec8c68aea66de19e2ba92ab2b627e1fd4e88681738ecb2",
+                "pageData": "566deb52e9285625e8363f4a476ea79cdc34e5d537a69a44e0c676242ce79413"
+              }
+            },
+            "511010": {
+              "value": "0.001352736778907609150904297905",
+              "bodies": {
+                "shares_20261204": "feaf564efeff9a2455a7ad1794a340b6359adab3a38e67a5ecdd83e65cf8220c",
+                "shares_20261203": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+                "catalog_511010": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef",
+                "nav_511010_20261204": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+                "nav_511010_20261207": "532237e7f39975f4fdafb1ec4c6592e6d634b8162fee82bd162a1237bde800ff"
+              },
+              "normalizedNotices": {
+                "count": 230,
+                "admissionSha256": "8bd89f9e84710b787a284dec0ab20fc560f0f8485f69c3d69e205f48106e031a",
+                "noticeFieldsExcludingSequenceSha256": "0d74d71548e6dc7761db05b6fe181e0d9a2b6ceb81e46988851a5ca3bc53e8e1"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "c2f92aa170318149940f0d0e66cedafe73f0adf98e8a8904293590608a7eda97",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "102f946c2a9bd0f35c7cb5886a09615e9534aafc876c6dec341205c91fac9aef",
+                "pageData": "c2f92aa170318149940f0d0e66cedafe73f0adf98e8a8904293590608a7eda97"
+              }
+            },
+            "margin": {
+              "value": "0.08760657740493558236919080500",
+              "bodies": {
+                "market_20261204": "fcfae67241ffcc3509478cca51cbaef0648f572291baf40768534ce03cf086b6",
+                "margin": "22cb1b9f25935c8aed53ccfd07436b26d8bc875f5f94ff3ff259a7201668ec84",
+                "detail_20261204_1": "7c01a755fc98f110fd305e3f3055fcf8cb4f8751dcc056be11f2b0fbdc5a7ac9",
+                "detail_20261204_2": "74730c80903b6ba392fda0a74c3ecaeb351f078c35f63e2d0e1ee298b09d2b59"
+              }
+            }
+          },
+          "funds": {
+            "510300": {
+              "previousShares": "55731187700.00",
+              "totalShares": "57934387700.00",
+              "previousUnitNav": "4.1366",
+              "unitNav": "4.0814",
+              "relativeIntensity": "0.03900508754011971873759921130"
+            },
+            "511010": {
+              "previousShares": "73926300.00",
+              "totalShares": "74026300.00",
+              "previousUnitNav": "141.596",
+              "unitNav": "141.6",
+              "relativeIntensity": "0.001352736778907609150904297905"
+            }
+          },
+          "turnoverCny": "934682000000.00",
+          "margin": {
+            "financingBalanceCny": 1145659482939,
+            "financingBuyCny": 101786959707,
+            "financingRepaymentCny": 108125907687,
+            "balanceIdentity": {
+              "status": "mismatch",
+              "expectedBalanceCny": "1145659483026",
+              "residualCny": "-87"
+            },
+            "reconciledFinancingNetCny": null,
+            "stockFinancingBuyCny": 81884290982,
+            "financingBuyShare": "0.08760657740493558236919080500"
+          }
+        },
+        {
+          "pollDay": "2026-12-06",
+          "tradingDay": false,
+          "scheduledAt": "2026-12-06T08:25:00+08:00",
+          "archiveVerifiedAt": "2026-12-06T08:25:04.990894+08:00",
+          "archiveSha256": "6e2c76300b77b7e92b138ae566098c6de38f7055867043735eec0828ea71fb13",
+          "attempt": "20261206T002500Z-c428f883",
+          "sourceGroups": {
+            "510300": {
+              "value": "0.03900508754011971873759921130",
+              "bodies": {
+                "shares_20261204": "feaf564efeff9a2455a7ad1794a340b6359adab3a38e67a5ecdd83e65cf8220c",
+                "shares_20261203": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+                "catalog_510300": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44",
+                "nav_510300": "61a36632ef3012c5108bee51b8aed39dd79dbca91f69b663e6e8a5e4e4d24464"
+              },
+              "normalizedNotices": {
+                "count": 261,
+                "admissionSha256": "00f2d1f64e826c53c6d778d42fe7290eb8c6b0a5750e6d48bbed34ba227a28be",
+                "noticeFieldsExcludingSequenceSha256": "a2ca3a87e0f4198cc3d8d447f11b0b2527476afdfb600f9cb597dd1f9bb6e4e0"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "2b443d55edaa737d870fca65df59662cdf4e8b878bb9963ab8faf5a5bf4e6754",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "5e135ad47dbfc73811ec8c68aea66de19e2ba92ab2b627e1fd4e88681738ecb2",
+                "pageData": "2b443d55edaa737d870fca65df59662cdf4e8b878bb9963ab8faf5a5bf4e6754"
+              }
+            },
+            "511010": {
+              "value": "0.001352736778907609150904297905",
+              "bodies": {
+                "shares_20261204": "feaf564efeff9a2455a7ad1794a340b6359adab3a38e67a5ecdd83e65cf8220c",
+                "shares_20261203": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+                "catalog_511010": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07",
+                "nav_511010_20261204": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+                "nav_511010_20261207": "532237e7f39975f4fdafb1ec4c6592e6d634b8162fee82bd162a1237bde800ff"
+              },
+              "normalizedNotices": {
+                "count": 230,
+                "admissionSha256": "8bd89f9e84710b787a284dec0ab20fc560f0f8485f69c3d69e205f48106e031a",
+                "noticeFieldsExcludingSequenceSha256": "0d74d71548e6dc7761db05b6fe181e0d9a2b6ceb81e46988851a5ca3bc53e8e1"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "bb7d470d6d79601eb69c50c349947c0a3fc038baab6af9eb329d4aada7f57c03",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "102f946c2a9bd0f35c7cb5886a09615e9534aafc876c6dec341205c91fac9aef",
+                "pageData": "bb7d470d6d79601eb69c50c349947c0a3fc038baab6af9eb329d4aada7f57c03"
+              }
+            },
+            "margin": {
+              "value": "0.08760657740493558236919080500",
+              "bodies": {
+                "market_20261204": "fcfae67241ffcc3509478cca51cbaef0648f572291baf40768534ce03cf086b6",
+                "margin": "22cb1b9f25935c8aed53ccfd07436b26d8bc875f5f94ff3ff259a7201668ec84",
+                "detail_20261204_1": "7c01a755fc98f110fd305e3f3055fcf8cb4f8751dcc056be11f2b0fbdc5a7ac9",
+                "detail_20261204_2": "74730c80903b6ba392fda0a74c3ecaeb351f078c35f63e2d0e1ee298b09d2b59"
+              }
+            }
+          },
+          "funds": {
+            "510300": {
+              "previousShares": "55731187700.00",
+              "totalShares": "57934387700.00",
+              "previousUnitNav": "4.1366",
+              "unitNav": "4.0814",
+              "relativeIntensity": "0.03900508754011971873759921130"
+            },
+            "511010": {
+              "previousShares": "73926300.00",
+              "totalShares": "74026300.00",
+              "previousUnitNav": "141.596",
+              "unitNav": "141.6",
+              "relativeIntensity": "0.001352736778907609150904297905"
+            }
+          },
+          "turnoverCny": "934682000000.00",
+          "margin": {
+            "financingBalanceCny": 1145659482939,
+            "financingBuyCny": 101786959707,
+            "financingRepaymentCny": 108125907687,
+            "balanceIdentity": {
+              "status": "mismatch",
+              "expectedBalanceCny": "1145659483026",
+              "residualCny": "-87"
+            },
+            "reconciledFinancingNetCny": null,
+            "stockFinancingBuyCny": 81884290982,
+            "financingBuyShare": "0.08760657740493558236919080500"
+          }
+        },
+        {
+          "pollDay": "2026-12-07",
+          "tradingDay": true,
+          "scheduledAt": "2026-12-07T08:25:00+08:00",
+          "archiveVerifiedAt": "2026-12-07T08:25:04.612335+08:00",
+          "archiveSha256": "a7c1075513bebc741999efebd6c468a618de7318c8832dcdd98c7bff6fc3ffaf",
+          "attempt": "20261207T002500Z-31b1997c",
+          "sourceGroups": {
+            "510300": {
+              "value": "0.03900508754011971873759921130",
+              "bodies": {
+                "shares_20261204": "feaf564efeff9a2455a7ad1794a340b6359adab3a38e67a5ecdd83e65cf8220c",
+                "shares_20261203": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+                "catalog_510300": "044a616955327d0f686ed707698b23ad8052dc9b3907eff688b147783bc30767",
+                "nav_510300": "61a36632ef3012c5108bee51b8aed39dd79dbca91f69b663e6e8a5e4e4d24464"
+              },
+              "normalizedNotices": {
+                "count": 261,
+                "admissionSha256": "00f2d1f64e826c53c6d778d42fe7290eb8c6b0a5750e6d48bbed34ba227a28be",
+                "noticeFieldsExcludingSequenceSha256": "a2ca3a87e0f4198cc3d8d447f11b0b2527476afdfb600f9cb597dd1f9bb6e4e0"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "566deb52e9285625e8363f4a476ea79cdc34e5d537a69a44e0c676242ce79413",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "5e135ad47dbfc73811ec8c68aea66de19e2ba92ab2b627e1fd4e88681738ecb2",
+                "pageData": "566deb52e9285625e8363f4a476ea79cdc34e5d537a69a44e0c676242ce79413"
+              }
+            },
+            "511010": {
+              "value": "0.001352736778907609150904297905",
+              "bodies": {
+                "shares_20261204": "feaf564efeff9a2455a7ad1794a340b6359adab3a38e67a5ecdd83e65cf8220c",
+                "shares_20261203": "01fc804a9a43d6d9da1d0c473a4e6bd3a839a237243a600120ebf75b632c3f69",
+                "catalog_511010": "b5863f292bc5f56724a50043d1a9e5380a1701707668219d75a2233ea500eaef",
+                "nav_511010_20261204": "b72915379eb8bbd455d57b4871e94afa07fee0e29bce9b0de729abad676dc661",
+                "nav_511010_20261207": "532237e7f39975f4fdafb1ec4c6592e6d634b8162fee82bd162a1237bde800ff"
+              },
+              "normalizedNotices": {
+                "count": 230,
+                "admissionSha256": "8bd89f9e84710b787a284dec0ab20fc560f0f8485f69c3d69e205f48106e031a",
+                "noticeFieldsExcludingSequenceSha256": "0d74d71548e6dc7761db05b6fe181e0d9a2b6ceb81e46988851a5ca3bc53e8e1"
+              },
+              "catalogFields": {
+                "actionErrors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "actionMessages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "fieldErrors": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "isPagination": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+                "jsonCallBack": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "locale": "d8760124bad131487219d4d96ee7b6719e55f1730f49b25a85fced86b861da0a",
+                "pageNo": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "pageSize": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "queryDate": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "result": "c2f92aa170318149940f0d0e66cedafe73f0adf98e8a8904293590608a7eda97",
+                "securityCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "sqlId": "03fb31d13c93bae1a408508170f999089f3ca693013d700f6ec2143d87f2bcd1",
+                "texts": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "type": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "validateCode": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+                "pageMetadata": "102f946c2a9bd0f35c7cb5886a09615e9534aafc876c6dec341205c91fac9aef",
+                "pageData": "c2f92aa170318149940f0d0e66cedafe73f0adf98e8a8904293590608a7eda97"
+              }
+            },
+            "margin": {
+              "value": "0.08760657740493558236919080500",
+              "bodies": {
+                "market_20261204": "fcfae67241ffcc3509478cca51cbaef0648f572291baf40768534ce03cf086b6",
+                "margin": "22cb1b9f25935c8aed53ccfd07436b26d8bc875f5f94ff3ff259a7201668ec84",
+                "detail_20261204_1": "7c01a755fc98f110fd305e3f3055fcf8cb4f8751dcc056be11f2b0fbdc5a7ac9",
+                "detail_20261204_2": "74730c80903b6ba392fda0a74c3ecaeb351f078c35f63e2d0e1ee298b09d2b59"
+              }
+            }
+          },
+          "funds": {
+            "510300": {
+              "previousShares": "55731187700.00",
+              "totalShares": "57934387700.00",
+              "previousUnitNav": "4.1366",
+              "unitNav": "4.0814",
+              "relativeIntensity": "0.03900508754011971873759921130"
+            },
+            "511010": {
+              "previousShares": "73926300.00",
+              "totalShares": "74026300.00",
+              "previousUnitNav": "141.596",
+              "unitNav": "141.6",
+              "relativeIntensity": "0.001352736778907609150904297905"
+            }
+          },
+          "turnoverCny": "934682000000.00",
+          "margin": {
+            "financingBalanceCny": 1145659482939,
+            "financingBuyCny": 101786959707,
+            "financingRepaymentCny": 108125907687,
+            "balanceIdentity": {
+              "status": "mismatch",
+              "expectedBalanceCny": "1145659483026",
+              "residualCny": "-87"
+            },
+            "reconciledFinancingNetCny": null,
+            "stockFinancingBuyCny": 81884290982,
+            "financingBuyShare": "0.08760657740493558236919080500"
+          }
+        }
+      ]
+    }
+  ]
+}
