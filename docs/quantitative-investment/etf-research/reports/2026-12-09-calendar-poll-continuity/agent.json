@@ -1,0 +1,259 @@
+{
+  "before": {
+    "result": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "asOf": "2026-12-09T13:35:01.331341+00:00",
+      "admissionState": "awaiting_exchange_evidence",
+      "admission": null,
+      "verifiedScheduledChecks": 23,
+      "scheduledIssues": [
+        {
+          "attempt": "20261209T133500Z-457fc11b",
+          "state": "pending_archive",
+          "startedAt": "2026-12-09T13:35:00.673223+00:00"
+        }
+      ],
+      "crossYearImpact": {
+        "lastVerifiedSession": "2026-12-31",
+        "holdingSessions": 5,
+        "labelWindows": [
+          {
+            "entryDay": "2026-12-28",
+            "verifiedSessions": [
+              "2026-12-28",
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31"
+            ],
+            "missingSessions": 1
+          },
+          {
+            "entryDay": "2026-12-29",
+            "verifiedSessions": [
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31"
+            ],
+            "missingSessions": 2
+          },
+          {
+            "entryDay": "2026-12-30",
+            "verifiedSessions": [
+              "2026-12-30",
+              "2026-12-31"
+            ],
+            "missingSessions": 3
+          },
+          {
+            "entryDay": "2026-12-31",
+            "verifiedSessions": [
+              "2026-12-31"
+            ],
+            "missingSessions": 4
+          }
+        ],
+        "monthAwaitingSeal": "2026-12"
+      },
+      "latestScheduled": {
+        "schemaVersion": 1,
+        "year": 2027,
+        "checkedAt": "2026-12-09T00:05:01.171888+00:00",
+        "status": "waiting_for_both_exchanges",
+        "sources": {
+          "sse": {
+            "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+            "receivedAt": "2026-12-09T00:05:00.945717+00:00",
+            "httpStatus": 200,
+            "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+            "status": "not_listed",
+            "candidates": []
+          },
+          "szse": {
+            "url": "https://www.szse.cn/api/search/content",
+            "receivedAt": "2026-12-09T00:05:01.150851+00:00",
+            "httpStatus": 200,
+            "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+            "status": "not_listed",
+            "candidates": []
+          }
+        },
+        "annualManifestSha256": null,
+        "archiveVerifiedAt": "2026-12-09T00:05:01.328643+00:00",
+        "archiveSha256": "3454338bb4417d4d930fe1a013e7dbdc43b74103dc59efa844c9993fc70701d1",
+        "attempt": "20261209T000500Z-8d4cfd94"
+      },
+      "latestManual": {
+        "schemaVersion": 1,
+        "year": 2027,
+        "checkedAt": "2026-12-04T03:03:29.948838+00:00",
+        "status": "waiting_for_both_exchanges",
+        "sources": {
+          "sse": {
+            "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+            "receivedAt": "2026-12-04T03:03:29.721813+00:00",
+            "httpStatus": 200,
+            "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+            "status": "not_listed",
+            "candidates": []
+          },
+          "szse": {
+            "url": "https://www.szse.cn/api/search/content",
+            "receivedAt": "2026-12-04T03:03:29.917980+00:00",
+            "httpStatus": 200,
+            "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+            "status": "not_listed",
+            "candidates": []
+          }
+        },
+        "annualManifestSha256": null,
+        "snapshot": "data/snapshots/20261204T030329Z-exchange-calendar-discovery-2027",
+        "manifestSha256": "29d00b45887119becc666716ef300c3f9569654528e77b8f8e862d79f3a1cde5"
+      }
+    },
+    "responseSha256": "05351a889a85089a1ec991869d28e62a7b074f4791d512b21c34159ae1e7be07"
+  },
+  "ready": {
+    "result": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "asOf": "2026-12-09T13:35:01.331342+00:00",
+      "admissionState": "awaiting_exchange_evidence",
+      "admission": null,
+      "verifiedScheduledChecks": 24,
+      "scheduledIssues": [],
+      "crossYearImpact": {
+        "lastVerifiedSession": "2026-12-31",
+        "holdingSessions": 5,
+        "labelWindows": [
+          {
+            "entryDay": "2026-12-28",
+            "verifiedSessions": [
+              "2026-12-28",
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31"
+            ],
+            "missingSessions": 1
+          },
+          {
+            "entryDay": "2026-12-29",
+            "verifiedSessions": [
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31"
+            ],
+            "missingSessions": 2
+          },
+          {
+            "entryDay": "2026-12-30",
+            "verifiedSessions": [
+              "2026-12-30",
+              "2026-12-31"
+            ],
+            "missingSessions": 3
+          },
+          {
+            "entryDay": "2026-12-31",
+            "verifiedSessions": [
+              "2026-12-31"
+            ],
+            "missingSessions": 4
+          }
+        ],
+        "monthAwaitingSeal": "2026-12"
+      },
+      "latestScheduled": {
+        "schemaVersion": 1,
+        "year": 2027,
+        "checkedAt": "2026-12-09T13:35:01.188030+00:00",
+        "status": "waiting_for_both_exchanges",
+        "sources": {
+          "sse": {
+            "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+            "receivedAt": "2026-12-09T13:35:00.969468+00:00",
+            "httpStatus": 200,
+            "sha256": "36d8dd35dcf1379c504473a14666868e9452caaa165971ff04d96af4b69d74ac",
+            "status": "not_listed",
+            "candidates": []
+          },
+          "szse": {
+            "url": "https://www.szse.cn/api/search/content",
+            "receivedAt": "2026-12-09T13:35:01.167575+00:00",
+            "httpStatus": 200,
+            "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+            "status": "not_listed",
+            "candidates": []
+          }
+        },
+        "annualManifestSha256": null,
+        "archiveVerifiedAt": "2026-12-09T13:35:01.331342+00:00",
+        "archiveSha256": "1e6096bd63cc8cced98ceb492fb9f8baa3342f7a3dbeca1d144a4d7b12ca26f3",
+        "attempt": "20261209T133500Z-457fc11b"
+      },
+      "latestManual": {
+        "schemaVersion": 1,
+        "year": 2027,
+        "checkedAt": "2026-12-04T03:03:29.948838+00:00",
+        "status": "waiting_for_both_exchanges",
+        "sources": {
+          "sse": {
+            "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+            "receivedAt": "2026-12-04T03:03:29.721813+00:00",
+            "httpStatus": 200,
+            "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+            "status": "not_listed",
+            "candidates": []
+          },
+          "szse": {
+            "url": "https://www.szse.cn/api/search/content",
+            "receivedAt": "2026-12-04T03:03:29.917980+00:00",
+            "httpStatus": 200,
+            "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+            "status": "not_listed",
+            "candidates": []
+          }
+        },
+        "annualManifestSha256": null,
+        "snapshot": "data/snapshots/20261204T030329Z-exchange-calendar-discovery-2027",
+        "manifestSha256": "29d00b45887119becc666716ef300c3f9569654528e77b8f8e862d79f3a1cde5"
+      }
+    },
+    "responseSha256": "1fa0959625bd1dc5ce841bdf7e710b80bc4663ff333f028d9249fdee8c56921a"
+  },
+  "trainingCapacity": {
+    "result": {
+      "knownThrough": "2026-12-31",
+      "missingCalendarYear": 2027,
+      "knownWindows": 20,
+      "comparisons": {
+        "baseline": {
+          "sealedInputExclusions": 0,
+          "maximumFromKnownWindows": 20,
+          "minimumBeyondKnownWindows": 20
+        },
+        "policy": {
+          "sealedInputExclusions": 5,
+          "maximumFromKnownWindows": 15,
+          "minimumBeyondKnownWindows": 25
+        },
+        "etf": {
+          "sealedInputExclusions": 0,
+          "maximumFromKnownWindows": 20,
+          "minimumBeyondKnownWindows": 20
+        },
+        "margin": {
+          "sealedInputExclusions": 0,
+          "maximumFromKnownWindows": 20,
+          "minimumBeyondKnownWindows": 20
+        },
+        "combined": {
+          "sealedInputExclusions": 5,
+          "maximumFromKnownWindows": 15,
+          "minimumBeyondKnownWindows": 25
+        }
+      }
+    },
+    "responseSha256": "f2b88b5652d7387338d856ceefc10e28177035227144f75c01bfeb62c90a5f2e"
+  }
+}

@@ -1,0 +1,1117 @@
+{
+  "schemaVersion": 1,
+  "latest": {
+    "scheduledAt": "2026-12-09T21:35:00+08:00",
+    "activatedAt": "2026-12-09T13:35:00.573756+00:00",
+    "latestStartAt": "2026-12-09T13:35:10.573756+00:00",
+    "loggedAt": "2026-12-09T13:35:01.336520+00:00",
+    "managerFinishedAt": "2026-12-09T13:35:01.363013+00:00",
+    "managerResult": "done",
+    "result": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "checkedAt": "2026-12-09T13:35:01.188030+00:00",
+      "status": "waiting_for_both_exchanges",
+      "sources": {
+        "sse": {
+          "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+          "receivedAt": "2026-12-09T13:35:00.969468+00:00",
+          "httpStatus": 200,
+          "sha256": "36d8dd35dcf1379c504473a14666868e9452caaa165971ff04d96af4b69d74ac",
+          "status": "not_listed",
+          "candidates": []
+        },
+        "szse": {
+          "url": "https://www.szse.cn/api/search/content",
+          "receivedAt": "2026-12-09T13:35:01.167575+00:00",
+          "httpStatus": 200,
+          "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+          "status": "not_listed",
+          "candidates": []
+        }
+      },
+      "annualManifestSha256": null,
+      "receipt": {
+        "schemaVersion": 1,
+        "path": "reports/research-calendar-watch/2027/20261209T133500Z-457fc11b",
+        "year": 2027,
+        "status": "waiting_for_both_exchanges",
+        "trigger": {
+          "unit": "etf-research-calendar-watch.timer",
+          "invocationId": "46ec1807e2dd4d958d4fbfb843214a26",
+          "timerRealtimeUsec": 1796774700573645
+        },
+        "archiveSha256": "1e6096bd63cc8cced98ceb492fb9f8baa3342f7a3dbeca1d144a4d7b12ca26f3",
+        "manifestSha256": "c387dfc35ee649c92df9bfeaa77515775c44c514a9b3d2a59b29f2344cc76aca",
+        "archiveVerifiedAt": "2026-12-09T13:35:01.331342+00:00"
+      }
+    }
+  },
+  "before": {
+    "schemaVersion": 1,
+    "year": 2027,
+    "asOf": "2026-12-09T13:35:01.331341+00:00",
+    "admissionState": "awaiting_exchange_evidence",
+    "admission": null,
+    "verifiedScheduledChecks": 23,
+    "scheduledIssues": [
+      {
+        "attempt": "20261209T133500Z-457fc11b",
+        "state": "pending_archive",
+        "startedAt": "2026-12-09T13:35:00.673223+00:00"
+      }
+    ],
+    "crossYearImpact": {
+      "lastVerifiedSession": "2026-12-31",
+      "holdingSessions": 5,
+      "labelWindows": [
+        {
+          "entryDay": "2026-12-28",
+          "verifiedSessions": [
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "missingSessions": 1
+        },
+        {
+          "entryDay": "2026-12-29",
+          "verifiedSessions": [
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "missingSessions": 2
+        },
+        {
+          "entryDay": "2026-12-30",
+          "verifiedSessions": [
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "missingSessions": 3
+        },
+        {
+          "entryDay": "2026-12-31",
+          "verifiedSessions": [
+            "2026-12-31"
+          ],
+          "missingSessions": 4
+        }
+      ],
+      "monthAwaitingSeal": "2026-12"
+    },
+    "latestScheduled": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "checkedAt": "2026-12-09T00:05:01.171888+00:00",
+      "status": "waiting_for_both_exchanges",
+      "sources": {
+        "sse": {
+          "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+          "receivedAt": "2026-12-09T00:05:00.945717+00:00",
+          "httpStatus": 200,
+          "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+          "status": "not_listed",
+          "candidates": []
+        },
+        "szse": {
+          "url": "https://www.szse.cn/api/search/content",
+          "receivedAt": "2026-12-09T00:05:01.150851+00:00",
+          "httpStatus": 200,
+          "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+          "status": "not_listed",
+          "candidates": []
+        }
+      },
+      "annualManifestSha256": null,
+      "archiveVerifiedAt": "2026-12-09T00:05:01.328643+00:00",
+      "archiveSha256": "3454338bb4417d4d930fe1a013e7dbdc43b74103dc59efa844c9993fc70701d1",
+      "attempt": "20261209T000500Z-8d4cfd94"
+    },
+    "latestManual": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "checkedAt": "2026-12-04T03:42:02.037599+00:00",
+      "status": "waiting_for_both_exchanges",
+      "sources": {
+        "sse": {
+          "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+          "receivedAt": "2026-12-04T03:42:01.794741+00:00",
+          "httpStatus": 200,
+          "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+          "status": "not_listed",
+          "candidates": []
+        },
+        "szse": {
+          "url": "https://www.szse.cn/api/search/content",
+          "receivedAt": "2026-12-04T03:42:02.020119+00:00",
+          "httpStatus": 200,
+          "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+          "status": "not_listed",
+          "candidates": []
+        }
+      },
+      "annualManifestSha256": null,
+      "snapshot": "data/snapshots/20261204T034201Z-exchange-calendar-discovery-2027",
+      "manifestSha256": "08ffccd6921fd0e50a2705d14d906a7439475c1bc3c8e13f9527312bb9a1f5de"
+    }
+  },
+  "ready": {
+    "schemaVersion": 1,
+    "year": 2027,
+    "asOf": "2026-12-09T13:35:01.331342+00:00",
+    "admissionState": "awaiting_exchange_evidence",
+    "admission": null,
+    "verifiedScheduledChecks": 24,
+    "scheduledIssues": [],
+    "crossYearImpact": {
+      "lastVerifiedSession": "2026-12-31",
+      "holdingSessions": 5,
+      "labelWindows": [
+        {
+          "entryDay": "2026-12-28",
+          "verifiedSessions": [
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "missingSessions": 1
+        },
+        {
+          "entryDay": "2026-12-29",
+          "verifiedSessions": [
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "missingSessions": 2
+        },
+        {
+          "entryDay": "2026-12-30",
+          "verifiedSessions": [
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "missingSessions": 3
+        },
+        {
+          "entryDay": "2026-12-31",
+          "verifiedSessions": [
+            "2026-12-31"
+          ],
+          "missingSessions": 4
+        }
+      ],
+      "monthAwaitingSeal": "2026-12"
+    },
+    "latestScheduled": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "checkedAt": "2026-12-09T13:35:01.188030+00:00",
+      "status": "waiting_for_both_exchanges",
+      "sources": {
+        "sse": {
+          "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+          "receivedAt": "2026-12-09T13:35:00.969468+00:00",
+          "httpStatus": 200,
+          "sha256": "36d8dd35dcf1379c504473a14666868e9452caaa165971ff04d96af4b69d74ac",
+          "status": "not_listed",
+          "candidates": []
+        },
+        "szse": {
+          "url": "https://www.szse.cn/api/search/content",
+          "receivedAt": "2026-12-09T13:35:01.167575+00:00",
+          "httpStatus": 200,
+          "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+          "status": "not_listed",
+          "candidates": []
+        }
+      },
+      "annualManifestSha256": null,
+      "archiveVerifiedAt": "2026-12-09T13:35:01.331342+00:00",
+      "archiveSha256": "1e6096bd63cc8cced98ceb492fb9f8baa3342f7a3dbeca1d144a4d7b12ca26f3",
+      "attempt": "20261209T133500Z-457fc11b"
+    },
+    "latestManual": {
+      "schemaVersion": 1,
+      "year": 2027,
+      "checkedAt": "2026-12-04T03:42:02.037599+00:00",
+      "status": "waiting_for_both_exchanges",
+      "sources": {
+        "sse": {
+          "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+          "receivedAt": "2026-12-04T03:42:01.794741+00:00",
+          "httpStatus": 200,
+          "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+          "status": "not_listed",
+          "candidates": []
+        },
+        "szse": {
+          "url": "https://www.szse.cn/api/search/content",
+          "receivedAt": "2026-12-04T03:42:02.020119+00:00",
+          "httpStatus": 200,
+          "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+          "status": "not_listed",
+          "candidates": []
+        }
+      },
+      "annualManifestSha256": null,
+      "snapshot": "data/snapshots/20261204T034201Z-exchange-calendar-discovery-2027",
+      "manifestSha256": "08ffccd6921fd0e50a2705d14d906a7439475c1bc3c8e13f9527312bb9a1f5de"
+    }
+  },
+  "history": {
+    "rows": [
+      {
+        "slot": "2026-11-28T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "d62008a6d6444b46bb578e9140ae8ae8",
+          "archiveSha256": "e870ba02c02dc937d18c3f569cdef8649d5a4f4e001f1518e198686b3162e299",
+          "archiveVerifiedAt": "2026-11-28T00:05:01.489749+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-11-28T00:05:00.576029+00:00",
+          "managerFinishedAt": "2026-11-28T00:05:01.521607+00:00",
+          "inheritedTimerAt": "2026-11-28T00:05:00.573865+00:00",
+          "inheritedTimerMatchesSlot": true,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-28T00:05:00.820102+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-28T00:05:01.177280+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-11-28T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "c04dda3a1ff24def9413229019a8faa9",
+          "archiveSha256": "ebbd9c79cffd0d989a4e2239c397752aced8f431a13090d8cc40b642961a8af3",
+          "archiveVerifiedAt": "2026-11-28T13:35:01.184719+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-11-28T13:35:00.574939+00:00",
+          "managerFinishedAt": "2026-11-28T13:35:01.199897+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": true,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-28T13:35:00.874415+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-28T13:35:01.071708+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-11-29T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "b436afb320c147c79a8af5eff9475546",
+          "archiveSha256": "4a8a6e428902d73186196481b020456aab19376f558a29bdcf447aa1b020197d",
+          "archiveVerifiedAt": "2026-11-29T00:05:01.297687+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-11-29T00:05:00.575009+00:00",
+          "managerFinishedAt": "2026-11-29T00:05:01.312959+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-29T00:05:00.974022+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-29T00:05:01.175682+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-11-29T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "8772fec639664c31808983a1bea0d5f0",
+          "archiveSha256": "ee52c0c665ad9fcabb7d1d5bbf2033f1ff91bb98e02c119d350a3b4056f38de2",
+          "archiveVerifiedAt": "2026-11-29T13:35:01.352979+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-11-29T13:35:00.574809+00:00",
+          "managerFinishedAt": "2026-11-29T13:35:01.373229+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-29T13:35:00.955117+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-29T13:35:01.162556+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-11-30T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "a3d715de35bf4186a1ae425ac68e5573",
+          "archiveSha256": "2456606ba9d4eb81876bf6df70a214557670e780c892de54e9aa55bb31297c37",
+          "archiveVerifiedAt": "2026-11-30T00:05:01.201728+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-11-30T00:05:00.574964+00:00",
+          "managerFinishedAt": "2026-11-30T00:05:01.214624+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-30T00:05:00.850114+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-30T00:05:01.093313+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-11-30T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "3854b061c7794e7ab9c047d827fdf199",
+          "archiveSha256": "0314aeb76427a23109e88e3ccaa7eb1be81cbe2bdd6409a1b205a9510d64c4a3",
+          "archiveVerifiedAt": "2026-11-30T13:35:01.185560+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-11-30T13:35:00.575060+00:00",
+          "managerFinishedAt": "2026-11-30T13:35:01.206916+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-30T13:35:00.827617+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-11-30T13:35:01.031229+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-01T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "73ef896024504a039efb06175b138efa",
+          "archiveSha256": "000c4395caecfd3174a61f94808efb0e414ca55b0d569fd81c379333a554bea3",
+          "archiveVerifiedAt": "2026-12-01T00:05:01.432534+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-01T00:05:00.574917+00:00",
+          "managerFinishedAt": "2026-12-01T00:05:01.471492+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-01T00:05:00.923282+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-01T00:05:01.148214+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-01T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "65660fbeeb474b748164c2a0ee9de5d2",
+          "archiveSha256": "909b6f849e0b758f60a6dfd03063a85f62043f53385ded18ed46007fed50a921",
+          "archiveVerifiedAt": "2026-12-01T13:35:01.262712+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-01T13:35:00.575375+00:00",
+          "managerFinishedAt": "2026-12-01T13:35:01.295658+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-01T13:35:00.764874+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-01T13:35:00.981660+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-02T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "1b6f5692a0934a4ebee8e1747eff46c3",
+          "archiveSha256": "48579fb1f424a1eb51fbc81cea8e8fc1f57cb8025675cba0d8861022c459d18d",
+          "archiveVerifiedAt": "2026-12-02T00:05:01.325954+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-02T00:05:00.575172+00:00",
+          "managerFinishedAt": "2026-12-02T00:05:01.355371+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-02T00:05:00.884784+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-02T00:05:01.110304+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-02T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "bc2371e506b44f319dc0e80be6637762",
+          "archiveSha256": "25c84774aca25712fef804362de7563619a65316148a3205df2401d265ebc9da",
+          "archiveVerifiedAt": "2026-12-02T13:35:01.417169+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-02T13:35:00.575294+00:00",
+          "managerFinishedAt": "2026-12-02T13:35:01.434087+00:00",
+          "inheritedTimerAt": "2026-11-28T13:35:00.573263+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-02T13:35:01.013439+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-02T13:35:01.227031+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-03T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "a6b06172317f40caaa964768453df608",
+          "archiveSha256": "f11d46c6c9dced44b5f22e2362d9ae32369f8ec8de3ca6c7b8a4e4a462d83183",
+          "archiveVerifiedAt": "2026-12-03T00:05:01.240939+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-03T00:05:00.575103+00:00",
+          "managerFinishedAt": "2026-12-03T00:05:01.270750+00:00",
+          "inheritedTimerAt": "2026-12-03T00:05:00.573258+00:00",
+          "inheritedTimerMatchesSlot": true,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-03T00:05:00.787792+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-03T00:05:01.014590+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-03T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "121b9313c833451985d9d2dbf7b0034a",
+          "archiveSha256": "3eee2f441fe6dd853566b17f71e15f8c32b9b0770b5fc5d5c70482b3ea919642",
+          "archiveVerifiedAt": "2026-12-03T13:35:01.271488+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-03T13:35:00.574858+00:00",
+          "managerFinishedAt": "2026-12-03T13:35:01.298703+00:00",
+          "inheritedTimerAt": "2026-12-03T00:05:00.573258+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-03T13:35:00.825537+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-03T13:35:01.049682+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-04T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "87a069b137dc4ccfa2ee0166ae77f376",
+          "archiveSha256": "00f5d6086cd7400cd9a912c382cf15f64592b83dea013db993d46d2b58289fb0",
+          "archiveVerifiedAt": "2026-12-04T00:05:01.385608+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-04T00:05:00.576168+00:00",
+          "managerFinishedAt": "2026-12-04T00:05:01.416442+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": true,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-04T00:05:00.966085+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-04T00:05:01.156810+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-04T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "f1a35e4fd9db4c75bc4cc2cf4d6ed64a",
+          "archiveSha256": "32c02f52ea133d85b61cacdd33a4889646d4a910e34cb9ec6c9306b61e3fc7f9",
+          "archiveVerifiedAt": "2026-12-04T13:35:01.179617+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-04T13:35:00.575852+00:00",
+          "managerFinishedAt": "2026-12-04T13:35:01.209983+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-04T13:35:00.787031+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-04T13:35:00.986123+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-05T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "f648bdc8eb6345ae8fb5132d2a7b19ec",
+          "archiveSha256": "de3012e375fc6c5ad84ed3edc0661ed6ab90d1a79994badb5b97f770aed80bbf",
+          "archiveVerifiedAt": "2026-12-05T00:05:01.246628+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-05T00:05:00.576160+00:00",
+          "managerFinishedAt": "2026-12-05T00:05:01.275991+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-05T00:05:00.825220+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-05T00:05:01.028212+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-05T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "d96ae6a69ab24fcabe5f045b364e45c0",
+          "archiveSha256": "3e043af8ece837174101fd329fa61f67c0803792f5b94a0bc020ed127dccfa85",
+          "archiveVerifiedAt": "2026-12-05T13:35:01.174226+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-05T13:35:00.576519+00:00",
+          "managerFinishedAt": "2026-12-05T13:35:01.205527+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-05T13:35:00.764520+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-05T13:35:00.987963+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-06T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "9bbdbf158c5d457e8fa07c9c4d0b1e2b",
+          "archiveSha256": "a0f9b7e78966c5f4075d447944533cc193918bdf72e7183f1c93375d9f462877",
+          "archiveVerifiedAt": "2026-12-06T00:05:01.475980+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-06T00:05:00.576632+00:00",
+          "managerFinishedAt": "2026-12-06T00:05:01.499951+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-06T00:05:01.095983+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-06T00:05:01.320429+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-06T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "cc5bafab6d544dbf8e429a1158edbb2f",
+          "archiveSha256": "4aee02b4234abb3d49873d028e1a8c78f421d3065374a7593c413c6e880f446b",
+          "archiveVerifiedAt": "2026-12-06T13:35:01.373074+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-06T13:35:00.575025+00:00",
+          "managerFinishedAt": "2026-12-06T13:35:01.400488+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-06T13:35:00.956855+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-06T13:35:01.154318+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-07T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "d8213a7135ad4ba0887da6ada2c8a71d",
+          "archiveSha256": "283cef7d53cc37bcf3c7ca4c7997d3462298f9a7d272f537e6ade736eda9d1fa",
+          "archiveVerifiedAt": "2026-12-07T00:05:01.322010+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-07T00:05:00.575257+00:00",
+          "managerFinishedAt": "2026-12-07T00:05:01.346235+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-07T00:05:00.981711+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-07T00:05:01.198822+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-07T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "2c3a687e04fe4f03853f120103721ed8",
+          "archiveSha256": "f32016cd16378056ce30caa50da5f1a1c9dba064294ea04f5bc59ead647f6f0f",
+          "archiveVerifiedAt": "2026-12-07T13:35:01.244153+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-07T13:35:00.575426+00:00",
+          "managerFinishedAt": "2026-12-07T13:35:01.279262+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-07T13:35:00.828357+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-07T13:35:01.014096+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-08T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "2a5fd6890f2a4e8ca3540e633749bb1c",
+          "archiveSha256": "6e10305ba7170b3910226fb778440a5de21c3740a12c20c0148c0b262bf7a5c5",
+          "archiveVerifiedAt": "2026-12-08T00:05:01.389796+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-08T00:05:00.575032+00:00",
+          "managerFinishedAt": "2026-12-08T00:05:01.419327+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-08T00:05:00.979799+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-08T00:05:01.186732+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-08T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "25a44d3d304b471fa06fa423e76f65df",
+          "archiveSha256": "86ae1fac02d97f51d236f3f9006932a7c24efdff0a528a429284c6934b14e391",
+          "archiveVerifiedAt": "2026-12-08T13:35:01.268838+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-08T13:35:00.574235+00:00",
+          "managerFinishedAt": "2026-12-08T13:35:01.295990+00:00",
+          "inheritedTimerAt": "2026-12-04T00:05:00.573478+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-08T13:35:00.835360+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-08T13:35:01.077477+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-09T08:05:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "b50eb9432b6f498faf60ee7485801afa",
+          "archiveSha256": "3454338bb4417d4d930fe1a013e7dbdc43b74103dc59efa844c9993fc70701d1",
+          "archiveVerifiedAt": "2026-12-09T00:05:01.328643+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-09T00:05:00.576621+00:00",
+          "managerFinishedAt": "2026-12-09T00:05:01.354972+00:00",
+          "inheritedTimerAt": "2026-12-09T00:05:00.573645+00:00",
+          "inheritedTimerMatchesSlot": true,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "1403770bf460c57b94153b88267af6d81f4945dc2cdfb83e62be8da145f528ef",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-09T00:05:00.945717+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-09T00:05:01.150851+00:00"
+            }
+          }
+        }
+      },
+      {
+        "slot": "2026-12-09T21:35:00+08:00",
+        "state": "archive_reconciled",
+        "observed": {
+          "invocationId": "46ec1807e2dd4d958d4fbfb843214a26",
+          "archiveSha256": "1e6096bd63cc8cced98ceb492fb9f8baa3342f7a3dbeca1d144a4d7b12ca26f3",
+          "archiveVerifiedAt": "2026-12-09T13:35:01.331342+00:00",
+          "result": "waiting_for_both_exchanges",
+          "journalStartedAt": "2026-12-09T13:35:00.576702+00:00",
+          "managerFinishedAt": "2026-12-09T13:35:01.363013+00:00",
+          "inheritedTimerAt": "2026-12-09T00:05:00.573645+00:00",
+          "inheritedTimerMatchesSlot": false,
+          "sources": {
+            "sse": {
+              "status": "not_listed",
+              "sha256": "36d8dd35dcf1379c504473a14666868e9452caaa165971ff04d96af4b69d74ac",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-09T13:35:00.969468+00:00"
+            },
+            "szse": {
+              "status": "not_listed",
+              "sha256": "f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457",
+              "httpStatus": 200,
+              "receivedAt": "2026-12-09T13:35:01.167575+00:00"
+            }
+          }
+        }
+      }
+    ],
+    "counts": {
+      "archive_reconciled": 24
+    },
+    "sources": {
+      "sse": {
+        "statuses": {
+          "not_listed": 24
+        },
+        "httpStatusCounts": {
+          "200": 24
+        },
+        "distinctResponseHashes": 3
+      },
+      "szse": {
+        "statuses": {
+          "not_listed": 24
+        },
+        "httpStatusCounts": {
+          "200": 24
+        },
+        "distinctResponseHashes": 1
+      }
+    },
+    "inheritedTimerClock": {
+      "matchesSlot": 5,
+      "differsFromSlot": 19,
+      "missing": 0
+    },
+    "archiveWithoutMatchedJournal": [],
+    "scheduleIssues": []
+  },
+  "capacity": {
+    "knownThrough": "2026-12-31",
+    "missingCalendarYear": 2027,
+    "knownWindows": 20,
+    "comparisons": {
+      "baseline": {
+        "sealedInputExclusions": 0,
+        "maximumFromKnownWindows": 20,
+        "minimumBeyondKnownWindows": 20
+      },
+      "policy": {
+        "sealedInputExclusions": 5,
+        "maximumFromKnownWindows": 15,
+        "minimumBeyondKnownWindows": 25
+      },
+      "etf": {
+        "sealedInputExclusions": 0,
+        "maximumFromKnownWindows": 20,
+        "minimumBeyondKnownWindows": 20
+      },
+      "margin": {
+        "sealedInputExclusions": 0,
+        "maximumFromKnownWindows": 20,
+        "minimumBeyondKnownWindows": 20
+      },
+      "combined": {
+        "sealedInputExclusions": 5,
+        "maximumFromKnownWindows": 15,
+        "minimumBeyondKnownWindows": 25
+      }
+    }
+  },
+  "control": {
+    "result": {
+      "schemaVersion": 1,
+      "year": 2026,
+      "checkedAt": "2026-12-09T13:10:27.829649+00:00",
+      "status": "annual_pair_verified",
+      "sources": {
+        "sse": {
+          "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+          "receivedAt": "2026-12-09T13:10:27.124421+00:00",
+          "httpStatus": 200,
+          "sha256": "36d8dd35dcf1379c504473a14666868e9452caaa165971ff04d96af4b69d74ac",
+          "status": "candidate",
+          "candidates": [
+            {
+              "url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "title": "关于上海证券交易所2026年部分节假日休市安排的通知"
+            }
+          ]
+        },
+        "szse": {
+          "url": "https://www.szse.cn/api/search/content",
+          "receivedAt": "2026-12-09T13:10:27.314276+00:00",
+          "httpStatus": 200,
+          "sha256": "06a0fb945ab0a7603fa6f6b7f08f927ef6004084b1fa8450344c1898e1ffd73e",
+          "status": "candidate",
+          "candidates": [
+            {
+              "url": "https://www.szse.cn/disclosure/notice/general/t20251222_618087.html",
+              "title": "关于2026年部分节假日休市安排的通知"
+            }
+          ]
+        }
+      },
+      "annualManifestSha256": "f4e997ce896231057de9c4484e7a72ead3a96713f7c16844c2f109c2aba09b0a"
+    },
+    "annual": {
+      "schemaVersion": 1,
+      "year": 2026,
+      "checkedAt": "2026-12-09T13:10:27.735886+00:00",
+      "holidayRanges": [
+        [
+          "01-01",
+          "01-03"
+        ],
+        [
+          "02-15",
+          "02-23"
+        ],
+        [
+          "04-04",
+          "04-06"
+        ],
+        [
+          "05-01",
+          "05-05"
+        ],
+        [
+          "06-19",
+          "06-21"
+        ],
+        [
+          "09-25",
+          "09-27"
+        ],
+        [
+          "10-01",
+          "10-07"
+        ]
+      ]
+    },
+    "manifestSha256": "8a9b3da705d5f4d59e59598103416b81783797e2cc07be97ec3e3d983bbb5af4"
+  },
+  "agentComparison": {
+    "views": {
+      "before": {
+        "scheduleAndAdmissionMatch": true,
+        "manualSnapshotDifference": {
+          "onlineSnapshot": "data/snapshots/20261204T030329Z-exchange-calendar-discovery-2027",
+          "repositorySnapshot": "data/snapshots/20261204T034201Z-exchange-calendar-discovery-2027",
+          "identicalSourceResponses": true
+        }
+      },
+      "ready": {
+        "scheduleAndAdmissionMatch": true,
+        "manualSnapshotDifference": {
+          "onlineSnapshot": "data/snapshots/20261204T030329Z-exchange-calendar-discovery-2027",
+          "repositorySnapshot": "data/snapshots/20261204T034201Z-exchange-calendar-discovery-2027",
+          "identicalSourceResponses": true
+        }
+      }
+    },
+    "trainingCapacityMatches": true
+  },
+  "restored": {
+    "asOf": "2026-12-09T13:35:01.331342+00:00",
+    "after": null,
+    "receipts": {
+      "calendar-watch": 24,
+      "decisions": 8,
+      "evaluation": 13,
+      "labels": 4,
+      "monthly": 1,
+      "observation": 37,
+      "origin": 1,
+      "opening": 16,
+      "policy_review": 2
+    },
+    "archives": 103,
+    "files": 1155,
+    "restoredArchiveFiles": 2694,
+    "activates_services": false
+  }
+}
