@@ -100,11 +100,23 @@ def match_sealed_cases(cases, sealed):
 
 def compare_preseal(expectation, label, observed, code_hashes):
     """Compare the earlier diagnostic with a replayed formal label at the public cutoff."""
-    if (expectation['schemaVersion'] != 1 or expectation['status'] != 'verified_preseal_comparison'
+    version = expectation['schemaVersion']
+    if (version not in (1, 2) or expectation['status'] != 'verified_preseal_comparison'
             or expectation['scheduledLabelArchiveSha256'] is not None):
         raise ValueError('Expected an independent pre-seal comparison without a formal label')
     entry = expectation['entryDay']
     available = instant(expectation['marketEvidenceAvailableAt'])
+    fields_to_compare = (('terminalReturn', 'terminalReturn'), ('maxDrawdown', 'maxDrawdown'),
+                         ('commission', 'commissionCny'), ('slippage', 'slippageCny'))
+    if version == 2:
+        prices = expectation['marketEvidence']
+        market_cutoff = instant(expectation['marketAsOf'])
+        if (not prices or available != max(instant(source['readyAt']) for source in prices.values())
+                or available > market_cutoff
+                or instant(expectation['independentPublicCutoff']) > market_cutoff):
+            raise ValueError('Pre-seal evidence readiness does not match the recorded market cutoff')
+        fields_to_compare += (('endingCash', 'endingCashCny'), ('availableCash', 'availableCashCny'),
+                              ('dividendReceivable', 'dividendReceivableCny'))
     summary = dict(entryDay=entry, expectationEvidenceAvailableAt=available.isoformat(),
                    labelArchiveSha256=None, inputDifferences=[], resultDifferences=[],
                    matchedCases=0, matchedMarks=0)
@@ -161,8 +173,7 @@ def compare_preseal(expectation, label, observed, code_hashes):
             fields = [f'marks:{day}' for day, value in zip(mark_dates, actual['marks'], strict=True)
                       if Decimal(expected['marks'][day]) != Decimal(value)]
             summary['matchedMarks'] += len(mark_dates) - len(fields)
-            for key, source in (('terminalReturn', 'terminalReturn'), ('maxDrawdown', 'maxDrawdown'),
-                                ('commission', 'commissionCny'), ('slippage', 'slippageCny')):
+            for key, source in fields_to_compare:
                 if Decimal(actual[key]) != Decimal(expected[source]):
                     fields.append(key)
             orders = {symbol: {key: row[key] for key in ('requested', 'filled', 'reason')}

@@ -22,13 +22,14 @@ ENGINE = 'src/etf_research/observation_experiment.py'
 
 
 def summarize_case(result, book, dates):
+    terminal = book['daily'][-1]
     return dict(
         marks=dict(zip(dates, result['marks'], strict=True)),
         terminalReturn=result['terminalReturn'],
         maxDrawdown=result['maxDrawdown'],
-        endingCashCny=result['endingCash'],
-        availableCashCny=result['availableCash'],
-        dividendReceivableCny=result['dividendReceivable'],
+        endingCashCny=terminal['cashCny'],
+        availableCashCny=terminal['availableCashCny'],
+        dividendReceivableCny=terminal['dividendReceivableCny'],
         commissionCny=book['commissionCny'],
         slippageCny=book['slippageCny'],
         orders=book['orders'],
@@ -40,7 +41,7 @@ def verify_window(repository, project, destination, entry, observed, published):
     if public_at > observed:
         raise ValueError('Select a public evidence version available by the market cutoff')
     proof = verify_session(project, destination, entry, published['publishedThrough'])
-    result = dict(schemaVersion=1, entryDay=str(entry),
+    result = dict(schemaVersion=2, entryDay=str(entry),
                   marketAsOf=observed.astimezone(TZ).isoformat(),
                   independentPublicCutoff=public_at.astimezone(TZ).isoformat(),
                   independentPublicManifestSha256=published['publishedManifestSha256'], cases={})

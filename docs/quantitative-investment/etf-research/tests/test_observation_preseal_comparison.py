@@ -89,6 +89,41 @@ class PresealComparisonTests(unittest.TestCase):
             'allocation': 'stock_bond_50_50', 'scenario': 'base', 'fields': ['marks:2026-12-04', 'slippage'],
         }])
 
+    def with_cash_fields(self):
+        expected = self.expectation
+        expected.update(schemaVersion=2, marketAsOf=expected['marketEvidenceAvailableAt'])
+        for allocation, cases in expected['cases'].items():
+            for fee, case in cases.items():
+                case.update(endingCashCny='17.11', availableCashCny='12.11', dividendReceivableCny='0.07')
+                self.formal['reproducedPayload']['labels'][allocation][fee].update(
+                    endingCash='17.11', availableCash='12.11', dividendReceivable='0.07')
+
+    def test_reconciles_the_expanded_cash_breakdown(self):
+        self.with_cash_fields()
+        result = compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+        self.assertEqual((result['status'], result['matchedCases'], result['matchedMarks']), ('matched', 6, 36))
+
+    def test_flags_each_cash_difference_even_when_all_equity_marks_match(self):
+        self.with_cash_fields()
+        case = self.formal['reproducedPayload']['labels']['stock_bond_50_50']['base']
+        for field in ('endingCash', 'availableCash', 'dividendReceivable'):
+            with self.subTest(field=field):
+                previous = case[field]
+                case[field] = str(Decimal(previous) + Decimal('0.01'))
+                result = compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+                self.assertEqual((result['status'], result['matchedCases'], result['matchedMarks']),
+                                 ('different_results', 5, 36))
+                self.assertEqual(result['resultDifferences'], [
+                    {'allocation': 'stock_bond_50_50', 'scenario': 'base', 'fields': [field]},
+                ])
+                case[field] = previous
+
+    def test_rejects_a_backdated_readiness_timestamp(self):
+        self.with_cash_fields()
+        self.expectation['marketEvidenceAvailableAt'] = (self.ready-timedelta(microseconds=1)).isoformat()
+        with self.assertRaisesRegex(ValueError, 'readiness does not match'):
+            compare_preseal(self.expectation, self.formal, self.checked, self.hashes)
+
 
 if __name__ == '__main__':
     unittest.main()

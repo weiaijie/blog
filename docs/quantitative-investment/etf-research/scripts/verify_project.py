@@ -42,11 +42,13 @@ VERSIONED_RELEASE_FILES = {
     'scripts/audit_sse_market_breadth.py',
     'scripts/observation_baseline_audit.py',
     'scripts/observation_breadth_status.py',
+    'scripts/observation_label_accounting_audit.py',
     'scripts/serve_market.py',
     'scripts/verify_project.py',
     'site/workbench/.vite/manifest.json',
     'site/workbench/index.html',
     'tests/test_observation_baseline_audit.py',
+    'tests/test_observation_preseal_comparison.py',
     'tests/test_runtime_integrity.py',
 }
 
