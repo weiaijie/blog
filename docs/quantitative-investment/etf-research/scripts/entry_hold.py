@@ -152,10 +152,18 @@ def detail(params):
     if start not in ctx.signals or end not in ctx.signals:
         raise InputError('起止日期需要是已核验的交易日。')
     days = ctx.days[ctx.days.index(start):ctx.days.index(end)+1]
-    models, ledgers = {}, {}
-    for name in (model, reference):
-        daily, orders, decisions = run(ctx, name, days=days)
-        ledgers[name] = cumulative_ledger(daily, orders, ctx.bars, ctx.events)
+    books = {name: run(ctx, name, days=days) for name in (model, reference)}
+    ledgers = {name: cumulative_ledger(daily, orders, ctx.bars, ctx.events)
+               for name, (daily, orders, _) in books.items()}
+    return dict(**params, dataVersion=NOV27, capital=PARAMS['capital'], fees=PARAMS['fees'],
+                models=detail_models(ctx, books), signals=[dict(date=d, **ctx.signals[d]) for d in days],
+                difference=account_gap(ledgers, model, reference, start, end))
+
+
+def detail_models(ctx, books):
+    """Render the close account and its actual orders for each supplied model."""
+    models = {}
+    for name, (daily, orders, decisions) in books.items():
         executions = defaultdict(list)
         for order in orders:
             fields = {key: order[key] for key in ('signal', 'symbol', 'side', 'requested', 'filled', 'fee', 'reason', 'target', 'open')}
@@ -170,9 +178,7 @@ def detail(params):
                               cash=row['cash'], availableCash=row['available_cash'], receivables=row['receivables'],
                               orders=executions[day], **decisions[day]))
         models[name] = dict(curve=curve, **full_account(ctx, daily, orders))
-    return dict(**params, dataVersion=NOV27, capital=PARAMS['capital'], fees=PARAMS['fees'],
-                models=models, signals=[dict(date=d, **ctx.signals[d]) for d in days],
-                difference=account_gap(ledgers, model, reference, start, end))
+    return models
 
 
 def build(output, fees=PARAMS['fees']):

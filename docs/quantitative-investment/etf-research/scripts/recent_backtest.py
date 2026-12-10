@@ -9,6 +9,7 @@ import model_replay
 import method_windows
 import factor_lab
 import entry_hold
+import entry_hold_study_api
 from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, API_VERSIONS, data_module, using
 
 REPORT = Path(__file__).resolve().parents[1]/'reports/2026-11-13-recent-data'
@@ -26,6 +27,11 @@ OPERATIONS = {'account':work.backtest, 'windows':work.entry_windows,
 ENTRY_HOLD = {'entry-hold': entry_hold.summary, 'entry-hold-entries': entry_hold.windows,
               'entry-hold-detail': entry_hold.detail}
 OPERATIONS.update(ENTRY_HOLD)
+
+LOW_TURNOVER = {'entry-hold-study': entry_hold_study_api.summary,
+                'entry-hold-study-entries': entry_hold_study_api.windows,
+                'entry-hold-study-detail': entry_hold_study_api.detail}
+OPERATIONS.update(LOW_TURNOVER)
 
 
 LATEST_REPORT = REPORT.parent/'2026-11-22-admission'
@@ -71,6 +77,10 @@ def options(profile=RECENT):
     if profile == NOV27:
         result.update(entryHoldEndpoint=prefix+'/entry-hold', entryHoldDetailEndpoint=prefix+'/entry-hold-detail',
                       entryHoldEntriesEndpoint=prefix+'/entry-hold-entries', entryHoldDefaults=entry_hold.PARAMS)
+        result.update(lowTurnoverEndpoint=prefix+'/entry-hold-study',
+                      lowTurnoverEntriesEndpoint=prefix+'/entry-hold-study-entries',
+                      lowTurnoverDetailEndpoint=prefix+'/entry-hold-study-detail',
+                      lowTurnoverDefaults={'scope': 'extended', 'fees': 'base'})
     if profile in (RECENT, LATEST):
         result.update(dataChangeEndpoint=prefix+'/data-change',dataChangeDetailEndpoint=prefix+'/data-change-detail')
     if profile == RECENT:
@@ -81,7 +91,11 @@ def options(profile=RECENT):
 
 def parameters(operation, query):
     keys, optional = work.DEFAULTS, ()
-    if operation in ENTRY_HOLD:
+    if operation in LOW_TURNOVER:
+        keys = ('scope', 'fees')
+        if operation == 'entry-hold-study-detail':
+            keys += ('start', 'end', 'model', 'reference')
+    elif operation in ENTRY_HOLD:
         keys = ('start','end','model','reference') if operation == 'entry-hold-detail' else ()
     elif operation in ('method-windows','method-detail'):
         keys = method_windows.DEFAULTS
@@ -93,7 +107,7 @@ def parameters(operation, query):
 
 
 def calculate(operation, params, profile=RECENT):
-    if operation in ENTRY_HOLD and profile != NOV27:
+    if (operation in ENTRY_HOLD or operation in LOW_TURNOVER) and profile != NOV27:
         raise work.InputError('入场与持有实验使用 2026-11-27 版数据。')
     provider = data_module(profile)
     end = provider.THROUGH

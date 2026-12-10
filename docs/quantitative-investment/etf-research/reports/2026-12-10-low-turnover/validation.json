@@ -1,0 +1,160 @@
+{
+  "protocolCommit": "ddc7186e9100d7c234a2032735b7cfea009cb4a4",
+  "dataVersion": "verified-2026-11-27",
+  "researchChecks": [
+    {
+      "status": "passed",
+      "scope": "extended",
+      "fees": "low",
+      "accountDays": 16803,
+      "reconciledPairDays": 3734,
+      "verifiedMaturityResults": 27063,
+      "independentlyReplayedEndpoints": 72,
+      "worstWindows": 18,
+      "clippedAsOf": "2026-01-19",
+      "earlierFeeArchiveCompared": false
+    },
+    {
+      "status": "passed",
+      "scope": "extended",
+      "fees": "base",
+      "accountDays": 16803,
+      "reconciledPairDays": 3734,
+      "verifiedMaturityResults": 27063,
+      "independentlyReplayedEndpoints": 72,
+      "worstWindows": 18,
+      "clippedAsOf": "2026-01-19",
+      "earlierFeeArchiveCompared": false
+    },
+    {
+      "status": "passed",
+      "scope": "extended",
+      "fees": "high",
+      "accountDays": 16803,
+      "reconciledPairDays": 3734,
+      "verifiedMaturityResults": 27063,
+      "independentlyReplayedEndpoints": 72,
+      "worstWindows": 18,
+      "clippedAsOf": "2026-01-19",
+      "earlierFeeArchiveCompared": false
+    },
+    {
+      "status": "passed",
+      "scope": "original",
+      "fees": "low",
+      "accountDays": 10179,
+      "reconciledPairDays": 2262,
+      "verifiedMaturityResults": 13815,
+      "independentlyReplayedEndpoints": 72,
+      "worstWindows": 18,
+      "clippedAsOf": "2026-01-19",
+      "earlierFeeArchiveCompared": true
+    },
+    {
+      "status": "passed",
+      "scope": "original",
+      "fees": "base",
+      "accountDays": 10179,
+      "reconciledPairDays": 2262,
+      "verifiedMaturityResults": 13815,
+      "independentlyReplayedEndpoints": 72,
+      "worstWindows": 18,
+      "clippedAsOf": "2026-01-19",
+      "earlierFeeArchiveCompared": true
+    },
+    {
+      "status": "passed",
+      "scope": "original",
+      "fees": "high",
+      "accountDays": 10179,
+      "reconciledPairDays": 2262,
+      "verifiedMaturityResults": 13815,
+      "independentlyReplayedEndpoints": 72,
+      "worstWindows": 18,
+      "clippedAsOf": "2026-01-19",
+      "earlierFeeArchiveCompared": true
+    }
+  ],
+  "originalAllFeeEntriesIdentical": true,
+  "frontendTests": 15,
+  "browser": [
+    {
+      "width": 1440,
+      "sessions": 1867,
+      "worstStart": "2021-02-08",
+      "worstEnd": "2023-02-08",
+      "studyScope": "original",
+      "studyFee": "high",
+      "verifiedDate": "2026-01-19",
+      "agentIdentity": true
+    },
+    {
+      "width": 390,
+      "sessions": 1867,
+      "worstStart": "2021-02-08",
+      "worstEnd": "2023-02-08",
+      "studyScope": "original",
+      "studyFee": "high",
+      "verifiedDate": "2026-01-19",
+      "agentIdentity": true
+    },
+    {
+      "width": 320,
+      "sessions": 1867,
+      "worstStart": "2021-02-08",
+      "worstEnd": "2023-02-08",
+      "studyScope": "original",
+      "studyFee": "high",
+      "verifiedDate": "2026-01-19",
+      "agentIdentity": true
+    }
+  ],
+  "viteArtifacts": 29,
+  "acceptanceEnvironment": "isolated Ubuntu and Windows Chromium",
+  "cleanGitRebuild": {
+    "status": "passed",
+    "identicalResearchJsonFiles": 19,
+    "sourceManifests": 549,
+    "sourceFiles": 8891,
+    "immutableEntries": 23190,
+    "archiveInventoryFilesChecked": 53
+  },
+  "pythonRegression": {
+    "status": "passed",
+    "tests": 727,
+    "elapsedSeconds": 344.266
+  },
+  "cliHttpByteMatches": [
+    {
+      "operation": "entry-hold-study",
+      "settings": {
+        "scope": "extended",
+        "fees": "low"
+      },
+      "sha256": "2808c47f4c1213ebf059fdffe2d7a5765b279f0aa97edb03c9e970a6f0cac9d4",
+      "bytes": 287211
+    },
+    {
+      "operation": "entry-hold-study-entries",
+      "settings": {
+        "scope": "extended",
+        "fees": "high"
+      },
+      "sha256": "c8f33863ab67b406832b52a46e4bbb2b4d423e51a7ae2fe33e47f720aefd6336",
+      "bytes": 872342
+    },
+    {
+      "operation": "entry-hold-study-detail",
+      "settings": {
+        "scope": "original",
+        "fees": "base",
+        "start": "2022-03-30",
+        "end": "2026-11-27",
+        "model": "both_entry",
+        "reference": "volume_daily"
+      },
+      "sha256": "ada8044b1f97bd2fc311d68fe3d65ca22b474e0c814fce56feaaef44db6b0c36",
+      "bytes": 2010267
+    }
+  ]
+}

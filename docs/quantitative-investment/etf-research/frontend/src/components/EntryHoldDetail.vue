@@ -4,19 +4,25 @@ import {useRoute, useRouter} from 'vue-router';
 import {getJson} from '../state';
 import {apiUrl, money, names, pct} from '../domain';
 import {explain, indicatorValue, reportUrl, signed, type Detail, type Study, type Model} from '../entryHold';
+import type {Attribution, Fee, Range} from '../entryHoldStudy';
 import type {Line} from './Chart.vue';
+import EntryHoldDailyAttribution from './EntryHoldDailyAttribution.vue';
 
 const Chart = defineAsyncComponent(() => import('./Chart.vue'));
 const props = defineProps<{
   selection: {start: string; end: string; model: Model; reference: Model};
   study: Study;
+  detailEndpoint?: string;
+  studyFee?: Fee;
+  studyScope?: Range;
 }>();
 // The enclosing view keys this component by the complete account interval and pair.
 const {start, end, model, reference} = props.selection;
-const endpoint = apiUrl(reportUrl + '-detail', {start, end, model, reference});
+const endpoint = props.detailEndpoint ?? apiUrl(reportUrl + '-detail', {start, end, model, reference});
 const route = useRoute(), router = useRouter();
 const controller = new AbortController();
-const data = shallowRef<Detail>();
+type StudyDetail = Detail & {scope?: Range; fees?: Fee; attribution?: Attribution};
+const data = shallowRef<StudyDetail>();
 const error = ref('');
 const reasons: Record<string, string> = {
   filled: '已成交', cash_limited: '可用现金限制', opening_halt: '开盘停牌',
@@ -26,7 +32,7 @@ const reasons: Record<string, string> = {
 async function load() {
   error.value = '';
   try {
-    const detail = await getJson<Detail>(endpoint, controller.signal);
+    const detail = await getJson<StudyDetail>(endpoint, controller.signal);
     const aligned = (id: Model) => {
       const rows = detail.models[id]?.curve;
       return rows?.length === detail.signals.length && rows[0].date === start && rows.at(-1)?.date === end &&
@@ -36,6 +42,11 @@ async function load() {
         detail.model !== model || detail.reference !== reference || !detail.signals.length ||
         !aligned(model) || !aligned(reference)) {
       throw Error('模型、日期或数据版本与所选区间不一致。');
+    }
+    if (props.studyScope && (detail.scope !== props.studyScope || detail.fees !== props.studyFee ||
+        detail.attribution?.days.length !== detail.signals.length ||
+        detail.signals.some((row,i) => row.date !== detail.attribution?.days[i].date))) {
+      throw Error('费用档、研究范围或逐日归因与所选区间不一致。');
     }
     data.value = detail;
   } catch (e) {
@@ -49,10 +60,20 @@ const accounts = computed(() => data.value ? [
   {id: model, color: '#147263', ...data.value.models[model]},
   {id: reference, color: '#bb602c', ...data.value.models[reference]},
 ] : []);
-const lines = computed<Line[]>(() => accounts.value.flatMap(({color, curve, id}) => [
-  {label: props.study.models[id], color, pane: 0, points: curve.map(r => ({date: r.date, value: +r.equity}))},
-  {label: props.study.models[id], color, pane: 1, points: curve.map(r => ({date: r.date, value: +r.drawdown * 100}))},
-]));
+const lines = computed<Line[]>(() => {
+  const series = accounts.value.flatMap(({color, curve, id}) => [
+    {label: props.study.models[id], color, pane: 0, points: curve.map(r => ({date: r.date, value: +r.equity}))},
+    {label: props.study.models[id], color, pane: 1, points: curve.map(r => ({date: r.date, value: +r.drawdown * 100}))},
+  ]);
+  if (data.value?.attribution) {
+    series.push({label: '累计盈亏差额', color: '#5d417c', pane: 2,
+      points: data.value.attribution.days.map(r => ({date:r.date, value:+r.cumulative}))});
+  }
+  return series;
+});
+const chartLabel = computed(() => data.value?.attribution
+  ? '账户权益（元）、收盘回撤（%）与累计盈亏差额（元）。点选日期核对交易'
+  : '上图为账户权益（元），下图为收盘回撤（%）。点选日期核对交易');
 const days = computed(() => data.value?.signals ?? []);
 const events = computed(() => days.value.flatMap((_, i) =>
   accounts.value.some(a => a.curve[i].orders.length) ? [i] : []));
@@ -101,7 +122,7 @@ function jump(i?: number) {
       <div><dt>佣金贡献</dt><dd>{{ signed(data.difference.commission) }}</dd></div>
       <div><dt>滑点贡献</dt><dd>{{ signed(data.difference.slippage) }}</dd></div>
     </dl>
-    <Chart :lines="lines" :height="384" label="上图为账户权益（元），下图为收盘回撤（%）。点选日期核对交易" @select="choose"/>
+    <Chart :lines="lines" :height="data.attribution ? 510 : 384" :label="chartLabel" @select="choose"/>
     <div class="day-controls">
       <el-button :disabled="previousEvent === undefined" @click="jump(previousEvent)">上次委托</el-button>
       <el-button :disabled="index === 0" @click="jump(index - 1)">前一日</el-button>
@@ -112,6 +133,7 @@ function jump(i?: number) {
       <el-button :disabled="nextEvent === undefined" @click="jump(nextEvent)">下次委托</el-button>
     </div>
     <p v-if="route.query.day && signal.date !== route.query.day" role="alert" class="notice">链接中的日期超出当前交易日范围，已定位到 {{ signal.date }}。</p>
+    <EntryHoldDailyAttribution v-if="data.attribution" :result="data.attribution" :day="signal.date" @select="choose"/>
     <h3 aria-live="polite">{{ signal.date }} · 开盘交易与收盘持仓</h3>
     <div class="pair-grid">
       <article v-for="{id,color,row,previous} in audit" :key="id" :style="{'--ink': color}">

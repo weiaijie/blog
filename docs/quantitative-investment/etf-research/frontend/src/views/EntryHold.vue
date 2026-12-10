@@ -89,7 +89,10 @@ const rows = computed(() => {
       <h1>入场与持有</h1>
       <p v-if="study">沪深300 ETF 与国债 ETF · {{ study.parameters.start }} 至 {{ study.parameters.end }} · 每户 {{ money(study.parameters.capital) }} 元 · 基准费用</p>
     </div>
-    <a class="primary-link" :href="reportUrl" target="_blank" rel="noopener">Agent 汇总 JSON ↗</a>
+    <div class="study-links">
+      <RouterLink class="primary-link" to="/entry-hold/study">长历史与费用对照</RouterLink>
+      <a :href="reportUrl" target="_blank" rel="noopener">Agent 汇总 JSON ↗</a>
+    </div>
   </div>
   <div v-if="error" role="alert"><p>{{ error }}</p><el-button @click="load">重新加载</el-button></div>
   <p v-else-if="!study" role="status">正在载入历史实验…</p>
@@ -185,6 +188,7 @@ const rows = computed(() => {
 </template>
 
 <style scoped>
+.study-links { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; }
 .pairs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .pair { display:grid; gap:6px; padding:14px 18px; background:var(--workbench-surface); color:var(--workbench-muted); border:1px solid var(--workbench-border); border-radius:6px; font-size:13px; line-height:1.6; text-align:left; font-variant-numeric:tabular-nums; }
 .pair:hover, .pair[aria-pressed=true] { background:#f0f7fa; border-color:#457c94; }

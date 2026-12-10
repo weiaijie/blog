@@ -1,0 +1,5610 @@
+{
+  "dataVersion": "verified-2026-11-27",
+  "scope": "original",
+  "parameters": {
+    "start": "2022-03-30",
+    "end": "2026-11-27",
+    "capital": "100000",
+    "fees": "low"
+  },
+  "comparisons": {
+    "both_entry": {
+      "model": "both_entry",
+      "reference": "volume_daily",
+      "start": "2022-03-30",
+      "end": "2026-11-27",
+      "difference": {
+        "byEtf": {
+          "510300": {
+            "price": "6255.7000",
+            "dividend": "2232.8000",
+            "commission": "860.78",
+            "slippage": "1974.4000",
+            "net": "11323.6800"
+          },
+          "511010": {
+            "price": "-2739.9000",
+            "dividend": "-966.8100",
+            "commission": "890.62",
+            "slippage": "929.7000",
+            "net": "-1886.3900"
+          }
+        },
+        "totals": {
+          "price": "3515.8000",
+          "dividend": "1265.9900",
+          "commission": "1751.40",
+          "slippage": "2904.1000",
+          "net": "9437.2900"
+        },
+        "accountChange": "9437.2900"
+      },
+      "increases": [
+        "2024-10-18",
+        "2024-11-07",
+        "2025-09-11"
+      ],
+      "decreases": [
+        "2026-03-23",
+        "2024-11-22",
+        "2025-01-02"
+      ],
+      "shortReentries": {
+        "count": 59,
+        "modelCount": 3,
+        "fewerEpisodes": 56,
+        "modelStillHeldThroughout": 59,
+        "modelNeverHeld": 0,
+        "modelHeldPartly": 0,
+        "outsideEpisodesGap": "-15607.1900",
+        "stockPriceEffect": {
+          "capturedUpside": "51484.6000",
+          "extraDownside": "-30221.1000",
+          "avoidedDownside": "19.4000",
+          "missedUpside": "-40.8000"
+        },
+        "episodes": [
+          {
+            "exitDate": "2022-06-17",
+            "reentryDate": "2022-06-20",
+            "flatSessions": 1,
+            "startingClose": "2022-06-16",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11800,
+            "referenceSharesRepurchased": 11600,
+            "stockOpenReturn": "0.021221410044800754539023815",
+            "referenceTradingCosts": "54.0500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1080.2500",
+            "staticHoldEquity": "101686.4900",
+            "staticHoldDelta": "-1080.2500",
+            "staticHoldPrice": {
+              "510300": "991.2000",
+              "511010": "26.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1064.2000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1064.2000",
+                  "dividend": "0",
+                  "commission": "10.03",
+                  "slippage": "23.4000",
+                  "net": "1097.6300"
+                },
+                "511010": {
+                  "price": "-38.0000",
+                  "dividend": "0",
+                  "commission": "10.22",
+                  "slippage": "10.4000",
+                  "net": "-17.3800"
+                }
+              },
+              "totals": {
+                "price": "1026.2000",
+                "dividend": "0",
+                "commission": "20.25",
+                "slippage": "33.8000",
+                "net": "1080.2500"
+              },
+              "accountChange": "1080.2500"
+            }
+          },
+          {
+            "exitDate": "2022-08-09",
+            "reentryDate": "2022-08-12",
+            "flatSessions": 3,
+            "startingClose": "2022-08-08",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11900,
+            "referenceSharesRepurchased": 11800,
+            "stockOpenReturn": "0.011899095668729176582579724",
+            "referenceTradingCosts": "54.4200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "675.0200",
+            "staticHoldEquity": "101323.9000",
+            "staticHoldDelta": "-680.1200",
+            "staticHoldPrice": {
+              "510300": "606.9000",
+              "511010": "-19.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1144.6000",
+              "extraDownside": "-554.6000",
+              "avoidedDownside": "0.2000",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "590.2000",
+                  "dividend": "0",
+                  "commission": "10.02",
+                  "slippage": "23.7000",
+                  "net": "623.9200"
+                },
+                "511010": {
+                  "price": "30.4000",
+                  "dividend": "0",
+                  "commission": "10.30",
+                  "slippage": "10.4000",
+                  "net": "51.1000"
+                }
+              },
+              "totals": {
+                "price": "620.6000",
+                "dividend": "0",
+                "commission": "20.32",
+                "slippage": "34.1000",
+                "net": "675.0200"
+              },
+              "accountChange": "675.0200"
+            }
+          },
+          {
+            "exitDate": "2022-08-24",
+            "reentryDate": "2022-08-26",
+            "flatSessions": 2,
+            "startingClose": "2022-08-23",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11900,
+            "referenceSharesRepurchased": 12000,
+            "stockOpenReturn": "-0.0129900803023145961265942371",
+            "referenceTradingCosts": "54.7200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-548.6800",
+            "staticHoldEquity": "100226.0100",
+            "staticHoldDelta": "553.3800",
+            "staticHoldPrice": {
+              "510300": "-559.3000",
+              "511010": "-51.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "424.8000",
+              "extraDownside": "-1073.8000",
+              "avoidedDownside": "0.8000",
+              "missedUpside": "-1.2000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-649.4000",
+                  "dividend": "0",
+                  "commission": "10.06",
+                  "slippage": "23.9000",
+                  "net": "-615.4400"
+                },
+                "511010": {
+                  "price": "46.0000",
+                  "dividend": "0",
+                  "commission": "10.36",
+                  "slippage": "10.4000",
+                  "net": "66.7600"
+                }
+              },
+              "totals": {
+                "price": "-603.4000",
+                "dividend": "0",
+                "commission": "20.42",
+                "slippage": "34.3000",
+                "net": "-548.6800"
+              },
+              "accountChange": "-548.6800"
+            }
+          },
+          {
+            "exitDate": "2023-01-09",
+            "reentryDate": "2023-01-10",
+            "flatSessions": 1,
+            "startingClose": "2023-01-06",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12500,
+            "referenceSharesRepurchased": 12300,
+            "stockOpenReturn": "0.000738007380073800738007380",
+            "referenceTradingCosts": "55.6000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "91.2000",
+            "staticHoldEquity": "100355.0600",
+            "staticHoldDelta": "-94.3000",
+            "staticHoldPrice": {
+              "510300": "387.5000",
+              "511010": "-21.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "62.8000",
+              "extraDownside": "-24.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "-2.0000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "36.0000",
+                  "dividend": "0",
+                  "commission": "10.08",
+                  "slippage": "24.8000",
+                  "net": "70.8800"
+                },
+                "511010": {
+                  "price": "-0.4000",
+                  "dividend": "0",
+                  "commission": "10.32",
+                  "slippage": "10.4000",
+                  "net": "20.3200"
+                }
+              },
+              "totals": {
+                "price": "35.6000",
+                "dividend": "0",
+                "commission": "20.40",
+                "slippage": "35.2000",
+                "net": "91.2000"
+              },
+              "accountChange": "91.2000"
+            }
+          },
+          {
+            "exitDate": "2023-01-12",
+            "reentryDate": "2023-01-17",
+            "flatSessions": 3,
+            "startingClose": "2023-01-11",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12300,
+            "referenceSharesRepurchased": 12000,
+            "stockOpenReturn": "0.014695077149155033063923586",
+            "referenceTradingCosts": "55.0200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1602.9200",
+            "staticHoldEquity": "101773.0600",
+            "staticHoldDelta": "-1590.2200",
+            "staticHoldPrice": {
+              "510300": "774.9000",
+              "511010": "-9.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "787.2000",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1488.7000",
+              "extraDownside": "-745.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "743.1000",
+                  "dividend": "793.6000",
+                  "commission": "10.02",
+                  "slippage": "24.3000",
+                  "net": "1571.0200"
+                },
+                "511010": {
+                  "price": "11.2000",
+                  "dividend": "0",
+                  "commission": "10.30",
+                  "slippage": "10.4000",
+                  "net": "31.9000"
+                }
+              },
+              "totals": {
+                "price": "754.3000",
+                "dividend": "793.6000",
+                "commission": "20.32",
+                "slippage": "34.7000",
+                "net": "1602.9200"
+              },
+              "accountChange": "1602.9200"
+            }
+          },
+          {
+            "exitDate": "2023-01-18",
+            "reentryDate": "2023-01-31",
+            "flatSessions": 4,
+            "startingClose": "2023-01-17",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12000,
+            "referenceSharesRepurchased": 11900,
+            "stockOpenReturn": "0.014954172696575012059816691",
+            "referenceTradingCosts": "54.6100",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "752.5100",
+            "staticHoldEquity": "100458.5400",
+            "staticHoldDelta": "-744.5100",
+            "staticHoldPrice": {
+              "510300": "240.0000",
+              "511010": "35.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1763.6000",
+              "extraDownside": "-1016.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "747.1000",
+                  "dividend": "0.0000",
+                  "commission": "10.01",
+                  "slippage": "23.9000",
+                  "net": "781.0100"
+                },
+                "511010": {
+                  "price": "-49.2000",
+                  "dividend": "0",
+                  "commission": "10.30",
+                  "slippage": "10.4000",
+                  "net": "-28.5000"
+                }
+              },
+              "totals": {
+                "price": "697.9000",
+                "dividend": "0.0000",
+                "commission": "20.31",
+                "slippage": "34.3000",
+                "net": "752.5100"
+              },
+              "accountChange": "752.5100"
+            }
+          },
+          {
+            "exitDate": "2023-02-15",
+            "reentryDate": "2023-02-21",
+            "flatSessions": 4,
+            "startingClose": "2023-02-14",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12000,
+            "referenceSharesRepurchased": 12000,
+            "stockOpenReturn": "-0.0016904129437333977300169041",
+            "referenceTradingCosts": "54.7200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "4.3200",
+            "staticHoldEquity": "99829.6200",
+            "staticHoldDelta": "-6.3200",
+            "staticHoldPrice": {
+              "510300": "-60.0000",
+              "511010": "-37.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1353.6000",
+              "extraDownside": "-1439.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-86.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "24.0000",
+                  "net": "-52.0000"
+                },
+                "511010": {
+                  "price": "35.6000",
+                  "dividend": "0",
+                  "commission": "10.32",
+                  "slippage": "10.4000",
+                  "net": "56.3200"
+                }
+              },
+              "totals": {
+                "price": "-50.4000",
+                "dividend": "0.0000",
+                "commission": "20.32",
+                "slippage": "34.4000",
+                "net": "4.3200"
+              },
+              "accountChange": "4.3200"
+            }
+          },
+          {
+            "exitDate": "2023-08-02",
+            "reentryDate": "2023-08-04",
+            "flatSessions": 2,
+            "startingClose": "2023-08-01",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12400,
+            "referenceSharesRepurchased": 12300,
+            "stockOpenReturn": "0.013796501601379650160137965",
+            "referenceTradingCosts": "56.5300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "718.8300",
+            "staticHoldEquity": "101302.5200",
+            "staticHoldDelta": "-724.4300",
+            "staticHoldPrice": {
+              "510300": "347.2000",
+              "511010": "31.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1024.8000",
+              "extraDownside": "-341.6000",
+              "avoidedDownside": "3.5000",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "686.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.09",
+                  "slippage": "24.7000",
+                  "net": "721.4900"
+                },
+                "511010": {
+                  "price": "-24.4000",
+                  "dividend": "0",
+                  "commission": "10.54",
+                  "slippage": "11.2000",
+                  "net": "-2.6600"
+                }
+              },
+              "totals": {
+                "price": "662.3000",
+                "dividend": "0.0000",
+                "commission": "20.63",
+                "slippage": "35.9000",
+                "net": "718.8300"
+              },
+              "accountChange": "718.8300"
+            }
+          },
+          {
+            "exitDate": "2023-08-08",
+            "reentryDate": "2023-08-11",
+            "flatSessions": 3,
+            "startingClose": "2023-08-07",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12300,
+            "referenceSharesRepurchased": 12300,
+            "stockOpenReturn": "-0.0007411067193675889328063241",
+            "referenceTradingCosts": "56.3600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "31.5600",
+            "staticHoldEquity": "98835.3900",
+            "staticHoldDelta": "-20.2600",
+            "staticHoldPrice": {
+              "510300": "-1389.9000",
+              "511010": "11.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "109.8000",
+              "extraDownside": "-146.4000",
+              "avoidedDownside": "11.0000",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-25.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "24.6000",
+                  "net": "9.0000"
+                },
+                "511010": {
+                  "price": "0.8000",
+                  "dividend": "0",
+                  "commission": "10.56",
+                  "slippage": "11.2000",
+                  "net": "22.5600"
+                }
+              },
+              "totals": {
+                "price": "-24.8000",
+                "dividend": "0.0000",
+                "commission": "20.56",
+                "slippage": "35.8000",
+                "net": "31.5600"
+              },
+              "accountChange": "31.5600"
+            }
+          },
+          {
+            "exitDate": "2024-04-17",
+            "reentryDate": "2024-04-18",
+            "flatSessions": 1,
+            "startingClose": "2024-04-16",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14200,
+            "referenceSharesRepurchased": 14100,
+            "stockOpenReturn": "0.010550327915597376675220987",
+            "referenceTradingCosts": "60.3400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "543.6400",
+            "staticHoldEquity": "101345.8400",
+            "staticHoldDelta": "-554.0400",
+            "staticHoldPrice": {
+              "510300": "738.4000",
+              "511010": "42.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "644.0000",
+              "extraDownside": "-126.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "-1.5000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "516.5000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "28.3000",
+                  "net": "554.8000"
+                },
+                "511010": {
+                  "price": "-33.2000",
+                  "dividend": "0",
+                  "commission": "10.84",
+                  "slippage": "11.2000",
+                  "net": "-11.1600"
+                }
+              },
+              "totals": {
+                "price": "483.3000",
+                "dividend": "0.0000",
+                "commission": "20.84",
+                "slippage": "39.5000",
+                "net": "543.6400"
+              },
+              "accountChange": "543.6400"
+            }
+          },
+          {
+            "exitDate": "2024-04-22",
+            "reentryDate": "2024-04-29",
+            "flatSessions": 5,
+            "startingClose": "2024-04-19",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14100,
+            "referenceSharesRepurchased": 14000,
+            "stockOpenReturn": "0.013314447592067988668555241",
+            "referenceTradingCosts": "60.1600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "756.2600",
+            "staticHoldEquity": "101388.8000",
+            "staticHoldDelta": "-764.7600",
+            "staticHoldPrice": {
+              "510300": "1198.5000",
+              "511010": "-233.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1232.0000",
+              "extraDownside": "-574.0000",
+              "avoidedDownside": "0.1000",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "658.1000",
+                  "dividend": "0.0000",
+                  "commission": "10.01",
+                  "slippage": "28.1000",
+                  "net": "696.2100"
+                },
+                "511010": {
+                  "price": "38.0000",
+                  "dividend": "0",
+                  "commission": "10.85",
+                  "slippage": "11.2000",
+                  "net": "60.0500"
+                }
+              },
+              "totals": {
+                "price": "696.1000",
+                "dividend": "0.0000",
+                "commission": "20.86",
+                "slippage": "39.3000",
+                "net": "756.2600"
+              },
+              "accountChange": "756.2600"
+            }
+          },
+          {
+            "exitDate": "2024-05-06",
+            "reentryDate": "2024-05-07",
+            "flatSessions": 1,
+            "startingClose": "2024-04-30",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14000,
+            "referenceSharesRepurchased": 13800,
+            "stockOpenReturn": "0.001373626373626373626373626",
+            "referenceTradingCosts": "59.9600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "0.9600",
+            "staticHoldEquity": "101328.6400",
+            "staticHoldDelta": "-0.9600",
+            "staticHoldPrice": {
+              "510300": "728.0000",
+              "511010": "113.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "113.0000",
+              "extraDownside": "-42.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "71.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.12",
+                  "slippage": "27.8000",
+                  "net": "108.9200"
+                },
+                "511010": {
+                  "price": "-130.0000",
+                  "dividend": "0",
+                  "commission": "10.84",
+                  "slippage": "11.2000",
+                  "net": "-107.9600"
+                }
+              },
+              "totals": {
+                "price": "-59.0000",
+                "dividend": "0.0000",
+                "commission": "20.96",
+                "slippage": "39.0000",
+                "net": "0.9600"
+              },
+              "accountChange": "0.9600"
+            }
+          },
+          {
+            "exitDate": "2024-05-08",
+            "reentryDate": "2024-05-13",
+            "flatSessions": 3,
+            "startingClose": "2024-05-07",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13800,
+            "referenceSharesRepurchased": 13800,
+            "stockOpenReturn": "-0.0016469942355201756793851222",
+            "referenceTradingCosts": "59.7000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "9.5000",
+            "staticHoldEquity": "101404.1800",
+            "staticHoldDelta": "-8.5000",
+            "staticHoldPrice": {
+              "510300": "69.0000",
+              "511010": "7.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "605.6000",
+              "extraDownside": "-687.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-81.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.05",
+                  "slippage": "27.6000",
+                  "net": "-44.1500"
+                },
+                "511010": {
+                  "price": "31.6000",
+                  "dividend": "0",
+                  "commission": "10.85",
+                  "slippage": "11.2000",
+                  "net": "53.6500"
+                }
+              },
+              "totals": {
+                "price": "-50.2000",
+                "dividend": "0.0000",
+                "commission": "20.90",
+                "slippage": "38.8000",
+                "net": "9.5000"
+              },
+              "accountChange": "9.5000"
+            }
+          },
+          {
+            "exitDate": "2024-05-14",
+            "reentryDate": "2024-05-17",
+            "flatSessions": 3,
+            "startingClose": "2024-05-13",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13800,
+            "referenceSharesRepurchased": 13900,
+            "stockOpenReturn": "-0.0054719562243502051983584131",
+            "referenceTradingCosts": "59.8400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-167.6600",
+            "staticHoldEquity": "101658.7800",
+            "staticHoldDelta": "171.8600",
+            "staticHoldPrice": {
+              "510300": "289.8000",
+              "511010": "-26.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "172.1000",
+              "extraDownside": "-448.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-275.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.09",
+                  "slippage": "27.7000",
+                  "net": "-238.1100"
+                },
+                "511010": {
+                  "price": "48.4000",
+                  "dividend": "0",
+                  "commission": "10.85",
+                  "slippage": "11.2000",
+                  "net": "70.4500"
+                }
+              },
+              "totals": {
+                "price": "-227.5000",
+                "dividend": "0.0000",
+                "commission": "20.94",
+                "slippage": "38.9000",
+                "net": "-167.6600"
+              },
+              "accountChange": "-167.6600"
+            }
+          },
+          {
+            "exitDate": "2024-07-15",
+            "reentryDate": "2024-07-16",
+            "flatSessions": 1,
+            "startingClose": "2024-07-12",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14500,
+            "referenceSharesRepurchased": 14400,
+            "stockOpenReturn": "0.002563372258615778980347479",
+            "referenceTradingCosts": "61.2200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "166.0200",
+            "staticHoldEquity": "102749.0400",
+            "staticHoldDelta": "-178.8200",
+            "staticHoldPrice": {
+              "510300": "464.0000",
+              "511010": "15.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "211.5000",
+              "extraDownside": "-84.6000",
+              "avoidedDownside": "3.2000",
+              "missedUpside": "-9.3000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "120.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.16",
+                  "slippage": "28.9000",
+                  "net": "159.8600"
+                },
+                "511010": {
+                  "price": "-16.0000",
+                  "dividend": "0",
+                  "commission": "10.96",
+                  "slippage": "11.2000",
+                  "net": "6.1600"
+                }
+              },
+              "totals": {
+                "price": "104.8000",
+                "dividend": "0.0000",
+                "commission": "21.12",
+                "slippage": "40.1000",
+                "net": "166.0200"
+              },
+              "accountChange": "166.0200"
+            }
+          },
+          {
+            "exitDate": "2024-10-10",
+            "reentryDate": "2024-10-11",
+            "flatSessions": 1,
+            "startingClose": "2024-10-09",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14200,
+            "referenceSharesRepurchased": 13300,
+            "stockOpenReturn": "-0.0031941031941031941031941032",
+            "referenceTradingCosts": "60.9400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-359.1600",
+            "staticHoldEquity": "107595.6800",
+            "staticHoldDelta": "381.6600",
+            "staticHoldPrice": {
+              "510300": "-639.0000",
+              "511010": "120.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "219.2000",
+              "extraDownside": "-429.3000",
+              "avoidedDownside": "0",
+              "missedUpside": "-24.0000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-234.1000",
+                  "dividend": "0.0000",
+                  "commission": "11.18",
+                  "slippage": "27.5000",
+                  "net": "-195.4200"
+                },
+                "511010": {
+                  "price": "-186.0000",
+                  "dividend": "0",
+                  "commission": "11.06",
+                  "slippage": "11.2000",
+                  "net": "-163.7400"
+                }
+              },
+              "totals": {
+                "price": "-420.1000",
+                "dividend": "0.0000",
+                "commission": "22.24",
+                "slippage": "38.7000",
+                "net": "-359.1600"
+              },
+              "accountChange": "-359.1600"
+            }
+          },
+          {
+            "exitDate": "2024-10-14",
+            "reentryDate": "2024-10-15",
+            "flatSessions": 1,
+            "startingClose": "2024-10-11",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13300,
+            "referenceSharesRepurchased": 13300,
+            "stockOpenReturn": "0.006772009029345372460496614",
+            "referenceTradingCosts": "59.5200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "398.2200",
+            "staticHoldEquity": "107369.7400",
+            "staticHoldDelta": "-416.6200",
+            "staticHoldPrice": {
+              "510300": "-611.8000",
+              "511010": "4.2000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "730.1000",
+              "extraDownside": "-389.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "340.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.64",
+                  "slippage": "26.6000",
+                  "net": "377.9400"
+                },
+                "511010": {
+                  "price": "-2.0000",
+                  "dividend": "0",
+                  "commission": "11.08",
+                  "slippage": "11.2000",
+                  "net": "20.2800"
+                }
+              },
+              "totals": {
+                "price": "338.7000",
+                "dividend": "0.0000",
+                "commission": "21.72",
+                "slippage": "37.8000",
+                "net": "398.2200"
+              },
+              "accountChange": "398.2200"
+            }
+          },
+          {
+            "exitDate": "2024-10-16",
+            "reentryDate": "2024-10-21",
+            "flatSessions": 3,
+            "startingClose": "2024-10-15",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13300,
+            "referenceSharesRepurchased": 13200,
+            "stockOpenReturn": "0.032382420971472629144178874",
+            "referenceTradingCosts": "59.2500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1767.7500",
+            "staticHoldEquity": "108094.1200",
+            "staticHoldDelta": "-1733.7500",
+            "staticHoldPrice": {
+              "510300": "1130.5000",
+              "511010": "10.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "2712.6000",
+              "extraDownside": "-1002.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1709.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.47",
+                  "slippage": "26.5000",
+                  "net": "1746.6700"
+                },
+                "511010": {
+                  "price": "-1.2000",
+                  "dividend": "0",
+                  "commission": "11.08",
+                  "slippage": "11.2000",
+                  "net": "21.0800"
+                }
+              },
+              "totals": {
+                "price": "1708.5000",
+                "dividend": "0.0000",
+                "commission": "21.55",
+                "slippage": "37.7000",
+                "net": "1767.7500"
+              },
+              "accountChange": "1767.7500"
+            }
+          },
+          {
+            "exitDate": "2024-11-11",
+            "reentryDate": "2024-11-12",
+            "flatSessions": 1,
+            "startingClose": "2024-11-08",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12500,
+            "referenceSharesRepurchased": 12400,
+            "stockOpenReturn": "0.013969171483622350674373796",
+            "referenceTradingCosts": "57.6300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "732.5300",
+            "staticHoldEquity": "104974.4500",
+            "staticHoldDelta": "-762.5300",
+            "staticHoldPrice": {
+              "510300": "-312.5000",
+              "511010": "68.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "863.1000",
+              "extraDownside": "-172.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "690.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.41",
+                  "slippage": "24.9000",
+                  "net": "726.2100"
+                },
+                "511010": {
+                  "price": "-16.0000",
+                  "dividend": "0",
+                  "commission": "11.12",
+                  "slippage": "11.2000",
+                  "net": "6.3200"
+                }
+              },
+              "totals": {
+                "price": "674.9000",
+                "dividend": "0.0000",
+                "commission": "21.53",
+                "slippage": "36.1000",
+                "net": "732.5300"
+              },
+              "accountChange": "732.5300"
+            }
+          },
+          {
+            "exitDate": "2024-12-10",
+            "reentryDate": "2024-12-11",
+            "flatSessions": 1,
+            "startingClose": "2024-12-09",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12800,
+            "referenceSharesRepurchased": 13000,
+            "stockOpenReturn": "-0.0241684613543910026322086624",
+            "referenceTradingCosts": "59.2600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-1402.0400",
+            "staticHoldEquity": "104882.1200",
+            "staticHoldDelta": "1420.9400",
+            "staticHoldPrice": {
+              "510300": "268.8000",
+              "511010": "133.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "112.5000",
+              "extraDownside": "-1385.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-1273.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.65",
+                  "slippage": "25.8000",
+                  "net": "-1236.8500"
+                },
+                "511010": {
+                  "price": "-188.0000",
+                  "dividend": "0",
+                  "commission": "11.21",
+                  "slippage": "11.6000",
+                  "net": "-165.1900"
+                }
+              },
+              "totals": {
+                "price": "-1461.3000",
+                "dividend": "0.0000",
+                "commission": "21.86",
+                "slippage": "37.4000",
+                "net": "-1402.0400"
+              },
+              "accountChange": "-1402.0400"
+            }
+          },
+          {
+            "exitDate": "2025-02-12",
+            "reentryDate": "2025-02-17",
+            "flatSessions": 3,
+            "startingClose": "2025-02-11",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13700,
+            "referenceSharesRepurchased": 13300,
+            "stockOpenReturn": "0.017614494212380473074987418",
+            "referenceTradingCosts": "61.1100",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1154.9100",
+            "staticHoldEquity": "109022.8200",
+            "staticHoldDelta": "-1154.9100",
+            "staticHoldPrice": {
+              "510300": "890.5000",
+              "511010": "-124.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1150.8000",
+              "extraDownside": "-193.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "957.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.82",
+                  "slippage": "27.0000",
+                  "net": "995.6200"
+                },
+                "511010": {
+                  "price": "136.0000",
+                  "dividend": "0",
+                  "commission": "11.29",
+                  "slippage": "12.0000",
+                  "net": "159.2900"
+                }
+              },
+              "totals": {
+                "price": "1093.8000",
+                "dividend": "0.0000",
+                "commission": "22.11",
+                "slippage": "39.0000",
+                "net": "1154.9100"
+              },
+              "accountChange": "1154.9100"
+            }
+          },
+          {
+            "exitDate": "2025-02-19",
+            "reentryDate": "2025-02-24",
+            "flatSessions": 3,
+            "startingClose": "2025-02-18",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13300,
+            "referenceSharesRepurchased": 13100,
+            "stockOpenReturn": "0.016229712858926342072409488",
+            "referenceTradingCosts": "60.3000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1067.6000",
+            "staticHoldEquity": "107916.8100",
+            "staticHoldDelta": "-1047.6000",
+            "staticHoldPrice": {
+              "510300": "665.0000",
+              "511010": "-171.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1123.4000",
+              "extraDownside": "-240.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "882.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.66",
+                  "slippage": "26.4000",
+                  "net": "919.9600"
+                },
+                "511010": {
+                  "price": "124.4000",
+                  "dividend": "0",
+                  "commission": "11.24",
+                  "slippage": "12.0000",
+                  "net": "147.6400"
+                }
+              },
+              "totals": {
+                "price": "1007.3000",
+                "dividend": "0.0000",
+                "commission": "21.90",
+                "slippage": "38.4000",
+                "net": "1067.6000"
+              },
+              "accountChange": "1067.6000"
+            }
+          },
+          {
+            "exitDate": "2025-02-25",
+            "reentryDate": "2025-02-27",
+            "flatSessions": 2,
+            "startingClose": "2025-02-24",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13100,
+            "referenceSharesRepurchased": 13100,
+            "stockOpenReturn": "0.005204460966542750929368030",
+            "referenceTradingCosts": "60.0100",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "299.3100",
+            "staticHoldEquity": "106977.6100",
+            "staticHoldDelta": "-296.3100",
+            "staticHoldPrice": {
+              "510300": "65.5000",
+              "511010": "42.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "486.1000",
+              "extraDownside": "-208.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "278.1000",
+                  "dividend": "0.0000",
+                  "commission": "10.59",
+                  "slippage": "26.2000",
+                  "net": "314.8900"
+                },
+                "511010": {
+                  "price": "-38.8000",
+                  "dividend": "0",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "-15.5800"
+                }
+              },
+              "totals": {
+                "price": "239.3000",
+                "dividend": "0.0000",
+                "commission": "21.81",
+                "slippage": "38.2000",
+                "net": "299.3100"
+              },
+              "accountChange": "299.3100"
+            }
+          },
+          {
+            "exitDate": "2025-02-28",
+            "reentryDate": "2025-03-07",
+            "flatSessions": 5,
+            "startingClose": "2025-02-27",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13100,
+            "referenceSharesRepurchased": 13100,
+            "stockOpenReturn": "-0.0022227710545813781180538405",
+            "referenceTradingCosts": "60.0100",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-114.6900",
+            "staticHoldEquity": "106293.5000",
+            "staticHoldDelta": "97.8900",
+            "staticHoldPrice": {
+              "510300": "-366.8000",
+              "511010": "-21.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1233.0000",
+              "extraDownside": "-1367.7000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-134.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.59",
+                  "slippage": "26.2000",
+                  "net": "-97.9100"
+                },
+                "511010": {
+                  "price": "-40.0000",
+                  "dividend": "0",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "-16.7800"
+                }
+              },
+              "totals": {
+                "price": "-174.7000",
+                "dividend": "0.0000",
+                "commission": "21.81",
+                "slippage": "38.2000",
+                "net": "-114.6900"
+              },
+              "accountChange": "-114.6900"
+            }
+          },
+          {
+            "exitDate": "2025-03-10",
+            "reentryDate": "2025-03-17",
+            "flatSessions": 5,
+            "startingClose": "2025-03-07",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13100,
+            "referenceSharesRepurchased": 12900,
+            "stockOpenReturn": "0.020064404260589546693088927",
+            "referenceTradingCosts": "59.0000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1172.7000",
+            "staticHoldEquity": "107004.4900",
+            "staticHoldDelta": "-1139.7000",
+            "staticHoldPrice": {
+              "510300": "720.5000",
+              "511010": "-107.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "2150.9000",
+              "extraDownside": "-1061.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1089.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.60",
+                  "slippage": "26.0000",
+                  "net": "1125.9000"
+                },
+                "511010": {
+                  "price": "24.4000",
+                  "dividend": "0",
+                  "commission": "11.20",
+                  "slippage": "11.2000",
+                  "net": "46.8000"
+                }
+              },
+              "totals": {
+                "price": "1113.7000",
+                "dividend": "0.0000",
+                "commission": "21.80",
+                "slippage": "37.2000",
+                "net": "1172.7000"
+              },
+              "accountChange": "1172.7000"
+            }
+          },
+          {
+            "exitDate": "2025-06-27",
+            "reentryDate": "2025-07-01",
+            "flatSessions": 2,
+            "startingClose": "2025-06-26",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13600,
+            "referenceSharesRepurchased": 13500,
+            "stockOpenReturn": "-0.0025062656641604010025062657",
+            "referenceTradingCosts": "61.2200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-92.1800",
+            "staticHoldEquity": "107651.0300",
+            "staticHoldDelta": "91.5800",
+            "staticHoldPrice": {
+              "510300": "27.2000",
+              "511010": "24.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "279.3000",
+              "extraDownside": "-412.3000",
+              "avoidedDownside": "0",
+              "missedUpside": "-2.8000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-135.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.80",
+                  "slippage": "27.1000",
+                  "net": "-97.9000"
+                },
+                "511010": {
+                  "price": "-17.6000",
+                  "dividend": "0",
+                  "commission": "11.32",
+                  "slippage": "12.0000",
+                  "net": "5.7200"
+                }
+              },
+              "totals": {
+                "price": "-153.4000",
+                "dividend": "0.0000",
+                "commission": "22.12",
+                "slippage": "39.1000",
+                "net": "-92.1800"
+              },
+              "accountChange": "-92.1800"
+            }
+          },
+          {
+            "exitDate": "2025-07-02",
+            "reentryDate": "2025-07-07",
+            "flatSessions": 3,
+            "startingClose": "2025-07-01",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13500,
+            "referenceSharesRepurchased": 13300,
+            "stockOpenReturn": "0.010288582183186951066499373",
+            "referenceTradingCosts": "60.8800",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "553.5800",
+            "staticHoldEquity": "108126.6100",
+            "staticHoldDelta": "-558.7800",
+            "staticHoldPrice": {
+              "510300": "351.0000",
+              "511010": "33.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "678.3000",
+              "extraDownside": "-133.0000",
+              "avoidedDownside": "0.6000",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "545.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.74",
+                  "slippage": "26.8000",
+                  "net": "583.4400"
+                },
+                "511010": {
+                  "price": "-53.2000",
+                  "dividend": "0",
+                  "commission": "11.34",
+                  "slippage": "12.0000",
+                  "net": "-29.8600"
+                }
+              },
+              "totals": {
+                "price": "492.7000",
+                "dividend": "0.0000",
+                "commission": "22.08",
+                "slippage": "38.8000",
+                "net": "553.5800"
+              },
+              "accountChange": "553.5800"
+            }
+          },
+          {
+            "exitDate": "2025-07-08",
+            "reentryDate": "2025-07-14",
+            "flatSessions": 4,
+            "startingClose": "2025-07-07",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13300,
+            "referenceSharesRepurchased": 13100,
+            "stockOpenReturn": "0.015438247011952191235059761",
+            "referenceTradingCosts": "60.4100",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "978.2100",
+            "staticHoldEquity": "108324.8300",
+            "staticHoldDelta": "-978.2100",
+            "staticHoldPrice": {
+              "510300": "851.2000",
+              "511010": "-94.2000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "877.8000",
+              "extraDownside": "-53.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "824.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.68",
+                  "slippage": "26.4000",
+                  "net": "861.6800"
+                },
+                "511010": {
+                  "price": "93.2000",
+                  "dividend": "0",
+                  "commission": "11.33",
+                  "slippage": "12.0000",
+                  "net": "116.5300"
+                }
+              },
+              "totals": {
+                "price": "917.8000",
+                "dividend": "0.0000",
+                "commission": "22.01",
+                "slippage": "38.4000",
+                "net": "978.2100"
+              },
+              "accountChange": "978.2100"
+            }
+          },
+          {
+            "exitDate": "2025-07-24",
+            "reentryDate": "2025-07-25",
+            "flatSessions": 1,
+            "startingClose": "2025-07-23",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12700,
+            "referenceSharesRepurchased": 12600,
+            "stockOpenReturn": "0.007151370679380214541120381",
+            "referenceTradingCosts": "59.2400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "529.2400",
+            "staticHoldEquity": "107183.9200",
+            "staticHoldDelta": "-526.8400",
+            "staticHoldPrice": {
+              "510300": "50.8000",
+              "511010": "-70.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "399.0000",
+              "extraDownside": "-17.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "381.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.65",
+                  "slippage": "25.3000",
+                  "net": "417.1500"
+                },
+                "511010": {
+                  "price": "88.8000",
+                  "dividend": "0",
+                  "commission": "11.29",
+                  "slippage": "12.0000",
+                  "net": "112.0900"
+                }
+              },
+              "totals": {
+                "price": "470.0000",
+                "dividend": "0.0000",
+                "commission": "21.94",
+                "slippage": "37.3000",
+                "net": "529.2400"
+              },
+              "accountChange": "529.2400"
+            }
+          },
+          {
+            "exitDate": "2025-07-28",
+            "reentryDate": "2025-07-30",
+            "flatSessions": 2,
+            "startingClose": "2025-07-25",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12600,
+            "referenceSharesRepurchased": 12500,
+            "stockOpenReturn": "0.005710206995003568879371877",
+            "referenceTradingCosts": "58.9700",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "431.3700",
+            "staticHoldEquity": "107051.8800",
+            "staticHoldDelta": "-411.0700",
+            "staticHoldPrice": {
+              "510300": "365.4000",
+              "511010": "29.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "509.4000",
+              "extraDownside": "-186.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "323.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.58",
+                  "slippage": "25.1000",
+                  "net": "358.8800"
+                },
+                "511010": {
+                  "price": "49.2000",
+                  "dividend": "0",
+                  "commission": "11.29",
+                  "slippage": "12.0000",
+                  "net": "72.4900"
+                }
+              },
+              "totals": {
+                "price": "372.4000",
+                "dividend": "0.0000",
+                "commission": "21.87",
+                "slippage": "37.1000",
+                "net": "431.3700"
+              },
+              "accountChange": "431.3700"
+            }
+          },
+          {
+            "exitDate": "2025-08-15",
+            "reentryDate": "2025-08-18",
+            "flatSessions": 1,
+            "startingClose": "2025-08-14",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12500,
+            "referenceSharesRepurchased": 12300,
+            "stockOpenReturn": "0.013201320132013201320132013",
+            "referenceTradingCosts": "58.7000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "825.3000",
+            "staticHoldEquity": "107254.1900",
+            "staticHoldDelta": "-768.5000",
+            "staticHoldPrice": {
+              "510300": "887.5000",
+              "511010": "-93.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "773.8000",
+              "extraDownside": "-11.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "762.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.59",
+                  "slippage": "24.8000",
+                  "net": "797.9900"
+                },
+                "511010": {
+                  "price": "4.0000",
+                  "dividend": "0",
+                  "commission": "11.31",
+                  "slippage": "12.0000",
+                  "net": "27.3100"
+                }
+              },
+              "totals": {
+                "price": "766.6000",
+                "dividend": "0.0000",
+                "commission": "21.90",
+                "slippage": "36.8000",
+                "net": "825.3000"
+              },
+              "accountChange": "825.3000"
+            }
+          },
+          {
+            "exitDate": "2025-08-20",
+            "reentryDate": "2025-08-21",
+            "flatSessions": 1,
+            "startingClose": "2025-08-19",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12300,
+            "referenceSharesRepurchased": 12100,
+            "stockOpenReturn": "0.016996507566938300349243306",
+            "referenceTradingCosts": "58.2600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1079.9600",
+            "staticHoldEquity": "107116.2900",
+            "staticHoldDelta": "-1006.9600",
+            "staticHoldPrice": {
+              "510300": "897.9000",
+              "511010": "0.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "982.9000",
+              "extraDownside": "-10.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "972.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.57",
+                  "slippage": "24.4000",
+                  "net": "1007.8700"
+                },
+                "511010": {
+                  "price": "48.8000",
+                  "dividend": "0",
+                  "commission": "11.29",
+                  "slippage": "12.0000",
+                  "net": "72.0900"
+                }
+              },
+              "totals": {
+                "price": "1021.7000",
+                "dividend": "0.0000",
+                "commission": "21.86",
+                "slippage": "36.4000",
+                "net": "1079.9600"
+              },
+              "accountChange": "1079.9600"
+            }
+          },
+          {
+            "exitDate": "2025-08-27",
+            "reentryDate": "2025-08-29",
+            "flatSessions": 2,
+            "startingClose": "2025-08-26",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12100,
+            "referenceSharesRepurchased": 11800,
+            "stockOpenReturn": "0.001981942303457388240475666",
+            "referenceTradingCosts": "58.0500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "272.2500",
+            "staticHoldEquity": "108834.6300",
+            "staticHoldDelta": "-200.2500",
+            "staticHoldPrice": {
+              "510300": "726.0000",
+              "511010": "0.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1273.5000",
+              "extraDownside": "-1077.3000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "196.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.86",
+                  "slippage": "23.9000",
+                  "net": "230.9600"
+                },
+                "511010": {
+                  "price": "18.0000",
+                  "dividend": "0",
+                  "commission": "11.29",
+                  "slippage": "12.0000",
+                  "net": "41.2900"
+                }
+              },
+              "totals": {
+                "price": "214.2000",
+                "dividend": "0.0000",
+                "commission": "22.15",
+                "slippage": "35.9000",
+                "net": "272.2500"
+              },
+              "accountChange": "272.2500"
+            }
+          },
+          {
+            "exitDate": "2025-09-03",
+            "reentryDate": "2025-09-08",
+            "flatSessions": 3,
+            "startingClose": "2025-09-02",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11800,
+            "referenceSharesRepurchased": 11900,
+            "stockOpenReturn": "-0.0082752613240418118466898955",
+            "referenceTradingCosts": "57.8400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-439.9600",
+            "staticHoldEquity": "108122.4800",
+            "staticHoldDelta": "387.4600",
+            "staticHoldPrice": {
+              "510300": "-413.0000",
+              "511010": "-1.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1387.6000",
+              "extraDownside": "-1888.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-501.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.84",
+                  "slippage": "23.7000",
+                  "net": "-466.4600"
+                },
+                "511010": {
+                  "price": "3.2000",
+                  "dividend": "0",
+                  "commission": "11.30",
+                  "slippage": "12.0000",
+                  "net": "26.5000"
+                }
+              },
+              "totals": {
+                "price": "-497.8000",
+                "dividend": "0.0000",
+                "commission": "22.14",
+                "slippage": "35.7000",
+                "net": "-439.9600"
+              },
+              "accountChange": "-439.9600"
+            }
+          },
+          {
+            "exitDate": "2025-09-26",
+            "reentryDate": "2025-09-30",
+            "flatSessions": 2,
+            "startingClose": "2025-09-25",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11700,
+            "referenceSharesRepurchased": 11500,
+            "stockOpenReturn": "0.012187299550994227068633740",
+            "referenceTradingCosts": "56.5000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "778.4000",
+            "staticHoldEquity": "110155.8000",
+            "staticHoldDelta": "-704.8000",
+            "staticHoldPrice": {
+              "510300": "538.2000",
+              "511010": "82.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1156.4000",
+              "extraDownside": "-414.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "741.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.92",
+                  "slippage": "23.2000",
+                  "net": "776.0200"
+                },
+                "511010": {
+                  "price": "-20.0000",
+                  "dividend": "0.00",
+                  "commission": "11.18",
+                  "slippage": "11.2000",
+                  "net": "2.3800"
+                }
+              },
+              "totals": {
+                "price": "721.9000",
+                "dividend": "0.0000",
+                "commission": "22.10",
+                "slippage": "34.4000",
+                "net": "778.4000"
+              },
+              "accountChange": "778.4000"
+            }
+          },
+          {
+            "exitDate": "2025-10-09",
+            "reentryDate": "2025-10-10",
+            "flatSessions": 1,
+            "startingClose": "2025-09-30",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11500,
+            "referenceSharesRepurchased": 11300,
+            "stockOpenReturn": "0.006941522928060580563735801",
+            "referenceTradingCosts": "56.8800",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "345.5800",
+            "staticHoldEquity": "109217.5000",
+            "staticHoldDelta": "-385.1800",
+            "staticHoldPrice": {
+              "510300": "-253.0000",
+              "511010": "19.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "848.0000",
+              "extraDownside": "-521.7000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "326.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.88",
+                  "slippage": "22.8000",
+                  "net": "359.9800"
+                },
+                "511010": {
+                  "price": "-37.6000",
+                  "dividend": "0.00",
+                  "commission": "11.20",
+                  "slippage": "12.0000",
+                  "net": "-14.4000"
+                }
+              },
+              "totals": {
+                "price": "288.7000",
+                "dividend": "0.0000",
+                "commission": "22.08",
+                "slippage": "34.8000",
+                "net": "345.5800"
+              },
+              "accountChange": "345.5800"
+            }
+          },
+          {
+            "exitDate": "2025-10-13",
+            "reentryDate": "2025-10-16",
+            "flatSessions": 3,
+            "startingClose": "2025-10-10",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11400,
+            "stockOpenReturn": "0.019791213571117877337973032",
+            "referenceTradingCosts": "56.4600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1077.1600",
+            "staticHoldEquity": "108870.8200",
+            "staticHoldDelta": "-1073.1600",
+            "staticHoldPrice": {
+              "510300": "22.6000",
+              "511010": "15.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "2561.2000",
+              "extraDownside": "-1532.1000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1029.1000",
+                  "dividend": "0.0000",
+                  "commission": "10.54",
+                  "slippage": "22.7000",
+                  "net": "1062.3400"
+                },
+                "511010": {
+                  "price": "-8.4000",
+                  "dividend": "0.00",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "14.8200"
+                }
+              },
+              "totals": {
+                "price": "1020.7000",
+                "dividend": "0.0000",
+                "commission": "21.76",
+                "slippage": "34.7000",
+                "net": "1077.1600"
+              },
+              "accountChange": "1077.1600"
+            }
+          },
+          {
+            "exitDate": "2025-10-17",
+            "reentryDate": "2025-10-22",
+            "flatSessions": 3,
+            "startingClose": "2025-10-16",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11400,
+            "referenceSharesRepurchased": 11400,
+            "stockOpenReturn": "-0.0053022269353128313891834571",
+            "referenceTradingCosts": "56.7400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-265.2600",
+            "staticHoldEquity": "107507.8600",
+            "staticHoldDelta": "215.8600",
+            "staticHoldPrice": {
+              "510300": "-296.4000",
+              "511010": "6.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1299.6000",
+              "extraDownside": "-1634.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-334.4000",
+                  "dividend": "0.0000",
+                  "commission": "10.72",
+                  "slippage": "22.8000",
+                  "net": "-300.8800"
+                },
+                "511010": {
+                  "price": "12.4000",
+                  "dividend": "0.00",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "35.6200"
+                }
+              },
+              "totals": {
+                "price": "-322.0000",
+                "dividend": "0.0000",
+                "commission": "21.94",
+                "slippage": "34.8000",
+                "net": "-265.2600"
+              },
+              "accountChange": "-265.2600"
+            }
+          },
+          {
+            "exitDate": "2025-11-21",
+            "reentryDate": "2025-11-26",
+            "flatSessions": 3,
+            "startingClose": "2025-11-20",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11400,
+            "referenceSharesRepurchased": 11600,
+            "stockOpenReturn": "-0.0096878363832077502691065662",
+            "referenceTradingCosts": "56.8900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-547.1100",
+            "staticHoldEquity": "106716.0600",
+            "staticHoldDelta": "452.1100",
+            "staticHoldPrice": {
+              "510300": "-570.0000",
+              "511010": "-51.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "815.6000",
+              "extraDownside": "-1428.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-613.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.63",
+                  "slippage": "23.0000",
+                  "net": "-579.5700"
+                },
+                "511010": {
+                  "price": "9.2000",
+                  "dividend": "0.00",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "32.4600"
+                }
+              },
+              "totals": {
+                "price": "-604.0000",
+                "dividend": "0.0000",
+                "commission": "21.89",
+                "slippage": "35.0000",
+                "net": "-547.1100"
+              },
+              "accountChange": "-547.1100"
+            }
+          },
+          {
+            "exitDate": "2025-12-10",
+            "reentryDate": "2025-12-15",
+            "flatSessions": 3,
+            "startingClose": "2025-12-09",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11300,
+            "stockOpenReturn": "-0.0055319148936170212765957447",
+            "referenceTradingCosts": "56.4300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-344.5700",
+            "staticHoldEquity": "106593.2500",
+            "staticHoldDelta": "262.5700",
+            "staticHoldPrice": {
+              "510300": "-463.3000",
+              "511010": "5.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "452.2000",
+              "extraDownside": "-828.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-375.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.59",
+                  "slippage": "22.6000",
+                  "net": "-342.6100"
+                },
+                "511010": {
+                  "price": "-25.2000",
+                  "dividend": "0.00",
+                  "commission": "11.24",
+                  "slippage": "12.0000",
+                  "net": "-1.9600"
+                }
+              },
+              "totals": {
+                "price": "-401.0000",
+                "dividend": "0.0000",
+                "commission": "21.83",
+                "slippage": "34.6000",
+                "net": "-344.5700"
+              },
+              "accountChange": "-344.5700"
+            }
+          },
+          {
+            "exitDate": "2025-12-16",
+            "reentryDate": "2025-12-18",
+            "flatSessions": 2,
+            "startingClose": "2025-12-15",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11300,
+            "stockOpenReturn": "0.004935622317596566523605150",
+            "referenceTradingCosts": "56.3900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "277.8900",
+            "staticHoldEquity": "106912.4200",
+            "staticHoldDelta": "-275.8900",
+            "staticHoldPrice": {
+              "510300": "11.3000",
+              "511010": "45.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1064.0000",
+              "extraDownside": "-802.1000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "261.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.55",
+                  "slippage": "22.6000",
+                  "net": "295.0500"
+                },
+                "511010": {
+                  "price": "-40.4000",
+                  "dividend": "0.00",
+                  "commission": "11.24",
+                  "slippage": "12.0000",
+                  "net": "-17.1600"
+                }
+              },
+              "totals": {
+                "price": "221.5000",
+                "dividend": "0.0000",
+                "commission": "21.79",
+                "slippage": "34.6000",
+                "net": "277.8900"
+              },
+              "accountChange": "277.8900"
+            }
+          },
+          {
+            "exitDate": "2025-12-19",
+            "reentryDate": "2025-12-22",
+            "flatSessions": 1,
+            "startingClose": "2025-12-18",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11300,
+            "stockOpenReturn": "0.004700854700854700854700855",
+            "referenceTradingCosts": "56.4600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "413.0600",
+            "staticHoldEquity": "107337.7300",
+            "staticHoldDelta": "-289.0600",
+            "staticHoldPrice": {
+              "510300": "700.6000",
+              "511010": "0.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "372.6000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "372.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.60",
+                  "slippage": "22.6000",
+                  "net": "405.8000"
+                },
+                "511010": {
+                  "price": "-16.0000",
+                  "dividend": "0.00",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "7.2600"
+                }
+              },
+              "totals": {
+                "price": "356.6000",
+                "dividend": "0.0000",
+                "commission": "21.86",
+                "slippage": "34.6000",
+                "net": "413.0600"
+              },
+              "accountChange": "413.0600"
+            }
+          },
+          {
+            "exitDate": "2025-12-25",
+            "reentryDate": "2025-12-29",
+            "flatSessions": 2,
+            "startingClose": "2025-12-24",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11200,
+            "stockOpenReturn": "0.006315789473684210526315789",
+            "referenceTradingCosts": "56.4700",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "394.8900",
+            "staticHoldEquity": "107438.1300",
+            "staticHoldDelta": "-382.8900",
+            "staticHoldPrice": {
+              "510300": "67.8000",
+              "511010": "-233.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "196.2600"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "452.2000",
+              "extraDownside": "-102.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "349.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.72",
+                  "slippage": "22.5000",
+                  "net": "382.5200"
+                },
+                "511010": {
+                  "price": "250.8000",
+                  "dividend": "-261.6800",
+                  "commission": "11.25",
+                  "slippage": "12.0000",
+                  "net": "12.3700"
+                }
+              },
+              "totals": {
+                "price": "600.1000",
+                "dividend": "-261.6800",
+                "commission": "21.97",
+                "slippage": "34.5000",
+                "net": "394.8900"
+              },
+              "accountChange": "394.8900"
+            }
+          },
+          {
+            "exitDate": "2025-12-30",
+            "reentryDate": "2026-01-06",
+            "flatSessions": 3,
+            "startingClose": "2025-12-29",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11200,
+            "referenceSharesRepurchased": 11000,
+            "stockOpenReturn": "0.021913190054782975136957438",
+            "referenceTradingCosts": "55.6600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1622.2600",
+            "staticHoldEquity": "108725.6400",
+            "staticHoldDelta": "-1294.6600",
+            "staticHoldPrice": {
+              "510300": "1747.2000",
+              "511010": "-76.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1861.1000",
+              "extraDownside": "-354.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1506.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.65",
+                  "slippage": "22.2000",
+                  "net": "1539.0500"
+                },
+                "511010": {
+                  "price": "60.4000",
+                  "dividend": "0.0000",
+                  "commission": "11.21",
+                  "slippage": "11.6000",
+                  "net": "83.2100"
+                }
+              },
+              "totals": {
+                "price": "1566.6000",
+                "dividend": "0.0000",
+                "commission": "21.86",
+                "slippage": "33.8000",
+                "net": "1622.2600"
+              },
+              "accountChange": "1622.2600"
+            }
+          },
+          {
+            "exitDate": "2026-01-08",
+            "reentryDate": "2026-01-12",
+            "flatSessions": 2,
+            "startingClose": "2026-01-07",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11000,
+            "referenceSharesRepurchased": 10900,
+            "stockOpenReturn": "0.001022913256955810147299509",
+            "referenceTradingCosts": "54.9900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "131.1900",
+            "staticHoldEquity": "107395.5800",
+            "staticHoldDelta": "-103.5900",
+            "staticHoldPrice": {
+              "510300": "132.0000",
+              "511010": "53.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "526.8000",
+              "extraDownside": "-442.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "84.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.71",
+                  "slippage": "21.9000",
+                  "net": "117.2100"
+                },
+                "511010": {
+                  "price": "-8.4000",
+                  "dividend": "0.0000",
+                  "commission": "11.18",
+                  "slippage": "11.2000",
+                  "net": "13.9800"
+                }
+              },
+              "totals": {
+                "price": "76.2000",
+                "dividend": "0.0000",
+                "commission": "21.89",
+                "slippage": "33.1000",
+                "net": "131.1900"
+              },
+              "accountChange": "131.1900"
+            }
+          },
+          {
+            "exitDate": "2026-01-14",
+            "reentryDate": "2026-01-16",
+            "flatSessions": 2,
+            "startingClose": "2026-01-13",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10900,
+            "referenceSharesRepurchased": 10900,
+            "stockOpenReturn": "0.001838235294117647058823529",
+            "referenceTradingCosts": "55.6900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "28.9900",
+            "staticHoldEquity": "106786.1900",
+            "staticHoldDelta": "-117.7900",
+            "staticHoldPrice": {
+              "510300": "-403.3000",
+              "511010": "70.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "744.8000",
+              "extraDownside": "-735.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "9.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.69",
+                  "slippage": "21.8000",
+                  "net": "41.7900"
+                },
+                "511010": {
+                  "price": "-36.0000",
+                  "dividend": "0.0000",
+                  "commission": "11.20",
+                  "slippage": "12.0000",
+                  "net": "-12.8000"
+                }
+              },
+              "totals": {
+                "price": "-26.7000",
+                "dividend": "0.0000",
+                "commission": "21.89",
+                "slippage": "33.8000",
+                "net": "28.9900"
+              },
+              "accountChange": "28.9900"
+            }
+          },
+          {
+            "exitDate": "2026-01-21",
+            "reentryDate": "2026-01-22",
+            "flatSessions": 1,
+            "startingClose": "2026-01-20",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11200,
+            "referenceSharesRepurchased": 11200,
+            "stockOpenReturn": "0.006795497982586536419622000",
+            "referenceTradingCosts": "56.2000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "437.3000",
+            "staticHoldEquity": "106581.8000",
+            "staticHoldDelta": "-431.0000",
+            "staticHoldPrice": {
+              "510300": "33.6000",
+              "511010": "-4.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "425.6000",
+              "extraDownside": "-60.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "364.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.58",
+                  "slippage": "22.4000",
+                  "net": "397.6800"
+                },
+                "511010": {
+                  "price": "16.4000",
+                  "dividend": "0.0000",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "39.6200"
+                }
+              },
+              "totals": {
+                "price": "381.1000",
+                "dividend": "0.0000",
+                "commission": "21.80",
+                "slippage": "34.4000",
+                "net": "437.3000"
+              },
+              "accountChange": "437.3000"
+            }
+          },
+          {
+            "exitDate": "2026-01-23",
+            "reentryDate": "2026-01-27",
+            "flatSessions": 2,
+            "startingClose": "2026-01-22",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11200,
+            "referenceSharesRepurchased": 11200,
+            "stockOpenReturn": "-0.0042265426880811496196111581",
+            "referenceTradingCosts": "56.2000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-219.9000",
+            "staticHoldEquity": "105970.3000",
+            "staticHoldDelta": "184.2000",
+            "staticHoldPrice": {
+              "510300": "-190.4000",
+              "511010": "9.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "116.9000",
+              "extraDownside": "-376.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-259.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.58",
+                  "slippage": "22.4000",
+                  "net": "-226.7200"
+                },
+                "511010": {
+                  "price": "-16.4000",
+                  "dividend": "0.0000",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "6.8200"
+                }
+              },
+              "totals": {
+                "price": "-276.1000",
+                "dividend": "0.0000",
+                "commission": "21.80",
+                "slippage": "34.4000",
+                "net": "-219.9000"
+              },
+              "accountChange": "-219.9000"
+            }
+          },
+          {
+            "exitDate": "2026-01-28",
+            "reentryDate": "2026-01-29",
+            "flatSessions": 1,
+            "startingClose": "2026-01-27",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11200,
+            "referenceSharesRepurchased": 11200,
+            "stockOpenReturn": "-0.0002116402116402116402116402",
+            "referenceTradingCosts": "56.2000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "147.6000",
+            "staticHoldEquity": "106836.5000",
+            "staticHoldDelta": "-25.8000",
+            "staticHoldPrice": {
+              "510300": "649.6000",
+              "511010": "32.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "123.9000",
+              "extraDownside": "-13.3000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "110.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.58",
+                  "slippage": "22.4000",
+                  "net": "143.5800"
+                },
+                "511010": {
+                  "price": "-19.2000",
+                  "dividend": "0.0000",
+                  "commission": "11.22",
+                  "slippage": "12.0000",
+                  "net": "4.0200"
+                }
+              },
+              "totals": {
+                "price": "91.4000",
+                "dividend": "0.0000",
+                "commission": "21.80",
+                "slippage": "34.4000",
+                "net": "147.6000"
+              },
+              "accountChange": "147.6000"
+            }
+          },
+          {
+            "exitDate": "2026-04-14",
+            "reentryDate": "2026-04-17",
+            "flatSessions": 3,
+            "startingClose": "2026-04-13",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11200,
+            "stockOpenReturn": "0.012395811070741611455439196",
+            "referenceTradingCosts": "56.3500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "725.4500",
+            "staticHoldEquity": "107143.0600",
+            "staticHoldDelta": "-615.9500",
+            "staticHoldPrice": {
+              "510300": "983.1000",
+              "511010": "93.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1307.3000",
+              "extraDownside": "-573.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "733.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.60",
+                  "slippage": "22.5000",
+                  "net": "767.0000"
+                },
+                "511010": {
+                  "price": "-64.8000",
+                  "dividend": "0.0000",
+                  "commission": "11.25",
+                  "slippage": "12.0000",
+                  "net": "-41.5500"
+                }
+              },
+              "totals": {
+                "price": "669.1000",
+                "dividend": "0.0000",
+                "commission": "21.85",
+                "slippage": "34.5000",
+                "net": "725.4500"
+              },
+              "accountChange": "725.4500"
+            }
+          },
+          {
+            "exitDate": "2026-04-20",
+            "reentryDate": "2026-04-21",
+            "flatSessions": 1,
+            "startingClose": "2026-04-17",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11200,
+            "referenceSharesRepurchased": 11100,
+            "stockOpenReturn": "0.006124604012671594508975713",
+            "referenceTradingCosts": "56.1500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "430.3500",
+            "staticHoldEquity": "106935.5100",
+            "staticHoldDelta": "-395.3500",
+            "staticHoldPrice": {
+              "510300": "414.4000",
+              "511010": "-6.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "379.2000",
+              "extraDownside": "-16.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "363.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.59",
+                  "slippage": "22.3000",
+                  "net": "395.8900"
+                },
+                "511010": {
+                  "price": "11.2000",
+                  "dividend": "0.0000",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "34.4600"
+                }
+              },
+              "totals": {
+                "price": "374.2000",
+                "dividend": "0.0000",
+                "commission": "21.85",
+                "slippage": "34.3000",
+                "net": "430.3500"
+              },
+              "accountChange": "430.3500"
+            }
+          },
+          {
+            "exitDate": "2026-04-22",
+            "reentryDate": "2026-04-23",
+            "flatSessions": 1,
+            "startingClose": "2026-04-21",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11100,
+            "referenceSharesRepurchased": 11000,
+            "stockOpenReturn": "0.012605042016806722689075630",
+            "referenceTradingCosts": "55.9400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "732.6400",
+            "staticHoldEquity": "106848.5600",
+            "staticHoldDelta": "-694.8400",
+            "staticHoldPrice": {
+              "510300": "277.5000",
+              "511010": "30.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "732.0000",
+              "extraDownside": "-40.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "691.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.58",
+                  "slippage": "22.1000",
+                  "net": "724.2800"
+                },
+                "511010": {
+                  "price": "-14.9000",
+                  "dividend": "0.0000",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "8.3600"
+                }
+              },
+              "totals": {
+                "price": "676.7000",
+                "dividend": "0.0000",
+                "commission": "21.84",
+                "slippage": "34.1000",
+                "net": "732.6400"
+              },
+              "accountChange": "732.6400"
+            }
+          },
+          {
+            "exitDate": "2026-04-24",
+            "reentryDate": "2026-04-30",
+            "flatSessions": 4,
+            "startingClose": "2026-04-23",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11000,
+            "referenceSharesRepurchased": 10900,
+            "stockOpenReturn": "0.009404388714733542319749216",
+            "referenceTradingCosts": "55.7000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "558.5000",
+            "staticHoldEquity": "106417.5200",
+            "staticHoldDelta": "-527.3000",
+            "staticHoldPrice": {
+              "510300": "253.0000",
+              "511010": "10.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1012.6000",
+              "extraDownside": "-490.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "522.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.53",
+                  "slippage": "21.9000",
+                  "net": "554.4300"
+                },
+                "511010": {
+                  "price": "-19.2000",
+                  "dividend": "0.0000",
+                  "commission": "11.27",
+                  "slippage": "12.0000",
+                  "net": "4.0700"
+                }
+              },
+              "totals": {
+                "price": "502.8000",
+                "dividend": "0.0000",
+                "commission": "21.80",
+                "slippage": "33.9000",
+                "net": "558.5000"
+              },
+              "accountChange": "558.5000"
+            }
+          },
+          {
+            "exitDate": "2026-05-11",
+            "reentryDate": "2026-05-12",
+            "flatSessions": 1,
+            "startingClose": "2026-05-08",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10900,
+            "referenceSharesRepurchased": 10700,
+            "stockOpenReturn": "0.013031969049073508450417430",
+            "referenceTradingCosts": "55.5500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "844.3500",
+            "staticHoldEquity": "107432.3200",
+            "staticHoldDelta": "-737.9500",
+            "staticHoldPrice": {
+              "510300": "839.3000",
+              "511010": "18.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "813.3000",
+              "extraDownside": "-18.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "795.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.67",
+                  "slippage": "21.6000",
+                  "net": "827.5700"
+                },
+                "511010": {
+                  "price": "-6.5000",
+                  "dividend": "0.0000",
+                  "commission": "11.28",
+                  "slippage": "12.0000",
+                  "net": "16.7800"
+                }
+              },
+              "totals": {
+                "price": "788.8000",
+                "dividend": "0.0000",
+                "commission": "21.95",
+                "slippage": "33.6000",
+                "net": "844.3500"
+              },
+              "accountChange": "844.3500"
+            }
+          },
+          {
+            "exitDate": "2026-05-13",
+            "reentryDate": "2026-05-14",
+            "flatSessions": 1,
+            "startingClose": "2026-05-12",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10700,
+            "referenceSharesRepurchased": 10600,
+            "stockOpenReturn": "0.019635627530364372469635628",
+            "referenceTradingCosts": "55.2000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1036.9000",
+            "staticHoldEquity": "106473.3700",
+            "staticHoldDelta": "-1065.1000",
+            "staticHoldPrice": {
+              "510300": "-235.4000",
+              "511010": "14.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1183.4000",
+              "extraDownside": "-188.1000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "995.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.62",
+                  "slippage": "21.3000",
+                  "net": "1027.2200"
+                },
+                "511010": {
+                  "price": "-13.6000",
+                  "dividend": "0.0000",
+                  "commission": "11.28",
+                  "slippage": "12.0000",
+                  "net": "9.6800"
+                }
+              },
+              "totals": {
+                "price": "981.7000",
+                "dividend": "0.0000",
+                "commission": "21.90",
+                "slippage": "33.3000",
+                "net": "1036.9000"
+              },
+              "accountChange": "1036.9000"
+            }
+          },
+          {
+            "exitDate": "2026-06-17",
+            "reentryDate": "2026-06-18",
+            "flatSessions": 1,
+            "startingClose": "2026-06-16",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10800,
+            "referenceSharesRepurchased": 10600,
+            "stockOpenReturn": "0.009187423438138015516537362",
+            "referenceTradingCosts": "55.2300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "645.2300",
+            "staticHoldEquity": "106993.5100",
+            "staticHoldDelta": "-529.4300",
+            "staticHoldPrice": {
+              "510300": "799.2000",
+              "511010": "36.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "797.6000",
+              "extraDownside": "-199.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "597.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.53",
+                  "slippage": "21.4000",
+                  "net": "629.7300"
+                },
+                "511010": {
+                  "price": "-7.8000",
+                  "dividend": "0.0000",
+                  "commission": "11.30",
+                  "slippage": "12.0000",
+                  "net": "15.5000"
+                }
+              },
+              "totals": {
+                "price": "590.0000",
+                "dividend": "0.0000",
+                "commission": "21.83",
+                "slippage": "33.4000",
+                "net": "645.2300"
+              },
+              "accountChange": "645.2300"
+            }
+          },
+          {
+            "exitDate": "2026-06-24",
+            "reentryDate": "2026-06-25",
+            "flatSessions": 1,
+            "startingClose": "2026-06-23",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10600,
+            "referenceSharesRepurchased": 1300,
+            "stockOpenReturn": "0.008926759991884763643741124",
+            "referenceTradingCosts": "33.7800",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1343.7600",
+            "staticHoldEquity": "107148.3000",
+            "staticHoldDelta": "-1166.3200",
+            "staticHoldPrice": {
+              "510300": "1123.6000",
+              "511010": "-220.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "244.3200"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1354.3000",
+              "extraDownside": "-20.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1333.5000",
+                  "dividend": "0.0000",
+                  "commission": "10.22",
+                  "slippage": "11.9000",
+                  "net": "1355.6200"
+                },
+                "511010": {
+                  "price": "220.8000",
+                  "dividend": "-244.3200",
+                  "commission": "5.66",
+                  "slippage": "6.0000",
+                  "net": "-11.8600"
+                }
+              },
+              "totals": {
+                "price": "1554.3000",
+                "dividend": "-244.3200",
+                "commission": "15.88",
+                "slippage": "17.9000",
+                "net": "1343.7600"
+              },
+              "accountChange": "1343.7600"
+            }
+          },
+          {
+            "exitDate": "2026-06-29",
+            "reentryDate": "2026-06-30",
+            "flatSessions": 1,
+            "startingClose": "2026-06-26",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 1300,
+            "referenceSharesRepurchased": 10600,
+            "stockOpenReturn": "0.010210332856851133346947110",
+            "referenceTradingCosts": "33.7700",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "606.2700",
+            "staticHoldEquity": "106053.4800",
+            "staticHoldDelta": "593.2300",
+            "staticHoldPrice": {
+              "510300": "145.6000",
+              "511010": "49.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "871.6000",
+              "extraDownside": "-255.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "616.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.24",
+                  "slippage": "11.9000",
+                  "net": "638.3400"
+                },
+                "511010": {
+                  "price": "-43.7000",
+                  "dividend": "0.0000",
+                  "commission": "5.63",
+                  "slippage": "6.0000",
+                  "net": "-32.0700"
+                }
+              },
+              "totals": {
+                "price": "572.5000",
+                "dividend": "0.0000",
+                "commission": "15.87",
+                "slippage": "17.9000",
+                "net": "606.2700"
+              },
+              "accountChange": "606.2700"
+            }
+          },
+          {
+            "exitDate": "2026-07-02",
+            "reentryDate": "2026-07-06",
+            "flatSessions": 2,
+            "startingClose": "2026-07-01",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10600,
+            "referenceSharesRepurchased": 10800,
+            "stockOpenReturn": "-0.0110998990918264379414732593",
+            "referenceTradingCosts": "55.2000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-728.0000",
+            "staticHoldEquity": "105129.8100",
+            "staticHoldDelta": "546.0000",
+            "staticHoldPrice": {
+              "510300": "-1282.6000",
+              "511010": "34.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "854.0000",
+              "extraDownside": "-1626.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-772.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.54",
+                  "slippage": "21.4000",
+                  "net": "-740.0600"
+                },
+                "511010": {
+                  "price": "-11.2000",
+                  "dividend": "0.0000",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "12.0600"
+                }
+              },
+              "totals": {
+                "price": "-783.2000",
+                "dividend": "0.0000",
+                "commission": "21.80",
+                "slippage": "33.4000",
+                "net": "-728.0000"
+              },
+              "accountChange": "-728.0000"
+            }
+          }
+        ],
+        "referenceTradingCosts": "3344.8800",
+        "modelTradingCosts": "0.0000",
+        "netPathDifference": "25044.4800",
+        "staticHoldDelta": "-22906.8400"
+      }
+    },
+    "kdj_entry": {
+      "model": "kdj_entry",
+      "reference": "kdj_daily",
+      "start": "2022-03-30",
+      "end": "2026-11-27",
+      "difference": {
+        "byEtf": {
+          "510300": {
+            "price": "7458.4000",
+            "dividend": "2776.4000",
+            "commission": "523.86",
+            "slippage": "1224.6000",
+            "net": "11983.2600"
+          },
+          "511010": {
+            "price": "-548.3000",
+            "dividend": "-441.4100",
+            "commission": "567.11",
+            "slippage": "588.8000",
+            "net": "166.2000"
+          }
+        },
+        "totals": {
+          "price": "6910.1000",
+          "dividend": "2334.9900",
+          "commission": "1090.97",
+          "slippage": "1813.4000",
+          "net": "12149.4600"
+        },
+        "accountChange": "12149.4600"
+      },
+      "increases": [
+        "2024-10-18",
+        "2025-09-11",
+        "2026-07-09"
+      ],
+      "decreases": [
+        "2026-03-23",
+        "2026-07-02",
+        "2024-11-22"
+      ],
+      "shortReentries": {
+        "count": 37,
+        "modelCount": 7,
+        "fewerEpisodes": 30,
+        "modelStillHeldThroughout": 33,
+        "modelNeverHeld": 3,
+        "modelHeldPartly": 1,
+        "outsideEpisodesGap": "-14433.8700",
+        "stockPriceEffect": {
+          "capturedUpside": "34343.5000",
+          "extraDownside": "-9711.5000",
+          "avoidedDownside": "10.0000",
+          "missedUpside": "-3.7000"
+        },
+        "episodes": [
+          {
+            "exitDate": "2022-06-23",
+            "reentryDate": "2022-06-24",
+            "flatSessions": 1,
+            "startingClose": "2022-06-22",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11500,
+            "referenceSharesRepurchased": 11400,
+            "stockOpenReturn": "0.019575856443719412724306688",
+            "referenceTradingCosts": "53.5200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1022.5200",
+            "staticHoldEquity": "101281.5900",
+            "staticHoldDelta": "-1022.5200",
+            "staticHoldPrice": {
+              "510300": "1414.5000",
+              "511010": "2.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "969.8000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "969.8000",
+                  "dividend": "0",
+                  "commission": "10.00",
+                  "slippage": "22.9000",
+                  "net": "1002.7000"
+                },
+                "511010": {
+                  "price": "-0.8000",
+                  "dividend": "0",
+                  "commission": "10.22",
+                  "slippage": "10.4000",
+                  "net": "19.8200"
+                }
+              },
+              "totals": {
+                "price": "969.0000",
+                "dividend": "0",
+                "commission": "20.22",
+                "slippage": "33.3000",
+                "net": "1022.5200"
+              },
+              "accountChange": "1022.5200"
+            }
+          },
+          {
+            "exitDate": "2022-06-30",
+            "reentryDate": "2022-07-01",
+            "flatSessions": 1,
+            "startingClose": "2022-06-29",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11400,
+            "referenceSharesRepurchased": 11100,
+            "stockOpenReturn": "0.014818140996856757970363718",
+            "referenceTradingCosts": "53.2200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "781.4200",
+            "staticHoldEquity": "101203.4700",
+            "staticHoldDelta": "-777.9200",
+            "staticHoldPrice": {
+              "510300": "399.0000",
+              "511010": "55.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "759.0000",
+              "extraDownside": "-11.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "747.8000",
+                  "dividend": "0",
+                  "commission": "10.10",
+                  "slippage": "22.5000",
+                  "net": "780.4000"
+                },
+                "511010": {
+                  "price": "-19.6000",
+                  "dividend": "0",
+                  "commission": "10.22",
+                  "slippage": "10.4000",
+                  "net": "1.0200"
+                }
+              },
+              "totals": {
+                "price": "728.2000",
+                "dividend": "0",
+                "commission": "20.32",
+                "slippage": "32.9000",
+                "net": "781.4200"
+              },
+              "accountChange": "781.4200"
+            }
+          },
+          {
+            "exitDate": "2022-07-04",
+            "reentryDate": "2022-07-05",
+            "flatSessions": 1,
+            "startingClose": "2022-07-01",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11100,
+            "referenceSharesRepurchased": 11000,
+            "stockOpenReturn": "0.010719071013845466726217061",
+            "referenceTradingCosts": "52.7300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "679.6300",
+            "staticHoldEquity": "100523.6500",
+            "staticHoldDelta": "-672.4300",
+            "staticHoldPrice": {
+              "510300": "199.8000",
+              "511010": "-101.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "552.0000",
+              "extraDownside": "-13.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "538.5000",
+                  "dividend": "0",
+                  "commission": "10.00",
+                  "slippage": "22.1000",
+                  "net": "570.6000"
+                },
+                "511010": {
+                  "price": "88.4000",
+                  "dividend": "0",
+                  "commission": "10.23",
+                  "slippage": "10.4000",
+                  "net": "109.0300"
+                }
+              },
+              "totals": {
+                "price": "626.9000",
+                "dividend": "0",
+                "commission": "20.23",
+                "slippage": "32.5000",
+                "net": "679.6300"
+              },
+              "accountChange": "679.6300"
+            }
+          },
+          {
+            "exitDate": "2022-08-01",
+            "reentryDate": "2022-08-02",
+            "flatSessions": 1,
+            "startingClose": "2022-07-29",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11600,
+            "referenceSharesRepurchased": 11700,
+            "stockOpenReturn": "0.000951022349025202092249168",
+            "referenceTradingCosts": "53.9900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "31.9900",
+            "staticHoldEquity": "98919.6900",
+            "staticHoldDelta": "-26.6900",
+            "staticHoldPrice": {
+              "510300": "-614.8000",
+              "511010": "113.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "368.0000",
+              "extraDownside": "-322.0000",
+              "avoidedDownside": "10.0000",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "56.0000",
+                  "dividend": "0",
+                  "commission": "10.00",
+                  "slippage": "23.3000",
+                  "net": "89.3000"
+                },
+                "511010": {
+                  "price": "-78.0000",
+                  "dividend": "0",
+                  "commission": "10.29",
+                  "slippage": "10.4000",
+                  "net": "-57.3100"
+                }
+              },
+              "totals": {
+                "price": "-22.0000",
+                "dividend": "0",
+                "commission": "20.29",
+                "slippage": "33.7000",
+                "net": "31.9900"
+              },
+              "accountChange": "31.9900"
+            }
+          },
+          {
+            "exitDate": "2022-08-04",
+            "reentryDate": "2022-08-08",
+            "flatSessions": 2,
+            "startingClose": "2022-08-03",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11700,
+            "referenceSharesRepurchased": 11600,
+            "stockOpenReturn": "0.014979463638560038656680358",
+            "referenceTradingCosts": "54.0000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "772.5000",
+            "staticHoldEquity": "99308.8000",
+            "staticHoldDelta": "-788.9000",
+            "staticHoldPrice": {
+              "510300": "959.4000",
+              "511010": "-3.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "908.5000",
+              "extraDownside": "-195.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "-3.7000"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "709.3000",
+                  "dividend": "0",
+                  "commission": "10.00",
+                  "slippage": "23.3000",
+                  "net": "742.6000"
+                },
+                "511010": {
+                  "price": "9.2000",
+                  "dividend": "0",
+                  "commission": "10.30",
+                  "slippage": "10.4000",
+                  "net": "29.9000"
+                }
+              },
+              "totals": {
+                "price": "718.5000",
+                "dividend": "0",
+                "commission": "20.30",
+                "slippage": "33.7000",
+                "net": "772.5000"
+              },
+              "accountChange": "772.5000"
+            }
+          },
+          {
+            "exitDate": "2023-01-19",
+            "reentryDate": "2023-01-30",
+            "flatSessions": 2,
+            "startingClose": "2023-01-18",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12400,
+            "referenceSharesRepurchased": 12000,
+            "stockOpenReturn": "0.033729677262800291191458384",
+            "referenceTradingCosts": "55.3200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1695.3200",
+            "staticHoldEquity": "102168.5700",
+            "staticHoldDelta": "-1695.3200",
+            "staticHoldPrice": {
+              "510300": "930.0000",
+              "511010": "46.2000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1723.6000",
+              "extraDownside": "-22.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1701.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.22",
+                  "slippage": "24.4000",
+                  "net": "1736.2200"
+                },
+                "511010": {
+                  "price": "-61.6000",
+                  "dividend": "0",
+                  "commission": "10.30",
+                  "slippage": "10.4000",
+                  "net": "-40.9000"
+                }
+              },
+              "totals": {
+                "price": "1640.0000",
+                "dividend": "0.0000",
+                "commission": "20.52",
+                "slippage": "34.8000",
+                "net": "1695.3200"
+              },
+              "accountChange": "1695.3200"
+            }
+          },
+          {
+            "exitDate": "2023-02-20",
+            "reentryDate": "2023-02-21",
+            "flatSessions": 1,
+            "startingClose": "2023-02-17",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12100,
+            "referenceSharesRepurchased": 11900,
+            "stockOpenReturn": "0.024789291026276648487853247",
+            "referenceTradingCosts": "54.7300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1353.1300",
+            "staticHoldEquity": "100554.8800",
+            "staticHoldDelta": "-1320.1300",
+            "staticHoldPrice": {
+              "510300": "1331.0000",
+              "511010": "-40.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1244.0000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1244.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "24.0000",
+                  "net": "1278.0000"
+                },
+                "511010": {
+                  "price": "54.4000",
+                  "dividend": "0",
+                  "commission": "10.33",
+                  "slippage": "10.4000",
+                  "net": "75.1300"
+                }
+              },
+              "totals": {
+                "price": "1298.4000",
+                "dividend": "0.0000",
+                "commission": "20.33",
+                "slippage": "34.4000",
+                "net": "1353.1300"
+              },
+              "accountChange": "1353.1300"
+            }
+          },
+          {
+            "exitDate": "2023-02-27",
+            "reentryDate": "2023-03-02",
+            "flatSessions": 3,
+            "startingClose": "2023-02-24",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11900,
+            "referenceSharesRepurchased": 11800,
+            "stockOpenReturn": "0.017326732673267326732673267",
+            "referenceTradingCosts": "54.4200",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "921.8200",
+            "staticHoldEquity": "98956.3500",
+            "staticHoldDelta": "-894.3200",
+            "staticHoldPrice": {
+              "510300": "654.5000",
+              "511010": "-0.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1044.6000",
+              "extraDownside": "-183.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "861.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "23.7000",
+                  "net": "894.7000"
+                },
+                "511010": {
+                  "price": "6.4000",
+                  "dividend": "0",
+                  "commission": "10.32",
+                  "slippage": "10.4000",
+                  "net": "27.1200"
+                }
+              },
+              "totals": {
+                "price": "867.4000",
+                "dividend": "0.0000",
+                "commission": "20.32",
+                "slippage": "34.1000",
+                "net": "921.8200"
+              },
+              "accountChange": "921.8200"
+            }
+          },
+          {
+            "exitDate": "2023-04-12",
+            "reentryDate": "2023-04-18",
+            "flatSessions": 4,
+            "startingClose": "2023-04-11",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12200,
+            "referenceSharesRepurchased": 11800,
+            "stockOpenReturn": "0.012460298069875397019301246",
+            "referenceTradingCosts": "54.7800",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "718.9800",
+            "staticHoldEquity": "99369.9800",
+            "staticHoldDelta": "-706.9800",
+            "staticHoldPrice": {
+              "510300": "732.0000",
+              "511010": "-1.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1059.0000",
+              "extraDownside": "-421.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "637.4000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "24.0000",
+                  "net": "671.4000"
+                },
+                "511010": {
+                  "price": "26.8000",
+                  "dividend": "0",
+                  "commission": "10.38",
+                  "slippage": "10.4000",
+                  "net": "47.5800"
+                }
+              },
+              "totals": {
+                "price": "664.2000",
+                "dividend": "0.0000",
+                "commission": "20.38",
+                "slippage": "34.4000",
+                "net": "718.9800"
+              },
+              "accountChange": "718.9800"
+            }
+          },
+          {
+            "exitDate": "2023-08-03",
+            "reentryDate": "2023-08-04",
+            "flatSessions": 1,
+            "startingClose": "2023-08-02",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12100,
+            "referenceSharesRepurchased": 12000,
+            "stockOpenReturn": "0.020838501612503100967501861",
+            "referenceTradingCosts": "55.8400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1060.3400",
+            "staticHoldEquity": "99006.5000",
+            "staticHoldDelta": "-1048.9400",
+            "staticHoldPrice": {
+              "510300": "689.7000",
+              "511010": "30.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1033.2000",
+              "extraDownside": "-7.5000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1025.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "24.1000",
+                  "net": "1059.8000"
+                },
+                "511010": {
+                  "price": "-21.2000",
+                  "dividend": "0",
+                  "commission": "10.54",
+                  "slippage": "11.2000",
+                  "net": "0.5400"
+                }
+              },
+              "totals": {
+                "price": "1004.5000",
+                "dividend": "0.0000",
+                "commission": "20.54",
+                "slippage": "35.3000",
+                "net": "1060.3400"
+              },
+              "accountChange": "1060.3400"
+            }
+          },
+          {
+            "exitDate": "2023-08-30",
+            "reentryDate": "2023-09-01",
+            "flatSessions": 2,
+            "startingClose": "2023-08-29",
+            "modelHeldSessions": 0,
+            "modelHeldAtExit": false,
+            "modelStillHeldThroughout": false,
+            "referenceSharesSold": 12700,
+            "referenceSharesRepurchased": 12700,
+            "stockOpenReturn": "-0.0018115942028985507246376812",
+            "referenceTradingCosts": "57.1700",
+            "modelTradingCosts": "57.3700",
+            "netPathDifference": "0.8000",
+            "staticHoldEquity": "98072.7900",
+            "staticHoldDelta": "145.3300",
+            "staticHoldPrice": {
+              "510300": "38.1000",
+              "511010": "41.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1.0000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1.0000",
+                  "dividend": "0.0000",
+                  "commission": "0.00",
+                  "slippage": "-0.2000",
+                  "net": "0.8000"
+                },
+                "511010": {
+                  "price": "0.0000",
+                  "dividend": "0",
+                  "commission": "0.00",
+                  "slippage": "0.0000",
+                  "net": "0.0000"
+                }
+              },
+              "totals": {
+                "price": "1.0000",
+                "dividend": "0.0000",
+                "commission": "0.00",
+                "slippage": "-0.2000",
+                "net": "0.8000"
+              },
+              "accountChange": "0.8000"
+            }
+          },
+          {
+            "exitDate": "2024-03-07",
+            "reentryDate": "2024-03-12",
+            "flatSessions": 3,
+            "startingClose": "2024-03-06",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14000,
+            "referenceSharesRepurchased": 13800,
+            "stockOpenReturn": "0.011861056198813894380118611",
+            "referenceTradingCosts": "59.7800",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "791.5800",
+            "staticHoldEquity": "100207.3700",
+            "staticHoldDelta": "-787.1800",
+            "staticHoldPrice": {
+              "510300": "616.0000",
+              "511010": "-44.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "875.1000",
+              "extraDownside": "-282.1000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "593.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "27.8000",
+                  "net": "630.8000"
+                },
+                "511010": {
+                  "price": "138.8000",
+                  "dividend": "0",
+                  "commission": "10.78",
+                  "slippage": "11.2000",
+                  "net": "160.7800"
+                }
+              },
+              "totals": {
+                "price": "731.8000",
+                "dividend": "0.0000",
+                "commission": "20.78",
+                "slippage": "39.0000",
+                "net": "791.5800"
+              },
+              "accountChange": "791.5800"
+            }
+          },
+          {
+            "exitDate": "2024-03-14",
+            "reentryDate": "2024-03-19",
+            "flatSessions": 3,
+            "startingClose": "2024-03-13",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13800,
+            "referenceSharesRepurchased": 13700,
+            "stockOpenReturn": "0.007303370786516853932584270",
+            "referenceTradingCosts": "59.4700",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "350.9700",
+            "staticHoldEquity": "99246.1900",
+            "staticHoldDelta": "-349.7700",
+            "staticHoldPrice": {
+              "510300": "55.2000",
+              "511010": "71.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "705.0000",
+              "extraDownside": "-346.7000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "358.3000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "27.5000",
+                  "net": "395.8000"
+                },
+                "511010": {
+                  "price": "-66.8000",
+                  "dividend": "0",
+                  "commission": "10.77",
+                  "slippage": "11.2000",
+                  "net": "-44.8300"
+                }
+              },
+              "totals": {
+                "price": "291.5000",
+                "dividend": "0.0000",
+                "commission": "20.77",
+                "slippage": "38.7000",
+                "net": "350.9700"
+              },
+              "accountChange": "350.9700"
+            }
+          },
+          {
+            "exitDate": "2024-04-10",
+            "reentryDate": "2024-04-17",
+            "flatSessions": 5,
+            "startingClose": "2024-04-09",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13700,
+            "referenceSharesRepurchased": 14000,
+            "stockOpenReturn": "-0.0048240635641316685584562997",
+            "referenceTradingCosts": "59.7300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "-250.9700",
+            "staticHoldEquity": "98575.5400",
+            "staticHoldDelta": "262.9700",
+            "staticHoldPrice": {
+              "510300": "411.0000",
+              "511010": "47.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1217.6000",
+              "extraDownside": "-1452.3000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-234.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "27.7000",
+                  "net": "-197.0000"
+                },
+                "511010": {
+                  "price": "-76.0000",
+                  "dividend": "0",
+                  "commission": "10.83",
+                  "slippage": "11.2000",
+                  "net": "-53.9700"
+                }
+              },
+              "totals": {
+                "price": "-310.7000",
+                "dividend": "0.0000",
+                "commission": "20.83",
+                "slippage": "38.9000",
+                "net": "-250.9700"
+              },
+              "accountChange": "-250.9700"
+            }
+          },
+          {
+            "exitDate": "2024-04-24",
+            "reentryDate": "2024-04-29",
+            "flatSessions": 3,
+            "startingClose": "2024-04-23",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 14000,
+            "referenceSharesRepurchased": 13700,
+            "stockOpenReturn": "0.020542082738944365192582026",
+            "referenceTradingCosts": "59.7500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1155.1500",
+            "staticHoldEquity": "99545.6100",
+            "staticHoldDelta": "-1143.4500",
+            "staticHoldPrice": {
+              "510300": "1638.0000",
+              "511010": "-314.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1172.4000",
+              "extraDownside": "-141.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1031.4000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "27.7000",
+                  "net": "1069.1000"
+                },
+                "511010": {
+                  "price": "64.0000",
+                  "dividend": "0",
+                  "commission": "10.85",
+                  "slippage": "11.2000",
+                  "net": "86.0500"
+                }
+              },
+              "totals": {
+                "price": "1095.4000",
+                "dividend": "0.0000",
+                "commission": "20.85",
+                "slippage": "38.9000",
+                "net": "1155.1500"
+              },
+              "accountChange": "1155.1500"
+            }
+          },
+          {
+            "exitDate": "2024-05-16",
+            "reentryDate": "2024-05-21",
+            "flatSessions": 3,
+            "startingClose": "2024-05-15",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13700,
+            "referenceSharesRepurchased": 13400,
+            "stockOpenReturn": "0.013498622589531680440771350",
+            "referenceTradingCosts": "59.1600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "740.3600",
+            "staticHoldEquity": "99406.3600",
+            "staticHoldDelta": "-720.7600",
+            "staticHoldPrice": {
+              "510300": "671.3000",
+              "511010": "-21.3000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "764.2000",
+              "extraDownside": "-75.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "688.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "27.1000",
+                  "net": "725.9000"
+                },
+                "511010": {
+                  "price": "-7.6000",
+                  "dividend": "0",
+                  "commission": "10.86",
+                  "slippage": "11.2000",
+                  "net": "14.4600"
+                }
+              },
+              "totals": {
+                "price": "681.2000",
+                "dividend": "0.0000",
+                "commission": "20.86",
+                "slippage": "38.3000",
+                "net": "740.3600"
+              },
+              "accountChange": "740.3600"
+            }
+          },
+          {
+            "exitDate": "2024-05-22",
+            "reentryDate": "2024-05-23",
+            "flatSessions": 1,
+            "startingClose": "2024-05-21",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13400,
+            "referenceSharesRepurchased": 13400,
+            "stockOpenReturn": "0.000272479564032697547683924",
+            "referenceTradingCosts": "58.8600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "20.7600",
+            "staticHoldEquity": "98342.6000",
+            "staticHoldDelta": "-41.0600",
+            "staticHoldPrice": {
+              "510300": "-388.6000",
+              "511010": "45.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "141.0000",
+              "extraDownside": "-147.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-6.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "26.8000",
+                  "net": "29.9000"
+                },
+                "511010": {
+                  "price": "-31.2000",
+                  "dividend": "0",
+                  "commission": "10.86",
+                  "slippage": "11.2000",
+                  "net": "-9.1400"
+                }
+              },
+              "totals": {
+                "price": "-38.1000",
+                "dividend": "0.0000",
+                "commission": "20.86",
+                "slippage": "38.0000",
+                "net": "20.7600"
+              },
+              "accountChange": "20.7600"
+            }
+          },
+          {
+            "exitDate": "2024-06-12",
+            "reentryDate": "2024-06-19",
+            "flatSessions": 5,
+            "startingClose": "2024-06-11",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 13600,
+            "referenceSharesRepurchased": 13700,
+            "stockOpenReturn": "0.003668171557562076749435666",
+            "referenceTradingCosts": "59.4000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "185.2000",
+            "staticHoldEquity": "97429.8500",
+            "staticHoldDelta": "-188.2000",
+            "staticHoldPrice": {
+              "510300": "-81.6000",
+              "511010": "41.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "817.8000",
+              "extraDownside": "-642.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "175.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.00",
+                  "slippage": "27.3000",
+                  "net": "212.3000"
+                },
+                "511010": {
+                  "price": "-49.2000",
+                  "dividend": "0",
+                  "commission": "10.90",
+                  "slippage": "11.2000",
+                  "net": "-27.1000"
+                }
+              },
+              "totals": {
+                "price": "125.8000",
+                "dividend": "0.0000",
+                "commission": "20.90",
+                "slippage": "38.5000",
+                "net": "185.2000"
+              },
+              "accountChange": "185.2000"
+            }
+          },
+          {
+            "exitDate": "2024-06-21",
+            "reentryDate": "2024-06-27",
+            "flatSessions": 4,
+            "startingClose": "2024-06-20",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": false,
+            "referenceSharesSold": 13700,
+            "referenceSharesRepurchased": 13800,
+            "stockOpenReturn": "-0.0076769974410008529997156668",
+            "referenceTradingCosts": "59.6300",
+            "modelTradingCosts": "60.4300",
+            "netPathDifference": "-703.9000",
+            "staticHoldEquity": "96474.7500",
+            "staticHoldDelta": "375.2700",
+            "staticHoldPrice": {
+              "510300": "-575.4000",
+              "511010": "89.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "0",
+              "extraDownside": "-668.7000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-668.7000",
+                  "dividend": "0.0000",
+                  "commission": "0.00",
+                  "slippage": "-0.8000",
+                  "net": "-669.5000"
+                },
+                "511010": {
+                  "price": "-34.4000",
+                  "dividend": "0",
+                  "commission": "0.00",
+                  "slippage": "0.0000",
+                  "net": "-34.4000"
+                }
+              },
+              "totals": {
+                "price": "-703.1000",
+                "dividend": "0.0000",
+                "commission": "0.00",
+                "slippage": "-0.8000",
+                "net": "-703.9000"
+              },
+              "accountChange": "-703.9000"
+            }
+          },
+          {
+            "exitDate": "2024-06-28",
+            "reentryDate": "2024-07-02",
+            "flatSessions": 2,
+            "startingClose": "2024-06-27",
+            "modelHeldSessions": 0,
+            "modelHeldAtExit": false,
+            "modelStillHeldThroughout": false,
+            "referenceSharesSold": 13800,
+            "referenceSharesRepurchased": 13800,
+            "stockOpenReturn": "0.005757052389176741508347726",
+            "referenceTradingCosts": "59.7400",
+            "modelTradingCosts": "60.5400",
+            "netPathDifference": "-2.4000",
+            "staticHoldEquity": "97068.4200",
+            "staticHoldDelta": "-415.3400",
+            "staticHoldPrice": {
+              "510300": "220.8000",
+              "511010": "-2.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "0.8000",
+              "extraDownside": "-2.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "-1.6000",
+                  "dividend": "0.0000",
+                  "commission": "0.00",
+                  "slippage": "-0.8000",
+                  "net": "-2.4000"
+                },
+                "511010": {
+                  "price": "0.0000",
+                  "dividend": "0",
+                  "commission": "0.00",
+                  "slippage": "0.0000",
+                  "net": "0.0000"
+                }
+              },
+              "totals": {
+                "price": "-1.6000",
+                "dividend": "0.0000",
+                "commission": "0.00",
+                "slippage": "-0.8000",
+                "net": "-2.4000"
+              },
+              "accountChange": "-2.4000"
+            }
+          },
+          {
+            "exitDate": "2024-07-05",
+            "reentryDate": "2024-07-12",
+            "flatSessions": 5,
+            "startingClose": "2024-07-04",
+            "modelHeldSessions": 0,
+            "modelHeldAtExit": false,
+            "modelStillHeldThroughout": false,
+            "referenceSharesSold": 13800,
+            "referenceSharesRepurchased": 13700,
+            "stockOpenReturn": "0.011815561959654178674351585",
+            "referenceTradingCosts": "59.6500",
+            "modelTradingCosts": "60.4500",
+            "netPathDifference": "0.4000",
+            "staticHoldEquity": "97006.7800",
+            "staticHoldDelta": "-666.2500",
+            "staticHoldPrice": {
+              "510300": "607.2000",
+              "511010": "-5.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "3.2000",
+              "extraDownside": "-2.0000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1.2000",
+                  "dividend": "0.0000",
+                  "commission": "0.00",
+                  "slippage": "-0.8000",
+                  "net": "0.4000"
+                },
+                "511010": {
+                  "price": "0.0000",
+                  "dividend": "0",
+                  "commission": "0.00",
+                  "slippage": "0.0000",
+                  "net": "0.0000"
+                }
+              },
+              "totals": {
+                "price": "1.2000",
+                "dividend": "0.0000",
+                "commission": "0.00",
+                "slippage": "-0.8000",
+                "net": "0.4000"
+              },
+              "accountChange": "0.4000"
+            }
+          },
+          {
+            "exitDate": "2024-10-31",
+            "reentryDate": "2024-11-06",
+            "flatSessions": 4,
+            "startingClose": "2024-10-30",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12500,
+            "referenceSharesRepurchased": 12200,
+            "stockOpenReturn": "0.042328042328042328042328042",
+            "referenceTradingCosts": "57.0400",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "2220.4400",
+            "staticHoldEquity": "102711.1200",
+            "staticHoldDelta": "-2052.4400",
+            "staticHoldPrice": {
+              "510300": "1750.0000",
+              "511010": "88.2000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "2507.1000",
+              "extraDownside": "-246.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "2260.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.05",
+                  "slippage": "24.7000",
+                  "net": "2294.9500"
+                },
+                "511010": {
+                  "price": "-96.8000",
+                  "dividend": "0",
+                  "commission": "11.09",
+                  "slippage": "11.2000",
+                  "net": "-74.5100"
+                }
+              },
+              "totals": {
+                "price": "2163.4000",
+                "dividend": "0.0000",
+                "commission": "21.14",
+                "slippage": "35.9000",
+                "net": "2220.4400"
+              },
+              "accountChange": "2220.4400"
+            }
+          },
+          {
+            "exitDate": "2025-02-05",
+            "reentryDate": "2025-02-10",
+            "flatSessions": 3,
+            "startingClose": "2025-01-27",
+            "modelHeldSessions": 3,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12900,
+            "referenceSharesRepurchased": 12700,
+            "stockOpenReturn": "0.015012722646310432569974555",
+            "referenceTradingCosts": "59.0600",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "875.1600",
+            "staticHoldEquity": "102350.7600",
+            "staticHoldDelta": "-807.1600",
+            "staticHoldPrice": {
+              "510300": "1096.5000",
+              "511010": "-64.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1459.9000",
+              "extraDownside": "-630.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "829.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.14",
+                  "slippage": "25.6000",
+                  "net": "865.4400"
+                },
+                "511010": {
+                  "price": "-13.6000",
+                  "dividend": "0",
+                  "commission": "11.32",
+                  "slippage": "12.0000",
+                  "net": "9.7200"
+                }
+              },
+              "totals": {
+                "price": "816.1000",
+                "dividend": "0.0000",
+                "commission": "21.46",
+                "slippage": "37.6000",
+                "net": "875.1600"
+              },
+              "accountChange": "875.1600"
+            }
+          },
+          {
+            "exitDate": "2025-02-21",
+            "reentryDate": "2025-02-24",
+            "flatSessions": 1,
+            "startingClose": "2025-02-20",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12700,
+            "referenceSharesRepurchased": 12400,
+            "stockOpenReturn": "0.009424603174603174603174603",
+            "referenceTradingCosts": "58.5000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "631.7000",
+            "staticHoldEquity": "102067.5000",
+            "staticHoldDelta": "-590.7000",
+            "staticHoldPrice": {
+              "510300": "520.7000",
+              "511010": "-155.7000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "600.1000",
+              "extraDownside": "-78.9000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "521.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.17",
+                  "slippage": "25.1000",
+                  "net": "556.4700"
+                },
+                "511010": {
+                  "price": "52.0000",
+                  "dividend": "0",
+                  "commission": "11.23",
+                  "slippage": "12.0000",
+                  "net": "75.2300"
+                }
+              },
+              "totals": {
+                "price": "573.2000",
+                "dividend": "0.0000",
+                "commission": "21.40",
+                "slippage": "37.1000",
+                "net": "631.7000"
+              },
+              "accountChange": "631.7000"
+            }
+          },
+          {
+            "exitDate": "2025-07-08",
+            "reentryDate": "2025-07-09",
+            "flatSessions": 1,
+            "startingClose": "2025-07-07",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12800,
+            "referenceSharesRepurchased": 12600,
+            "stockOpenReturn": "0.007968127490039840637450199",
+            "referenceTradingCosts": "58.9800",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "517.5800",
+            "staticHoldEquity": "102786.6900",
+            "staticHoldDelta": "-505.1800",
+            "staticHoldPrice": {
+              "510300": "396.8000",
+              "511010": "-33.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "423.2000",
+              "extraDownside": "-1.8000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "421.4000",
+                  "dividend": "0.0000",
+                  "commission": "10.24",
+                  "slippage": "25.4000",
+                  "net": "457.0400"
+                },
+                "511010": {
+                  "price": "37.2000",
+                  "dividend": "0",
+                  "commission": "11.34",
+                  "slippage": "12.0000",
+                  "net": "60.5400"
+                }
+              },
+              "totals": {
+                "price": "458.6000",
+                "dividend": "0.0000",
+                "commission": "21.58",
+                "slippage": "37.4000",
+                "net": "517.5800"
+              },
+              "accountChange": "517.5800"
+            }
+          },
+          {
+            "exitDate": "2025-07-14",
+            "reentryDate": "2025-07-21",
+            "flatSessions": 5,
+            "startingClose": "2025-07-11",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12600,
+            "referenceSharesRepurchased": 12400,
+            "stockOpenReturn": "0.014467876410004904364884747",
+            "referenceTradingCosts": "58.5900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "830.3900",
+            "staticHoldEquity": "103644.7100",
+            "staticHoldDelta": "-783.5900",
+            "staticHoldPrice": {
+              "510300": "982.8000",
+              "511010": "-9.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "979.6000",
+              "extraDownside": "-185.4000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "794.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.27",
+                  "slippage": "25.0000",
+                  "net": "829.4700"
+                },
+                "511010": {
+                  "price": "-22.4000",
+                  "dividend": "0",
+                  "commission": "11.32",
+                  "slippage": "12.0000",
+                  "net": "0.9200"
+                }
+              },
+              "totals": {
+                "price": "771.8000",
+                "dividend": "0.0000",
+                "commission": "21.59",
+                "slippage": "37.0000",
+                "net": "830.3900"
+              },
+              "accountChange": "830.3900"
+            }
+          },
+          {
+            "exitDate": "2025-08-28",
+            "reentryDate": "2025-09-01",
+            "flatSessions": 2,
+            "startingClose": "2025-08-27",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 12300,
+            "referenceSharesRepurchased": 11600,
+            "stockOpenReturn": "0.030879391362720966659207876",
+            "referenceTradingCosts": "58.0500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1911.8500",
+            "staticHoldEquity": "108706.9200",
+            "staticHoldDelta": "-1784.9500",
+            "staticHoldPrice": {
+              "510300": "1734.3000",
+              "511010": "22.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1954.8000",
+              "extraDownside": "-124.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1830.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.85",
+                  "slippage": "23.9000",
+                  "net": "1865.3500"
+                },
+                "511010": {
+                  "price": "23.2000",
+                  "dividend": "0",
+                  "commission": "11.30",
+                  "slippage": "12.0000",
+                  "net": "46.5000"
+                }
+              },
+              "totals": {
+                "price": "1853.8000",
+                "dividend": "0.0000",
+                "commission": "22.15",
+                "slippage": "35.9000",
+                "net": "1911.8500"
+              },
+              "accountChange": "1911.8500"
+            }
+          },
+          {
+            "exitDate": "2025-09-19",
+            "reentryDate": "2025-09-25",
+            "flatSessions": 4,
+            "startingClose": "2025-09-18",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11400,
+            "referenceSharesRepurchased": 11300,
+            "stockOpenReturn": "0.015904139433551198257080610",
+            "referenceTradingCosts": "56.0500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1212.4500",
+            "staticHoldEquity": "106929.7200",
+            "staticHoldDelta": "-1030.6500",
+            "staticHoldPrice": {
+              "510300": "1151.4000",
+              "511010": "-536.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "435.00"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1420.4000",
+              "extraDownside": "-403.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1017.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.50",
+                  "slippage": "22.7000",
+                  "net": "1050.4000"
+                },
+                "511010": {
+                  "price": "719.2000",
+                  "dividend": "-580.00",
+                  "commission": "11.25",
+                  "slippage": "11.6000",
+                  "net": "162.0500"
+                }
+              },
+              "totals": {
+                "price": "1736.4000",
+                "dividend": "-580.0000",
+                "commission": "21.75",
+                "slippage": "34.3000",
+                "net": "1212.4500"
+              },
+              "accountChange": "1212.4500"
+            }
+          },
+          {
+            "exitDate": "2025-09-29",
+            "reentryDate": "2025-09-30",
+            "flatSessions": 1,
+            "startingClose": "2025-09-26",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11300,
+            "referenceSharesRepurchased": 11100,
+            "stockOpenReturn": "0.018502581755593803786574871",
+            "referenceTradingCosts": "55.3000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1231.5000",
+            "staticHoldEquity": "106501.6700",
+            "staticHoldDelta": "-1060.5000",
+            "staticHoldPrice": {
+              "510300": "1017.0000",
+              "511010": "51.6000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1149.9000",
+              "extraDownside": "-5.7000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1144.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.51",
+                  "slippage": "22.4000",
+                  "net": "1177.1100"
+                },
+                "511010": {
+                  "price": "32.0000",
+                  "dividend": "0.00",
+                  "commission": "11.19",
+                  "slippage": "11.2000",
+                  "net": "54.3900"
+                }
+              },
+              "totals": {
+                "price": "1176.2000",
+                "dividend": "0.0000",
+                "commission": "21.70",
+                "slippage": "33.6000",
+                "net": "1231.5000"
+              },
+              "accountChange": "1231.5000"
+            }
+          },
+          {
+            "exitDate": "2025-11-12",
+            "reentryDate": "2025-11-14",
+            "flatSessions": 2,
+            "startingClose": "2025-11-11",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10800,
+            "referenceSharesRepurchased": 10700,
+            "stockOpenReturn": "0.006520824568784181741691207",
+            "referenceTradingCosts": "55.0000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "357.4000",
+            "staticHoldEquity": "103343.6800",
+            "staticHoldDelta": "-410.2000",
+            "staticHoldPrice": {
+              "510300": "-237.6000",
+              "511010": "-4.5000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "871.2000",
+              "extraDownside": "-593.6000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "277.6000",
+                  "dividend": "0.0000",
+                  "commission": "10.25",
+                  "slippage": "21.5000",
+                  "net": "309.3500"
+                },
+                "511010": {
+                  "price": "24.8000",
+                  "dividend": "0.00",
+                  "commission": "11.25",
+                  "slippage": "12.0000",
+                  "net": "48.0500"
+                }
+              },
+              "totals": {
+                "price": "302.4000",
+                "dividend": "0.0000",
+                "commission": "21.50",
+                "slippage": "33.5000",
+                "net": "357.4000"
+              },
+              "accountChange": "357.4000"
+            }
+          },
+          {
+            "exitDate": "2025-12-12",
+            "reentryDate": "2025-12-19",
+            "flatSessions": 5,
+            "startingClose": "2025-12-11",
+            "modelHeldSessions": 5,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11000,
+            "referenceSharesRepurchased": 11000,
+            "stockOpenReturn": "0.000427533133817870884993587",
+            "referenceTradingCosts": "55.5500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "120.7500",
+            "staticHoldEquity": "103096.7100",
+            "staticHoldDelta": "-76.7500",
+            "staticHoldPrice": {
+              "510300": "220.0000",
+              "511010": "38.1000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1465.2000",
+              "extraDownside": "-1399.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "66.0000",
+                  "dividend": "0.0000",
+                  "commission": "10.29",
+                  "slippage": "22.0000",
+                  "net": "98.2900"
+                },
+                "511010": {
+                  "price": "-0.8000",
+                  "dividend": "0.00",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "22.4600"
+                }
+              },
+              "totals": {
+                "price": "65.2000",
+                "dividend": "0.0000",
+                "commission": "21.55",
+                "slippage": "34.0000",
+                "net": "120.7500"
+              },
+              "accountChange": "120.7500"
+            }
+          },
+          {
+            "exitDate": "2026-01-05",
+            "reentryDate": "2026-01-06",
+            "flatSessions": 1,
+            "startingClose": "2025-12-31",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 11000,
+            "referenceSharesRepurchased": 10700,
+            "stockOpenReturn": "0.014007944804515994145933515",
+            "referenceTradingCosts": "54.9500",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1227.8500",
+            "staticHoldEquity": "105479.1200",
+            "staticHoldDelta": "-862.6500",
+            "staticHoldPrice": {
+              "510300": "1826.0000",
+              "511010": "-70.8000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1122.9000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1122.9000",
+                  "dividend": "0.0000",
+                  "commission": "10.45",
+                  "slippage": "21.7000",
+                  "net": "1155.0500"
+                },
+                "511010": {
+                  "price": "50.0000",
+                  "dividend": "0.0000",
+                  "commission": "11.20",
+                  "slippage": "11.6000",
+                  "net": "72.8000"
+                }
+              },
+              "totals": {
+                "price": "1172.9000",
+                "dividend": "0.0000",
+                "commission": "21.65",
+                "slippage": "33.3000",
+                "net": "1227.8500"
+              },
+              "accountChange": "1227.8500"
+            }
+          },
+          {
+            "exitDate": "2026-01-09",
+            "reentryDate": "2026-01-13",
+            "flatSessions": 2,
+            "startingClose": "2026-01-08",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10700,
+            "referenceSharesRepurchased": 10500,
+            "stockOpenReturn": "0.013382746551369157916409306",
+            "referenceTradingCosts": "53.9700",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "796.3700",
+            "staticHoldEquity": "104412.9700",
+            "staticHoldDelta": "-713.8700",
+            "staticHoldPrice": {
+              "510300": "353.1000",
+              "511010": "29.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "858.0000",
+              "extraDownside": "-85.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "772.8000",
+                  "dividend": "0.0000",
+                  "commission": "10.37",
+                  "slippage": "21.2000",
+                  "net": "804.3700"
+                },
+                "511010": {
+                  "price": "-30.4000",
+                  "dividend": "0.0000",
+                  "commission": "11.20",
+                  "slippage": "11.2000",
+                  "net": "-8.0000"
+                }
+              },
+              "totals": {
+                "price": "742.4000",
+                "dividend": "0.0000",
+                "commission": "21.57",
+                "slippage": "32.4000",
+                "net": "796.3700"
+              },
+              "accountChange": "796.3700"
+            }
+          },
+          {
+            "exitDate": "2026-02-03",
+            "reentryDate": "2026-02-05",
+            "flatSessions": 2,
+            "startingClose": "2026-02-02",
+            "modelHeldSessions": 2,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10900,
+            "referenceSharesRepurchased": 10900,
+            "stockOpenReturn": "0.008620689655172413793103448",
+            "referenceTradingCosts": "55.2000",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "652.1000",
+            "staticHoldEquity": "103452.5000",
+            "staticHoldDelta": "-470.4000",
+            "staticHoldPrice": {
+              "510300": "861.1000",
+              "511010": "35.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1134.8000",
+              "extraDownside": "-517.1000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "617.7000",
+                  "dividend": "0.0000",
+                  "commission": "10.16",
+                  "slippage": "21.8000",
+                  "net": "649.6600"
+                },
+                "511010": {
+                  "price": "-20.8000",
+                  "dividend": "0.0000",
+                  "commission": "11.24",
+                  "slippage": "12.0000",
+                  "net": "2.4400"
+                }
+              },
+              "totals": {
+                "price": "596.9000",
+                "dividend": "0.0000",
+                "commission": "21.40",
+                "slippage": "33.8000",
+                "net": "652.1000"
+              },
+              "accountChange": "652.1000"
+            }
+          },
+          {
+            "exitDate": "2026-02-09",
+            "reentryDate": "2026-02-10",
+            "flatSessions": 1,
+            "startingClose": "2026-02-06",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10900,
+            "referenceSharesRepurchased": 10900,
+            "stockOpenReturn": "0.008093716719914802981895634",
+            "referenceTradingCosts": "55.3300",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "622.7300",
+            "staticHoldEquity": "103606.4000",
+            "staticHoldDelta": "-429.5300",
+            "staticHoldPrice": {
+              "510300": "915.6000",
+              "511010": "24.9000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "607.4000",
+              "extraDownside": "0",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "607.4000",
+                  "dividend": "0.0000",
+                  "commission": "10.28",
+                  "slippage": "21.8000",
+                  "net": "639.4800"
+                },
+                "511010": {
+                  "price": "-40.0000",
+                  "dividend": "0.0000",
+                  "commission": "11.25",
+                  "slippage": "12.0000",
+                  "net": "-16.7500"
+                }
+              },
+              "totals": {
+                "price": "567.4000",
+                "dividend": "0.0000",
+                "commission": "21.53",
+                "slippage": "33.8000",
+                "net": "622.7300"
+              },
+              "accountChange": "622.7300"
+            }
+          },
+          {
+            "exitDate": "2026-04-27",
+            "reentryDate": "2026-05-06",
+            "flatSessions": 4,
+            "startingClose": "2026-04-24",
+            "modelHeldSessions": 4,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10900,
+            "referenceSharesRepurchased": 10700,
+            "stockOpenReturn": "0.016715419974926870037609695",
+            "referenceTradingCosts": "55.2900",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "1077.0900",
+            "staticHoldEquity": "104770.7100",
+            "staticHoldDelta": "-948.0900",
+            "staticHoldPrice": {
+              "510300": "1155.4000",
+              "511010": "-26.4000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "1514.4000",
+              "extraDownside": "-500.2000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "1014.2000",
+                  "dividend": "0.0000",
+                  "commission": "10.43",
+                  "slippage": "21.6000",
+                  "net": "1046.2300"
+                },
+                "511010": {
+                  "price": "7.6000",
+                  "dividend": "0.0000",
+                  "commission": "11.26",
+                  "slippage": "12.0000",
+                  "net": "30.8600"
+                }
+              },
+              "totals": {
+                "price": "1021.8000",
+                "dividend": "0.0000",
+                "commission": "21.69",
+                "slippage": "33.6000",
+                "net": "1077.0900"
+              },
+              "accountChange": "1077.0900"
+            }
+          },
+          {
+            "exitDate": "2026-06-02",
+            "reentryDate": "2026-06-03",
+            "flatSessions": 1,
+            "startingClose": "2026-06-01",
+            "modelHeldSessions": 1,
+            "modelHeldAtExit": true,
+            "modelStillHeldThroughout": true,
+            "referenceSharesSold": 10500,
+            "referenceSharesRepurchased": 10400,
+            "stockOpenReturn": "0.014588041914937333059379495",
+            "referenceTradingCosts": "54.4700",
+            "modelTradingCosts": "0.0000",
+            "netPathDifference": "972.3700",
+            "staticHoldEquity": "104561.8400",
+            "staticHoldDelta": "-811.4700",
+            "staticHoldPrice": {
+              "510300": "1018.5000",
+              "511010": "-12.0000"
+            },
+            "staticHoldDividend": {
+              "510300": "0",
+              "511010": "0"
+            },
+            "stockPriceEffect": {
+              "capturedUpside": "914.8000",
+              "extraDownside": "-1.7000",
+              "avoidedDownside": "0",
+              "missedUpside": "0"
+            },
+            "difference": {
+              "byEtf": {
+                "510300": {
+                  "price": "913.1000",
+                  "dividend": "0.0000",
+                  "commission": "10.25",
+                  "slippage": "20.9000",
+                  "net": "944.2500"
+                },
+                "511010": {
+                  "price": "4.8000",
+                  "dividend": "0.0000",
+                  "commission": "11.32",
+                  "slippage": "12.0000",
+                  "net": "28.1200"
+                }
+              },
+              "totals": {
+                "price": "917.9000",
+                "dividend": "0.0000",
+                "commission": "21.57",
+                "slippage": "32.9000",
+                "net": "972.3700"
+              },
+              "accountChange": "972.3700"
+            }
+          }
+        ],
+        "referenceTradingCosts": "2096.2200",
+        "modelTradingCosts": "238.7900",
+        "netPathDifference": "26583.3300",
+        "staticHoldDelta": "-25820.7200"
+      }
+    }
+  }
+}

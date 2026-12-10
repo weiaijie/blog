@@ -23,6 +23,7 @@ const router = createRouter({history:createWebHashHistory(), routes:[
   {path:'/research',component:()=>import('./views/Research.vue'),meta:{title:'模型回测',usesPlan:true}},
   {path:'/compare',component:()=>import('./views/Compare.vue'),meta:{title:'组合比较',usesPlan:true}},
   {path:'/entry-hold',component:()=>import('./views/EntryHold.vue'),meta:{title:'入场与持有'}},
+  {path:'/entry-hold/study',component:()=>import('./views/EntryHoldStudy.vue'),meta:{title:'入场与持有研究'}},
   {path:'/changes',component:()=>import('./views/DataChanges.vue'),meta:{title:'数据更新对比'}},
   {path:'/changes/nov20',component:()=>import('./views/DataChanges.vue'),props:{november:true},meta:{title:'11月20日版对比'}},
   {path:'/changes/attribution',component:()=>import('./views/NewWindows.vue'),meta:{title:'新增两年窗口归因'}},

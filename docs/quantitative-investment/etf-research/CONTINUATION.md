@@ -1,5 +1,7 @@
 # 自主接续入口
 
+低换手研究的扩样、六组重算、逐日成本归因、工作台和 Agent 查询见[结题报告与复算入口](reports/2026-12-10-low-turnover/README.md)。本轮固定九组，无新增阈值。继续该研究时，应先确认正式准入的新样本可用时点。
+
 入场与持有项目的[目标与验收](docs/ENTRY_HOLD_RESEARCH.md)及九组模型[回测](reports/2026-12-10-entry-hold/README.md)已单独记录。
 
 工作台「政策与市场研究」的 GitHub 公开证据区已显示读回范围与文件数，同一时点的 Agent 返回同样字段。当前第 13 批正式登记显示 42 个目录类文件，回到 12 月 9 日 00:00 可查第 12 批的 39 个文件。[页面与接口验收](reports/2026-12-10-workbench-readback-scope/README.md)
