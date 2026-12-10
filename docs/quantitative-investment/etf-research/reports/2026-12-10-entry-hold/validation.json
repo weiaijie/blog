@@ -1,0 +1,90 @@
+{
+  "dataVersion": "verified-2026-11-27",
+  "research": {
+    "low": {
+      "accountDays": 10179,
+      "signalDays": 1131,
+      "legacyModels": 5,
+      "reportedEndpoints": 13815,
+      "replayedEndpoints": 72,
+      "worstWindows": 18,
+      "prefixThrough": "2026-01-19",
+      "sha256": {
+        "summary.json": "f964a508a98246143117d7bbbb89f00378aabbf25fd951f7cd7e7211d9d99fc8",
+        "entries.json": "9f49d85b65e4fe24812b1b8c943c2ff608aad0d7ca1885ce1fa9ce998150ff8a"
+      }
+    },
+    "base": {
+      "accountDays": 10179,
+      "signalDays": 1131,
+      "legacyModels": 5,
+      "reportedEndpoints": 13815,
+      "replayedEndpoints": 72,
+      "worstWindows": 18,
+      "prefixThrough": "2026-01-19",
+      "sha256": {
+        "summary.json": "9164e3025a60b438932dfe0d7c6052f0d95647adc8369376f0aded238adef2d0",
+        "entries.json": "b2da398205c87cdba493b181ae7b82f5ec9e50fb92dc068d9a2ad8825c6a57be"
+      }
+    },
+    "high": {
+      "accountDays": 10179,
+      "signalDays": 1131,
+      "legacyModels": 5,
+      "reportedEndpoints": 13815,
+      "replayedEndpoints": 72,
+      "worstWindows": 18,
+      "prefixThrough": "2026-01-19",
+      "sha256": {
+        "summary.json": "36358ac6292470b01e8f10dddee1186b003ce2d144b3a57ee03dd2640a99fe41",
+        "entries.json": "ad140b9d59209b1add3b7922d8b887069c70a9df986974c0d3859774fb423349"
+      }
+    }
+  },
+  "browser": [
+    {
+      "width": 1440,
+      "models": 9,
+      "worstWindow": [
+        "2022-07-04",
+        "2024-07-04"
+      ],
+      "selectedDayRetained": "2022-07-06",
+      "exDate": "2025-09-23",
+      "agentMatched": true
+    },
+    {
+      "width": 390,
+      "models": 9,
+      "worstWindow": [
+        "2022-07-04",
+        "2024-07-04"
+      ],
+      "selectedDayRetained": "2022-07-06",
+      "exDate": "2025-09-23",
+      "agentMatched": true
+    },
+    {
+      "width": 320,
+      "models": 9,
+      "worstWindow": [
+        "2022-07-04",
+        "2024-07-04"
+      ],
+      "selectedDayRetained": "2022-07-06",
+      "exDate": "2025-09-23",
+      "agentMatched": true
+    }
+  ],
+  "pythonFocusedTests": 10,
+  "frontendTests": 11,
+  "buildAssets": 25,
+  "ubuntuRegression": {
+    "tests": 721,
+    "status": "passed",
+    "sourceManifests": 549,
+    "sourceFiles": 8891,
+    "immutableEntries": 23190,
+    "baseRebuild": "byte-identical"
+  }
+}

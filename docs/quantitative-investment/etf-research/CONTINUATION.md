@@ -1,5 +1,7 @@
 # 自主接续入口
 
+入场与持有项目的[目标与验收](docs/ENTRY_HOLD_RESEARCH.md)及九组模型[回测](reports/2026-12-10-entry-hold/README.md)已单独记录。
+
 工作台「政策与市场研究」的 GitHub 公开证据区已显示读回范围与文件数，同一时点的 Agent 返回同样字段。当前第 13 批正式登记显示 42 个目录类文件，回到 12 月 9 日 00:00 可查第 12 批的 39 个文件。[页面与接口验收](reports/2026-12-10-workbench-readback-scope/README.md)
 
 工作台同步现已复核完整 GitHub 读回的文件清单摘要。Ubuntu 隔离演练中，错误摘要在安装前被阻断，真实回执能从第 12 批接续到第 13 批。下次正式发布使用同一校验入口。[同步验收](reports/2026-12-10-workbench-publication-guard/README.md)

@@ -1,0 +1,623 @@
+{
+  "dataVersion": "verified-2026-11-27",
+  "parameters": {
+    "start": "2022-03-30",
+    "end": "2026-11-27",
+    "capital": "100000",
+    "fees": "base"
+  },
+  "models": {
+    "bonds": "纯国债",
+    "balanced": "股债各半一次建仓",
+    "base": "原三因子",
+    "volume_daily": "每日放量上涨",
+    "volume_entry": "入场看放量",
+    "rise_entry": "入场看上涨",
+    "both_entry": "入场看放量上涨",
+    "kdj_daily": "每日 KDJ",
+    "kdj_entry": "入场看 KDJ"
+  },
+  "fullPeriod": {
+    "bonds": {
+      "pnl": "12771.7500",
+      "maxDrawdown": "-0.0140208280416560833121666243",
+      "trades": 1,
+      "commission": "26.70",
+      "slippage": "44.8000",
+      "stockHoldingDays": 0,
+      "observations": 1131,
+      "exits": 0,
+      "quickReentries": 0,
+      "buys": 1,
+      "sells": 0,
+      "zeroFills": 0,
+      "endingEquity": "112771.7500",
+      "annualized": "0.026114052498352477830592444"
+    },
+    "balanced": {
+      "pnl": "8547.5200",
+      "maxDrawdown": "-0.1172666371195229029208057570",
+      "trades": 2,
+      "commission": "26.33",
+      "slippage": "54.3000",
+      "stockHoldingDays": 1130,
+      "observations": 1131,
+      "exits": 0,
+      "quickReentries": 0,
+      "buys": 2,
+      "sells": 0,
+      "zeroFills": 0,
+      "endingEquity": "108547.5200",
+      "annualized": "0.017746364925144965626584842"
+    },
+    "base": {
+      "pnl": "12702.7300",
+      "maxDrawdown": "-0.0665967310688647932830918059",
+      "trades": 73,
+      "commission": "1166.77",
+      "slippage": "2119.0000",
+      "stockHoldingDays": 633,
+      "observations": 1131,
+      "exits": 18,
+      "quickReentries": 8,
+      "buys": 37,
+      "sells": 36,
+      "zeroFills": 0,
+      "endingEquity": "112702.7300",
+      "annualized": "0.025979326853884255341454014"
+    },
+    "volume_daily": {
+      "pnl": "-5896.6200",
+      "maxDrawdown": "-0.1431078813965303294639678852",
+      "trades": 388,
+      "commission": "5797.02",
+      "slippage": "11102.6000",
+      "stockHoldingDays": 147,
+      "observations": 1131,
+      "exits": 97,
+      "quickReentries": 59,
+      "buys": 195,
+      "sells": 193,
+      "zeroFills": 3,
+      "endingEquity": "94103.3800",
+      "annualized": "-0.0129503599533385271079266352"
+    },
+    "volume_entry": {
+      "pnl": "13752.9300",
+      "maxDrawdown": "-0.0665932393655204182964596316",
+      "trades": 61,
+      "commission": "970.36",
+      "slippage": "1776.4000",
+      "stockHoldingDays": 606,
+      "observations": 1131,
+      "exits": 15,
+      "quickReentries": 3,
+      "buys": 31,
+      "sells": 30,
+      "zeroFills": 0,
+      "endingEquity": "113752.9300",
+      "annualized": "0.028022325927581002504160768"
+    },
+    "rise_entry": {
+      "pnl": "12154.7600",
+      "maxDrawdown": "-0.0668911431809738183314643383",
+      "trades": 73,
+      "commission": "1156.79",
+      "slippage": "2101.6000",
+      "stockHoldingDays": 632,
+      "observations": 1131,
+      "exits": 18,
+      "quickReentries": 8,
+      "buys": 37,
+      "sells": 36,
+      "zeroFills": 0,
+      "endingEquity": "112154.7600",
+      "annualized": "0.024907394216758971778010588"
+    },
+    "both_entry": {
+      "pnl": "12805.7900",
+      "maxDrawdown": "-0.0667966548989580304946746374",
+      "trades": 61,
+      "commission": "972.42",
+      "slippage": "1778.8000",
+      "stockHoldingDays": 602,
+      "observations": 1131,
+      "exits": 15,
+      "quickReentries": 3,
+      "buys": 31,
+      "sells": 30,
+      "zeroFills": 0,
+      "endingEquity": "112805.7900",
+      "annualized": "0.026180474041604499832737217"
+    },
+    "kdj_daily": {
+      "pnl": "-6860.3400",
+      "maxDrawdown": "-0.0936642888410117456598771878",
+      "trades": 277,
+      "commission": "3979.76",
+      "slippage": "7559.6000",
+      "stockHoldingDays": 333,
+      "observations": 1131,
+      "exits": 69,
+      "quickReentries": 37,
+      "buys": 139,
+      "sells": 138,
+      "zeroFills": 0,
+      "endingEquity": "93139.6600",
+      "annualized": "-0.0151271385889152275099599087"
+    },
+    "kdj_entry": {
+      "pnl": "10732.5600",
+      "maxDrawdown": "-0.0664740767489340425827419064",
+      "trades": 69,
+      "commission": "1101.75",
+      "slippage": "2006.2000",
+      "stockHoldingDays": 621,
+      "observations": 1131,
+      "exits": 17,
+      "quickReentries": 7,
+      "buys": 35,
+      "sells": 34,
+      "zeroFills": 0,
+      "endingEquity": "110732.5600",
+      "annualized": "0.022105980879086499509230382"
+    }
+  },
+  "differences": {
+    "both_entry": {
+      "price": "3154.1000",
+      "dividend": "1399.9100",
+      "commission": "4824.60",
+      "slippage": "9323.8000",
+      "net": "18702.4100",
+      "byEtf": {
+        "510300": {
+          "price": "5945.8000",
+          "dividend": "2301.3000",
+          "commission": "2389.10",
+          "slippage": "5237.0000",
+          "net": "15873.2000"
+        },
+        "511010": {
+          "price": "-2791.7000",
+          "dividend": "-901.3900",
+          "commission": "2435.50",
+          "slippage": "4086.8000",
+          "net": "2829.2100"
+        }
+      }
+    },
+    "kdj_entry": {
+      "price": "6881.7000",
+      "dividend": "2279.7900",
+      "commission": "2878.01",
+      "slippage": "5553.4000",
+      "net": "17592.9000",
+      "byEtf": {
+        "510300": {
+          "price": "7234.6000",
+          "dividend": "2740.6000",
+          "commission": "1477.99",
+          "slippage": "3205.3000",
+          "net": "14658.4900"
+        },
+        "511010": {
+          "price": "-352.9000",
+          "dividend": "-460.8100",
+          "commission": "1400.02",
+          "slippage": "2348.1000",
+          "net": "2934.4100"
+        }
+      }
+    }
+  },
+  "periods": {
+    "1": {
+      "bonds": {
+        "count": 889,
+        "profitable": 888,
+        "reached": 134,
+        "worstPnl": 0.0,
+        "worstReturn": 0.0,
+        "worstStart": "2025-09-22",
+        "worstEnd": "2026-09-22",
+        "worstTies": 1,
+        "losing": 0,
+        "flat": 1,
+        "beat": {
+          "base": 518,
+          "bonds": 0,
+          "balanced": 404
+        }
+      },
+      "balanced": {
+        "count": 889,
+        "profitable": 533,
+        "reached": 458,
+        "worstPnl": -10368.62,
+        "worstReturn": -0.1036862,
+        "worstStart": "2023-01-20",
+        "worstEnd": "2024-01-22",
+        "worstTies": 1,
+        "losing": 356,
+        "flat": 0,
+        "beat": {
+          "base": 507,
+          "bonds": 485,
+          "balanced": 0
+        }
+      },
+      "base": {
+        "count": 889,
+        "profitable": 577,
+        "reached": 375,
+        "worstPnl": -3640.89,
+        "worstReturn": -0.0364089,
+        "worstStart": "2023-01-20",
+        "worstEnd": "2024-01-22",
+        "worstTies": 1,
+        "losing": 312,
+        "flat": 0,
+        "beat": {
+          "base": 0,
+          "bonds": 371,
+          "balanced": 382
+        }
+      },
+      "volume_daily": {
+        "count": 889,
+        "profitable": 279,
+        "reached": 68,
+        "worstPnl": -7293.29,
+        "worstReturn": -0.0729329,
+        "worstStart": "2025-09-30",
+        "worstEnd": "2026-09-30",
+        "worstTies": 1,
+        "losing": 610,
+        "flat": 0,
+        "beat": {
+          "base": 183,
+          "bonds": 26,
+          "balanced": 252
+        }
+      },
+      "volume_entry": {
+        "count": 889,
+        "profitable": 599,
+        "reached": 385,
+        "worstPnl": -3851.34,
+        "worstReturn": -0.0385134,
+        "worstStart": "2022-06-30",
+        "worstEnd": "2023-06-30",
+        "worstTies": 1,
+        "losing": 290,
+        "flat": 0,
+        "beat": {
+          "base": 322,
+          "bonds": 393,
+          "balanced": 325
+        }
+      },
+      "rise_entry": {
+        "count": 889,
+        "profitable": 557,
+        "reached": 377,
+        "worstPnl": -4120.19,
+        "worstReturn": -0.0412019,
+        "worstStart": "2023-01-20",
+        "worstEnd": "2024-01-22",
+        "worstTies": 1,
+        "losing": 332,
+        "flat": 0,
+        "beat": {
+          "base": 57,
+          "bonds": 375,
+          "balanced": 355
+        }
+      },
+      "both_entry": {
+        "count": 889,
+        "profitable": 597,
+        "reached": 392,
+        "worstPnl": -4366.34,
+        "worstReturn": -0.0436634,
+        "worstStart": "2022-06-21",
+        "worstEnd": "2023-06-21",
+        "worstTies": 1,
+        "losing": 292,
+        "flat": 0,
+        "beat": {
+          "base": 228,
+          "bonds": 403,
+          "balanced": 307
+        }
+      },
+      "kdj_daily": {
+        "count": 889,
+        "profitable": 275,
+        "reached": 60,
+        "worstPnl": -9089.17,
+        "worstReturn": -0.0908917,
+        "worstStart": "2025-08-25",
+        "worstEnd": "2026-08-25",
+        "worstTies": 1,
+        "losing": 614,
+        "flat": 0,
+        "beat": {
+          "base": 28,
+          "bonds": 69,
+          "balanced": 194
+        }
+      },
+      "kdj_entry": {
+        "count": 889,
+        "profitable": 583,
+        "reached": 360,
+        "worstPnl": -4127.93,
+        "worstReturn": -0.0412793,
+        "worstStart": "2023-01-13",
+        "worstEnd": "2024-01-15",
+        "worstTies": 1,
+        "losing": 306,
+        "flat": 0,
+        "beat": {
+          "base": 161,
+          "bonds": 354,
+          "balanced": 346
+        }
+      }
+    },
+    "2": {
+      "bonds": {
+        "count": 646,
+        "profitable": 646,
+        "reached": 41,
+        "worstPnl": 3879.22,
+        "worstReturn": 0.0387922,
+        "worstStart": "2024-09-25",
+        "worstEnd": "2026-09-28",
+        "worstTies": 1,
+        "losing": 0,
+        "flat": 0,
+        "beat": {
+          "base": 312,
+          "bonds": 0,
+          "balanced": 302
+        }
+      },
+      "balanced": {
+        "count": 646,
+        "profitable": 531,
+        "reached": 301,
+        "worstPnl": -7661.16,
+        "worstReturn": -0.0766116,
+        "worstStart": "2022-07-07",
+        "worstEnd": "2024-07-08",
+        "worstTies": 1,
+        "losing": 115,
+        "flat": 0,
+        "beat": {
+          "base": 385,
+          "bonds": 344,
+          "balanced": 0
+        }
+      },
+      "base": {
+        "count": 646,
+        "profitable": 571,
+        "reached": 300,
+        "worstPnl": -4414.57,
+        "worstReturn": -0.0441457,
+        "worstStart": "2022-07-07",
+        "worstEnd": "2024-07-08",
+        "worstTies": 1,
+        "losing": 75,
+        "flat": 0,
+        "beat": {
+          "base": 0,
+          "bonds": 334,
+          "balanced": 261
+        }
+      },
+      "volume_daily": {
+        "count": 646,
+        "profitable": 321,
+        "reached": 0,
+        "worstPnl": -12092.6,
+        "worstReturn": -0.120926,
+        "worstStart": "2024-10-08",
+        "worstEnd": "2026-10-08",
+        "worstTies": 1,
+        "losing": 325,
+        "flat": 0,
+        "beat": {
+          "base": 101,
+          "bonds": 3,
+          "balanced": 136
+        }
+      },
+      "volume_entry": {
+        "count": 646,
+        "profitable": 552,
+        "reached": 295,
+        "worstPnl": -4644.84,
+        "worstReturn": -0.0464484,
+        "worstStart": "2022-06-30",
+        "worstEnd": "2024-07-01",
+        "worstTies": 1,
+        "losing": 94,
+        "flat": 0,
+        "beat": {
+          "base": 244,
+          "bonds": 330,
+          "balanced": 223
+        }
+      },
+      "rise_entry": {
+        "count": 646,
+        "profitable": 554,
+        "reached": 297,
+        "worstPnl": -4933.65,
+        "worstReturn": -0.0493365,
+        "worstStart": "2022-07-06",
+        "worstEnd": "2024-07-08",
+        "worstTies": 1,
+        "losing": 92,
+        "flat": 0,
+        "beat": {
+          "base": 36,
+          "bonds": 327,
+          "balanced": 206
+        }
+      },
+      "both_entry": {
+        "count": 646,
+        "profitable": 539,
+        "reached": 296,
+        "worstPnl": -4970.51,
+        "worstReturn": -0.0497051,
+        "worstStart": "2022-06-29",
+        "worstEnd": "2024-07-01",
+        "worstTies": 1,
+        "losing": 107,
+        "flat": 0,
+        "beat": {
+          "base": 137,
+          "bonds": 328,
+          "balanced": 204
+        }
+      },
+      "kdj_daily": {
+        "count": 646,
+        "profitable": 265,
+        "reached": 0,
+        "worstPnl": -7525.78,
+        "worstReturn": -0.0752578,
+        "worstStart": "2022-06-28",
+        "worstEnd": "2024-06-28",
+        "worstTies": 1,
+        "losing": 381,
+        "flat": 0,
+        "beat": {
+          "base": 0,
+          "bonds": 3,
+          "balanced": 32
+        }
+      },
+      "kdj_entry": {
+        "count": 646,
+        "profitable": 558,
+        "reached": 282,
+        "worstPnl": -3922.18,
+        "worstReturn": -0.0392218,
+        "worstStart": "2022-07-04",
+        "worstEnd": "2024-07-04",
+        "worstTies": 1,
+        "losing": 88,
+        "flat": 0,
+        "beat": {
+          "base": 134,
+          "bonds": 323,
+          "balanced": 192
+        }
+      }
+    }
+  },
+  "nonOverlapping": {
+    "1": [
+      {
+        "start": "2022-03-30",
+        "end": "2023-03-30",
+        "pnl": {
+          "bonds": "1612.7000",
+          "balanced": "-938.3300",
+          "base": "284.2900",
+          "volume_daily": "-2192.3000",
+          "volume_entry": "450.1600",
+          "rise_entry": "284.2900",
+          "both_entry": "98.8000",
+          "kdj_daily": "-3688.3200",
+          "kdj_entry": "298.8500"
+        }
+      },
+      {
+        "start": "2023-03-30",
+        "end": "2024-04-01",
+        "pnl": {
+          "bonds": "3677.8900",
+          "balanced": "-3297.2000",
+          "base": "460.8700",
+          "volume_daily": "-199.8200",
+          "volume_entry": "-352.3500",
+          "rise_entry": "-28.3400",
+          "both_entry": "-352.3500",
+          "kdj_daily": "-441.9100",
+          "kdj_entry": "-244.7900"
+        }
+      },
+      {
+        "start": "2024-04-01",
+        "end": "2025-04-01",
+        "pnl": {
+          "bonds": "3635.4600",
+          "balanced": "7061.4000",
+          "base": "2849.6900",
+          "volume_daily": "2377.6600",
+          "volume_entry": "3504.8400",
+          "rise_entry": "2849.6900",
+          "both_entry": "3504.8400",
+          "kdj_daily": "-343.3100",
+          "kdj_entry": "2849.6900"
+        }
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2026-04-01",
+        "pnl": {
+          "bonds": "1938.7400",
+          "balanced": "10315.9500",
+          "base": "9154.5600",
+          "volume_daily": "-4371.1300",
+          "volume_entry": "8501.1000",
+          "rise_entry": "9154.5600",
+          "both_entry": "8195.0400",
+          "kdj_daily": "-1662.0900",
+          "kdj_entry": "8106.4000"
+        }
+      }
+    ],
+    "2": [
+      {
+        "start": "2022-03-30",
+        "end": "2024-04-01",
+        "pnl": {
+          "bonds": "5398.3000",
+          "balanced": "-3843.8300",
+          "base": "871.9600",
+          "volume_daily": "-2300.4400",
+          "volume_entry": "221.3600",
+          "rise_entry": "379.5800",
+          "both_entry": "-121.4200",
+          "kdj_daily": "-3858.0400",
+          "kdj_entry": "203.9900"
+        }
+      },
+      {
+        "start": "2024-04-01",
+        "end": "2026-04-01",
+        "pnl": {
+          "bonds": "5651.9500",
+          "balanced": "18531.3100",
+          "base": "12318.8400",
+          "volume_daily": "-2261.5100",
+          "volume_entry": "12360.7200",
+          "rise_entry": "12318.8400",
+          "both_entry": "11976.8200",
+          "kdj_daily": "-1896.5900",
+          "kdj_entry": "11234.6800"
+        }
+      }
+    ]
+  },
+  "protocol": "79caa7ac29d828aff93480429928c0a51316e70c"
+}

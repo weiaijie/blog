@@ -8,6 +8,7 @@ import interactive_backtest as work
 import model_replay
 import method_windows
 import factor_lab
+import entry_hold
 from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, API_VERSIONS, data_module, using
 
 REPORT = Path(__file__).resolve().parents[1]/'reports/2026-11-13-recent-data'
@@ -21,6 +22,10 @@ OPERATIONS = {'account':work.backtest, 'windows':work.entry_windows,
               'replay':model_replay.replay, 'method-windows':method_windows.compare,
               'method-detail':method_windows.detail, 'technical-factors':factor_lab.compare,
               'technical-detail':factor_lab.detail}
+
+ENTRY_HOLD = {'entry-hold': entry_hold.summary, 'entry-hold-entries': entry_hold.windows,
+              'entry-hold-detail': entry_hold.detail}
+OPERATIONS.update(ENTRY_HOLD)
 
 
 LATEST_REPORT = REPORT.parent/'2026-11-22-admission'
@@ -63,6 +68,9 @@ def options(profile=RECENT):
     for key, value in list(result.items()):
         if isinstance(value,str) and value.startswith('/api/v1/backtest'):
             result[key] = value.replace('/api/v1/backtest',prefix,1)
+    if profile == NOV27:
+        result.update(entryHoldEndpoint=prefix+'/entry-hold', entryHoldDetailEndpoint=prefix+'/entry-hold-detail',
+                      entryHoldEntriesEndpoint=prefix+'/entry-hold-entries', entryHoldDefaults=entry_hold.PARAMS)
     if profile in (RECENT, LATEST):
         result.update(dataChangeEndpoint=prefix+'/data-change',dataChangeDetailEndpoint=prefix+'/data-change-detail')
     if profile == RECENT:
@@ -73,7 +81,9 @@ def options(profile=RECENT):
 
 def parameters(operation, query):
     keys, optional = work.DEFAULTS, ()
-    if operation in ('method-windows','method-detail'):
+    if operation in ENTRY_HOLD:
+        keys = ('start','end','model','reference') if operation == 'entry-hold-detail' else ()
+    elif operation in ('method-windows','method-detail'):
         keys = method_windows.DEFAULTS
     elif operation in ('technical-factors','technical-detail'):
         keys = factor_lab.DEFAULTS
@@ -83,6 +93,8 @@ def parameters(operation, query):
 
 
 def calculate(operation, params, profile=RECENT):
+    if operation in ENTRY_HOLD and profile != NOV27:
+        raise work.InputError('入场与持有实验使用 2026-11-27 版数据。')
     provider = data_module(profile)
     end = provider.THROUGH
     archive, folder = {

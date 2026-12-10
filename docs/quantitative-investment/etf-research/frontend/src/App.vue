@@ -6,7 +6,7 @@ import {datasets,money} from './domain';
 const PlanEditor=defineAsyncComponent(()=>import('./components/PlanEditor.vue'));
 const route=useRoute(),settings=ref(false),error=ref(''),mobileMenu=ref<HTMLDetailsElement>();
 const mainLinks=[['/','研究总览'],['/market','行情与数据'],['/research','模型回测'],['/compare','组合比较']];
-const moreLinks=[['/policy','政策与市场研究'],['/catalog','策略中心'],['/changes/nov20','数据更新对比'],['/reports','研究报告']];
+const moreLinks=[['/entry-hold','入场与持有'],['/policy','政策与市场研究'],['/catalog','策略中心'],['/changes/nov20','数据更新对比'],['/reports','研究报告']];
 const usesPlan=computed(()=>route.meta.usesPlan===true);
 function isSelected(path:string){
   const section=path==='/changes/nov20'?'/changes':path;

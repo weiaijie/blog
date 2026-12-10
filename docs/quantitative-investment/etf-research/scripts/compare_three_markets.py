@@ -27,10 +27,19 @@ def allocation_targets(denominators, equity, marks):
             for s, den in denominators.items()}
 
 
-def simulate(days, bars, events, halts, denominators, *, initial=D(100000), costs=COST, rebalance='monthly', schedule=None):
-    """Denominators may be integers or exact Fractions for user-defined allocations."""
+def simulate(days, bars, events, halts, denominators, *, initial=D(100000), costs=COST,
+             rebalance='monthly', schedule=None, on_close=None):
+    """Use a fixed schedule or collect the next opening allocation after each close.
+
+    on_close receives the marked account after fills and dividend registration.
+    It returns allocation denominators for the next session, or None to skip it.
+    """
     if rebalance not in ('monthly', 'hold'):
         raise ValueError('Unknown rebalance frequency')
+    if on_close is not None:
+        if schedule is not None:
+            raise ValueError('Choose a fixed schedule or an account-based close decision')
+        schedule = {}
     events = [e for e in events if e.symbol in denominators and e.record_date >= days[0]]
     ledger = Ledger(days, events, cash=initial, holdings={}, costs=costs, lot_size=100, instruments=RULES)
     daily, orders = [], []
@@ -74,6 +83,10 @@ def simulate(days, bars, events, halts, denominators, *, initial=D(100000), cost
         daily.append(dict(date=day, equity=equity, cash=ledger.cash, available_cash=ledger.available_cash,
                           receivables=sum(ledger.receivables.values(), D(0)),
                           **{'units_'+s:ledger.holdings.get(s, 0) for s in CODES}))
+        if on_close is not None:
+            mix = on_close(daily[-1])
+            if mix is not None and i + 1 < len(days):
+                schedule[days[i + 1]] = dict(denominators=mix)
     return daily, orders
 
 

@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+当前阶段按[降低 ETF 模拟换仓成本](docs/ENTRY_HOLD_RESEARCH.md)验收。量价和 KDJ 比较已按实际持仓重放，保留三档费用、纯债及股债各半参照。[规则与结果](reports/2026-12-10-entry-hold/README.md)
+
 工作台和 Agent 已共享 GitHub 读回范围及文件数，目录级回执和包含归档原件的完整回执分别显示。当前与历史回看可从同一查询时点对账。[线上验收](reports/2026-12-10-workbench-readback-scope/README.md)
 
 工作台发布入口在同步公开目录前重建完整读回的文件清单，核对文件数与摘要。新增历史读回也按各自清单核验。第 12 批至第 13 批隔离演练通过，并验证摘要异常时保留旧目录。[同步验收](reports/2026-12-10-workbench-publication-guard/README.md)
