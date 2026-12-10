@@ -72,12 +72,13 @@ def evidence():
     return extension_records(START, THROUGH, MARKET, CONTROL, SEALS)
 
 
-def quote_extension(code, old, sessions, records, *, anchor=previous.THROUGH, through=THROUGH):
+def quote_extension(code, old, sessions, records, *, anchor=previous.THROUGH, through=THROUGH,
+                    sohu_start=date(2026, 11, 2)):
     market = 'sz' if code == '159920' else 'sh'
     urls = {
         'official': f'https://yunhq.sse.com.cn:32042/v1/{market}1/dayk/{code}?begin=0&end=-1&period=day',
         'sina': f'https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol={market}{code}&scale=240&ma=no&datalen=1970',
-        'sohu': f'https://q.stock.sohu.com/hisHq?code=cn_{code}&start=20261102&end={through:%Y%m%d}&stat=1&order=D&period=d&rt=json',
+        'sohu': f'https://q.stock.sohu.com/hisHq?code=cn_{code}&start={sohu_start:%Y%m%d}&end={through:%Y%m%d}&stat=1&order=D&period=d&rt=json',
     }
     sources, overlaps = {}, {}
     for name, url in urls.items():
@@ -106,7 +107,7 @@ def quote_extension(code, old, sessions, records, *, anchor=previous.THROUGH, th
     return added, official, sina, overlaps
 
 
-def extend(prior, through, records, domestic_snapshot, official_snapshot, seals):
+def extend(prior, through, records, domestic_snapshot, official_snapshot, seals, *, sohu_starts=None):
     start = prior.THROUGH + timedelta(days=1)
     (base, calendar, old_bars, old_halts), prior_audit, (old_volume, _) = prior.admitted()
     halts, notices, register_count = review_notices(records, start, through)
@@ -120,8 +121,9 @@ def extend(prior, through, records, domestic_snapshot, official_snapshot, seals)
 
     bars, official, sina, overlaps = {}, {}, {}, {}
     for code, old in old_bars.items():
+        quote_args = {'sohu_start': sohu_starts[code]} if sohu_starts and code in sohu_starts else {}
         added, official[code], sina[code], overlaps[code] = quote_extension(
-            code, old, sessions, records, anchor=prior.THROUGH, through=through)
+            code, old, sessions, records, anchor=prior.THROUGH, through=through, **quote_args)
         if code in domestic.bars and any(domestic.bars[code][d] != v for d, v in added.items()):
             raise ValueError('Forward evidence disagrees with research prices: '+code)
         bars[code] = {**old, **added}

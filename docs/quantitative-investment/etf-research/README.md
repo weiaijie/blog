@@ -28,7 +28,7 @@
 - [长期研究计划与 GitHub 结题复算](docs/LONG_TERM_RESEARCH.md)。
 - [数据来源](DATA_SOURCES.md)、[冻结协议](PROTOCOL_V1.md)、[运行与恢复](docs/OPERATIONS_CLOSURE.md)。
 
-18 个前瞻账户已核验至 2026-12-09，每户 25 次估值。工作台可在研究设置中选择截至 10-30、11-12、11-20、11-23、11-26 或 11-27 的历史回测数据版本。[12 月 9 日检查点](reports/2026-12-09-forward-publication/README.md) · [逐户风险](reports/2026-12-09-next-close-review/README.md)
+仓库保存的 12 月 9 日发布中，18 个前瞻账户各有 25 次估值。本次部署时，Ubuntu 已独立发布至 12 月 10 日，每户 26 次估值。工作台默认使用截至 12 月 9 日的四 ETF 历史回测版，旧版仍可在研究设置中选择。[12 月 9 日检查点](reports/2026-12-09-forward-publication/README.md) · [历史回测准入](reports/2026-12-11-dec09-replay/README.md)
 
 ## 使用方式
 

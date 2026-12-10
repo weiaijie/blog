@@ -10,7 +10,7 @@ import method_windows
 import factor_lab
 import entry_hold
 import entry_hold_study_api
-from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, API_VERSIONS, data_module, using
+from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, DEC09, API_VERSIONS, data_module, using
 
 REPORT = Path(__file__).resolve().parents[1]/'reports/2026-11-13-recent-data'
 DEFAULT_ARCHIVES = {
@@ -61,6 +61,11 @@ NOV27_ARCHIVES = {
     'technical-factors': ('default-technical.json', 'bd71870342a6c79a4b473cbc856485861ffdb75abab89240eec01848a642bf29'),
 }
 
+DEC09_REPORT = REPORT.parent/'2026-12-11-dec09-replay'
+DEC09_ARCHIVES = {
+    'method-windows': ('default-methods.json', 'fdaa96d54abe3a93fb97dc7aea7d50920f04d9d8b20c91ba2bffdeb9e65942eb'),
+    'technical-factors': ('default-technical.json', 'd103f604831947e22df245198973801aaf305dcca0e3b21749a5f0493d001159'),
+}
 
 def options(profile=RECENT):
     provider = data_module(profile)
@@ -117,6 +122,7 @@ def calculate(operation, params, profile=RECENT):
         NOV23: (NOV23_ARCHIVES, NOV23_REPORT),
         NOV26: (NOV26_ARCHIVES, NOV26_REPORT),
         NOV27: (NOV27_ARCHIVES, NOV27_REPORT),
+        DEC09: (DEC09_ARCHIVES, DEC09_REPORT),
     }[profile]
     if profile != RECENT:
         provider.admitted()

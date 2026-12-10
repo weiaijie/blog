@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ('2026-10-30', '2026-11-12', '2026-11-20', '2026-11-23', '2026-11-26', '2026-11-27')
+VERSIONS = ('2026-10-30', '2026-11-12', '2026-11-20', '2026-11-23', '2026-11-26', '2026-11-27', '2026-12-09')
 API = '/api/v6/backtest'
 STANDARD = dict(start='2026-11-23', end='2026-11-27', capital='100000',
                 fees='base', weights='1,0,0,1', rebalance='hold')
@@ -46,7 +46,7 @@ def check(base):
         bars = market['candles'][symbol]
         dates = [r[0] for r in bars]
         require(dates == sorted(set(dates)) and len(bars) == item['quotes'], f'{symbol}: invalid bars')
-        require(item['backtestWindows'][-1][1] == VERSIONS[-1], f'{symbol}: invalid admitted horizon')
+        require(item['backtestWindows'][-1][1] == options['v6'], f'{symbol}: invalid admitted horizon')
     require(len(coverage['513500']['backtestWindows']) == 2, 'S&P split discontinuity')
     require(market['sessions'] == len(market['curve']) and market['asOf'] == market['curve'][-1][0],
             'Forward curve identity')
@@ -129,7 +129,38 @@ def check(base):
     }.items()}
     require(len(archived['olderChange']['newSessions'])==9 and len(archived['newerChange']['newSessions'])==6,
             'Archived versions must retain their dated evidence')
-    return dict(versions=options, forwardAsOf=market['asOf'], forwardSessions=market['sessions'],
+
+    newest = get('/api/v7/market-data')
+    evidence = get('/api/v7/backtest/evidence')
+    added = evidence['addedSessions']
+    require(len(added) == 8 and added[-1] == options['v7'], 'December evidence scope')
+    require(newest['asOf'] == market['asOf'] and newest['curve'] == market['curve'],
+            'Historical version must not alter the forward account')
+    for symbol, candles in newest['candles'].items():
+        old = [row for row in market['candles'][symbol] if row[0] <= options['v6']]
+        require(candles[:-len(added)] == old and
+                [row[0] for row in candles[-len(added):]] == added, f'{symbol}: December price prefix')
+    new_halts = {}
+    for start, end in zip((options['v6'], *added[:-1]), added, strict=True):
+        orders = get('/api/v7/backtest', dict(STANDARD, start=start, end=end, weights='0,1,0,1'))['orders']
+        stop = next(order for order in orders if order['symbol'] == '513500')
+        treasury = next(order for order in orders if order['symbol'] == '511010')
+        require(treasury['filled'] > 0, f'{end}: treasury leg blocked')
+        if end in evidence['openingHalts']:
+            require(stop['reason'] == 'opening_halt' and stop['filled'] == 0, f'{end}: invalid halt handling')
+            new_halts[end] = stop['reason']
+        else:
+            require(stop['filled'] > 0, f'{end}: unexpected blocked order')
+    require('error' in get('/api/v7/backtest', dict(STANDARD, end='2026-12-10'), 400),
+            'v7 accepted an unadmitted day')
+    new_defaults = {}
+    for filename, op in [('default-methods.json', 'method-windows'), ('default-technical.json', 'technical-factors')]:
+        saved = json.loads((ROOT/'reports/2026-12-11-dec09-replay'/filename).read_bytes())
+        result = get('/api/v7/backtest/' + op, saved['parameters'])
+        require(result == saved, f'{op} December archive differs')
+        new_defaults[op] = {year: next(iter(rows.values()))['count'] for year, rows in result['periods'].items()}
+    return dict(versions=options, newSessions=added, newOpeningHalts=new_halts, newDefaultWindowCounts=new_defaults,
+                forwardAsOf=market['asOf'], forwardSessions=market['sessions'],
                 marketCoverage=coverage, rejectedInputs=len(invalid), replay=models,
                 openingOrders=halts, defaultWindowCounts=defaults,
                 sameWindow=dict(start=detail['parameters']['start'],end=detail['parameters']['end'],

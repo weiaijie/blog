@@ -1,5 +1,7 @@
 # 自主接续入口
 
+新版工作台已部署至 Ubuntu 原网址。四只 ETF 历史回测的最新准入版为 `verified-2026-12-09`，使用 `/api/v7`，新增 11 月 30 日至 12 月 9 日的 8 个交易日。原 11 月 27 日版、低换手研究和前瞻 18 户仍按各自入口查询。12 月 10 日四 ETF 历史准入待跨 UTC 日期的停复牌登记重查。[上线验收](reports/2026-12-11-workbench-release/README.md) · [准入与复算](reports/2026-12-11-dec09-replay/README.md)
+
 低换手研究的扩样、六组重算、逐日成本归因、工作台和 Agent 查询见[结题报告与复算入口](reports/2026-12-10-low-turnover/README.md)。本轮固定九组，无新增阈值。继续该研究时，应先确认正式准入的新样本可用时点。
 
 入场与持有项目的[目标与验收](docs/ENTRY_HOLD_RESEARCH.md)及九组模型[回测](reports/2026-12-10-entry-hold/README.md)已单独记录。

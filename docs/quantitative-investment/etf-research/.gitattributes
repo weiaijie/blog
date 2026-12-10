@@ -107,3 +107,10 @@ reports/2026-12-04-daily-service-journal/journal.jsonl -text
 frontend/** text=auto eol=lf
 reports/2026-12-10-entry-hold/**/*.json -text
 reports/2026-12-10-low-turnover/**/*.json -text
+reports/2026-12-11-workbench-release/*.json -text
+reports/2026-12-11-dec09-replay/*.json -text
+reports/2026-12-11-workbench-release/README.md -text
+reports/2026-12-11-dec09-replay/README.md -text
+data/snapshots/20261210T164410Z-notices-and-source-retry1209/notice_*.body -diff
+# Preserve whitespace inside generated Cytoscape shader strings.
+site/workbench/assets/StrategyGraph-*.js -whitespace
