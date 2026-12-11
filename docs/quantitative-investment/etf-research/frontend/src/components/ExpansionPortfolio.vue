@@ -6,6 +6,7 @@ import {
   type Holdings, type LookthroughReport, type WeightInput,
 } from '../etfExpansion';
 import ExpansionPortfolioCoverage from './ExpansionPortfolioCoverage.vue';
+import ExpansionGovernmentBonds from './ExpansionGovernmentBonds.vue';
 
 type Draft = WeightInput & {id:number};
 const props = defineProps<{report:Holdings; requested?:Holdings; requestError:string; busy:boolean}>();
@@ -145,6 +146,8 @@ function computePortfolio() {
         </div>
         </template>
       </details>
+      <ExpansionGovernmentBonds v-if="activeSnapshot" :as-of="activeSnapshot.as_of"
+        :period-end="activeSnapshot.period_end" :portfolio="sample" :weights="active.weights" />
       <div class="position-block">
         <div class="section-head">
           <h3>按公司或同一期国债查看</h3>

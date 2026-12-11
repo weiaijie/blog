@@ -18,6 +18,45 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_government_issue_prices_and_per_code_contributions_reconcile(self):
+        now = datetime.fromisoformat('2026-12-11T21:00:00+08:00')
+        result = api.answer('government-bonds', '', ROOT, now)
+        self.assertEqual(result['status'], 'verified')
+        self.assertEqual(result['periodEnd'], '2026-09-30')
+        sample = result['portfolios']['government_duration']
+        self.assertEqual(len(sample['issues']), 13)
+        self.assertEqual(len({row['isin'] for row in sample['issues']}), 13)
+        self.assertTrue(all(row['isin'] and row['interbankValuation'] for row in sample['issues']))
+        self.assertIsNone(sample['actualDurationYears'])
+        self.assertAlmostEqual(sample['governmentPortfolioFraction'],
+                               sample['namedPortfolioFraction']+sample['unknownGovernmentPortfolioFraction'],
+                               delta=D('1e-24'))
+        self.assertAlmostEqual(sample['namedPortfolioFraction'],sample['durationCoveredPortfolioFraction'],delta=D('1e-24'))
+        self.assertEqual(sample['parallel1bpLossCnyPer100k'].quantize(D('0.01')),D('36.79'))
+        self.assertEqual(sample['weightedRemainingYears'].quantize(D('0.0001')),D('11.2560'))
+        issue = next(row for row in sample['issues'] if row['interbankCode']=='260015')
+        self.assertEqual(issue['isin'],'CND1000BFS91')
+        lines = issue['byFund']['511010']['positions']
+        self.assertEqual({line['code'] for line in lines},{'019848','260015'})
+        self.assertEqual(sum(line['portfolioFraction'] for line in lines),issue['portfolioFraction'])
+
+    def test_government_issue_enrichment_is_cutoff_aware_and_supports_custom_weights(self):
+        now = datetime.fromisoformat('2026-12-11T21:00:00+08:00')
+        early = api.answer('government-bonds','observedAt=2026-12-11T12:57:23.451384Z',ROOT,now)
+        sample = early['portfolios']['government_duration']
+        self.assertTrue(all(row['isin'] is None for row in sample['issues']))
+        self.assertEqual(sample['durationCoveredPortfolioFraction'],D(0))
+        self.assertIsNone(sample['coveredModifiedDurationYears'])
+        custom = api.answer('government-bonds','weights=511160:0.25,511010:0.5,511130:0.25',ROOT,now)
+        p = custom['portfolios']['requested']
+        self.assertEqual(len(p['issues']),13)
+        self.assertEqual(p['parallel1bpLossCnyPer100k'].quantize(D('0.01')),D('73.58'))
+        self.assertEqual(p['namedPortfolioFraction'].quantize(D('0.000001')),D('0.820707'))
+        empty = api.answer('government-bonds','weights=518880:1',ROOT,now)['portfolios']['requested']
+        self.assertEqual(empty['issues'],[])
+        self.assertIsNone(empty['weightedRemainingYears'])
+        self.assertIsNone(empty['namedGovernmentCoverage'])
+
     def test_cross_border_clocks_keep_close_references_and_evening_nav_separate(self):
         current = datetime.fromisoformat('2026-12-11T20:22:00+08:00')
         def rows_at(cutoff):
