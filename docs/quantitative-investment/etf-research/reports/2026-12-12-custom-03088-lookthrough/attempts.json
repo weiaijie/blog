@@ -1,0 +1,42 @@
+{
+  "releaseCommit": "95c9e29c16bebf8689fce7fa2974ea4a6aa23eb7",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "rolled_back",
+      "reason": "protected_http_transport_timeout",
+      "candidatePid": "3380318",
+      "restoredPid": "3381189",
+      "exception": "TimeoutError: timed out"
+    },
+    {
+      "attempt": 2,
+      "result": "rolled_back",
+      "reason": "guard_expected_http_200_for_inactive_vite_asset",
+      "candidatePid": "3382351",
+      "restoredPid": "3382495",
+      "exampleRoute": "/workbench/assets/AttributionTable-BcSEW4h4.js",
+      "actualStatus": 404,
+      "verifiedOnDiskAfterRollback": true
+    },
+    {
+      "attempt": 3,
+      "result": "old_pointers_restored_independently_reverified",
+      "reason": "concurrent_cold_lookthrough_timeout_during_apply_and_rollback_checks",
+      "candidatePid": "3383567",
+      "restoredPid": "3384132",
+      "independentOldBaselineVerifiedAt": "2026-12-11T18:38:10.325789+00:00",
+      "protectedHttpResponses": 60,
+      "fixedLookthroughResponses": 16,
+      "timers": 15
+    },
+    {
+      "attempt": 4,
+      "result": "verified",
+      "finalPid": "3385285",
+      "checkedAt": "2026-12-11T18:38:56.460789+00:00",
+      "coldLookthroughReadOrder": "serial",
+      "inactiveAssetsRetainedOnDisk": true
+    }
+  ]
+}
