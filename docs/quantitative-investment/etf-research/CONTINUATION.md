@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 月 11 日四只 ETF 原始输入已在隔离端逐字节复核，北京时间 02:19–02:20 的六个官方目录与前一晚一致。正式登记留待 08:15，候选回放与生产版次的验证依赖分开。[登记前准备与接入检查](reports/2026-12-12-expansion-register-readiness/README.md)
+
 前瞻里程碑 Agent 已与 GitHub 恢复端对齐时钟来源。25 份历史回执和 75 个核验时点复验通过，实际生产重新读回 53 个关联 HTTP 响应及 15 个定时器。[发布与回归](reports/2026-12-12-forward-clock-runtime/README.md)
 
 工作台与 Agent 已上线 03088 九月前十、行业和组合贡献，原六月全量另保留。GitHub 读回、隔离恢复和桌面手机均通过。[工作台验收](reports/2026-12-12-hk-03088-september-workbench/README.md)

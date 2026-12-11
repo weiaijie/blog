@@ -44,6 +44,13 @@ export type Holdings = {
   funds:Record<string,Fund>; portfolios:Record<string,Portfolio>;
 };
 type StockMarketFractions = {directFraction:Numeric; namedFraction:Numeric; unnamedFraction:Numeric};
+export const hongKongDisclosureSectors:Record<string,string> = {
+  'Consumer Discretionary':'可选消费',
+  'Information Technology':'信息技术',
+  'Communication Services':'通信服务',
+  'Consumer Staples':'必需消费',
+  'Cash and Cash Equivalent':'现金及等价物',
+};
 export type PortfolioLookthrough = {
   weights:Record<string,Numeric>;
   assetCoverage:Record<string,{portfolioFraction:Numeric; byFund:Record<string,Numeric>}>;
@@ -57,6 +64,17 @@ export type PortfolioLookthrough = {
     fullOverlap:Numeric|null;
     items?:{id:string; name:string; kind:'company'|'government_issue'; portfolioFraction:Numeric;
       matchedLowerFraction:Numeric; byFund:Exposure['funds']}[];
+  };
+  nestedFundDisclosure?:{
+    parentFund:string; nestedFund:string; periodEnd:string; checkedAt:string;
+    wrapperPortfolioFraction:Numeric; knownCompaniesPortfolioFraction:Numeric;
+    unallocatedCompaniesPortfolioFraction:Numeric; knownCompaniesInMultipleFunds:number;
+    industriesByPortfolioFraction:Record<string,Numeric>; industryUnallocatedPortfolioFraction:Numeric;
+    companies:{
+      id:string; stockCode:string; name:string; nestedFundFraction:Numeric; nestedPortfolioFraction:Numeric;
+      directByFund:Record<string,Numeric>; knownCombinedFraction:Numeric;
+    }[];
+    fullHoldings:null;
   };
 };
 export type LookthroughReport = {

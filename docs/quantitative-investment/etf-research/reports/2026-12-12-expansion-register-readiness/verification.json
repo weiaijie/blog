@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "remoteGitRevision": "891d2fb2840be105f697f3689949682b584e8bc9",
+  "inputRecoveryRevision": "2cc380bf4577a6885f1b6e3e9364cc7b0f538b96",
+  "productionDayObservedAt": "2026-12-11T18:17:51.674308+00:00",
+  "tradingDay": "2026-12-11",
+  "timer": {
+    "active": true,
+    "enabled": true,
+    "serviceId": "etf-research-expansion.service",
+    "timerId": "etf-research-expansion.timer",
+    "lastCloseInvocation": "6d5109d0ac8048c3b7d2d166c1c7ee20",
+    "nextRegistration": "2026-12-12T08:15:00+08:00"
+  },
+  "productionState": {
+    "phases": {
+      "close": {
+        "state": "captured",
+        "coverage": "partial",
+        "dueAt": "2026-12-11T17:30:00+08:00",
+        "readyAt": "2026-12-11T09:30:03.209044+00:00",
+        "receipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603"
+      },
+      "register": {
+        "state": "upcoming",
+        "coverage": null,
+        "dueAt": "2026-12-12T08:15:00+08:00",
+        "readyAt": null,
+        "receipt": null
+      }
+    },
+    "scheduledPriceMatches": 7,
+    "reconciledPriceMatches": 12,
+    "scheduledPairs": 0,
+    "verifiedCalendarThrough": "2026-12-31",
+    "admission": null,
+    "profile": "verified-2026-12-10",
+    "historicalThrough": "2026-12-10",
+    "v9OptionsHttp": 404
+  },
+  "preregistration": {
+    "candidateState": "awaiting_scheduled_registration",
+    "pairPreparationState": "awaiting_receipts",
+    "outputDirectoriesCreated": false,
+    "dec11TargetedTests": 4,
+    "controlManualAsScheduledRejected": true,
+    "independentShenzhenRegister": null
+  },
+  "reproduced": {
+    "announcementReview": {
+      "dateRange": [
+        "2026-12-11",
+        "2026-12-14"
+      ],
+      "evidenceSha256": "19771f78a20687c92b42c34794c425c804973dcf1b8ccf9d7491eebb55eec2f2",
+      "manifestSha256": {
+        "catalog-probe": "6d252854d0f6b74b618d0f0485a5388ac5ed06f877b420dc9a16c81d7ec7e312",
+        "cninfo-replay-corrected": "898199b72d589d812677c24e7e66bb842aaacc3403cd323497e8acb92b06b35d"
+      },
+      "officialCatalogs": {
+        "510300": {
+          "method": "GET",
+          "httpStatus": 200,
+          "requestedAt": "2026-12-11T18:19:44.805703+00:00",
+          "bodySha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+          "matchedEarlierRows": true,
+          "noticeCount": 0
+        },
+        "513500": {
+          "method": "GET",
+          "httpStatus": 200,
+          "requestedAt": "2026-12-11T18:19:44.806090+00:00",
+          "bodySha256": "9eb7cddc795ccfbfdff62d4df93f541a2695a5215504bf344cc4ea3f0720ecab",
+          "matchedEarlierRows": true,
+          "noticeCount": 2
+        },
+        "511010": {
+          "method": "GET",
+          "httpStatus": 200,
+          "requestedAt": "2026-12-11T18:19:44.806689+00:00",
+          "bodySha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+          "matchedEarlierRows": true,
+          "noticeCount": 0
+        },
+        "513180": {
+          "method": "GET",
+          "httpStatus": 200,
+          "requestedAt": "2026-12-11T18:19:44.806971+00:00",
+          "bodySha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+          "matchedEarlierRows": true,
+          "noticeCount": 0
+        },
+        "513100": {
+          "method": "GET",
+          "httpStatus": 200,
+          "requestedAt": "2026-12-11T18:19:44.893120+00:00",
+          "bodySha256": "c3a81dcfcd6151ab0dd1096dc5513f78c9d8b9361a2b1389904ebf434095d7d7",
+          "matchedEarlierRows": true,
+          "noticeCount": 2
+        },
+        "159920": {
+          "method": "POST",
+          "httpStatus": 200,
+          "requestedAt": "2026-12-11T18:20:11.583917+00:00",
+          "bodySha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+          "matchedEarlierRows": true,
+          "noticeCount": 0
+        }
+      },
+      "priorWrongMethod": {
+        "code": "159920",
+        "method": "GET",
+        "httpStatus": 500,
+        "requestedAt": "2026-12-11T18:19:44.806389+00:00",
+        "bodySha256": "915f3a7abdcaefeb404f5f2ae5349b8a8ebdb53b0c9b3659a12d0813ccb5f191",
+        "bodyPublished": false
+      }
+    },
+    "verifiedInputsSha256": "afd2cc180e6da5d0589b129c96083114c689c0c890fd556af6b0831efcf80455",
+    "historicalPositiveControl": {
+      "day": "2026-12-10",
+      "scheduled": false,
+      "requests": 3,
+      "allShanghaiRows": 85,
+      "scope": {
+        "allRecords": 85,
+        "spRecords": 5,
+        "registrationVersion": 2,
+        "targetedFundChecks": {
+          "513500": {
+            "state": "rows_agree",
+            "fullRows": 5,
+            "targetedRows": 5,
+            "fullRowsOnDay": 1,
+            "targetedRowsOnDay": 1
+          },
+          "513100": {
+            "state": "rows_agree",
+            "fullRows": 13,
+            "targetedRows": 13,
+            "fullRowsOnDay": 1,
+            "targetedRowsOnDay": 1
+          }
+        },
+        "sseRegisterScope": "shanghai_funds",
+        "szseRegisterState": "unknown",
+        "absenceProvesNoSuspensions": false
+      },
+      "receiptSha256": "a079a84ddec245a318b6c5ad528e764c2875d2ffa11c7be062e52df7b67a17ae"
+    }
+  }
+}

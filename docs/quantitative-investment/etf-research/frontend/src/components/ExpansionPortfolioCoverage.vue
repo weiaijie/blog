@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue';
-import {fraction, fundLabel, type PortfolioLookthrough} from '../etfExpansion';
+import {fraction, fundLabel, hongKongDisclosureSectors, shanghaiClock, type PortfolioLookthrough} from '../etfExpansion';
 
 const props = defineProps<{coverage:PortfolioLookthrough}>();
 const marketNames:Record<string,string> = {CN:'境内', HK:'中国香港', US:'美国'};
@@ -20,6 +20,9 @@ const assetNames:Record<string,string> = {
 const markets = computed(()=>Object.entries(props.coverage.stockMarkets));
 const industries = computed(()=>Object.values(props.coverage.industries).sort((a,b)=>
   a.classification.localeCompare(b.classification,'zh-CN') || Number(b.portfolioFraction) - Number(a.portfolioFraction)));
+const nested = computed(()=>props.coverage.nestedFundDisclosure);
+const finePercent = new Intl.NumberFormat('zh-CN',{style:'percent',minimumFractionDigits:6,maximumFractionDigits:6});
+const nestedPercent = (value:string|number) => finePercent.format(Number(value));
 </script>
 
 <template>
@@ -61,6 +64,36 @@ const industries = computed(()=>Object.values(props.coverage.industries).sort((a
     </div>
   </template>
 
+  <details v-if="nested" class="coverage-assets">
+    <summary>当前配比的 03088 转投穿透</summary>
+    <p class="muted">
+      报告期末 {{nested.periodEnd}}，
+      <time :datetime="nested.checkedAt">{{shanghaiClock(nested.checkedAt)}}（北京时间）核验就绪</time>。
+      {{fundLabel(nested.parentFund)}} 转投占组合净值 {{nestedPercent(nested.wrapperPortfolioFraction)}}，
+      前十家公司贡献 {{nestedPercent(nested.knownCompaniesPortfolioFraction)}}，
+      其余 {{nestedPercent(nested.unallocatedCompaniesPortfolioFraction)}} 未分配到公司。
+      其中 {{nested.knownCompaniesInMultipleFunds}} 家在组合内至少两只 ETF 的直接持仓中均有披露。
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="当前配比的03088前十家公司">
+      <table class="coverage-table">
+        <thead><tr><th scope="col">公司</th><th scope="col">各 ETF 直接贡献</th>
+          <th scope="col">经 03088 转投</th><th scope="col">已核合计</th></tr></thead>
+        <tbody><tr v-for="row in nested.companies" :key="row.id">
+          <th scope="row">{{row.name}} {{row.stockCode}}</th>
+          <td><span v-for="(value,code) in row.directByFund" :key="code" class="fund-part">{{fundLabel(code)}} {{fraction(value)}}</span></td>
+          <td>{{nestedPercent(row.nestedPortfolioFraction)}}</td><td>{{nestedPercent(row.knownCombinedFraction)}}</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <ul class="nested-sectors" aria-label="转投行业及现金占组合净值">
+      <li v-for="(value,sector) in nested.industriesByPortfolioFraction" :key="sector">
+        {{hongKongDisclosureSectors[sector] ?? sector}} {{nestedPercent(value)}}
+      </li>
+      <li>披露舍入余量 {{nestedPercent(nested.industryUnallocatedPortfolioFraction)}}</li>
+    </ul>
+    <p class="muted">行业按基金原分类，占组合净值。转投已计入下方净值覆盖，完整持仓未知。</p>
+  </details>
+
   <details class="coverage-assets">
     <summary>组合净值覆盖明细</summary>
     <div class="table-scroll" tabindex="0" role="region" aria-label="组合净值的资产与负债">
@@ -81,4 +114,5 @@ const industries = computed(()=>Object.values(props.coverage.industries).sort((a
 .coverage-table td, .coverage-table th { vertical-align:top; }
 .fund-part { display:block; }
 .coverage-assets { margin:12px 0; }
+.nested-sectors { padding-inline-start:1.25rem; }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, ref, shallowRef, watch} from 'vue';
-import {evidenceUrl, expansionAPI, shanghaiClock} from '../etfExpansion';
+import {evidenceUrl, expansionAPI, hongKongDisclosureSectors, shanghaiClock} from '../etfExpansion';
 import {getJson} from '../state';
 
 type Numeric = number | string;
@@ -33,13 +33,6 @@ type Response = Verified | (Snapshot & {status:'not_yet_available'});
 const props = defineProps<{asOf:string}>();
 const endpoint = computed(() => expansionAPI + '/holdings-nested-hk-september?' + new URLSearchParams({asOf:props.asOf}));
 const reportUrl = 'https://github.com/weiaijie/blog/tree/redesign-pc/docs/quantitative-investment/etf-research/reports/2026-12-12-hk-03088-september-top10';
-const sectorNames:Record<string,string> = {
-  'Consumer Discretionary':'可选消费',
-  'Information Technology':'信息技术',
-  'Communication Services':'通信服务',
-  'Consumer Staples':'必需消费',
-  'Cash and Cash Equivalent':'现金及等价物',
-};
 const fundRate = new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2, maximumFractionDigits:2});
 const partRate = new Intl.NumberFormat('zh-CN',{minimumFractionDigits:6, maximumFractionDigits:6});
 const fundPercent = (value:Numeric) => fundRate.format(Number(value)) + '%';
@@ -133,7 +126,7 @@ onBeforeUnmount(() => request?.abort());
           <summary>展开行业和现金分布</summary>
           <dl class="september-sectors">
             <div v-for="[sector, weight] in Object.entries(response.sectorPercentAsPrinted)" :key="sector">
-              <dt>{{sectorNames[sector] ?? sector}}</dt><dd>{{fundPercent(weight)}}</dd>
+              <dt>{{hongKongDisclosureSectors[sector] ?? sector}}</dt><dd>{{fundPercent(weight)}}</dd>
             </div>
           </dl>
           <p class="muted">按发行人原图显示精度保留，合计 {{fundPercent(response.printedSectorSumPercent)}}。</p>

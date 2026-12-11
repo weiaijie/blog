@@ -1,0 +1,3367 @@
+{
+  "schemaVersion": 1,
+  "through": "2026-12-10",
+  "settings": {
+    "capitalCny": "100000",
+    "feeScenario": "base",
+    "rebalance": "monthly",
+    "minimumAnnualizedReturn": "0.04"
+  },
+  "commonWindowsSha256": "80cf303eb97a9c5f94e68d6e5cdeb2f900bc3015fefe7aa73619049a9e462e9a",
+  "deepestReplaysManifestSha256": "fe821989f7209535d5687d6a270d1b1d15fbc7a0ba520a6a4bf1af2850a6ae95",
+  "verifiedDeepestSelections": 26,
+  "pairedWindowCount": 2608,
+  "sideWindowCount": 5216,
+  "windowsCsvSha256": "5f5a3e34bc0f9cfcf310cda8fa4e934114311a764977690def9940bd944dc016",
+  "globallyUnadmitted": {
+    "nasdaq_100": {
+      "reason": "unresolved_exchange_amount_volume_consistency",
+      "date": "2025-04-07",
+      "exchangeAmountShortfallCny": "0.40",
+      "eligibleForReplay": false
+    }
+  },
+  "cohorts": {
+    "1": {
+      "years": 1,
+      "windowCount": 226,
+      "comparisonCount": 7,
+      "comparisons": {
+        "csi_500": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510500": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 98,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 18,
+                "unrecovered": 110,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 98,
+              "candidateEarlierDate": 0,
+              "sameDate": 0,
+              "referenceEarlierDate": 98,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 98,
+              "medianCandidateMinusReferenceSessions": 10.0,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-03-20",
+                  "end": "2026-03-20",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0601706",
+                    "peak": "2025-03-20",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-07-01",
+                    "troughToRecoverySessions": 57,
+                    "peakToRecoverySessions": 68,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0427749",
+                    "peak": "2025-03-20",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-05-14",
+                    "troughToRecoverySessions": 24,
+                    "peakToRecoverySessions": 35,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 33
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 98,
+            "unrecoveredAtMaturity": 128,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 28,
+              "median": 29.0,
+              "p90NearestRank": 65,
+              "maximum": 65
+            },
+            "peakToRecoverySessions": {
+              "minimum": 43,
+              "median": 44.0,
+              "p90NearestRank": 78,
+              "maximum": 78
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 8.0,
+              "p90NearestRank": 32,
+              "maximum": 43
+            },
+            "deepestWindow": {
+              "start": "2025-12-05",
+              "end": "2026-12-07",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1810565637948327106011713685",
+                "peak": "2026-06-30",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1120600952037045826159496069",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0666721945229923800772271818",
+                "peak": "2025-03-18",
+                "trough": "2025-04-07",
+                "recovery": "2025-07-11",
+                "troughToRecoverySessions": 65,
+                "peakToRecoverySessions": 78,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-30",
+              "end": "2026-09-30",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0913461435533445564295995724",
+                "peak": "2026-06-30",
+                "trough": "2026-07-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 43
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0654423511763206222481811948",
+                "peak": "2026-06-22",
+                "trough": "2026-09-28",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 2
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 116,
+            "unrecoveredAtMaturity": 110,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 17,
+              "median": 19.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 27,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1803620226454497003447938307",
+                "peak": "2026-06-30",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126935282817759738891130368",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0666721945229923800772271818",
+                "peak": "2025-03-18",
+                "trough": "2025-04-07",
+                "recovery": "2025-07-11",
+                "troughToRecoverySessions": 65,
+                "peakToRecoverySessions": 78,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0922843325434015677107348510",
+                "peak": "2026-06-30",
+                "trough": "2026-07-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 30
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          }
+        },
+        "csi_1000": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "512100": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 105,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 11,
+                "unrecovered": 110,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 105,
+              "candidateEarlierDate": 0,
+              "sameDate": 0,
+              "referenceEarlierDate": 105,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 105,
+              "medianCandidateMinusReferenceSessions": 4,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-03-20",
+                  "end": "2026-03-20",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0733267",
+                    "peak": "2025-03-20",
+                    "trough": "2025-04-08",
+                    "recovery": "2025-07-08",
+                    "troughToRecoverySessions": 61,
+                    "peakToRecoverySessions": 73,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0427749",
+                    "peak": "2025-03-20",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-05-14",
+                    "troughToRecoverySessions": 24,
+                    "peakToRecoverySessions": 35,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 37
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 105,
+            "unrecoveredAtMaturity": 121,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 21,
+              "median": 21,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "peakToRecoverySessions": {
+              "minimum": 37,
+              "median": 37,
+              "p90NearestRank": 82,
+              "maximum": 82
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 7,
+              "p90NearestRank": 36,
+              "maximum": 48
+            },
+            "deepestWindow": {
+              "start": "2025-12-09",
+              "end": "2026-12-09",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1950591627408514681580318492",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 9
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1122590156177391274840726207",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 9
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0792953099069584176879130706",
+                "peak": "2025-03-18",
+                "trough": "2025-04-08",
+                "recovery": "2025-07-17",
+                "troughToRecoverySessions": 68,
+                "peakToRecoverySessions": 82,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-10-14",
+              "end": "2026-10-14",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1095999769092989014168690838",
+                "peak": "2026-05-13",
+                "trough": "2026-07-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 48
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0777913312677265354320977020",
+                "peak": "2026-06-22",
+                "trough": "2026-10-14",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 0
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 116,
+            "unrecoveredAtMaturity": 110,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 17,
+              "median": 19.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 27,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1950481187712284731103310734",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126935282817759738891130368",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0792953099069584176879130706",
+                "peak": "2025-03-18",
+                "trough": "2025-04-08",
+                "recovery": "2025-07-17",
+                "troughToRecoverySessions": 68,
+                "peakToRecoverySessions": 82,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1096265072242550819083902069",
+                "peak": "2026-05-13",
+                "trough": "2026-07-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 30
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          }
+        },
+        "sse_dividend": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510880": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 78,
+                "unrecovered": 88,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 38,
+                "unrecovered": 22,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 78,
+              "candidateEarlierDate": 41,
+              "sameDate": 0,
+              "referenceEarlierDate": 37,
+              "candidateFasterFromOwnTrough": 33,
+              "sameTroughToRecoverySessions": 3,
+              "referenceFasterFromOwnTrough": 42,
+              "medianCandidateMinusReferenceSessions": 21.0,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-01-07",
+                  "end": "2026-01-07",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0336144047360474920532950466",
+                    "peak": "2025-07-24",
+                    "trough": "2025-09-30",
+                    "recovery": "2025-11-04",
+                    "troughToRecoverySessions": 19,
+                    "peakToRecoverySessions": 67,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0471608224735033222751825649",
+                    "peak": "2025-03-14",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-06-25",
+                    "troughToRecoverySessions": 53,
+                    "peakToRecoverySessions": 68,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": -34
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 166,
+            "unrecoveredAtMaturity": 60,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 19,
+              "median": 35.0,
+              "p90NearestRank": 45,
+              "maximum": 45
+            },
+            "peakToRecoverySessions": {
+              "minimum": 67,
+              "median": 69.0,
+              "p90NearestRank": 108,
+              "maximum": 108
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 19.0,
+              "p90NearestRank": 40,
+              "maximum": 44
+            },
+            "deepestWindow": {
+              "start": "2025-10-09",
+              "end": "2026-10-09",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0664431651120301464840177193",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0689393120120878266360774418",
+                "peak": "2026-06-22",
+                "trough": "2026-10-09",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 0
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-02-28",
+              "end": "2026-03-02",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0336412071159150301893898040",
+                "peak": "2025-11-12",
+                "trough": "2025-12-16",
+                "recovery": "2026-02-27",
+                "troughToRecoverySessions": 45,
+                "peakToRecoverySessions": 69,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473320626376962810917289092",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-02-26",
+              "end": "2026-02-26",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0336639312214433372889455765",
+                "peak": "2025-11-12",
+                "trough": "2025-12-16",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 44
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0472877592175100567729804367",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 116,
+            "unrecoveredAtMaturity": 110,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 17,
+              "median": 19.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 27,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0662869397195024126922815837",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126935282817759738891130368",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0335469027249363452517468662",
+                "peak": "2025-11-12",
+                "trough": "2025-12-16",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 13
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0661745448735413362334208711",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          }
+        },
+        "hang_seng_tech": {
+          "benchmark": "hong_kong_stock",
+          "weights": {
+            "reference": {
+              "159920": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "513180": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 33,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 15,
+                "unrecovered": 178,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 33,
+              "candidateEarlierDate": 0,
+              "sameDate": 0,
+              "referenceEarlierDate": 33,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 33,
+              "medianCandidateMinusReferenceSessions": 43,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-02-25",
+                  "end": "2026-02-25",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.1230190486589408921408093995",
+                    "peak": "2025-03-18",
+                    "trough": "2025-04-08",
+                    "recovery": "2025-09-16",
+                    "troughToRecoverySessions": 111,
+                    "peakToRecoverySessions": 125,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0866197748556918934162299248",
+                    "peak": "2025-03-19",
+                    "trough": "2025-04-09",
+                    "recovery": "2025-07-16",
+                    "troughToRecoverySessions": 66,
+                    "peakToRecoverySessions": 80,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 45
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 33,
+            "unrecoveredAtMaturity": 193,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 111,
+              "median": 111,
+              "p90NearestRank": 111,
+              "maximum": 111
+            },
+            "peakToRecoverySessions": {
+              "minimum": 125,
+              "median": 125,
+              "p90NearestRank": 125,
+              "maximum": 125
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 10,
+              "p90NearestRank": 47,
+              "maximum": 65
+            },
+            "deepestWindow": {
+              "start": "2025-12-04",
+              "end": "2026-12-04",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2488933965845887689880973349",
+                "peak": "2026-01-14",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1144046302000784530271212812",
+                "peak": "2026-01-29",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.1231970525621244095067398816",
+                "peak": "2025-03-18",
+                "trough": "2025-04-08",
+                "recovery": "2025-09-16",
+                "troughToRecoverySessions": 111,
+                "peakToRecoverySessions": 125,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0870404533626629677716168373",
+                "peak": "2025-03-19",
+                "trough": "2025-04-09",
+                "recovery": "2025-07-18",
+                "troughToRecoverySessions": 68,
+                "peakToRecoverySessions": 82,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-25",
+              "end": "2026-09-28",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2012654679982421858586917137",
+                "peak": "2025-10-09",
+                "trough": "2026-06-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 65
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1023785600330184456789266584",
+                "peak": "2026-01-29",
+                "trough": "2026-06-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 65
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 48,
+            "unrecoveredAtMaturity": 178,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 39,
+              "median": 68.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "peakToRecoverySessions": {
+              "minimum": 52,
+              "median": 82.0,
+              "p90NearestRank": 82,
+              "maximum": 82
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 30.5,
+              "p90NearestRank": 81,
+              "maximum": 98
+            },
+            "deepestWindow": {
+              "start": "2025-12-10",
+              "end": "2026-12-10",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2488094059019622066557441963",
+                "peak": "2026-01-14",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 11
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1147426026642966855685539573",
+                "peak": "2026-01-29",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 11
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.1231970525621244095067398816",
+                "peak": "2025-03-18",
+                "trough": "2025-04-08",
+                "recovery": "2025-09-16",
+                "troughToRecoverySessions": 111,
+                "peakToRecoverySessions": 125,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0870404533626629677716168373",
+                "peak": "2025-03-19",
+                "trough": "2025-04-09",
+                "recovery": "2025-07-18",
+                "troughToRecoverySessions": 68,
+                "peakToRecoverySessions": 82,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-11-19",
+              "end": "2026-11-19",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2218667818982860120647109923",
+                "peak": "2026-01-14",
+                "trough": "2026-11-19",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 0
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1023244020573336467330852046",
+                "peak": "2026-01-29",
+                "trough": "2026-06-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 98
+              }
+            }
+          }
+        },
+        "short_government": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510300": "0.5",
+              "511160": "0.5"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 114,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 2,
+                "unrecovered": 110,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 114,
+              "candidateEarlierDate": 0,
+              "sameDate": 78,
+              "referenceEarlierDate": 36,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 78,
+              "referenceFasterFromOwnTrough": 36,
+              "medianCandidateMinusReferenceSessions": 0.0,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-03-20",
+                  "end": "2026-03-20",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0449662",
+                    "peak": "2025-03-20",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-06-25",
+                    "troughToRecoverySessions": 53,
+                    "peakToRecoverySessions": 64,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0427749",
+                    "peak": "2025-03-20",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-05-14",
+                    "troughToRecoverySessions": 24,
+                    "peakToRecoverySessions": 35,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 29
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 114,
+            "unrecoveredAtMaturity": 112,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 19,
+              "median": 20.0,
+              "p90NearestRank": 53,
+              "maximum": 59
+            },
+            "peakToRecoverySessions": {
+              "minimum": 29,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 74
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-04",
+              "end": "2026-12-04",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1142735670251894883323776297",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 6
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1123050115657576309667686889",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 6
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-03-14",
+              "end": "2026-03-16",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.050991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-07-03",
+                "troughToRecoverySessions": 59,
+                "peakToRecoverySessions": 74,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0488346",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492856521267488550430863357",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 116,
+            "unrecoveredAtMaturity": 110,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 17,
+              "median": 19.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 27,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1135916262523959473615009906",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126935282817759738891130368",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0490161068192177964916699438",
+                "peak": "2025-03-19",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 65,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492856521267488550430863357",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          }
+        },
+        "long_government": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510300": "0.5",
+              "511130": "0.5"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 84,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 32,
+                "unrecovered": 110,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 84,
+              "candidateEarlierDate": 1,
+              "sameDate": 25,
+              "referenceEarlierDate": 58,
+              "candidateFasterFromOwnTrough": 1,
+              "sameTroughToRecoverySessions": 25,
+              "referenceFasterFromOwnTrough": 58,
+              "medianCandidateMinusReferenceSessions": 2.0,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-04-22",
+                  "end": "2026-04-22",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0493201359072487907993232123",
+                    "peak": "2025-10-29",
+                    "trough": "2026-03-23",
+                    "recovery": "2026-04-22",
+                    "troughToRecoverySessions": 21,
+                    "peakToRecoverySessions": 116,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0349939001377954483618139849",
+                    "peak": "2026-01-06",
+                    "trough": "2026-03-23",
+                    "recovery": "2026-04-16",
+                    "troughToRecoverySessions": 17,
+                    "peakToRecoverySessions": 65,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 4
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 84,
+            "unrecoveredAtMaturity": 142,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 20,
+              "median": 21.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 82,
+              "median": 116.0,
+              "p90NearestRank": 116,
+              "maximum": 116
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 10.5,
+              "p90NearestRank": 48,
+              "maximum": 60
+            },
+            "deepestWindow": {
+              "start": "2025-12-05",
+              "end": "2026-12-07",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1013154241125005294640882158",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1120600952037045826159496069",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0421078675708549504269541513",
+                "peak": "2025-02-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 88,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-03-20",
+              "end": "2026-03-20",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0399133837588691778529460919",
+                "peak": "2025-10-29",
+                "trough": "2025-12-16",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 60
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0427749",
+                "peak": "2025-03-20",
+                "trough": "2025-04-07",
+                "recovery": "2025-05-14",
+                "troughToRecoverySessions": 24,
+                "peakToRecoverySessions": 35,
+                "observedSinceTroughSessions": null
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 116,
+            "unrecoveredAtMaturity": 110,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 17,
+              "median": 19.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 27,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1009130326023513716334528475",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126935282817759738891130368",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0421078675708549504269541513",
+                "peak": "2025-02-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 88,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0505298279563672192452995672",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          }
+        },
+        "gold": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510300": "0.45",
+              "511010": "0.45",
+              "518880": "0.1"
+            }
+          },
+          "windows": 226,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 96,
+                "unrecovered": 50,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 20,
+                "unrecovered": 60,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 96,
+              "candidateEarlierDate": 48,
+              "sameDate": 0,
+              "referenceEarlierDate": 48,
+              "candidateFasterFromOwnTrough": 48,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 48,
+              "medianCandidateMinusReferenceSessions": 4.0,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2025-02-10",
+                  "end": "2026-02-10",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0403424518069377726965534562",
+                    "peak": "2025-03-19",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-05-12",
+                    "troughToRecoverySessions": 22,
+                    "peakToRecoverySessions": 34,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0470813917168619778247447689",
+                    "peak": "2025-03-14",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-06-25",
+                    "troughToRecoverySessions": 53,
+                    "peakToRecoverySessions": 68,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": -31
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 146,
+            "unrecoveredAtMaturity": 80,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 20,
+              "median": 31.0,
+              "p90NearestRank": 31,
+              "maximum": 31
+            },
+            "peakToRecoverySessions": {
+              "minimum": 31,
+              "median": 62.0,
+              "p90NearestRank": 62,
+              "maximum": 62
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 4.0,
+              "p90NearestRank": 22,
+              "maximum": 30
+            },
+            "deepestWindow": {
+              "start": "2025-12-09",
+              "end": "2026-12-09",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1191880395556871577766019460",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 9
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1122590156177391274840726207",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 9
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-05-09",
+              "end": "2026-05-11",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0568130961511928207455218186",
+                "peak": "2026-01-29",
+                "trough": "2026-03-23",
+                "recovery": "2026-05-11",
+                "troughToRecoverySessions": 31,
+                "peakToRecoverySessions": 62,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0355999799466673469210605520",
+                "peak": "2026-01-06",
+                "trough": "2026-03-23",
+                "recovery": "2026-04-20",
+                "troughToRecoverySessions": 19,
+                "peakToRecoverySessions": 67,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-05-08",
+              "end": "2026-05-08",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0568339148489112246106907135",
+                "peak": "2026-01-29",
+                "trough": "2026-03-23",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 30
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0358621714130091667027722932",
+                "peak": "2026-01-06",
+                "trough": "2026-03-23",
+                "recovery": "2026-04-20",
+                "troughToRecoverySessions": 19,
+                "peakToRecoverySessions": 67,
+                "observedSinceTroughSessions": null
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 116,
+            "unrecoveredAtMaturity": 110,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 17,
+              "median": 19.0,
+              "p90NearestRank": 53,
+              "maximum": 53
+            },
+            "peakToRecoverySessions": {
+              "minimum": 27,
+              "median": 67.0,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 28,
+              "maximum": 39
+            },
+            "deepestWindow": {
+              "start": "2025-12-01",
+              "end": "2026-12-01",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1190851759646457070361724691",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126935282817759738891130368",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 3
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2025-01-06",
+              "end": "2026-01-06",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0405162513824094395134459286",
+                "peak": "2025-03-19",
+                "trough": "2025-04-07",
+                "recovery": "2025-05-14",
+                "troughToRecoverySessions": 24,
+                "peakToRecoverySessions": 36,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0473873394673319598098353991",
+                "peak": "2025-03-14",
+                "trough": "2025-04-07",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 53,
+                "peakToRecoverySessions": 68,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2025-09-10",
+              "end": "2026-09-10",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0559994756655263007279756443",
+                "peak": "2026-01-29",
+                "trough": "2026-03-23",
+                "recovery": "2026-05-11",
+                "troughToRecoverySessions": 31,
+                "peakToRecoverySessions": 62,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0492181054016148439831219425",
+                "peak": "2026-06-22",
+                "trough": "2026-07-17",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 39
+              }
+            }
+          }
+        }
+      },
+      "excludedForNoMatureWindow": []
+    },
+    "2": {
+      "years": 2,
+      "windowCount": 171,
+      "comparisonCount": 6,
+      "comparisons": {
+        "csi_500": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510500": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 171,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 73,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 51,
+                "unrecovered": 47,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 73,
+              "candidateEarlierDate": 73,
+              "sameDate": 0,
+              "referenceEarlierDate": 0,
+              "candidateFasterFromOwnTrough": 73,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 0,
+              "medianCandidateMinusReferenceSessions": -19,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2024-03-28",
+                  "end": "2026-03-30",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0872990603115994201469904940",
+                    "peak": "2024-05-09",
+                    "trough": "2024-09-13",
+                    "recovery": "2024-09-27",
+                    "troughToRecoverySessions": 8,
+                    "peakToRecoverySessions": 98,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0804135931925508832135210624",
+                    "peak": "2024-10-08",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-08-15",
+                    "troughToRecoverySessions": 90,
+                    "peakToRecoverySessions": 211,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": -82
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 73,
+            "unrecoveredAtMaturity": 98,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 8,
+              "median": 71,
+              "p90NearestRank": 72,
+              "maximum": 72
+            },
+            "peakToRecoverySessions": {
+              "minimum": 89,
+              "median": 168,
+              "p90NearestRank": 169,
+              "maximum": 169
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.0,
+              "p90NearestRank": 32,
+              "maximum": 43
+            },
+            "deepestWindow": {
+              "start": "2024-11-27",
+              "end": "2026-11-27",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1804828590245762418108080003",
+                "peak": "2026-06-30",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126889705887356279604002975",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-05-16",
+              "end": "2026-05-18",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0793900681083215876653620498",
+                "peak": "2024-11-11",
+                "trough": "2025-04-07",
+                "recovery": "2025-07-22",
+                "troughToRecoverySessions": 72,
+                "peakToRecoverySessions": 169,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0802792346097471601319164529",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-09-30",
+              "end": "2026-09-30",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0925026247029177092220306971",
+                "peak": "2026-06-30",
+                "trough": "2026-07-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 43
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0650289346975890403441036742",
+                "peak": "2026-06-22",
+                "trough": "2026-09-28",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 2
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 124,
+            "unrecoveredAtMaturity": 47,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 88,
+              "median": 90.0,
+              "p90NearestRank": 90,
+              "maximum": 90
+            },
+            "peakToRecoverySessions": {
+              "minimum": 209,
+              "median": 211.0,
+              "p90NearestRank": 211,
+              "maximum": 211
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 1,
+              "p90NearestRank": 8,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-11-27",
+              "end": "2026-11-27",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1804828590245762418108080003",
+                "peak": "2026-06-30",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126889705887356279604002975",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-03-28",
+              "end": "2026-03-30",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0872990603115994201469904940",
+                "peak": "2024-05-09",
+                "trough": "2024-09-13",
+                "recovery": "2024-09-27",
+                "troughToRecoverySessions": 8,
+                "peakToRecoverySessions": 98,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0804135931925508832135210624",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1519692991055627240465416729",
+                "peak": "2026-06-30",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          }
+        },
+        "csi_1000": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "512100": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 171,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 73,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 51,
+                "unrecovered": 47,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 73,
+              "candidateEarlierDate": 73,
+              "sameDate": 0,
+              "referenceEarlierDate": 0,
+              "candidateFasterFromOwnTrough": 73,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 0,
+              "medianCandidateMinusReferenceSessions": -82,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2024-05-23",
+                  "end": "2026-05-25",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0834246006834938190404417989",
+                    "peak": "2024-05-27",
+                    "trough": "2024-09-18",
+                    "recovery": "2024-09-27",
+                    "troughToRecoverySessions": 7,
+                    "peakToRecoverySessions": 86,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0802929166932910636352620494",
+                    "peak": "2024-10-08",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-08-15",
+                    "troughToRecoverySessions": 90,
+                    "peakToRecoverySessions": 211,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": -83
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 73,
+            "unrecoveredAtMaturity": 98,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 7,
+              "median": 8,
+              "p90NearestRank": 68,
+              "maximum": 68
+            },
+            "peakToRecoverySessions": {
+              "minimum": 82,
+              "median": 86,
+              "p90NearestRank": 99,
+              "maximum": 99
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 6.5,
+              "p90NearestRank": 40,
+              "maximum": 48
+            },
+            "deepestWindow": {
+              "start": "2024-12-06",
+              "end": "2026-12-07",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1950526319330836807651686829",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1125866826919275384092292851",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-05-31",
+              "end": "2026-06-01",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0795764290135539245263540450",
+                "peak": "2025-03-18",
+                "trough": "2025-04-08",
+                "recovery": "2025-07-17",
+                "troughToRecoverySessions": 68,
+                "peakToRecoverySessions": 82,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0803861907766721471662125559",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-10-14",
+              "end": "2026-10-14",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1096424542457783091063140114",
+                "peak": "2026-05-13",
+                "trough": "2026-07-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 48
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0780371012474394225197274759",
+                "peak": "2026-06-22",
+                "trough": "2026-10-14",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 0
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 124,
+            "unrecoveredAtMaturity": 47,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 88,
+              "median": 90.0,
+              "p90NearestRank": 90,
+              "maximum": 90
+            },
+            "peakToRecoverySessions": {
+              "minimum": 209,
+              "median": 211.0,
+              "p90NearestRank": 211,
+              "maximum": 211
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 1,
+              "p90NearestRank": 8,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-11-27",
+              "end": "2026-11-27",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1943377089782883500824674174",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126889705887356279604002975",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-03-28",
+              "end": "2026-03-30",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0995172799605463287408461130",
+                "peak": "2024-05-09",
+                "trough": "2024-09-18",
+                "recovery": "2024-09-30",
+                "troughToRecoverySessions": 8,
+                "peakToRecoverySessions": 99,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0804135931925508832135210624",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1518389925379909457567437209",
+                "peak": "2026-05-13",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          }
+        },
+        "sse_dividend": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510880": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 171,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 89,
+                "unrecovered": 47,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 35,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 89,
+              "candidateEarlierDate": 61,
+              "sameDate": 0,
+              "referenceEarlierDate": 28,
+              "candidateFasterFromOwnTrough": 89,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 0,
+              "medianCandidateMinusReferenceSessions": -79,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2024-03-28",
+                  "end": "2026-03-30",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0638742879844277451089124994",
+                    "peak": "2024-04-19",
+                    "trough": "2024-09-11",
+                    "recovery": "2024-09-30",
+                    "troughToRecoverySessions": 11,
+                    "peakToRecoverySessions": 110,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0804135931925508832135210624",
+                    "peak": "2024-10-08",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-08-15",
+                    "troughToRecoverySessions": 90,
+                    "peakToRecoverySessions": 211,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": -79
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 136,
+            "unrecoveredAtMaturity": 35,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 11,
+              "median": 35.0,
+              "p90NearestRank": 35,
+              "maximum": 35
+            },
+            "peakToRecoverySessions": {
+              "minimum": 62,
+              "median": 108.0,
+              "p90NearestRank": 110,
+              "maximum": 110
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 1,
+              "median": 18,
+              "p90NearestRank": 32,
+              "maximum": 34
+            },
+            "deepestWindow": {
+              "start": "2024-08-30",
+              "end": "2026-08-31",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0666309133913237044658599790",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0805058494494444012101919412",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-08-19",
+              "end": "2026-08-19",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0664170584023199276444579375",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0802137541512556264320138190",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-08-15",
+              "end": "2026-08-17",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0664406371310322772733808267",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 34
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0806226605303757463371411194",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 124,
+            "unrecoveredAtMaturity": 47,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 88,
+              "median": 90.0,
+              "p90NearestRank": 90,
+              "maximum": 90
+            },
+            "peakToRecoverySessions": {
+              "minimum": 209,
+              "median": 211.0,
+              "p90NearestRank": 211,
+              "maximum": 211
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 1,
+              "p90NearestRank": 8,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-11-27",
+              "end": "2026-11-27",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0662529096881854415848367354",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126889705887356279604002975",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-03-28",
+              "end": "2026-03-30",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0638742879844277451089124994",
+                "peak": "2024-04-19",
+                "trough": "2024-09-11",
+                "recovery": "2024-09-30",
+                "troughToRecoverySessions": 11,
+                "peakToRecoverySessions": 110,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0804135931925508832135210624",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0662393916176554349643462811",
+                "peak": "2026-03-12",
+                "trough": "2026-06-30",
+                "recovery": "2026-08-18",
+                "troughToRecoverySessions": 35,
+                "peakToRecoverySessions": 108,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          }
+        },
+        "hang_seng_tech": {
+          "benchmark": "hong_kong_stock",
+          "weights": {
+            "reference": {
+              "159920": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "513180": "0.5",
+              "511010": "0.5"
+            }
+          },
+          "windows": 171,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 56,
+                "unrecovered": 115,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 0,
+              "candidateEarlierDate": 0,
+              "sameDate": 0,
+              "referenceEarlierDate": 0,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 0,
+              "medianCandidateMinusReferenceSessions": null,
+              "largestAbsoluteDurationGap": null
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 0,
+            "unrecoveredAtMaturity": 171,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": null,
+            "peakToRecoverySessions": null,
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 11,
+              "p90NearestRank": 48,
+              "maximum": 65
+            },
+            "deepestWindow": {
+              "start": "2024-12-02",
+              "end": "2026-12-02",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2886211552606642561146739664",
+                "peak": "2025-10-09",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 5
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1148315669801076139429422815",
+                "peak": "2026-01-29",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 5
+              }
+            },
+            "longestRecoveredWindow": null,
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-09-25",
+              "end": "2026-09-28",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2017806690182456047014456355",
+                "peak": "2025-10-09",
+                "trough": "2026-06-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 65
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1018166606615144912083755124",
+                "peak": "2026-01-29",
+                "trough": "2026-06-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 65
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 56,
+            "unrecoveredAtMaturity": 115,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 66,
+              "median": 66.0,
+              "p90NearestRank": 66,
+              "maximum": 68
+            },
+            "peakToRecoverySessions": {
+              "minimum": 80,
+              "median": 80.0,
+              "p90NearestRank": 80,
+              "maximum": 82
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 40,
+              "p90NearestRank": 87,
+              "maximum": 98
+            },
+            "deepestWindow": {
+              "start": "2024-12-09",
+              "end": "2026-12-09",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2882073518981727815985012507",
+                "peak": "2025-10-09",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1154129442567536847235752594",
+                "peak": "2026-01-29",
+                "trough": "2026-11-25",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-05-16",
+              "end": "2026-05-18",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1646408024155323086721335360",
+                "peak": "2025-10-09",
+                "trough": "2026-04-03",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 27
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0865223380443830123467130943",
+                "peak": "2025-03-19",
+                "trough": "2025-04-09",
+                "recovery": "2025-07-18",
+                "troughToRecoverySessions": 68,
+                "peakToRecoverySessions": 82,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-19",
+              "end": "2026-11-19",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.2627542277883926390176071928",
+                "peak": "2025-10-09",
+                "trough": "2026-11-19",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 0
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1022631547370056730952597518",
+                "peak": "2026-01-29",
+                "trough": "2026-06-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 98
+              }
+            }
+          }
+        },
+        "long_government": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510300": "0.5",
+              "511130": "0.5"
+            }
+          },
+          "windows": 171,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 124,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 0,
+                "unrecovered": 47,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 124,
+              "candidateEarlierDate": 124,
+              "sameDate": 0,
+              "referenceEarlierDate": 0,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 124,
+              "medianCandidateMinusReferenceSessions": 76.0,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2024-09-26",
+                  "end": "2026-09-28",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0615659709758191239934741486",
+                    "peak": "2024-10-08",
+                    "trough": "2024-10-17",
+                    "recovery": "2025-07-03",
+                    "troughToRecoverySessions": 173,
+                    "peakToRecoverySessions": 180,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0787002876942589745537229293",
+                    "peak": "2024-10-08",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-08-13",
+                    "troughToRecoverySessions": 88,
+                    "peakToRecoverySessions": 209,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 85
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 124,
+            "unrecoveredAtMaturity": 47,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 166,
+              "median": 166.0,
+              "p90NearestRank": 167,
+              "maximum": 173
+            },
+            "peakToRecoverySessions": {
+              "minimum": 173,
+              "median": 173.0,
+              "p90NearestRank": 174,
+              "maximum": 180
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 2,
+              "p90NearestRank": 8,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-11-29",
+              "end": "2026-11-30",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1003007777573778784656476817",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 2
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126616952436092514343185085",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 2
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-09-26",
+              "end": "2026-09-28",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0615659709758191239934741486",
+                "peak": "2024-10-08",
+                "trough": "2024-10-17",
+                "recovery": "2025-07-03",
+                "troughToRecoverySessions": 173,
+                "peakToRecoverySessions": 180,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0787002876942589745537229293",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-13",
+                "troughToRecoverySessions": 88,
+                "peakToRecoverySessions": 209,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0908080467190984857377626482",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 124,
+            "unrecoveredAtMaturity": 47,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 88,
+              "median": 90.0,
+              "p90NearestRank": 90,
+              "maximum": 90
+            },
+            "peakToRecoverySessions": {
+              "minimum": 209,
+              "median": 211.0,
+              "p90NearestRank": 211,
+              "maximum": 211
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 1,
+              "p90NearestRank": 8,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-11-27",
+              "end": "2026-11-27",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1000454868740502382570503159",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126889705887356279604002975",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-03-28",
+              "end": "2026-03-30",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0631514699868852288946850164",
+                "peak": "2024-10-08",
+                "trough": "2024-10-17",
+                "recovery": "2025-06-25",
+                "troughToRecoverySessions": 167,
+                "peakToRecoverySessions": 174,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0804135931925508832135210624",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.0908080467190984857377626482",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          }
+        },
+        "gold": {
+          "benchmark": "domestic_stock",
+          "weights": {
+            "reference": {
+              "510300": "0.5",
+              "511010": "0.5"
+            },
+            "candidate": {
+              "510300": "0.45",
+              "511010": "0.45",
+              "518880": "0.1"
+            }
+          },
+          "windows": 171,
+          "paired": {
+            "states": {
+              "recovered": {
+                "recovered": 121,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              },
+              "unrecovered": {
+                "recovered": 3,
+                "unrecovered": 47,
+                "no_drawdown": 0
+              },
+              "no_drawdown": {
+                "recovered": 0,
+                "unrecovered": 0,
+                "no_drawdown": 0
+              }
+            },
+            "bothRecovered": {
+              "count": 121,
+              "candidateEarlierDate": 121,
+              "sameDate": 0,
+              "referenceEarlierDate": 0,
+              "candidateFasterFromOwnTrough": 0,
+              "sameTroughToRecoverySessions": 0,
+              "referenceFasterFromOwnTrough": 121,
+              "medianCandidateMinusReferenceSessions": 84,
+              "largestAbsoluteDurationGap": {
+                "window": {
+                  "start": "2024-09-09",
+                  "end": "2026-09-09",
+                  "candidate": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0594941344541008725334217786",
+                    "peak": "2024-10-08",
+                    "trough": "2024-10-17",
+                    "recovery": "2025-07-08",
+                    "troughToRecoverySessions": 176,
+                    "peakToRecoverySessions": 183,
+                    "observedSinceTroughSessions": null
+                  },
+                  "reference": {
+                    "state": "recovered",
+                    "maxDrawdown": "-0.0816218067951881083739061625",
+                    "peak": "2024-10-08",
+                    "trough": "2025-04-07",
+                    "recovery": "2025-08-15",
+                    "troughToRecoverySessions": 90,
+                    "peakToRecoverySessions": 211,
+                    "observedSinceTroughSessions": null
+                  }
+                },
+                "candidateMinusReferenceSessions": 86
+              }
+            }
+          },
+          "candidate": {
+            "recoveredByMaturity": 121,
+            "unrecoveredAtMaturity": 50,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 173,
+              "median": 174,
+              "p90NearestRank": 174,
+              "maximum": 176
+            },
+            "peakToRecoverySessions": {
+              "minimum": 180,
+              "median": 181,
+              "p90NearestRank": 181,
+              "maximum": 183
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 1.0,
+              "p90NearestRank": 7,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-12-06",
+              "end": "2026-12-07",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1196201397718556587183253801",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1125866826919275384092292851",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 7
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-09-09",
+              "end": "2026-09-09",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0594941344541008725334217786",
+                "peak": "2024-10-08",
+                "trough": "2024-10-17",
+                "recovery": "2025-07-08",
+                "troughToRecoverySessions": 176,
+                "peakToRecoverySessions": 183,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0816218067951881083739061625",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1000980824613981580471880296",
+                "peak": "2026-05-13",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          },
+          "reference": {
+            "recoveredByMaturity": 124,
+            "unrecoveredAtMaturity": 47,
+            "noDrawdownWindows": 0,
+            "troughToRecoverySessions": {
+              "minimum": 88,
+              "median": 90.0,
+              "p90NearestRank": 90,
+              "maximum": 90
+            },
+            "peakToRecoverySessions": {
+              "minimum": 209,
+              "median": 211.0,
+              "p90NearestRank": 211,
+              "maximum": 211
+            },
+            "observedSinceTroughSessions": {
+              "minimum": 0,
+              "median": 1,
+              "p90NearestRank": 8,
+              "maximum": 10
+            },
+            "deepestWindow": {
+              "start": "2024-11-27",
+              "end": "2026-11-27",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1191093944005022302597691797",
+                "peak": "2026-05-13",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1126889705887356279604002975",
+                "peak": "2026-06-22",
+                "trough": "2026-11-26",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 1
+              }
+            },
+            "longestRecoveredWindow": {
+              "start": "2024-03-28",
+              "end": "2026-03-30",
+              "candidate": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0580607434278927372186870683",
+                "peak": "2024-10-08",
+                "trough": "2024-10-17",
+                "recovery": "2025-07-04",
+                "troughToRecoverySessions": 174,
+                "peakToRecoverySessions": 181,
+                "observedSinceTroughSessions": null
+              },
+              "reference": {
+                "state": "recovered",
+                "maxDrawdown": "-0.0804135931925508832135210624",
+                "peak": "2024-10-08",
+                "trough": "2025-04-07",
+                "recovery": "2025-08-15",
+                "troughToRecoverySessions": 90,
+                "peakToRecoverySessions": 211,
+                "observedSinceTroughSessions": null
+              }
+            },
+            "longestObservedUnrecoveredWindow": {
+              "start": "2024-11-13",
+              "end": "2026-11-13",
+              "candidate": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1000980824613981580471880296",
+                "peak": "2026-05-13",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              },
+              "reference": {
+                "state": "unrecovered",
+                "maxDrawdown": "-0.1016440715587599220308797193",
+                "peak": "2026-06-22",
+                "trough": "2026-10-30",
+                "recovery": null,
+                "troughToRecoverySessions": null,
+                "peakToRecoverySessions": null,
+                "observedSinceTroughSessions": 10
+              }
+            }
+          }
+        }
+      },
+      "excludedForNoMatureWindow": [
+        "short_government"
+      ]
+    }
+  }
+}

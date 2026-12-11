@@ -16,7 +16,7 @@ import etf_expansion_api as api
 from build_etf_nasdaq_pre_gap import opening_by_year
 from interactive_backtest import InputError, encode
 from etf_expansion_holdings import verified_fund_data
-from etf_expansion_lookthrough import ASSESSMENT, READY
+from etf_expansion_lookthrough import ASSESSMENT, NESTED_HK_READY, READY
 from etf_expansion_qualifications import qualification_scope_summary
 
 NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
@@ -594,6 +594,55 @@ class ExpansionApiTests(unittest.TestCase):
         for query in ('weights=000001:1', 'weights=510300:0.1', 'observedAt=2026-12-11T19:04:00%2B08:00'):
             with self.subTest(query=query), self.assertRaises(InputError):
                 api.answer('lookthrough', query, ROOT, READY)
+
+    def test_lookthrough_uses_september_disclosure_at_custom_weights_and_preserves_nav_categories(self):
+        observed = NESTED_HK_READY.isoformat()
+        query = urlencode(dict(asOf='2026-12-12', observedAt=observed,
+                               weights='159920:0.35,513180:0.10,511010:0.55'))
+        current = api.answer('lookthrough', query, ROOT, NESTED_HK_READY)
+        requested = current['portfolios']['requested']
+        examples = api.answer('lookthrough', '', ROOT, NESTED_HK_READY)['portfolios']
+        portfolio = examples['hk_equity']
+        archive = json.loads((ROOT / NESTED_HK_SEPTEMBER).read_bytes())
+        nested = requested['nestedFundDisclosure']
+        self.assertEqual(nested['checkedAt'], observed)
+        self.assertEqual(nested['periodEnd'], current['periodEnd'])
+        self.assertIsNone(nested['fullHoldings'])
+        self.assertEqual(len(nested['companies']), 10)
+        self.assertEqual(nested['wrapperPortfolioFraction'],
+                         requested['assetCoverage']['fundInvestment']['byFund']['513180'])
+        self.assertAlmostEqual(nested['knownCompaniesPortfolioFraction'],
+                               D(archive['reportedTopTenPortfolioPercent']) * D('0.004'), delta=D('1e-24'))
+        self.assertAlmostEqual(portfolio['nestedFundDisclosure']['knownCompaniesPortfolioFraction'],
+                               D(archive['reportedTopTenPortfolioPercent']) / 100, delta=D('1e-24'))
+        self.assertEqual(nested['knownCompaniesPortfolioFraction'] + nested['unallocatedCompaniesPortfolioFraction'],
+                         nested['wrapperPortfolioFraction'])
+        self.assertEqual(sum(nested['industriesByPortfolioFraction'].values())
+                         + nested['industryUnallocatedPortfolioFraction'], nested['wrapperPortfolioFraction'])
+        self.assertGreater(nested['industryUnallocatedPortfolioFraction'], 0)
+        self.assertAlmostEqual(sum(row['portfolioFraction'] for row in requested['assetCoverage'].values()),
+                               D(1), delta=D('1e-24'))
+        self.assertEqual(sum(row['nestedPortfolioFraction'] for row in nested['companies']),
+                         nested['knownCompaniesPortfolioFraction'])
+        tencent = next(row for row in nested['companies'] if row['stockCode'] == '00700')
+        self.assertEqual(set(tencent['directByFund']), {'159920','513180'})
+        self.assertEqual(tencent['knownCombinedFraction'],
+                         sum(tencent['directByFund'].values()) + tencent['nestedPortfolioFraction'])
+        self.assertNotIn('nestedFundDisclosure', examples['us_equity'])
+
+    def test_lookthrough_keeps_partial_disclosure_outside_its_time_and_selected_funds(self):
+        for day, instant in (('2026-12-12', NESTED_HK_READY - timedelta(microseconds=1)),
+                             ('2026-12-11', NESTED_HK_READY)):
+            query = urlencode(dict(asOf=day, observedAt=instant.isoformat()))
+            with self.subTest(day=day, instant=instant):
+                before = api.answer('lookthrough', query, ROOT, NESTED_HK_READY)
+                self.assertEqual(before['status'], 'verified')
+                self.assertNotIn('nestedFundDisclosure', before['sources'])
+                self.assertNotIn('nestedFundDisclosure', before['portfolios']['hk_equity'])
+        current = api.answer('lookthrough', 'weights=513180:1', ROOT, NESTED_HK_READY)
+        disclosure = current['portfolios']['requested']['nestedFundDisclosure']
+        self.assertEqual(disclosure['knownCompaniesInMultipleFunds'], 0)
+        self.assertTrue(all(set(row['directByFund']) == {'513180'} for row in disclosure['companies']))
 
     def test_cutoffs_and_query_rejections(self):
         old = api.answer('holdings', 'asOf=2026-10-27', ROOT, NOW)
