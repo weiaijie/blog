@@ -1,0 +1,68 @@
+"""Exercise original notice responses and the prerequisite for release."""
+from hashlib import sha256
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from etf_research.policy_events import instant
+import verify_etf_v9_announcement_refresh as refresh
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / 'reports/2026-12-12-etf-v9-notice-refresh/snapshot'
+
+
+class NoticeRefreshTests(unittest.TestCase):
+    def test_pre_registration_originals_reproduce_and_cannot_admit(self):
+        result = refresh.verify(ROOT, ARCHIVE)
+        self.assertEqual(result['state'], 'unchanged')
+        self.assertIsNone(result['registration'])
+        self.assertFalse(result['postRegistrationNoticeGate'])
+        self.assertEqual(len(result['officialCatalogs']), 6)
+        self.assertEqual(len(result['documents']), 4)
+        with self.assertRaisesRegex(ValueError, 'same completed scheduled register'):
+            refresh.check_candidate_binding(result, dict(registration={}))
+
+    def test_production_mode_waits_without_contacting_any_source(self):
+        observed = instant('2026-12-11T19:25:16+00:00')
+        with (tempfile.TemporaryDirectory() as temporary,
+              patch.object(refresh, 'clock', return_value=observed),
+              patch.object(refresh, 'capture') as capture):
+            destination = Path(temporary) / 'snapshot'
+            result = refresh.collect(ROOT, destination)
+            self.assertEqual(result['state'], 'awaiting_scheduled_registration')
+            self.assertFalse(destination.exists())
+            capture.assert_not_called()
+
+    def test_failed_registration_is_not_reported_as_upcoming(self):
+        with (tempfile.TemporaryDirectory() as temporary,
+              patch.object(refresh, 'source_registration', return_value=(dict(state='failed'), None)),
+              patch.object(refresh, 'capture') as capture):
+            destination = Path(temporary) / 'snapshot'
+            self.assertEqual(refresh.collect(ROOT, destination)['state'], 'scheduled_registration_unavailable')
+            self.assertFalse(destination.exists())
+            capture.assert_not_called()
+
+    def test_same_url_revision_and_transport_failure_are_distinct(self):
+        url = 'https://www.sse.com.cn/example.pdf'
+        time = '2026-12-11T19:25:16+00:00'
+        first = b'%PDF-old'
+        changed = b'%PDF-new'
+        previous = {url: sha256(first).hexdigest()}
+        request = dict(url=url, effective_url=url, status=200, exit_code=0, error='', bytes=len(changed),
+                       sha256=sha256(changed).hexdigest(), requested_at_utc=time)
+        result = refresh.review_documents({'document': (request, changed)}, previous)
+        self.assertEqual(result[url]['state'], 'changed_body')
+        self.assertEqual(result[url]['previousSha256'], previous[url])
+        failure = refresh.review_documents({'document': (dict(request, status=503), changed)}, previous)
+        self.assertEqual(failure[url]['state'], 'unavailable')
+
+    def test_binding_requires_identical_actual_register(self):
+        register = dict(receipt='fake-fixture', manifestSha256='a' * 64, readyAt='2026-12-12T00:15:03+00:00')
+        report = dict(marketDay='2026-12-11', registration=register, postRegistrationNoticeGate=True)
+        candidate = dict(state='isolated_provider_ready', through='2026-12-11', registration=register,
+                         sourceRegisterManifestSha256='a' * 64, candidateManifestSha256='b' * 64)
+        self.assertTrue(refresh.check_candidate_binding(report, candidate)['candidateNoticesBound'])
+        with self.assertRaisesRegex(ValueError, 'same completed scheduled register'):
+            refresh.check_candidate_binding(report, dict(candidate, sourceRegisterManifestSha256='c' * 64))

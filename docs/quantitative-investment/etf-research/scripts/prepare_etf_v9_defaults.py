@@ -53,9 +53,10 @@ def isolated_inputs(provider, scope):
         yield
 
 
-def check_defaults(folder, scope, through):
+def check_defaults(folder, scope, through, *, sealed=False):
     files = {item.name for item in folder.iterdir()}
-    if files != BUILD_FILES or any(not (folder / name).is_file() for name in files):
+    expected = BUILD_FILES | {'defaults.json', 'manifest.json'} if sealed else BUILD_FILES
+    if files != expected or any(not (folder / name).is_file() for name in files):
         raise ValueError('Incomplete default report build')
     for filename, defaults in DEFAULT_REPORTS.items():
         report = read(folder / filename)

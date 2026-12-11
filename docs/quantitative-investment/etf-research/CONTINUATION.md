@@ -1,5 +1,9 @@
 # 自主接续入口
 
+登记后的公告刷新与候选绑定通过后，以同一候选重新生成默认报告，运行 v9 对照入口核对七模型、四基准的两个持有期。结果和实际证据一同封存后再进行正式发布。[同起点复算和命令](reports/2026-12-12-etf-v9-isolated-change/README.md)
+
+12 月 11 日 v9 候选的六份目录和四份公告在 03:25 复查一致。正式 08:15 登记完成后，须再次取得目录及正文，从同一实际登记回执复算并绑定候选。任何新增、撤下、正文修订或取证失败均留证待审。[命令与原回执](reports/2026-12-12-etf-v9-notice-refresh/README.md)
+
 以后交易日的补价和正文复核按实际收报入分日登记，工作台、Agent 与五日复盘共同用原截止重算。周报首次封存后，用相同的已读回 Git 基线叠加发布包，核对运行原件、基线文件和原截止。12 月 11 日首个跨日登记仍按北京时间 08:15 实际回执验收。[逐日登记与复算](reports/2026-12-12-etf-daily-evidence/README.md) · [五日运行验收](reports/2026-12-11-expansion-review-publication/README.md)
 
 08:15 实际登记封存后，先用候选工具与计算验收确认四只 ETF 的准入，再以同一封存候选生成隔离默认报告。随后用工作台脚本验证登记和独立发布两个阶段，并准备不可覆盖的候选登记。v8 四份报告已复算一致，生产三宽与 Agent 的登记前状态已对账。[默认报告与命令](reports/2026-12-12-etf-v9-isolated-defaults/README.md) · [工作台验收](reports/2026-12-12-expansion-first-pair-browser-preflight/README.md) · [回证与登记](reports/2026-12-12-etf-release-registry-preflight/README.md)

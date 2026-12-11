@@ -28,15 +28,16 @@ NOTES = [
 ]
 
 
-def checked_versions(previous=before):
+def checked_versions(previous=before, following=after):
     prior = previous.THROUGH
     old, old_audit, (old_volume, _) = previous.admitted()
-    new, audit, (new_volume, _) = after.admitted()
+    new, audit, (new_volume, _) = following.admitted()
     old_base, old_calendar, old_bars, old_halts = old
     new_base, new_calendar, new_bars, new_halts = new
     if (old_base.sessions != tuple(day for day in new_base.sessions if day <= prior)
             or old_calendar != tuple(day for day in new_calendar if day <= prior)
             or old_base.dividends != new_base.dividends or old_bars.keys() != new_bars.keys()
+            or old_volume.keys() != new_volume.keys()
             or old_halts != {event for event in new_halts if event[0] <= prior}):
         raise ValueError('December previous session or accounting scope differs')
     for code, quotes in old_bars.items():
@@ -45,7 +46,7 @@ def checked_versions(previous=before):
     for code, values in old_volume.items():
         if values != {day:value for day,value in new_volume[code].items() if day <= prior}:
             raise ValueError('December prior volumes differ: ' + code)
-    if old_audit['through'] != str(prior) or audit['through'] != str(THROUGH):
+    if old_audit['through'] != str(prior) or audit['through'] != str(following.THROUGH):
         raise ValueError('December data profile does not match its admitted dates')
     return new_base.sessions, new_calendar, audit, new_halts-old_halts
 
@@ -54,6 +55,10 @@ def metrics_for_home(profile):
     end = str(data_module(profile).THROUGH)
     methods = api.calculate('method-windows', dict(change.method_windows.DEFAULTS, end=end), profile)
     technical = api.calculate('technical-factors', dict(change.factor_lab.DEFAULTS, end=end), profile)
+    return default_metrics(methods, technical)
+
+
+def default_metrics(methods, technical):
     return {year: dict(technical['periods'][year], **methods['periods'][year]) for year in ('1','2')}
 
 
@@ -83,10 +88,11 @@ def market_prior(scenario, days, profile=DEC09):
     return rows
 
 
-def control(scenario, cases, *, start=PRIOR, halt=THROUGH, prior=PRIOR):
-    with using(DEC10):
-        actual, orders = change.cross_book(scenario, start, THROUGH)
-        hypothetical, alt_orders = change.cross_book(scenario, start, THROUGH, True, prior_end=prior, through=THROUGH)
+def control(scenario, cases, *, start=PRIOR, halt=THROUGH, prior=PRIOR, through=THROUGH,
+            profile=DEC10, replay_context=using):
+    with replay_context(profile):
+        actual, orders = change.cross_book(scenario, start, through)
+        hypothetical, alt_orders = change.cross_book(scenario, start, through, True, prior_end=prior, through=through)
     blocked = [order for order in orders if order['reason'] == 'opening_halt' and order['day'] == halt]
     if not blocked:
         if orders != alt_orders or actual != hypothetical:
@@ -96,7 +102,7 @@ def control(scenario, cases, *, start=PRIOR, halt=THROUGH, prior=PRIOR):
     if order['symbol'] != '513500' or order['filled'] != 0:
         raise ValueError('Unexpected control order')
     difference = actual[-1]['equity']-hypothetical[-1]['equity']
-    return dict(case=case_at(cases, scenario, start, THROUGH, 0, 'diagnostic', DEC10),
+    return dict(case=case_at(cases, scenario, start, through, 0, 'diagnostic', profile),
                 scenario=scenario['id'], label=scenario['label'], order=order,
                 actualOrders=orders, diagnosticOrders=alt_orders,
                 closeEffect=actual[1]['equity']-hypothetical[1]['equity'], endingEffect=difference)
@@ -116,17 +122,24 @@ def home_period(baseline, published, rows, prior_maturities):
                 haltChangedWindows=0)
 
 
-def build():
-    domestic_days, common_days, audit, new_halts = checked_versions()
-    if (audit['priorThrough'] != str(PRIOR) or audit['addedSessions'] != [str(THROUGH)]
-            or audit['openingHalts'] != [str(THROUGH)] or new_halts != {(THROUGH,'513500')}):
+def build_comparison(previous, following, prior_profile, next_profile, home_before, home_after,
+                     *, notices=None, notes=NOTES, replay_context=using):
+    prior, through = previous.THROUGH, following.THROUGH
+    domestic_days, common_days, audit, new_halts = checked_versions(previous, following)
+    if (audit['priorThrough'] != str(prior) or audit['addedSessions'] != [str(through)]
+            or audit['openingHalts'] != [str(through)] or new_halts != {(through,'513500')}
+            or tuple(day for day in domestic_days if day > prior) != (through,)
+            or tuple(day for day in common_days if day > prior) != (through,)):
         raise ValueError('December new verified date or opening halt differs')
-    home_before, home_after = metrics_for_home(DEC09), metrics_for_home(DEC10)
+    warnings = [row for row in (audit['notices'] if notices is None else notices)
+                if row['symbol']=='513500' and row['kind']=='opening_halt_until_10:30']
+    if len(warnings) != 1 or warnings[0]['date'] != str(through):
+        raise ValueError('December halt announcement differs')
     cases, results, controls = {}, [], []
     for scenario in change.SCENARIOS.values():
         home = scenario['group'] == 'domestic'
         days = tuple(day for day in (domestic_days if home else common_days) if str(day) >= scenario['start'])
-        previous_days = tuple(day for day in days if day <= PRIOR)
+        previous_days = tuple(day for day in days if day <= prior)
         old_dates = {(session[0], session[index], years) for session, ends in entry_schedule(previous_days)
                      for years,index in ends.items()}
         schedule = {(session[0], session[index], years) for session, ends in entry_schedule(days)
@@ -134,11 +147,11 @@ def build():
         difference = sorted(schedule-old_dates)
         if not old_dates <= schedule or len(difference) != 2 or {y for _,_,y in difference} != {1,2}:
             raise ValueError('December maturity schedule did not grow by one per horizon')
-        old = [] if home else market_prior(scenario, previous_days)
+        old = [] if home else market_prior(scenario, previous_days, prior_profile)
         periods, blocked_total = {}, 0
-        with using(DEC10):
+        with replay_context(next_profile):
             for start, end, years in difference:
-                if end != THROUGH:
+                if end != through:
                     raise ValueError('Unexpected new maturity date')
                 if home:
                     frame = change.model_replay.replay(change.replay_params(scenario,start,end))['frames'][-1]
@@ -149,34 +162,38 @@ def build():
                     blocked = []
                 else:
                     ledger, orders = change.cross_book(scenario,start,end)
-                    relaxed, _ = change.cross_book(scenario,start,end,True,prior_end=PRIOR,through=THROUGH)
+                    relaxed, _ = change.cross_book(scenario,start,end,True,prior_end=prior,through=through)
                     actual = next(measure_entry(ledger,{years:len(ledger)-1},change.CAPITAL))
                     alternative = next(measure_entry(relaxed,{years:len(relaxed)-1},change.CAPITAL))
                     if old_dates != {(r['start'], r['end'], r['years']) for r in old}:
                         raise ValueError('December prior market windows do not match calendar')
                     baseline = [r for r in old if r['years'] == years]
                     period = change.compare_cohorts(baseline,baseline+[actual],baseline+[alternative])
-                    blocked = [o for o in orders if o['day'] == THROUGH and o['reason'] == 'opening_halt']
+                    blocked = [o for o in orders if o['day'] == through and o['reason'] == 'opening_halt']
                 blocked_total += len(blocked)
-                code = case_at(cases,scenario,start,end,years,'new',DEC10)
+                code = case_at(cases,scenario,start,end,years,'new',next_profile)
                 period['newWindows'] = [dict(actual,case=code,blockedOrders=len(blocked),orders=blocked,
                                              haltEffectPnl=actual['pnl']-alternative['pnl'])]
-                for label, profile in (('before',DEC09),('after',DEC10)):
+                for label, profile in (('before',prior_profile),('after',next_profile)):
                     point = period[label]
                     point['worstCase'] = case_at(cases,scenario,point['worstStart'],point['worstEnd'],years,
                                                   'worst-'+label,profile)
                 periods[years] = period
         if not home:
-            diagnostic = control(scenario,cases)
+            diagnostic = control(scenario, cases, start=prior, halt=through, prior=prior, through=through,
+                                 profile=next_profile, replay_context=replay_context)
             if diagnostic:
                 controls.append(diagnostic)
         results.append(dict(scenario,periods=periods,newHaltBlockedOrders=blocked_total))
-    warnings = [row for row in audit['notices'] if row['symbol']=='513500' and row['kind']=='opening_halt_until_10:30']
-    if len(warnings) != 1 or len(controls) != 2:
-        raise ValueError('December halt announcement or controls differ')
-    return dict(schemaVersion=2,oldThrough=str(PRIOR),newThrough=str(THROUGH),newSessions=audit['addedSessions'],
+    if len(controls) != 2:
+        raise ValueError('December halt controls differ')
+    return dict(schemaVersion=2,oldThrough=str(prior),newThrough=str(through),newSessions=audit['addedSessions'],
                 capital=str(change.CAPITAL),fees='base',annualTarget='0.04',scenarios=results,cases=cases,
-                openingHalts=audit['openingHalts'],controls=controls,haltNotices=warnings,notes=NOTES)
+                openingHalts=audit['openingHalts'],controls=controls,haltNotices=warnings,notes=notes)
+
+
+def build():
+    return build_comparison(before, after, DEC09, DEC10, metrics_for_home(DEC09), metrics_for_home(DEC10))
 
 
 @lru_cache(maxsize=1)

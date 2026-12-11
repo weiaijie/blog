@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "fund": "159920",
+  "valuationDay": "2026-12-11",
+  "checkedAt": "2026-12-11T19:27:29.728803+00:00",
+  "documents": {
+    "prospectus.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-20/1225429219.PDF",
+      "requestedAt": "2026-12-11T19:25:17.801836+00:00",
+      "status": 200,
+      "finalUrl": "https://static.cninfo.com.cn/finalpage/2026-07-20/1225429219.PDF",
+      "contentType": "application/pdf",
+      "lastModified": "Sun, 19 Jul 2026 09:00:27 GMT",
+      "observedAt": "2026-12-11T19:25:17.968022+00:00",
+      "byteLength": 968582,
+      "sha256": "98a30e27fc065279ad1d8a0396dd59336e289de2a924653a6a1315343cecf631"
+    },
+    "manager.html": {
+      "url": "https://www.chinaamc.com/product/publishGgList.do?fundcode=159920",
+      "requestedAt": "2026-12-11T19:25:17.969733+00:00",
+      "status": 200,
+      "finalUrl": "https://www.chinaamc.com/product/publishGgList.do?fundcode=159920",
+      "contentType": "text/html;charset=utf-8",
+      "lastModified": null,
+      "observedAt": "2026-12-11T19:25:18.220627+00:00",
+      "byteLength": 22586,
+      "sha256": "399fe29003494455b8cff8889530cf990e9daa7a399dbb31b336a739764fb394"
+    },
+    "issuer-announcement.html": {
+      "url": "https://www.chinaamc.com/c/2026-07-20/994047.shtml",
+      "requestedAt": "2026-12-11T19:26:25.456028+00:00",
+      "status": 200,
+      "finalUrl": "https://www.chinaamc.com/c/2026-07-20/994047.shtml",
+      "contentType": "text/html",
+      "lastModified": null,
+      "observedAt": "2026-12-11T19:26:25.643678+00:00",
+      "byteLength": 23280,
+      "sha256": "1544a32a898908e1f914397c735af87386ec7f565f801858ed821369ed745e0d"
+    },
+    "issuer-prospectus.pdf": {
+      "url": "https://www.chinaamc.com/upload/resources/file/2026/07/20/794ad3cf4e4941b0a65e89ecddbbf5b8.pdf",
+      "requestedAt": "2026-12-11T19:26:25.644258+00:00",
+      "status": 200,
+      "finalUrl": "https://www.chinaamc.com/upload/resources/file/2026/07/20/794ad3cf4e4941b0a65e89ecddbbf5b8.pdf",
+      "contentType": "application/pdf",
+      "lastModified": "Fri, 17 Jul 2026 09:34:56 GMT",
+      "observedAt": "2026-12-11T19:26:26.132327+00:00",
+      "byteLength": 1498443,
+      "sha256": "a2e2b4855aaf118b35e4edeb26c1cccc72d4fa9e5c75894a16a57cb152337235"
+    },
+    "hkex-hours.html": {
+      "url": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+      "requestedAt": "2026-12-11T19:26:26.134072+00:00",
+      "status": 200,
+      "finalUrl": "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "observedAt": "2026-12-11T19:26:27.597870+00:00",
+      "byteLength": 244150,
+      "sha256": "4dd555bccb0bf447e34e633050a036ee438ba809ffe0d7a0da40fa8834681f9f"
+    }
+  },
+  "marketSources": {
+    "minutes": {
+      "path": "../2026-12-11-hk-etf-nav-public-chronology/observations.json",
+      "sha256": "a00a74afa482675d18ae2e00327902e332c37f8e195260383f48da19aad62a1b"
+    },
+    "eveningNav": {
+      "path": "../2026-12-11-hk-etf-nav-evening/nav.json",
+      "sha256": "4fd4a8b5290f1bfb115634158ce851fcf2cf994c93c4e57b6a5eec621356b2b3"
+    },
+    "cfets": {
+      "path": "../2026-12-11-etf-cross-border-timing/fx.json",
+      "sha256": "f8f7bdcbe2d21ec326b5c747de31decad92a7b8e8e06c704fb2bc0389229283b"
+    }
+  },
+  "rules": {
+    "effectiveDate": "2026-07-20",
+    "iopv": {
+      "pdfPage": 37,
+      "printedPage": 33,
+      "decimals": 3,
+      "rounding": "half_up",
+      "fxBasis": "intraday_fair_value",
+      "actualFx": null
+    },
+    "officialNav": {
+      "pdfPages": [
+        41,
+        51,
+        52,
+        53,
+        58
+      ],
+      "printedPages": [
+        37,
+        47,
+        48,
+        49,
+        54
+      ],
+      "decimals": 4,
+      "listedEquityBasis": "listing_market_close",
+      "fxBasis": "pboc_or_authorized_central_parity",
+      "permittedFairValueException": true,
+      "actualFx": null
+    },
+    "pcfCashDifference": {
+      "pdfPage": 45,
+      "printedPage": 41,
+      "replaceableSecuritiesBasketFxBasis": "valuation_day_central_parity",
+      "disclosure": "T+1_PCF"
+    }
+  },
+  "close": {
+    "marketMinute": "2026-12-11T15:00+08:00",
+    "marketCny": "1.3050",
+    "minuteIopvCny": "1.306",
+    "marketVsMinuteIopvPct": "-0.076570",
+    "minuteEvidenceReceivedAt": "2026-12-11T19:39:29.802000+08:00",
+    "dailyVendorIopvCny": "1.3063",
+    "iopvFirstDisseminationAt": null,
+    "latestPublishedNavAt1500Cny": null,
+    "sameDayNavFirstPublicationAt": null,
+    "pcfPreviousValuationDay": "2026-12-10",
+    "pcfPreviousValuationNavCny": "1.3243",
+    "pcfExchangeLastModifiedAt": "2026-12-11T08:11:31+08:00",
+    "pcfFirstPublicationAt": null,
+    "sameDayNavCny": "1.3127",
+    "sameDayNavManagerAbsentAt": "2026-12-11T11:34:50.429+00:00",
+    "sameDayNavManagerObservedAt": "2026-12-11T20:19:18.496268+08:00",
+    "sameDayNavIndependentlyVerifiedBy": "2026-12-11T20:20:29.777354+08:00",
+    "marketVsLaterNavPct": "-0.586577",
+    "hkdCnyCentralParity": "0.85653",
+    "hkdCnyReferenceAt1500": "0.85264",
+    "hkdCnyReferenceAt1600": "0.85287"
+  }
+}

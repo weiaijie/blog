@@ -1,5 +1,9 @@
 # 项目计划与当前状态
 
+七个模型、四组基准的逐日起点版本对照已复用至 v9 准备入口。全量复算 v7→v8 的 22 个新增到期窗口与封存对照逐字节相同。v9 结果封存绑定同一候选的默认报告、实际登记和登记后公告正文复核。[同起点复算和命令](reports/2026-12-12-etf-v9-isolated-change/README.md)
+
+12 月 12 日 03:25 重新收报核对六份官方公告目录和四份正文，目录和正文均与原件一致。新增跨登记后的真实收报和候选绑定检查。同周期的恒生 ETF 盘中 IOPV 与正式净值使用不同汇率规则，实际盘中取价流水继续待证。上证红利同期指数权重仍未知。[公告重新收报](reports/2026-12-12-etf-v9-notice-refresh/README.md) · [恒生 ETF 估值规则](reports/2026-12-12-159920-close-pricing-rules/README.md) · [上证红利原件](reports/2026-12-12-sse-dividend-sgx-source-controls/README.md)
+
 扩容补价和公告正文可按各交易日的定时回执及真实复核时点登记。三批已封存搜狐原件复算确认三只补价，首日正式结果保留完整 12/12。五日复盘恢复包开始记录所需 Git 文件和摘要。纳指 ETF 已审公告 715 条、正式分红零次，全段模拟仍待成交额原件。恒生两项同期指数仍缺原权重，覆盖 3/8。[逐日证据](reports/2026-12-12-etf-daily-evidence/README.md) · [恒生指数补查](reports/2026-12-12-hk-index-issuer-filing-controls/README.md)
 
 三路并行复核已完成。v8 从原始证据重算四份文件，结果与 GitHub 逐字节一致。桌面及手机验证生产 v8 和 Agent 状态对齐。v9 的隔离默认报告及两阶段工作台验收入口已准备，等待正式登记。950175 高精度历史日线依旧缺证。[默认报告](reports/2026-12-12-etf-v9-isolated-defaults/README.md) · [工作台预验收](reports/2026-12-12-expansion-first-pair-browser-preflight/README.md) · [指数通与公开点位](reports/2026-12-12-950175-index-feed-controls/README.md)
