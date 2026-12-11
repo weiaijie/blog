@@ -9,6 +9,7 @@ import {
   type Horizon, type WorstWindow,
 } from '../expansionComparison';
 import type {Line} from './Chart.vue';
+import ExpansionRecovery from './ExpansionRecovery.vue';
 
 type ReplayKind = 'worst'|ComparisonSide;
 
@@ -223,6 +224,7 @@ onBeforeUnmount(()=>{
           </template>
           <p v-else class="muted">该方案没有进入满 {{horizon}} 年的共同窗口。</p>
         </section>
+        <ExpansionRecovery :comparison="selected" :years="horizon" :keys="commonCohort?.keys" @replay="loadDetail" />
         <p v-if="detailError" class="notice" role="alert">{{detailError}}</p>
         <section v-if="windowDetail" class="worst-window" aria-labelledby="expansion-worst-title">
           <h3 id="expansion-worst-title">{{replayTitle}} · {{windowDetail.start}} 至 {{windowDetail.end}}</h3>

@@ -36,7 +36,7 @@ export type DrawdownReplay = WorstWindow & {
   side:ComparisonSide; commonCount:number; summary:Record<ComparisonSide,CommonDrawdown>;
 };
 export type CommonCohort = {
-  windowCount:number; comparisonCount:number;
+  windowCount:number; comparisonCount:number; keys?:[string,string][];
   comparisons:Partial<Record<string, Record<ComparisonSide, {deepestWindow:CommonDrawdown|null}>>>;
 };
 export type CommonWindowsReport = {cohorts:Record<Horizon, CommonCohort>};

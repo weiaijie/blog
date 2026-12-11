@@ -1,4 +1,5 @@
 """Read-only workbench and Agent views of ETF expansion evidence."""
+import csv
 from datetime import date
 from decimal import Decimal
 from hashlib import sha256
@@ -17,7 +18,8 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
-    'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
+    'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
+    'holdings-coverage',
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-nested-hk',
     'holdings-nested-hk-september',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
@@ -46,6 +48,7 @@ PAIR_RELEASES = {
 }
 DRAWDOWN_REPLAYS = 'reports/2026-12-11-expansion-drawdown-replays'
 DRAWDOWN_MANIFEST_SHA = 'fe821989f7209535d5687d6a270d1b1d15fbc7a0ba520a6a4bf1af2850a6ae95'
+RECOVERY_WINDOWS = 'reports/2026-12-12-expansion-recovery-windows'
 NASDAQ_SCOPE = 'reports/2026-12-11-nasdaq-post-gap/release'
 NASDAQ_SCOPE_MANIFEST_SHA = '0475a40d7f5cca1003102f463af76c80fa1c624339041caf93765b6327f44422'
 NASDAQ_PRE_GAP = 'reports/2026-12-11-nasdaq-pre-gap/release'
@@ -58,6 +61,10 @@ ARCHIVED_STUDIES = {
     'common-windows': (
         'reports/2026-12-11-expansion-pair-scope/comparisons.json',
         '80cf303eb97a9c5f94e68d6e5cdeb2f900bc3015fefe7aa73619049a9e462e9a',
+    ),
+    'recovery-windows': (
+        RECOVERY_WINDOWS + '/results.json',
+        '17be37356c3421dc3cb6731b5a093554523cf512e01e62965f13f5dd57db194d',
     ),
     'holdings-coverage': (
         'reports/2026-12-11-etf-holdings-nav-coverage/coverage.json',
@@ -242,6 +249,69 @@ def drawdown_window(root, query):
     return dict(replay, side=side, commonCount=cohort['windowCount'])
 
 
+def recovery_side(row, side):
+    maximum_drawdown_pct = row[f'{side}_maxDrawdown']
+    fields = {key: row[f'{side}_{key}'] or None for key in ('state', 'peak', 'trough', 'recovery')}
+    for key in ('troughToRecoverySessions', 'peakToRecoverySessions', 'observedSinceTroughSessions'):
+        fields[key] = int(row[f'{side}_{key}']) if row[f'{side}_{key}'] else None
+    return dict(fields, maxDrawdownPct=maximum_drawdown_pct, maxDrawdown=str(Decimal(maximum_drawdown_pct) / 100))
+
+
+def recovery_windows(root, query):
+    params = request_params(query, (), ('case', 'years', 'start'))
+    case, years, start = (params.get(key) for key in ('case', 'years', 'start'))
+    if years is not None and years not in ('1', '2'):
+        raise InputError('持有期须为 1 年或 2 年。')
+    if start is not None and (case is None or years is None):
+        raise InputError('查询起点须同时提供组合和持有期。')
+    if start is not None:
+        try:
+            start_day = date.fromisoformat(start)
+        except ValueError as exc:
+            raise InputError('请使用 YYYY-MM-DD 作为窗口起点。') from exc
+        if start_day.isoformat() != start:
+            raise InputError('请使用 YYYY-MM-DD 作为窗口起点。')
+
+    report = archived_study(root, 'recovery-windows', '')
+    if (report['commonWindowsSha256'], report['deepestReplaysManifestSha256']) != (
+        ARCHIVED_STUDIES['common-windows'][1], DRAWDOWN_MANIFEST_SHA,
+    ):
+        raise ValueError('ETF recovery summary differs from the frozen replay archives')
+    if not params:
+        return report
+    cohorts = {}
+    for term, cohort in report['cohorts'].items():
+        if years is not None and term != years:
+            continue
+        groups = cohort['comparisons']
+        if case is None:
+            cohorts[term] = cohort
+        elif case in groups:
+            cohorts[term] = dict(cohort, comparisons={case: groups[case]}, comparisonCount=1,
+                                 excludedForNoMatureWindow=[])
+    if not cohorts:
+        raise InputError('该组合在所选期限没有已核验的共同窗口。')
+    if start is None:
+        paired = sum(cohort['windowCount'] * cohort['comparisonCount'] for cohort in cohorts.values())
+        groups = sum(cohort['comparisonCount'] for cohort in cohorts.values())
+        return dict(report, cohorts=cohorts, pairedWindowCount=paired, sideWindowCount=paired * 2,
+                    verifiedDeepestSelections=groups * 2)
+
+    body = (root / RECOVERY_WINDOWS / 'windows.csv').read_bytes()
+    if sha256(body).hexdigest() != report['windowsCsvSha256']:
+        raise ValueError('ETF recovery windows digest differs')
+    rows = csv.DictReader(body.decode('utf-8').splitlines())
+    matches = [r for r in rows if (r['comparison'], r['years'], r['start']) == (case, years, start)]
+    if not matches:
+        raise InputError('该起点没有已核验的共同窗口。')
+    if len(matches) != 1:
+        raise ValueError('Duplicate archived ETF recovery window')
+    row = matches[0]
+    return dict(schemaVersion=report['schemaVersion'], through=report['through'],
+                comparison=case, years=int(years), start=start, end=row['end'],
+                candidate=recovery_side(row, 'candidate'), reference=recovery_side(row, 'reference'))
+
+
 def answer(view, query, root, now):
     if view in TIMED_ARCHIVED_STUDIES:
         params = request_params(query, (), ('asOf', 'observedAt'))
@@ -254,6 +324,8 @@ def answer(view, query, root, now):
             return dict(status='not_yet_available', periodEnd=report['periodEnd'], checkedAt=report['checkedAt'],
                         scope=report['scope'], **clock)
         return dict(report, status='verified', **clock)
+    if view == 'recovery-windows':
+        return recovery_windows(root, query)
     if view in ARCHIVED_STUDIES:
         return archived_study(root, view, query)
     if view in ('nasdaq-scope', 'nasdaq-scope-worst'):

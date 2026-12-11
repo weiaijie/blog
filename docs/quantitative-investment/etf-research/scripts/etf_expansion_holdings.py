@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 
 from pypdf import PdfReader
@@ -40,6 +41,7 @@ HK_EQUITY = ('159920', '513180')
 GOVERNMENT = ('511010', '511160', '511130')
 GOLD = ('518880',)
 CANDIDATES = (*CN_EQUITY[1:], *US_EQUITY[1:], *HK_EQUITY[1:], *GOVERNMENT[1:], *GOLD)
+_fund_data_lock = Lock()
 
 HK_TECH = (
     ('09999', '网易'), ('00700', '腾讯控股'), ('09988', '阿里巴巴'), ('03690', '美团'),
@@ -386,7 +388,9 @@ def build(as_of, weights=None, *, observed=None):
         metadata.update(observedAt=observed.isoformat(), readyAt=EVIDENCE_READY.isoformat())
     if as_of < usable or (observed is not None and not evidence_available(as_of, observed)):
         return dict(metadata, status='not_yet_available', funds={}, portfolios={})
-    funds, identities = verified_fund_data()
+    # A cold cache can otherwise parse the same sealed reports for several requests.
+    with _fund_data_lock:
+        funds, identities = verified_fund_data()
     if observed is not None:
         # Preserve legacy sealed JSON and add accurately named timing fields to point-in-time reads.
         funds = {code: dict(fund, source=dict(fund['source'],

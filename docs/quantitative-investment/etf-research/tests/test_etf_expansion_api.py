@@ -767,6 +767,75 @@ class ExpansionApiTests(unittest.TestCase):
                 with self.assertRaises(InputError):
                     api.answer(route, 'asOf=2026-10-01', ROOT, NOW)
 
+    def test_recovery_windows_filter_the_paired_archive(self):
+        report = api.answer('recovery-windows', '', ROOT, NOW)
+        self.assertEqual((report['through'], report['pairedWindowCount'], report['sideWindowCount']),
+                         ('2026-12-10', 2608, 5216))
+        one_year, two_years = (report['cohorts'][year] for year in ('1', '2'))
+        self.assertEqual((one_year['comparisonCount'], one_year['windowCount']), (7, 226))
+        self.assertEqual((two_years['comparisonCount'], two_years['windowCount']), (6, 171))
+        self.assertEqual(two_years['excludedForNoMatureWindow'], ['short_government'])
+
+        selected = api.answer('recovery-windows', 'case=sse_dividend&years=2', ROOT, NOW)
+        self.assertEqual((selected['pairedWindowCount'], selected['sideWindowCount'],
+                          selected['verifiedDeepestSelections']), (171, 342, 2))
+        self.assertEqual(set(selected['cohorts']), {'2'})
+        group = selected['cohorts']['2']['comparisons']['sse_dividend']
+        self.assertEqual(group, two_years['comparisons']['sse_dividend'])
+        counts = group['paired']['states']
+        self.assertEqual((counts['recovered']['recovered'], counts['recovered']['unrecovered'],
+                          counts['unrecovered']['recovered'], counts['unrecovered']['unrecovered']),
+                         (89, 47, 35, 0))
+        short = api.answer('recovery-windows', 'case=short_government', ROOT, NOW)
+        self.assertEqual(set(short['cohorts']), {'1'})
+        self.assertEqual(short['pairedWindowCount'], 226)
+        years = api.answer('recovery-windows', 'years=2', ROOT, NOW)
+        self.assertEqual(years['cohorts'], {'2': two_years})
+        self.assertEqual(years['pairedWindowCount'], 1026)
+
+    def test_recovery_window_distinguishes_date_and_sessions_and_preserves_unknown(self):
+        params = 'case=long_government&years=2&start=2024-09-26'
+        recovered = api.answer('recovery-windows', params, ROOT, NOW)
+        self.assertEqual((recovered['comparison'], recovered['years'], recovered['start'], recovered['end']),
+                         ('long_government', 2, '2024-09-26', '2026-09-28'))
+        candidate, reference = (recovered[side] for side in ('candidate', 'reference'))
+        self.assertEqual((candidate['peak'], candidate['trough'], candidate['recovery']),
+                         ('2024-10-08', '2024-10-17', '2025-07-03'))
+        self.assertEqual((reference['trough'], reference['recovery']), ('2025-04-07', '2025-08-13'))
+        self.assertEqual((candidate['troughToRecoverySessions'], reference['troughToRecoverySessions']), (173, 88))
+        self.assertEqual((candidate['peakToRecoverySessions'], reference['peakToRecoverySessions']), (180, 209))
+        self.assertEqual((candidate['maxDrawdownPct'], candidate['maxDrawdown']), ('-6.1566', '-0.061566'))
+        self.assertIsNone(candidate['observedSinceTroughSessions'])
+
+        params = 'case=hang_seng_tech&years=2&start=2024-12-02'
+        censored = api.answer('recovery-windows', params, ROOT, NOW)
+        self.assertEqual(censored['end'], '2026-12-02')
+        for side in ('candidate', 'reference'):
+            values = censored[side]
+            self.assertEqual((values['state'], values['trough'], values['observedSinceTroughSessions']),
+                             ('unrecovered', '2026-11-25', 5))
+            for key in ('recovery', 'troughToRecoverySessions', 'peakToRecoverySessions'):
+                self.assertIsNone(values[key])
+
+    def test_recovery_window_rejects_unavailable_horizons_keys_and_changed_csv(self):
+        for query in ('case=short_government&years=2', 'case=nasdaq_100&years=1', 'years=0', 'case=../unknown',
+                      'case=gold&years=2&start=2018-01-01', 'case=gold&years=2&start=2024-09-29',
+                      'case=gold&years=2&start=20240926', 'start=2024-09-26', 'years=1&years=2'):
+            with self.subTest(query=query), self.assertRaises(InputError):
+                api.answer('recovery-windows', query, ROOT, NOW)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            study = root / api.RECOVERY_WINDOWS
+            study.mkdir(parents=True)
+            original = ROOT / api.RECOVERY_WINDOWS
+            (study / 'results.json').write_bytes((original / 'results.json').read_bytes())
+            (study / 'windows.csv').write_bytes((original / 'windows.csv').read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'recovery windows digest'):
+                api.answer('recovery-windows', 'case=long_government&years=2&start=2024-09-26', root, NOW)
+            (study / 'results.json').write_bytes((original / 'results.json').read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'study digest'):
+                api.answer('recovery-windows', '', root, NOW)
+
     def test_common_drawdown_windows_replay_both_sides_on_selected_dates(self):
         study = api.answer('common-windows', '', ROOT, NOW)
         window_ids = set()
