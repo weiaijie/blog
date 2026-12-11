@@ -4,7 +4,7 @@
 
 - **扩容运行 0/30。** 17:30 的首份定时收盘回执已封存，三源开高低收 7/12，成交量额及公告目录各 12/12。其他批次补证将三源覆盖补到 11/12，恒生科技缺搜狐。跨日停复牌登记计划为 12 月 12 日 08:15。[工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [定时回执](../reports/2026-12-11-expansion-first-scheduled-close/README.md) · [跨批次补证](../reports/2026-12-11-expansion-close-sohu-followup/README.md)
 - **历史比较。** 四 ETF 回测准入至 12 月 10 日。扩容候选做 7 组一年共同窗口、6 组两年共同窗口。纳指100的历史量额仍阻断该候选，短久期国债没有满两年窗口。[准入版](../reports/2026-12-11-dec10-replay/README.md) · [同窗报告](../reports/2026-12-11-expansion-pair-scope/README.md)
-- **持仓。** 12 只 ETF 的三季度持仓和资产分类均对回净值。恒生科技的香港基金转投有金额和身份，9 月 30 日底层证券仍缺证。[净值覆盖及持仓](../reports/2026-12-11-etf-holdings-nav-coverage/README.md)
+- **持仓。** 12 只 ETF 的三季度持仓和资产分类均对回净值。同期指数前十已核纳指100和沪深300，剩余 6 个指数保留未知。恒生科技的香港基金转投有金额和身份，9 月 30 日底层证券仍缺证。[净值覆盖及持仓](../reports/2026-12-11-etf-holdings-nav-coverage/README.md) · [沪深300同期指数对照](../reports/2026-12-11-csi-q3-weight-evidence/README.md)
 - **前瞻。** 原 18 户已完成 27 日估值。12 月 11 日新增 18 条估值，0 笔模拟成交。[原账户日更](../reports/2026-12-11-forward-after-close/README.md)
 
 ## 12 月 9 日盘后

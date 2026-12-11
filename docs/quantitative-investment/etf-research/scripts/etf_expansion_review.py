@@ -6,12 +6,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from collect_etf_expansion import ROOT, SLOTS, fund_universe
-from etf_research.policy_events import instant
+from etf_research.policy_events import TZ, instant
 from etf_research.publication import create, lock, read, seal, sha, sync_dir, verify_bundle
 
 SNAPSHOTS = 'data/snapshots'
 HOLDINGS_FILE = 'reports/2026-12-11-etf-holdings-pilot/holdings.json'
 HOLDINGS_SHA = 'c926413196c7a1cd5381dd272d6f9873239f2d78892b4474fa2beef32063227a'
+COMMON_STUDIES_READY = instant('2026-12-11T09:55:41.576333+00:00')
 GRACE = timedelta(minutes=10)
 
 
@@ -53,8 +54,35 @@ def period_progress(root, period, sessions, ledger, observed, interval):
                 sealedAt=None, reportSha256=None, manifestSha256=None)
 
 
+def common_studies(root):
+    from etf_expansion_api import ARCHIVED_STUDIES, archived_study
+
+    comparison = archived_study(root, 'common-windows', '')
+    nav = archived_study(root, 'holdings-coverage', '')
+    fields = ('count', 'profitable', 'reached', 'worstPnl', 'maximumDrawdown',
+              'recoveredByMaturity', 'unrecoveredAtMaturity', 'medianTroughToRecoverySessions')
+    cohorts = {}
+    for years, cohort in comparison['cohorts'].items():
+        cohorts[years] = dict(
+            windowCount=cohort['windowCount'], comparisonCount=cohort['comparisonCount'],
+            firstWindow=cohort['keys'][0], lastWindow=cohort['keys'][-1],
+            comparisons={
+                name: {side: {field: case[side][field] for field in fields} for side in ('candidate', 'reference')}
+                for name, case in cohort['comparisons'].items()
+            },
+        )
+    return dict(
+        commonWindowEvidence=dict(through=comparison['through'], cohorts=cohorts,
+                                  sha256=ARCHIVED_STUDIES['common-windows'][1]),
+        navCoverageEvidence=dict(periodEnd=nav['periodEnd'], sha256=ARCHIVED_STUDIES['holdings-coverage'][1],
+                                 funds=len(nav['funds']), portfolios={
+                                     name: portfolio['fractionOfPortfolioNav'] for name, portfolio in nav['portfolios'].items()
+                                 }),
+    )
+
+
 def research_evidence(root, observed=None):
-    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, PAIR_RELEASES, paired_reports
+    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, INDEX_SUPPLEMENT_READY, PAIR_RELEASES, index_report, paired_reports
 
     readiness = root / PAIR_RELEASES['latest'][0] / 'readiness.json'
     release = 'initial'
@@ -94,11 +122,18 @@ def research_evidence(root, observed=None):
                                    repeatedEntities=len(repeated), largestRepeatedEntity=largest,
                                    largestRepeatedPortfolioFraction=(
                                        portfolio['direct_positions'][largest]['portfolio_fraction'] if largest else None)))
-    return dict(comparisonSha256=sha(root / PAIR_RELEASES[release][0] / 'comparisons.json'),
-                comparisonThrough=comparisons['through'], pairedCases=len(summary), historicalComparisons=summary,
-                holdingsSha256=HOLDINGS_SHA, holdingsFunds=len(holdings['funds']), holdingsPeriod=holdings['period_end'],
-                examplePortfolioConcentration=concentrations, indexSha256=INDEX_SHA,
-                indexesVerified=index['verifiedIndexes'], indexWeightDate=index['targetWeightDate'])
+    result = dict(comparisonSha256=sha(root / PAIR_RELEASES[release][0] / 'comparisons.json'),
+                  comparisonThrough=comparisons['through'], pairedCases=len(summary), historicalComparisons=summary,
+                  holdingsSha256=HOLDINGS_SHA, holdingsFunds=len(holdings['funds']), holdingsPeriod=holdings['period_end'],
+                  examplePortfolioConcentration=concentrations, indexSha256=INDEX_SHA,
+                  indexesVerified=index['verifiedIndexes'], indexWeightDate=index['targetWeightDate'])
+    if observed is not None and observed >= COMMON_STUDIES_READY:
+        result.update(common_studies(root))
+    if observed is not None and observed >= INDEX_SUPPLEMENT_READY:
+        updated_index = index_report(root, observed.astimezone(TZ).date(), observed)
+        result.update(indexesVerified=updated_index['verifiedIndexes'],
+                      indexSupplementSha256=updated_index['indexSupplementSha256'])
+    return result
 
 
 def build_review(root, overview, period, interval):

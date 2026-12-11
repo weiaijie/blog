@@ -50,6 +50,20 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(previous['verifiedIndexes'], 0)
         self.assertEqual(previous['indexes'], {})
 
+    def test_september_csi_300_weights_start_at_the_verified_evidence_time(self):
+        now = datetime(2026, 12, 11, 10, 30, tzinfo=timezone.utc)
+        before = api.answer('index', 'observedAt=2026-12-11T10:10:37.099451Z', ROOT, now)
+        after = api.answer('index', 'observedAt=2026-12-11T10:10:37.099452Z', ROOT, now)
+        self.assertEqual(before['verifiedIndexes'], 1)
+        self.assertIsNone(before['indexes']['000300']['top10'])
+        self.assertEqual(after['verifiedIndexes'], 2)
+        row = after['indexes']['000300']
+        self.assertEqual((row['weightDate'], row['publishedDate'], len(row['top10'])), ('2026-09-30', '2026-10-21', 10))
+        self.assertEqual(sum(D(item['weightPercent']) for item in row['top10']), D('23.10'))
+        self.assertEqual(after['indexes']['000905'], before['indexes']['000905'])
+        old = api.answer('index', 'asOf=2026-12-10', ROOT, now)
+        self.assertEqual(old['verifiedIndexes'], 0)
+
     def test_status_never_counts_manual_pilot_and_checks_timezone(self):
         result = api.answer('status', 'asOf=2026-12-11T07:30:00Z', ROOT, NOW)
         self.assertEqual(result['scheduledPairs'], 0)

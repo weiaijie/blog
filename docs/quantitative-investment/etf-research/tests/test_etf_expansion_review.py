@@ -185,3 +185,21 @@ class ExpansionReviewTests(unittest.TestCase):
         self.assertEqual(old['pairedCases'], 4)
         self.assertEqual(current['pairedCases'], 7)
         self.assertNotEqual(old['comparisonSha256'], current['comparisonSha256'])
+
+    def test_review_binds_common_windows_and_nav_as_of_their_real_release(self):
+        before = research_evidence(ROOT, datetime(2026, 12, 11, 9, 55, tzinfo=timezone.utc))
+        after = research_evidence(ROOT, datetime(2026, 12, 11, 9, 56, tzinfo=timezone.utc))
+        self.assertNotIn('commonWindowEvidence', before)
+        self.assertNotIn('navCoverageEvidence', before)
+        common = after['commonWindowEvidence']
+        self.assertEqual(common['sha256'], api.ARCHIVED_STUDIES['common-windows'][1])
+        self.assertEqual(common['cohorts']['1']['windowCount'], 226)
+        self.assertEqual(common['cohorts']['2']['comparisonCount'], 6)
+        guide = common['cohorts']['1']['comparisons']['sse_dividend']
+        self.assertEqual((guide['candidate']['reached'], guide['reference']['reached']), (167, 155))
+        self.assertEqual(after['navCoverageEvidence']['funds'], 12)
+        self.assertEqual(after['navCoverageEvidence']['periodEnd'], '2026-09-30')
+        self.assertEqual(after['indexesVerified'], 1)
+        updated = research_evidence(ROOT, datetime(2026, 12, 11, 10, 11, tzinfo=timezone.utc))
+        self.assertEqual(updated['indexesVerified'], 2)
+        self.assertEqual(updated['indexSupplementSha256'], api.INDEX_SUPPLEMENT_SHA)

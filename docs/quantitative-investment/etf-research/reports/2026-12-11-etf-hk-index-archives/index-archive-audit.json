@@ -1,0 +1,40 @@
+{
+  "targetWeightDate": "2026-09-30",
+  "qualifiedIndexes": 0,
+  "indexResults": [
+    {
+      "indexCode": "HSI",
+      "title": "Hang Seng Index",
+      "weightDate": "2026-09-30",
+      "status": "unknown",
+      "constituents": null,
+      "firstPublishedAt": null,
+      "rejectedSource": {
+        "request": "hsi_legacy_replay",
+        "availabilityRequest": "archive-hsi",
+        "archiveCapturedAt": "2026-09-30T12:33:26+00:00",
+        "observedWeightDate": "2026-08-31",
+        "pdfDateField": "31 Aug 2026",
+        "constituentHeading": "CONSTITUENTS (TOP 50)",
+        "reason": "different_weight_date"
+      }
+    },
+    {
+      "indexCode": "HSTECH",
+      "title": "Hang Seng TECH Index",
+      "weightDate": "2026-09-30",
+      "status": "unknown",
+      "constituents": null,
+      "firstPublishedAt": null,
+      "rejectedSource": {
+        "request": "hstech_legacy_replay",
+        "availabilityRequest": "archive-hstech",
+        "archiveCapturedAt": "2026-09-08T00:33:11+00:00",
+        "observedWeightDate": "2026-07-31",
+        "pdfDateField": "31 Jul 2026",
+        "constituentHeading": "CONSTITUENTS",
+        "reason": "different_weight_date"
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # 自主接续入口
 
+12 月 11 日四只原 ETF 已对账三源价格、量额、历史锚点、境内日更及完整公告。12 月 12 日 08:15 当批实际封存后，用 `scripts/verify_dec11_replay_inputs.py --register <归档目录> --output <新报告>` 对标普与纳指的登记做正对照。只有合格的资料才用于新历史版。当前历史版仍截至 12 月 10 日。[四 ETF 对账](reports/2026-12-11-replay-input-check/README.md)
+
+同期指数前十大已核 2/8，新增沪深300。标普 ETF 12 月 10 日同估值日净值与两日人民币市场参考汇率已入档，境内收盘时能否看到该份净值仍未知。工作台同日对照、Agent 和五日封存引用同一批证据。[沪深300](reports/2026-12-11-csi-q3-weight-evidence/README.md) · [跨境盘后取证](reports/2026-12-11-us-etf-nav-after-close/README.md) · [上线验收](reports/2026-12-11-expansion-source-release/README.md)
+
 12 月 11 日新版登记已部署。次晨 08:15 运行时同查沪市全表、513500 和 513100 的定向登记。深市基金的独立逐日登记仍未知。首对完成才建立 30 日的实际起点，五日报告按独立日历和封存回执核对。[登记正对照与跨年日历](reports/2026-12-11-expansion-register-v2/README.md)
 
 等登记期间已完成 12 只基金净资产覆盖、候选同窗对比及工作台更新。查询窗口一年的共同分母为七组各 226，两年为六组各 171。公式、原件和发布回执可逐项查询。[净资产覆盖](reports/2026-12-11-etf-holdings-nav-coverage/README.md) · [同窗报告](reports/2026-12-11-expansion-pair-scope/README.md) · [上线验收](reports/2026-12-11-expansion-reconciliation-release/README.md)

@@ -14,10 +14,14 @@ from etf_expansion_status import status
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
+    'cross-border-close',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
 INDEX_FIRST_CHECKED = date(2026, 12, 11)
+INDEX_SUPPLEMENT = 'reports/2026-12-11-csi-q3-weight-evidence/index-update.json'
+INDEX_SUPPLEMENT_SHA = '6024a84bd544ae0cfb851532f9658a1f7854d7a3b8c2f607c01b3635e848afe9'
+INDEX_SUPPLEMENT_READY = instant('2026-12-11T10:10:37.099452+00:00')
 PAIRED_REPORTS = 'reports/2026-12-11-expansion-first-pairs'
 PAIRED_MANIFEST_SHA = 'abfb9a2272936129c148f94dd857c8fb52f8e747e7780ad6fcbbe5add9fbe507'
 NEXT_PAIRED_REPORTS = 'reports/2026-12-11-expansion-next-pairs'
@@ -38,6 +42,10 @@ ARCHIVED_STUDIES = {
     'holdings-coverage': (
         'reports/2026-12-11-etf-holdings-nav-coverage/coverage.json',
         '6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42',
+    ),
+    'cross-border-close': (
+        'reports/2026-12-11-us-etf-nav-after-close/observations.json',
+        '35a21b290b41ae0e052908a4d8e40892b16bc66b386c4d5f39a98dbec26f0461',
     ),
 }
 
@@ -101,13 +109,36 @@ def as_of_day(value, latest):
     return selected
 
 
-def index_report(root, day):
+def observed_time(value, now):
+    try:
+        observed = instant(value) if value is not None else now
+    except ValueError as exc:
+        raise InputError('查询时点需要包含时区偏移。') from exc
+    if observed > now:
+        raise InputError('查询时点须早于或等于当前时间。')
+    return observed
+
+
+def index_report(root, day, observed):
     body = (root / INDEX_REPORT).read_bytes()
     if sha256(body).hexdigest() != INDEX_SHA:
         raise ValueError('ETF index evidence digest differs')
     report = json.loads(body)
     if day < INDEX_FIRST_CHECKED:
         report.update(verifiedIndexes=0, indexes={}, status='unknown_as_of')
+    elif observed >= INDEX_SUPPLEMENT_READY:
+        data = (root / INDEX_SUPPLEMENT).read_bytes()
+        if sha256(data).hexdigest() != INDEX_SUPPLEMENT_SHA:
+            raise ValueError('ETF index supplement digest differs')
+        supplement = json.loads(data)
+        row = supplement['evidence']
+        if (supplement['targetWeightDate'] != report['targetWeightDate'] or row['weightDate'] != report['targetWeightDate']
+                or supplement['indexCode'] != '000300' or row['etf'] != '510300' or row['status'] != 'verified'
+                or instant(supplement['evidenceReadyAt']) != INDEX_SUPPLEMENT_READY):
+            raise ValueError('ETF index evidence scope differs')
+        report['indexes']['000300'] = dict(row, evidenceReadyAt=supplement['evidenceReadyAt'])
+        report.update(verifiedIndexes=sum(item['status'] == 'verified' for item in report['indexes'].values()),
+                      indexSupplementSha256=INDEX_SUPPLEMENT_SHA)
     return dict(report, asOf=day.isoformat(), firstCheckedDate=INDEX_FIRST_CHECKED.isoformat())
 
 
@@ -161,12 +192,7 @@ def answer(view, query, root, now):
         return paired_reports(root, query, view == 'worst-window')
     if view in ('status', 'review'):
         params = request_params(query, ('period',) if view == 'review' else (), ('asOf',))
-        try:
-            observed = instant(params['asOf']) if 'asOf' in params else now
-        except ValueError as exc:
-            raise InputError('查询时点需要包含时区偏移。') from exc
-        if observed > now:
-            raise InputError('查询时点须早于或等于当前时间。')
+        observed = observed_time(params.get('asOf'), now)
         if view == 'status':
             return add_price_followup(root, status(root, observed), observed)
         config = json.loads((root / 'config/etf_expansion.json').read_bytes())
@@ -181,10 +207,13 @@ def answer(view, query, root, now):
         ledger = {entry['day']: entry for entry in overview['sessionLedger']}
         progress = period_progress(root, period, sessions, ledger, observed, interval)
         return dict(period=period, sessions=sessions, **progress)
-    params = request_params(query, (), ('asOf', 'weights') if view == 'holdings' else ('asOf',))
-    day = as_of_day(params.get('asOf'), now.astimezone(TZ).date())
     if view == 'index':
-        return index_report(root, day)
+        params = request_params(query, (), ('asOf', 'observedAt'))
+        observed = observed_time(params.get('observedAt'), now)
+        day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
+        return index_report(root, day, observed)
+    params = request_params(query, (), ('asOf', 'weights'))
+    day = as_of_day(params.get('asOf'), now.astimezone(TZ).date())
     weights = portfolio_weights(params['weights']) if 'weights' in params else None
     if weights is not None:
         universe = json.loads((root / 'config/etf_expansion.json').read_bytes())

@@ -1,0 +1,301 @@
+{
+  "targetWeightDate": "2026-09-30",
+  "indexCode": "000300",
+  "evidenceReadyAt": "2026-12-11T10:10:37.099452+00:00",
+  "evidence": {
+    "etf": "510300",
+    "index": "沪深300",
+    "status": "verified",
+    "weightDate": "2026-09-30",
+    "totalTop10WeightPercent": "23.10",
+    "top10": [
+      {
+        "rank": 1,
+        "ticker": "300308",
+        "name": "中际旭创",
+        "weightPercent": "3.64",
+        "closeCny": "808.44"
+      },
+      {
+        "rank": 2,
+        "ticker": "600519",
+        "name": "贵州茅台",
+        "weightPercent": "3.18",
+        "closeCny": "1258.62"
+      },
+      {
+        "rank": 3,
+        "ticker": "300750",
+        "name": "宁德时代",
+        "weightPercent": "3.11",
+        "closeCny": "291.11"
+      },
+      {
+        "rank": 4,
+        "ticker": "601318",
+        "name": "中国平安",
+        "weightPercent": "2.29",
+        "closeCny": "53.29"
+      },
+      {
+        "rank": 5,
+        "ticker": "300502",
+        "name": "新易盛",
+        "weightPercent": "2.19",
+        "closeCny": "389.00"
+      },
+      {
+        "rank": 6,
+        "ticker": "600036",
+        "name": "招商银行",
+        "weightPercent": "2.06",
+        "closeCny": "41.26"
+      },
+      {
+        "rank": 7,
+        "ticker": "601899",
+        "name": "紫金矿业",
+        "weightPercent": "1.98",
+        "closeCny": "29.79"
+      },
+      {
+        "rank": 8,
+        "ticker": "603259",
+        "name": "药明康德",
+        "weightPercent": "1.67",
+        "closeCny": "167.34"
+      },
+      {
+        "rank": 9,
+        "ticker": "000333",
+        "name": "美的集团",
+        "weightPercent": "1.57",
+        "closeCny": "80.10"
+      },
+      {
+        "rank": 10,
+        "ticker": "600900",
+        "name": "长江电力",
+        "weightPercent": "1.41",
+        "closeCny": "28.54"
+      }
+    ],
+    "sources": [
+      {
+        "batch": "20261211T100737Z-csi-native-monthly",
+        "filename": "csi_monthly_sep_cnstock.body",
+        "url": "https://paper.cnstock.com/html/2026-10/21/content_2279485.htm",
+        "requested_at_utc": "2026-12-11T10:07:37.586309+00:00",
+        "status": 200,
+        "sha256": "40f9f28e134e7ac761b7f1ff1a39bef67941bbd9e2b0f8b47f577d66a7a1f811",
+        "bytes": 43114
+      },
+      {
+        "batch": "20261211T100836Z-csi-q3-weight-primary",
+        "filename": "csi_sep_original_pdf.body",
+        "url": "https://paper.cnstock.com/images_new/3/2026-10/21/11/2026102111_pdf.pdf",
+        "requested_at_utc": "2026-12-11T10:08:36.261644+00:00",
+        "status": 200,
+        "sha256": "60fd20c376ed9f93d18d2409aefb6fd61026b476ed9b6cee27ddc30481ba28b1",
+        "bytes": 289344
+      },
+      {
+        "batch": "20261211T100836Z-csi-q3-weight-primary",
+        "filename": "csi_sep_weight_chart.body",
+        "url": "https://paper.cnstock.com/images_new/1/3/2026-10/21/11/res05_attpic_brief.jpg",
+        "requested_at_utc": "2026-12-11T10:08:36.260994+00:00",
+        "status": 200,
+        "sha256": "2d2495dad1ec038faf16093f5f6458e35b0942d64ce961060f410977810c058b",
+        "bytes": 175096
+      },
+      {
+        "batch": "20261211T100836Z-csi-q3-weight-primary",
+        "filename": "sse_000300_sep_control.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/000300?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:08:36.261925+00:00",
+        "status": 200,
+        "sha256": "37c64723ebd0ff2a561489fcc128ced58440e9109c3e77e0a9d08ab77cc0ca9b",
+        "bytes": 5910
+      }
+    ],
+    "publishedDate": "2026-10-21",
+    "reportPeriod": "2026-09",
+    "periodEndBasis": "co-published monthly table and ten exact exchange closing marks",
+    "firstPublicationTimestamp": null,
+    "weightDenominator": "index",
+    "quotientForTradingSignals": false
+  },
+  "controls": {
+    "indexClosePoints": "4357.6150",
+    "printedClosePoints": "4357.62",
+    "independentlyMatchedSecurityCloses": 10,
+    "sources": [
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "sse_600519.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600519?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:10:05.882148+00:00",
+        "status": 200,
+        "sha256": "1dc0406bcc569506a8b90afa095582c1164d886a768b7628028a7a115ecaab31",
+        "bytes": 5597
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "sse_601318.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/601318?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:10:05.882547+00:00",
+        "status": 200,
+        "sha256": "cdbce17dcbccc858820904d5270aa6b87e804c656b2868f825cd495249f57a41",
+        "bytes": 5053
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "sse_600036.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600036?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:10:05.882812+00:00",
+        "status": 200,
+        "sha256": "f06e0c48ecab1dde487439e9ce2adb2cc4d1f5c4934ca59125df3c5dbc372a88",
+        "bytes": 5064
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "sse_601899.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/601899?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:10:05.883156+00:00",
+        "status": 200,
+        "sha256": "f173b9b5503b8d5f6d669a394720fe67ff0c4009248c48f6109df5f8fbd48f41",
+        "bytes": 5124
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "sse_603259.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/603259?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:10:05.883632+00:00",
+        "status": 200,
+        "sha256": "a8916e60b9e62cafb5d799e52dff1d4f1a4c3162737445c0727a193297663cae",
+        "bytes": 5361
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "sse_600900.body",
+        "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600900?begin=-80&end=-1&period=day",
+        "requested_at_utc": "2026-12-11T10:10:06.007859+00:00",
+        "status": 200,
+        "sha256": "e0851a077ff36dc786e0cb29f145e5d8da234a0ff2658278895bdaa132c6cf7c",
+        "bytes": 5079
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "szse_300308.body",
+        "url": "https://www.szse.cn/api/market/ssjjhq/getHistoryData?cycleType=32&marketId=1&code=300308",
+        "requested_at_utc": "2026-12-11T10:10:06.008656+00:00",
+        "status": 200,
+        "sha256": "73f730970f09ca5274d7c33b8f96a4a72d8837f639d2002b260998f959590350",
+        "bytes": 24103
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "szse_300750.body",
+        "url": "https://www.szse.cn/api/market/ssjjhq/getHistoryData?cycleType=32&marketId=1&code=300750",
+        "requested_at_utc": "2026-12-11T10:10:06.010227+00:00",
+        "status": 200,
+        "sha256": "860aa84ecb90901ff75881102ce95b95f046bb93625ba9c88a56de1e80e07aaf",
+        "bytes": 23758
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "szse_300502.body",
+        "url": "https://www.szse.cn/api/market/ssjjhq/getHistoryData?cycleType=32&marketId=1&code=300502",
+        "requested_at_utc": "2026-12-11T10:10:06.013176+00:00",
+        "status": 200,
+        "sha256": "b4738232bc6fc2dca2d90399e37fdd9d9225a926f6d2b0b2f3e6212672f62a15",
+        "bytes": 23899
+      },
+      {
+        "batch": "20261211T101005Z-csi-sep-close-anchors",
+        "filename": "szse_000333.body",
+        "url": "https://www.szse.cn/api/market/ssjjhq/getHistoryData?cycleType=32&marketId=1&code=000333",
+        "requested_at_utc": "2026-12-11T10:10:06.016737+00:00",
+        "status": 200,
+        "sha256": "a432ce3a9db2d1d89292257fd56f173283c7b8f0f6d1b9cd3dbbfbc745d7e117",
+        "bytes": 22699
+      }
+    ]
+  },
+  "matchedFund": {
+    "etf": "510300",
+    "periodEnd": "2026-09-30",
+    "weightDenominator": "fund_net_assets",
+    "source": {
+      "path": "data/snapshots/2026-11-06-holdings-windows-1720/quarterly_510300.pdf",
+      "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/510300_20261027_82OP.pdf",
+      "sha256": "fd19ca5832055d08712a104814792c2461c7280602f661c97f4d2f02d559cff1",
+      "published_date": "2026-10-27",
+      "captured_at_utc": "2026-11-06T09:19:42.082237+00:00"
+    },
+    "netAssetsCny": "106879396730.03",
+    "totalTenShareNavPercent": "22.52063398",
+    "positions": [
+      {
+        "ticker": "300308",
+        "fundDisclosureRank": 1,
+        "fundReportedNavPercent": "3.56",
+        "fundFairValueCny": "3804796743.36"
+      },
+      {
+        "ticker": "600519",
+        "fundDisclosureRank": 2,
+        "fundReportedNavPercent": "3.09",
+        "fundFairValueCny": "3306859170.78"
+      },
+      {
+        "ticker": "300750",
+        "fundDisclosureRank": 3,
+        "fundReportedNavPercent": "3.03",
+        "fundFairValueCny": "3235090874.50"
+      },
+      {
+        "ticker": "601318",
+        "fundDisclosureRank": 4,
+        "fundReportedNavPercent": "2.23",
+        "fundFairValueCny": "2387245292.63"
+      },
+      {
+        "ticker": "300502",
+        "fundDisclosureRank": 5,
+        "fundReportedNavPercent": "2.13",
+        "fundFairValueCny": "2281175745.00"
+      },
+      {
+        "ticker": "600036",
+        "fundDisclosureRank": 6,
+        "fundReportedNavPercent": "2.01",
+        "fundFairValueCny": "2145932311.18"
+      },
+      {
+        "ticker": "601899",
+        "fundDisclosureRank": 7,
+        "fundReportedNavPercent": "1.93",
+        "fundFairValueCny": "2065427150.58"
+      },
+      {
+        "ticker": "603259",
+        "fundDisclosureRank": 8,
+        "fundReportedNavPercent": "1.63",
+        "fundFairValueCny": "1739330955.96"
+      },
+      {
+        "ticker": "000333",
+        "fundDisclosureRank": 9,
+        "fundReportedNavPercent": "1.53",
+        "fundFairValueCny": "1639358239.50"
+      },
+      {
+        "ticker": "600900",
+        "fundDisclosureRank": 10,
+        "fundReportedNavPercent": "1.37",
+        "fundFairValueCny": "1464701254.38"
+      }
+    ]
+  }
+}
