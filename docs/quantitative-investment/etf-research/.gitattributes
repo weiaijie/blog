@@ -10,6 +10,10 @@ reports/daily/** -text
 reports/daily/*/site/risk.html -whitespace
 reports/operations/** -text
 reports/forward-account-publication/readbacks/** -text
+reports/research-observation-publication/** -text whitespace=cr-at-eol
+reports/research-observation-publication/**/archive/objects/** -diff -whitespace
+reports/2026-12-11-night-publication/*.json -text whitespace=cr-at-eol
+reports/2026-12-11-night-publication/*.jsonl -text whitespace=cr-at-eol
 reports/health/** -text
 reports/notice-reviews/** -text
 reports/notice-decisions/** -text
