@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+首批四只新增 ETF 完成 1 年及适用的 2 年历史配对回测。现有 12 只基金的持仓穿透、同期指数证据、重叠敞口和最差窗口回放可在新工作台及 Agent 查询。扩容定时取证和正式准入各自按原门槛核对。[候选结果](reports/2026-12-11-expansion-first-pairs/README.md) · [工作台与 Agent 验收](reports/2026-12-11-expansion-workbench/README.md)
+
 新增长期目标为[ETF 扩容与 30 个真实交易日验收](docs/ETF_EXPANSION_RESEARCH.md)。首批 12 只基金的调查包含同期前十大实际持仓、指数成分、重复公司和同一期国债。12 月 10 日旧四只历史补证为起始里程碑。正式新增候选及 30 日连续运行各自按验收条件推进。[已有证据与后续缺口](reports/2026-12-11-etf-expansion-kickoff/README.md)
 
 2026 年 12 月 11 日更新。新版工作台已部署到 Ubuntu 原网址，并验收桌面、手机和 Agent。四 ETF 样本新增 8 个已核验交易日，形成截至 12 月 9 日的独立历史回测版。研究设置默认提供新版，保留历次报告、原模拟策略、18 户独立观察与系统定时采集。[上线验收](reports/2026-12-11-workbench-release/README.md) · [证据与复算](reports/2026-12-11-dec09-replay/README.md)

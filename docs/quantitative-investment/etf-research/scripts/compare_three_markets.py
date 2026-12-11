@@ -28,7 +28,7 @@ def allocation_targets(denominators, equity, marks):
 
 
 def simulate(days, bars, events, halts, denominators, *, initial=D(100000), costs=COST,
-             rebalance='monthly', schedule=None, on_close=None):
+             rebalance='monthly', schedule=None, on_close=None, instruments=None):
     """Use a fixed schedule or collect the next opening allocation after each close.
 
     on_close receives the marked account after fills and dividend registration.
@@ -40,8 +40,12 @@ def simulate(days, bars, events, halts, denominators, *, initial=D(100000), cost
         if schedule is not None:
             raise ValueError('Choose a fixed schedule or an account-based close decision')
         schedule = {}
+    tracked = CODES if instruments is None else tuple(denominators)
+    rules = RULES if instruments is None else instruments
+    if any(rules[s].lot_size != 100 or rules[s].price_tick != D('.001') for s in denominators):
+        raise ValueError('The allocation simulator requires verified 100-share lots and 0.001 ticks')
     events = [e for e in events if e.symbol in denominators and e.record_date >= days[0]]
-    ledger = Ledger(days, events, cash=initial, holdings={}, costs=costs, lot_size=100, instruments=RULES)
+    ledger = Ledger(days, events, cash=initial, holdings={}, costs=costs, lot_size=100, instruments=rules)
     daily, orders = [], []
     for i, day in enumerate(days):
         ledger.open_session(day)
@@ -82,7 +86,7 @@ def simulate(days, bars, events, halts, denominators, *, initial=D(100000), cost
         equity = ledger.equity({s: bars[s][day].close for s in denominators})
         daily.append(dict(date=day, equity=equity, cash=ledger.cash, available_cash=ledger.available_cash,
                           receivables=sum(ledger.receivables.values(), D(0)),
-                          **{'units_'+s:ledger.holdings.get(s, 0) for s in CODES}))
+                          **{'units_'+s:ledger.holdings.get(s, 0) for s in tracked}))
         if on_close is not None:
             mix = on_close(daily[-1])
             if mix is not None and i + 1 < len(days):

@@ -1,0 +1,38 @@
+{
+  "productionBase": "http://10.1.1.120:18766",
+  "historicalReplayThrough": "2026-12-10",
+  "forwardAccountThrough": "2026-12-10",
+  "forwardSessions": 26,
+  "timerCount": 15,
+  "scheduledPairsBeforeFirstClose": 0,
+  "publishedFundSnapshots": 12,
+  "admittedCandidates": 4,
+  "reconciledPairedWorstCases": 7,
+  "exactBuildArtifacts": 31,
+  "renderedHttpAssets": 30,
+  "targetedBackendTestsPassed": 21,
+  "frontendTestsPassed": 21,
+  "replayedComparisonSha256": "73b8f4c42ec54c1a8613640d27352db2a6d96e401db0683ebf8dac3fb4b08a24",
+  "scope": "Production workbench, candidate retrospective comparison and immutable original ledger readback",
+  "liveSourceManifests": 488,
+  "liveSourceFiles": 8118,
+  "forwardCheckpointSha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+  "productionBrowser": {
+    "widthsPx": [
+      1440,
+      390,
+      320
+    ],
+    "holdingsRunSeconds": 3.715,
+    "afterHoldingsCacheActivation": true,
+    "holdings": "12 fund filings, matching index evidence, shared holdings, same-parameter Agent readback and date cutoffs",
+    "comparisons": "4 pairs, 7 same-period worst cases, matched equity and drawdown charts, Agent readback",
+    "artifactsSha256": {
+      "comparison-1440.png": "9b459941aba50c9ed85eb47462962880989353f8c522faff5e5e540cdf7223fe",
+      "comparison-390.png": "9451902e6ecd696ceb0bb2432bd779d70b7333caeb3d239b3ccc63a1f24df0ee",
+      "fund-1440.png": "ad2066405c587b9efb9e10f28bfe0ee25920b23856b50da227a24757f9c2a0fa",
+      "fund-390.png": "171ffbff75af9c4482daa618efbc8659851ed6e9a7971d7e8a2a2382489001f4",
+      "portfolio-390.png": "e934b45e679dd10f9d2e729b2c674b1006b9e1cefa27582b9fbf82bac3abc163"
+    }
+  }
+}

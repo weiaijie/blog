@@ -1,7 +1,7 @@
 """Read sealed expansion collection attempts and count the 30 scheduled sessions."""
 import argparse
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 
@@ -47,6 +47,11 @@ def read_attempts(root, observed):
             result_path = folder / 'result.json'
             result = read(result_path if result_path.exists() else folder / 'failure.json')
             finished = result.get('readyAt', result.get('failedAt'))
+            if instant(finished) < instant(start['startedAt']):
+                raise ValueError('Expansion run finished before it started')
+            if result_path.exists() and (result.get('day') != start['day'] or result.get('phase') != start['phase']
+                                         or result.get('researchAdmission') is not False):
+                raise ValueError('Expansion result differs from its scheduled collection scope')
             if instant(finished) > observed:
                 item['state'] = 'unsealed_as_of'
             else:
@@ -66,6 +71,33 @@ def completed_phases(attempts, observed):
             if closing <= observed:
                 available.add(item['phase'])
     return available
+
+
+def phase_summary(day, phase, attempts, observed):
+    due_day = day + timedelta(days=phase == 'register')
+    due = datetime.combine(due_day, SLOTS[phase], TZ)
+    actual = [item for item in attempts if item['phase'] == phase and item['scheduled']]
+    finished = [item for item in actual if item['state'] == 'evidence_collected']
+    if finished:
+        chosen = min(finished, key=lambda item: instant(item['finishedAt']))
+        checks = chosen['checks']
+        coverage = 'complete'
+        if phase == 'close' and not all(value['threeSourceOhlc'] and value['catalogTransport']
+                                        for value in checks.values()):
+            coverage = 'partial'
+        return dict(state='captured', coverage=coverage, dueAt=due.isoformat(),
+                    readyAt=chosen['finishedAt'], receipt=chosen['id'])
+    if observed < due:
+        state = 'upcoming'
+    elif any(item['state'] == 'failed' for item in actual):
+        state = 'failed'
+    elif observed < due + timedelta(minutes=10):
+        state = 'awaiting_receipt'
+    elif actual:
+        state = 'unsealed'
+    else:
+        state = 'not_captured'
+    return dict(state=state, coverage=None, dueAt=due.isoformat(), readyAt=None, receipt=None)
 
 
 def status(root, observed):
@@ -88,11 +120,15 @@ def status(root, observed):
         periods.append(dict(review=i // config['reviewEveryDays'] + 1, sessions=[str(day) for day in cohort],
                             schedulePairs=sum(completed_phases(by_day[day], observed) == set(SLOTS)
                                               for day in cohort)))
+    ledger = [
+        dict(day=str(day), phases={phase: phase_summary(day, phase, by_day[day], observed) for phase in SLOTS})
+        for day in days
+    ]
     return dict(observedAt=observed.isoformat(), firstScheduledDay=str(first) if first else None,
                 targetTradingDays=config['runDays'], calendarVerifiedThrough=str(coverage),
                 tradingDaysInWindow=len(days),
                 scheduledPairs=sum(completed_phases(by_day[day], observed) == set(SLOTS) for day in days),
-                weeklyPeriods=periods,
+                weeklyPeriods=periods, sessionLedger=ledger,
                 attemptsByDay={str(day): by_day[day] for day in sorted(by_day)},
                 scope='Collection-clock status. Separate reviewed evidence determines backtest admission.')
 

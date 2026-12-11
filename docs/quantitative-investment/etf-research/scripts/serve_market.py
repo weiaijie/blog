@@ -16,6 +16,7 @@ from etf_research.forward import digest, prefix_digest
 from etf_research.publication import inside, read, sha, verify_bundle
 from etf_research.workbench_assets import workbench_assets
 import interactive_backtest as interactive
+from etf_expansion_api import PATHS as EXPANSION_PATHS
 import recent_backtest
 import model_replay
 import method_windows
@@ -161,7 +162,17 @@ class Handler(BaseHTTPRequestHandler):
         namespace = '/'.join(path.split('/')[:3])
         profile = PROFILE_PATHS.get(namespace)
         prefix = namespace+'/backtest'
-        if path == '/api/v1/research/observation':
+        if path in EXPANSION_PATHS:
+            kind = 'application/json'
+            try:
+                from etf_expansion_api import answer
+                body = interactive.encode(answer(EXPANSION_PATHS[path], url.query, ROOT, datetime.now(timezone.utc)))
+            except interactive.InputError as exc:
+                status,body = 400,interactive.encode({'error':str(exc)})
+            except (OSError, ValueError, KeyError, TypeError, ArithmeticError, ImportError) as exc:
+                self.log_error('ETF expansion evidence unavailable: %s', exc)
+                status,body = 503,interactive.encode({'error':'ETF 扩容证据暂无法核验。'})
+        elif path == '/api/v1/research/observation':
             kind = 'application/json'
             try:
                 import observation_status

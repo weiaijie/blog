@@ -1,0 +1,224 @@
+<script setup lang="ts">
+import {computed, onBeforeUnmount, onMounted, ref, shallowRef} from 'vue';
+import {getJson} from '../state';
+import {expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
+import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
+import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
+import ExpansionComparisons from '../components/ExpansionComparisons.vue';
+
+const holdings = shallowRef<Holdings>();
+const indexCoverage = shallowRef<IndexCoverage>();
+const status = shallowRef<ExpansionStatus>();
+const custom = shallowRef<Holdings>();
+const section = ref<'fund'|'portfolio'>('fund');
+const fundCode = ref('510300');
+const chosenDate = ref('');
+const activeDate = ref('');
+const holdingsError = ref('');
+const indexError = ref('');
+const statusError = ref('');
+const customError = ref('');
+const pending = ref(true);
+const customPending = ref(false);
+const statusRequest = new AbortController();
+let evidenceRequest:AbortController|undefined;
+let customRequest:AbortController|undefined;
+
+const fund = computed(() => holdings.value?.funds[fundCode.value]);
+const fundCount = computed(() => Object.keys(holdings.value?.funds ?? {}).length);
+const index = computed(() => Object.values(indexCoverage.value?.indexes ?? {}).find(row => row.etf === fundCode.value));
+const latestAttempts = computed(() => Object.entries(status.value?.attemptsByDay ?? {}).reverse().slice(0,3));
+const reviewStates:Record<string,string> = {
+  captured:'已收证据', upcoming:'未到时点', awaiting_receipt:'待回执', failed:'失败',
+  unsealed:'待封存', not_captured:'缺采集回执',
+};
+const attemptStates:Record<string,string> = {
+  evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
+};
+
+function focusComparison() {
+  const heading = document.getElementById('expansion-comparison-title');
+  heading?.focus({preventScroll:true});
+  heading?.scrollIntoView({block:'start'});
+}
+
+async function loadEvidence(asOf = '') {
+  evidenceRequest?.abort();
+  customRequest?.abort();
+  const request = new AbortController();
+  evidenceRequest = request;
+  pending.value = true;
+  customPending.value = false;
+  custom.value = undefined;
+  customError.value = '';
+  holdingsError.value = '';
+  indexError.value = '';
+  indexCoverage.value = undefined;
+  activeDate.value = asOf;
+  const [holdingsResult, indexResult] = await Promise.allSettled([
+    getJson<Holdings>(expansionUrl('holdings',asOf),request.signal),
+    getJson<IndexCoverage>(expansionUrl('index',asOf),request.signal),
+  ]);
+  if (request.signal.aborted) return;
+  if (holdingsResult.status === 'fulfilled') {
+    holdings.value = holdingsResult.value;
+    chosenDate.value = holdings.value.as_of;
+  } else {
+    holdings.value = undefined;
+    holdingsError.value = (holdingsResult.reason as Error).message;
+  }
+  if (indexResult.status === 'fulfilled') indexCoverage.value = indexResult.value;
+  else indexError.value = (indexResult.reason as Error).message;
+  pending.value = false;
+}
+
+async function loadStatus() {
+  statusError.value = '';
+  try {
+    status.value = await getJson<ExpansionStatus>(expansionUrl('status'),statusRequest.signal);
+  } catch (error) {
+    if (!statusRequest.signal.aborted) statusError.value = (error as Error).message;
+  }
+}
+
+async function loadPortfolio(weights:string) {
+  const report = holdings.value;
+  if (!report) return;
+  customRequest?.abort();
+  const request = new AbortController();
+  customRequest = request;
+  customPending.value = true;
+  customError.value = '';
+  try {
+    const result = await getJson<Holdings>(expansionUrl('holdings',report.as_of,weights),request.signal);
+    if (request.signal.aborted) return;
+    if (!result.portfolios.requested || result.as_of !== report.as_of) throw Error('组合结果的证据日期不一致。');
+    custom.value = result;
+  } catch (error) {
+    if (!request.signal.aborted) customError.value = (error as Error).message;
+  } finally {
+    if (!request.signal.aborted) customPending.value = false;
+  }
+}
+
+onMounted(() => {
+  void loadEvidence();
+  void loadStatus();
+});
+onBeforeUnmount(() => {
+  evidenceRequest?.abort();
+  customRequest?.abort();
+  statusRequest.abort();
+});
+</script>
+
+<template>
+  <div class="page-title">
+    <div>
+      <h1>ETF 扩容与持仓穿透</h1>
+      <p>查看每只基金公开披露的持仓，核对同期指数成分，计算多只 ETF 的重复敞口。</p>
+    </div>
+    <el-button @click="focusComparison">看候选回测对照</el-button>
+  </div>
+
+  <section class="panel" aria-labelledby="expansion-review-title">
+    <div class="section-head">
+      <h2 id="expansion-review-title">交易日运行验收</h2>
+      <a :href="expansionUrl('status')" target="_blank" rel="noopener">Agent 运行回执 JSON ↗</a>
+    </div>
+    <p v-if="statusError" role="alert">{{statusError}} <el-button @click="loadStatus">重试</el-button></p>
+    <p v-else-if="!status" role="status" class="muted">正在核对定时采集回执…</p>
+    <template v-else>
+      <p><strong>{{status.tradingDaysInWindow}} / {{status.targetTradingDays}}</strong> 个验收交易日 ·
+        <strong>{{status.scheduledPairs}}</strong> 日收齐定时收盘证据和登记回执。</p>
+      <p class="muted">{{status.firstScheduledDay ? '首个确认的定时交易日为 '+status.firstScheduledDay+'。' : '等待首个完整定时回执。'}}
+        交易日历已核验至 {{status.calendarVerifiedThrough}}。</p>
+      <details v-if="status.sessionLedger?.length">
+        <summary>查看应运行交易日</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="应运行交易日的收盘与登记">
+          <table>
+            <thead><tr><th scope="col">交易日</th><th scope="col">收盘采集</th><th scope="col">跨日登记</th></tr></thead>
+            <tbody><tr v-for="row in status.sessionLedger" :key="row.day">
+              <th scope="row">{{row.day}}</th>
+              <td v-for="phase in ['close','register'] as const" :key="phase">{{reviewStates[row.phases[phase].state] ?? '待核验'}}
+                <span v-if="row.phases[phase].coverage === 'partial'"> · 部分来源</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </details>
+      <details v-if="latestAttempts.length">
+        <summary>最近三天的取证记录</summary>
+        <ul class="attempts">
+          <li v-for="[day, attempts] in latestAttempts" :key="day">
+            <strong>{{day}}</strong>
+            <p v-for="attempt in attempts" :key="attempt.id">
+              {{attempt.phase==='register'?'跨日登记':'收盘采集'}} · {{attempt.scheduled?'已核定时':'未证明定时'}}
+              · {{attemptStates[attempt.state] ?? '待核验'}} · {{shanghaiClock(attempt.finishedAt ?? attempt.startedAt)}}
+            </p>
+          </li>
+        </ul>
+      </details>
+    </template>
+  </section>
+
+  <section class="panel evidence-filter" aria-labelledby="expansion-evidence-title">
+    <div class="section-head">
+      <h2 id="expansion-evidence-title">持仓证据</h2>
+      <div class="agent-links">
+        <a :href="expansionUrl('holdings',activeDate)" target="_blank" rel="noopener">Agent 持仓 JSON ↗</a>
+        <a :href="expansionUrl('index',activeDate)" target="_blank" rel="noopener">Agent 指数 JSON ↗</a>
+      </div>
+    </div>
+    <form class="controls" @submit.prevent="loadEvidence(chosenDate)">
+      <label>历史查询日 <input v-model="chosenDate" type="date" required></label>
+      <el-button native-type="submit" :loading="pending">查询当天可见证据</el-button>
+    </form>
+    <p v-if="holdings && !pending" class="muted">查询日 {{holdings.as_of}}。本期基金持仓从 {{holdings.earliest_as_of}} 起可用于日期级查询。
+      <span v-if="indexCoverage">同期股票指数前十已核 {{indexCoverage.verifiedIndexes}} / {{indexCoverage.requestedIndexes}} 个。</span>
+    </p>
+  </section>
+  <p v-if="pending" role="status" class="muted">正在载入持仓及指数证据…</p>
+  <div v-else-if="holdingsError" role="alert">
+    <p>{{holdingsError}}</p><el-button @click="loadEvidence(activeDate)">重新加载</el-button>
+  </div>
+  <p v-else-if="holdings && !fundCount" role="status" class="notice">选定日期尚无可用季度持仓证据。</p>
+  <template v-else-if="holdings">
+    <div class="selector">
+      <div class="actions" role="group" aria-label="选择持仓研究视图">
+        <el-button :type="section==='fund'?'primary':'default'" :aria-pressed="section==='fund'" @click="section='fund'">基金持仓</el-button>
+        <el-button :type="section==='portfolio'?'primary':'default'" :aria-pressed="section==='portfolio'" @click="section='portfolio'">组合穿透</el-button>
+      </div>
+      <label v-if="section==='fund'" class="pick-fund">选择 ETF（{{fundCount}} 只）
+        <select v-model="fundCode" aria-label="选择 ETF">
+          <option v-for="(_,code) in holdings.funds" :key="code" :value="code">{{fundLabel(code)}}</option>
+        </select>
+      </label>
+    </div>
+    <div v-show="section==='fund'">
+      <ExpansionFundSnapshot v-if="fund" :code="fundCode" :fund="fund"
+        :period-end="holdings.period_end" :index="index" :index-error="indexError" />
+    </div>
+    <div v-show="section==='portfolio'">
+      <ExpansionPortfolio :key="holdings.as_of" :report="holdings" :requested="custom"
+        :request-error="customError" :busy="customPending" @request="loadPortfolio" />
+    </div>
+  </template>
+  <ExpansionComparisons />
+</template>
+
+<style scoped>
+.selector, .controls, .agent-links { display:flex; align-items:end; flex-wrap:wrap; gap:10px 14px; }
+.selector { justify-content:space-between; margin-bottom:14px; }
+.selector .actions { margin:0; }
+.pick-fund { min-width:220px; }
+.controls .el-button { min-height:40px; }
+.agent-links { margin-left:auto; }
+.attempts { list-style:none; padding:0; }
+.attempts li p { margin:0; }
+details { margin-top:10px; }
+@media (max-width:570px) {
+  .selector { align-items:start; flex-direction:column; }
+  .pick-fund { width:100%; }
+  .agent-links { margin-left:0; }
+}
+</style>

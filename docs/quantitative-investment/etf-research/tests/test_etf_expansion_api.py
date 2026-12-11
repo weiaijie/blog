@@ -1,0 +1,92 @@
+"""The holdings page and Agent use the same cutoff, allocation and evidence."""
+from datetime import datetime, timezone
+from decimal import Decimal as D
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import etf_expansion_api as api
+from interactive_backtest import InputError, encode
+from etf_expansion_holdings import verified_fund_data
+
+NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
+
+
+class ExpansionApiTests(unittest.TestCase):
+    def test_holdings_match_sealed_report_and_custom_allocation(self):
+        report = api.answer('holdings', 'asOf=2026-12-11', ROOT, NOW)
+        archived = json.loads((ROOT/'reports/2026-12-11-etf-holdings-pilot/holdings.json').read_bytes())
+        self.assertEqual(json.loads(encode(report)), archived)
+        query = 'asOf=2026-12-11&weights=513500:0.25,513100:0.25,511010:0.5'
+        custom = api.answer('holdings', query, ROOT, NOW)['portfolios']['requested']
+        portfolio = report['portfolios']['us_equity']
+        self.assertEqual(custom, portfolio)
+        self.assertEqual(len(custom['repeated_across_funds']), 9)
+        self.assertEqual(
+            custom['direct_positions']['US:NVDA']['portfolio_fraction'].quantize(D('0.000001')),
+            D('0.039158'),
+        )
+
+    def test_cutoffs_and_query_rejections(self):
+        old = api.answer('holdings', 'asOf=2026-10-27', ROOT, NOW)
+        self.assertEqual(old['status'], 'not_yet_available')
+        self.assertEqual(old['funds'], {})
+        for bad in ('asOf=20261211', 'asOf=2026-12-12', 'asOf=2026-12-11&asOf=2026-12-11',
+                    'weights=513100:0.25,513100:0.75', 'weights=510500:0.500',
+                    'weights=513100:-1,510500:2', 'weights=123456:1'):
+            with self.subTest(query=bad), self.assertRaises(InputError):
+                api.answer('holdings', bad, ROOT, NOW)
+
+    def test_index_weights_are_separate_and_later_evidence_is_hidden(self):
+        index = api.answer('index', '', ROOT, NOW)
+        self.assertEqual(index['targetWeightDate'], '2026-09-30')
+        self.assertEqual(index['indexes']['NDX']['totalTop10WeightPercent'], '46.86')
+        self.assertIsNone(index['indexes']['SPX']['top10'])
+        previous = api.answer('index', 'asOf=2026-12-10', ROOT, NOW)
+        self.assertEqual(previous['verifiedIndexes'], 0)
+        self.assertEqual(previous['indexes'], {})
+
+    def test_status_never_counts_manual_pilot_and_checks_timezone(self):
+        result = api.answer('status', 'asOf=2026-12-11T07:30:00Z', ROOT, NOW)
+        self.assertEqual(result['scheduledPairs'], 0)
+        self.assertEqual(result['targetTradingDays'], 30)
+        self.assertIsNone(result['firstScheduledDay'])
+        for bad in ('asOf=2026-12-11T08:00:00Z', 'asOf=2026-12-11T07:29:00'):
+            with self.subTest(query=bad), self.assertRaises(InputError):
+                api.answer('status', bad, ROOT, NOW)
+
+    def test_reviewed_pairs_and_same_window_overlay(self):
+        result = api.answer('comparisons', '', ROOT, NOW)
+        self.assertEqual(set(result['candidateQualifications']), {'510500', '512100', '510880', '511160'})
+        self.assertEqual(sum(row['bookedDividends'] for row in result['candidateQualifications'].values()), 9)
+        pairs = {row['name']: row for row in result['comparisons']}
+        for name, pair in pairs.items():
+            for year in ('1', '2'):
+                expected = pair['periods']['candidate'][year]
+                query = f'case={name}&years={year}'
+                if not expected['count']:
+                    with self.assertRaises(InputError):
+                        api.answer('worst-window', query, ROOT, NOW)
+                    continue
+                detail = api.answer('worst-window', query, ROOT, NOW)
+                self.assertEqual((detail['start'], detail['end']), (expected['worstStart'], expected['worstEnd']))
+                self.assertEqual([row['date'] for row in detail['lines']['candidate']],
+                                 [row['date'] for row in detail['lines']['reference']])
+                self.assertEqual(D(detail['summary']['candidate']['pnl']), D(str(expected['worstPnl'])))
+        with self.assertRaises(InputError):
+            api.answer('worst-window', 'case=../unreviewed&years=1', ROOT, NOW)
+
+    def test_cached_quarter_reuses_extraction_and_recomputes_each_portfolio(self):
+        default = api.answer('holdings', '', ROOT, NOW)
+        before = verified_fund_data.cache_info()
+        with patch('etf_expansion_holdings.checked_responses', side_effect=AssertionError('Re-extracted PDFs')):
+            alternate = api.answer('holdings', 'weights=510500:0.55,511010:0.45', ROOT, NOW)
+        self.assertEqual(verified_fund_data.cache_info().hits, before.hits + 1)
+        self.assertEqual(default['funds'], alternate['funds'])
+        self.assertEqual(alternate['portfolios']['requested']['weights']['510500'], D('0.55'))
+        self.assertNotEqual(default['portfolios']['us_equity']['weights'],
+                            alternate['portfolios']['requested']['weights'])

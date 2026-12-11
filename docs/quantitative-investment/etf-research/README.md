@@ -22,6 +22,7 @@
 
 - [新增9天前后的结果对比](http://10.1.1.120:18766/workbench/#/changes)：旧新赚钱/4%达标次数、最差盈亏及停牌条件影响。
 - [当前进度与缺口](docs/CURRENT_STATUS.md)：数据、回测、模型、前瞻与原规划分别说明。
+- [ETF 持仓穿透与扩容对照](http://10.1.1.120:18766/workbench/#/etf-expansion)查看 12 只基金的披露、重复敞口、已准入组的同窗回测及 30 日运行进度。
 - [新版量化工作台](http://10.1.1.120:18766/workbench/)：总览、行情、模型回测、比较与报告；仅在可访问该Ubuntu内网地址的网络使用，未声明公网部署。
 - [工作台操作与验收范围](docs/WORKBENCH_PLAN.md)：保存/恢复方案、逐日回放、最差期解释、Agent同参数请求。
 - [自主接续](CONTINUATION.md)、[项目计划](PROJECT_PLAN.md)、[原规划逐项对照](docs/PLAN_ALIGNMENT.md)。

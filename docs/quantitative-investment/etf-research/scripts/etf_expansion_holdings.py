@@ -2,6 +2,7 @@
 import argparse
 from datetime import date, datetime, timedelta
 from decimal import Decimal as D, InvalidOperation
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -356,12 +357,9 @@ def portfolio_exposure(funds, weights, identities):
                 disclosed_markets=markets, sector_contributions=industries)
 
 
-def build(as_of, weights=None):
-    usable = PUBLICATION + timedelta(days=1)
-    if as_of < usable:
-        return dict(period_end=PERIOD.isoformat(), published_date=PUBLICATION.isoformat(),
-                    earliest_as_of=usable.isoformat(), as_of=as_of.isoformat(), status='not_yet_available',
-                    funds={}, portfolios={})
+@lru_cache(maxsize=1)
+def verified_fund_data():
+    """Extract the sealed quarter once per process. Allocation math stays request-local."""
     catalogs, documents = checked_responses(CATALOG), checked_responses(REPORTS)
     funds = original_funds()
     funds.update({code: candidate_fund(code, catalogs, documents) for code in CANDIDATES})
@@ -370,6 +368,16 @@ def build(as_of, weights=None):
         for row in funds[code]['positions']:
             issuer = bond_records[identities[row['code']]]
             row['government_issue'] = dict(issuer, residual_days=(date.fromisoformat(issuer['END_DATE']) - PERIOD).days)
+    return funds, identities
+
+
+def build(as_of, weights=None):
+    usable = PUBLICATION + timedelta(days=1)
+    if as_of < usable:
+        return dict(period_end=PERIOD.isoformat(), published_date=PUBLICATION.isoformat(),
+                    earliest_as_of=usable.isoformat(), as_of=as_of.isoformat(), status='not_yet_available',
+                    funds={}, portfolios={})
+    funds, identities = verified_fund_data()
     cases = {'requested': weights} if weights is not None else EXAMPLE_PORTFOLIOS
     return dict(period_end=PERIOD.isoformat(), published_date=PUBLICATION.isoformat(), earliest_as_of=usable.isoformat(),
                 as_of=as_of.isoformat(), status='verified_fund_disclosures', funds=funds,

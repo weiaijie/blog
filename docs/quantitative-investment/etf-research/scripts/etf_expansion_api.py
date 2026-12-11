@@ -1,0 +1,106 @@
+"""Read-only workbench and Agent views of ETF expansion evidence."""
+from datetime import date
+from decimal import Decimal
+from hashlib import sha256
+import json
+import re
+
+from etf_research.policy_events import TZ, instant
+from interactive_backtest import InputError, request_params
+from etf_expansion_holdings import build
+from etf_expansion_status import status
+
+PREFIX = '/api/v1/research/etf-expansion/'
+PATHS = {PREFIX + view: view for view in ('holdings', 'index', 'status', 'comparisons', 'worst-window')}
+INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
+INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
+INDEX_FIRST_CHECKED = date(2026, 12, 11)
+PAIRED_REPORTS = 'reports/2026-12-11-expansion-first-pairs'
+PAIRED_MANIFEST_SHA = 'abfb9a2272936129c148f94dd857c8fb52f8e747e7780ad6fcbbe5add9fbe507'
+
+
+def portfolio_weights(value):
+    if len(value) > 310:
+        raise InputError('组合权重参数过长。')
+    weights = {}
+    for item in value.split(','):
+        match = re.fullmatch(r'([0-9]{6}):(0(?:\.[0-9]{1,16})?|1(?:\.0{1,16})?)', item)
+        if not match or match[1] in weights:
+            raise InputError('每只 ETF 只能填写一次。请使用「代码:小数权重」。')
+        weights[match[1]] = Decimal(match[2])
+    if len(weights) > 16 or any(weight <= 0 for weight in weights.values()) or sum(weights.values()) != 1:
+        raise InputError('组合权重必须为正数，合计为 1。')
+    return weights
+
+
+def as_of_day(value, latest):
+    try:
+        selected = date.fromisoformat(value) if value is not None else latest
+    except ValueError as exc:
+        raise InputError('请使用 YYYY-MM-DD 作为报告查询日期。') from exc
+    if (value is not None and selected.isoformat() != value) or selected > latest:
+        raise InputError('请提供已经到达的 YYYY-MM-DD 日期。')
+    return selected
+
+
+def index_report(root, day):
+    body = (root / INDEX_REPORT).read_bytes()
+    if sha256(body).hexdigest() != INDEX_SHA:
+        raise ValueError('ETF index evidence digest differs')
+    report = json.loads(body)
+    if day < INDEX_FIRST_CHECKED:
+        report.update(verifiedIndexes=0, indexes={}, status='unknown_as_of')
+    return dict(report, asOf=day.isoformat(), firstCheckedDate=INDEX_FIRST_CHECKED.isoformat())
+
+
+def paired_reports(root, query, worst):
+    params = request_params(query, ('case', 'years') if worst else ())
+    folder = root / PAIRED_REPORTS
+    manifest_bytes = (folder / 'manifest.json').read_bytes()
+    if sha256(manifest_bytes).hexdigest() != PAIRED_MANIFEST_SHA:
+        raise ValueError('ETF comparison manifest differs')
+    manifest = json.loads(manifest_bytes)
+
+    def checked(name):
+        body = (folder / name).read_bytes()
+        if sha256(body).hexdigest() != manifest[name]:
+            raise ValueError('ETF comparison archive differs')
+        return json.loads(body)
+
+    summary = checked('comparisons.json')
+    if not worst:
+        return summary
+    year = params['years']
+    if year not in ('1', '2'):
+        raise InputError('持有期须为 1 年或 2 年。')
+    match = next((row for row in summary['comparisons'] if row['name'] == params['case']), None)
+    if match is None:
+        raise InputError('该配置尚无已核验的配对回测。')
+    if not match['periods']['candidate'][year]['count']:
+        raise InputError('该持有期没有已到期的窗口。')
+    return checked(f'worst/{match["name"]}-{year}.json')
+
+
+def answer(view, query, root, now):
+    if view in ('comparisons', 'worst-window'):
+        return paired_reports(root, query, view == 'worst-window')
+    if view == 'status':
+        params = request_params(query, (), ('asOf',))
+        try:
+            observed = instant(params['asOf']) if 'asOf' in params else now
+        except ValueError as exc:
+            raise InputError('查询时点需要包含时区偏移。') from exc
+        if observed > now:
+            raise InputError('查询时点须早于或等于当前时间。')
+        return status(root, observed)
+    params = request_params(query, (), ('asOf', 'weights') if view == 'holdings' else ('asOf',))
+    day = as_of_day(params.get('asOf'), now.astimezone(TZ).date())
+    if view == 'index':
+        return index_report(root, day)
+    weights = portfolio_weights(params['weights']) if 'weights' in params else None
+    if weights is not None:
+        universe = json.loads((root / 'config/etf_expansion.json').read_bytes())
+        codes = {row['code'] for key in ('benchmarkFunds', 'candidates') for row in universe[key]}
+        if not set(weights) <= codes:
+            raise InputError('组合包含尚未纳入研究池的 ETF。')
+    return build(day, weights)

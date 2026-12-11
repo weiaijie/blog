@@ -1,0 +1,46 @@
+<div class="section-pg" id="page-ccpr-history">
+	<ul class="san-tabs-ta" id="tabs-ccpr-his">
+        <li><a href="javascript:void(0);" data-url="/r/cms/chinese/chinamoney/html/fx/ccpr-his-cn.html"><span>人民币汇率中间价</span></a></li>
+        <li><a href="javascript:void(0);" data-url="/r/cms/chinese/chinamoney/html/fx/ccpr-mth-avg-his-cn.html"><span>月平均汇率</span></a></li>
+        <li><a href="javascript:void(0);" data-url="/r/cms/chinese/chinamoney/html/fx/ccpr-year-avg-his-cn.html"><span>年平均汇率</span></a></li>
+    </ul>
+
+    <div class="san-tabs-content">
+        <div class="san-tabs-panel"></div>
+	</div>
+	<div class="section-fo">
+        <div class="text-notes hidden-s hidden-xs" id="notes-ccpr-his"></div>
+    </div>
+</div>
+<script>
+$(function(){
+	$('#tabs-ccpr-his').sanTabs({
+        once: false,
+        injectedVar: injectedObj
+    });
+	
+})
+function getCcprHisData(){
+	$('#ccpr-his-link').attr('style','text-decoration:none;');
+	$('#mth-his-link').attr('style','text-decoration:none;color:#666;');
+	$('#year-his-link').attr('style','text-decoration:none;color:#666;');
+	$('#data-link').attr('data-url','/r/cms/chinese/chinamoney/html/fx/ccpr-his-cn.html');
+	$('#data-link').sanJumpto();
+}
+
+function getMthHisData(){
+	$('#ccpr-his-link').attr('style','text-decoration:none;color:#666;');
+	$('#mth-his-link').attr('style','text-decoration:none;');
+	$('#year-his-link').attr('style','text-decoration:none;color:#666;');
+	$('#data-link').attr('data-url','/r/cms/chinese/chinamoney/html/fx/ccpr-mth-avg-his-cn.html');
+	$('#data-link').sanJumpto();
+}
+
+function getYearHisData(){
+	$('#ccpr-his-link').attr('style','text-decoration:none;color:#666;');
+	$('#mth-his-link').attr('style','text-decoration:none;color:#666;');
+	$('#year-his-link').attr('style','text-decoration:none;');
+	$('#data-link').attr('data-url','/r/cms/chinese/chinamoney/html/fx/ccpr-year-avg-his.html');
+	$('#data-link').sanJumpto();
+}
+</script>

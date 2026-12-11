@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 只 ETF 的持仓和组合穿透、候选历史同窗回测、运行台账已接入工作台及 Agent。首批 510500、512100、510880、511160 使用封存证明及既有模拟规则完成配对，其他候选保持待准入。下一轮核实 17:30 收盘及次日 08:15 登记对是否真实封存，再沿 30 日证据时间表推进。[新工作台验收](reports/2026-12-11-expansion-workbench/README.md) · [首批候选回放](reports/2026-12-11-expansion-first-pairs/README.md)
+
 当前执行[ETF 扩容与 30 个交易日验收](docs/ETF_EXPANSION_RESEARCH.md)。12 月 10 日四 ETF 历史版、12 只基金季度实际持仓及首轮指数证据已经复核。连续运行从新版扩容服务的首对真实定时回执起算，先核对 17:30 收盘、次日 08:15 登记及各候选的独立准入。[启动与试跑](reports/2026-12-11-etf-expansion-kickoff/README.md)
 
 新版工作台已部署至 Ubuntu 原网址。四只 ETF 历史回测的最新准入版为 `verified-2026-12-10`，使用 `/api/v8`。原 12 月 9 日版、11 月 27 日版、低换手研究和前瞻 18 户仍按各自入口查询。[原上线验收](reports/2026-12-11-workbench-release/README.md) · [12 月 10 日准入与复算](reports/2026-12-11-dec10-replay/README.md)

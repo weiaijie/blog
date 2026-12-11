@@ -1,0 +1,121 @@
+<div class="section-a"></div>
+<div class="section-a">
+    <div class="section-a-head">
+        <div class="section-a-title">人民币汇率中间价公告</div>
+    </div>
+    <div class="section-a-body">
+        <ul class="san-list-a san-list-symbol-dot" id="ccpr-notice-cn">
+        </ul>
+    </div>
+    <div class="section-a-foot AR">
+        <a class="link-more link-more-ar" href="/chinese/ccprnoticemain/" target="_blank">更多</a>
+    </div>
+</div>
+
+<script>
+$(function(){
+	$.ajax({
+        url: BK_URL+'cm-u-bk-ccpr/CcprNoticeSearch',
+		type:'post',
+		dataType:'json'
+	}).done(function(data){
+		//根据ccpr.json的最新日期和noticesearch的日期比较获取emergencyDate
+		var emergencyDate = "";
+		$.ajax({
+	        url: DURL+'fx/ccpr.json',
+			type:'post',
+			dataType:'json'
+		}).done(function(_data){
+			emergencyDate = _data.data.lastDate.substring(0,10);
+			
+			$.each(data.records,function(n,v){
+				if(v.showDate == emergencyDate){
+					emergencyDate = "";
+					return false;
+				}
+				
+				if(n==5){
+					return false;
+				}
+			});
+			
+			var liHtml = '';
+			
+			//emergencyDate非空，说明search里未包含lastDate
+			if(emergencyDate != ""){
+				
+				var dateArr = emergencyDate.split('-');
+				var emergencyDateCn = dateArr[0]+"年"+Number(dateArr[1])+"月"+Number(dateArr[2])+"日";
+				liHtml += '<li class="li-item odd">';
+				liHtml += '<div class="san-grid li-inner">'
+					+ '<div class="san-grid-r text-date">'+emergencyDate+'</div>'
+	            	+ '<div class="san-grid-m"><a href="/chinese/ccprnoticecontent/index.html?searchDate='+emergencyDate+'" target="_blank" title="'+emergencyDateCn+'中国外汇交易中心受权公布人民币汇率中间价公告">'+emergencyDateCn+'中国外汇交易中心受权公布人民币汇率中间价公告</a></div>'
+	                + '</div></li>';
+
+				$.each(data.records,function(n,v){
+					n%2==0 ? liHtml += '<li class="li-item even">' : liHtml += '<li class="li-item odd">';
+					liHtml += '<div class="san-grid li-inner">'
+							+ '<div class="san-grid-r text-date">'+v.showDate+'</div>'
+		                	+ '<div class="san-grid-m"><a href="/chinese/ccprnoticecontent/index.html?searchDate='+v.showDate+'" target="_blank" title="'+v.showDateForCn+'中国外汇交易中心受权公布人民币汇率中间价公告">'+v.showDateForCn+'中国外汇交易中心受权公布人民币汇率中间价公告</a></div>'
+		                    + '</div></li>';
+		                    
+		          if(n==4) return false;
+				});
+				
+				for(var i=data.records.length+1;i<6;i++){
+					i%2==0 ? liHtml += '<li class="li-item odd">' : liHtml += '<li class="li-item even">';
+					liHtml += '</li>';
+				}
+			}else{//正常展示逻辑
+				$.each(data.records,function(n,v){
+					n%2!=0 ? liHtml += '<li class="li-item even">' : liHtml += '<li class="li-item odd">';
+					liHtml += '<div class="san-grid li-inner">'
+							+ '<div class="san-grid-r text-date">'+v.showDate+'</div>'
+		                	+ '<div class="san-grid-m"><a href="/chinese/ccprnoticecontent/index.html?searchDate='+v.showDate+'" target="_blank" title="'+v.showDateForCn+'中国外汇交易中心受权公布人民币汇率中间价公告">'+v.showDateForCn+'中国外汇交易中心受权公布人民币汇率中间价公告</a></div>'
+		                    + '</div></li>';
+		                    
+		          if(n==5) return false;
+				});
+				
+				for(var i=data.records.length;i<6;i++){
+					i%2==0 ? liHtml += '<li class="li-item odd">' : liHtml += '<li class="li-item even">';
+					liHtml += '</li>';
+				}
+			}
+			
+			$('#ccpr-notice-cn').html(liHtml);
+		});
+	}).fail(function(xhr, textStatus, errorThrown){
+		//console.log("ajax-error:"+xhr+";status:"+textStatus+";out:"+errorThrown);
+		var emergencyDate = "";
+		$.ajax({
+	        url: DURL+'fx/ccpr.json',
+			type:'post',
+			dataType:'json'
+		}).done(function(_data){
+			emergencyDate = _data.data.lastDate.substring(0,10);
+			
+			var liHtml = '';
+			
+			//emergencyDate非空，说明search里未包含lastDate
+			if(emergencyDate != ""){
+				
+				var dateArr = emergencyDate.split('-');
+				var emergencyDateCn = dateArr[0]+"年"+Number(dateArr[1])+"月"+Number(dateArr[2])+"日";
+				liHtml += '<li class="li-item odd">';
+				liHtml += '<div class="san-grid li-inner">'
+					+ '<div class="san-grid-r text-date">'+emergencyDate+'</div>'
+	            	+ '<div class="san-grid-m"><a href="/chinese/ccprnoticecontent/index.html?searchDate='+emergencyDate+'" target="_blank" title="'+emergencyDateCn+'中国外汇交易中心受权公布人民币汇率中间价公告">'+emergencyDateCn+'中国外汇交易中心受权公布人民币汇率中间价公告</a></div>'
+	                + '</div></li>';
+				
+				for(var i=1;i<6;i++){
+					i%2==0 ? liHtml += '<li class="li-item odd">' : liHtml += '<li class="li-item even">';
+					liHtml += '</li>';
+				}
+			}
+			
+			$('#ccpr-notice-cn').html(liHtml);
+		});
+	});
+})
+</script>

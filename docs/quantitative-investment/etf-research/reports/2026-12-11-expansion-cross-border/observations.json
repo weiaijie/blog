@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "domesticCutoffShanghai": "2026-12-10T15:00:00+08:00",
+  "funds": {
+    "513180": {
+      "closeCny": "0.4440",
+      "sameValuationDayNavCny": "0.4439",
+      "navSource": "https://www.chinaamc.com.cn/product/fundLishijingzhi.do?fundcode=513180&beginDate=2026-12-08&endDate=2026-12-10&pageIndex=1&pageSize=1000",
+      "navFirstPublishedAtShanghai": null,
+      "archivedNavRequestAtUtc": "2026-12-11T07:36:16.892524+00:00",
+      "sameValuationDayAfterTheFactSpreadCny": "0.0001",
+      "sameValuationDayAfterTheFactPremiumPct": "0.022527596305474205902230200",
+      "premiumAtDomesticClosePct": null,
+      "iopvAtDomesticClose": null
+    },
+    "513100": {
+      "closeCny": "2.1070",
+      "sameValuationDayNavCny": null,
+      "navFirstPublishedAtShanghai": null,
+      "pcf": [
+        {
+          "tradingDay": "2026-12-10",
+          "valuationDay": "2026-12-08",
+          "unitNavCny": "1.7827",
+          "publishedAtShanghai": null,
+          "source": "https://m.gtfund.com/cochin/etf/download/513100/20261210"
+        },
+        {
+          "tradingDay": "2026-12-11",
+          "valuationDay": "2026-12-09",
+          "unitNavCny": "1.7939",
+          "publishedAtShanghai": null,
+          "source": "https://m.gtfund.com/cochin/etf/download/513100/20261211"
+        }
+      ],
+      "premiumAtDomesticClosePct": null,
+      "iopvAtDomesticClose": null,
+      "openingHaltUntilShanghai": "10:30"
+    }
+  },
+  "fx": {
+    "valuationDay": "2026-12-10",
+    "cnyPerCurrency": {
+      "USD": "6.7053",
+      "HKD": "0.85652"
+    },
+    "nominalFixingTimeShanghai": "09:15",
+    "datedPublicationTimeShanghai": null,
+    "hkdUsdCrossReferenceTimeShanghai": "09:00",
+    "usdInputs": "pre_open_market_maker_quotes",
+    "ratesAtDomesticClose": null,
+    "engineResponseTimestampUtc": "2026-12-11T01:15:00.292000+00:00"
+  },
+  "sourceManifests": {
+    "20261211T073616Z-expansion-cross-border": "f69c381b1d957910530b792cae9bba694c7748aedbf1421e02b118e4a1346f81",
+    "20261211T073839Z-expansion-cross-border-followup": "7902599c375165076c8d9574ea8835b56e313d116b0e0e2a09665548d07791e2",
+    "20261211T073911Z-expansion-nav-time-proofs": "83873f00f72f74eaea979ad6fb2712e63c0b8e58673c06bc4dd6c190b8d8972b",
+    "20261211T074003Z-expansion-valuation-rules": "488a004cce7a876ceb945e417ecd4c9d0ebffd05aa47afbf685c639bec3d6c92",
+    "20261211T074040Z-expansion-prospectus-pcf": "63b7eb219dac53ceaf5247ae81414095627833831f57f534a9d22e6c9cdcc622"
+  },
+  "priceManifests": {
+    "20261211T072758Z-expansion-history-20261210": "00ee337dfe4c72ae404a8f364a07c1b5a1794f9cf732b611445aa49f24ad6048",
+    "20261211T072824Z-expansion-history-retries": "886860a2ef8b80d15d28fa513c4a8539ce8040f642269e7e964f186681508787",
+    "20261211T072844Z-expansion-history-segments": "e2b80342a9320629ee3cd21ecea032e6b532bdab37d1758298e415d698854b92",
+    "20261211T073023Z-expansion-history-tencent-control": "d63b4acdbeafa0a7cb5a3a00446e9e3ad66a94d4f4cf0ca5a7e98285622ebf82"
+  },
+  "failedResponses": [
+    {
+      "snapshot": "20261211T073616Z-expansion-cross-border",
+      "request": "camc_prospectus_page",
+      "status": 0,
+      "exitCode": 60
+    },
+    {
+      "snapshot": "20261211T073616Z-expansion-cross-border",
+      "request": "gt_manager",
+      "status": 302,
+      "exitCode": 47
+    },
+    {
+      "snapshot": "20261211T073616Z-expansion-cross-border",
+      "request": "gt_announcements",
+      "status": 302,
+      "exitCode": 47
+    },
+    {
+      "snapshot": "20261211T073616Z-expansion-cross-border",
+      "request": "cfets_rules",
+      "status": 0,
+      "exitCode": 56
+    },
+    {
+      "snapshot": "20261211T073839Z-expansion-cross-border-followup",
+      "request": "cfets_publish_rules",
+      "status": 0,
+      "exitCode": 56
+    },
+    {
+      "snapshot": "20261211T073911Z-expansion-nav-time-proofs",
+      "request": "gt_value_table",
+      "status": 404,
+      "exitCode": 0
+    },
+    {
+      "snapshot": "20261211T073911Z-expansion-nav-time-proofs",
+      "request": "gt_value_full",
+      "status": 404,
+      "exitCode": 0
+    },
+    {
+      "snapshot": "20261211T074003Z-expansion-valuation-rules",
+      "request": "gt_value_exact",
+      "status": 404,
+      "exitCode": 0
+    },
+    {
+      "snapshot": "20261211T074003Z-expansion-valuation-rules",
+      "request": "gt_history_new",
+      "status": 404,
+      "exitCode": 0
+    },
+    {
+      "snapshot": "20261211T074003Z-expansion-valuation-rules",
+      "request": "cfets_notice_json",
+      "status": 404,
+      "exitCode": 0
+    }
+  ],
+  "researchAdmission": false
+}

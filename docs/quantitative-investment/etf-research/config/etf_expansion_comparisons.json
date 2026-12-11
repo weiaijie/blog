@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "capitalCny": "100000",
+  "feeScenario": "base",
+  "rebalance": "monthly",
+  "entryHorizonsYears": [1, 2],
+  "targetAnnualizedReturn": "0.04",
+  "anchors": {
+    "domestic_stock": {"510300": "0.5", "511010": "0.5"},
+    "us_stock": {"513500": "0.5", "511010": "0.5"},
+    "hong_kong_stock": {"159920": "0.5", "511010": "0.5"},
+    "three_markets": {"510300": "1/6", "513500": "1/6", "159920": "1/6", "511010": "0.5"}
+  },
+  "comparisons": [
+    {"name": "csi_500", "weights": {"510500": "0.5", "511010": "0.5"}, "against": "domestic_stock"},
+    {"name": "csi_1000", "weights": {"512100": "0.5", "511010": "0.5"}, "against": "domestic_stock"},
+    {"name": "sse_dividend", "weights": {"510880": "0.5", "511010": "0.5"}, "against": "domestic_stock"},
+    {"name": "hang_seng_tech", "weights": {"513180": "0.5", "511010": "0.5"}, "against": "hong_kong_stock"},
+    {"name": "nasdaq_100", "weights": {"513100": "0.5", "511010": "0.5"}, "against": "us_stock"},
+    {"name": "short_government", "weights": {"510300": "0.5", "511160": "0.5"}, "against": "domestic_stock"},
+    {"name": "long_government", "weights": {"510300": "0.5", "511130": "0.5"}, "against": "domestic_stock"},
+    {"name": "gold", "weights": {"510300": "0.45", "511010": "0.45", "518880": "0.1"}, "against": "domestic_stock"}
+  ]
+}

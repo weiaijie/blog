@@ -1,0 +1,110 @@
+export const expansionAPI = '/api/v1/research/etf-expansion';
+export const fundNames: Record<string, string> = {
+  '510300':'沪深300', '513500':'标普500', '159920':'恒生指数', '511010':'5 年国债',
+  '510500':'中证500', '512100':'中证1000', '510880':'上证红利', '513180':'恒生科技',
+  '513100':'纳斯达克100', '511160':'1–3 年国债', '511130':'30 年国债', '518880':'黄金',
+};
+export const fundLabel = (code: string) => fundNames[code] ? `${fundNames[code]} · ${code}` : code;
+export const sampleNames: Record<string,string> = {
+  us_equity:'标普500与纳斯达克100', hk_equity:'恒生指数与恒生科技',
+  government_duration:'短、中、长国债', requested:'自定义配比',
+};
+
+type Numeric = string | number;
+export type Position = {
+  code:string; name:string; quantity:Numeric; fair_value_cny:Numeric; reported_nav_pct:Numeric;
+  nav_fraction:Numeric; market:string; disclosure_rank:number|null; role:string;
+  government_issue?:{BOND_FULL:string; ISSUE_OWNER:string; END_DATE:string; residual_days:number};
+};
+export type Fund = {
+  kind:'equity'|'government_bonds'|'gold'; net_assets_cny:Numeric;
+  source:{path:string; url:string; sha256:string; published_date:string; captured_at_utc:string|null};
+  positions:Position[]; disclosed_nav_fraction:Numeric; remaining_nav_fraction:Numeric;
+  disclosure_nav_fraction_by_role:Record<string,Numeric>;
+  industry_nav_fractions:Record<string,Numeric>; industry_classification:string|null;
+  complementary_disclosure:{nested_fund?:{name:string; nav_fraction:Numeric; underlying_positions:null}};
+};
+type Exposure = {
+  name:string; portfolio_fraction:Numeric;
+  funds:Record<string,{securities:string[]; portfolio_fraction:Numeric}>;
+};
+export type Portfolio = {
+  weights:Record<string,Numeric>; known_portfolio_fraction:Numeric; remaining_portfolio_fraction:Numeric;
+  coverage_by_fund: Record<string,{weight:Numeric;disclosed_portfolio_fraction:Numeric;remaining_portfolio_fraction:Numeric}>;
+  direct_positions: Record<string,Exposure>; repeated_across_funds:string[];
+  disclosed_markets:Record<string,Numeric>;
+  sector_contributions:Record<string,Record<string,Numeric>>;
+};
+export type Holdings = {
+  as_of:string; period_end:string; published_date:string; earliest_as_of:string;
+  funds:Record<string,Fund>; portfolios:Record<string,Portfolio>;
+};
+type IndexSource = {url:string; requested_at_utc:string; status:number};
+type IndexRow = {rank:number; ticker:string; name:string; weightPercent:Numeric};
+export type IndexEvidence = {
+  etf:string; index:string; status:string; weightDate:string|null; top10:IndexRow[]|null; sources:IndexSource[];
+};
+export type IndexCoverage = {
+  targetWeightDate:string; verifiedIndexes:number; requestedIndexes:number; indexes:Record<string,IndexEvidence>;
+};
+type Attempt = {
+  id:string; phase:string; startedAt:string; scheduled:boolean; state:string; finishedAt?:string;
+};
+export type ExpansionStatus = {
+  observedAt:string; firstScheduledDay:string|null; targetTradingDays:number; calendarVerifiedThrough:string;
+  tradingDaysInWindow:number; scheduledPairs:number;
+  weeklyPeriods:{review:number;sessions:string[];schedulePairs:number}[]; attemptsByDay:Record<string,Attempt[]>;
+  sessionLedger?:{day:string;phases:Record<'close'|'register',{state:string;coverage:string|null}>}[];
+};
+export type WeightInput = {code:string; percent:string};
+
+export function expansionUrl(resource: 'holdings'|'index'|'status', asOf = '', weights = '') {
+  const query = new URLSearchParams();
+  if (asOf) query.set('asOf', asOf);
+  if (weights) query.set('weights', weights);
+  return expansionAPI + '/' + resource + (query.size ? '?' + query : '');
+}
+
+export function encodeWeights(rows: WeightInput[], allowed: string[]) {
+  const seen = new Set<string>();
+  let total = 0;
+  const weights = rows.map(({code, percent}) => {
+    if (!allowed.includes(code)) throw Error('请选择每一行的基金。');
+    if (seen.has(code)) throw Error('每只基金只能填写一次。');
+    seen.add(code);
+    if (!/^\d{1,3}(?:\.\d{1,4})?$/.test(percent)) throw Error('权重填百分比，最多保留 4 位小数。');
+    const [whole, fraction = ''] = percent.split('.');
+    const units = Number(whole) * 10_000 + Number(fraction.padEnd(4, '0'));
+    if (units <= 0 || units > 1_000_000) throw Error('每只基金的权重须大于 0%，且不超过 100%。');
+    total += units;
+    const decimal = units === 1_000_000 ? '1' : '0.' + String(units).padStart(6, '0').replace(/0+$/, '');
+    return `${code}:${decimal}`;
+  });
+  if (total !== 1_000_000) throw Error('所有基金的权重合计须为 100%。');
+  return weights.sort().join(',');
+}
+
+export function comparableTopTen(fund: Fund, index: IndexEvidence|undefined, fundDate: string) {
+  if (!index || index.status !== 'verified' || index.weightDate !== fundDate || !index.top10) return [];
+  return index.top10.map(row => {
+    const listed = fund.positions.filter(p => p.code === row.ticker);
+    const fundFraction = listed.length ? listed.reduce((sum,p) => sum + Number(p.nav_fraction), 0) : null;
+    return {...row, fundFraction};
+  });
+}
+
+export function evidenceUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && !parsed.username && !parsed.password ? parsed.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const percentFormat = new Intl.NumberFormat('zh-CN', {style:'percent', minimumFractionDigits:2, maximumFractionDigits:2});
+const amountFormat = new Intl.NumberFormat('zh-CN', {maximumFractionDigits:2});
+export const fraction = (value: Numeric|null) => value === null ? '未知' : percentFormat.format(Number(value));
+export const amount = (value: Numeric) => amountFormat.format(Number(value));
+export const shanghaiClock = (value: string) =>
+  new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
