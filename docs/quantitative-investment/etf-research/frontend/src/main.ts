@@ -28,6 +28,7 @@ const router = createRouter({history:createWebHashHistory(), routes:[
   {path:'/changes',component:()=>import('./views/DataChanges.vue'),meta:{title:'数据更新对比'}},
   {path:'/changes/nov20',component:()=>import('./views/DataChanges.vue'),props:{version:'nov20'},meta:{title:'11月20日版对比'}},
   {path:'/changes/dec10',component:()=>import('./views/DataChanges.vue'),props:{version:'dec10'},meta:{title:'12月10日版对比'}},
+  {path:'/changes/nov20-dec10',component:()=>import('./views/DataChanges.vue'),props:{version:'nov20-dec10'},meta:{title:'11月20日至12月10日版对比'}},
   {path:'/changes/attribution',component:()=>import('./views/NewWindows.vue'),meta:{title:'新增两年窗口归因'}},
   {path:'/reports',component:()=>import('./views/Reports.vue'),meta:{title:'研究报告'}},
   {path:'/:pathMatch(.*)*',redirect:'/'},

@@ -1,23 +1,25 @@
 <script setup lang="ts">
-import {ref,computed,onBeforeUnmount,watch} from 'vue';
+import {ref,computed,nextTick,onBeforeUnmount,watch} from 'vue';
 import {getJson,download} from '../state';
 import {money,pct,apiUrl,type Decimal,type Replay,type Point,type Attribution,type Gap} from '../domain';
 import Chart from '../components/Chart.vue';import DayDetail from '../components/DayDetail.vue';import AttributionTable from '../components/AttributionTable.vue';
 interface Metrics{count:number;profitable:number;reached:number;worstPnl:Decimal;profitRate:Decimal;targetRate:Decimal;worstStart:string;worstEnd:string;worstCase:string}
-interface NewWindow{start:string;end:string;pnl:Decimal;annualized_return:Decimal;case:string;haltEffectPnl:Decimal;blockedOrders:number}
+interface NewWindow{start:string;end:string;pnl:Decimal;annualized_return:Decimal;case:string;haltEffectPnl:Decimal;blockedOrders:number;withoutHaltAnnualizedReturn?:Decimal;haltTargetDelta?:number}
 interface Period{before:Metrics;after:Metrics;delta:Metrics;sampleEffect:Metrics;haltEffect:Metrics;addedMaturities:number;oldMaturitiesUnchanged:number;haltChangedWindows:number;newWindows:NewWindow[]}
 interface Scenario{id:string;label:string;group:string;start:string;periods:Record<string,Period>;newHaltBlockedOrders:number}
 interface Control{case:string;label:string;order:{day:string;signal:string;requested:number;filled:number};closeEffect:Decimal;endingEffect:Decimal}
-interface Report{controls?:Control[];haltNotices?:{date:string;url:string}[];oldThrough:string;newThrough:string;newSessions:string[];capital:string;openingHalts:string[];scenarios:Scenario[];controlCase?:string;notes:string[]}
+interface Report{controls?:Control[];haltNotices?:{date:string;url:string}[];oldThrough:string;newThrough:string;newSessions:string[];capital:string;openingHalts:string[];openingHaltBreakdown?:{day:string;symbol:string;blockedOrders:number}[];scenarios:Scenario[];controlCase?:string;notes:string[]}
 interface Detail{case:{start:string;end:string;kind:string};scenario:{label:string};actual:Replay;counterfactual:null|{effect:Decimal;curve:Point[];orders:unknown[];contribution:Attribution;dailyGap:Gap;assumption:string}}
 const versions = {
-  nov12:{path:'/changes',api:'v2',oldThrough:'2026-10-30',newThrough:'2026-11-12',sessions:9},
-  nov20:{path:'/changes/nov20',api:'v3',oldThrough:'2026-11-12',newThrough:'2026-11-20',sessions:6},
-  dec10:{path:'/changes/dec10',api:'v8',oldThrough:'2026-12-09',newThrough:'2026-12-10',sessions:1},
+  nov12:{path:'/changes',endpoint:'/api/v2/backtest/data-change',oldThrough:'2026-10-30',newThrough:'2026-11-12',sessions:9,link:'查看11月12日版对比'},
+  nov20:{path:'/changes/nov20',endpoint:'/api/v3/backtest/data-change',oldThrough:'2026-11-12',newThrough:'2026-11-20',sessions:6,link:'查看11月20日版对比'},
+  dec10:{path:'/changes/dec10',endpoint:'/api/v8/backtest/data-change',oldThrough:'2026-12-09',newThrough:'2026-12-10',sessions:1,link:'12月9日 → 12月10日对比'},
+  'nov20-dec10':{path:'/changes/nov20-dec10',endpoint:'/api/v8/backtest/data-change-from-nov20',
+    oldThrough:'2026-11-20',newThrough:'2026-12-10',sessions:14,link:'11月20日 → 12月10日对比'},
 } as const;
 const props=withDefaults(defineProps<{version?:keyof typeof versions}>(),{version:'nov12'});
 const version=computed(()=>versions[props.version]);
-const endpoint=computed(()=>'/api/'+version.value.api+'/backtest/data-change');
+const endpoint=computed(()=>version.value.endpoint);
 const report=ref<Report>(),group=ref('domestic'),year=ref('1'),selected=ref(''),detail=ref<Detail>(),day=ref(''),detailUrl=ref(''),error=ref(''),busy=ref(false);
 const oldThrough=computed(()=>report.value?.oldThrough??version.value.oldThrough);
 const newThrough=computed(()=>report.value?.newThrough??version.value.newThrough);
@@ -28,7 +30,11 @@ const matureCounts=computed(()=>report.value?.scenarios.reduce((counts,s)=>{
   counts.blocked+=s.newHaltBlockedOrders;
   return counts;
 },{one:0,two:0,blocked:0}));
+const thresholdEffects=computed(()=>report.value?.scenarios.flatMap(s=>
+  Object.entries(s.periods).map(([years,p])=>({scenario:s,years,delta:p.haltEffect.reached,
+    windows:p.newWindows.filter(w=>w.haltTargetDelta)})).filter(effect=>effect.delta!==0||effect.windows.length))??[]);
 let controller:AbortController|undefined,generation=0;
+const detailHeading=ref<HTMLHeadingElement>();
 const rows=computed(()=>report.value?.scenarios.filter(s=>s.group===group.value)||[]);
 const scenario=computed(()=>rows.value.find(s=>s.id===selected.value));const period=computed(()=>scenario.value?.periods[year.value]);
 function clear(){generation++;controller?.abort();detail.value=undefined;detailUrl.value='';busy.value=false;error.value='';}
@@ -36,7 +42,28 @@ watch([group,year],()=>{clear();selected.value=rows.value[0]?.id||'';});onBefore
 async function load(){clear();const run=generation;controller=new AbortController();busy.value=true;try{const data=await getJson<Report>(endpoint.value,controller.signal);if(run!==generation)return;report.value=data;selected.value=data.scenarios.find(s=>s.group===group.value)!.id;}catch(e){if(run===generation)error.value=(e as Error).message;}finally{if(run===generation)busy.value=false;}}
 watch(endpoint,()=>{report.value=undefined;selected.value='';void load();},{immediate:true});
 function select(id:string){clear();selected.value=id;}
-async function openCase(id:string){clear();const run=generation;controller=new AbortController();busy.value=true;try{const url=apiUrl(endpoint.value+'-detail',{case:id}),data=await getJson<Detail>(url,controller.signal);if(run!==generation)return;detail.value=data;detailUrl.value=url;day.value=data.actual.frames.find(f=>f.orders.some(o=>o.reason==='opening_halt'))?.date||data.actual.frames.at(-1)!.date;}catch(e){if(run===generation)error.value=(e as Error).message;}finally{if(run===generation)busy.value=false;}}
+async function openCase(id:string){
+ clear();const run=generation;controller=new AbortController();busy.value=true;
+ try{
+  const url=apiUrl(endpoint.value+'-detail',{case:id}),data=await getJson<Detail>(url,controller.signal);
+  if(run!==generation)return;
+  detail.value=data;detailUrl.value=url;
+  const haltedFrames=data.actual.frames.filter(f=>f.orders.some(o=>o.reason==='opening_halt'));
+  day.value=haltedFrames.find(f=>report.value?.openingHalts.includes(f.date))?.date
+    ||haltedFrames[0]?.date||data.actual.frames.at(-1)!.date;
+  await nextTick();
+  if(run===generation){
+   detailHeading.value?.focus({preventScroll:true});
+   detailHeading.value?.scrollIntoView({block:'start'});
+  }
+ }catch(e){if(run===generation)error.value=(e as Error).message;}finally{if(run===generation)busy.value=false;}
+}
+async function openThresholdWindow(s:Scenario,years:string,id:string){
+ group.value=s.group;year.value=years;
+ await nextTick();
+ select(s.id);
+ await openCase(id);
+}
 const frames=computed(()=>detail.value?.actual.frames||[]);const frame=computed(()=>frames.value.find(f=>f.date===day.value));const previous=computed(()=>frames.value[frames.value.findIndex(f=>f.date===day.value)-1]);
 const gapDay=computed(()=>detail.value?.counterfactual?.dailyGap.days.find(r=>r.date===day.value));
 const lines=computed(()=>{
@@ -47,6 +74,7 @@ const lines=computed(()=>{
 const signed=(x:Decimal)=>Number(x)>0?'+'+money(x):money(x);
 const countDelta=(x:number)=>x>0?'+'+x:String(x);
 const monthDay=(date:string)=>Number(date.slice(5,7))+'月'+Number(date.slice(8,10))+'日';
+const precisePct=(value:Decimal)=>(100*Number(value)).toFixed(6)+'%';
 </script>
 <template>
  <div class="page-title">
@@ -55,11 +83,11 @@ const monthDay=(date:string)=>Number(date.slice(5,7))+'月'+Number(date.slice(8,
    <p>{{monthDay(oldThrough)}}版 → {{monthDay(newThrough)}}版。每个账户从{{money(report?.capital??'100000')}}元开始，使用基准费用。</p>
    <nav class="version-links" aria-label="数据版本对比">
     <template v-for="item in versions" :key="item.path">
-     <RouterLink v-if="item.path!==version.path" :to="item.path">查看{{monthDay(item.newThrough)}}版对比</RouterLink>
+     <RouterLink v-if="item.path!==version.path" :to="item.path">{{item.link}}</RouterLink>
     </template>
    </nav>
   </div>
-  <el-button v-if="report" @click="download('etf-comparison-'+report.newThrough+'.json',report)">导出对比</el-button>
+  <el-button v-if="report" @click="download('etf-comparison-'+report.oldThrough+'--'+report.newThrough+'.json',report)">导出对比</el-button>
  </div>
  <el-alert v-if="error" :title="error" type="error" :closable="false"/><p v-if="busy" role="status">正在核对账目与交易记录…</p><el-button v-if="!report&&!busy" @click="load">重新加载</el-button>
  <template v-if="report">
@@ -67,7 +95,15 @@ const monthDay=(date:string)=>Number(date.slice(5,7))+'月'+Number(date.slice(8,
  <section class="panel">
   <h2>满期样本与开盘停牌</h2>
   <p v-if="matureCounts">合计新增 {{matureCounts.one}} 个一年窗口、{{matureCounts.two}} 个两年窗口。新增满期窗口共 {{matureCounts.blocked}} 笔订单因新增开盘停牌受阻，逐组差额见下表。</p>
-  <p v-if="report.openingHalts.length">标普 ETF 新增开盘停牌日 {{report.openingHalts.join('、')}}。</p>
+  <p v-if="report.openingHalts.length">标普 ETF 新增开盘停牌 {{report.openingHalts.length}} 日，{{report.openingHalts.join('、')}}。</p>
+  <p v-for="day in report.openingHaltBreakdown" :key="day.day+day.symbol">满期拦单 {{day.day}} · ETF {{day.symbol}} · {{day.blockedOrders}} 笔。</p>
+  <div v-for="effect in thresholdEffects" :key="effect.scenario.id+'-'+effect.years" class="threshold-effect">
+   <p>{{effect.scenario.label}} · {{effect.years}} 年窗口的年化达标次数受停牌规则影响 {{countDelta(effect.delta)}} 次。</p>
+   <div v-for="window in effect.windows" :key="window.case" class="actions">
+    <button class="text-button" :disabled="busy" @click="openThresholdWindow(effect.scenario,effect.years,window.case)">查看达标变化窗口 {{window.start}} 至 {{window.end}}</button>
+    <span v-if="window.withoutHaltAnnualizedReturn!==undefined" class="muted">按公告 {{precisePct(window.annualized_return)}}，假设取消新增停牌 {{precisePct(window.withoutHaltAnnualizedReturn)}}</span>
+   </div>
+  </div>
   <a :href="endpoint" target="_blank" rel="noopener">Agent：版本对比JSON</a>
  </section>
  <section class="panel"><div class="actions"><label>比较范围<select v-model="group"><option value="domestic">七种境内模型 · 2019-03-20起</option><option value="markets">四组跨市场基准 · 2022-03-30起</option></select></label><label>持有期限<select v-model="year"><option value="1">1年</option><option value="2">2年</option></select></label></div>
@@ -76,12 +112,13 @@ const monthDay=(date:string)=>Number(date.slice(5,7))+'月'+Number(date.slice(8,
  <section v-if="scenario&&period" class="panel"><h2>{{scenario.label}} · 新到期的{{year}}年窗口</h2><p>旧有{{period.oldMaturitiesUnchanged}}期结果不变，新增{{period.addedMaturities}}期。赚钱次数变化={{countDelta(period.sampleEffect.profitable)}}（样本）+{{countDelta(period.haltEffect.profitable)}}（停牌规则）；达标次数同样为{{countDelta(period.sampleEffect.reached)}}+{{countDelta(period.haltEffect.reached)}}。</p>
  <div class="table-scroll" tabindex="0"><table class="new-window-table"><thead><tr><th>新到期窗口</th><th>净盈亏（元）</th><th>年化收益</th><th>新增停牌阻断订单</th><th>停牌条件差额（元）</th></tr></thead><tbody><tr v-for="w in period.newWindows" :key="w.case"><th><button class="text-button" :disabled="busy" @click="openCase(w.case)">{{w.start}} 至 {{w.end}}</button></th><td>{{money(w.pnl)}}</td><td>{{pct(w.annualized_return)}}</td><td>{{w.blockedOrders}}</td><td>{{signed(w.haltEffectPnl)}}</td></tr></tbody></table></div>
  <div class="actions"><el-button :disabled="busy" @click="openCase(period.before.worstCase)">打开旧最差一期</el-button><el-button :disabled="busy" @click="openCase(period.after.worstCase)">打开新最差一期</el-button></div><p class="muted">旧最差：{{period.before.worstStart}} 至 {{period.before.worstEnd}}；新最差：{{period.after.worstStart}} 至 {{period.after.worstEnd}}。最小值可能对应不同账户，差额不解释为同一账户延长持有期的盈亏。</p></section>
- <section v-if="report.controls?.length" class="panel"><h2>标普停牌拦了哪些开盘单</h2><p>以下为在停牌前一交易日新开的独立模拟账户，持有至{{monthDay(newThrough)}}，尚未满一年。</p>
+ <section v-if="report.controls?.length" class="panel"><h2>{{props.version==='nov20-dec10'?'未满期的开盘拦单诊断':'标普停牌拦了哪些开盘单'}}</h2><p>以下为在停牌前一交易日新开的独立模拟账户，持有至{{monthDay(newThrough)}}，尚未满一年。</p>
+ <p v-if="props.version==='nov20-dec10'">短期账户持有期间可能经过其余停牌日。假设账户只放开这次新增的 {{report.openingHalts.length}} 日开盘停牌，继续按原规则计算剩余交易。</p>
  <div class="table-scroll" tabindex="0"><table><thead><tr><th>开盘日 / 组合</th><th>信号日</th><th>标普买入申请 / 成交（份）</th><th>当日收盘权益差（元）</th><th>{{monthDay(newThrough)}}权益差（元）</th></tr></thead><tbody><tr v-for="c in report.controls" :key="c.case"><th><button class="text-button" :disabled="busy" @click="openCase(c.case)">{{c.order.day}} · {{c.label}}</button></th><td>{{c.order.signal}}</td><td>{{c.order.requested}} / {{c.order.filled}}</td><td>{{signed(c.closeEffect)}}</td><td>{{signed(c.endingEffect)}}</td></tr></tbody></table></div>
  <p>权益差等于按公告拦单的账户权益减去假设按日线开盘价成交的账户权益。日线开盘价可能来自复牌后的首笔成交，假设时点的真实成交价和成交量未知。点击组合可查两条权益曲线、分红和费用。</p>
  <div class="actions"><a v-for="n in report.haltNotices" :key="n.url" :href="n.url" target="_blank" rel="noopener">{{n.date}} 停牌公告 ↗</a></div></section>
  <section v-else-if="report.controlCase" class="panel"><h2>停牌拦单案例</h2><p>打开11月2日开始的一次建仓案例，比较11月3日按公告拒绝买入与假设按日线开盘价成交的账目。</p><el-button :disabled="busy" @click="openCase(report.controlCase!)">查看停牌拦单对照（未满一年）</el-button><p class="muted">该案例单列于一年和两年满期统计之外。日线开盘价可能来自复牌后的首笔成交，假设时点的真实成交价和成交量未知。</p></section>
- <section v-if="detail" class="panel"><div class="section-head"><h2>{{detail.scenario.label}} · 区间核对</h2><a :href="detailUrl" target="_blank" rel="noopener">Agent：区间明细JSON</a></div><p>{{detail.case.start}} 至 {{detail.case.end}}，{{detail.actual.parameters.capital}}元。{{detail.case.kind==='diagnostic'?'仅短区间规则诊断，不是满期成绩。':''}}</p>
+ <section v-if="detail" class="panel"><div class="section-head"><h2 ref="detailHeading" tabindex="-1">{{detail.scenario.label}} · 区间核对</h2><a :href="detailUrl" target="_blank" rel="noopener">Agent：区间明细JSON</a></div><p>{{detail.case.start}} 至 {{detail.case.end}}，{{detail.actual.parameters.capital}}元。{{detail.case.kind==='diagnostic'?'此账户用于短区间规则诊断。':''}}</p>
  <p v-if="detail.counterfactual">按公告执行 减 假设忽略新增停牌：{{signed(detail.counterfactual.effect)}}元。{{detail.counterfactual.assumption}}</p>
  <Chart :lines="lines" :height="440" label="同区间权益（元）与回撤（%）；假设曲线仅用于规则敏感性诊断" @select="date=>day=date"/>
  <label>核对交易日<select v-model="day"><option v-for="f in frames" :key="f.date">{{f.date}}</option></select></label>

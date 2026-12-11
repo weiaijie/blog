@@ -51,6 +51,8 @@ PYTHONPATH=src python scripts/etf_expansion_review.py --verify 1
 
 使用 v7 与 v8 版本对照核验四组原股债基准的标普开盘临停影响。新增满期窗口和紧邻临停日开立的短期模拟分别展示。条件模拟使用日线开盘价，实际成交量和无停牌条件下的价格保持未知。[12 月 10 日窗口及拦单](../reports/2026-12-11-dec10-version-change/README.md)
 
+v3 至 v8 的 14 个新增交易日对照覆盖完整的七模型和四基准，保留逐窗分母及短期诊断。12 月 1 日按原月度再平衡触发的订单逐笔绑定到 11 月 30 日收盘信号和官方公告。年化门槛变化和最低净盈亏的集合差分别计算。[14 日窗口和逐日归因](../reports/2026-12-11-nov20-dec10-version-change/README.md)
+
 各候选有两种回放入口。最差盈亏在该候选与其基准的原始到期区间中选取。最深回撤按各期限共同队列分别选取候选或基准，并在同一起止日叠加双方。Agent `/api/v1/research/etf-expansion/drawdown-window` 接受 `case`、`years`、`side`，逐日权益、回撤、恢复及模拟订单来自封存文件。[回放说明和复算](../reports/2026-12-11-expansion-drawdown-replays/README.md)
 
 「候选回测准入」与 Agent `/api/v1/research/etf-expansion/qualifications` 读取同一套封存数据。返回的 `asOf` 表示行情覆盖截止日，实时运行证据继续查逐日接口。展开候选可追溯成交额门槛、管理费和托管费、季报净值相对基准的收益差、正式分红折算及停复牌登记。年化跟踪误差、独立盘中停复牌完整性及真实可成交量继续保留未知。[候选准入与复算](../reports/2026-12-11-expansion-qualification/README.md)
