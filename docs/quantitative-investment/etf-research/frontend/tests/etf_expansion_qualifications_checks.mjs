@@ -15,10 +15,15 @@ const endpoint = new URL('/api/v1/research/etf-expansion/qualifications',base).h
 const root = 'https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/';
 const counts = {baseline:4,admitted:7,blocked:1,unreviewed:0};
 const trackingRelease = 'reports/2026-12-11-etf-tracking-daily/results.json';
+const supplement = 'reports/2026-12-11-etf-tracking-supplement/';
 const expectedTracking = {
   '510500':{benchmarkCode:'000905',annualizedError:'0.504578',display:'0.5046%'},
   '512100':{benchmarkCode:'000852',annualizedError:'0.480118',display:'0.4801%'},
   '510880':{benchmarkCode:'000015',annualizedError:'0.859177',display:'0.8592%'},
+  '511160':{benchmarkCode:'931552',annualizedError:'0.088358',display:'0.0884%',source:supplement+'bonds/results.json'},
+  '518880':{benchmarkCode:'Au99.99',annualizedError:'0.075919',display:'0.0759%',source:supplement+'gold/result.json'},
+  '513100':{benchmarkCode:'XNDX',annualizedError:'0.150834',display:'0.1508%',source:supplement+'qdii/results.json'},
+  '513180':{benchmarkCode:'HSTECH',annualizedError:'0.827491',display:'0.8275%',source:supplement+'hstech/results.json'},
 };
 const fixture = {
   scope:'historical_comparison', asOf:'2026-12-11', counts,
@@ -80,19 +85,20 @@ try {
           assert.equal(sample.benchmarkCode,expected.benchmarkCode);
           assert.equal(sample.annualizedTrackingErrorPct,expected.annualizedError);
           assert.equal(sample.matchedInterimDisclosure,true);
-          assert.equal(sample.dividends.length,1);
+          assert.equal(sample.dividends.length,expected.source?0:1);
           assert.match(sample.returnsSource.officialIndexSha256,/^[a-f0-9]{64}$/);
           assert.match(sample.returnsSource.officialNavSha256,/^[a-f0-9]{64}$/);
-          assert.ok(row.sources.some(source=>source.path===trackingRelease));
+          assert.ok(row.sources.some(source=>source.path===(expected.source??trackingRelease)));
           verifiedTracking.push({code:row.code,annualizedTrackingErrorPct:sample.annualizedTrackingErrorPct,
             marks:sample.marks,returns:sample.returns});
         } else {
           assert.equal(sample,null);
+          assert.equal(audit.independentDailyBlocker.annualizedTrackingErrorPct,null);
           unknownTracking.push(row.code);
         }
       }
-      assert.equal(verifiedTracking.length,3);
-      assert.equal(unknownTracking.length,5);
+      assert.equal(verifiedTracking.length,7);
+      assert.deepEqual(unknownTracking,['511130']);
     }
     const panel = page.getByRole('region',{name:'候选回测准入',exact:true});
     await panel.getByText('7 只',{exact:true}).waitFor();
@@ -107,8 +113,8 @@ try {
         await detail.getByText(/2026 上半年按 116 个日收益复算/).waitFor();
         assert.ok((await detail.innerText()).includes('年化跟踪误差 '+expected.display));
         if (code==='510880') await detail.getByText(/2025 年报披露日跟踪误差 0\.059%/).waitFor();
-        const evidence = trackingRow.getByRole('link',{name:/官方净值和指数的日频跟踪复算/});
-        assert.equal(await evidence.getAttribute('href'),root+trackingRelease);
+        const evidence = trackingRow.getByRole('link',{name:/官方净值和基准的日频跟踪复算/});
+        assert.equal(await evidence.getAttribute('href'),root+(expected.source??trackingRelease));
         await trackingRow.locator('summary').click();
       }
     }

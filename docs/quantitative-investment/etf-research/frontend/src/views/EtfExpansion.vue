@@ -166,9 +166,9 @@ onBeforeUnmount(() => {
     <p v-if="statusError" role="alert">{{statusError}} <el-button @click="loadStatus">重试</el-button></p>
     <p v-else-if="!status" role="status" class="muted">正在核对定时采集回执…</p>
     <template v-else>
-      <p><strong>{{status.tradingDaysInWindow}} / {{status.targetTradingDays}}</strong> 个验收交易日 ·
-        <strong>{{status.scheduledPairs}}</strong> 日收齐定时收盘证据和登记回执。</p>
-      <p class="muted">{{status.firstScheduledDay ? '首个确认的定时交易日为 '+status.firstScheduledDay+'。' : '等待首个完整定时回执。'}}
+      <p>已纳入 <strong>{{status.tradingDaysInWindow}} / {{status.targetTradingDays}}</strong> 个应采交易日 ·
+        定时双回执 <strong>{{status.scheduledPairs}}</strong> 日。</p>
+      <p class="muted">{{status.firstScheduledDay ? '首个确认的定时交易日为 '+status.firstScheduledDay+'。' : '等待首个交易日的收盘和跨日登记回执齐备。'}}
         交易日历已核验至 {{status.calendarVerifiedThrough}}。</p>
       <ExpansionCalendarPlan v-if="status.calendarPlan" :plan="status.calendarPlan" />
       <section v-if="latestSession" class="latest-session" aria-labelledby="expansion-latest-title">
@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
           :day="latestSession.day" :observed-at="status.observedAt" :evidence="latestSession.evidence" />
         <template v-if="closeChecks.length">
           <p class="muted">
-            三源价格 {{sourceCounts.ohlc}} / {{closeChecks.length}} ·
+            定时三源价格 {{sourceCounts.ohlc}} / {{closeChecks.length}} ·
             成交量额 {{sourceCounts.volume}} / {{closeChecks.length}} ·
             公告目录 {{sourceCounts.catalog}} / {{closeChecks.length}}。
           </p>

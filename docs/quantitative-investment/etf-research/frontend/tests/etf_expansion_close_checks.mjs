@@ -84,7 +84,7 @@ function checkCounter(status) {
 
 async function checkNotStarted(panel) {
   await panel.getByText('0 / 30',{exact:true}).waitFor();
-  await panel.getByText(/等待首个完整定时回执/).waitFor();
+  await panel.getByText(/等待首个交易日的收盘和跨日登记回执齐备/).waitFor();
   await panel.getByText('预告 · 首个验收交易日确认后开始第 1 期。',{exact:true}).waitFor();
 }
 
@@ -129,7 +129,7 @@ async function verifyTable(section, current) {
   assert.deepEqual(all,new Set(codes));
   const count = predicate => rows.filter(([,row])=>predicate(row)).length;
   await section.getByText([
-    '三源价格 '+count(row=>row.threeSourceOhlc)+' / '+rows.length,
+    '定时三源价格 '+count(row=>row.threeSourceOhlc)+' / '+rows.length,
     '成交量额 '+count(row=>row.volume?.status==='confirmed')+' / '+rows.length,
     '公告目录 '+count(row=>row.catalog?.status==='complete')+' / '+rows.length+'。',
   ].join(' · '),{exact:true}).waitFor();

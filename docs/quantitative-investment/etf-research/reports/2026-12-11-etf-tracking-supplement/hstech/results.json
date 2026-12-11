@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "scope": "retrospective_qdii_interim_nav_tracking",
+  "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+  "interimLedgerSha256": "de744804d12754a6844581310a3d76fa1ddd71dc79de36c7bbf1ac64681b94a4",
+  "noticeLedgerSha256": "2f29d19293f823d844de1bd1b7ffcdbe7c6060255614db70812dd6829eca8b9e",
+  "annualizationSessions": 252,
+  "activeReturnStdev": "sample",
+  "funds": {
+    "513180": {
+      "benchmarkCode": "HSTECH",
+      "benchmark": "恒生科技指数收益率（使用估值汇率折算）",
+      "begin": "2026-01-05",
+      "through": "2026-06-30",
+      "anchor": "2025-12-31",
+      "marks": 117,
+      "returns": 116,
+      "netValueReturnPct": "-22.302354",
+      "benchmarkReturnPct": "-22.034454",
+      "differencePp": "-0.267900",
+      "dailyTrackingErrorPct": "0.052127",
+      "annualizedTrackingErrorPct": "0.827491",
+      "matchedInterimDisclosure": true,
+      "interimFundReturnPct": "-22.30",
+      "interimBenchmarkReturnPct": "-22.03",
+      "interimSha256": "0a4cc6d90d95ea46368745d2975ec6103d83c394c630675d54a289f7cba0d027",
+      "returnsSource": {
+        "officialIndexSha256": "b048c8911630580f96a51f391693b04853b1199d2f3a4566550892d4eb7d68ea",
+        "officialNavSha256": "d07d808f65e27e66884b7c2ec3fd085155bd051da95e2fc293f562d7854a0306",
+        "indexRequestedAt": "2026-12-11T15:00:49.308754+00:00",
+        "navRequestedAt": "2026-12-11T14:56:48.642592+00:00",
+        "navHashBasis": "concatenation_of_six_original_response_bodies_ascending_page",
+        "alignedSeriesSha256": "96d8737ae36fb3df3f3c349c3236388bcb0c717818a1f9bbed0bbb50cb6ba5f0",
+        "indexPeriodSeriesSha256": "9c870c062e6b6fbedd9c4107834465c873679ee26861a7fda355d3b37017aeff",
+        "indexPublisherCode": "02083.00",
+        "fxSafeSha256": "dcf52ef2e9a1db8ac24f29e9979260b9f14cd69a1881ad2846952b1b1c25aca6",
+        "fxPbcSha256": "809a2db0ba9d3468a930bf7481a0c8d3bbcff86e65ae6913c484778d87d5d397",
+        "hkCalendarSha256": "783afe4db4e8e410bfd016cc2e212287691377b5d0680a8bc83d6e30bc469819",
+        "prospectusSha256": "5a700757af25d4f91e54609606c458bae1c58c77f4bbf09ee02049c1505a0bb5"
+      },
+      "dividends": [],
+      "hkClosingCarry": {
+        "2026-04-03": "2026-04-02",
+        "2026-04-07": "2026-04-02",
+        "2026-05-25": "2026-05-22"
+      },
+      "nonValuationHkSessions": [
+        "2026-01-02",
+        "2026-02-16",
+        "2026-02-20",
+        "2026-02-23",
+        "2026-05-04",
+        "2026-05-05"
+      ],
+      "endpoints": {
+        "anchorNavCny": "0.7349",
+        "finalNavCny": "0.5710",
+        "anchorPriceIndexHkd": "5515.98",
+        "finalPriceIndexHkd": "4472.23",
+        "anchorCnyPerHkd": "0.90322",
+        "finalCnyPerHkd": "0.86855"
+      }
+    }
+  }
+}

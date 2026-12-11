@@ -1,0 +1,60 @@
+[
+  {
+    "name": "fred_csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX",
+    "requestStartedAt": "2026-12-11T14:52:56.486997+00:00",
+    "receivedAt": "2026-12-11T14:52:57.955353+00:00",
+    "status": 200,
+    "finalUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX",
+    "size": 137508,
+    "sha256": "2e7f0be7570596a4932df1d1b70536482ea9750bf1743ca9686e6a667afd54be",
+    "prefix": "b'observation_date,NASDAQXNDX\\n1999-03-04,1933.03\\n1999-03-'"
+  },
+  {
+    "name": "fred_table",
+    "url": "https://fred.stlouisfed.org/data/NASDAQXNDX.txt",
+    "requestStartedAt": "2026-12-11T14:52:56.487999+00:00",
+    "receivedAt": "2026-12-11T14:53:12.012849+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "fred_graph_window",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX&cosd=2025-12-31&coed=2026-06-30",
+    "requestStartedAt": "2026-12-11T14:52:56.488999+00:00",
+    "receivedAt": "2026-12-11T14:52:57.497361+00:00",
+    "status": 200,
+    "finalUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX&cosd=2025-12-31&coed=2026-06-30",
+    "size": 2580,
+    "sha256": "7dc692e81bf8aa750c05c8471e0019ca52ed4fe6ee7e4a06e02186733ad668ac",
+    "prefix": "b'observation_date,NASDAQXNDX\\n2025-12-31,30711.49\\n2026-01'"
+  },
+  {
+    "name": "xndx_history",
+    "url": "https://indexes.nasdaqomx.com/Index/History/XNDX",
+    "requestStartedAt": "2026-12-11T14:52:56.488999+00:00",
+    "receivedAt": "2026-12-11T14:52:59.072314+00:00",
+    "status": 200,
+    "finalUrl": "https://indexes.nasdaqomx.com/Index/History/XNDX",
+    "size": 69394,
+    "sha256": "ced0a186507dbbbb19e5faa936e07b148e44861898846469ded1033fe7bfc96e",
+    "prefix": "b'<!DOCTYPE html>\\n<!-- paulirish.com/2008/conditional-sty'"
+  },
+  {
+    "name": "hstech_legacy",
+    "url": "https://origin-www.hsi.com.hk/eng/indexes/all-indexes/hstech",
+    "requestStartedAt": "2026-12-11T14:52:56.488999+00:00",
+    "receivedAt": "2026-12-11T14:52:58.810050+00:00",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+  },
+  {
+    "name": "hstech_new",
+    "url": "https://www.hsi.com.hk/eng/indexes/all-indexes/hstech",
+    "requestStartedAt": "2026-12-11T14:52:56.489998+00:00",
+    "receivedAt": "2026-12-11T14:52:58.327891+00:00",
+    "status": 200,
+    "finalUrl": "https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hstech",
+    "size": 6909,
+    "sha256": "c22b096d6835fa2501a4965fe25db9dc0c55204c24e39a3e6e54d91e436afdef",
+    "prefix": "b'<!--\\n* Copyright 2020 Adobe. All rights reserved.\\n* Thi'"
+  }
+]

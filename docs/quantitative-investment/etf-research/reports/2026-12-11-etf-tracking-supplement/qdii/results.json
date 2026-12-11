@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "scope": "retrospective_fx_adjusted_interim_nav_tracking",
+  "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+  "interimLedgerSha256": "de744804d12754a6844581310a3d76fa1ddd71dc79de36c7bbf1ac64681b94a4",
+  "noticeLedgerSha256": "2f29d19293f823d844de1bd1b7ffcdbe7c6060255614db70812dd6829eca8b9e",
+  "annualizationSessions": 252,
+  "activeReturnStdev": "sample",
+  "funds": {
+    "513100": {
+      "benchmarkCode": "XNDX",
+      "benchmark": "纳斯达克100总收益指数（经汇率调整）",
+      "begin": "2026-01-05",
+      "through": "2026-06-30",
+      "anchor": "2025-12-31",
+      "marks": 117,
+      "returns": 116,
+      "netValueReturnPct": "15.974063",
+      "benchmarkReturnPct": "16.576563",
+      "differencePp": "-0.602500",
+      "dailyTrackingErrorPct": "0.009502",
+      "annualizedTrackingErrorPct": "0.150834",
+      "matchedInterimDisclosure": true,
+      "interimFundReturnPct": "15.97",
+      "interimBenchmarkReturnPct": "16.58",
+      "interimSha256": "c6046aebd66c89321f6eb0a83f149d45a889c8e45c11ce8d88ec1888d1e6cb2f",
+      "estimationScope": "CNY benchmark reconstructed from XNDX closes and official USD central parity",
+      "exchangeHolidayCarry": [
+        {
+          "valuationDate": "2026-01-19",
+          "indexCloseDate": "2026-01-16"
+        },
+        {
+          "valuationDate": "2026-04-03",
+          "indexCloseDate": "2026-04-02"
+        },
+        {
+          "valuationDate": "2026-05-25",
+          "indexCloseDate": "2026-05-22"
+        }
+      ],
+      "commonDateSensitivity": {
+        "marks": 114,
+        "intervals": 113,
+        "annualizedIntervalDispersionPct": "0.153581"
+      },
+      "returnsSource": {
+        "officialIndexSha256": "00dc86905489cdff06ac8c1758731e86f86249861b7341a76768fadb8e970a2f",
+        "officialIndexSeriesSha256": "c1badbc086c87dcf00fd3600fbbeaee3eb308fb62cb3fb68cf3c47af8e52dd8c",
+        "officialNavSha256": "21eba3e18e18c3155c1640d9c2a235313c13c9f6ce75832825731aa2e69ed82d",
+        "fredTwoDecimalCheckCount": 124,
+        "officialUsdCnySha256": "2213bc9b99ffba4ea55d1ebb4f99ce2fe3b7ed60e1b667a99a4fc6048d1a6bf4",
+        "indexRequestedAt": "2026-12-11T14:56:47.772406+00:00",
+        "navRequestedAt": "2026-12-11T14:52:31.058880+00:00"
+      },
+      "dividends": []
+    }
+  }
+}

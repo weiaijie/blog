@@ -15,6 +15,17 @@ TRACKING_DISCLOSURES = 'reports/2026-12-11-etf-tracking-disclosures/disclosures.
 TRACKING_DISCLOSURES_SHA = 'de744804d12754a6844581310a3d76fa1ddd71dc79de36c7bbf1ac64681b94a4'
 DAILY_TRACKING = 'reports/2026-12-11-etf-tracking-daily/results.json'
 DAILY_TRACKING_SHA = '32b5308be063b179f29dc8c07fb43de41b8757af70bee841a972f4d34f1310e4'
+SUPPLEMENT = 'reports/2026-12-11-etf-tracking-supplement/'
+DAILY_REPORTS = (
+    (DAILY_TRACKING, DAILY_TRACKING_SHA),
+    (SUPPLEMENT+'bonds/results.json', '17ec0c79e97405c05010fe615025b9dd361130d5fcf72e86705b2406e460d8fc'),
+    (SUPPLEMENT+'gold/result.json', 'e853b723a95bc3c153fc802a1d79cce6f976f60442cdec3d61374b355568b277'),
+    (SUPPLEMENT+'qdii/results.json', '1926d0f3ee34add7de351f76ad193967f14f8304eff980365fc8bf9661d62c58'),
+    (SUPPLEMENT+'hstech/results.json', 'c6794e563160f41a22552381eb470ac572f6ace9ce04fa3dca2b6038e0f0680b'),
+)
+TRACKING_BLOCKERS = (
+    (SUPPLEMENT+'bonds/blockers.json', '10b6c8daf015cc732034cad33db73f7c58e86a87615d6f4b04e25b74174d463a'),
+)
 GOLD = 'reports/2026-12-11-expansion-518880/admission.json'
 UNIVERSE = 'config/etf_expansion.json'
 COMPARISONS = 'config/etf_expansion_comparisons.json'
@@ -32,7 +43,8 @@ def gate(label, status, detail, **evidence):
     return dict(label=label, status=status, detail=detail, evidence=evidence)
 
 
-def candidate_gates(price, notice, tracking, period, manager_reports, daily_tracking, admitted, shortfall, turnover, gold):
+def candidate_gates(price, notice, tracking, period, manager_reports, daily_tracking, admitted, shortfall, turnover, gold,
+                    *, tracking_blocker):
     liquid = price['liquidity']
     latest = max(notice['productFeeObservations'], key=lambda row: row['announced'])
     changes = notice['contractAndFeeChanges']
@@ -66,8 +78,14 @@ def candidate_gates(price, notice, tracking, period, manager_reports, daily_trac
         tracking_detail += (f'2026 上半年按 {daily_tracking["returns"]} 个日收益复算，'
                             f'年化跟踪误差 {Decimal(daily_tracking["annualizedTrackingErrorPct"]):.4f}%，'
                             '基金和基准的区间收益均与中报一致。')
+        if daily_tracking.get('exchangeHolidayCarry'):
+            tracking_detail += '纳指基准用美元中间价折算，三天美股休市沿用最近官方收盘。'
+        if daily_tracking.get('hkClosingCarry'):
+            tracking_detail += '恒生科技基准用港元中间价折算，三天港股休市沿用最近官方收盘。'
     else:
-        tracking_detail += '独立复算的年化跟踪误差未知。'
+        tracking_detail += (f'独立复算的年化跟踪误差未知。公开指数两位小数点位复算 '
+                            f'{tracking_blocker["endpointsRoundedPct"]}%，中报为 '
+                            f'{tracking_blocker["interimBenchmarkReturnPct"]}%，待更高精度原件。')
 
     return [
         gate('日线与量额', 'blocked' if shortfall else 'verified' if verified == expected else 'unknown',
@@ -82,7 +100,7 @@ def candidate_gates(price, notice, tracking, period, manager_reports, daily_trac
              latestDisclosure=latest, feeAndContractNotices=changes),
         gate('跟踪表现', 'verified' if daily_tracking else 'unknown',
              tracking_detail, reportPeriodEnd=period, managerReports=manager_reports,
-             independentDailySample=daily_tracking, **tracking),
+             independentDailySample=daily_tracking, independentDailyBlocker=tracking_blocker, **tracking),
         gate('公告、分红和折算', 'verified' if admitted else 'unknown',
              events, officialCatalogRows=notice['catalogRows'], officialDividends=dividends,
              bookedDividends=admitted['bookedDividends'] if admitted else None,
@@ -102,7 +120,6 @@ def qualification_report(root, summary, scopes, archive_path):
     config = checked_report(root, COMPARISONS, scopes['comparisonConfigSha256'])
     tracking = checked_report(root, TRACKING, TRACKING_SHA)
     disclosures = checked_report(root, TRACKING_DISCLOSURES, TRACKING_DISCLOSURES_SHA)
-    daily = checked_report(root, DAILY_TRACKING, DAILY_TRACKING_SHA)
     digest = sha256((root / archive_path).read_bytes()).hexdigest()
     if digest != scopes['releaseSha256'] or len({summary['through'], prices['through'], notices['through']}) != 1:
         raise ValueError('ETF qualification archives are for different releases')
@@ -111,11 +128,26 @@ def qualification_report(root, summary, scopes, archive_path):
     if (set(disclosures['funds']) != candidates
             or disclosures['verifiedComparativeRows'] != len(candidates) * 2):
         raise ValueError('ETF tracking disclosures do not cover the registered candidates')
-    if (daily['interimLedgerSha256'] != TRACKING_DISCLOSURES_SHA
-            or daily['noticeLedgerSha256'] != provenance['additionalNoticeAuditSha256']
-            or not daily['funds'].keys() <= candidates
-            or any(not sample['matchedInterimDisclosure'] for sample in daily['funds'].values())):
-        raise ValueError('Independent daily tracking does not match the qualification input evidence')
+    daily_samples = {}
+    for path, expected in DAILY_REPORTS:
+        report = checked_report(root, path, expected)
+        if (report.get('interimLedgerSha256', TRACKING_DISCLOSURES_SHA) != TRACKING_DISCLOSURES_SHA
+                or report.get('noticeLedgerSha256', provenance['additionalNoticeAuditSha256'])
+                != provenance['additionalNoticeAuditSha256']):
+            raise ValueError('Independent daily tracking conflicts with the official evidence ledgers')
+        for code, sample in report['funds'].items():
+            if (code not in candidates or code in daily_samples or not sample['matchedInterimDisclosure']
+                    or sample['interimSha256'] != disclosures['funds'][code]['interim2026']['sourceSha256']):
+                raise ValueError('Independent daily tracking conflicts with the candidate interim evidence')
+            daily_samples[code] = path, sample
+    daily_blockers = {}
+    for path, expected in TRACKING_BLOCKERS:
+        for code, reason in checked_report(root, path, expected).items():
+            if code not in candidates or code in daily_samples or code in daily_blockers:
+                raise ValueError('Daily tracking blockers conflict with verified evidence')
+            daily_blockers[code] = path, reason
+    if (daily_samples.keys() | daily_blockers.keys()) != candidates:
+        raise ValueError('Incomplete daily tracking coverage ledger')
     pairs = {}
     for pair in config['comparisons']:
         code, = set(pair['weights']) & candidates
@@ -144,9 +176,12 @@ def qualification_report(root, summary, scopes, archive_path):
             dict(label='同期季报跟踪核对', path=TRACKING),
             dict(label='年报和中报跟踪原件', path=TRACKING_DISCLOSURES),
         ]
-        daily_tracking = daily['funds'].get(code)
-        if daily_tracking:
-            sources.append(dict(label='官方净值和指数的日频跟踪复算', path=DAILY_TRACKING))
+        daily_path, daily_tracking = daily_samples.get(code, (None, None))
+        blocker_path, tracking_blocker = daily_blockers.get(code, (None, None))
+        if daily_path:
+            sources.append(dict(label='官方净值和基准的日频跟踪复算', path=daily_path))
+        if blocker_path:
+            sources.append(dict(label='独立日频跟踪缺证', path=blocker_path))
         if code == '513100' and shortfall:
             detail = checked_report(root, TURNOVER, '95dcfb318ba91637fda9db5098c2a57c9b7de38fb8a38252cf6910ce73e2b2e3')
             turnover = detail['inheritedDiscrepancy']
@@ -167,7 +202,8 @@ def qualification_report(root, summary, scopes, archive_path):
             sources.append(dict(label='黄金一级申赎调整', path=GOLD))
         row = dict(code=code, name=fund['index'], status=state,
                    gates=candidate_gates(price, notice, tracking['funds'][code], tracking['reportPeriodEnd'],
-                                         disclosures['funds'][code], daily_tracking, admitted, shortfall, turnover, gold),
+                                         disclosures['funds'][code], daily_tracking, admitted, shortfall, turnover, gold,
+                                         tracking_blocker=tracking_blocker),
                    sources=sources)
         if published:
             if (admitted['fromDate'] != published['firstSession'] or admitted['through'] != published['lastSession']

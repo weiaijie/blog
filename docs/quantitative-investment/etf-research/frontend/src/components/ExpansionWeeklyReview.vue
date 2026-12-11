@@ -14,6 +14,7 @@ type CommonWindowEvidence = {
   cohorts:Partial<Record<'1'|'2',{windowCount:number; comparisonCount:number}>>;
 };
 type ReviewReport = ExpansionReviewReport & {
+  counts:ExpansionReviewReport['counts'] & {missingPhases?:number|null; latePhases?:number|null};
   research:ExpansionReviewReport['research'] & {commonWindowEvidence?:CommonWindowEvidence};
 };
 const report = shallowRef<ReviewReport>();
@@ -44,21 +45,26 @@ const days = computed(()=>report.value?.days ??
 const numbers = computed(()=>{
   const counts = report.value?.counts;
   if (!counts) return [];
+  const perDay = (value:number)=>value+' / '+counts.expectedSessions+' 日';
+  const expectedPhases = counts.expectedSessions * 2;
+  const perPhase = (value:number)=>value+' / '+expectedPhases+' 个环节';
   return [
     ['应采交易日',counts.expectedSessions],
-    ['收盘实收日',counts.closeCaptured],
-    ['登记实收日',counts.registerCaptured],
-    ['定时收齐日',counts.scheduledPairs],
-    ['定时收盘齐全且收到登记',counts.completeMarketSessions],
-    ...(counts.completePriceSessions===undefined ? [] : [['三源价格齐全日（含补证）',counts.completePriceSessions]]),
+    ['收盘实收日',perDay(counts.closeCaptured)],
+    ['登记实收日',perDay(counts.registerCaptured)],
+    ['定时双回执',perDay(counts.scheduledPairs)],
+    ['定时收盘齐全且收到登记',perDay(counts.completeMarketSessions)],
+    ...(counts.completePriceSessions===undefined ? [] : [['三源价格齐全日（含补证）',perDay(counts.completePriceSessions)]]),
+    ...(counts.missingPhases==null ? [] : [['缺失环节',perPhase(counts.missingPhases)]]),
+    ...(counts.latePhases==null ? [] : [['逾时环节',perPhase(counts.latePhases)]]),
     ['请求次数',counts.requestCount],
-    ['失败请求',counts.failedRequests],
+    ['传输失败请求',counts.requestCount ? counts.failedRequests+' / '+counts.requestCount+' 次' : '0 次（无请求）'],
     ['重试请求',counts.retryRequests],
     ['非定时尝试',counts.manualAttempts],
-    ...(counts.admittedBenchmarkSessions===undefined ? [] : [['原四只准入日',counts.admittedBenchmarkSessions]]),
-    ['全池准入日',counts.admittedSessions ?? '尚无结论'],
-    ...(counts.unknownAdmissionSessions===undefined ? [] : [['全池准入待核日',counts.unknownAdmissionSessions]]),
-    ...(counts.blockedAdmissionSessions===undefined ? [] : [['全池准入受阻日',counts.blockedAdmissionSessions]]),
+    ...(counts.admittedBenchmarkSessions===undefined ? [] : [['原四只准入日',perDay(counts.admittedBenchmarkSessions)]]),
+    ['全池准入日',counts.admittedSessions==null ? '尚无结论' : perDay(counts.admittedSessions)],
+    ...(counts.unknownAdmissionSessions===undefined ? [] : [['全池准入待核日',perDay(counts.unknownAdmissionSessions)]]),
+    ...(counts.blockedAdmissionSessions===undefined ? [] : [['全池准入受阻日',perDay(counts.blockedAdmissionSessions)]]),
   ];
 });
 const commonWindows = computed(()=>report.value?.research.commonWindowEvidence);
@@ -92,7 +98,8 @@ onBeforeUnmount(()=>request?.abort());
   <details class="review-period" @toggle="expanded">
     <summary>
       <strong>第 {{period.review}} 期 · {{label}}</strong>
-      <span class="muted">{{period.sessions.length}} / 5 个交易日 · 定时收齐 {{period.schedulePairs}} 日</span>
+      <span class="muted">已纳入 {{period.sessions.length}} / 5 个应采交易日<template v-if="period.sessions.length">
+        · 定时双回执 {{period.schedulePairs}} / {{period.sessions.length}} 日</template></span>
     </summary>
     <div class="period-body">
       <div class="period-links">
@@ -103,11 +110,13 @@ onBeforeUnmount(()=>request?.abort());
       <p v-if="loading" role="status" class="muted">正在载入封存复盘…</p>
       <p v-else-if="error" role="alert">{{error}} <el-button @click="load">重试</el-button></p>
       <template v-if="report">
-        <dl class="review-counts">
+        <dl class="review-counts" aria-label="复盘执行与来源覆盖">
           <div v-for="[title,value] in numbers" :key="title">
             <dt>{{title}}</dt><dd>{{value}}</dd>
           </div>
         </dl>
+        <p class="muted">每个应采日有收盘和登记两个环节。两份定时回执均已取得的日期计为定时双回执。距计划时点满 10 分钟后就绪计为逾时。</p>
+        <p class="muted">传输失败按请求次数统计。响应可读但缺目标日等情况反映在来源覆盖。</p>
         <p class="muted">复盘统计截至 <time :datetime="report.asOf">{{shanghaiClock(report.asOf)}}</time>（北京时间）。</p>
       </template>
       <template v-else-if="status?.state!=='sealed'">
@@ -163,8 +172,11 @@ onBeforeUnmount(()=>request?.abort());
           <ul class="review-list fund-list" aria-label="逐基金概况">
             <li v-for="fund in report.funds" :key="fund.code">
               <strong>{{fund.name}} · {{fund.code}}</strong>
-              <p>三源行情 {{fund.threeSourceDays}} 日 · 公告目录 {{fund.catalogDays}} 日</p>
-              <p v-if="fund.volumeDays!==undefined" class="muted">成交量额核验 {{fund.volumeDays}} 日</p>
+              <p>定时三源行情 {{fund.threeSourceDays}} / {{report.counts.expectedSessions}} 日 ·
+                定时公告目录 {{fund.catalogDays}} / {{report.counts.expectedSessions}} 日</p>
+              <p v-if="fund.volumeDays!==undefined" class="muted">
+                定时成交量额核验 {{fund.volumeDays}} / {{report.counts.expectedSessions}} 日
+              </p>
               <p v-if="fund.missingVolumeDays?.length" class="muted">缺量额 {{fund.missingVolumeDays.join('、')}}</p>
               <p v-if="fund.missingQuoteDays.length" class="muted">缺行情 {{fund.missingQuoteDays.join('、')}}</p>
               <p v-if="fund.missingCatalogDays.length" class="muted">缺公告目录 {{fund.missingCatalogDays.join('、')}}</p>

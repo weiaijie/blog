@@ -204,16 +204,20 @@ class ExpansionApiTests(unittest.TestCase):
                 self.assertEqual(tracking['reportPeriodEnd'], '2026-09-30')
                 self.assertEqual(D(tracking['fundReturnPct']) - D(tracking['benchmarkReturnPct']), D(tracking['gapPp']))
                 self.assertIsNone(tracking['measuredAnnualizedErrorPct'])
-                daily_expected = {'510500': '0.504578', '512100': '0.480118', '510880': '0.859177'}.get(code)
+                daily_expected = {'510500': '0.504578', '512100': '0.480118', '510880': '0.859177',
+                                  '511160': '0.088358', '518880': '0.075919', '513100': '0.150834',
+                                  '513180': '0.827491'}.get(code)
                 sample = tracking['independentDailySample']
                 if daily_expected:
                     self.assertEqual(gates['跟踪表现']['status'], 'verified')
                     self.assertEqual(sample['annualizedTrackingErrorPct'], daily_expected)
                     self.assertEqual((sample['through'], sample['returns']), ('2026-06-30', 116))
                     self.assertTrue(sample['matchedInterimDisclosure'])
+                    self.assertIsNone(tracking['independentDailyBlocker'])
                 else:
                     self.assertEqual(gates['跟踪表现']['status'], 'unknown')
                     self.assertIsNone(sample)
+                    self.assertIsNone(tracking['independentDailyBlocker']['annualizedTrackingErrorPct'])
                 periods = tracking['managerReports']
                 self.assertEqual({key: value['periodEnd'] for key, value in periods.items()},
                                  {'annual2025': '2025-12-31', 'interim2026': '2026-06-30'})
