@@ -20,6 +20,9 @@ const assetNames:Record<string,string> = {
 const markets = computed(()=>Object.entries(props.coverage.stockMarkets));
 const industries = computed(()=>Object.values(props.coverage.industries).sort((a,b)=>
   a.classification.localeCompare(b.classification,'zh-CN') || Number(b.portfolioFraction) - Number(a.portfolioFraction)));
+const originalIndustryClassifications = computed(()=>Object.fromEntries(
+  industries.value.flatMap(row=>Object.entries(row.fundClassifications ?? {}))
+));
 const nested = computed(()=>props.coverage.nestedFundDisclosure);
 const finePercent = new Intl.NumberFormat('zh-CN',{style:'percent',minimumFractionDigits:6,maximumFractionDigits:6});
 const nestedPercent = (value:string|number) => finePercent.format(Number(value));
@@ -49,12 +52,18 @@ const nestedPercent = (value:string|number) => finePercent.format(Number(value))
   </p>
 
   <template v-if="industries.length">
-    <p class="muted">行业权重同时按组合净值与同分类下已核对的直接股票列示。</p>
+    <p class="muted">行业权重按组合净值及该行业组对应的直接股票金额列示。</p>
+    <div v-if="Object.keys(originalIndustryClassifications).length" class="muted">
+      <p>各基金原披露分类</p>
+      <span v-for="(category,code) in originalIndustryClassifications" :key="code" class="fund-part">
+        {{fundLabel(code)}} {{category}}
+      </span>
+    </div>
     <div class="table-scroll" tabindex="0" role="region" aria-label="组合行业的逐基金贡献">
       <table class="coverage-table">
         <caption>直接股票行业</caption>
         <thead><tr><th scope="col">分类与行业</th><th scope="col">占组合净值</th>
-          <th scope="col">占同分类直接股票</th><th scope="col">逐基金贡献</th></tr></thead>
+          <th scope="col">占对应直接股票</th><th scope="col">逐基金贡献</th></tr></thead>
         <tbody><tr v-for="row in industries" :key="row.classification+' '+row.name">
           <th scope="row">{{row.classification}} · {{row.name}}</th>
           <td>{{fraction(row.portfolioFraction)}}</td><td>{{fraction(row.directStockFraction)}}</td>

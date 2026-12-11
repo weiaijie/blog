@@ -10,7 +10,7 @@ from collect_etf_expansion import ROOT, SLOTS
 from etf_expansion_day import daily_review_dependencies
 from etf_expansion_release import REGISTRY, registered_release
 from etf_expansion_review import HOLDINGS_FILE, read_review, review_folder, verify_review
-from etf_expansion_status import phase_summary, read_attempts
+from etf_expansion_status import phase_summary, read_attempts, session_view
 from etf_research.admission import sessions_between
 from etf_research.evidence_archive import safe_path
 from etf_research.exchange_calendar import calendar_at
@@ -54,15 +54,13 @@ def stage(root, output, base, bundles, started=()):
     return report
 
 
-def prepare(root, output, session, observed, *, require_pair=False):
-    root, output = staging_paths(root, output, observed)
+def day_receipts(root, session, observed):
     available = calendar_at(root, observed)
     if not sessions_between(available.ranges, session, session):
         raise ValueError('The requested date is not a verified exchange session')
     attempts = read_attempts(root, observed)[session]
     phases = {phase:phase_summary(session, phase, attempts, observed) for phase in SLOTS}
-    selected = [item for item in attempts if item['scheduled'] and item.get('manifestSha256')]
-    selected.sort(key=lambda item: instant(item['startedAt']))
+    scheduled_sealed = [item for item in attempts if item['scheduled'] and item.get('manifestSha256')]
     compared = {'close':verify_close, 'register':verify_registration}
     reports = {}
     for phase, summary in phases.items():
@@ -73,11 +71,47 @@ def prepare(root, output, session, observed, *, require_pair=False):
     complete = set(reports) == set(SLOTS)
     base = dict(day=str(session), asOf=observed.isoformat(), completeScheduledPair=complete,
                 universeConfigSha256=sha(root/'config/etf_expansion.json'), calendarSha256=available.digest,
-                phases=phases, scheduledAttempts=len(selected), comparisons=reports, researchAdmission=False)
-    if not selected or (require_pair and not complete):
+                phases=phases, scheduledAttempts=len(scheduled_sealed), comparisons=reports, researchAdmission=False)
+    return base, attempts, available.files
+
+
+def attempt_files(root, attempts):
+    bundles, started = {}, []
+    for item in attempts:
+        relative = f'data/snapshots/{item["id"]}'
+        manifest = item.get('manifestSha256')
+        if manifest is None:
+            started.append(relative)
+        else:
+            bundles[safe_path(root, relative)] = manifest
+    return bundles, started
+
+
+def day_baseline(root, day, close, cutoff, calendar_files):
+    paths = {'config/etf_expansion.json', REGISTRY, *calendar_files}
+    paths.update(daily_review_dependencies(root, day, close, cutoff))
+    release = registered_release(root, day, cutoff)
+    if release:
+        paths.update(release[key] for key in ('admissionFile', 'readbackFile', 'responseFile') if key in release)
+    return {name: sha(safe_path(root, name)) for name in sorted(paths)}
+
+
+def day_details(root, session, observed, base, attempts, calendar_files):
+    close = next((item for item in attempts if item['id'] == base['phases']['close']['receipt']), None)
+    market = session_view(root, session, attempts, observed)['evidence']
+    return dict(base, marketEvidence=market, manualAttempts=sum(not item['scheduled'] for item in attempts),
+                startedOnlyAttempts=sum(item.get('manifestSha256') is None for item in attempts),
+                baselineFileSha256=day_baseline(root, str(session), close, observed, calendar_files))
+
+
+def prepare(root, output, session, observed, *, require_pair=False):
+    root, output = staging_paths(root, output, observed)
+    base, attempts, calendar_files = day_receipts(root, session, observed)
+    if not base['scheduledAttempts'] or (require_pair and not base['completeScheduledPair']):
         return dict(status='awaiting_receipts', **base)
-    bundles = {safe_path(root, f'data/snapshots/{item["id"]}'): item['manifestSha256'] for item in selected}
-    return stage(root, output, base, bundles)
+    bundles, started = attempt_files(root, attempts)
+    enriched = day_details(root, session, observed, base, attempts, calendar_files)
+    return stage(root, output, enriched, bundles, started)
 
 
 def prepare_review(root, output, period, observed):
@@ -92,16 +126,8 @@ def prepare_review(root, output, period, observed):
     attempts = read_attempts(root, cutoff)
     last = date.fromisoformat(sessions[-1])
     visible = {str(day): items for day, items in sorted(attempts.items()) if day <= last}
-    bundles = {review_folder(root, period): verified['manifestSha256']}
-    started = []
-    for items in visible.values():
-        for item in items:
-            relative = f'data/snapshots/{item["id"]}'
-            manifest = item.get('manifestSha256')
-            if manifest is None:
-                started.append(relative)
-            else:
-                bundles[safe_path(root, relative)] = manifest
+    attempt_bundles, started = attempt_files(root, (item for items in visible.values() for item in items))
+    bundles = {review_folder(root, period): verified['manifestSha256'], **attempt_bundles}
     base = dict(period=period, sessions=sessions, asOf=cutoff.isoformat(), sealedAt=sealed['sealedAt'],
                 reviewSha256=verified['reportSha256'], reviewManifestSha256=verified['manifestSha256'],
                 universeConfigSha256=report['universeSha256'], calendarSha256=report['calendarSha256'],
@@ -143,21 +169,74 @@ def review_baseline(root, report, attempts):
     return {name: sha(safe_path(root, name)) for name in sorted(paths)}
 
 
-def verify_package(root, package, observed, *, git_commit=None):
-    root, package = root.resolve(), package.resolve()
-    evidence = read(safe_path(package, 'preparation.json'))
-    if evidence['status'] != 'prepared' or not 1 <= evidence['period'] <= 6:
-        raise ValueError('Expected a prepared ETF weekly review package')
-    period = evidence['period']
+def verify_package_files(root, package, evidence):
     files = evidence['fileSha256']
     project = safe_path(package, 'project')
     members = {entry.relative_to(project).as_posix() for entry in project.rglob('*')
                if entry.is_file() or entry.is_symlink()}
     if members != set(files):
-        raise ValueError('The weekly package file set differs from preparation.json')
+        raise ValueError('The ETF evidence package file set differs from preparation.json')
     for name, expected in files.items():
         if sha(safe_path(project, name)) != expected or sha(safe_path(root, name)) != expected:
-            raise ValueError('ETF weekly package or restored bytes differ: ' + name)
+            raise ValueError('ETF evidence package or restored bytes differ: ' + name)
+
+
+def verify_baseline(root, baseline, expected, git_commit, scope):
+    binding = 'legacy_unbound'
+    if baseline is not None:
+        if baseline != expected:
+            raise ValueError(f'ETF {scope} baseline file names or SHA256 differ')
+        binding = 'files_verified'
+    if git_commit is not None:
+        from observation_public_readback import compare_git_blobs
+
+        if not re.fullmatch('[a-f0-9]{40}', git_commit) or baseline is None:
+            raise ValueError('Git confirmation requires a full commit ID and a bound evidence baseline')
+        compare_git_blobs(root, git_commit, sorted(baseline), baseline)
+        binding = 'git_verified'
+    return dict(baselineStatus=binding, baselineFileCount=len(baseline or {}), gitCommit=git_commit)
+
+
+def verify_day(root, evidence, observed, git_commit):
+    session = date.fromisoformat(evidence['day'])
+    cutoff = instant(evidence['asOf'])
+    if cutoff > observed:
+        raise ValueError('The daily evidence had not reached its recorded cutoff')
+    base, attempts, calendar_files = day_receipts(root, session, cutoff)
+    if not base['scheduledAttempts']:
+        raise ValueError('The daily package lacks a sealed scheduled attempt')
+    baseline = evidence.get('baselineFileSha256')
+    if baseline is not None:
+        rebuilt = day_details(root, session, cutoff, base, attempts, calendar_files)
+        selected = attempts
+    else:
+        rebuilt = base
+        selected = [item for item in attempts if item['scheduled'] and item.get('manifestSha256')]
+    bundles, started = attempt_files(root, selected)
+    members = {name + '/started.json' for name in started}
+    for folder in bundles:
+        relative = folder.relative_to(root).as_posix()
+        members.add(relative + '/manifest.json')
+        members.update(relative + '/' + name for name in read(folder / 'manifest.json'))
+    if members != set(evidence['fileSha256']):
+        raise ValueError('The daily package omits a receipt or includes one outside its cutoff')
+    binding = verify_baseline(root, baseline, rebuilt.pop('baselineFileSha256', None), git_commit, 'daily')
+    if any(evidence[key] != value for key, value in rebuilt.items()):
+        raise ValueError('The restored daily receipts differ from the recorded cutoff')
+    return dict(status='verified', **rebuilt, fileCount=len(members), **binding)
+
+
+def verify_package(root, package, observed, *, git_commit=None):
+    root, package = root.resolve(), package.resolve()
+    evidence = read(safe_path(package, 'preparation.json'))
+    if evidence['status'] != 'prepared':
+        raise ValueError('Expected a prepared ETF evidence package')
+    verify_package_files(root, package, evidence)
+    if 'day' in evidence and 'period' not in evidence:
+        return verify_day(root, evidence, observed, git_commit)
+    period = evidence.get('period')
+    if type(period) is not int or not 1 <= period <= 6 or 'day' in evidence:
+        raise ValueError('Expected an ETF daily evidence package or a weekly review package')
 
     sealed = read_review(root, period, observed)
     if sealed is None:
@@ -170,23 +249,13 @@ def verify_package(root, package, observed, *, git_commit=None):
         raise ValueError('The restored review does not match the package identity')
 
     baseline = evidence.get('baselineFileSha256')
-    binding = 'legacy_unbound'
+    expected = None
     if baseline is not None:
         cutoff = instant(report['asOf'])
         expected = review_baseline(root, report, read_attempts(root, cutoff))
-        if baseline != expected:
-            raise ValueError('ETF weekly baseline file names or SHA256 differ')
-        binding = 'files_verified'
-    if git_commit is not None:
-        from observation_public_readback import compare_git_blobs
-
-        if not re.fullmatch('[a-f0-9]{40}', git_commit) or baseline is None:
-            raise ValueError('Git confirmation requires a full commit ID and a bound weekly baseline')
-        compare_git_blobs(root, git_commit, sorted(baseline), baseline)
-        binding = 'git_verified'
+    binding = verify_baseline(root, baseline, expected, git_commit, 'weekly')
     verified = verify_review(root, period, observed)
-    return dict(status='verified', **verified, baselineStatus=binding,
-                baselineFileCount=len(baseline or {}), gitCommit=git_commit)
+    return dict(status='verified', **verified, **binding)
 
 
 if __name__ == '__main__':

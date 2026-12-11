@@ -13,6 +13,8 @@ COVERAGE_SHA = '6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42
 PERIOD = '2026-09-30'
 TOLERANCE = D('1e-24')
 STOCK_FIELDS = ('directFraction', 'namedFraction', 'unnamedFraction')
+REPORTED_CLASSIFICATIONS = {'513500': '彭博提供的国际通用行业分类标准'}
+LABEL_ALIGNMENT = '按披露行业名称对齐'
 NESTED_HK_SEPTEMBER = 'reports/2026-12-12-hk-03088-september-top10/workbench.json'
 NESTED_HK_SEPTEMBER_SHA = 'a209744a749aeb446e484035692f30de1582a9c3d78269fb31bcafcf16bea712'
 NESTED_HK_READY = instant('2026-12-11T18:01:52.565154+00:00')
@@ -111,6 +113,7 @@ def nested_hk_disclosure(portfolio, assets, evidence):
 
 def portfolio_record(portfolio, funds, coverage, market_funds):
     asset_categories, market_fractions, by_industry, denominators = {}, {}, {}, {}
+    reported_classifications = {}
     for code, weight in portfolio['weights'].items():
         fund, nav = funds[code], coverage[code]
         if fund['source'] != nav['source'] or fund['net_assets_cny'] != D(nav['netAssetsCny']):
@@ -123,6 +126,7 @@ def portfolio_record(portfolio, funds, coverage, market_funds):
         market, classification, sectors, fractions = stocks
         market_fractions.setdefault(market, {})[code] = {key: weight * value for key, value in fractions.items()}
         denominators[classification] = denominators.get(classification, D(0)) + weight * fractions['directFraction']
+        reported_classifications.setdefault(classification, {})[code] = REPORTED_CLASSIFICATIONS.get(code, classification)
         for sector, ratio in sectors.items():
             by_industry.setdefault((classification, sector), {})[code] = weight * ratio
 
@@ -134,10 +138,16 @@ def portfolio_record(portfolio, funds, coverage, market_funds):
     industries = {}
     for (classification, sector), values in by_industry.items():
         row = total_by_fund(values)
-        industries[f'{classification}:{sector}'] = dict(
-            classification=classification, name=sector, **row,
+        originals = reported_classifications[classification]
+        schemes = set(originals.values())
+        label = next(iter(schemes)) if len(schemes) == 1 else LABEL_ALIGNMENT
+        item = dict(
+            classification=label, name=sector, **row,
             directStockFraction=row['portfolioFraction'] / denominators[classification],
         )
+        if label != classification:
+            item['fundClassifications'] = originals
+        industries[f'{label}:{sector}'] = item
     markets = {
         market: dict(**{key: sum(row[key] for row in values.values()) for key in STOCK_FIELDS}, byFund=values)
         for market, values in market_fractions.items()

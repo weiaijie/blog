@@ -57,7 +57,7 @@ export type PortfolioLookthrough = {
   stockMarkets:Record<string,StockMarketFractions & {byFund:Record<string,StockMarketFractions>}>;
   industries:Record<string,{
     classification:string; name:string; portfolioFraction:Numeric; directStockFraction:Numeric;
-    byFund:Record<string,Numeric>;
+    byFund:Record<string,Numeric>; fundClassifications?:Record<string,string>;
   }>;
   repeatedEntities:{
     knownExposure:Numeric; matchedLowerExposure:Numeric; companies:number; governmentIssues:number;

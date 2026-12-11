@@ -606,7 +606,9 @@ class ExpansionApiTests(unittest.TestCase):
                     self.assertAlmostEqual(market[key], D(source[field]), delta=D('1e-24'))
                     self.assertEqual(sum(row[key] for row in market['byFund'].values()), market[key])
                 for sector, amount in source['sectors'].items():
-                    row = matched['industries']['GICS:'+sector]
+                    classification = '按披露行业名称对齐' if name == 'us_equity' else 'GICS'
+                    row = matched['industries'][classification+':'+sector]
+                    self.assertEqual(row['classification'], classification)
                     self.assertAlmostEqual(row['portfolioFraction'], D(amount), delta=D('1e-24'))
                     self.assertAlmostEqual(row['directStockFraction'], D(source['sectorsAmongDirectStockValue'][sector]),
                                            delta=D('1e-24'))
@@ -621,6 +623,21 @@ class ExpansionApiTests(unittest.TestCase):
         alphabet = next(row for row in equity['items'] if row['id']=='US:Alphabet')
         self.assertEqual({security for row in alphabet['byFund'].values() for security in row['securities']},
                          {'GOOG','GOOGL'})
+
+    def test_lookthrough_reports_bloomberg_sector_evidence_and_label_alignment(self):
+        observed = 'asOf=2026-12-11&observedAt=2026-12-11T11:03:07.034382Z'
+        bloomberg = '彭博提供的国际通用行业分类标准'
+        mixed = api.answer('lookthrough', observed, ROOT, READY)['portfolios']['us_equity']
+        it = mixed['industries']['按披露行业名称对齐:信息技术']
+        self.assertEqual(it['fundClassifications'], {'513500': bloomberg, '513100': 'GICS'})
+        self.assertEqual(it['portfolioFraction'], sum(it['byFund'].values()))
+        self.assertEqual(it['directStockFraction'], it['portfolioFraction']/mixed['stockMarkets']['US']['directFraction'])
+        for code, label in (('513500', bloomberg), ('513100', 'GICS')):
+            with self.subTest(code=code):
+                result = api.answer('lookthrough', f'{observed}&weights={code}:1', ROOT, READY)
+                sectors = result['portfolios']['requested']['industries']
+                self.assertEqual({row['classification'] for row in sectors.values()}, {label})
+                self.assertAlmostEqual(sum(row['directStockFraction'] for row in sectors.values()), D(1), delta=D('1e-24'))
 
     def test_lookthrough_respects_cutoff_and_uses_custom_weights_across_markets(self):
         for query in ('asOf=2026-12-10', 'observedAt=2026-12-11T11:03:07.034381Z'):

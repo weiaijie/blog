@@ -58,9 +58,13 @@ try {
     await checkMarket(panel,us,'US','美国',['46.62%','21.01%','25.61%']);
     await checkAgent(page,panel,'us_equity',archived);
     const sectors = panel.getByRole('region',{name:'组合行业的逐基金贡献'});
-    const it = sectors.getByRole('rowheader',{name:'GICS · 信息技术',exact:true}).locator('..');
+    const it = sectors.getByRole('rowheader',{name:'按披露行业名称对齐 · 信息技术',exact:true}).locator('..');
     await it.waitFor();
     assert.deepEqual((await it.getByRole('cell').allTextContents()).slice(0,2),['23.13%','49.62%']);
+    assert.deepEqual(us.industries['按披露行业名称对齐:信息技术'].fundClassifications,
+      {'513500':'彭博提供的国际通用行业分类标准','513100':'GICS'});
+    await panel.getByText(/513500.*彭博提供的国际通用行业分类标准/).waitFor();
+    await panel.getByText(/513100.*GICS/).waitFor();
     await panel.getByText(/已确认重复 9 家公司/).waitFor();
     await panel.getByText(/全量重复敞口 未知/).waitFor();
     await panel.getByRole('button',{name:/Alphabet/}).click();
@@ -115,7 +119,7 @@ try {
 
     await page.getByLabel('历史查询日').fill('2026-12-10');
     await page.getByRole('button',{name:'查询当天可见证据'}).click();
-    await page.getByText(/查询日 2026-12-10/).waitFor();
+    await page.getByText(/查询日 2026-12-10。本期基金持仓从/).waitFor();
     await panel.getByText('市场与行业敞口',{exact:true}).click();
     await panel.getByText('截至查询日，尚无已核验的组合净值覆盖。',{exact:true}).waitFor();
     assert.equal(await panel.getByRole('link',{name:/^Agent 当前覆盖 JSON/}).count(),0);

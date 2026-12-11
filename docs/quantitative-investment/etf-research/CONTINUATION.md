@@ -1,5 +1,7 @@
 # 自主接续入口
 
+首个跨日登记到齐后，将双回执包放入可信 Git 基线恢复，先按自身原截止复算，再做 v9 服务已就绪、公开登记待完成的中间验收。使用首日报告内的前瞻基线，核对原 18 户和独立观察。[首日恢复及验收](reports/2026-12-12-etf-first-day-portable-recheck/README.md) · [美股原行业口径](reports/2026-12-12-us-etf-sector-coverage-change/README.md)
+
 真实登记完成后，沿用隔离打包和运行标记工具。工作台先保持 v8；收到正式 v9 回包并追加读回登记后，再启用 v9 构建。159920 已有 12 月 11 日的逐份报表，最终清算仍等次晨。[运行接入与验收](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [深交所份额](reports/2026-12-12-159920-share-units/README.md)
 
 登记后的公告刷新与候选绑定通过后，以同一候选重新生成默认报告，运行 v9 对照入口核对七模型、四基准的两个持有期。结果和实际证据一同封存后再进行正式发布。[同起点复算和命令](reports/2026-12-12-etf-v9-isolated-change/README.md)

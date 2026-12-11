@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+首日单日包加入原截止恢复核验，实际从 GitHub 独立读回 6 个基线和 79 个生产原件，复算定时收盘 7/12、补证 12/12。原 18 户和独立观察同截点回证已封存。工作台及 Agent 按披露行业名称比较两只美股 ETF，并保留彭博与 GICS 原分类。[首日恢复及验收](reports/2026-12-12-etf-first-day-portable-recheck/README.md) · [美股原行业口径](reports/2026-12-12-us-etf-sector-coverage-change/README.md)
+
 v9 已接入隔离运行包、接口与工作台的发布流程。默认构建仍选择 v8，实际登记前不生成正式发布标记。159920 两日份额已取到逐份原表。黄金 ETF 518880 工作台和 Agent 增加两期现货、延期、净额与租借披露，分母沿用报告期净值。[v9 预验收](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [逐份份额](reports/2026-12-12-159920-share-units/README.md) · [黄金原件与复算](reports/2026-12-12-518880-gold-asset-exposure/README.md)
 
 七个模型、四组基准的逐日起点版本对照已复用至 v9 准备入口。全量复算 v7→v8 的 22 个新增到期窗口与封存对照逐字节相同。v9 结果封存绑定同一候选的默认报告、实际登记和登记后公告正文复核。[同起点复算和命令](reports/2026-12-12-etf-v9-isolated-change/README.md)

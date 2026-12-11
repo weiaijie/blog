@@ -312,6 +312,39 @@ class ExpansionReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'new directory'):
                 prepare(self.root, package, day, ready)
 
+    def test_daily_restore_keeps_failed_and_pending_attempts_at_the_original_cutoff(self):
+        day = self.days[0]
+        self.receipt(day, 'close', partial=True)
+        failed, _ = self.receipt(day, 'close', manual=True, failed=True, suffix='failed-manual')
+        pending, later = self.receipt(day, 'register', wait=900)
+        cutoff = later - timedelta(seconds=890)
+        with TemporaryDirectory() as output, patch('prepare_etf_expansion_receipts.verify_close',
+                                                  return_value={'scheduled':True}):
+            package = Path(output)/'prepared'
+            proof = prepare(self.root, package, day, cutoff)
+            self.assertEqual(proof['manualAttempts'], 1)
+            self.assertEqual(proof['startedOnlyAttempts'], 1)
+            self.assertEqual(proof['phases']['register']['state'], 'awaiting_receipt')
+            self.assertEqual(proof['marketEvidence']['scheduledPrices'], 11)
+            self.assertTrue((package/'project'/failed.relative_to(self.root)/'failure.json').is_file())
+            self.assertEqual([file.name for file in (package/'project'/pending.relative_to(self.root)).iterdir()],
+                             ['started.json'])
+            restored = Path(output)/'restored'
+            copytree(package/'project', restored)
+            for name in proof['baselineFileSha256']:
+                target = restored/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(self.root/name, target)
+            copytree(pending, restored/pending.relative_to(self.root), dirs_exist_ok=True)
+            rebuilt = verify_package(restored, package, later)
+            self.assertEqual(rebuilt['baselineStatus'], 'files_verified')
+            self.assertEqual(rebuilt['marketEvidence'], proof['marketEvidence'])
+            self.assertFalse(rebuilt['completeScheduledPair'])
+            registry = restored/'config/etf_expansion_releases.json'
+            registry.write_bytes(registry.read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'daily baseline'):
+                verify_package(restored, package, later)
+
     def test_weekly_package_rebuilds_the_sealed_cutoff_and_keeps_failed_sources(self):
         self.mock_reference.stop()
         comparison = api.PAIR_RELEASES['initial'][0]

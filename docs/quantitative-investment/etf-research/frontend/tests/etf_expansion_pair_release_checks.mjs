@@ -2,6 +2,8 @@
 // Pass --base, --day, --as-of and --register-due (both times require an offset),
 // --current-api v8|v9, and --current-profile verified-YYYY-MM-DD.
 // After collection pass --pair <prepared directory>/preparation.json.
+// Once the v9 runtime responds, before its readback is registered, pass --runtime-only
+// and --forward-baseline <JSON output captured before activating the v9 runtime>.
 // After publication also pass --release <independent readback>/receipt.json.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,9 +15,11 @@ import {parseArgs} from 'node:util';
 const {values:opts}=parseArgs({options:{
   base:{type:'string'}, day:{type:'string'}, 'as-of':{type:'string'}, 'register-due':{type:'string'},
   'current-api':{type:'string'}, 'current-profile':{type:'string'}, pair:{type:'string'}, release:{type:'string'},
+  'runtime-only':{type:'boolean'}, 'forward-baseline':{type:'string'},
 }});
 const {base,day,pair:pairFile,release:releaseFile}=opts;
 const cutoff=opts['as-of'], due=opts['register-due'], version=opts['current-api'], profile=opts['current-profile'];
+const runtimeOnly=opts['runtime-only']??false;
 const funds=['159920','510300','511010','513500'];
 const root='/api/v1/research/etf-expansion/';
 const route='/workbench/#/etf-expansion';
@@ -40,6 +44,9 @@ assert.ok(base && isoDay.test(day) && version && /^v[89]$/.test(version) &&
 micros(cutoff);
 assert.ok(micros(due)>micros(day+'T17:30:00+08:00'));
 assert.ok(!releaseFile || pairFile,'A published release requires the actual sealed pair.');
+assert.ok(!runtimeOnly || (pairFile && version==='v9' && profile==='verified-'+day && !releaseFile
+          && opts['forward-baseline']),
+          'Runtime-only validation needs the actual sealed pair, v9, the prior forward baseline and no public release.');
 const browserHostStartedAt=new Date().toISOString();
 
 async function http(path,expected=200){
@@ -62,6 +69,45 @@ function withoutRegister(snapshot){
 }
 function admitted(snapshot){
   return Object.keys(snapshot.evidence.funds).filter(code=>snapshot.evidence.funds[code].admission==='admitted').sort();
+}
+function unchangedForwardPortfolio(market){
+  return Object.fromEntries(['asOf','start','sessions','initial','curve'].map(key=>[key,market[key]]));
+}
+async function checkForward(){
+  const baseline=opts['forward-baseline']
+    ? JSON.parse(await readFile(opts['forward-baseline'])).forwardIsolation : null;
+  if(opts['forward-baseline']) assert.ok(baseline,'The prior JSON does not include the forward-isolation controls.');
+  const asOf=baseline?.asOf??cutoff;
+  assert.ok(micros(asOf)<=micros(cutoff),'The forward baseline is after the requested cutoff.');
+  const query='?'+new URLSearchParams({asOf});
+  const [forwardBytes,observationBytes,marketBytes]=await Promise.all([
+    http('/api/v1/research/forward-milestones'+query),
+    http('/api/v1/research/observation'+query),
+    http('/market-data.json'),
+  ]);
+  const forward=JSON.parse(forwardBytes), observation=JSON.parse(observationBytes), market=JSON.parse(marketBytes);
+  const accounts=Object.keys(forward.progress).length;
+  assert.equal(forward.realMoney,false);
+  assert.equal(accounts,18);
+  assert.equal(forward.githubReadback.status,'verified');
+  assert.ok(forward.valuationSessions>0 && /^[a-f0-9]{64}$/.test(forward.checkpointSha256));
+  assert.ok(observation.publicEvidence?.batchCount>0);
+  assert.equal(market.sessions,market.curve.length);
+  assert.equal(market.asOf,market.curve.at(-1)[0]);
+  const account={through:forward.asOf,accounts,valuationSessions:forward.valuationSessions,
+                 checkpointSha256:forward.checkpointSha256,sha256:hash(forwardBytes)};
+  const independent={batches:observation.publicEvidence.batchCount,
+                     publicEvidenceSha256:hash(JSON.stringify(observation.publicEvidence))};
+  const liveMarket={through:market.asOf,valuationSessions:market.sessions,sha256:hash(marketBytes),
+                    forwardPortfolioSha256:hash(JSON.stringify(unchangedForwardPortfolio(market)))};
+  if(baseline){
+    assert.deepEqual(account,baseline.account,'Original 18-account snapshot changed at its fixed cutoff.');
+    assert.deepEqual(independent,baseline.independent,'Independent public observation changed at its fixed cutoff.');
+    if(liveMarket.through===baseline.liveMarket.through)
+      assert.deepEqual(liveMarket,baseline.liveMarket,'Live forward market or account changed without adding a session.');
+  }
+  return {proof:{asOf,account,independent,liveMarket,priorBytesMatched:Boolean(baseline),
+                 sameLiveMarketCutoff:baseline?liveMarket.through===baseline.liveMarket.through:null},market};
 }
 async function readPair(path){
   const body=await readFile(path);
@@ -110,6 +156,7 @@ assert.ok(control.attempts.some(item=>item.phase==='register') && control.attemp
 const latest=await http(options(version));
 assert.equal(JSON.parse(latest).dataVersion,profile);
 assert.equal(JSON.parse(latest).last,profile.slice(-10));
+const {proof:forwardIsolation,market:originalMarket}=await checkForward();
 
 const snapshots=new Map([[cutoff,{status:statusState,day:dayState}]]);
 async function remember(asOf, label){
@@ -124,7 +171,7 @@ assert.equal(pendingSnapshot.status.tradingDaysInWindow,0);
 assert.equal(pending.phases.register.state,'upcoming');
 withoutRegister(pending);
 assert.deepEqual(admitted(pending),[]);
-let release=null;
+let release=null, runtime=null;
 if(pair){
   const before=(await remember(previous(ready),'beforeReceipt')).day;
   withoutRegister(before);
@@ -167,6 +214,57 @@ if(releaseFile){
   assert.deepEqual(admitted(at),funds);
   for(const code of funds) assert.equal(at.evidence.funds[code].admissionVersion,profile);
   assert.equal(at.evidence.funds['159920'].registration,'unknown');
+} else if(runtimeOnly){
+  const liveDay=JSON.parse(await http(root+'day?'+new URLSearchParams({day})));
+  assert.deepEqual(liveDay.phases.register,registration);
+  for(const snapshot of [dayState,liveDay]){
+    assert.equal(snapshot.evidence.benchmarkAdmission,'unreviewed');
+    assert.equal(snapshot.evidence.publishedAdmission,null);
+    assert.deepEqual(admitted(snapshot),[]);
+    for(const code of funds) assert.ok(!Object.hasOwn(snapshot.evidence.funds[code],'admissionVersion'));
+  }
+  const running=JSON.parse(latest);
+  assert.deepEqual([...running.symbols].sort(),funds);
+  assert.equal(running.evidence.through,day);
+  const [oldMarket,newMarket]=await Promise.all(['v8','v9'].map(
+    async code=>JSON.parse(await http('/api/'+code+'/market-data'))));
+  assert.equal(oldMarket.researchDataVersion,legacy.profile);
+  assert.equal(newMarket.researchDataVersion,profile);
+  for(const code of funds){
+    assert.equal(oldMarket.coverage[code].quoteThrough,legacy.through);
+    assert.equal(newMarket.coverage[code].quoteThrough,day);
+    assert.equal(newMarket.candles[code].at(-1)[0],day);
+  }
+  for(const market of [oldMarket,newMarket])
+    assert.deepEqual(unchangedForwardPortfolio(market),unchangedForwardPortfolio(originalMarket),
+                     'Research version changed the original forward portfolio.');
+  const api='/api/v9/backtest/';
+  const defaults=[['method-windows',running.methodWindowsDefaults],['technical-factors',running.technicalFactorsDefaults]];
+  const defaultReports=await Promise.all(defaults.map(async ([operation,parameters])=>{
+    assert.equal(parameters.end,day);
+    const bytes=await http(api+operation+'?'+new URLSearchParams(parameters));
+    const report=JSON.parse(bytes);
+    assert.deepEqual(report.parameters,parameters);
+    assert.equal(report.dataVersion,profile);
+    assert.equal(report.admittedThrough,day);
+    return {operation,sha256:hash(bytes)};
+  }));
+  const comparisonBytes=await http(api+'data-change');
+  const comparison=JSON.parse(comparisonBytes);
+  assert.equal(comparison.oldThrough,legacy.through);
+  assert.deepEqual(comparison.newSessions,[day]);
+  assert.equal(comparison.scenarios.length,11);
+  const matured=comparison.scenarios.flatMap(row=>Object.values(row.periods)).reduce((sum,row)=>sum+row.addedMaturities,0);
+  assert.equal(matured,22);
+  const halt=comparison.controls.find(row=>row.scenario==='market-sp500');
+  assert.ok(halt,'The runtime comparison lacks the documented opening-halt control.');
+  const detail=JSON.parse(await http(api+'data-change-detail?'+new URLSearchParams({case:halt.case})));
+  const blocked=detail.actual.frames.at(-1).orders.find(order=>order.symbol==='513500' && order.reason==='opening_halt');
+  assert.equal(blocked.requested,halt.order.requested);
+  assert.equal(blocked.filled,0);
+  assert.equal(detail.counterfactual.effect,halt.endingEffect);
+  runtime={profile,through:day,optionsSha256:hash(latest),funds,publishedAdmission:null,forwardPortfolioMatched:true,
+           defaultReports,comparisonSha256:hash(comparisonBytes),matured,openingHaltDetailMatched:true};
 } else {
   assert.equal(version,'v8');
   await http(options('v9'),404);
@@ -178,6 +276,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PACKAGE??'playwright');
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE});
 const chromiumVersion=browser.version();
 const layouts=[];
+const browserProfile=runtimeOnly?legacy.profile:profile;
 const expectedLabel={captured:'已收证据',upcoming:'未到时点',awaiting_receipt:'待回执',
   failed:'失败',unsealed:'待封存',not_captured:'缺采集回执'};
 const show=(area,value)=>area.getByText(value,{exact:true}).waitFor({state:'visible'});
@@ -243,13 +342,13 @@ try {
       await page.goto(new URL('/workbench/#/research',base).href,{waitUntil:'domcontentloaded'});
       const chooser=page.locator('select[name="replay-dataset"]');
       await chooser.waitFor({state:'visible'});
-      assert.equal(await chooser.inputValue(),profile);
-      assert.equal(await page.locator('input[name="replay-end"]').getAttribute('max'),profile.slice(-10));
+      assert.equal(await chooser.inputValue(),browserProfile);
+      assert.equal(await page.locator('input[name="replay-end"]').getAttribute('max'),browserProfile.slice(-10));
       assert.equal(await chooser.locator('option[value="verified-'+day+'"]').count(),release?1:0);
       await chooser.selectOption(legacy.profile);
       assert.equal(await page.locator('input[name="replay-end"]').getAttribute('max'),legacy.through);
       layouts.push({width,checked,liveStatusClock:latestStatus.observedAt,liveStatusAgentMatched:true,
-                    modelProfile:profile,oldV8Selectable:true});
+                    modelProfile:browserProfile,oldV8Selectable:true});
     }finally{
       await page.close();
     }
@@ -258,9 +357,10 @@ try {
   await browser.close();
 }
 console.log(JSON.stringify({
-  status:release?'publishedVerified':'waiting', waitingFor:release?null:pair?'recordedV9Publication':'sealedScheduledRegistration',
+  status:release?'publishedVerified':runtime?'runtimeVerified':'waiting',
+  waitingFor:release?null:pair?'recordedV9Publication':'sealedScheduledRegistration',
   day,cutoff,registerDue:due,browserHostStartedAt,browserHostFinishedAt:new Date().toISOString(),chromium:chromiumVersion,
   pairSha256:pair?.sha256??null,registerState:dayState.phases.register.state,registerReceipt:dayState.phases.register.receipt,
-  releaseReadback:release?.observedAt??null,profile,byWidth:layouts,
+  releaseReadback:release?.observedAt??null,profile,runtime,forwardIsolation,byWidth:layouts,
   v8Control:{day:legacy.through,sha256:hash(v8),manualAttempts:control.attempts.length,scheduledPair:false},
 },null,2));
