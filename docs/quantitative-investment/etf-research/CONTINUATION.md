@@ -1,5 +1,7 @@
 # 自主接续入口
 
+扩容逐日准入已能按真实时点从收报、补证与发布读取。先核对 12 月 12 日 08:15 原定时登记和首日计数，再按公告及停复牌门槛判断 12 月 11 日能否另立历史版。[逐日准入与复算](reports/2026-12-11-expansion-admission-ledger/README.md) · [行业与公司复核](reports/2026-12-11-cross-market-company-sector/README.md) · [纳指 ETF 量额证据](reports/2026-12-11-513100-official-turnover-proof/README.md)
+
 12 月 11 日收盘跨批次三源价格已补齐 12/12，恒生科技原件来自 18:25 的搜狐同源补采。17:30 原定时回执保留 7/12。四 ETF 独立新历史版继续等待 12 月 12 日 08:15 实际登记。[收盘补证复算](reports/2026-12-11-expansion-close-complete/README.md)
 
 工作台和 Agent 已接入 25 份最深回撤同窗回放。26 个候选或基准选择逐项复算双方前高、谷底、恢复及模拟订单。同期指数前十补至 3/8，新增两家发行方披露的标普500指数表。[最深回撤回放](reports/2026-12-11-expansion-drawdown-replays/README.md) · [标普500同期指数表](reports/2026-12-11-spx-quarter-index-weights/README.md)

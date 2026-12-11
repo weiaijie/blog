@@ -16,8 +16,18 @@ const captured = {
   state:'captured',coverage:'complete',dueAt:'2026-12-18T08:20:00+08:00',
   readyAt:'2026-12-18T08:20:12+08:00',receipt:'test-fixture',
 };
+const firstDayEvidence = {
+  fundCount:2,scheduledPrices:1,reconciledPrices:2,benchmarkAdmission:'unreviewed',allAdmission:'blocked',
+  funds:{
+    '510300':{scheduledPrice:false,price:'supplemental',volume:'confirmed',catalog:'complete',noticeCount:0,
+      registration:'query_empty',admission:'unreviewed',reasons:['release_pending']},
+    '513500':{scheduledPrice:true,price:'scheduled',volume:'confirmed',catalog:'complete',noticeCount:1,
+      registration:'conflict',admission:'blocked',reasons:['register_conflict']},
+  },
+};
 const ledger = sessions.map((day,i)=>({
   day, phases:{close:{...captured, coverage:i===0?'partial':'complete'},register:captured},
+  ...(i===0?{evidence:firstDayEvidence}:{}),
 }));
 const closeAttempt = {
   id:'fixture-close',phase:'close',scheduled:true,state:'evidence_collected',
@@ -33,6 +43,7 @@ const report = {
   report:{
     period:1,sessions,asOf:'2026-12-18T09:00:00+08:00',
     counts:{expectedSessions:5,scheduledPairs:5,closeCaptured:5,registerCaptured:5,completeMarketSessions:4,
+      completePriceSessions:5,admittedBenchmarkSessions:0,unknownAdmissionSessions:4,blockedAdmissionSessions:1,
       requestCount:125,failedRequests:1,retryRequests:1,manualAttempts:0,admittedSessions:null},
     funds:[{code:'510300',name:'沪深300',threeSourceDays:4,catalogDays:5,
       missingQuoteDays:[sessions[0]],missingCatalogDays:[]}],
@@ -75,6 +86,20 @@ try {
       return route.fulfill({json:{}});
     });
     const visit = ()=>page.goto(new URL('/workbench/?fixture='+mode+'#/etf-expansion',base).href);
+    const checkDay = async expectedAsOf=>{
+      const daily = page.getByText(sessions[0]+' 逐基金覆盖与准入',{exact:true});
+      await daily.focus();
+      await daily.press('Enter');
+      const table = page.getByRole('region',{name:sessions[0]+' 逐基金证据与准入',exact:true});
+      await table.waitFor();
+      await table.getByText('补证核验一致',{exact:true}).waitFor();
+      await table.getByText('当次查询为空',{exact:true}).waitFor();
+      await table.getByText('待发布准入版本',{exact:true}).waitFor();
+      assert.equal(await table.getByText('登记结果冲突',{exact:true}).count(),2);
+      const dayLink = await page.getByRole('link',{name:/Agent 当日证据 JSON/}).getAttribute('href');
+      assert.deepEqual(Object.fromEntries(new URL(dayLink,base).searchParams),{day:sessions[0],asOf:expectedAsOf});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    };
     await visit();
     await page.getByText('预告 · 首个验收交易日确认后开始第 1 期。',{exact:true}).waitFor();
     for (const [state,label] of [['collecting','采集中'],['awaiting_register','等待跨日登记'],['awaiting_seal','待复盘']]) {
@@ -86,6 +111,7 @@ try {
       await summary.press('Enter');
       await page.getByRole('table',{name:'当期逐日取证'}).waitFor();
       assert.equal(queries,0);
+      if (state==='collecting') await checkDay(observedAt);
     }
     mode='sealed';
     await visit();
@@ -95,6 +121,9 @@ try {
     await summary.focus();
     await summary.press('Enter');
     await page.getByText('尚无结论',{exact:true}).waitFor();
+    await page.getByText('三源价格齐全日（含补证）',{exact:true}).waitFor();
+    await page.getByText('定时收盘齐全且收到登记',{exact:true}).waitFor();
+    await checkDay(report.report.asOf);
     assert.equal(queries,1);
     assert.deepEqual(suppliedQuery,{period:'1',asOf:observedAt});
     const link = await page.getByRole('link',{name:/Agent 第 1 期 JSON/}).getAttribute('href');
@@ -109,7 +138,10 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(problems,[]);
     if (screenshots) {
-      await page.getByRole('region',{name:'每 5 个交易日复盘'}).screenshot({path:join(screenshots,`mock-weekly-${width}.png`)});
+      await page.getByRole('region',{name:'每 5 个交易日复盘'}).screenshot({
+        path:join(screenshots,`mock-weekly-${width}.png`),
+        style:'.skip:not(:focus) {visibility:hidden}',
+      });
     }
     await page.close();
     console.log(`${width}px · 预告、采集中、等登记、待复盘、封存展开与同一 Agent 参数通过（状态模拟）`);

@@ -1,7 +1,7 @@
 """Exercise all six ETF review slots with isolated, explicitly synthetic receipts."""
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copytree
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import collect_etf_expansion as collector
 import etf_expansion_api as api
-from etf_expansion_review import research_evidence, review_folder, seal_ready_reviews, verify_review
+from etf_expansion_day import NOTICE_REVIEW, PRICE_CLOSE, PRICE_REPORTS
+from etf_expansion_review import build_review, research_evidence, review_folder, seal_ready_reviews, verify_review
 from etf_expansion_status import status
 from etf_research.admission import sessions_between
 from etf_research.exchange_calendar import BASE_PATH, calendar_at
@@ -98,11 +99,51 @@ class ExpansionReviewTests(unittest.TestCase):
         self.assertEqual(detail['report']['counts']['completeMarketSessions'], 4)
         self.assertEqual(detail['report']['counts']['failedRequests'], 2)
         self.assertEqual(detail['report']['counts']['retryRequests'], 1)
-        self.assertIsNone(detail['report']['counts']['admittedSessions'])
+        self.assertEqual(detail['report']['counts']['admittedSessions'], 0)
+        self.assertEqual(detail['report']['counts']['completePriceSessions'], 4)
+        self.assertEqual(detail['report']['counts']['unknownAdmissionSessions'], 4)
+        self.assertEqual(detail['report']['counts']['blockedAdmissionSessions'], 1)
         self.assertIn(self.days[2].isoformat(), next(fund for fund in detail['report']['funds']
                                                     if fund['code'] == '513100')['missingQuoteDays'])
         self.assertEqual(seal_ready_reviews(self.root, sealed), [])
         self.assertEqual(verify_review(self.root, 1, sealed)['reportSha256'], detail['reportSha256'])
+
+    def test_review_retains_earlier_price_supplements_and_verifies_legacy_schema(self):
+        close = Path('data/snapshots') / PRICE_CLOSE
+        copytree(ROOT / close, self.root / close)
+        for name in (NOTICE_REVIEW, *(report[1] for report in PRICE_REPORTS)):
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(ROOT / name, target)
+        days = sessions_between(CALENDAR.ranges, date(2026, 12, 11), date(2026, 12, 17))
+        self.assertEqual(len(days), 5)
+        self.receipt(days[0], 'register', manual=True)
+        checked_time = datetime(2026, 12, 12, 8, 16, tzinfo=TZ)
+        self.assertEqual(status(self.root, checked_time)['scheduledPairs'], 0)
+        for day in days:
+            self.receipt(day, 'register', suffix='confirmed-fixture')
+            if day != days[0]:
+                self.receipt(day, 'close')
+        observed = datetime(2026, 12, 18, 9, 0, tzinfo=TZ)
+        view = status(self.root, observed)
+        self.assertEqual(view['scheduledPairs'], 5)
+        self.assertEqual(view['latestScheduledSession']['day'], '2026-12-17')
+        report = build_review(self.root, view, 1, 5)
+        first = report['days'][0]['evidence']
+        self.assertEqual((first['scheduledPrices'], first['reconciledPrices']), (7, 12))
+        self.assertEqual(first, api.answer('day', 'day=2026-12-11', self.root, observed)['evidence'])
+        self.assertEqual(report['counts']['completePriceSessions'], 5)
+        self.assertEqual(report['counts']['completeMarketSessions'], 4)
+        self.assertEqual(report['counts']['admittedSessions'], 0)
+        self.assertEqual(first['funds']['513500']['registration'], 'unknown')
+        legacy = build_review(self.root, view, 1, 5, version=1)
+        self.assertIsNone(legacy['counts']['admittedSessions'])
+        self.assertNotIn('evidence', legacy['days'][0])
+        folder = review_folder(self.root, 1)
+        create(folder / 'review.json', legacy)
+        create(folder / 'seal.json', dict(sealedAt=observed.isoformat()))
+        seal(folder)
+        self.assertTrue(verify_review(self.root, 1, observed)['verified'])
 
     def test_first_actual_close_is_visible_before_it_counts_as_a_paired_day(self):
         take = self.days[0]

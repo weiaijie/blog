@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+逐基金准入已接到日台账、五日复盘和 Agent。同季美股与港股组补核上市市场、行业和重复公司。纳斯达克100 ETF 的 2025 年 4 月 7 日量额仍缺目标日官方原件，保留 0.40 元差额阻断。[逐日准入与复算](reports/2026-12-11-expansion-admission-ledger/README.md) · [行业与公司复核](reports/2026-12-11-cross-market-company-sector/README.md) · [纳指 ETF 量额证据](reports/2026-12-11-513100-official-turnover-proof/README.md)
+
 最深回撤同窗回放已覆盖一年七组及两年六组。工作台和 Agent 可分别按候选或原对照定位同一期，查看双方逐日权益、回撤恢复和模拟订单。[回放证据](reports/2026-12-11-expansion-drawdown-replays/README.md)
 
 12 月 11 日扩容三源收盘通过跨批次核验 12/12。同期指数前十核验覆盖 3/8 个，标普500按十只证券、九家发行人核对授权指数权重表。[最后一只收盘补证](reports/2026-12-11-expansion-close-complete/README.md) · [标普500指数证据](reports/2026-12-11-spx-quarter-index-weights/README.md)

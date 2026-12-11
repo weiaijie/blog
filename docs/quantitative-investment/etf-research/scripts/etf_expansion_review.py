@@ -30,7 +30,7 @@ def read_review(root, period, observed):
     proof = read(folder / 'seal.json')
     report = read(folder / 'review.json')
     sealed = instant(proof['sealedAt'])
-    if report['schemaVersion'] != 1 or report['period'] != period or sealed < instant(report['asOf']):
+    if report['schemaVersion'] not in (1, 2) or report['period'] != period or sealed < instant(report['asOf']):
         raise ValueError('Invalid ETF review identity or seal time')
     if sealed > observed:
         return None
@@ -138,7 +138,7 @@ def research_evidence(root, observed=None):
     return result
 
 
-def build_review(root, overview, period, interval):
+def build_review(root, overview, period, interval, *, version=2):
     observed = instant(overview['observedAt'])
     cohort = overview['weeklyPeriods'][period - 1]
     sessions = cohort['sessions']
@@ -155,6 +155,9 @@ def build_review(root, overview, period, interval):
                   closeCaptured=0, registerCaptured=0, completeMarketSessions=0,
                   requestCount=0, failedRequests=0, retryRequests=0, manualAttempts=0,
                   missingPhases=0, latePhases=0, admittedSessions=None)
+    if version == 2:
+        counts.update(completePriceSessions=0, admittedBenchmarkSessions=0, admittedSessions=0,
+                      unknownAdmissionSessions=0, blockedAdmissionSessions=0)
     days = []
     for day in sessions:
         phases = ledger[day]['phases']
@@ -193,9 +196,22 @@ def build_review(root, overview, period, interval):
             counts['failedRequests'] += len(item['failedAttempts'])
             counts['retryRequests'] += item.get('retryCount') or 0
             normalized.append(item)
-        days.append(dict(day=day, phases=phases, attempts=normalized, admission='unreviewed'))
-    return dict(schemaVersion=1, period=period, sessions=sessions, asOf=overview['observedAt'], dueAt=due_at,
-                scope='Scheduled evidence coverage. Daily market admission requires a separate reviewed record.',
+        item = dict(day=day, phases=phases, attempts=normalized, admission='unreviewed')
+        if version == 2:
+            evidence = ledger[day]['evidence']
+            admission = evidence['allAdmission']
+            counts['completePriceSessions'] += evidence['reconciledPrices'] == evidence['fundCount']
+            counts['admittedBenchmarkSessions'] += evidence['benchmarkAdmission'] == 'admitted'
+            counts['admittedSessions'] += admission == 'admitted'
+            counts['unknownAdmissionSessions'] += admission == 'unreviewed'
+            counts['blockedAdmissionSessions'] += admission == 'blocked'
+            item.update(evidence=evidence, admission=admission)
+        days.append(item)
+    scope = 'Scheduled evidence coverage. Daily market admission requires a separate reviewed record.'
+    if version == 2:
+        scope = 'Scheduled coverage, supplementary price evidence, and verified daily releases at the report cutoff.'
+    return dict(schemaVersion=version, period=period, sessions=sessions, asOf=overview['observedAt'], dueAt=due_at,
+                scope=scope,
                 calendarVerifiedThrough=overview['calendarVerifiedThrough'],
                 calendarSha256=overview['calendarSha256'], universeSha256=sha(root / 'config/etf_expansion.json'),
                 counts=counts, funds=funds, days=days, research=research_evidence(root, observed))
@@ -242,7 +258,8 @@ def verify_review(root, period, observed):
     interval = read(root / 'config/etf_expansion.json')['reviewEveryDays']
     as_of = instant(report['asOf'])
     overview = status(root, as_of, include_reviews=False)
-    if period > len(overview['weeklyPeriods']) or report != build_review(root, overview, period, interval):
+    if (period > len(overview['weeklyPeriods'])
+            or report != build_review(root, overview, period, interval, version=report['schemaVersion'])):
         raise ValueError('Sealed ETF review differs from independently rebuilt evidence')
     return dict(period=period, sessions=report['sessions'], reportSha256=sealed['reportSha256'],
                 manifestSha256=sealed['manifestSha256'], verified=True)

@@ -39,13 +39,23 @@ function fixtureStatus(state) {
     volume:{status:code==='159920'?'unknown':'confirmed'},
     catalog:code==='511010' ? {status:'blocked'} : {status:'complete',count:code==='513500'?2:0},
   }]));
+  const evidence = {
+    fundCount:codes.length,scheduledPrices:codes.length-1,reconciledPrices:codes.length,
+    benchmarkAdmission:'blocked',allAdmission:'blocked',
+    funds:Object.fromEntries(Object.entries(closeChecks).map(([code,check])=>[code,{
+      scheduledPrice:check.threeSourceOhlc,price:check.threeSourceOhlc?'scheduled':'supplemental',
+      volume:check.volume.status,catalog:check.catalog.status,noticeCount:check.catalog.count??null,
+      registration:'pending',admission:code==='511010'?'blocked':'unreviewed',
+      reasons:code==='511010'?['catalog_conflict','register_waiting']:['register_waiting'],
+    }])),
+  };
   status.latestScheduledSession = {
     day,
     phases:{
       close:{state:'captured',coverage:'partial',dueAt:day+'T17:30:00+08:00',readyAt:capturedAt,receipt:'fixture-close'},
       register:{state,coverage:null,dueAt:nextDay+'T08:15:00+08:00',readyAt:null,receipt:null},
     },
-    closeChecks,
+    closeChecks,evidence,
   };
   status.attemptsByDay[day] = [{
     id:'fixture-close',phase:'close',scheduled:true,state:'evidence_collected',
@@ -139,6 +149,37 @@ async function verifyTable(section, current) {
   return measured;
 }
 
+async function verifyDailyEvidence(page, section, status) {
+  const evidence = status.latestScheduledSession.evidence;
+  assert.ok(evidence,'Daily admission and price reconciliation are available before the first pair');
+  const summary = section.getByText(day+' 逐基金覆盖与准入',{exact:true});
+  const scroll = section.getByRole('region',{name:day+' 逐基金证据与准入',exact:true});
+  if (!(await scroll.isVisible())) {
+    await summary.focus();
+    await summary.press('Enter');
+  }
+  await scroll.waitFor();
+  const table = scroll.getByRole('table');
+  assert.equal(await table.getByRole('row').count(),evidence.fundCount+1);
+  await section.getByText(
+    `定时三源价格 ${evidence.scheduledPrices} / ${evidence.fundCount} · 当前三源价格 ${evidence.reconciledPrices} / ${evidence.fundCount}。`,
+    {exact:true},
+  ).waitFor();
+  const waitingRows = Object.values(evidence.funds).filter(row=>row.registration==='pending').length;
+  assert.equal(await table.getByText('待登记回执',{exact:true}).count(),waitingRows);
+  assert.equal(await table.getByText('待跨日登记',{exact:true}).count(),
+    Object.values(evidence.funds).filter(row=>row.reasons.includes('register_waiting')).length);
+  assert.ok(Object.values(evidence.funds).every(row=>row.admission!=='admitted'));
+
+  const url = new URL(await section.getByRole('link',{name:/Agent 当日证据 JSON/}).getAttribute('href'),base);
+  assert.equal(url.pathname,api+'day');
+  assert.deepEqual(Object.fromEntries(url.searchParams),{day,asOf:status.observedAt});
+  if (mode==='live') {
+    const agent = await result(await page.request.get(url.href));
+    assert.deepEqual(agent.evidence,evidence);
+  }
+}
+
 async function installFixture(context, state) {
   await context.route('**/api/**', route=>{
     const url = new URL(route.request().url());
@@ -181,6 +222,7 @@ try {
     const refreshed = await result(await pending);
     const section = await verifyCaptured(panel,refreshed);
     const table = await verifyTable(section,refreshed.latestScheduledSession);
+    await verifyDailyEvidence(page,section,refreshed);
     let finalState = refreshed;
     if (mode==='fixture') {
       state.value = 'awaiting_receipt';
@@ -189,6 +231,7 @@ try {
       finalState=await result(await pendingRegistration);
       await verifyCaptured(panel,finalState);
       await verifyTable(section,finalState.latestScheduledSession);
+      await verifyDailyEvidence(page,section,finalState);
     } else {
       const agentStatus = await result(await page.request.get(agentUrl.href,{timeout:20000}));
       checkCounter(agentStatus);

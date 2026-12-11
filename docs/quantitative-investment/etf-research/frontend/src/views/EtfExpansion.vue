@@ -5,6 +5,7 @@ import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type Expans
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
+import ExpansionDayEvidence from '../components/ExpansionDayEvidence.vue';
 import ExpansionWeeklyReview from '../components/ExpansionWeeklyReview.vue';
 
 const holdings = shallowRef<Holdings>();
@@ -157,6 +158,8 @@ onBeforeUnmount(() => {
         <h3 id="expansion-latest-title">{{latestSession.day}} 定时取证</h3>
         <p>收盘 {{expansionPhaseLabel(latestSession.phases.close)}} ·
           跨日登记 {{expansionPhaseLabel(latestSession.phases.register)}}。</p>
+        <ExpansionDayEvidence v-if="latestSession.evidence"
+          :day="latestSession.day" :observed-at="status.observedAt" :evidence="latestSession.evidence" />
         <template v-if="closeChecks.length">
           <p class="muted">
             三源价格 {{sourceCounts.ohlc}} / {{closeChecks.length}} ·

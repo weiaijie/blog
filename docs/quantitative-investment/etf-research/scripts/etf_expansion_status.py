@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from collect_etf_expansion import ROOT, SERVICE, SLOTS, TIMER, registration_scope, successful
+from etf_expansion_day import day_evidence, price_followup
 from etf_expansion_review import GRACE, period_progress
 from etf_research.admission import completed_date, sessions_between
 from etf_research.exchange_calendar import calendar_at
@@ -113,6 +114,36 @@ def phase_summary(day, phase, attempts, observed):
     return dict(state=state, coverage=None, dueAt=due.isoformat(), readyAt=None, receipt=None)
 
 
+class InvalidTradingDay(ValueError):
+    """A requested day lies outside the independently verified trading calendar."""
+
+
+def session_view(root, day, attempts, observed):
+    phases = {phase: phase_summary(day, phase, attempts, observed) for phase in SLOTS}
+    receipts = {item['id']: item for item in attempts}
+    close = receipts.get(phases['close']['receipt'])
+    register = receipts.get(phases['register']['receipt'])
+    followup = price_followup(root, str(day), close, observed)
+    result = dict(day=str(day), phases=phases,
+                  closeChecks=close['checks'] if close else None,
+                  registerChecks=registration_scope(register['checks']) if register else None,
+                  evidence=day_evidence(root, str(day), phases, close, register, followup, observed))
+    if followup is not None:
+        result['priceFollowup'] = followup
+    return result
+
+
+def daily_status(root, day, observed):
+    if observed.utcoffset() is None:
+        raise ValueError('Status requires a timestamp with offset')
+    calendar = calendar_at(root, observed)
+    if (day > observed.astimezone(TZ).date() or str(day.year) not in calendar.ranges
+            or not sessions_between(calendar.ranges, day, day)):
+        raise InvalidTradingDay(day.isoformat())
+    attempts = read_attempts(root, observed).get(day, [])
+    return dict(observedAt=observed.isoformat(), **session_view(root, day, attempts, observed), attempts=attempts)
+
+
 def status(root, observed, *, include_reviews=True):
     if observed.utcoffset() is None:
         raise ValueError('Status requires a timestamp with offset')
@@ -127,9 +158,10 @@ def status(root, observed, *, include_reviews=True):
         days = []
     else:
         days = sessions_between(calendar.ranges, first, through)[:config['runDays']]
+    views = {day: session_view(root, day, by_day[day], observed) for day in days}
     ledger = {
-        str(day): dict(day=str(day), phases={phase: phase_summary(day, phase, by_day[day], observed) for phase in SLOTS})
-        for day in days
+        str(day): {field: entry[field] for field in ('day', 'phases', 'evidence')}
+        for day, entry in views.items()
     }
     periods = []
     interval = config['reviewEveryDays']
@@ -148,14 +180,9 @@ def status(root, observed, *, include_reviews=True):
                                                    for item in by_day[day])), None)
     latest_scheduled = None
     if latest_close is not None:
-        latest_phases = {phase: phase_summary(latest_close, phase, by_day[latest_close], observed)
-                         for phase in SLOTS}
-        close_id = latest_phases['close']['receipt']
-        register_id = latest_phases['register']['receipt']
-        details = next((item['checks'] for item in by_day[latest_close] if item['id'] == close_id), None)
-        register = next((item['checks'] for item in by_day[latest_close] if item['id'] == register_id), None)
-        latest_scheduled = dict(day=str(latest_close), phases=latest_phases, closeChecks=details,
-                                registerChecks=registration_scope(register) if register is not None else None)
+        latest_scheduled = views.get(latest_close)
+        if latest_scheduled is None:
+            latest_scheduled = session_view(root, latest_close, by_day[latest_close], observed)
     return dict(observedAt=observed.isoformat(), firstScheduledDay=str(first) if first else None,
                 latestScheduledSession=latest_scheduled,
                 targetTradingDays=config['runDays'], calendarVerifiedThrough=str(coverage),

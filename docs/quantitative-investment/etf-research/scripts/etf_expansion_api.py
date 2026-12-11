@@ -9,12 +9,12 @@ from etf_research.policy_events import TZ, instant
 from interactive_backtest import InputError, request_params
 from etf_expansion_holdings import build
 from etf_expansion_review import period_progress
-from etf_expansion_status import status
+from etf_expansion_status import InvalidTradingDay, daily_status, status
 
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
-    'cross-border-close', 'drawdown-window',
+    'cross-border-close', 'drawdown-window', 'day',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
@@ -39,13 +39,6 @@ PAIR_RELEASES = {
 }
 DRAWDOWN_REPLAYS = 'reports/2026-12-11-expansion-drawdown-replays'
 DRAWDOWN_MANIFEST_SHA = 'fe821989f7209535d5687d6a270d1b1d15fbc7a0ba520a6a4bf1af2850a6ae95'
-PRICE_FOLLOWUP = 'reports/2026-12-11-expansion-close-sohu-followup/followup.json'
-PRICE_FOLLOWUP_SHA = 'f793fea4a150784906f642d68a27a3784855def932fd52f7de11fe807c32e814'
-PRICE_FOLLOWUP_CLOSE = 'etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603'
-PRICE_FOLLOWUP_VERIFIED_AT = instant('2026-12-11T17:47:00+08:00')
-PRICE_COMPLETE = 'reports/2026-12-11-expansion-close-complete/complete.json'
-PRICE_COMPLETE_SHA = '42ca5950c30cc7c2d8c348495212ea04ea0cdacd70bc9264b22a69e6ccf5a8b2'
-PRICE_COMPLETE_VERIFIED_AT = instant('2026-12-11T18:26:34+08:00')
 ARCHIVED_STUDIES = {
     'common-windows': (
         'reports/2026-12-11-expansion-pair-scope/comparisons.json',
@@ -69,38 +62,6 @@ def archived_study(root, view, query):
     if sha256(body).hexdigest() != expected:
         raise ValueError('ETF study digest differs')
     return json.loads(body)
-
-
-def add_price_followup(root, overview, observed):
-    latest = overview['latestScheduledSession']
-    if (observed < PRICE_FOLLOWUP_VERIFIED_AT or latest is None
-            or latest['phases']['close']['receipt'] != PRICE_FOLLOWUP_CLOSE):
-        return overview
-    if observed >= PRICE_COMPLETE_VERIFIED_AT:
-        path, expected, verified_at, ref = PRICE_COMPLETE, PRICE_COMPLETE_SHA, PRICE_COMPLETE_VERIFIED_AT, 'redesign-pc'
-    else:
-        path, expected, verified_at, ref = (
-            PRICE_FOLLOWUP, PRICE_FOLLOWUP_SHA, PRICE_FOLLOWUP_VERIFIED_AT, 'c21ea7a4609739cd9672a5543b9cba8e3f0fae10',
-        )
-    body = (root / path).read_bytes()
-    if sha256(body).hexdigest() != expected:
-        raise ValueError('Price followup digest differs')
-    report = json.loads(body)
-    scheduled = latest['closeChecks']
-    if (report['day'] != latest['day'] or report['scheduledClose']['readyAt'] != latest['phases']['close']['readyAt']
-            or report['researchAdmission'] is not False or report['scheduledClose']['funds'] != len(scheduled)
-            or set(report['funds']) != {code for code, check in scheduled.items() if not check['threeSourceOhlc']}):
-        raise ValueError('Price followup does not match its scheduled receipt')
-    scheduled_agreement = report['scheduledClose']['priceAgreement']
-    reconciled = scheduled_agreement + report['crossReceiptMatches']
-    latest['priceFollowup'] = dict(
-        verifiedAt=verified_at.isoformat(), reportSha256=expected,
-        scheduledAgreement=scheduled_agreement, reconciledAgreement=reconciled, funds=len(scheduled),
-        fundChecks=report['funds'], researchAdmission=False,
-        reportUrl=f'https://github.com/weiaijie/blog/blob/{ref}/docs/quantitative-investment/etf-research/'
-                  + path.rsplit('/', 1)[0] + '/README.md',
-    )
-    return overview
 
 
 def portfolio_weights(value):
@@ -249,11 +210,19 @@ def answer(view, query, root, now):
         return paired_reports(root, query, view == 'worst-window')
     if view == 'drawdown-window':
         return drawdown_window(root, query)
+    if view == 'day':
+        params = request_params(query, ('day',), ('asOf',))
+        observed = observed_time(params.get('asOf'), now)
+        day = as_of_day(params['day'], observed.astimezone(TZ).date())
+        try:
+            return daily_status(root, day, observed)
+        except InvalidTradingDay as exc:
+            raise InputError('请选择已核验日历的交易日。') from exc
     if view in ('status', 'review'):
         params = request_params(query, ('period',) if view == 'review' else (), ('asOf',))
         observed = observed_time(params.get('asOf'), now)
         if view == 'status':
-            return add_price_followup(root, status(root, observed), observed)
+            return status(root, observed)
         config = json.loads((root / 'config/etf_expansion.json').read_bytes())
         interval = config['reviewEveryDays']
         count = config['runDays'] // interval

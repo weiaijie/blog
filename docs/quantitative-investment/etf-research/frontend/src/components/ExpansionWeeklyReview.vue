@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, ref, shallowRef} from 'vue';
 import {getJson} from '../state';
+import ExpansionDayEvidence from './ExpansionDayEvidence.vue';
 import {
-  expansionPhaseLabel, expansionReviewUrl, shanghaiClock, verifiedReview,
+  expansionAdmissionLabel, expansionPhaseLabel, expansionReviewUrl, shanghaiClock, verifiedReview,
   type ExpansionPeriod, type ExpansionReviewReport, type ExpansionReviewResponse, type ExpansionSession,
 } from '../etfExpansion';
 
@@ -20,7 +21,6 @@ const labels = {
 const attemptLabels:Record<string,string> = {
   evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
 };
-const states:Record<string,string> = {unreviewed:'待准入核验', admitted:'已准入', blocked:'准入受阻'};
 const status = computed(()=>props.period.reviewStatus);
 const label = computed(()=>{
   if (!status.value) return '复盘状态待核验';
@@ -29,9 +29,10 @@ const label = computed(()=>{
 });
 const url = computed(()=>expansionReviewUrl(props.period.review,props.observedAt));
 const days = computed(()=>report.value?.days ??
-  props.period.sessions.map(day=>({
-    day, phases:props.sessionLedger.find(row=>row.day===day)?.phases, attempts:[], admission:null,
-  })));
+  props.period.sessions.map(day=>{
+    const row = props.sessionLedger.find(item=>item.day===day);
+    return {day,phases:row?.phases,evidence:row?.evidence,admission:null};
+  }));
 const numbers = computed(()=>{
   const counts = report.value?.counts;
   if (!counts) return [];
@@ -40,12 +41,16 @@ const numbers = computed(()=>{
     ['收盘实收日',counts.closeCaptured],
     ['登记实收日',counts.registerCaptured],
     ['定时收齐日',counts.scheduledPairs],
-    ['行情齐全日',counts.completeMarketSessions],
+    ['定时收盘齐全且收到登记',counts.completeMarketSessions],
+    ...(counts.completePriceSessions===undefined ? [] : [['三源价格齐全日（含补证）',counts.completePriceSessions]]),
     ['请求次数',counts.requestCount],
     ['失败请求',counts.failedRequests],
     ['重试请求',counts.retryRequests],
     ['非定时尝试',counts.manualAttempts],
-    ['回测准入日',counts.admittedSessions ?? '尚无结论'],
+    ...(counts.admittedBenchmarkSessions===undefined ? [] : [['原四只准入日',counts.admittedBenchmarkSessions]]),
+    ['全池准入日',counts.admittedSessions ?? '尚无结论'],
+    ...(counts.unknownAdmissionSessions===undefined ? [] : [['全池准入待核日',counts.unknownAdmissionSessions]]),
+    ...(counts.blockedAdmissionSessions===undefined ? [] : [['全池准入受阻日',counts.blockedAdmissionSessions]]),
   ];
 });
 
@@ -107,7 +112,9 @@ onBeforeUnmount(()=>request?.abort());
           <tr v-for="day in days" :key="day.day">
             <th scope="row">
               {{day.day}}
-              <small v-if="day.admission">{{states[day.admission] ?? '准入状态未知'}}</small>
+              <small v-if="day.evidence || day.admission">
+                {{expansionAdmissionLabel(day.evidence?.allAdmission ?? day.admission ?? '')}}
+              </small>
             </th>
             <td v-for="phase in ['close','register'] as const" :key="phase">
               {{day.phases ? expansionPhaseLabel(day.phases[phase]) : '待核验'}}
@@ -118,6 +125,10 @@ onBeforeUnmount(()=>request?.abort());
           </tr>
         </tbody>
       </table>
+      <template v-for="day in days" :key="day.day">
+        <ExpansionDayEvidence v-if="day.evidence" :day="day.day" :evidence="day.evidence"
+          :observed-at="report?.asOf ?? observedAt" />
+      </template>
       <template v-if="report">
         <details>
           <summary>逐日请求、重试与失败明细</summary>

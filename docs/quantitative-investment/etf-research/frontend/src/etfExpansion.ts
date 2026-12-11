@@ -67,7 +67,20 @@ export type ExpansionCloseCheck = {
   catalog?:{status:string; count?:number; reason?:string};
   issues?:string[];
 };
-export type ExpansionSession = {day:string; phases:Record<'close'|'register',PhaseState>};
+export type Admission = 'admitted'|'unreviewed'|'blocked';
+export type ExpansionFundEvidence = {
+  scheduledPrice:boolean|null; price:'scheduled'|'supplemental'|'missing'|'conflict'|'unknown';
+  volume:string; catalog:string; noticeCount:number|null;
+  registration:'pending'|'failed'|'unknown'|'rows_reported'|'query_empty'|'conflict';
+  admission:Admission; reasons:string[]; admissionVersion?:string;
+};
+export type ExpansionDayEvidence = {
+  fundCount:number; scheduledPrices:number; reconciledPrices:number;
+  benchmarkAdmission:Admission; allAdmission:Admission; funds:Record<string,ExpansionFundEvidence>;
+};
+export type ExpansionSession = {
+  day:string; phases:Record<'close'|'register',PhaseState>; evidence?:ExpansionDayEvidence;
+};
 export type PriceFollowup = {
   verifiedAt:string; scheduledAgreement:number; reconciledAgreement:number; funds:number; reportUrl:string;
   fundChecks:Record<string, {state:'matched'|'missing_sohu'|'blocked_conflict'}>;
@@ -88,6 +101,7 @@ export type ExpansionReviewReport = {
     expectedSessions:number; scheduledPairs:number; closeCaptured:number; registerCaptured:number;
     completeMarketSessions:number; requestCount:number; failedRequests:number; retryRequests:number;
     manualAttempts:number; admittedSessions:number|null;
+    completePriceSessions?:number; admittedBenchmarkSessions?:number; unknownAdmissionSessions?:number; blockedAdmissionSessions?:number;
   };
   funds:{
     code:string; name:string; threeSourceDays:number; catalogDays:number; volumeDays?:number;
@@ -120,6 +134,8 @@ export function expansionUrl(resource: 'holdings'|'index'|'status'|'holdings-cov
 
 export const expansionReviewUrl = (period:number, asOf:string) =>
   expansionAPI+'/review?'+new URLSearchParams({period:String(period),asOf});
+export const expansionDayUrl = (day:string, asOf:string) =>
+  expansionAPI+'/day?'+new URLSearchParams({day,asOf});
 
 export function verifiedReview(result:ExpansionReviewResponse, expected:ExpansionPeriod) {
   const state = expected.reviewStatus;
@@ -139,6 +155,13 @@ const phaseLabels:Record<string,string> = {
   captured:'已收证据', upcoming:'未到时点', awaiting_receipt:'待回执', failed:'失败',
   unsealed:'待封存', not_captured:'缺采集回执',
 };
+const admissionLabels:Record<string,string> = {
+  admitted:'已准入', unreviewed:'待准入核验', blocked:'准入受阻',
+};
+
+export function expansionAdmissionLabel(state:string) {
+  return admissionLabels[state] ?? '准入状态未知';
+}
 
 export function expansionPhaseLabel(phase:PhaseState) {
   return (phaseLabels[phase.state] ?? '待核验') + (phase.coverage==='partial' ? ' · 部分来源' : '');

@@ -107,6 +107,40 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(later['latestScheduledSession']['closeChecks'], day['closeChecks'])
         self.assertEqual(later['scheduledPairs'], current['scheduledPairs'])
 
+    def test_day_matches_status_and_keeps_admission_separate(self):
+        now = datetime(2026, 12, 11, 11, 0, tzinfo=timezone.utc)
+        for cut, expected in (('09:46:59', 7), ('09:47:00', 11), ('10:26:34', 12)):
+            with self.subTest(asOf=cut):
+                query = f'asOf=2026-12-11T{cut}Z'
+                direct = api.answer('day', f'day=2026-12-11&{query}', ROOT, now)
+                status = api.answer('status', query, ROOT, now)
+                evidence = direct['evidence']
+                self.assertEqual(evidence, status['latestScheduledSession']['evidence'])
+                self.assertEqual((evidence['scheduledPrices'], evidence['reconciledPrices']), (7, expected))
+                self.assertEqual(evidence['funds']['513180']['price'],
+                                 'supplemental' if expected == 12 else 'missing')
+                self.assertEqual(evidence['funds']['513500']['registration'], 'pending')
+                self.assertEqual(len(evidence['funds']['513500']['reviewedNotices']), 2)
+                self.assertNotEqual(evidence['benchmarkAdmission'], 'admitted')
+                self.assertEqual(status['scheduledPairs'], 0)
+        for query in ('', 'day=2026-12-12', 'day=2026-12-06', 'day=2026-10-01',
+                      'day=1991-01-02', 'day=20261211', 'day=2026-12-11&asOf=2026-12-10T14:00:00Z'):
+            with self.subTest(query=query), self.assertRaises(InputError):
+                api.answer('day', query, ROOT, now)
+
+    def test_published_history_counts_only_its_live_verified_funds(self):
+        now = datetime(2026, 12, 11, 11, 0, tzinfo=timezone.utc)
+        for cut, admitted in (('10:40:21.161203', False), ('10:40:21.161204', True)):
+            result = api.answer('day', f'day=2026-12-10&asOf=2026-12-11T{cut}Z', ROOT, now)
+            evidence = result['evidence']
+            codes = [code for code, item in evidence['funds'].items() if item['admission'] == 'admitted']
+            self.assertEqual(set(codes), {'159920', '510300', '511010', '513500'} if admitted else set())
+            self.assertEqual(evidence['benchmarkAdmission'], 'admitted' if admitted else 'unreviewed')
+            self.assertEqual(evidence['allAdmission'], 'unreviewed')
+            self.assertEqual(evidence['scheduledPrices'], 0)
+            self.assertEqual(result['phases']['close']['state'], 'not_captured')
+        self.assertEqual(evidence['publishedAdmission']['profile'], 'verified-2026-12-10')
+
     def test_archived_studies_match_the_shared_evidence(self):
         for route, (path, _) in api.ARCHIVED_STUDIES.items():
             with self.subTest(route=route):
