@@ -19,7 +19,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
-    'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
+    'holdings', 'index', 'status', 'runtime', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
     'holdings-coverage', 'holdings-gold',
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
     'holdings-nested-hk',
@@ -29,7 +29,10 @@ PATHS = {PREFIX + view: view for view in (
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
-INDEX_FIRST_CHECKED = date(2026, 12, 11)
+# The first verified deployment records this digest and the archive verification time.
+# The source receipts record when the requests began, without a separate completion time.
+INDEX_BASE_VERIFIED_AT = instant('2026-12-11T07:49:08.084967+00:00')
+INDEX_FIRST_CHECKED = INDEX_BASE_VERIFIED_AT.astimezone(TZ).date()
 INDEX_SUPPLEMENT = 'reports/2026-12-11-csi-q3-weight-evidence/index-update.json'
 INDEX_SUPPLEMENT_SHA = '6024a84bd544ae0cfb851532f9658a1f7854d7a3b8c2f607c01b3635e848afe9'
 INDEX_SUPPLEMENT_READY = instant('2026-12-11T10:10:37.099452+00:00')
@@ -186,7 +189,7 @@ def index_report(root, day, observed):
     if sha256(body).hexdigest() != INDEX_SHA:
         raise ValueError('ETF index evidence digest differs')
     report = json.loads(body)
-    if day < INDEX_FIRST_CHECKED:
+    if day < INDEX_FIRST_CHECKED or observed < INDEX_BASE_VERIFIED_AT:
         report.update(verifiedIndexes=0, indexes={}, status='unknown_as_of')
     else:
         for index, code, path, digest, ready, output_key in INDEX_UPDATES:
@@ -350,6 +353,11 @@ def recovery_windows(root, query):
 
 
 def answer(view, query, root, now):
+    if view == 'runtime':
+        from etf_expansion_runtime import runtime_status
+
+        request_params(query, (), ())
+        return runtime_status(root)
     if view in TIMED_ARCHIVED_STUDIES:
         params = request_params(query, (), ('asOf', 'observedAt'))
         observed = observed_time(params.get('observedAt'), now)

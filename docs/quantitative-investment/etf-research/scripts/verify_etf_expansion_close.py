@@ -8,7 +8,7 @@ from collect_etf_expansion import (EXTRA_RETRY_STAGE, ROOT, additional_sohu_retr
                                   close_result, fund_universe, quote_observation,
                                   register_jobs, registration_checks, registration_intersects,
                                   registration_scope, REGISTER_TARGETS, sohu_retries, successful)
-from etf_expansion_status import scheduled
+from etf_expansion_status import scheduled, terminal_path
 from etf_research.admission import completed_date, sessions_between
 from etf_research.exchange_calendar import calendar_at
 from etf_research.policy_events import instant
@@ -41,7 +41,10 @@ def checked_records(folder, jobs, rows, start, ready):
 
 def verify_scope(root, bundle, phase, require_scheduled):
     verify_bundle(bundle)
-    started, result = (read(bundle / name) for name in ('started.json', 'result.json'))
+    result_file = terminal_path(bundle)
+    if result_file.name != 'result.json':
+        raise ValueError('A failed expansion attempt cannot be used as a receipt')
+    started, result = read(bundle / 'started.json'), read(result_file)
     day = date.fromisoformat(started['day'])
     start, ready = instant(started['startedAt']), instant(result['readyAt'])
     scheduled_source = scheduled(started)

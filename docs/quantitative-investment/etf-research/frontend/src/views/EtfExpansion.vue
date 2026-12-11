@@ -16,6 +16,7 @@ import ExpansionCrossBorderTiming from '../components/ExpansionCrossBorderTiming
 import ExpansionCalendarPlan from '../components/ExpansionCalendarPlan.vue';
 import ExpansionDayEvidence from '../components/ExpansionDayEvidence.vue';
 import ExpansionWeeklyReview from '../components/ExpansionWeeklyReview.vue';
+import ExpansionRuntime from '../components/ExpansionRuntime.vue';
 
 const holdings = shallowRef<Holdings>();
 const indexCoverage = shallowRef<IndexCoverage>();
@@ -57,7 +58,7 @@ const registerStates:Record<string,string> = {
   rows_agree:'沪市全表与定向结果一致', empty_agreement:'两项查询均无记录', conflict:'全表与定向结果冲突',
 };
 const attemptStates:Record<string,string> = {
-  evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
+  evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存', invalid_receipt:'回执完整性异常',
 };
 
 function focusComparison() {
@@ -168,6 +169,7 @@ onBeforeUnmount(() => {
         <a :href="expansionUrl('status',status?.observedAt)" target="_blank" rel="noopener">Agent 运行回执 JSON ↗</a>
       </div>
     </div>
+    <ExpansionRuntime v-if="!activeDate" />
     <p v-if="statusError" role="alert">{{statusError}} <el-button @click="loadStatus">重试</el-button></p>
     <p v-else-if="!status" role="status" class="muted">正在核对定时采集回执…</p>
     <template v-else>
@@ -291,6 +293,7 @@ onBeforeUnmount(() => {
     <form class="controls" @submit.prevent="loadEvidence(chosenDate)">
       <label>历史查询日 <input v-model="chosenDate" type="date" required></label>
       <el-button native-type="submit" :loading="pending">查询当天可见证据</el-button>
+      <el-button v-if="activeDate" native-type="button" @click="loadEvidence()">返回当前证据</el-button>
     </form>
     <p v-if="holdings && !pending" class="muted">查询日 {{holdings.as_of}}。本期基金持仓从 {{holdings.earliest_as_of}} 起可用于日期级查询。
       <span v-if="indexCoverage">同期股票指数前十已核 {{indexCoverage.verifiedIndexes}} / {{indexCoverage.requestedIndexes}} 个。</span>

@@ -28,7 +28,7 @@ const labels = {
   sealed:'已封存',
 };
 const attemptLabels:Record<string,string> = {
-  evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
+  evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存', invalid_receipt:'回执完整性异常',
 };
 const status = computed(()=>props.period.reviewStatus);
 const label = computed(()=>{

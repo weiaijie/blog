@@ -176,7 +176,7 @@ def collect(root, output, *, control=False):
     if (register is None) != control:
         if control:
             raise ValueError('The pre-registration control cannot be used after the scheduled receipt is ready')
-        state = ('scheduled_registration_unavailable' if phase['state'] in ('failed', 'not_captured')
+        state = ('scheduled_registration_unavailable' if phase['state'] in ('failed', 'invalid_receipt', 'not_captured')
                  else 'awaiting_scheduled_registration')
         return dict(state=state, registration=phase, postRegistrationNoticeGate=False)
     expected, known = frozen(root)

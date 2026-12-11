@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "fund": "511130",
+  "index": "950175",
+  "checkedAt": "2026-12-11T20:42:36.893277+00:00",
+  "window": {
+    "anchor": "2025-12-31",
+    "through": "2026-06-30",
+    "marks": 117,
+    "returns": 116
+  },
+  "officialSiteFiles": {
+    "csi-site.html": {
+      "url": "https://www.csindex.com.cn/",
+      "requestedAt": "2026-12-11T20:37:09.202715+00:00",
+      "status": 200,
+      "finalUrl": "https://www.csindex.com.cn/",
+      "contentType": "text/html",
+      "bytes": 19563,
+      "sha256": "73bb0933738e7857fb8d547e08db0a443b36960c8de6d54504101c430830d741",
+      "observedAt": "2026-12-11T20:37:09.407674+00:00"
+    },
+    "sse-index-service.html": {
+      "url": "https://www.sse.com.cn/transparency/services/",
+      "requestedAt": "2026-12-11T20:37:09.203717+00:00",
+      "status": 200,
+      "finalUrl": "https://www.sse.com.cn/transparency/services/",
+      "contentType": "text/html",
+      "bytes": 16755,
+      "sha256": "c67591bb37d61b048bfcd3110bfa768edcd6741cb858536c8042c7aa50fa19f1",
+      "observedAt": "2026-12-11T20:37:10.072270+00:00"
+    },
+    "csi-bond-rules.pdf": {
+      "url": "https://oss-ch.csindex.com.cn/notice/20251231114335-%E9%99%84%E4%BB%B61%20%E3%80%8A%E4%B8%AD%E8%AF%81%E6%8C%87%E6%95%B0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%80%BA%E5%88%B8%E6%8C%87%E6%95%B0%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%B4%E6%8A%A4%E7%BB%86%E5%88%99%E3%80%8B.pdf",
+      "requestedAt": "2026-12-11T20:37:09.203717+00:00",
+      "status": 200,
+      "finalUrl": "https://oss-ch.csindex.com.cn/notice/20251231114335-%E9%99%84%E4%BB%B61%20%E3%80%8A%E4%B8%AD%E8%AF%81%E6%8C%87%E6%95%B0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%80%BA%E5%88%B8%E6%8C%87%E6%95%B0%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%B4%E6%8A%A4%E7%BB%86%E5%88%99%E3%80%8B.pdf",
+      "contentType": "application/pdf",
+      "bytes": 275627,
+      "sha256": "ba6a76a42aa63be034e1395484a216800f140a8ee5f2fc4a2b91901e9972e7dc",
+      "observedAt": "2026-12-11T20:37:09.471042+00:00"
+    },
+    "csi-target-english-method.pdf": {
+      "url": "https://english.sse.com.cn/markets/indices/indexnews/c/10747609/files/1cf8b665852e4aa2bf53fd0b40f2e6db.pdf",
+      "requestedAt": "2026-12-11T20:37:09.203717+00:00",
+      "status": 200,
+      "finalUrl": "https://english.sse.com.cn/markets/indices/indexnews/c/10747609/files/1cf8b665852e4aa2bf53fd0b40f2e6db.pdf",
+      "contentType": "application/pdf",
+      "bytes": 391690,
+      "sha256": "c12382a083f48dca464f324571804227b77bb5368596b20b02c2720e8d2fa6e9",
+      "observedAt": "2026-12-11T20:37:09.544998+00:00"
+    }
+  },
+  "frontend": {
+    "file": "csi-app.js",
+    "receipt": {
+      "url": "https://www.csindex.com.cn/static/js/app.d6c5c993.js",
+      "requestedAt": "2026-12-11T20:38:15.764378+00:00",
+      "status": 200,
+      "finalUrl": "https://www.csindex.com.cn/static/js/app.d6c5c993.js",
+      "sha256": "2e58765a58131c852cc58fc4f6146a59691b73caac2815987da0c053b2ac4435",
+      "bytes": 978869,
+      "observedAt": "2026-12-11T20:38:24.898067+00:00"
+    },
+    "jsonPaths": [
+      "/perf/index-perf-oneday",
+      "/perf/index-perf-teshu"
+    ]
+  },
+  "requests": {
+    "950175-alternative.json": {
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf-teshu?indexCode=950175&startDate=20251231&endDate=20260630",
+      "requestedAt": "2026-12-11T20:39:27.278906+00:00",
+      "status": 200,
+      "finalUrl": "https://www.csindex.com.cn/csindex-home/perf/index-perf-teshu?indexCode=950175&startDate=20251231&endDate=20260630",
+      "bytes": 55,
+      "sha256": "8309cff714d5f872cea03bfa413b0270b30b5db6545e99d9dd2b59bc489344eb",
+      "contentType": "application/json;charset=UTF-8",
+      "count": 0,
+      "first": null,
+      "last": null,
+      "observedAt": "2026-12-11T20:39:27.522391+00:00",
+      "rows": 0,
+      "result": "empty_for_target_and_control"
+    },
+    "950175-one-day.json": {
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf-oneday?indexCode=950175&tradeDate=20260630&date=20260630",
+      "requestedAt": "2026-12-11T20:39:27.279907+00:00",
+      "status": 200,
+      "finalUrl": "https://www.csindex.com.cn/csindex-home/perf/index-perf-oneday?indexCode=950175&tradeDate=20260630&date=20260630",
+      "bytes": 115,
+      "sha256": "c59c79fff31d1f79e08e34e81d142f2422a86d590ff26b132d34de7f16b82952",
+      "contentType": "application/json;charset=UTF-8",
+      "fields": [
+        "code",
+        "msg",
+        "data",
+        "success"
+      ],
+      "observedAt": "2026-12-11T20:39:27.530184+00:00",
+      "result": "no_header_no_rows",
+      "rows": 0,
+      "returnedDates": [],
+      "header": null
+    },
+    "000300-alternative.json": {
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf-teshu?indexCode=000300&startDate=20251231&endDate=20260630",
+      "requestedAt": "2026-12-11T20:39:27.279907+00:00",
+      "status": 200,
+      "finalUrl": "https://www.csindex.com.cn/csindex-home/perf/index-perf-teshu?indexCode=000300&startDate=20251231&endDate=20260630",
+      "bytes": 55,
+      "sha256": "8309cff714d5f872cea03bfa413b0270b30b5db6545e99d9dd2b59bc489344eb",
+      "contentType": "application/json;charset=UTF-8",
+      "count": 0,
+      "first": null,
+      "last": null,
+      "observedAt": "2026-12-11T20:39:27.526026+00:00",
+      "rows": 0,
+      "result": "empty_for_target_and_control"
+    },
+    "000300-one-day.json": {
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf-oneday?indexCode=000300&tradeDate=20260630&date=20260630",
+      "requestedAt": "2026-12-11T20:39:27.280906+00:00",
+      "status": 200,
+      "finalUrl": "https://www.csindex.com.cn/csindex-home/perf/index-perf-oneday?indexCode=000300&tradeDate=20260630&date=20260630",
+      "bytes": 203959,
+      "sha256": "e4bf62a121ada02efbe02f842a9673d73ee20f977ebec500293b2e1284cf34d8",
+      "contentType": "application/json;charset=UTF-8",
+      "fields": [
+        "code",
+        "msg",
+        "data",
+        "success"
+      ],
+      "observedAt": "2026-12-11T20:39:27.655619+00:00",
+      "result": "current_session_returned_for_historical_date",
+      "rows": 962,
+      "returnedDates": [
+        "2026-12-11"
+      ],
+      "header": {
+        "indexCode": "000300",
+        "day": "2026-12-11",
+        "marketTime": "16:29:54",
+        "point": "3989.75"
+      }
+    }
+  },
+  "officialMethod": {
+    "document": "csi-target-english-method.pdf",
+    "pdfPage": 2,
+    "valuation": "CSI bond valuation full price including accrued interest"
+  },
+  "formulaIllustration": {
+    "document": "csi-bond-rules.pdf",
+    "pdfPage": 15,
+    "printedPage": 13,
+    "table": 4,
+    "scenarioDate": "2017-01-03",
+    "examplePoint": "100.0170",
+    "illustrationOnly": true
+  },
+  "publishedTwoDecimalSeries": {
+    "path": "reports/2026-12-11-etf-tracking-supplement/bonds/data/index_950175.body",
+    "sha256": "8d1d39349fcef178a2d19cff90e38f583892f59a16151f857f448c4ffd6de057",
+    "anchorClose": "236.64",
+    "periodEndClose": "242.95",
+    "benchmarkReturnPct": "2.666498",
+    "fundPublishedBenchmarkReturnPct": "2.66"
+  },
+  "highPrecisionSeries": null,
+  "highPrecisionPeriodEndClose": null,
+  "verifiedAnnualizedTrackingErrorPct": null,
+  "admissionChanged": false
+}

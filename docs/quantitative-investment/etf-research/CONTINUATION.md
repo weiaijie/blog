@@ -1,5 +1,7 @@
 # 自主接续入口
 
+08:15 到时可展开工作台「Ubuntu 当前采集进程」，用同一 InvocationID 对照定时触发、启动、退出和实际封存。旧回执照常按数据时点读回，双终态和损坏清单继续阻断。[接入与复验](reports/2026-12-12-expansion-runtime-integrity/README.md)
+
 08:15 的实际登记结束后，用同一回执准备 v9 及正式公告复核。公告采集异常会封存 `failure.json` 与原响应，按 `--verify` 可验其哈希与登记。运行包另复放 22 个到期窗口，保存逐日收盘点计数；缺档继续阻断。[打包复核](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [失败归档](reports/2026-12-12-etf-v9-notice-refresh/README.md)
 
 上证红利的成分与行业接口不能补足 9 月末逐只指数权重。首批四只做市公告与其他时点的报价样本分别留证，下次仅用实际同期覆盖完整的盘中证据更新准入。[上证红利原件](reports/2026-12-12-sse-dividend-index-interface-control/README.md) · [报价和范围](reports/2026-12-12-expansion-pilot-execution-controls/README.md)

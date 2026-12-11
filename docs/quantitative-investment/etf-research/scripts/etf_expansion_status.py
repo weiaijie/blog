@@ -31,47 +31,88 @@ def scheduled(start):
             and (local.hour, local.minute) == (slot.hour, slot.minute))
 
 
-def read_attempts(root, observed):
+def terminal_path(folder):
+    candidates = [folder / name for name in ('result.json', 'failure.json') if (folder / name).is_file()]
+    if len(candidates) != 1:
+        raise ValueError('An expansion receipt must have exactly one terminal record')
+    return candidates[0]
+
+
+def pending_terminal(folder, observed, started):
+    pending = []
+    for name, timestamp in (('result', 'readyAt'), ('failure', 'failedAt')):
+        path = folder / (name + '.json')
+        if path.is_file():
+            try:
+                written = instant(read(path)[timestamp])
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                continue
+            if started <= written <= observed:
+                pending.append(name)
+    return 'conflicting' if len(pending) == 2 else next(iter(pending), None)
+
+
+def sealed_attempt(folder, start, observed):
+    verify_bundle(folder)
+    path = terminal_path(folder)
+    success = path.name == 'result.json'
+    result = read(path)
+    finished = result['readyAt' if success else 'failedAt']
+    end = instant(finished)
+    admission = result.get('researchAdmission', False if not success else None)
+    if end < instant(start['startedAt']) or admission is not False:
+        raise ValueError('Invalid expansion result time or admission scope')
+    if success and (result.get('day') != start['day'] or result.get('phase') != start['phase']
+                    or result.get('state') != 'evidence_collected'):
+        raise ValueError('Expansion result differs from its scheduled collection scope')
+    if end > observed:
+        return dict(state='unsealed_as_of')
+    logs = [folder / stage / 'requests.json' for stage in ('primary', 'retries')]
+    primary, retries = (read(log) if log.is_file() else [] for log in logs)
+    requests = primary + retries
+    failures = [row['name'] for row in requests if not successful(row)]
+    if success and (result.get('tryCount') != len(requests) or result.get('failedAttempts') != failures):
+        raise ValueError('Expansion result differs from the underlying request logs')
+    return dict(manifestSha256=sha(folder / 'manifest.json'),
+                state='evidence_collected' if success else 'failed', finishedAt=finished,
+                checks=result.get('checks'), error=result.get('reason'), requestCount=len(requests),
+                retryCount=len(retries), failedAttempts=failures)
+
+
+def read_attempts(root, observed, *, target_day=None):
     by_day = defaultdict(list)
-    dirs = (root / 'data/snapshots').glob('etf-expansion-*')
+    prefix = 'etf-expansion-' if target_day is None else f'etf-expansion-{target_day}-'
+    dirs = (root / 'data/snapshots').glob(prefix + '*')
     for folder in sorted(dirs):
-        if not (folder / 'started.json').exists():
+        if not (folder / 'started.json').is_file():
             continue
-        start = read(folder / 'started.json')
-        if instant(start['startedAt']) > observed:
+        try:
+            start = read(folder / 'started.json')
+            started = instant(start['startedAt'])
+            day = date.fromisoformat(start['day'])
+            phase = start['phase']
+            if phase not in SLOTS:
+                continue
+            proven = scheduled(start)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            # A partial start record gives no trustworthy historical timestamp.
             continue
-        day = date.fromisoformat(start['day'])
-        item = dict(id=folder.name, phase=start['phase'], startedAt=start['startedAt'], scheduled=scheduled(start))
-        if not (folder / 'manifest.json').exists():
+        if started > observed or (target_day is not None and day != target_day):
+            continue
+        item = dict(id=folder.name, phase=phase, startedAt=start['startedAt'], scheduled=proven)
+        if not item['scheduled'] and start.get('timerEvidence') is not None:
+            item['triggerVerification'] = 'timer_unverified'
+        if not (folder / 'manifest.json').is_file():
             item['state'] = 'unsealed'
+            pending = pending_terminal(folder, observed, started)
+            if pending is not None:
+                item['pendingTerminal'] = pending
         else:
-            verify_bundle(folder)
-            result_path = folder / 'result.json'
-            result = read(result_path if result_path.exists() else folder / 'failure.json')
-            finished = result.get('readyAt', result.get('failedAt'))
-            if instant(finished) < instant(start['startedAt']):
-                raise ValueError('Expansion run finished before it started')
-            if result_path.exists() and (result.get('day') != start['day'] or result.get('phase') != start['phase']
-                                         or result.get('researchAdmission') is not False):
-                raise ValueError('Expansion result differs from its scheduled collection scope')
-            if instant(finished) > observed:
-                item['state'] = 'unsealed_as_of'
-            else:
-                groups = []
-                for stage in ('primary', 'retries'):
-                    request_log = folder / stage / 'requests.json'
-                    groups.append(read(request_log) if request_log.is_file() else [])
-                primary, retries = groups
-                requests = primary + retries
-                failures = [row['name'] for row in requests if not successful(row)]
-                if result_path.exists() and (result.get('tryCount') != len(requests)
-                                             or result.get('failedAttempts') != failures):
-                    raise ValueError('Expansion result differs from the underlying request logs')
-                item.update(manifestSha256=sha(folder / 'manifest.json'),
-                            state=result.get('state', 'failed'), finishedAt=finished,
-                            checks=result.get('checks'), error=result.get('reason'),
-                            requestCount=len(requests), retryCount=len(retries),
-                            failedAttempts=failures)
+            try:
+                item.update(sealed_attempt(folder, start, observed))
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                # A broken seal cannot count. Keep otherwise valid days visible for diagnosis.
+                item.update(state='invalid_receipt', integrityError=type(error).__name__)
         by_day[day].append(item)
     return by_day
 
@@ -105,6 +146,8 @@ def phase_summary(day, phase, attempts, observed):
         state = 'upcoming'
     elif any(item['state'] == 'failed' for item in actual):
         state = 'failed'
+    elif any(item['state'] == 'invalid_receipt' for item in actual):
+        state = 'invalid_receipt'
     elif observed < due + GRACE:
         state = 'awaiting_receipt'
     elif actual:

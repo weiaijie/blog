@@ -795,13 +795,41 @@ class ExpansionApiTests(unittest.TestCase):
                 api.answer('holdings', bad, ROOT, NOW)
 
     def test_index_weights_are_separate_and_later_evidence_is_hidden(self):
-        index = api.answer('index', '', ROOT, NOW)
+        now = datetime(2026, 12, 11, 8, tzinfo=timezone.utc)
+        index = api.answer('index', '', ROOT, now)
         self.assertEqual(index['targetWeightDate'], '2026-09-30')
         self.assertEqual(index['indexes']['NDX']['totalTop10WeightPercent'], '46.86')
         self.assertIsNone(index['indexes']['SPX']['top10'])
-        previous = api.answer('index', 'asOf=2026-12-10', ROOT, NOW)
+        previous = api.answer('index', 'asOf=2026-12-10', ROOT, now)
         self.assertEqual(previous['verifiedIndexes'], 0)
         self.assertEqual(previous['indexes'], {})
+
+    def test_base_index_evidence_uses_verified_archive_time(self):
+        deployment = json.loads((ROOT / 'reports/2026-12-11-expansion-workbench/deployment.json').read_bytes())
+        self.assertEqual(deployment['state'], 'verified')
+        self.assertEqual(deployment['installedSha256'][api.INDEX_REPORT], api.INDEX_SHA)
+        cutoff = datetime.fromisoformat(deployment['verifiedAt'])
+        self.assertEqual(cutoff, api.INDEX_BASE_VERIFIED_AT)
+        now = cutoff + timedelta(minutes=1)
+        early_times = (
+            datetime.fromisoformat('2026-12-11T00:00:00+08:00'),
+            datetime.fromisoformat('2026-12-11T15:11:52.727941+08:00'),
+            cutoff - timedelta(microseconds=1),
+        )
+        for early in early_times:
+            with self.subTest(observedAt=early):
+                query = urlencode(dict(asOf='2026-12-11', observedAt=early.isoformat()))
+                result = api.answer('index', query, ROOT, now)
+                self.assertEqual(result['status'], 'unknown_as_of')
+                self.assertEqual(result['verifiedIndexes'], 0)
+                self.assertEqual(result['indexes'], {})
+                self.assertNotIn(b'46.86', encode(result))
+
+        query = urlencode(dict(asOf='2026-12-11', observedAt=cutoff.isoformat()))
+        result = api.answer('index', query, ROOT, now)
+        archive = json.loads((ROOT / api.INDEX_REPORT).read_bytes())
+        self.assertEqual(encode(result), encode(dict(archive, asOf='2026-12-11', firstCheckedDate='2026-12-11')))
+        self.assertEqual(len(result['indexes']['NDX']['top10']), 10)
 
     def test_september_csi_300_weights_start_at_the_verified_evidence_time(self):
         now = datetime(2026, 12, 11, 10, 30, tzinfo=timezone.utc)

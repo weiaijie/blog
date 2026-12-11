@@ -215,7 +215,7 @@ export function verifiedReview(result:ExpansionReviewResponse, expected:Expansio
 
 const phaseLabels:Record<string,string> = {
   captured:'已收证据', upcoming:'未到时点', awaiting_receipt:'待回执', failed:'失败',
-  unsealed:'待封存', not_captured:'缺采集回执',
+  unsealed:'待封存', not_captured:'缺采集回执', invalid_receipt:'回执完整性异常',
 };
 const admissionLabels:Record<string,string> = {
   admitted:'已准入', unreviewed:'待准入核验', blocked:'准入受阻',

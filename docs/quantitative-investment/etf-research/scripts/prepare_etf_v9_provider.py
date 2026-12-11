@@ -39,7 +39,7 @@ def prepare_provider(candidate: Path | None, observed: datetime):
     result = dict(through=str(THROUGH), observedAt=observed.isoformat(), registration=registration,
                   researchAdmission=False, replayVersionPublished=False)
     if registration['state'] != 'captured':
-        failed = registration['state'] in ('failed', 'not_captured')
+        failed = registration['state'] in ('failed', 'invalid_receipt', 'not_captured')
         state = 'scheduled_registration_unavailable' if failed else 'awaiting_scheduled_registration'
         return dict(result, state=state), None
 
