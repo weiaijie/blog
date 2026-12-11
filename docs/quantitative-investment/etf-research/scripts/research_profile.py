@@ -11,9 +11,11 @@ NOV23 = 'verified-2026-11-23'
 NOV26 = 'verified-2026-11-26'
 NOV27 = 'verified-2026-11-27'
 DEC09 = 'verified-2026-12-09'
-API_VERSIONS = {RECENT: 'v2', LATEST: 'v3', NOV23: 'v4', NOV26: 'v5', NOV27: 'v6', DEC09: 'v7'}
+DEC10 = 'verified-2026-12-10'
+API_VERSIONS = {RECENT: 'v2', LATEST: 'v3', NOV23: 'v4', NOV26: 'v5', NOV27: 'v6', DEC09: 'v7', DEC10: 'v8'}
 DATA_MODULES = {RECENT: 'recent_market_data', LATEST: 'november_market_data', NOV23: 'nov23_market_data',
-                NOV26: 'nov26_market_data', NOV27: 'nov27_market_data', DEC09: 'dec09_market_data'}
+                NOV26: 'nov26_market_data', NOV27: 'nov27_market_data', DEC09: 'dec09_market_data',
+                DEC10: 'dec10_market_data'}
 
 
 def data_module(profile):

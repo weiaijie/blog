@@ -46,14 +46,14 @@ REPLACEMENTS = {
 }
 
 
-def response_records():
+def checked_batches(seals, through, external_bundles):
     batches = {}
-    for name, seal in SEALS.items():
+    for name, seal in seals.items():
         folder = SNAPS / name
         if sha(folder / 'manifest.json') != seal:
-            raise ValueError('December 9 snapshot seal changed: ' + name)
+            raise ValueError('Market snapshot seal changed: ' + name)
         manifest = verify_manifest(folder)
-        if name in (DOMESTIC, OFFICIAL):
+        if name in external_bundles:
             continue
         records = {}
         for meta in read(folder / 'requests.json'):
@@ -62,25 +62,26 @@ def response_records():
             path = folder / filename
             captured = datetime.fromisoformat(meta['requested_at_utc'])
             if (key in records or meta['sha256'] != manifest[filename]
-                    or meta['bytes'] != path.stat().st_size or completed_date(captured) < THROUGH):
-                raise ValueError('Invalid December 9 response identity: ' + key)
+                    or meta['bytes'] != path.stat().st_size or completed_date(captured) < through):
+                raise ValueError('Invalid market response identity: ' + key)
             records[key] = (path, meta)
         batches[name] = records
 
-    primary = batches[MARKET]
-    chosen = dict(primary)
-    chosen.update(batches[CATALOG])
-    chosen.update({key: record for key, record in batches[NOTICES_RETRY].items()
-                   if key.startswith('notice_513500_') or key == 'szse_suspensions'})
-    for key, (batch, name) in REPLACEMENTS.items():
-        if primary[key][1]['status'] != 503:
+    return batches
+
+
+def select_responses(batches, market, reattachments, replacements):
+    chosen = dict(batches[market])
+    chosen.update(reattachments)
+    for key, (batch, name) in replacements.items():
+        if batches[market][key][1]['status'] != 503:
             raise ValueError('Archived transport failure changed: ' + key)
         chosen[key] = batches[batch][name]
 
     for key, (path, meta) in chosen.items():
         if (meta['status'] != 200 or meta['effective_url'] != meta['url']
                 or meta['exit_code'] or meta['error'] or not meta['bytes']):
-            raise ValueError('Unqualified December 9 source: ' + key)
+            raise ValueError('Unqualified market source: ' + key)
         # The archived capture schema and the original register validator use different keys.
         chosen[key] = path, dict(meta, final_url=meta['effective_url'])
     failures = [
@@ -96,14 +97,22 @@ def response_records():
     return chosen, selected, failures
 
 
-def check_scopes(records):
+def response_records():
+    batches = checked_batches(SEALS, THROUGH, (DOMESTIC, OFFICIAL))
+    attachments = dict(batches[CATALOG])
+    attachments.update({key: record for key, record in batches[NOTICES_RETRY].items()
+                        if key.startswith('notice_513500_') or key == 'szse_suspensions'})
+    return select_responses(batches, MARKET, attachments, REPLACEMENTS)
+
+
+def check_scopes(records, start=START, through=THROUGH):
     for key, code in [('register_all', ''), ('register_513500', '513500')]:
         url = urlsplit(records[key][1]['url'])
         query = parse_qs(url.query, keep_blank_values=True)
         if (query.get('startDate') != ['20261102']
-                or query.get('endDate') != [THROUGH.strftime('%Y%m%d')]
+                or query.get('endDate') != [through.strftime('%Y%m%d')]
                 or query.get('secCode') != [code]):
-            raise ValueError('Wrong December 9 register interval: ' + key)
+            raise ValueError('Wrong register interval: ' + key)
 
     for code in ('510300', '511010', '513500'):
         path, meta = records['catalog_' + code]
@@ -113,8 +122,8 @@ def check_scopes(records):
                 or url.path != '/commonQuery.do'
                 or query.get('sqlId') != ['COMMON_PL_JJXX_JJGG_NEW_L']
                 or query.get('SECURITY_CODE') != [code]
-                or query.get('START_DATE') != [str(START)] or query.get('END_DATE') != [str(THROUGH)]):
-            raise ValueError('Wrong December 9 catalog scope: ' + code)
+                or query.get('START_DATE') != [str(start)] or query.get('END_DATE') != [str(through)]):
+            raise ValueError('Wrong catalog scope: ' + code)
         catalog = read(path)
         if catalog['actionErrors'] or catalog['fieldErrors']:
             raise ValueError('Official catalog API error: ' + code)
@@ -135,10 +144,10 @@ def check_scopes(records):
                 for row in payload['announcements']}
 
     if (control['url'] != query['url']
-            or control['post'] != query['post'].replace(str(START) + '~', '2026-10-26~')
+            or control['post'] != query['post'].replace(str(start) + '~', '2026-10-26~')
             or result['hasMore'] or result['totalAnnouncement'] != 2
             or len(result['announcements']) != 2 or identities(result) != identities(prior)):
-        raise ValueError('December 9 CNINFO positive control changed')
+        raise ValueError('CNINFO positive control changed')
 
 
 def daily_close_checks(sessions, bars):

@@ -8,7 +8,8 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ('2026-10-30', '2026-11-12', '2026-11-20', '2026-11-23', '2026-11-26', '2026-11-27', '2026-12-09')
+VERSIONS = ('2026-10-30', '2026-11-12', '2026-11-20', '2026-11-23', '2026-11-26', '2026-11-27',
+            '2026-12-09', '2026-12-10')
 API = '/api/v6/backtest'
 STANDARD = dict(start='2026-11-23', end='2026-11-27', capital='100000',
                 fees='base', weights='1,0,0,1', rebalance='hold')
@@ -159,7 +160,32 @@ def check(base):
         result = get('/api/v7/backtest/' + op, saved['parameters'])
         require(result == saved, f'{op} December archive differs')
         new_defaults[op] = {year: next(iter(rows.values()))['count'] for year, rows in result['periods'].items()}
+
+    dec10 = options['v8']
+    v8_market = get('/api/v8/market-data')
+    v8_audit = get('/api/v8/backtest/evidence')
+    require(v8_audit['addedSessions'] == v8_audit['openingHalts'] == [dec10], 'December 10 admission scope')
+    require(v8_market['asOf'] == newest['asOf'] and v8_market['curve'] == newest['curve'],
+            'December 10 historical admission changed the forward account')
+    require({symbol for symbol in v8_market['candles']} == set(newest['candles']), 'December 10 quote symbols')
+    for symbol, rows in v8_market['candles'].items():
+        require(rows[:-1] == newest['candles'][symbol] and rows[-1][0] == dec10,
+                f'{symbol}: December 10 append-only prefix')
+    params = dict(STANDARD, start=options['v7'], end=dec10, weights='0,1,0,1')
+    orders = {row['symbol']: row for row in get('/api/v8/backtest', params)['orders']}
+    require(orders['513500']['filled'] == 0 and orders['513500']['reason'] == 'opening_halt',
+            'December 10 S&P opening order must stay blocked')
+    require(orders['511010']['filled'] > 0, 'December 10 treasury order must execute independently')
+    require('error' in get('/api/v8/backtest', dict(params, end='2026-12-11'), 400),
+            'v8 accepted an unadmitted day')
+    dec10_defaults = {}
+    for filename, op in [('default-methods.json', 'method-windows'), ('default-technical.json', 'technical-factors')]:
+        saved = json.loads((ROOT/'reports/2026-12-11-dec10-replay'/filename).read_bytes())
+        result = get('/api/v8/backtest/' + op, saved['parameters'])
+        require(result == saved, f'{op} December 10 archive differs')
+        dec10_defaults[op] = {year: next(iter(rows.values()))['count'] for year, rows in result['periods'].items()}
     return dict(versions=options, newSessions=added, newOpeningHalts=new_halts, newDefaultWindowCounts=new_defaults,
+                december10=dict(through=dec10, openingOrders=orders, windowCounts=dec10_defaults),
                 forwardAsOf=market['asOf'], forwardSessions=market['sessions'],
                 marketCoverage=coverage, rejectedInputs=len(invalid), replay=models,
                 openingOrders=halts, defaultWindowCounts=defaults,

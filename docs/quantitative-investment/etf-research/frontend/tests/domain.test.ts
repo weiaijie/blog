@@ -10,7 +10,9 @@ test('factor replay uses explicit frozen domestic constraints, not the draft wei
  const p=parsePlan({...defaultPlan,model:'multifactor_adx_v1',rebalance:'monthly',portfolios:['1,1,1,3']});
  const q=replayParams(p,'1');assert.equal(q.weights,'1,0,0,1');assert.equal(q.rebalance,'signal');assert.equal(q.step,'1');assert.ok(!('installments' in q));
  assert.equal(p.portfolios[0],'1,1,1,3');assert.equal(comparisonParams(p,'technical').capital,p.capital);
- assert.equal(agentManifest(p).requests.replay,apiUrl('/api/v7/backtest/replay',q));
+ assert.equal(agentManifest(p).requests.replay,apiUrl('/api/v8/backtest/replay',q));
+ const dec09=parsePlan({...p,dataset:'verified-2026-12-09',end:'2026-12-09'});
+ assert.equal(agentManifest(dec09).requests.replay,apiUrl('/api/v7/backtest/replay',replayParams(dec09,'1')));
  const nov27=parsePlan({...p,dataset:'verified-2026-11-27',end:'2026-11-27'});
  assert.equal(agentManifest(nov27).requests.replay,apiUrl('/api/v6/backtest/replay',replayParams(nov27,'1')));
  const nov26=parsePlan({...p,dataset:'verified-2026-11-26',end:'2026-11-26'});

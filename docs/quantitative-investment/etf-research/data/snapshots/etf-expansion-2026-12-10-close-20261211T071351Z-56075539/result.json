@@ -1,0 +1,155 @@
+{
+  "day": "2026-12-10",
+  "phase": "close",
+  "state": "evidence_collected",
+  "checks": {
+    "510300": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    },
+    "513500": {
+      "threeSourceOhlc": false,
+      "receivedSources": [
+        "official",
+        "sina"
+      ],
+      "issues": [
+        "sohu: missing completed quote"
+      ],
+      "catalogTransport": true
+    },
+    "159920": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    },
+    "511010": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    },
+    "510500": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    },
+    "512100": {
+      "threeSourceOhlc": false,
+      "receivedSources": [
+        "official",
+        "sina"
+      ],
+      "issues": [
+        "sohu: missing completed quote"
+      ],
+      "catalogTransport": true
+    },
+    "510880": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    },
+    "513180": {
+      "threeSourceOhlc": false,
+      "receivedSources": [
+        "official",
+        "sina"
+      ],
+      "issues": [
+        "sohu: missing completed quote"
+      ],
+      "catalogTransport": true
+    },
+    "513100": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    },
+    "511160": {
+      "threeSourceOhlc": false,
+      "receivedSources": [
+        "official",
+        "sina"
+      ],
+      "issues": [
+        "sohu: missing completed quote"
+      ],
+      "catalogTransport": true
+    },
+    "511130": {
+      "threeSourceOhlc": false,
+      "receivedSources": [
+        "official",
+        "sina"
+      ],
+      "issues": [
+        "sohu: missing completed quote"
+      ],
+      "catalogTransport": true
+    },
+    "518880": {
+      "threeSourceOhlc": true,
+      "receivedSources": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "issues": [],
+      "catalogTransport": true
+    }
+  },
+  "readyAt": "2026-12-11T07:13:54.007543+00:00",
+  "manual": true,
+  "tryCount": 60,
+  "failedAttempts": [
+    "sohu_513500",
+    "sohu_511010",
+    "sohu_512100",
+    "sohu_513180",
+    "sohu_511160",
+    "sohu_511130",
+    "sohu_513500_90",
+    "sohu_513500_180",
+    "sohu_511010_90",
+    "sohu_512100_90",
+    "sohu_512100_180",
+    "sohu_513180_90",
+    "sohu_513180_180",
+    "sohu_511160_90",
+    "sohu_511160_180",
+    "sohu_511130_90",
+    "sohu_511130_180"
+  ],
+  "researchAdmission": false
+}

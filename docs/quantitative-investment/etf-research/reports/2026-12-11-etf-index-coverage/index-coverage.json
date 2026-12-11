@@ -1,0 +1,350 @@
+{
+  "targetWeightDate": "2026-09-30",
+  "scope": "index_constituents",
+  "verifiedIndexes": 1,
+  "requestedIndexes": 8,
+  "indexes": {
+    "NDX": {
+      "etf": "513100",
+      "index": "纳斯达克100",
+      "status": "verified",
+      "weightDate": "2026-09-30",
+      "top10": [
+        {
+          "rank": 1,
+          "ticker": "NVDA",
+          "name": "NVIDIA CORPORATION",
+          "weightPercent": "8.36"
+        },
+        {
+          "rank": 2,
+          "ticker": "AAPL",
+          "name": "APPLE INC.",
+          "weightPercent": "7.38"
+        },
+        {
+          "rank": 3,
+          "ticker": "MSFT",
+          "name": "MICROSOFT CORP",
+          "weightPercent": "5.78"
+        },
+        {
+          "rank": 4,
+          "ticker": "MU",
+          "name": "MICRON TECHNOLOGY",
+          "weightPercent": "5.04"
+        },
+        {
+          "rank": 5,
+          "ticker": "AMD",
+          "name": "ADV MICRO DEVICES",
+          "weightPercent": "4.19"
+        },
+        {
+          "rank": 6,
+          "ticker": "AMZN",
+          "name": "AMAZON.COM INC",
+          "weightPercent": "4.08"
+        },
+        {
+          "rank": 7,
+          "ticker": "META",
+          "name": "META PLATFORMS INC.",
+          "weightPercent": "3.27"
+        },
+        {
+          "rank": 8,
+          "ticker": "GOOGL",
+          "name": "ALPHABET CL A CMN",
+          "weightPercent": "3.07"
+        },
+        {
+          "rank": 9,
+          "ticker": "GOOG",
+          "name": "ALPHABET CL C CAP",
+          "weightPercent": "2.86"
+        },
+        {
+          "rank": 10,
+          "ticker": "TSLA",
+          "name": "TESLA INC.",
+          "weightPercent": "2.83"
+        }
+      ],
+      "totalTop10WeightPercent": "46.86",
+      "sources": [
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "nasdaq_ndx_official",
+          "url": "https://indexes.nasdaq.com/docs/FS_NDX.pdf?slug=VUSD",
+          "effective_url": "https://indexes.nasdaq.com/docs/FS_NDX.pdf?slug=VUSD",
+          "requested_at_utc": "2026-12-11T07:11:52.727098+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 240299,
+          "sha256": "b7caa9de539c808126d65d06938b5829bab42182fd96e2a7925499ca48d0832e"
+        },
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "nasdaq_xndx_upper",
+          "url": "https://indexes.nasdaqomx.com/docs/FS_XNDX.pdf",
+          "effective_url": "https://indexes.nasdaqomx.com/docs/FS_XNDX.pdf",
+          "requested_at_utc": "2026-12-11T07:11:52.727941+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 240543,
+          "sha256": "840c3056add22c4e1ec250ebf60691e670785af329cd39f43c63f7d2fee42adf"
+        }
+      ]
+    },
+    "000300": {
+      "etf": "510300",
+      "index": "沪深300",
+      "status": "wrong_weight_date",
+      "weightDate": "2026-11-30",
+      "top10": null,
+      "officialRowsAtOtherDate": 300,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "csi_300_month",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls",
+          "requested_at_utc": "2026-12-11T07:11:11.268611+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 72192,
+          "sha256": "dbeb0dff9292377a863590875e0d6a6307f6f9311ac38609348ac60e2d8775e4"
+        },
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "csi_300_factsheet",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000300factsheet.pdf",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000300factsheet.pdf",
+          "requested_at_utc": "2026-12-11T07:11:52.901162+00:00",
+          "status": 404,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 201426,
+          "sha256": "88258996553c1ba790ed40754facb68d3ee778047128a71a390910eeb32a9393"
+        }
+      ]
+    },
+    "000905": {
+      "etf": "510500",
+      "index": "中证500",
+      "status": "wrong_weight_date",
+      "weightDate": "2026-11-30",
+      "top10": null,
+      "officialRowsAtOtherDate": 500,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "csi_500_month",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000905closeweight.xls",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000905closeweight.xls",
+          "requested_at_utc": "2026-12-11T07:11:11.329420+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 117248,
+          "sha256": "535fe811007ada1939135b2efcef0f21efe8b1c80a8cb363bc910c5bcc801e16"
+        },
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "csi_500_factsheet",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000905factsheet.pdf",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000905factsheet.pdf",
+          "requested_at_utc": "2026-12-11T07:11:52.728866+00:00",
+          "status": 404,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 201426,
+          "sha256": "88258996553c1ba790ed40754facb68d3ee778047128a71a390910eeb32a9393"
+        }
+      ]
+    },
+    "000852": {
+      "etf": "512100",
+      "index": "中证1000",
+      "status": "wrong_weight_date",
+      "weightDate": "2026-11-30",
+      "top10": null,
+      "officialRowsAtOtherDate": 1000,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "csi_1000_month",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls",
+          "requested_at_utc": "2026-12-11T07:11:11.394059+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 231424,
+          "sha256": "3cc2330bdcaf1d4905e69eb7d8ec1751d1dc7a96a6bf2fe5274d883b520c71aa"
+        },
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "csi_1000_factsheet",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000852factsheet.pdf",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000852factsheet.pdf",
+          "requested_at_utc": "2026-12-11T07:11:52.846553+00:00",
+          "status": 404,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 201426,
+          "sha256": "88258996553c1ba790ed40754facb68d3ee778047128a71a390910eeb32a9393"
+        }
+      ]
+    },
+    "000015": {
+      "etf": "510880",
+      "index": "上证红利",
+      "status": "wrong_weight_date",
+      "weightDate": "2026-11-30",
+      "top10": null,
+      "officialRowsAtOtherDate": 50,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "sse_dividend_month",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000015closeweight.xls",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000015closeweight.xls",
+          "requested_at_utc": "2026-12-11T07:11:11.545395+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 15360,
+          "sha256": "903874c8e8cd715f01fd099e4a80b564215b4b4a4b598171bd81f128d698cc83"
+        },
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "sse_dividend_factsheet",
+          "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000015factsheet.pdf",
+          "effective_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indexfactsheet/000015factsheet.pdf",
+          "requested_at_utc": "2026-12-11T07:11:52.979634+00:00",
+          "status": 404,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 201426,
+          "sha256": "88258996553c1ba790ed40754facb68d3ee778047128a71a390910eeb32a9393"
+        }
+      ]
+    },
+    "HSI": {
+      "etf": "159920",
+      "index": "恒生指数",
+      "status": "wrong_weight_date",
+      "weightDate": "2026-11-30",
+      "top10": null,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "hsi_factsheet",
+          "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhsi.pdf",
+          "effective_url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhsi.pdf",
+          "requested_at_utc": "2026-12-11T07:11:11.587215+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 1123269,
+          "sha256": "55f252e14fab1ffbb051ea4bf9299d20fd172e2ada0f9997de8873f27633dc0c"
+        },
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "hsi_quarter_review",
+          "url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/index_flash/content/20261123T000000.pdf",
+          "effective_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/index_flash/content/20261123T000000.pdf",
+          "requested_at_utc": "2026-12-11T07:11:11.682937+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 459291,
+          "sha256": "c2b05f1ce27d50160280723b0b649323f161fc299873b57c20a2417a13cf7471"
+        }
+      ]
+    },
+    "HSTECH": {
+      "etf": "513180",
+      "index": "恒生科技",
+      "status": "wrong_weight_date",
+      "weightDate": "2026-11-30",
+      "top10": null,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "hstech_factsheet",
+          "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhstech.pdf",
+          "effective_url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhstech.pdf",
+          "requested_at_utc": "2026-12-11T07:11:11.604727+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 1093438,
+          "sha256": "03e3799561fc2b79189ef12e380a05716601db4e6ab66725d4f244d476be7a5d"
+        },
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "hsi_quarter_review",
+          "url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/index_flash/content/20261123T000000.pdf",
+          "effective_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/index_flash/content/20261123T000000.pdf",
+          "requested_at_utc": "2026-12-11T07:11:11.682937+00:00",
+          "status": 200,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 459291,
+          "sha256": "c2b05f1ce27d50160280723b0b649323f161fc299873b57c20a2417a13cf7471"
+        }
+      ]
+    },
+    "SPX": {
+      "etf": "513500",
+      "index": "标普500",
+      "status": "official_capture_blocked",
+      "weightDate": null,
+      "top10": null,
+      "sources": [
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "spx_page",
+          "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+          "effective_url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+          "requested_at_utc": "2026-12-11T07:11:10.842771+00:00",
+          "status": 403,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 2011,
+          "sha256": "0e1371d4226023ded052cd3a1847cfbce72157d4c19796bb0d6de0abfb1c952d"
+        },
+        {
+          "snapshot": "20261211T071110Z-index-weights-q3",
+          "name": "spx_factsheet",
+          "url": "https://www.spglobal.com/spdji/en/documents/factsheets/fs-sp-500.pdf",
+          "effective_url": "https://www.spglobal.com/spdji/en/documents/factsheets/fs-sp-500.pdf",
+          "requested_at_utc": "2026-12-11T07:11:10.841829+00:00",
+          "status": 403,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 2011,
+          "sha256": "0e1371d4226023ded052cd3a1847cfbce72157d4c19796bb0d6de0abfb1c952d"
+        },
+        {
+          "snapshot": "20261211T071152Z-index-weights-followup",
+          "name": "spx_static",
+          "url": "https://www.spglobal.com/spdji/en/documents/factsheets/fs-sp-500-ltr.pdf",
+          "effective_url": "https://www.spglobal.com/spdji/en/documents/factsheets/fs-sp-500-ltr.pdf",
+          "requested_at_utc": "2026-12-11T07:11:52.728503+00:00",
+          "status": 403,
+          "exit_code": 0,
+          "error": "",
+          "bytes": 2011,
+          "sha256": "0e1371d4226023ded052cd3a1847cfbce72157d4c19796bb0d6de0abfb1c952d"
+        }
+      ]
+    }
+  }
+}

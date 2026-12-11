@@ -510,7 +510,7 @@ class Handler(BaseHTTPRequestHandler):
                 _,_,bars,_ = provider.admitted()[0]
                 for symbol,values in bars.items():
                     existing = {row[0]:row for row in view['candles'][symbol]}
-                    if profile == recent_backtest.DEC09:
+                    if profile in (recent_backtest.DEC09, recent_backtest.DEC10):
                         # The live forward bundle can contain newer domestic rows than this research profile.
                         existing = {day: row for day, row in existing.items() if day <= str(provider.THROUGH)}
                     recent = {str(d):[str(d),float(b.open),float(b.high),float(b.low),float(b.close)] for d,b in values.items()}
