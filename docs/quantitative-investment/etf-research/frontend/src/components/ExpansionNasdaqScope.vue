@@ -1,25 +1,33 @@
 <script setup lang="ts">
-import {computed,defineAsyncComponent,onBeforeUnmount,onMounted,ref,shallowRef} from 'vue';
+import {computed,defineAsyncComponent,onBeforeUnmount,ref,shallowRef,watch} from 'vue';
 import {expansionAPI,fraction} from '../etfExpansion';
 import {money} from '../domain';
-import {matchesWorstWindow,type Comparison,type WorstWindow} from '../expansionComparison';
+import {matchesWorstWindow,type Comparison,type Horizon,type WorstWindow} from '../expansionComparison';
 import {getJson} from '../state';
 import type {Line} from './Chart.vue';
 
+type Scope = 'post'|'pre';
+type Opening = {blockedOrders:number; windows:number; distinctSessions:number};
 type ScopeReport = {
-  admission:'qualified_scope';
   globalHistory:'blocked';
   firstSession:string;
   lastSession:string;
   sessionCount:number;
-  comparison:Comparison;
-  opening:{blockedOrders:number; windows:number; distinctSessions:number};
   sources:{label:string; path:string}[];
-};
+} & ({
+  admission:'qualified_scope';
+  comparison:Comparison;
+  opening?:Opening;
+  openingByYears?:Record<Horizon,Opening>;
+} | {admission:'waiting_evidence'; comparison:null; reason:string});
 
 const Chart=defineAsyncComponent(()=>import('./Chart.vue'));
-const endpoint=expansionAPI+'/nasdaq-scope';
-const detailEndpoint=expansionAPI+'/nasdaq-scope-worst';
+const scope=ref<Scope>('post');
+const horizon=ref<Horizon>(1);
+const endpoint=computed(()=>expansionAPI+(scope.value==='pre'?'/nasdaq-pre-gap':'/nasdaq-scope'));
+const detailEndpoint=computed(()=>scope.value==='pre'
+  ? expansionAPI+'/nasdaq-pre-gap-worst?'+new URLSearchParams({years:String(horizon.value)})
+  : expansionAPI+'/nasdaq-scope-worst');
 const report=shallowRef<ScopeReport>();
 const detail=shallowRef<WorstWindow>();
 const loading=ref(true);
@@ -29,7 +37,15 @@ const detailError=ref('');
 let summaryRequest:AbortController|undefined;
 let detailRequest:AbortController|undefined;
 
-const periods=computed(()=>report.value?.comparison.periods);
+const periods=computed(()=>report.value?.comparison?.periods);
+const candidate=computed(()=>periods.value?.candidate[horizon.value]);
+const reference=computed(()=>periods.value?.reference[horizon.value]);
+const horizonLabel=computed(()=>horizon.value===1?'一年':'两年');
+const opening=computed(()=>{
+  const result=report.value;
+  if(result?.admission!=='qualified_scope') return;
+  return result.openingByYears?.[horizon.value]??(horizon.value===1?result.opening:undefined);
+});
 const plot=computed<Line[]>(()=>{
   if(!detail.value) return [];
   const {candidate,reference}=detail.value.lines;
@@ -63,29 +79,39 @@ async function load(){
   error.value='';
   loading.value=true;
   try{
-    const result=await getJson<ScopeReport>(endpoint,controller.signal);
-    if(result.admission!=='qualified_scope'||result.globalHistory!=='blocked'){
+    const result=await getJson<ScopeReport>(endpoint.value,controller.signal);
+    if(controller.signal.aborted) return;
+    const qualified=result.admission==='qualified_scope'&&result.comparison;
+    const pending=scope.value==='pre'&&result.admission==='waiting_evidence'&&result.comparison===null;
+    if(result.globalHistory!=='blocked'||(!qualified&&!pending)){
       throw Error('纳指限定区间的准入范围与预期不符。');
     }
-    if(!controller.signal.aborted) report.value=result;
+    report.value=result;
   }catch(reason){
     if(!controller.signal.aborted) error.value=(reason as Error).message;
   }finally{
     if(!controller.signal.aborted) loading.value=false;
   }
 }
+function clearDetail(){
+  detailRequest?.abort();
+  detail.value=undefined;
+  detailError.value='';
+  loadingDetail.value=false;
+}
 async function loadDetail(){
-  const current=report.value;
-  if(!current) return;
+  const current=report.value?.comparison;
+  const years=horizon.value;
+  if(!current?.periods.candidate[years].count) return;
   detailRequest?.abort();
   const controller=new AbortController();
   detailRequest=controller;
   detailError.value='';
   loadingDetail.value=true;
   try{
-    const result=await getJson<WorstWindow>(detailEndpoint,controller.signal);
+    const result=await getJson<WorstWindow>(detailEndpoint.value,controller.signal);
     if(controller.signal.aborted) return;
-    if(!matchesWorstWindow(result,current.comparison,1)){
+    if(!matchesWorstWindow(result,current,years)){
       throw Error('最差一期的起止日或交易日历与限定区间报告未对上。');
     }
     detail.value=result;
@@ -95,7 +121,13 @@ async function loadDetail(){
     if(!controller.signal.aborted) loadingDetail.value=false;
   }
 }
-onMounted(load);
+watch(scope,()=>{
+  report.value=undefined;
+  horizon.value=1;
+  clearDetail();
+  void load();
+},{immediate:true});
+watch(horizon,clearDetail);
 onBeforeUnmount(()=>{
   summaryRequest?.abort();
   detailRequest?.abort();
@@ -108,32 +140,55 @@ onBeforeUnmount(()=>{
       <h2 id="expansion-nasdaq-scope-title">纳指 ETF 限定区间回测</h2>
       <a v-if="report" :href="endpoint" target="_blank" rel="noopener">Agent 限定区间 JSON ↗</a>
     </div>
+    <div class="actions">
+      <label>研究区间
+        <select v-model="scope">
+          <option value="post">缺口后 · 2025-04-08 至 2026-12-10</option>
+          <option value="pre">缺口前 · 2023-01-03 至 2025-04-03</option>
+        </select>
+      </label>
+      <label v-if="periods">持有期限
+        <select v-model="horizon">
+          <option :value="1">一年</option>
+          <option :value="2">两年</option>
+        </select>
+      </label>
+    </div>
     <p v-if="loading" class="muted" role="status">正在读取限定区间回测…</p>
     <div v-else-if="error" class="actions">
       <p role="alert">{{error}}</p>
       <el-button @click="load">重新读取</el-button>
     </div>
-    <template v-else-if="report && periods">
+    <template v-else-if="report">
       <p class="scope-gates">
         <strong>全历史仍受阻</strong> · 2025-04-07 成交额存在 0.40 元差异，官方精确金额未核实。
-        <strong>两年样本不足</strong> · {{periods.candidate[2].count}} 个到期窗口。
+        <template v-if="periods?.candidate[2].count===0">
+          <strong>两年样本不足</strong> · {{periods.candidate[2].count}} 个到期窗口。
+        </template>
       </p>
-      <p class="muted">{{report.firstSession}} 至 {{report.lastSession}}，共 {{report.sessionCount}} 个交易日。从人民币 10 万元开始，股债各半，按月再平衡，使用基准交易费用。</p>
-      <table class="scope-table" aria-label="纳指与标普一年同起点对照">
-        <thead><tr><th scope="col">满一年</th><th scope="col">纳指＋国债</th><th scope="col">标普＋国债</th></tr></thead>
+      <p class="muted">{{report.firstSession}} 至 {{report.lastSession}}，共 {{report.sessionCount}} 个交易日。</p>
+      <div v-if="report.admission==='waiting_evidence'" class="actions">
+        <p role="status"><strong>缺口前待核验</strong> · {{report.reason}}</p>
+        <el-button @click="load">刷新缺口前证据</el-button>
+      </div>
+      <p v-else-if="!candidate?.count || !reference?.count" class="muted">当前持有期限暂无到期窗口。</p>
+      <template v-else>
+      <p class="muted">从人民币 10 万元开始，股债各半，按月再平衡，使用基准交易费用。</p>
+      <table class="scope-table" :aria-label="'纳指与标普'+horizonLabel+'同起点对照'">
+        <thead><tr><th scope="col">满{{horizonLabel}}</th><th scope="col">纳指＋国债</th><th scope="col">标普＋国债</th></tr></thead>
         <tbody>
-          <tr><th scope="row">到期窗口</th><td>{{periods.candidate[1].count}}</td><td>{{periods.reference[1].count}}</td></tr>
-          <tr><th scope="row">赚钱次数</th><td>{{periods.candidate[1].profitable}}</td><td>{{periods.reference[1].profitable}}</td></tr>
-          <tr><th scope="row">年化达 4% 次数</th><td>{{periods.candidate[1].reached}}</td><td>{{periods.reference[1].reached}}</td></tr>
-          <tr><th scope="row">最差净盈亏</th><td>{{money(periods.candidate[1].worstPnl)}} 元</td><td>{{money(periods.reference[1].worstPnl)}} 元</td></tr>
-          <tr><th scope="row">最大收盘回撤</th><td>{{fraction(periods.candidate[1].maximumDrawdown??null)}}</td><td>{{fraction(periods.reference[1].maximumDrawdown??null)}}</td></tr>
+          <tr><th scope="row">到期窗口</th><td>{{candidate.count}}</td><td>{{reference.count}}</td></tr>
+          <tr><th scope="row">赚钱次数</th><td>{{candidate.profitable}}</td><td>{{reference.profitable}}</td></tr>
+          <tr><th scope="row">年化达 4% 次数</th><td>{{candidate.reached}}</td><td>{{reference.reached}}</td></tr>
+          <tr><th scope="row">最差净盈亏</th><td>{{money(candidate.worstPnl)}} 元</td><td>{{money(reference.worstPnl)}} 元</td></tr>
+          <tr><th scope="row">最大收盘回撤</th><td>{{fraction(candidate.maximumDrawdown??null)}}</td><td>{{fraction(reference.maximumDrawdown??null)}}</td></tr>
           <tr><th scope="row">最深回撤恢复</th>
-            <td>{{periods.candidate[1].drawdownWindow ? periods.candidate[1].drawdownWindow.recovery??'期末未恢复' : '未知'}}</td>
-            <td>{{periods.reference[1].drawdownWindow ? periods.reference[1].drawdownWindow.recovery??'期末未恢复' : '未知'}}</td>
+            <td>{{candidate.drawdownWindow ? candidate.drawdownWindow.recovery??'期末未恢复' : '未知'}}</td>
+            <td>{{reference.drawdownWindow ? reference.drawdownWindow.recovery??'期末未恢复' : '未知'}}</td>
           </tr>
         </tbody>
       </table>
-      <p>纳指组合在 {{report.opening.windows}} 个满期窗口模拟拦单 {{report.opening.blockedOrders}} 笔，涉及 {{report.opening.distinctSessions}} 个开盘停牌日。</p>
+      <p v-if="opening">纳指组合在 {{opening.windows}} 个满期窗口模拟拦单 {{opening.blockedOrders}} 笔，涉及 {{opening.distinctSessions}} 个开盘停牌日。</p>
       <div class="actions">
         <el-button :loading="loadingDetail" @click="loadDetail">回放纳指净盈亏最差一期</el-button>
         <a :href="detailEndpoint" target="_blank" rel="noopener">Agent 最差一期 JSON ↗</a>
@@ -156,6 +211,7 @@ onBeforeUnmount(()=>{
           </table>
         </div>
       </div>
+      </template>
       <ul v-if="report.sources.length" class="scope-sources" aria-label="限定区间的原始证据">
         <template v-for="source in report.sources" :key="source.path">
           <li v-if="sourceUrl(source.path)">

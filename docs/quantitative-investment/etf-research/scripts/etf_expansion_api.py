@@ -19,7 +19,7 @@ PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
-    'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst',
+    'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
@@ -46,6 +46,8 @@ DRAWDOWN_REPLAYS = 'reports/2026-12-11-expansion-drawdown-replays'
 DRAWDOWN_MANIFEST_SHA = 'fe821989f7209535d5687d6a270d1b1d15fbc7a0ba520a6a4bf1af2850a6ae95'
 NASDAQ_SCOPE = 'reports/2026-12-11-nasdaq-post-gap/release'
 NASDAQ_SCOPE_MANIFEST_SHA = '0475a40d7f5cca1003102f463af76c80fa1c624339041caf93765b6327f44422'
+NASDAQ_PRE_GAP = 'reports/2026-12-11-nasdaq-pre-gap/release'
+NASDAQ_PRE_GAP_MANIFEST_SHA = '289a7e45ed2b499cbfda56af575e40ed3a9b373696447b6b0e4643ee1cf56695'
 ARCHIVED_STUDIES = {
     'common-windows': (
         'reports/2026-12-11-expansion-pair-scope/comparisons.json',
@@ -217,6 +219,13 @@ def answer(view, query, root, now):
         request_params(query, (), ())
         _, checked = read_replay_archive(root, NASDAQ_SCOPE, NASDAQ_SCOPE_MANIFEST_SHA)
         return checked('comparison.json' if view == 'nasdaq-scope' else 'worst.json')
+    if view in ('nasdaq-pre-gap', 'nasdaq-pre-gap-worst'):
+        detail = view == 'nasdaq-pre-gap-worst'
+        params = request_params(query, ('years',) if detail else (), ())
+        if detail and params['years'] not in ('1', '2'):
+            raise InputError('持有期须为 1 年或 2 年。')
+        _, checked = read_replay_archive(root, NASDAQ_PRE_GAP, NASDAQ_PRE_GAP_MANIFEST_SHA)
+        return checked(f'worst-{params["years"]}.json' if detail else 'comparison.json')
     if view == 'cross-border-timing':
         params = request_params(query, (), ('observedAt',))
         return timing_report(root, observed_time(params.get('observedAt'), now))

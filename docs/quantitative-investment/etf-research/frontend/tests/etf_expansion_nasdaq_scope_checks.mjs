@@ -16,6 +16,8 @@ if(mode==='fixture'&&!['127.0.0.1','localhost','[::1]'].includes(new URL(base).h
 const api='/api/v1/research/etf-expansion/';
 const endpoint=new URL(api+'nasdaq-scope',base).href;
 const worstEndpoint=new URL(api+'nasdaq-scope-worst',base).href;
+const preEndpoint=new URL(api+'nasdaq-pre-gap',base).href;
+const preWorst=years=>new URL(api+'nasdaq-pre-gap-worst?years='+years,base).href;
 const summaryPath='reports/2026-12-11-expansion-prices/README.md';
 const github='https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/';
 const start='2025-04-09';
@@ -36,6 +38,29 @@ const detailFixture={
   lines:{candidate:fakeLine(-250.12,'-0.0025012'),reference:fakeLine(102.34,'0')},
   orders:{candidate:[{day:end,symbol:'513100',requested:500,filled:0,reason:'opening_halt'}],reference:[]},
 };
+const preFirst='2023-01-03';
+const preLast='2025-04-03';
+const preWaiting={
+  admission:'waiting_evidence',globalHistory:'blocked',firstSession:preFirst,lastSession:preLast,
+  sessionCount:544,comparison:null,reason:'样本期的分红、折算和停牌公告仍待核验。',sources:fixture.sources,
+};
+const prePeriods={
+  '1':{...period,count:303,profitable:280,reached:260,worstPnl:'-1010.15',worstStart:preFirst,worstEnd:'2024-01-03'},
+  '2':{...period,count:60,profitable:55,reached:50,worstPnl:'2120.32',worstStart:preFirst,worstEnd:'2025-01-03'},
+};
+const preQualified={
+  ...preWaiting,admission:'qualified_scope',comparison:{name:'nasdaq_100',
+    periods:{candidate:prePeriods,reference:{'1':{...prePeriods['1'],profitable:250},'2':{...prePeriods['2'],profitable:56}}}},
+  openingByYears:{'1':{blockedOrders:0,windows:0,distinctSessions:0},'2':{blockedOrders:0,windows:0,distinctSessions:0}},
+};
+function preReplay(years){
+  const row=prePeriods[years];
+  const first={date:row.worstStart,equity:'100000',drawdown:'0'};
+  const last={date:row.worstEnd,equity:String(100000+Number(row.worstPnl)),drawdown:years===1?'-0.0101015':'0'};
+  return {...detailFixture,start:row.worstStart,end:row.worstEnd,duration:years,
+    lines:{candidate:[first,last],reference:[first,{...last,equity:'102000',drawdown:'0'}]},
+    orders:{candidate:[],reference:[]}};
+}
 const money=(value)=>Number(value).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const [archivedSummary,archivedDetail]=archive
   ? await Promise.all(['comparison.json','worst.json'].map(async name=>JSON.parse(await readFile(join(archive,name),'utf8'))))
@@ -47,9 +72,12 @@ try{
     const page=await browser.newPage({viewport:{width,height:900}});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
+    let preEvidenceReady=false;
     if(mode==='fixture'){
       await page.route(endpoint,route=>route.fulfill({json:archivedSummary}));
       await page.route(worstEndpoint,route=>route.fulfill({json:archivedDetail}));
+      await page.route(preEndpoint,route=>route.fulfill({json:preEvidenceReady?preQualified:preWaiting}));
+      for(const years of [1,2]) await page.route(preWorst(years),route=>route.fulfill({json:preReplay(years)}));
     }
     const ready=page.waitForResponse(endpoint);
     await page.goto(new URL('#/etf-expansion',base).href);
@@ -105,6 +133,65 @@ try{
       await panel.screenshot({path:process.env.ETF_NASDAQ_SCOPE_SCREENSHOT,style:'.skip:not(:focus){visibility:hidden}'});
     }
 
+    const scope=panel.getByRole('combobox',{name:'研究区间',exact:true});
+    const term=panel.getByRole('combobox',{name:'持有期限',exact:true});
+    assert.equal(await scope.inputValue(),'post');
+    assert.equal(await term.inputValue(),'1');
+    await term.selectOption('2');
+    await panel.getByText('当前持有期限暂无到期窗口。',{exact:true}).waitFor();
+    assert.equal(await panel.getByRole('button',{name:'回放纳指净盈亏最差一期',exact:true}).count(),0);
+    assert.equal(await panel.getByRole('img',{name:'纳指与标普股债同窗权益和回撤'}).count(),0);
+    const olderReceipt=page.waitForResponse(preEndpoint);
+    await scope.selectOption('pre');
+    const olderResponse=await olderReceipt;
+    assert.ok(olderResponse.ok());
+    let preReport=await olderResponse.json();
+    assert.deepEqual([preReport.firstSession,preReport.lastSession,preReport.sessionCount],[preFirst,preLast,544]);
+    await panel.getByText(/2023-01-03 至 2025-04-03，共 544 个交易日/).waitFor();
+    assert.equal(new URL(await mainLink.getAttribute('href'),base).href,preEndpoint);
+    if(preReport.admission==='waiting_evidence'){
+      assert.equal(preReport.comparison,null);
+      await panel.getByText('缺口前待核验',{exact:true}).waitFor();
+      assert.ok((await panel.getByRole('status').innerText()).includes(preReport.reason));
+      assert.equal(await panel.getByRole('table').count(),0);
+      assert.equal(await term.count(),0);
+      if(mode==='fixture'){
+        preEvidenceReady=true;
+        const refreshed=page.waitForResponse(preEndpoint);
+        await panel.getByRole('button',{name:'刷新缺口前证据',exact:true}).click();
+        preReport=await (await refreshed).json();
+      }
+    }
+    if(preReport.admission==='qualified_scope'){
+      await term.waitFor();
+      assert.equal(await term.inputValue(),'1');
+      for(const [years,label,count] of [[1,'一年',303],[2,'两年',60]]){
+        await term.selectOption(String(years));
+        const comparison=panel.getByRole('table',{name:'纳指与标普'+label+'同起点对照',exact:true});
+        const row=comparison.getByRole('rowheader',{name:'到期窗口',exact:true}).locator('..');
+        assert.deepEqual(await row.getByRole('cell').allTextContents(),[String(count),String(count)]);
+        const halt=preReport.openingByYears[years];
+        await panel.getByText(new RegExp('在 '+halt.windows+' 个满期窗口模拟拦单 '+halt.blockedOrders+' 笔')).waitFor();
+        assert.equal(new URL(await link.getAttribute('href'),base).href,preWorst(years));
+        const incoming=page.waitForResponse(preWorst(years));
+        await panel.getByRole('button',{name:'回放纳指净盈亏最差一期',exact:true}).click();
+        const replayResponse=await incoming;
+        assert.ok(replayResponse.ok());
+        const replay=await replayResponse.json();
+        const candidate=preReport.comparison.periods.candidate[years];
+        assert.equal(Number(replay.duration),years);
+        assert.deepEqual([replay.start,replay.end],[candidate.worstStart,candidate.worstEnd]);
+        assert.equal(money(Number(replay.lines.candidate.at(-1).equity)-100000),money(candidate.worstPnl));
+        await panel.getByRole('img',{name:'纳指与标普股债同窗权益和回撤'}).locator('canvas').first().waitFor();
+      }
+    }
+    const returned=page.waitForResponse(endpoint);
+    await scope.selectOption('post');
+    assert.ok((await returned).ok());
+    await panel.getByRole('table',{name:'纳指与标普一年同起点对照',exact:true}).waitFor();
+    assert.equal(await term.inputValue(),'1');
+    assert.equal(await panel.getByRole('img',{name:'纳指与标普股债同窗权益和回撤'}).count(),0);
+
     const previous=await page.request.get(new URL(api+'comparisons',base).href);
     assert.ok(previous.ok());
     const prior=await previous.json();
@@ -113,7 +200,8 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({mode:archive?'archive':mode,width,scopedSessions:409,oneYearWindows:167,twoYearWindows:0,
-      priorComparisons:7,globalBlocked:true,worstOrders:blocked.length,chart:true,agent:true,noOverflow:true}));
+      priorComparisons:7,globalBlocked:true,worstOrders:blocked.length,chart:true,agent:true,noOverflow:true,
+      preGap:preReport.admission,preGapYears:preReport.comparison?[303,60]:null}));
     await page.close();
   }
 }finally{

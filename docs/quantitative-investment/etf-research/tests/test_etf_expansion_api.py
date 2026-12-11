@@ -1,5 +1,5 @@
 """The holdings page and Agent use the same cutoff, allocation and evidence."""
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal as D
 import json
 from pathlib import Path
@@ -10,6 +10,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import etf_expansion_api as api
+from build_etf_nasdaq_pre_gap import opening_by_year
 from interactive_backtest import InputError, encode
 from etf_expansion_holdings import verified_fund_data
 from etf_expansion_lookthrough import ASSESSMENT, READY
@@ -18,6 +19,39 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_pre_gap_nasdaq_retains_two_distinct_anniversary_replays(self):
+        scope = api.answer('nasdaq-pre-gap', '', ROOT, NOW)
+        self.assertEqual((scope['firstSession'], scope['lastSession'], scope['sessionCount']),
+                         ('2023-01-03', '2025-04-03', 544))
+        self.assertEqual(scope['globalHistory'], 'blocked')
+        self.assertIn('nasdaq_100', api.answer('comparisons', '', ROOT, NOW)['waiting'])
+        for years, count in (('1', 303), ('2', 60)):
+            with self.subTest(years=years):
+                periods = scope['comparison']['periods']
+                candidate, reference = (periods[side][years] for side in ('candidate', 'reference'))
+                self.assertEqual((candidate['count'], reference['count']), (count, count))
+                replay = api.answer('nasdaq-pre-gap-worst', 'years=' + years, ROOT, NOW)
+                self.assertEqual((replay['start'], replay['end']), (candidate['worstStart'], candidate['worstEnd']))
+                self.assertEqual(D(replay['summary']['candidate']['pnl']), D(str(candidate['worstPnl'])))
+                self.assertEqual([row['date'] for row in replay['lines']['candidate']],
+                                 [row['date'] for row in replay['lines']['reference']])
+        for invalid in ('', 'years=3', 'years=1&years=2'):
+            with self.subTest(invalid=invalid), self.assertRaises(InputError):
+                api.answer('nasdaq-pre-gap-worst', invalid, ROOT, NOW)
+
+    def test_two_year_order_is_outside_the_one_year_count(self):
+        first, second, third = (date(year, 1, 3) for year in (2023, 2024, 2025))
+
+        def play(sessions):
+            orders = [] if sessions[0] != first else [
+                {'day': third, 'signal': second, 'reason': 'opening_halt', 'filled': 0},
+            ]
+            return [], orders
+
+        measured = opening_by_year(play, (first, second, third))
+        self.assertEqual(measured[1]['blockedOrders'], 0)
+        self.assertEqual(measured[2]['ordersBySession'], {str(third): 1})
+
     def test_nasdaq_scope_keeps_full_history_blocked_and_worst_window_matched(self):
         scope = api.answer('nasdaq-scope', '', ROOT, NOW)
         worst = api.answer('nasdaq-scope-worst', '', ROOT, NOW)
