@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+扩容历史对照新增恒生科技、30 年国债和 10% 黄金，累计七组与十三份最差窗。基金层费率、一级市场申赎、开盘代理规则及真实成交证据分别核对。[新增三组及正式公告](reports/2026-12-11-expansion-next-pairs/README.md)
+
 五交易日复盘新增定时封存、缺口保留、隔离重算及工作台和 Agent 同源详情。完整六期用隔离演练验证，正式日期以 Ubuntu 回执为准。[复盘口径](docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘)
 
 首批四只新增 ETF 完成 1 年及适用的 2 年历史配对回测。现有 12 只基金的持仓穿透、同期指数证据、重叠敞口和最差窗口回放可在新工作台及 Agent 查询。扩容定时取证和正式准入各自按原门槛核对。[候选结果](reports/2026-12-11-expansion-first-pairs/README.md) · [工作台与 Agent 验收](reports/2026-12-11-expansion-workbench/README.md)

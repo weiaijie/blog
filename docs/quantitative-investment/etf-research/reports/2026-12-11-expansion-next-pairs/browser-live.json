@@ -1,0 +1,54 @@
+{
+  "workbenchUrl": "http://10.1.1.120:18766/workbench/#/etf-expansion",
+  "capturedFromUtc": "2026-12-11T16:31:20.8383202+08:00",
+  "capturedThroughUtc": "2026-12-11T16:31:25.4458558+08:00",
+  "environment": {
+    "node": "v22.22.0",
+    "playwright": "1.62.1",
+    "chromium": "153.0.8010.12"
+  },
+  "test": {
+    "script": "frontend/tests/etf_expansion_comparison_checks.mjs",
+    "sha256": "6b344a74904d8c5aae0b2f30096a3a068af27277cc8aa5892eeaba7c1eeb7bec",
+    "exitCode": 0
+  },
+  "viewportWidthsPx": [
+    1440,
+    390,
+    320
+  ],
+  "browserCheckOutput": [
+    "1440px · 七组同窗摘要、首批版本、三组新增最差窗口图、Agent 与短债两年样本门槛通过",
+    "390px · 七组同窗摘要、首批版本、三组新增最差窗口图、Agent 与短债两年样本门槛通过",
+    "320px · 七组同窗摘要、首批版本、三组新增最差窗口图、Agent 与短债两年样本门槛通过"
+  ],
+  "picture": {
+    "filename": "gold-two-years-390.png",
+    "scenario": "gold",
+    "windowYears": 2,
+    "viewportWidthPx": 390,
+    "bytes": 76266,
+    "sha256": "94d52e09526148245f38f8a99cd1ff99cef52be56f46524f444a116d0edec4d8"
+  },
+  "mobileTableAccess": {
+    "checkedAtUtc": "2026-12-11T08:32:01.88Z",
+    "rows": [
+      {
+        "widthPx": 390,
+        "scrollLeft": 421,
+        "tableViewport": 338,
+        "tableContent": 759,
+        "recoveryVisible": true,
+        "documentWidth": 390
+      },
+      {
+        "widthPx": 320,
+        "scrollLeft": 491,
+        "tableViewport": 268,
+        "tableContent": 759,
+        "recoveryVisible": true,
+        "documentWidth": 320
+      }
+    ]
+  }
+}

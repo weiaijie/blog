@@ -53,8 +53,19 @@ def period_progress(root, period, sessions, ledger, observed, interval):
                 sealedAt=None, reportSha256=None, manifestSha256=None)
 
 
-def research_evidence(root):
-    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, PAIRED_REPORTS, paired_reports
+def research_evidence(root, observed=None):
+    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, PAIR_RELEASES, paired_reports
+
+    readiness = root / PAIR_RELEASES['latest'][0] / 'readiness.json'
+    release = 'initial'
+    if observed is not None and readiness.is_file():
+        if sha(readiness) != 'fe9c45c7f139e4398a15a83286c1b867c32573090802c425136bfda7766705de':
+            raise ValueError('ETF comparison readiness checksum differs')
+        recorded = read(readiness)
+        if recorded['manifestSha256'] != PAIR_RELEASES['latest'][1]:
+            raise ValueError('ETF comparison readiness differs from the reviewed archive')
+        if instant(recorded['readyAt']) <= observed:
+            release = 'latest'
 
     path = root / HOLDINGS_FILE
     indexes = root / INDEX_REPORT
@@ -62,7 +73,7 @@ def research_evidence(root):
         raise ValueError('ETF review reference evidence differs')
     holdings = read(path)
     index = read(indexes)
-    comparisons = paired_reports(root, '', False)
+    comparisons = paired_reports(root, 'version=' + release, False)
     summary = []
     for case in comparisons['comparisons']:
         results = {}
@@ -83,7 +94,7 @@ def research_evidence(root):
                                    repeatedEntities=len(repeated), largestRepeatedEntity=largest,
                                    largestRepeatedPortfolioFraction=(
                                        portfolio['direct_positions'][largest]['portfolio_fraction'] if largest else None)))
-    return dict(comparisonSha256=sha(root / PAIRED_REPORTS / 'comparisons.json'),
+    return dict(comparisonSha256=sha(root / PAIR_RELEASES[release][0] / 'comparisons.json'),
                 comparisonThrough=comparisons['through'], pairedCases=len(summary), historicalComparisons=summary,
                 holdingsSha256=HOLDINGS_SHA, holdingsFunds=len(holdings['funds']), holdingsPeriod=holdings['period_end'],
                 examplePortfolioConcentration=concentrations, indexSha256=INDEX_SHA,
@@ -149,7 +160,7 @@ def build_review(root, overview, period, interval):
                 scope='Scheduled evidence coverage. Daily market admission requires a separate reviewed record.',
                 calendarVerifiedThrough=overview['calendarVerifiedThrough'],
                 calendarSha256=overview['calendarSha256'], universeSha256=sha(root / 'config/etf_expansion.json'),
-                counts=counts, funds=funds, days=days, research=research_evidence(root))
+                counts=counts, funds=funds, days=days, research=research_evidence(root, observed))
 
 
 def seal_ready_reviews(root, observed, *, clock=lambda: datetime.now(timezone.utc)):
@@ -212,4 +223,3 @@ if __name__ == '__main__':
     else:
         result = verify_review(args.root, args.verify, datetime.now(timezone.utc))
     print(json.dumps(result, ensure_ascii=False))
-

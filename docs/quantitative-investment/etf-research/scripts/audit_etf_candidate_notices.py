@@ -42,8 +42,9 @@ AMOUNT = r'本次分红方案[（(]单位:元/10份基金份额[）)]([0-9]+(?:\
 
 
 class Capture:
-    def __init__(self, directory):
+    def __init__(self, directory, supplemental=None):
         self.directory = directory
+        self.supplemental = supplemental
         manifest = (directory / 'manifest.json').read_bytes()
         if hashlib.sha256(manifest).hexdigest() != CAPTURE_SEALS[directory.name]:
             raise ValueError('SSE capture manifest differs from reviewed bytes')
@@ -57,7 +58,10 @@ class Capture:
             raise ValueError('Unexpected manifest crawl scope')
 
     def body_bytes(self, filename):
-        content = (self.directory / filename).read_bytes()
+        file = self.directory / filename
+        if self.supplemental is not None and not file.exists() and filename.endswith('.body'):
+            file = self.supplemental / filename
+        content = file.read_bytes()
         if hashlib.sha256(content).hexdigest() != self.manifest[filename]:
             raise ValueError('Captured body hash differs: ' + filename)
         return content
@@ -318,11 +322,17 @@ def halts(capture, launch, code, rows, register_rows):
     return intervals
 
 
-def audit(snapshots_dir, pilot):
-    catalog, documents, launch = (Capture(snapshots_dir / name) for name in (CATALOG, DOCUMENTS, LAUNCH))
+def audit(snapshots_dir, pilot, *, codes=None, supplemental_documents=None):
+    selected = tuple(STARTS) if codes is None else tuple(codes)
+    if not selected or len(selected) != len(set(selected)) or not set(selected) <= STARTS.keys():
+        raise ValueError('Unknown or repeated ETF evidence code')
+    catalog = Capture(snapshots_dir / CATALOG)
+    documents = Capture(snapshots_dir / DOCUMENTS, supplemental_documents)
+    launch = Capture(snapshots_dir / LAUNCH)
     market_events = register_control(catalog)
     securities = {}
-    for code, start in STARTS.items():
+    for code in selected:
+        start = STARTS[code]
         rows = annual_catalog(catalog, code)
         direct = register(catalog, 'register_' + code, code, start, THROUGH)
         string_rows = lambda entries: {json.dumps(e, ensure_ascii=False, sort_keys=True) for e in entries}

@@ -32,3 +32,5 @@ python scripts/audit_etf_candidate_notices.py --pilot-only \
   --snapshots-dir reports/2026-12-11-etf-official-notices/captures \
   --output /tmp/etf-official-notices-verified.json
 ```
+
+后续全文核对已订正黄金一级申赎日期。2025 年 6 月 6 日暂停实物申赎，6 月 9 日恢复。现金申赎和二级交易照常。[正式公告和逐日核验](../2026-12-11-expansion-518880/README.md)

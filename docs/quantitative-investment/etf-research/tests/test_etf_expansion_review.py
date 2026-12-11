@@ -145,3 +145,8 @@ class ExpansionReviewTests(unittest.TestCase):
         self.assertEqual(result['comparisonThrough'], '2026-12-10')
         self.assertEqual(result['historicalComparisons'][0]['results']['candidate']['2']['count'], 242)
         self.assertTrue(result['examplePortfolioConcentration'])
+        old = research_evidence(ROOT, datetime(2026,12,11,8,27,tzinfo=timezone.utc))
+        current = research_evidence(ROOT, datetime(2026,12,11,8,28,tzinfo=timezone.utc))
+        self.assertEqual(old['pairedCases'], 4)
+        self.assertEqual(current['pairedCases'], 7)
+        self.assertNotEqual(old['comparisonSha256'], current['comparisonSha256'])

@@ -1,5 +1,7 @@
 # 自主接续入口
 
+恒生科技、30 年国债和黄金的封存证据通过本轮配对回测，工作台累计七组，纳斯达克100仍保留量额缺口。原首批版本和结果继续可查。观察期继续等 17:30 和次晨 08:15 的首次真实回执。[同起点数据、回撤与最差窗口](reports/2026-12-11-expansion-next-pairs/README.md)
+
 五交易日复盘由原扩容调用在合格期末封存。先在 Ubuntu 核对首个 17:30 收盘和次日 08:15 登记，再查第一期真实报告。浏览器展开和 Agent 详情使用实际封存时间，同期报价不齐与正式准入另列。[运行验收口径](docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘) · [线上验收](reports/2026-12-11-expansion-weekly-review/README.md)
 
 原 18 户 16:10 日更及两次自动重试因第三源行情缺日停在 12 月 10 日。下一原定时为 16:40。[只读运行回执](reports/2026-12-11-expansion-weekly-review/forward-daily-watch.json)

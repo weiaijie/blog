@@ -1,0 +1,703 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="x5-page-mode" content="no-title">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,minimal-ui" />
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-touch-fullscreen" content="no"/>
+<meta name="format-detection" content="telephone=no" />
+<!-- <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"/> -->
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9,chrome=1"/>    <title>黄金交易所</title>
+<link rel="stylesheet" href="/static_h5/stylesheets/reset.css">
+<link rel="stylesheet" href="/static_h5/stylesheets/swiper.css">
+<link rel="stylesheet" href="/static_h5/stylesheets/style.css">
+<link rel="stylesheet" href="/static_h5/js/need/layer.css">
+<script src="/static_h5/js/jquery-2.2.4.min.js"></script>
+<script src="/static_h5/js/swiper.min.js"></script>
+<script src="/static_h5/js/echarts.min.js"></script>
+<script src="/static_h5/js/M-v1.0.1.min.js"></script>
+<script src="/static_h5/js/M-public.js"></script>
+<script src="/static_h5/js/layer.js"></script>
+<script src="/static_h5/js/common.js"></script></head>
+<body>
+<m m-main="heyue"></m>
+<!--搜索弹出层-->
+<div class="ylpop zindex" id="search" style="display:none">
+    <div class="bg"></div>
+    <form id="artsear">
+    <div class="popCon soso">
+        <input class="fl soso_input" placeholder="请输入要搜索的内容" name="focus" id="content" />
+        <div class="soso-icon"><img src="/static_h5/images/ind_soso.png" onclick="artsearch()"></div>
+        <a class="return fl" href="javascript:search();">返 回</a>
+        <div class="clear"></div>
+    </div>
+    </form>
+</div>
+<!--搜索弹出层end-->
+<script>
+$(function() {
+$('[href]').each(function() {
+$(this).attr('href', $(this).attr('href').replace(/:\/\//,':////').replace(/\/\//,'/'))
+})
+$('[onclick]').each(function() {
+$(this).attr('onclick', $(this).attr('onclick').replace(/:\/\//,':////').replace(/\/\//,'/'))
+})
+})
+$("#content").on('keypress',function(e) {  
+    var keycode = e.keyCode;  
+    var searchName = $(this).val();
+    if(keycode=='13') {  
+    	e.preventDefault();  
+        artsearch();    
+    }  
+});
+function artsearch(){
+	var focus=$("#content").val();
+	if(focus==""||focus=="请输入要搜索的内容"){
+		tipMsg("请输入要搜索的内容!");
+		return;
+	}else{		
+		var param=$("#artsear").serialize();
+		var Area_b_text = encodeURI(encodeURI(param)); 
+		window.open(window.location.origin+ "/h5_search?p=1&"+Area_b_text,'_self');	
+	}
+}
+</script>
+<!--中英文版切换弹出层-->
+<div class="ylpop" id="selectCE" style="display:none">
+    <div class="bg"></div>
+    <div class="popCon qiehuan">
+        <ul class="list">
+            <li class="on"><a href="javascript:select();">中文版</a></li>
+            <li><a href="http://en.sge.com.cn/h5_index">International Business</a></li>
+        </ul>
+    </div>
+</div>
+<!--中英文版切换弹出层end-->
+<div class="head">
+    <div class="ovh wrap">
+        <div class="logo fl"><a href="/h5_index"><img src="/static_h5/images/logo.png" height="60" width="252"/></a></div>
+        <div class="selDiv fl">
+            <span onclick="javascript:select();">中文版</span>
+        </div>
+        <div class="soso fl">
+            <img src="/static_h5/images/ind_soso.png" height="36" width="36" onclick="javascript:search();"/>
+        </div>
+        <div class="menuDiv fl">
+            <img src="/static_h5/images/ind_menu.png" height="28" width="34" onclick="javascript:openNav();"/>
+        </div>
+    </div>
+</div>
+<!--菜单弹出层-->
+<div class="ylpop" id="nav" style="display:none">
+    <div class="bg"></div>
+    <div class="popCon xiala nav">
+        <div class="logo"><a href="/h5_index"><img src="/static_h5/images/nav_logo.png" height="174" width="624"/></a></div>
+        <ul class="list" id="parentLeftOpen">
+            <li><a><img src="/static_h5/images/nav_01.png"/>关于上金所</a>
+            	<dl>
+                   <!-- <dd><a href="/h5_gyjjs/gaishu">交易所介绍</a></dd> -->
+                   <dd><a href="/h5_gyjjs/static_gaishu/1000000014">交易所介绍</a></dd>
+                    <dd><a href="/h5_news/sjsgg">公告</a></dd>
+                   <!-- <dd><a href="/h5_gyjjs/ppzx">品牌中心</a></dd> -->
+                    <dd><a href="/h5_gyjjs/static_ppzx/1000000016">品牌中心</a></dd>
+                    <dd><a href="/h5_gyjjs/dsj">大事记</a></dd>
+                    <dd><a href="/h5_gyjjs/bshgzz">博士后工作站</a></dd>
+                    <dd><a href="/h5_gyjjs/gjjlyw">国际交流与合作</a></dd>
+                    <dd><a href="/h5_gyjjs/xxgk">信息公开</a></dd> 
+                    <dd><a href="/h5_gyjjs/rczp">人才招聘</a></dd>
+                   <!--  <dd><a href="/h5_gyjjs/lxwm">联系我们</a></dd>  -->
+                   <dd><a href="/h5_gyjjs/static_lxwm/1000000018">联系我们</a></dd>
+                 
+                </dl>
+            </li>
+            <li><a><img src="/static_h5/images/nav_02.png"/>新闻中心</a>
+            	<dl>
+<dd><a href="/h5_esznzl">聚焦二十大</a></dd>
+                    <dd><a href="/h5_news">交易所新闻</a></dd>
+                    <dd><a href="/h5_news/mtbd">媒体报道</a></dd>
+                    <dd><a href="/h5_news/zyqwyx">战疫情 稳运行</a></dd>
+                </dl>
+            </li>
+            <li><a><img src="/static_h5/images/nav_03.png"/>产品服务</a>
+           	 	<dl>
+                    <dd><a href="/h5_cpfw/xhsphy">竞价</a></dd>
+                    <dd><a href="/h5_cpfw/jysjypzlb">询价</a></dd>
+                    <dd><a href="/h5_cpfw/shjdj">定价</a></dd>
+                   <!-- <dd><a href="/h5_cpfw/zujie">租借</a></dd> -->
+                    <dd><a href="/h5_gyjjs/statci_zj/1000000019">租借</a></dd>
+                     <dd><a href="/h5_cpfw/static_jsyz/1000000029">清算与结算</a></dd>
+                    <dd><a href="/h5_cpfw/bz">交割</a></dd>
+                 <!--  <dd><a href="/h5_cpfw/gjb">国际板</a></dd> -->
+                   <dd><a href="/h5_cpfw/static_gjb/1000000020">国际板</a></dd> 
+                    <dd><a href="/h5_cpfw/static_hjetf/1000000025">黄金ETF</a></dd>
+                </dl>
+            </li>
+            <li><a><img src="/static_h5/images/nav_04.png"/>数据资讯</a>
+            	<dl>
+                    <dd><a href="/h5_sjzx/yshq">延时行情</a></dd>
+                    <dd><a href="/h5_sjzx/hqzs">行情走势</a></dd>
+                    <dd><a href="/h5_sjzx/quotationdailynew">历史行情数据</a></dd>
+                    <dd><a href="/h5_sjzx/shjjzj">上海金基准价</a></dd>
+                    <dd><a href="/h5_sjzx/shyjzj">上海银基准价</a></dd>
+                    <dd><a href="/h5_sjzx/hqzb">行情周报</a></dd>
+                    <dd><a href="/h5_sjzx/hqyb">行情月报</a></dd>
+                    <dd><a href="/h5_sjzx/goldEtf">黄金ETF专栏</a></dd>
+                    <dd><a href="/h5_sjzx/static_hqcpfw/1000000024">行情产品服务</a></dd>
+                    <dd><a href="/h5_sjzx/xjscjgjz">询价市场价格基准</a></dd>
+                    <dd><a href="/h5_sjzx/hjzjckll">黄金租借参考费率</a></dd>
+                    <dd><a href="/h5_sjzx/xjjg">现金交割专栏</a></dd>
+                    <dd><a href="/h5_sjzx/hjzgtjsj">黄金资管统计数据</a></dd>
+                    <dd><a href="https://service.sge.com.cn:8443/financialinquiry/initAuth.htm">票据查验</a></dd>
+                </dl>
+            </li>
+            <li><a><img src="/static_h5/images/nav_05.png"/>会员专区</a>
+            	<dl>
+<!--
+            		<dd><a href="/h5_login">会员中心</a></dd>
+-->
+                    <dd><a href="/h5_hyzq/mlycx">会员名录与查询</a></dd>
+                    <dd><a href="/h5_hyzq/xzzq">下载专区</a></dd>
+                    <dd><a href="/h5_hyzq/ems">发票EMS查询</a></dd> 
+                    <dd><a href="/h5_hyzq/jyycx">水平考试成绩查询</a></dd> 
+                    <dd><a href="/h5_hyzq/cyrycx">从业人员信息查询</a></dd>
+                    <dd><a href="/h5_hyzq/static_cyrypx/1000000023">从业人员培训</a></dd>
+                    <dd><a href="/h5_hyzq/hyzc">会员之窗</a></dd>
+                </dl>
+            </li>
+            <li><a><img src="/static_h5/images/nav_06.png"/>投资者服务</a>
+            	<dl>
+                    <dd><a href="/h5_tzzjy/hjdjt">黄金大讲堂</a></dd>
+                    <dd><a href="/h5_tzzjy/sctg">市场合作与推广</a></dd>
+	                <dd><a href="/h5_tzzjy/gzyj">工作研究</a></dd>
+                    <dd><a href="/h5_tzzjy/fxts">风险教育提示</a></dd>
+                    <dd><a href="/h5_tzzjy/tjyd">投教园地</a></dd>
+                    <dd><a href="/h5_tzzjy/h5_sjsnb">上金所年报</a></dd>
+                    <dd><a href="/h5_tzzjy/shzrbg">社会责任报告</a></dd>
+                </dl>
+            </li>
+            <li><a><img src="/static_h5/images/nav_07.png"/>制度与规则</a>
+            	<dl>
+                    <dd><a href="/h5_zdygz/hjscxgzc">黄金市场相关政策</a></dd>
+                    <dd><a href="/h5_zdygz/jysywgz">业务规则</a></dd>
+                    <dd><a href="/h5_zdygz/xhsphy">竞价</a></dd>
+                    <dd><a href="/h5_zdygz/jysxj">询价</a></dd>
+                    <dd><a href="/h5_zdygz/qs">清算与结算</a></dd>
+                    <dd><a href="/h5_zdygz/jg">交割</a></dd>
+                    <dd><a href="/h5_zdygz/dj">定价</a></dd>
+                    <dd><a href="/h5_zdygz/fxqbg">反洗钱专栏</a></dd>
+                </dl>
+            </li>
+        </ul>
+        <ul class="list2">
+            <li class="on"><a>中文版</a></li>
+            <li><a  href="http://en.sge.com.cn/h5_index">International Business</a></li>
+        </ul>
+    </div>
+</div>
+<!--菜单弹出层end-->
+<script>
+
+var index="2";
+
+	$("#parentLeftOpen>li").removeClass("on");
+	$("#parentLeftOpen>li").each(function(ind){
+	if(ind==index){
+		$(this).addClass("on");
+	} 
+});
+$(".bg").click(function(){
+	$('#nav').css('display','none');
+	$('#selectCE').css('display','none');
+	$('#search').css('display','none');
+	$("#content").val("");
+});
+function select(){
+	if(document.getElementById("selectCE").style.display != 'none'){
+		$('#selectCE').css('display','none');
+	}else{
+		$('#selectCE').css('display','block');
+	}	
+}
+function search(){
+	if(document.getElementById("search").style.display != 'none'){
+		$('#search').css('display','none');
+		$("#content").val("");
+	}else{
+		$('#search').css('display','block');
+	}
+}
+function openNav(){
+	if(document.getElementById("nav").style.display != 'none'){
+		$('#nav').css('display','none');
+	}else{
+		$('#nav').css('display','block');
+	}
+}
+
+</script><div class="main news">
+<div class="product_item">
+	<ul class="product_item_list" m-switch-tab="list" id="parentQQLeftUl">
+		<li><a href="/h5_cpfw/xhsphy">竞价</a></li>
+		<li><a href="/h5_cpfw/jysjypzlb">询价 </a></li>
+		<li><a href="/h5_cpfw/shjdj">定价</a></li>
+        <li><a href="/h5_gyjjs/statci_zj/1000000019">租借</a></li>
+		<li><a href="/h5_cpfw/static_jsyz/1000000029">清算与结算</a></li>
+		<li><a href="/h5_cpfw/bz">交割 </a></li>
+        <li><a href="/h5_cpfw/static_gjb/1000000020">国际板</a></li>
+		<li><a href="/h5_cpfw/static_hjetf/1000000025">黄金ETF</a></li>
+	</ul>
+</div>
+<style>
+ .main .product_item .product_item_list li{
+    width:7rem !important;
+}
+</style>
+<script>
+var index="7";
+	$("#parentQQLeftUl>li").removeClass("m-on");
+	$("#parentQQLeftUl>li").each(function(ind){
+	if(ind==index){
+		$(this).addClass("m-on");
+	} 
+});
+</script>    <div class="news_xiala">
+        黄金ETF
+    </div>
+    <div class="main_con">
+        <div class="product_con" m-switch-con="list">
+            <div class="conBox">
+                <div class="shdjj2">
+                    <div class="shdjj_tab2" m-switch-tab="shdjj2">
+                        <div class="item m-on" style="width:33%">
+                            <span>业务介绍</span>
+                        </div>
+                        <div class="item" style="width:33%">
+                            <span>代办资格名单</span>
+                        </div>
+                        <div class="item" style="width:33%">
+                            <span>黄金ETF基金名单</span>
+                        </div>
+                    </div>
+                    <div class="shdjj_con2" m-switch-con="shdjj2">
+<div class="box">
+    <p class="txt padding35" style="text-indent: 2em;">
+        黄金ETF基金（ExchangeTradedFund）是指将绝大部分基金财产投资于上海黄金交易所挂盘交易的黄金品种，紧密跟踪黄金价格，使用黄金品种组合或基金合同约定的方式进行申购赎回，并在证券交易所上市交易的开放式基金。目前，我国主要有两类黄金ETF产品，一类跟踪上海黄金交易所Au99.99现货实盘合约价格，另一类跟踪上海黄金交易所上海金集中定价合约（合约代码：SHAU）价格。</p>
+    <h6>管理办法及收费标准</h6>
+    <div class="txt padding35">
+        <div class="txt fs14">
+            <p class="mt20">
+            <table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+                   style="border-collapse:collapse;">
+                <tbody>
+                <tr>
+                    <td valign="top" width="450" colspan="2">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            费用类别
+                        </p>
+                    </td>
+                    <td valign="top" width="200">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            收费标准
+                        </p>
+                    </td>
+                    <td valign="top" width="250">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            收费对象
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td valign="top" rowspan="3" width="83">
+                        <p class="MsoNormal" align="left" style="text-align:center;">
+                            过户费
+                        </p>
+                    </td>
+                    <td valign="top" width="123">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            认购过户费
+                        </p>
+                    </td>
+                    <td valign="top" width="173">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            暂免收
+                        </p>
+                    </td>
+                    <td valign="top" rowspan="3" width="189">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            投资者
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td valign="top" width="123">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            申购过户费
+                        </p>
+                    </td>
+                    <td valign="top" width="173">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            6元/公斤
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td valign="top" width="123">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            赎回过户费
+                        </p>
+                    </td>
+                    <td valign="top" width="173">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            6元/公斤
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td valign="top" width="206" colspan="2">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            申购/赎回登记结算费
+                        </p>
+                    </td>
+                    <td valign="top" width="173">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            30万/年
+                        </p>
+                    </td>
+                    <td valign="top" width="189">
+                        <p class="MsoNormal" align="center" style="text-align:center;">
+                            基金管理人
+                        </p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            </p>
+        </div>
+    </div>
+    <dl>
+        <dd>
+            <a href="https://www.sge.com.cn/upload/file/202505/21/2651a3891eae4b1c94bf30c5a36065da.docx">
+                <img style="width: 1rem; margin-right: 0.3rem;" src="/static_h5/images/doc-icon.png"/>
+                上海黄金交易所黄金交易型开放式证券投资基金现货实盘合约认购申购赎回管理办法(2025年5月修订版)
+            </a>
+        </dd>
+    </dl>
+    <h6>会员超级用户权限申请</h6>
+    <p class="txt padding35">
+        上海黄金交易所会员超级用户黄金ETF操作员权限申请表：用于会员服务平台黄金ETF操作权限申请，原件请寄至上海黄金交易所交割储运部。</p>
+    <dl>
+        <dd>
+            <a href="https://www.sge.com.cn/upload/file/202505/21/73de43713bdf413cb99a325856ab117b.doc">
+                <img style="width: 1rem; margin-right: 0.3rem;" src="/static_h5/images/doc-icon.png"/>
+                上海黄金交易所会员超级用户黄金ETF操作员权限申请表
+            </a>
+        </dd>
+    </dl>
+    <h6>二级系统接口权限申请</h6>
+    <p class="txt padding35">上海黄金交易所黄金ETF业务二级系统接口权限申请表：用于黄金ETF业务二级系统接口权限申请，原件请寄至上海黄金交易所交割储运部。
+    </p>
+    <dl>
+        <dd>
+            <a href="https://www.sge.com.cn/upload/file/202505/21/e4e5d4a819904446a45b93cad2c2d9a8.doc">
+                <img style="width: 1rem; margin-right: 0.3rem;" src="/static_h5/images/doc-icon.png"/>
+                上海黄金交易所黄金ETF业务二级系统接口权限申请表
+            </a>
+        </dd>
+    </dl>
+</div><div class="box">
+    <table class="shdjjtable">
+        <tr>
+            <th>序号</th>
+            <th>会员名称</th>
+            <th>核准时间</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>交通银行股份有限公司</td>
+            <td>2013年7月</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>中国工商银行股份有限公司</td>
+            <td>2013年7月</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>中国银行股份有限公司</td>
+            <td>2013年11月</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>国泰海通证券股份有限公司</td>
+            <td>2016年4月</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>华泰证券股份有限公司</td>
+            <td>2017年6月</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>中信银行股份有限公司</td>
+            <td>2019年5月</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>中信证券股份有限公司</td>
+            <td>2024年7月</td>
+        </tr>
+    </table>
+</div><div class="box">
+    <table class="shdjjtable">
+        <!-- Header Row -->
+        <tr>
+            <th style="width: 10%">序号</th>
+            <th>基金名称</th>
+            <th style="width: 15%">基金代码</th>
+            <th style="width: 30%">跟踪标的</th>
+        </tr>
+        <!-- Data Rows -->
+        <tr>
+            <td>1</td>
+            <td>华安易富黄金交易型开放式证券投资基金</td>
+            <td>518880</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>国泰黄金交易型开放式证券投资基金</td>
+            <td>518800</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>易方达黄金交易型开放式证券投资基金</td>
+            <td>159934</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>博时黄金交易型开放式证券投资基金</td>
+            <td>159937</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>华夏黄金交易型开放式证券投资基金</td>
+            <td>518850</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>工银瑞信黄金交易型开放式证券投资基金</td>
+            <td>518660</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>前海开源黄金交易型开放式证券投资基金</td>
+            <td>159812</td>
+            <td>Au99.99 合约收盘价</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>富国上海金交易型开放式证券投资基金</td>
+            <td>518680</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>广发上海金交易型开放式证券投资基金</td>
+            <td>518600</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>建信上海金交易型开放式证券投资基金</td>
+            <td>518860</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>中银上海金交易型开放式证券投资基金</td>
+            <td>518890</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>天弘上海金交易型开放式证券投资基金</td>
+            <td>159830</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>南方上海金交易型开放式证券投资基金</td>
+            <td>159834</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>嘉实上海金交易型开放式证券投资基金</td>
+            <td>159831</td>
+            <td>上海金午盘定盘价</td>
+        </tr>
+    </table>
+</div>                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer" id="footer">
+    <div class="box2" style="height:66px;">
+    <p>Copyright  2016 上海黄金交易所 All Right Reserved<br/><span>本网站支持IPV6</span>    
+</p></div>
+</div>
+<script>
+	$(function() {
+		if (document.documentElement.scrollHeight > document.documentElement.clientHeight) {
+			$("#footer").addClass("nofixed");
+		}
+	});
+</script>
+<!--
+<style>
+
+     html {
+         filter: grayscale(100%);
+         -webkit-filter: grayscale(100%);
+         -moz-filter: grayscale(100%);
+         -ms-filter: grayscale(100%);
+         -o-filter: grayscale(100%);
+         filter: progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
+         -webkit-filter: grayscale(1);
+         filter: gray
+     }
+
+     img,* {
+         filter: gray; /* just for IE6-9 */
+}
+
+     /* #0080cc */
+     .jzk_swhj_contListBtn,
+     .ylbzj .bzjlist .xqbtn a,
+     .titleBar .current,
+     .hqzsTitle table,
+     #instidsle option:valid,
+     .datetimepicker table tr td span.active:active, .datetimepicker table tr td span.active:hover:active, .datetimepicker table tr td span.active.disabled:active, .datetimepicker table tr td span.active.disabled:hover:active, .datetimepicker table tr td span.active.active, .datetimepicker table tr td span.active:hover.active, .datetimepicker table tr td span.active.disabled.active, .datetimepicker table tr td span.active.disabled:hover.active,
+     .jzk_jyy_searchBar,
+     .tcc .title,
+     .nav,
+     .bannerBtnList li,
+     .tipsBar,
+     .leftColumnNav .title {
+         background: #EE1C25 !important;
+     }
+     .dajishiCont .left .current .txt span, .dajishiCont .right .current .txt span, .dajishiCont .left .current .time, .dajishiCont .right .current .time,
+     .downloadBtn_blue,
+     .articleList li:hover .downloadBtn_blue i,
+     .colorBlue,
+     .jzk_jysNews_title h2,
+     .zj_content .title h2,
+     .articleList>ul>li.bgColor_tr>a>i,
+     .doc,
+
+     .quikeBtns li h2,
+     .columnTitle h2,
+     .newsCenterTitle .titleList .current,
+     .marketTrend .title h2,
+     .subpageTitle h2,
+     .login .title h2,
+     .tzz_kcfl .controlBtn:hover,
+
+     .leftColumnNav .btnList .item a:hover,
+     .leftColumnNav .btnList li .subNav .current,
+     .leftColumnNav .btnList .current .item a,
+     .leftColumnNav .btnList li .subNav a:hover{
+         color: #EE1C25!important;
+     }
+     .jzk_jysNews_title h2,
+     .login .title h2,
+
+     .newsCenterTitle .titleList .current,
+     .dataStatistics .columnTitle .active,
+     .columnTitle h2,
+     .subpageTitle h2  {
+         border-bottom-color: #EE1C25!important;;
+     }
+     .searchBtn,
+     .headerCenter .search .englishBtn {
+         background-color: #EE1C25!important;
+     }
+     .jzk_title {
+         color: #EE1C25!important;
+     }
+
+     /* #198cd1 */
+     .navList li {
+         border-right: 1px solid #c8102e!important;;
+     }
+     /* #008bdd */
+     .searchBtn:hover,
+     .headerCenter .search .englishBtn:hover {
+         background-color: #f54b52!important;
+     }
+     .subnav .content1 a {
+         color: #f54b52!important;
+     }
+     /* #9ed4ff */
+     .color_9ed4ff,
+     .jzk_title span{
+         color: #f98f93!important;;
+     }
+     .downloadBtn_blue,
+     .jzk_swhj_jyCont>table th,
+     .memberName table .title,
+     .topDiv table .title,
+     tr.sec,
+     .junzhiDiv .title,
+     .memberTable th,
+     .ss-table tr:nth-of-type(1),
+
+     .leftColumnNav .btnList>ul>li>.item:hover,
+     .leftColumnNav .btnList>ul>li.current>.item{
+         background-color: #feafb3!important;
+     }
+     .downloadBtn_blue,
+     .tzz_kcfl .controlBtn:hover{
+         border-color: #feafb3!important;
+     }
+     .leftColumnNav .btnList .subNav .item,
+     .leftColumnNav .subNav,
+     .leftColumnNav .btnList li .subNav a {
+         border-bottom-color: #f7cdcf!important;;
+     }
+     /* #f4fbff */
+     .bgColor_tr,
+     select.memberSel,
+     table#rentPriceOneDayTable tbody tr:nth-of-type(odd),
+     table#reportTable tbody tr:nth-of-type(odd),
+     table#junzhiTable tbody tr:nth-of-type(odd),
+     .tzz_kcfl .controlBtn:hover,
+
+     .leftColumnNav .subNav {
+         background: #f7cdcf!important;
+     }
+ </style>
+ <script type="text/javascript">
+     var grayscale=function(){var e={colorProps:["color","backgroundColor","borderBottomColor","borderTopColor","borderLeftColor","borderRightColor","backgroundImage"],externalImageHandler:{init:function(e,t){if(e.nodeName.toLowerCase()==="img"){}else{r(e).backgroundImageSRC=t;e.style.backgroundImage=""}},reset:function(e){if(e.nodeName.toLowerCase()==="img"){}else{e.style.backgroundImage="url("+(r(e).backgroundImageSRC||"")+")"}}}},t=function(){try{window.console.log.apply(console,arguments)}catch(e){}},n=function(e){return(new RegExp("https?://(?!"+window.location.hostname+")")).test(e)},r=function(){var e=[0],t="data"+ +(new Date);return function(n){var r=n[t],i=e.length;if(!r){r=n[t]=i;e[r]={}}return e[r]}}(),i=function(e,t,n){var s=document.createElement("canvas"),u=s.getContext("2d"),a=e.naturalHeight||e.offsetHeight||e.height,f=e.naturalWidth||e.offsetWidth||e.width,l;s.height=a;s.width=f;u.drawImage(e,0,0);try{l=u.getImageData(0,0,f,a)}catch(c){}if(t){i.preparing=true;var h=0;(function(){if(!i.preparing){return}if(h===a){u.putImageData(l,0,0,0,0,f,a);n?r(n).BGdataURL=s.toDataURL():r(e).dataURL=s.toDataURL()}for(var t=0;t<f;t++){var c=(h*f+t)*4;l.data[c]=l.data[c+1]=l.data[c+2]=o(l.data[c],l.data[c+1],l.data[c+2])}h++;setTimeout(arguments.callee,0)})();return}else{i.preparing=false}for(var h=0;h<a;h++){for(var p=0;p<f;p++){var d=(h*f+p)*4;l.data[d]=l.data[d+1]=l.data[d+2]=o(l.data[d],l.data[d+1],l.data[d+2])}}u.putImageData(l,0,0,0,0,f,a);return s},s=function(e,t){var n=document.defaultView&&document.defaultView.getComputedStyle?document.defaultView.getComputedStyle(e,null)[t]:e.currentStyle[t];if(n&&/^#[A-F0-9]/i.test(n)){var r=n.match(/[A-F0-9]{2}/ig);n="("+parseInt(r[0],16)+","+parseInt(r[1],16)+","+parseInt(r[2],16)+")"}return n},o=function(e,t,n){return parseInt(.2125*e+.7154*t+.0721*n,10)},u=function(e){var t=Array.prototype.slice.call(e.getElementsByTagName("*"));t.unshift(e);return t};var a=function(t){if(t&&t[0]&&t.length&&t[0].nodeName){var f=Array.prototype.slice.call(t),l=-1,c=f.length;while(++l<c){a.call(this,f[l])}return}t=t||document.documentElement;if(!document.createElement("canvas").getContext){t.style.filter="progid:DXImageTransform.Microsoft.BasicImage(grayscale=1)";t.style.zoom=1;return}var h=u(t),p=-1,d=h.length;while(++p<d){var v=h[p];if(v.nodeName.toLowerCase()==="img"){var m=v.getAttribute("src");if(!m){continue}if(n(m)){e.externalImageHandler.init(v,m)}else{r(v).realSRC=m;try{v.src=r(v).dataURL||i(v).toDataURL()}catch(g){e.externalImageHandler.init(v,m)}}}else{for(var y=0,b=e.colorProps.length;y<b;y++){var w=e.colorProps[y],E=s(v,w);if(!E){continue}if(v.style[w]){r(v)[w]=E}if(E.substring(0,4)==="("){var S=o.apply(null,E.match(/\d+/g));v.style[w]=E="("+S+","+S+","+S+")";continue}if(E.indexOf("url(")>-1){var x=/\(['"]?(.+?)['"]?\)/,T=E.match(x)[1];if(n(T)){e.externalImageHandler.init(v,T);r(v).externalBG=true;continue}try{var N=r(v).BGdataURL||function(){var e=document.createElement("img");e.src=T;return i(e).toDataURL()}();v.style[w]=E.replace(x,function(e,t){return"("+N+")"})}catch(g){e.externalImageHandler.init(v,T)}}}}}};a.reset=function(t){if(t&&t[0]&&t.length&&t[0].nodeName){var i=Array.prototype.slice.call(t),s=-1,o=i.length;while(++s<o){a.reset.call(this,i[s])}return}t=t||document.documentElement;if(!document.createElement("canvas").getContext){t.style.filter="progid:DXImageTransform.Microsoft.BasicImage(grayscale=0)";return}var f=u(t),l=-1,c=f.length;while(++l<c){var h=f[l];if(h.nodeName.toLowerCase()==="img"){var p=h.getAttribute("src");if(n(p)){e.externalImageHandler.reset(h,p)}h.src=r(h).realSRC||p}else{for(var d=0,v=e.colorProps.length;d<v;d++){if(r(h).externalBG){e.externalImageHandler.reset(h)}var m=e.colorProps[d];h.style[m]=r(h)[m]||""}}}};a.prepare=function(e){if(e&&e[0]&&e.length&&e[0].nodeName){var t=Array.prototype.slice.call(e),o=-1,f=t.length;while(++o<f){a.prepare.call(null,t[o])}return}e=e||document.documentElement;if(!document.createElement("canvas").getContext){return}var l=u(e),c=-1,h=l.length;while(++c<h){var p=l[c];if(r(p).skip){return}if(p.nodeName.toLowerCase()==="img"){if(p.getAttribute("src")&&!n(p.src)){i(p,true)}}else{var d=s(p,"backgroundImage");if(d.indexOf("url(")>-1){var v=/\(['"]?(.+?)['"]?\)/,m=d.match(v)[1];if(!n(m)){var g=document.createElement("img");g.src=m;i(g,true,p)}}}}};return a}()
+
+     $(function() {
+         var navStr = navigator.userAgent.toLowerCase();
+         if(navStr.indexOf("msie 10.0")!==-1||navStr.indexOf("rv:11.0")!==-1){ // 判断是IE10或者IE11
+             window.onload=function(){
+                 grayscale(document.body);
+             }
+         }
+     })
+
+ </script>
+--></body>
+</html>

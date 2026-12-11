@@ -60,7 +60,7 @@ class ExpansionApiTests(unittest.TestCase):
                 api.answer('status', bad, ROOT, NOW)
 
     def test_reviewed_pairs_and_same_window_overlay(self):
-        result = api.answer('comparisons', '', ROOT, NOW)
+        result = api.answer('comparisons', 'version=initial', ROOT, NOW)
         self.assertEqual(set(result['candidateQualifications']), {'510500', '512100', '510880', '511160'})
         self.assertEqual(sum(row['bookedDividends'] for row in result['candidateQualifications'].values()), 9)
         pairs = {row['name']: row for row in result['comparisons']}
@@ -79,6 +79,31 @@ class ExpansionApiTests(unittest.TestCase):
                 self.assertEqual(D(detail['summary']['candidate']['pnl']), D(str(expected['worstPnl'])))
         with self.assertRaises(InputError):
             api.answer('worst-window', 'case=../unreviewed&years=1', ROOT, NOW)
+
+    def test_new_candidates_keep_the_first_cohort_and_resolve_both_old_and_new_worst_windows(self):
+        initial = api.answer('comparisons', 'version=initial', ROOT, NOW)
+        current = api.answer('comparisons', '', ROOT, NOW)
+        old = {case['name']:case for case in initial['comparisons']}
+        new = {case['name']:case for case in current['comparisons']}
+        self.assertEqual({name:new[name] for name in old}, old)
+        self.assertEqual(set(new)-set(old), {'hang_seng_tech', 'long_government', 'gold'})
+        self.assertEqual(current['waiting'], ['nasdaq_100'])
+        for name, case in new.items():
+            for years in ('1','2'):
+                period = case['periods']['candidate'][years]
+                if not period['count']:
+                    continue
+                query = f'case={name}&years={years}'
+                report = api.answer('worst-window', query, ROOT, NOW)
+                self.assertEqual((report['start'], report['end']), (period['worstStart'], period['worstEnd']))
+                self.assertEqual([row['date'] for row in report['lines']['candidate']],
+                                 [row['date'] for row in report['lines']['reference']])
+                if name in old:
+                    self.assertEqual(report, api.answer('worst-window', query+'&version=initial', ROOT, NOW))
+        with self.assertRaises(InputError):
+            api.answer('comparisons', 'version=../other', ROOT, NOW)
+        with self.assertRaises(InputError):
+            api.answer('worst-window', 'case=gold&years=2&version=initial', ROOT, NOW)
 
     def test_cached_quarter_reuses_extraction_and_recomputes_each_portfolio(self):
         default = api.answer('holdings', '', ROOT, NOW)

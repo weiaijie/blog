@@ -131,3 +131,12 @@ reports/2026-12-11-expansion-weekly-review/*.json -text
 reports/2026-12-11-expansion-cross-border-followup/*.json -text
 reports/2026-12-11-etf-index-followup/**/*.json -text whitespace=cr-at-eol
 reports/2026-12-11-etf-index-followup/**/headers -text -whitespace
+reports/2026-12-11-expansion-next-pairs/*.json -text whitespace=cr-at-eol
+reports/2026-12-11-expansion-next-pairs/worst/*.json -text
+reports/2026-12-11-expansion-next-pairs/notice-bodies/** -text -diff -whitespace
+reports/2026-12-11-expansion-511130/**/*.json -text whitespace=cr-at-eol
+reports/2026-12-11-expansion-511130/**/*.body -text -diff -whitespace
+reports/2026-12-11-expansion-513180/**/*.json -text whitespace=cr-at-eol
+reports/2026-12-11-expansion-513180/**/*.body -text -diff -whitespace
+reports/2026-12-11-expansion-518880/**/*.json -text whitespace=cr-at-eol
+reports/2026-12-11-expansion-518880/**/*.body -text -diff -whitespace

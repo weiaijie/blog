@@ -18,6 +18,13 @@ INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
 INDEX_FIRST_CHECKED = date(2026, 12, 11)
 PAIRED_REPORTS = 'reports/2026-12-11-expansion-first-pairs'
 PAIRED_MANIFEST_SHA = 'abfb9a2272936129c148f94dd857c8fb52f8e747e7780ad6fcbbe5add9fbe507'
+NEXT_PAIRED_REPORTS = 'reports/2026-12-11-expansion-next-pairs'
+NEXT_PAIRED_MANIFEST_SHA = '3168e697b949ceac5da8debbdee1945f4cca8a4e57db882c70d57825374f2773'
+PAIR_RELEASES = {
+    'initial': (PAIRED_REPORTS, PAIRED_MANIFEST_SHA),
+    'latest': (NEXT_PAIRED_REPORTS, NEXT_PAIRED_MANIFEST_SHA),
+}
+
 
 
 def portfolio_weights(value):
@@ -54,11 +61,11 @@ def index_report(root, day):
     return dict(report, asOf=day.isoformat(), firstCheckedDate=INDEX_FIRST_CHECKED.isoformat())
 
 
-def paired_reports(root, query, worst):
-    params = request_params(query, ('case', 'years') if worst else ())
-    folder = root / PAIRED_REPORTS
+def paired_archive(root, release):
+    location, expected = PAIR_RELEASES[release]
+    folder = root / location
     manifest_bytes = (folder / 'manifest.json').read_bytes()
-    if sha256(manifest_bytes).hexdigest() != PAIRED_MANIFEST_SHA:
+    if sha256(manifest_bytes).hexdigest() != expected:
         raise ValueError('ETF comparison manifest differs')
     manifest = json.loads(manifest_bytes)
 
@@ -68,6 +75,15 @@ def paired_reports(root, query, worst):
             raise ValueError('ETF comparison archive differs')
         return json.loads(body)
 
+    return manifest, checked
+
+
+def paired_reports(root, query, worst):
+    params = request_params(query, ('case', 'years') if worst else (), ('version',))
+    release = params.get('version', 'latest')
+    if release not in PAIR_RELEASES:
+        raise InputError('可用的回测版本为 initial 和 latest。')
+    manifest, checked = paired_archive(root, release)
     summary = checked('comparisons.json')
     if not worst:
         return summary
@@ -79,8 +95,14 @@ def paired_reports(root, query, worst):
         raise InputError('该配置尚无已核验的配对回测。')
     if not match['periods']['candidate'][year]['count']:
         raise InputError('该持有期没有已到期的窗口。')
-    return checked(f'worst/{match["name"]}-{year}.json')
-
+    filename = f'worst/{match["name"]}-{year}.json'
+    if release == 'latest' and filename not in manifest:
+        _, original = paired_archive(root, 'initial')
+        old = next((row for row in original('comparisons.json')['comparisons'] if row['name'] == match['name']), None)
+        if old != match:
+            raise ValueError('New ETF comparison differs from the archived original window')
+        return original(filename)
+    return checked(filename)
 
 def answer(view, query, root, now):
     if view in ('comparisons', 'worst-window'):

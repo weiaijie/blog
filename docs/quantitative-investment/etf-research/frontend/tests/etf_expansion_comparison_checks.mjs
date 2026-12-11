@@ -24,8 +24,11 @@ try {
     assert.ok(await heading.evaluate(element=>document.activeElement===element));
     const choices = panel.getByRole('combobox',{name:'候选方案'});
     await choices.waitFor();
-    assert.equal(await choices.locator('option').count(),4);
-    await panel.getByText('仍待准入 4 只',{exact:false}).waitFor();
+    assert.equal(await choices.locator('option').count(),7);
+    await panel.getByText('仍待准入 1 只，纳斯达克100',{exact:false}).waitFor();
+    const initial = await page.request.get(new URL('/api/v1/research/etf-expansion/comparisons?version=initial',base).href);
+    assert.ok(initial.ok(),await initial.text());
+    assert.equal((await initial.json()).comparisons.length,4);
     const table = panel.getByRole('region',{name:'持有期同起点回测指标'});
     await table.getByRole('cell',{name:'485',exact:true}).first().waitFor();
     assert.equal(await table.getByRole('cell',{name:'485',exact:true}).count(),2);
@@ -53,8 +56,22 @@ try {
     assert.equal(await table.count(),0);
     await panel.getByRole('button',{name:'持有 1 年',exact:true}).click();
     await table.getByRole('cell',{name:'226',exact:true}).first().waitFor();
+    for (const code of ['hang_seng_tech','long_government','gold']) {
+      await choices.selectOption(code);
+      await panel.getByRole('button',{name:'持有 2 年',exact:true}).click();
+      const apiLink = await panel.getByRole('link',{name:/^Agent 同窗 JSON/}).getAttribute('href');
+      assert.deepEqual(Object.fromEntries(new URL(apiLink,base).searchParams),{case:code,years:'2'});
+      const sameWindow = await page.request.get(new URL(apiLink,base).href);
+      assert.ok(sameWindow.ok(),await sameWindow.text());
+      const paired = await sameWindow.json();
+      await panel.getByRole('button',{name:'查看候选最差盈亏窗口'}).click();
+      await panel.getByRole('heading',{name:`最差盈亏同窗 · ${paired.start} 至 ${paired.end}`}).waitFor();
+      await chart.locator('canvas').first().waitFor();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    if (screenshots) await panel.screenshot({path:join(screenshots,`gold-two-years-${width}.png`)});
     assert.deepEqual(errors,[]);
-    console.log(`${width}px · 四组同窗摘要、最差窗口双曲线、Agent 链接与短债两年证据不足通过`);
+    console.log(`${width}px · 七组同窗摘要、首批版本、三组新增最差窗口图、Agent 与短债两年样本门槛通过`);
     await page.close();
   }
 } finally {
