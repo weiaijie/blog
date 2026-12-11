@@ -144,6 +144,32 @@ def daily_status(root, day, observed):
     return dict(observedAt=observed.isoformat(), **session_view(root, day, attempts, observed), attempts=attempts)
 
 
+def calendar_plan(calendar, coverage, config, first, latest):
+    start = first
+    basis = 'confirmed' if first is not None else 'not_started'
+    if (first is None and latest is not None and latest['phases']['close']['state'] == 'captured'
+            and latest['phases']['register']['state'] in ('upcoming', 'awaiting_receipt', 'unsealed')):
+        start = date.fromisoformat(latest['day'])
+        basis = 'awaiting_registration'
+
+    target = config['runDays']
+    interval = config['reviewEveryDays']
+    sessions = sessions_between(calendar.ranges, start, coverage)[:target] if start is not None else ()
+    targets = []
+    for offset in range(0, target, interval):
+        cohort = sessions[offset:offset + interval]
+        end = cohort[-1] if len(cohort) == interval else None
+        due = datetime.combine(end + timedelta(days=1), SLOTS['register'], TZ) if end is not None else None
+        targets.append(dict(period=offset // interval + 1, sessions=[str(day) for day in cohort],
+                            endDay=end.isoformat() if end is not None else None,
+                            registerDueAt=due.isoformat() if due is not None else None))
+    return dict(basis=basis, startDay=start.isoformat() if start is not None else None,
+                verifiedThrough=coverage.isoformat(), targetTradingDays=target,
+                plannedSessions=[str(day) for day in sessions],
+                awaitingCalendarDays=target-len(sessions) if start is not None else None,
+                reviewTargets=targets)
+
+
 def status(root, observed, *, include_reviews=True):
     if observed.utcoffset() is None:
         raise ValueError('Status requires a timestamp with offset')
@@ -188,7 +214,9 @@ def status(root, observed, *, include_reviews=True):
                 targetTradingDays=config['runDays'], calendarVerifiedThrough=str(coverage),
                 tradingDaysInWindow=len(days),
                 scheduledPairs=sum(completed_phases(by_day[day], observed) == set(SLOTS) for day in days),
-                calendarSha256=calendar.digest, weeklyPeriods=periods, sessionLedger=list(ledger.values()),
+                calendarSha256=calendar.digest,
+                calendarPlan=calendar_plan(calendar, coverage, config, first, latest_scheduled),
+                weeklyPeriods=periods, sessionLedger=list(ledger.values()),
                 attemptsByDay={str(day): by_day[day] for day in sorted(by_day)},
                 scope='Collection-clock status. Separate reviewed evidence determines backtest admission.')
 

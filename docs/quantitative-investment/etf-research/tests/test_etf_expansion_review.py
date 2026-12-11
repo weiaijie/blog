@@ -4,6 +4,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -240,6 +241,56 @@ class ExpansionReviewTests(unittest.TestCase):
         self.assertEqual(stage['phases']['close']['coverage'], 'partial')
         self.assertEqual(stage['phases']['register']['state'], 'upcoming')
         self.assertFalse(stage['closeChecks']['513100']['marketEvidenceReady'])
+
+    def test_calendar_preview_uses_only_verified_days_and_keeps_actual_once_confirmed(self):
+        take = date(2026, 12, 11)
+        _, ready = self.receipt(take, 'close')
+        preview = status(self.root, ready)
+        plan = preview['calendarPlan']
+        self.assertEqual((plan['basis'], plan['startDay'], plan['verifiedThrough']),
+                         ('awaiting_registration', '2026-12-11', '2026-12-31'))
+        self.assertEqual(len(plan['plannedSessions']), 15)
+        self.assertEqual(plan['awaitingCalendarDays'], 15)
+        self.assertEqual(plan['plannedSessions'][-1], '2026-12-31')
+        self.assertEqual(
+            [(row['endDay'], row['registerDueAt']) for row in plan['reviewTargets']],
+            [
+                ('2026-12-17', '2026-12-18T08:15:00+08:00'),
+                ('2026-12-24', '2026-12-25T08:15:00+08:00'),
+                ('2026-12-31', '2027-01-01T08:15:00+08:00'),
+                (None, None), (None, None), (None, None),
+            ],
+        )
+        self.assertEqual((preview['tradingDaysInWindow'], preview['scheduledPairs']), (0, 0))
+        self.assertEqual(preview['weeklyPeriods'], [])
+
+        _, registered = self.receipt(take, 'register')
+        confirmed = status(self.root, registered)
+        self.assertEqual(confirmed['calendarPlan'], dict(plan, basis='confirmed'))
+        self.assertEqual((confirmed['tradingDaysInWindow'], confirmed['scheduledPairs']), (1, 1))
+
+        # An independently adopted year extends the schedule, without supplying collection receipts.
+        ranges = dict(CALENDAR.ranges, **{'2027': (('01-01', '01-03'),)})
+        with patch('etf_expansion_status.calendar_at',
+                   return_value=SimpleNamespace(ranges=ranges, digest='verified-calendar-fixture')):
+            expanded = status(self.root, registered)
+        full = expanded['calendarPlan']
+        self.assertEqual((len(full['plannedSessions']), full['awaitingCalendarDays']), (30, 0))
+        self.assertEqual(full['plannedSessions'][15], '2027-01-04')
+        self.assertEqual((expanded['tradingDaysInWindow'], expanded['scheduledPairs']), (1, 1))
+
+    def test_failed_registration_does_not_assign_a_provisional_calendar_start(self):
+        take = date(2026, 12, 11)
+        self.receipt(take, 'close')
+        _, failed = self.receipt(take, 'register', failed=True)
+        result = status(self.root, failed)
+        plan = result['calendarPlan']
+        self.assertEqual(plan['basis'], 'not_started')
+        self.assertIsNone(plan['startDay'])
+        self.assertIsNone(plan['awaitingCalendarDays'])
+        self.assertEqual(plan['plannedSessions'], [])
+        self.assertEqual(len(plan['reviewTargets']), 6)
+        self.assertEqual(result['scheduledPairs'], 0)
 
     def test_date_package_replays_actual_stage_and_remains_partial_before_registration(self):
         day = self.days[0]

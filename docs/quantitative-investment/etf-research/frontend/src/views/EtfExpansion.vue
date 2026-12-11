@@ -5,6 +5,7 @@ import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type Expans
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
+import ExpansionCalendarPlan from '../components/ExpansionCalendarPlan.vue';
 import ExpansionDayEvidence from '../components/ExpansionDayEvidence.vue';
 import ExpansionWeeklyReview from '../components/ExpansionWeeklyReview.vue';
 
@@ -154,6 +155,7 @@ onBeforeUnmount(() => {
         <strong>{{status.scheduledPairs}}</strong> 日收齐定时收盘证据和登记回执。</p>
       <p class="muted">{{status.firstScheduledDay ? '首个确认的定时交易日为 '+status.firstScheduledDay+'。' : '等待首个完整定时回执。'}}
         交易日历已核验至 {{status.calendarVerifiedThrough}}。</p>
+      <ExpansionCalendarPlan v-if="status.calendarPlan" :plan="status.calendarPlan" />
       <section v-if="latestSession" class="latest-session" aria-labelledby="expansion-latest-title">
         <h3 id="expansion-latest-title">{{latestSession.day}} 定时取证</h3>
         <p>收盘 {{expansionPhaseLabel(latestSession.phases.close)}} ·

@@ -136,12 +136,18 @@ export type ExpansionReviewReport = {
 export type ExpansionReviewResponse = ExpansionReviewStatus & {
   period:number; sessions:string[]; report?:ExpansionReviewReport|null;
 };
+export type CalendarPlan = {
+  basis:'confirmed'|'awaiting_registration'|'not_started'; startDay:string|null; verifiedThrough:string;
+  targetTradingDays:number; plannedSessions:string[]; awaitingCalendarDays:number|null;
+  reviewTargets:{period:number; sessions:string[]; endDay:string|null; registerDueAt:string|null}[];
+};
 export type ExpansionStatus = {
   observedAt:string; firstScheduledDay:string|null; targetTradingDays:number; calendarVerifiedThrough:string;
   tradingDaysInWindow:number; scheduledPairs:number;
   weeklyPeriods:ExpansionPeriod[]; attemptsByDay:Record<string,Attempt[]>;
   sessionLedger?:ExpansionSession[];
   latestScheduledSession?:ScheduledSession|null;
+  calendarPlan?:CalendarPlan;
 };
 export type WeightInput = {code:string; percent:string};
 

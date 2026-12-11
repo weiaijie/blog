@@ -1,5 +1,7 @@
 # 数据源与证据
 
+159920 的深交所原生分时已取得标为 15:00 的收盘价与三位小数 IOPV。两只港股 ETF 的 12 月 10 日正式净值有证监会及华夏公开源可核，15:00 最新已公布正式净值和 IOPV 播发秒仍未知。[港股 ETF 净值与分时时点](reports/2026-12-11-hk-etf-nav-public-chronology/README.md)
+
 新增证监会正式净值定向查询、博时申赎清单文件修改时点和上交所日线 IOPV。15:00 的精确折溢价仍未知。华夏香港恒生科技 ETF 三路事实表镜像均为 10 月末，513180 母基金的六月与九月转投金额已从两季原件重算。[跨境净值](reports/2026-12-11-us-etf-nav-public-chronology/README.md) · [转投与季度持仓](reports/2026-12-11-hk-03088-september-holdings/README.md)
 
 扩容收盘已检查目标日、同源备用窗口、交易所与新浪量额、沪市和深市基金公告目录。逐基金保留日期旧、传输失败或内容冲突等具体原因。[收盘证据](reports/2026-12-11-expansion-close-validation/README.md)

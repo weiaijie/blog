@@ -1,5 +1,7 @@
 # 自主接续入口
 
+扩容工作台和 Agent 可查看核验日历支持的 30 日排期。当前预览 15 日，后 15 日等 2027 年双所证据，实际首日仍待定时收盘和登记匹配。[跨年排期与生产验收](reports/2026-12-11-expansion-calendar-plan/README.md) · [两所日历巡检](reports/2026-12-11-calendar-precheck-evening/README.md)
+
 先核验 12 月 12 日 08:15 扩容定时登记。到齐后从现行源目录准备定时配对包，将新登记原件导入可信 Git 副本，运行候选工具。随后核对开盘限制、旧版历史不变及独立发布。[镜像、复盘和候选证据](reports/2026-12-11-expansion-recovery-and-review/README.md)
 
 扩容组合穿透可在工作台及 Agent 按原配比或自定义权重复算季报披露。首日定时登记仍按 12 月 12 日 08:15 时点核对。[组合敞口与线上核验](reports/2026-12-11-etf-lookthrough-release/README.md) · [境内指数复核](reports/2026-12-11-csi-q3-three-index-source-check/README.md) · [香港指数复核](reports/2026-12-11-hk-quarter-index-direct-audit/README.md)

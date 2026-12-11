@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+扩容工作台和 Agent 可查看核验日历支持的 30 日排期。当前预览 15 日，后 15 日等 2027 年双所证据，实际首日仍待定时收盘和登记匹配。[跨年排期与生产验收](reports/2026-12-11-expansion-calendar-plan/README.md) · [两所日历巡检](reports/2026-12-11-calendar-precheck-evening/README.md) · [境外授权基金的中证权重核验](reports/2026-12-11-csi-offshore-benchmark-scope/report.md)
+
 Ubuntu 五日复盘依赖已补齐，定时采集失败仍会检查复盘是否可封存。用 17:45 的备用镜像恢复 28,354 份文件并复算首个扩容收盘。12 月 11 日回测候选工具已通过隔离验收，继续等实际跨日登记。[镜像、复盘和候选证据](reports/2026-12-11-expansion-recovery-and-review/README.md)
 
 中证500、中证1000和上证红利的 2026 年 9 月末前十权重仍未知。官方日期正对照为 11 月 30 日，恒生指数和恒生科技也未取得可确认的同期原件。存档错期与基金持仓误标已单列，核验覆盖继续为 3/8。[境内三个指数的原件与复算](reports/2026-12-11-csi-q3-three-index-source-check/README.md) · [香港两个指数的取证](reports/2026-12-11-hk-quarter-index-direct-audit/README.md)
