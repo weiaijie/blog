@@ -18,7 +18,10 @@ export type Position = {
 };
 export type Fund = {
   kind:'equity'|'government_bonds'|'gold'; net_assets_cny:Numeric;
-  source:{path:string; url:string; sha256:string; published_date:string; captured_at_utc:string|null};
+  source:{
+    path:string; url:string; sha256:string; published_date:string; captured_at_utc:string|null;
+    requested_at?:string|null; received_at?:string|null;
+  };
   positions:Position[]; disclosed_nav_fraction:Numeric; remaining_nav_fraction:Numeric;
   disclosure_nav_fraction_by_role:Record<string,Numeric>;
   industry_nav_fractions:Record<string,Numeric>; industry_classification:string|null;
@@ -37,6 +40,7 @@ export type Portfolio = {
 };
 export type Holdings = {
   as_of:string; period_end:string; published_date:string; earliest_as_of:string;
+  observedAt?:string; readyAt?:string;
   funds:Record<string,Fund>; portfolios:Record<string,Portfolio>;
 };
 type StockMarketFractions = {directFraction:Numeric; namedFraction:Numeric; unnamedFraction:Numeric};

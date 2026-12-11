@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
       <h2 id="expansion-review-title">交易日运行验收</h2>
       <div class="agent-links">
         <el-button :loading="refreshingStatus" @click="loadStatus">刷新回执</el-button>
-        <a :href="expansionUrl('status')" target="_blank" rel="noopener">Agent 运行回执 JSON ↗</a>
+        <a :href="expansionUrl('status',status?.observedAt)" target="_blank" rel="noopener">Agent 运行回执 JSON ↗</a>
       </div>
     </div>
     <p v-if="statusError" role="alert">{{statusError}} <el-button @click="loadStatus">重试</el-button></p>
@@ -175,6 +175,22 @@ onBeforeUnmount(() => {
         <h3 id="expansion-latest-title">{{latestSession.day}} 定时取证</h3>
         <p>收盘 {{expansionPhaseLabel(latestSession.phases.close)}} ·
           跨日登记 {{expansionPhaseLabel(latestSession.phases.register)}}。</p>
+        <dl class="phase-clocks" aria-label="定时取证时点">
+          <div v-for="phase in ['close','register'] as const" :key="phase" class="phase-clock">
+            <dt>{{phase==='close'?'收盘采集':'跨日登记'}}</dt>
+            <dd v-if="latestSession.phases[phase].dueAt">
+              <span>计划</span>
+              <time :datetime="latestSession.phases[phase].dueAt">{{shanghaiClock(latestSession.phases[phase].dueAt)}}（北京时间）</time>
+            </dd>
+            <dd v-if="latestSession.phases[phase].readyAt">
+              <span>实际收报</span>
+              <time :datetime="latestSession.phases[phase].readyAt!">{{shanghaiClock(latestSession.phases[phase].readyAt!)}}（北京时间）</time>
+            </dd>
+            <dd v-if="latestSession.phases[phase].receipt">
+              <span>原回执 ID</span><code>{{latestSession.phases[phase].receipt}}</code>
+            </dd>
+          </div>
+        </dl>
         <ExpansionDayEvidence v-if="latestSession.evidence"
           :day="latestSession.day" :observed-at="status.observedAt" :evidence="latestSession.evidence" />
         <template v-if="closeChecks.length">
@@ -321,6 +337,12 @@ onBeforeUnmount(() => {
 .attempts li p { margin:0; }
 .weekly-reviews { margin-bottom:14px; }
 .latest-session h3, .weekly-reviews h3 { margin:14px 0 6px; }
+.phase-clocks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:8px; margin:10px 0 14px; }
+.phase-clock { min-width:0; padding:8px 10px; border:1px solid var(--workbench-border); border-radius:6px; }
+.phase-clock dt { font-weight:600; }
+.phase-clock dd { display:flex; flex-wrap:wrap; gap:3px 8px; margin:4px 0 0; font-size:.84rem; }
+.phase-clock dd span { color:var(--workbench-muted); }
+.phase-clock code { overflow-wrap:anywhere; }
 details { margin-top:10px; }
 @media (max-width:570px) {
   .selector { align-items:start; flex-direction:column; }

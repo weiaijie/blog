@@ -14,6 +14,7 @@ from pypdf import PdfReader
 from etf_research.admission import catalog_rows
 from etf_research.bond_issues import identity_map
 from etf_research.data import verify_manifest
+from etf_research.policy_events import TZ, instant
 from extract_holdings import extract
 from market_evidence import ROOT, SNAPS, evidence, source
 from market_holdings import AH, NUMBER, foreign_fund, num, pct, published_row
@@ -21,6 +22,8 @@ from market_holdings import AH, NUMBER, foreign_fund, num, pct, published_row
 
 PERIOD = date(2026, 9, 30)
 PUBLICATION = date(2026, 10, 27)
+# Read-back of the reconciled quarter evidence, distinct from the PDF request timestamps.
+EVIDENCE_READY = instant('2026-12-11T19:03:07.034382+08:00')
 CATALOG = '20261211T070555Z-retry-and-fund-catalogs'
 REPORTS = '20261211T070616Z-q3-pdf-and-price-retry'
 BOND_CAPTURE = '20261211T071058Z-candidate-bond-identities'
@@ -371,16 +374,26 @@ def verified_fund_data():
     return funds, identities
 
 
-def build(as_of, weights=None):
+def evidence_available(as_of, observed):
+    return observed >= EVIDENCE_READY and as_of >= EVIDENCE_READY.astimezone(TZ).date()
+
+
+def build(as_of, weights=None, *, observed=None):
     usable = PUBLICATION + timedelta(days=1)
-    if as_of < usable:
-        return dict(period_end=PERIOD.isoformat(), published_date=PUBLICATION.isoformat(),
-                    earliest_as_of=usable.isoformat(), as_of=as_of.isoformat(), status='not_yet_available',
-                    funds={}, portfolios={})
+    metadata = dict(period_end=PERIOD.isoformat(), published_date=PUBLICATION.isoformat(),
+                    earliest_as_of=usable.isoformat(), as_of=as_of.isoformat())
+    if observed is not None:
+        metadata.update(observedAt=observed.isoformat(), readyAt=EVIDENCE_READY.isoformat())
+    if as_of < usable or (observed is not None and not evidence_available(as_of, observed)):
+        return dict(metadata, status='not_yet_available', funds={}, portfolios={})
     funds, identities = verified_fund_data()
+    if observed is not None:
+        # Preserve legacy sealed JSON and add accurately named timing fields to point-in-time reads.
+        funds = {code: dict(fund, source=dict(fund['source'],
+                                             requested_at=fund['source']['captured_at_utc'], received_at=None))
+                 for code, fund in funds.items()}
     cases = {'requested': weights} if weights is not None else EXAMPLE_PORTFOLIOS
-    return dict(period_end=PERIOD.isoformat(), published_date=PUBLICATION.isoformat(), earliest_as_of=usable.isoformat(),
-                as_of=as_of.isoformat(), status='verified_fund_disclosures', funds=funds,
+    return dict(metadata, status='verified_fund_disclosures', funds=funds,
                 portfolios={name: portfolio_exposure(funds, w, identities) for name, w in cases.items()},
                 scope=dict(secondary_source_index_top_ten='unknown_in_fund_disclosure_dataset',
                            denominators='fund_net_assets_and_total_portfolio_value',

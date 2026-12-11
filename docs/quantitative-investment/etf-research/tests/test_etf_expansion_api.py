@@ -125,6 +125,17 @@ class ExpansionApiTests(unittest.TestCase):
                 self.assertEqual(tracking['reportPeriodEnd'], '2026-09-30')
                 self.assertEqual(D(tracking['fundReturnPct']) - D(tracking['benchmarkReturnPct']), D(tracking['gapPp']))
                 self.assertIsNone(tracking['measuredAnnualizedErrorPct'])
+                periods = tracking['managerReports']
+                self.assertEqual({key: value['periodEnd'] for key, value in periods.items()},
+                                 {'annual2025': '2025-12-31', 'interim2026': '2026-06-30'})
+                for evidence in periods.values():
+                    self.assertEqual(D(evidence['netValueReturnPct']) - D(evidence['benchmarkReturnPct']),
+                                     D(evidence['differencePp']))
+                    self.assertIsNone(evidence['reportedAnnualizedError'])
+                self.assertEqual(periods['annual2025']['reportedDailyError'],
+                                 {'page': 14, 'meanAbsoluteDeviationPct': '0.029', 'trackingErrorPct': '0.059'}
+                                 if code == '510880' else None)
+                self.assertIsNone(periods['interim2026']['reportedDailyError'])
                 self.assertFalse(gates['停复牌与执行']['evidence']['independentlyCompleteHistoricalHaltCensus'])
                 self.assertTrue(all((ROOT / source['path']).is_file() for source in row['sources']))
         short = rows['511160']
@@ -153,6 +164,36 @@ class ExpansionApiTests(unittest.TestCase):
             custom['direct_positions']['US:NVDA']['portfolio_fraction'].quantize(D('0.000001')),
             D('0.039158'),
         )
+
+    def test_holdings_observation_cutoff_matches_lookthrough_readback(self):
+        weights = 'weights=513100:0.25,511010:0.75'
+        with patch('etf_expansion_holdings.verified_fund_data',
+                   side_effect=AssertionError('Quarter evidence was loaded before it was available')):
+            for query in ('observedAt=2026-12-11T11:03:07.034381Z',
+                          'asOf=2026-12-10&observedAt=2026-12-11T11:03:07.034382Z',
+                          'asOf=2026-10-28&observedAt=2026-10-28T12:00:00%2B08:00'):
+                with self.subTest(query=query):
+                    pending = api.answer('holdings', query + '&' + weights, ROOT, READY)
+                    self.assertEqual(pending['status'], 'not_yet_available')
+                    self.assertEqual((pending['funds'], pending['portfolios']), ({}, {}))
+                    self.assertEqual(pending['readyAt'], READY.isoformat())
+
+        as_of = 'asOf=2026-12-11&' + weights
+        legacy = api.answer('holdings', as_of, ROOT, READY)
+        observed = api.answer('holdings', as_of + '&observedAt=2026-12-11T19:03:07.034382%2B08:00', ROOT, READY)
+        self.assertEqual(observed['status'], 'verified_fund_disclosures')
+        self.assertEqual(observed['observedAt'], observed['readyAt'])
+        self.assertEqual(len(observed['funds']), 12)
+        self.assertEqual(observed['portfolios'], legacy['portfolios'])
+        for code, fund in observed['funds'].items():
+            with self.subTest(code=code):
+                source = fund['source']
+                self.assertEqual(source['sha256'], legacy['funds'][code]['source']['sha256'])
+                self.assertEqual(source['requested_at'], legacy['funds'][code]['source']['captured_at_utc'])
+                self.assertIsNone(source['received_at'])
+        self.assertEqual(datetime.fromisoformat(observed['funds']['513100']['source']['requested_at']),
+                         datetime.fromisoformat('2026-12-11T07:06:16.865623Z'))
+        self.assertNotIn('received_at', legacy['funds']['513100']['source'])
 
     def test_lookthrough_reconciles_archived_market_issuer_and_portfolio_values(self):
         query = 'asOf=2026-12-11&observedAt=2026-12-11T11:03:07.034382Z'
@@ -213,9 +254,13 @@ class ExpansionApiTests(unittest.TestCase):
         old = api.answer('holdings', 'asOf=2026-10-27', ROOT, NOW)
         self.assertEqual(old['status'], 'not_yet_available')
         self.assertEqual(old['funds'], {})
+        historical = api.answer('holdings', 'asOf=2026-10-28', ROOT, NOW)
+        self.assertEqual(historical['status'], 'verified_fund_disclosures')
+        self.assertEqual(len(historical['funds']), 12)
         for bad in ('asOf=20261211', 'asOf=2026-12-12', 'asOf=2026-12-11&asOf=2026-12-11',
                     'weights=513100:0.25,513100:0.75', 'weights=510500:0.500',
-                    'weights=513100:-1,510500:2', 'weights=123456:1'):
+                    'weights=513100:-1,510500:2', 'weights=123456:1',
+                    'observedAt=2026-12-11T15:00:00', 'observedAt=2026-12-11T07:30:01Z'):
             with self.subTest(query=bad), self.assertRaises(InputError):
                 api.answer('holdings', bad, ROOT, NOW)
 

@@ -2,15 +2,13 @@
 from decimal import Decimal as D
 
 from etf_expansion_day import checked_json
-from etf_expansion_holdings import build
-from etf_research.policy_events import TZ, instant
+from etf_expansion_holdings import EVIDENCE_READY as READY, build, evidence_available
 
 
 ASSESSMENT = 'reports/2026-12-11-cross-market-company-sector/assessment.json'
 ASSESSMENT_SHA = 'f0ca600d55ec06facf9d21b2989f39b2958b1c664cd077d770c7e766776deb45'
 COVERAGE = 'reports/2026-12-11-etf-holdings-nav-coverage/coverage.json'
 COVERAGE_SHA = '6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42'
-READY = instant('2026-12-11T19:03:07.034382+08:00')
 PERIOD = '2026-09-30'
 TOLERANCE = D('1e-24')
 STOCK_FIELDS = ('directFraction', 'namedFraction', 'unnamedFraction')
@@ -104,7 +102,7 @@ def portfolio_record(portfolio, funds, coverage, market_funds):
 def lookthrough(root, as_of, observed, weights):
     result = dict(asOf=as_of.isoformat(), observedAt=observed.isoformat(), periodEnd=PERIOD,
                   readyAt=READY.isoformat(), status='not_yet_available', portfolios={})
-    if observed < READY or as_of < READY.astimezone(TZ).date():
+    if not evidence_available(as_of, observed):
         return result
     assessment = checked_json(root, ASSESSMENT, ASSESSMENT_SHA)
     coverage = checked_json(root, COVERAGE, COVERAGE_SHA)

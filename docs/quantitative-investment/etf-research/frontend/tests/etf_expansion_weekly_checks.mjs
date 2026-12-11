@@ -51,6 +51,10 @@ const report = {
     research:{comparisonSha256:null,pairedCases:4,holdingsSha256:null,holdingsFunds:12,indexSha256:null,indexesVerified:1},
   },
 };
+const commonWindowEvidence={
+  through:'2026-12-10',sha256:'c'.repeat(64),
+  cohorts:{'1':{windowCount:226,comparisonCount:7},'2':{windowCount:171,comparisonCount:6}},
+};
 
 const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE});
 try {
@@ -65,7 +69,7 @@ try {
       const url = new URL(route.request().url());
       if (url.pathname===prefix+'status') {
         const shown = mode==='collecting' ? sessions.slice(0,2) : (mode==='preview' ? [] : sessions);
-        const sealed = mode==='sealed';
+        const sealed = mode==='sealed'||mode==='legacy';
         return route.fulfill({json:{
           observedAt,firstScheduledDay:shown[0] ?? null,
           targetTradingDays:30,calendarVerifiedThrough:'2026-12-31',tradingDaysInWindow:shown.length,
@@ -78,7 +82,9 @@ try {
       if (url.pathname===prefix+'review') {
         queries++;
         suppliedQuery = Object.fromEntries(url.searchParams);
-        return route.fulfill({json:report});
+        return route.fulfill({json:mode==='legacy'?report:{
+          ...report,report:{...report.report,research:{...report.report.research,commonWindowEvidence}},
+        }});
       }
       if (url.pathname===prefix+'holdings') return route.fulfill({json:{as_of:'2026-12-18',funds:{},portfolios:{}}});
       if (url.pathname===prefix+'index') return route.fulfill({json:{verifiedIndexes:0,requestedIndexes:8,indexes:{}}});
@@ -134,6 +140,12 @@ try {
     await page.getByText('缺行情 2026-12-11',{exact:true}).waitFor();
     await page.getByText('封存校验和研究范围',{exact:true}).click();
     await page.getByText(maturity.reportSha256,{exact:true}).waitFor();
+    const denominator=page.locator('dl[aria-label="封存共同窗口分母"]');
+    for(const [years,value] of Object.entries(commonWindowEvidence.cohorts)){
+      const group=denominator.getByText(years+' 年共同窗口',{exact:true}).locator('..');
+      assert.equal(await group.locator('dd').innerText(),'每组 '+value.windowCount+' 期 · '+value.comparisonCount+' 组');
+    }
+    await page.getByText(commonWindowEvidence.sha256,{exact:true}).waitFor();
     assert.equal(await page.getByRole('table',{name:'当期逐日取证'}).getByRole('row').count(),6);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(problems,[]);
@@ -143,8 +155,16 @@ try {
         style:'.skip:not(:focus) {visibility:hidden}',
       });
     }
+    mode='legacy';
+    await visit();
+    await summary.click();
+    await page.getByText('尚无结论',{exact:true}).waitFor();
+    await page.getByText('封存校验和研究范围',{exact:true}).click();
+    await page.getByText(maturity.reportSha256,{exact:true}).waitFor();
+    assert.equal(await denominator.count(),0);
+    assert.deepEqual(problems,[]);
     await page.close();
-    console.log(`${width}px · 预告、采集中、等登记、待复盘、封存展开与同一 Agent 参数通过（状态模拟）`);
+    console.log(`${width}px · 状态转换、共同窗口分母与摘要、旧版封存及 Agent 时点核验通过（隔离测试）`);
   }
 } finally {
   await browser.close();

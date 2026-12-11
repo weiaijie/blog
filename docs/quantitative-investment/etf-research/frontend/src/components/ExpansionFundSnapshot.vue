@@ -6,6 +6,7 @@ const props = defineProps<{code:string;fund:Fund;periodEnd:string;index?:IndexEv
 const knownIndex = computed(() => comparableTopTen(props.fund, props.index, props.periodEnd));
 const mainPositions = computed(() => props.fund.positions.filter(row => row.role === 'primary'));
 const otherPositions = computed(() => props.fund.positions.filter(row => row.role !== 'primary'));
+const requestedAt = computed(() => props.fund.source.requested_at ?? props.fund.source.captured_at_utc);
 const industryEntries = computed(() =>
   Object.entries(props.fund.industry_nav_fractions).sort((a,b) => Number(b[1]) - Number(a[1])));
 const markets:Record<string,string> = {CN:'境内', HK:'港股', US:'美国', SGE:'上海黄金交易所'};
@@ -23,9 +24,12 @@ const markets:Record<string,string> = {CN:'境内', HK:'港股', US:'美国', SG
       <div><dt>已核明细占净值</dt><dd>{{fraction(fund.disclosed_nav_fraction)}}</dd></div>
       <div><dt>未覆盖净值比例</dt><dd>{{fraction(fund.remaining_nav_fraction)}}</dd></div>
     </dl>
-    <p class="muted">权重分母为基金资产净值 {{amount(fund.net_assets_cny)}} 元。报告实际取回
-      <time v-if="fund.source.captured_at_utc" :datetime="fund.source.captured_at_utc">{{shanghaiClock(fund.source.captured_at_utc)}}（北京时间）</time>
+    <p class="muted">权重分母为基金资产净值 {{amount(fund.net_assets_cny)}} 元。报告请求发起于
+      <time v-if="requestedAt" :datetime="requestedAt">{{shanghaiClock(requestedAt)}}（北京时间）</time>
       <span v-else>时间未知</span>。
+      实际收报时间
+      <time v-if="fund.source.received_at" :datetime="fund.source.received_at">{{shanghaiClock(fund.source.received_at)}}（北京时间）</time>
+      <span v-else>未知</span>。
     </p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="官方披露持仓明细">
       <table>

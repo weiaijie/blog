@@ -8,7 +8,15 @@ import {
 } from '../etfExpansion';
 
 const props = defineProps<{period:ExpansionPeriod; observedAt:string; sessionLedger:ExpansionSession[]}>();
-const report = shallowRef<ExpansionReviewReport>();
+type CommonWindowEvidence = {
+  through:string;
+  sha256:string;
+  cohorts:Partial<Record<'1'|'2',{windowCount:number; comparisonCount:number}>>;
+};
+type ReviewReport = ExpansionReviewReport & {
+  research:ExpansionReviewReport['research'] & {commonWindowEvidence?:CommonWindowEvidence};
+};
+const report = shallowRef<ReviewReport>();
 const error = ref('');
 const loading = ref(false);
 let request:AbortController|undefined;
@@ -53,6 +61,8 @@ const numbers = computed(()=>{
     ...(counts.blockedAdmissionSessions===undefined ? [] : [['全池准入受阻日',counts.blockedAdmissionSessions]]),
   ];
 });
+const commonWindows = computed(()=>report.value?.research.commonWindowEvidence);
+const comparisonHorizons = ['1','2'] as const;
 
 async function load() {
   if (status.value?.state!=='sealed' || report.value || loading.value) return;
@@ -165,9 +175,21 @@ onBeforeUnmount(()=>request?.abort());
           <summary>封存校验和研究范围</summary>
           <p>当期留存的研究基线涵盖 {{report.research.pairedCases}} 组回测对照、{{report.research.holdingsFunds}} 只基金持仓和
             {{report.research.indexesVerified}} 个有核验结果的指数。它们是本期跟踪的已有证据。</p>
+          <template v-if="commonWindows">
+            <p class="muted">当期封存的共同窗口数据截至 {{commonWindows.through}}。</p>
+            <dl class="review-counts" aria-label="封存共同窗口分母">
+              <template v-for="years in comparisonHorizons" :key="years">
+                <div v-if="commonWindows.cohorts[years]">
+                  <dt>{{years}} 年共同窗口</dt>
+                  <dd>每组 {{commonWindows.cohorts[years]!.windowCount}} 期 · {{commonWindows.cohorts[years]!.comparisonCount}} 组</dd>
+                </div>
+              </template>
+            </dl>
+          </template>
           <dl class="hashes">
             <div><dt>复盘文件 SHA-256</dt><dd><code>{{status?.reportSha256}}</code></dd></div>
             <div><dt>归档清单 SHA-256</dt><dd><code>{{status?.manifestSha256}}</code></dd></div>
+            <div v-if="commonWindows"><dt>共同窗口归档 SHA-256</dt><dd><code>{{commonWindows.sha256}}</code></dd></div>
           </dl>
         </details>
       </template>

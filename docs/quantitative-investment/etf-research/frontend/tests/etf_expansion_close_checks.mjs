@@ -101,6 +101,24 @@ async function verifyCaptured(panel, status) {
   const section = panel.getByRole('region',{name:day+' 定时取证',exact:true});
   const partial = current.phases.close.coverage==='partial' ? ' · 部分来源' : '';
   await section.getByText('收盘 已收证据'+partial+' · 跨日登记 '+labels[current.phases.register.state]+'。',{exact:true}).waitFor();
+  const clocks = section.locator('.phase-clock');
+  assert.equal(await clocks.count(),2);
+  for(const [index,phase] of ['close','register'].entries()){
+    const timing=current.phases[phase];
+    const card=clocks.nth(index);
+    const times=card.locator('time');
+    assert.equal(await times.nth(0).getAttribute('datetime'),timing.dueAt);
+    await card.getByText(/北京时间/).first().waitFor();
+    if(timing.readyAt){
+      assert.equal(await times.nth(1).getAttribute('datetime'),timing.readyAt);
+      assert.equal(await card.locator('code').innerText(),timing.receipt);
+      await card.getByText('实际收报',{exact:true}).waitFor();
+    }else{
+      assert.equal(await times.count(),1);
+      assert.equal(await card.locator('code').count(),0);
+      assert.equal(await card.getByText('实际收报',{exact:true}).count(),0);
+    }
+  }
   return section;
 }
 
@@ -207,9 +225,6 @@ try {
     const panel = page.getByRole('region',{name:'交易日运行验收',exact:true});
     const refresh = panel.getByRole('button',{name:'刷新回执',exact:true});
     const agent = panel.getByRole('link',{name:/Agent 运行回执 JSON/});
-    const agentUrl = new URL(await agent.getAttribute('href'),base);
-    assert.equal(agentUrl.pathname,api+'status');
-    assert.equal(agentUrl.search,'');
     if (mode==='fixture') {
       checkCounter(initialStatus);
       assert.equal(initialStatus.latestScheduledSession,null);
@@ -221,6 +236,9 @@ try {
     await refresh.click();
     const refreshed = await result(await pending);
     const section = await verifyCaptured(panel,refreshed);
+    const agentUrl = new URL(await agent.getAttribute('href'),base);
+    assert.equal(agentUrl.pathname,api+'status');
+    assert.deepEqual(Object.fromEntries(agentUrl.searchParams),{asOf:refreshed.observedAt});
     const table = await verifyTable(section,refreshed.latestScheduledSession);
     await verifyDailyEvidence(page,section,refreshed);
     let finalState = refreshed;
@@ -235,6 +253,7 @@ try {
     } else {
       const agentStatus = await result(await page.request.get(agentUrl.href,{timeout:20000}));
       checkCounter(agentStatus);
+      assert.equal(agentStatus.observedAt,refreshed.observedAt);
       assert.deepEqual(agentStatus.latestScheduledSession,refreshed.latestScheduledSession);
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -248,7 +267,7 @@ try {
     console.log(JSON.stringify({mode,width,day,
       state:finalState.latestScheduledSession.phases.register.state,
       funds:codes.length,scheduledPairs:finalState.scheduledPairs,tradingDaysInWindow:finalState.tradingDaysInWindow,
-      tableOverflowPx:table.overflow,refreshVerified:true,agentLinkVerified:true,
+      tableOverflowPx:table.overflow,refreshVerified:true,agentLinkVerified:true,phaseClocksVerified:true,
       liveAgentCompared:mode==='live',
     }));
     await context.close();

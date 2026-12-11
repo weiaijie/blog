@@ -260,8 +260,7 @@ def answer(view, query, root, now):
         observed = observed_time(params.get('observedAt'), now)
         day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
         return index_report(root, day, observed)
-    optional = ('asOf', 'weights', 'observedAt') if view in ('lookthrough','government-bonds') else ('asOf', 'weights')
-    params = request_params(query, (), optional)
+    params = request_params(query, (), ('asOf', 'weights', 'observedAt'))
     observed = observed_time(params.get('observedAt'), now)
     day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
     weights = portfolio_weights(params['weights']) if 'weights' in params else None
@@ -274,4 +273,4 @@ def answer(view, query, root, now):
         return lookthrough(root, day, observed, weights)
     if view == 'government-bonds':
         return government_bonds(root, day, observed, weights)
-    return build(day, weights)
+    return build(day, weights, observed=observed if 'observedAt' in params else None)

@@ -11,6 +11,8 @@ TURNOVER = 'reports/2026-12-11-513100-official-turnover-proof/verification.json'
 MINUTE_CHECK = 'reports/2026-12-11-513100-official-minute-readback/verification.json'
 TRACKING = 'reports/2026-12-11-expansion-qualification/tracking.json'
 TRACKING_SHA = '126fe54f32046bd0b38c6fd80f9cb48b960ad70bc773d68274749fcaa4589572'
+TRACKING_DISCLOSURES = 'reports/2026-12-11-etf-tracking-disclosures/disclosures.json'
+TRACKING_DISCLOSURES_SHA = 'de744804d12754a6844581310a3d76fa1ddd71dc79de36c7bbf1ac64681b94a4'
 GOLD = 'reports/2026-12-11-expansion-518880/admission.json'
 UNIVERSE = 'config/etf_expansion.json'
 COMPARISONS = 'config/etf_expansion_comparisons.json'
@@ -28,7 +30,7 @@ def gate(label, status, detail, **evidence):
     return dict(label=label, status=status, detail=detail, evidence=evidence)
 
 
-def candidate_gates(price, notice, tracking, period, admitted, shortfall, turnover, gold):
+def candidate_gates(price, notice, tracking, period, manager_reports, admitted, shortfall, turnover, gold):
     liquid = price['liquidity']
     latest = max(notice['productFeeObservations'], key=lambda row: row['announced'])
     changes = notice['contractAndFeeChanges']
@@ -50,6 +52,16 @@ def candidate_gates(price, notice, tracking, period, admitted, shortfall, turnov
     if gold:
         events += f'{gold["suspension"]} 暂停实物一级申赎，{gold["resumption"]} 恢复。现金申赎和二级交易正常。'
 
+    annual, interim = (manager_reports[key] for key in ('annual2025', 'interim2026'))
+    tracking_detail = (
+        f'{period} 季报中，基金净值与基准收益相差 {tracking["gapPp"]} 个百分点。'
+        f'2025 年报和 2026 年中报的净值收益差分别为 {annual["differencePp"]}、'
+        f'{interim["differencePp"]} 个百分点。'
+    )
+    if daily := annual['reportedDailyError']:
+        tracking_detail += f'2025 年报披露日跟踪误差 {daily["trackingErrorPct"]}%。'
+    tracking_detail += '独立复算的年化跟踪误差未知。'
+
     return [
         gate('日线与量额', 'blocked' if shortfall else 'verified' if verified == expected else 'unknown',
              history, verifiedPriceVolumeDays=verified, expectedDays=expected,
@@ -62,8 +74,7 @@ def candidate_gates(price, notice, tracking, period, admitted, shortfall, turnov
              f'期内留档合同或费率变更 {len(changes)} 份。',
              latestDisclosure=latest, feeAndContractNotices=changes),
         gate('跟踪表现', 'unknown',
-             f'{period} 季报中，基金净值与基准收益相差 {tracking["gapPp"]} 个百分点。实测年化跟踪误差未知。',
-             reportPeriodEnd=period, **tracking),
+             tracking_detail, reportPeriodEnd=period, managerReports=manager_reports, **tracking),
         gate('公告、分红和折算', 'verified' if admitted else 'unknown',
              events, officialCatalogRows=notice['catalogRows'], officialDividends=dividends,
              bookedDividends=admitted['bookedDividends'] if admitted else None,
@@ -82,11 +93,15 @@ def qualification_report(root, summary, scopes, archive_path):
     notices = checked_report(root, NOTICES, provenance['additionalNoticeAuditSha256'])
     config = checked_report(root, COMPARISONS, scopes['comparisonConfigSha256'])
     tracking = checked_report(root, TRACKING, TRACKING_SHA)
+    disclosures = checked_report(root, TRACKING_DISCLOSURES, TRACKING_DISCLOSURES_SHA)
     digest = sha256((root / archive_path).read_bytes()).hexdigest()
     if digest != scopes['releaseSha256'] or len({summary['through'], prices['through'], notices['through']}) != 1:
         raise ValueError('ETF qualification archives are for different releases')
     baseline = universe['benchmarkFunds']
     candidates = {fund['code'] for fund in universe['candidates']}
+    if (set(disclosures['funds']) != candidates
+            or disclosures['verifiedComparativeRows'] != len(candidates) * 2):
+        raise ValueError('ETF tracking disclosures do not cover the registered candidates')
     pairs = {}
     for pair in config['comparisons']:
         code, = set(pair['weights']) & candidates
@@ -113,6 +128,7 @@ def qualification_report(root, summary, scopes, archive_path):
             dict(label='价格、量额与流动性', path=PRICES),
             dict(label='官方公告与登记', path=NOTICES),
             dict(label='同期季报跟踪核对', path=TRACKING),
+            dict(label='年报和中报跟踪原件', path=TRACKING_DISCLOSURES),
         ]
         if code == '513100' and shortfall:
             detail = checked_report(root, TURNOVER, '95dcfb318ba91637fda9db5098c2a57c9b7de38fb8a38252cf6910ce73e2b2e3')
@@ -134,7 +150,7 @@ def qualification_report(root, summary, scopes, archive_path):
             sources.append(dict(label='黄金一级申赎调整', path=GOLD))
         row = dict(code=code, name=fund['index'], status=state,
                    gates=candidate_gates(price, notice, tracking['funds'][code], tracking['reportPeriodEnd'],
-                                         admitted, shortfall, turnover, gold),
+                                         disclosures['funds'][code], admitted, shortfall, turnover, gold),
                    sources=sources)
         if published:
             if (admitted['fromDate'] != published['firstSession'] or admitted['through'] != published['lastSession']
