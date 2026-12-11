@@ -4,7 +4,8 @@ from datetime import date, timedelta, timezone
 import json
 from pathlib import Path
 
-from collect_etf_expansion import (ROOT, close_jobs, close_result, fund_universe, quote_observation,
+from collect_etf_expansion import (EXTRA_RETRY_STAGE, ROOT, additional_sohu_retries, close_jobs,
+                                  close_result, fund_universe, quote_observation,
                                   register_jobs, registration_checks, registration_intersects,
                                   registration_scope, REGISTER_TARGETS, sohu_retries, successful)
 from etf_expansion_status import scheduled
@@ -20,7 +21,10 @@ def records_for(folder, jobs, start, ready):
             raise ValueError('Unexpected retry archive')
         return {}
     verify_bundle(folder)
-    rows = read(folder / 'requests.json')
+    return checked_records(folder, jobs, read(folder / 'requests.json'), start, ready)
+
+
+def checked_records(folder, jobs, rows, start, ready):
     if len(rows) != len(jobs):
         raise ValueError('Unexpected close request count')
     records = {}
@@ -58,13 +62,39 @@ def verify_scope(root, bundle, phase, require_scheduled):
 
 def verify_close(root, bundle, require_scheduled=False):
     day, prior, start, ready, scheduled_source, result = verify_scope(root, bundle, 'close', require_scheduled)
+    started = read(bundle / 'started.json')
+    if 'closePlanVersion' not in started and 'closePlanVersion' not in result:
+        version = 1
+    elif (type(started.get('closePlanVersion')) is int and type(result.get('closePlanVersion')) is int
+          and started['closePlanVersion'] == result['closePlanVersion'] == 2):
+        version = 2
+    else:
+        raise ValueError('Unknown or inconsistent expansion close plan version')
     window_start = prior[-1] + timedelta(days=1)
     funds = fund_universe(root)
     raw, retry = bundle/'primary', bundle/'retries'
     primary = records_for(raw, close_jobs(funds, day, window_start), start, ready)
     first_sohu = {fund['code']: quote_observation(raw, primary['sohu_'+fund['code']],
                                                  'sohu', fund['code'], day) for fund in funds}
-    retries = records_for(retry, sohu_retries(day, window_start, first_sohu), start, ready)
+    first_jobs = sohu_retries(day, window_start, first_sohu)
+    additional = []
+    if version == 2 and first_jobs:
+        verify_bundle(retry)
+        captured = read(retry / 'requests.json')
+        retries = checked_records(retry, first_jobs, captured[:len(first_jobs)], start, ready)
+        more = additional_sohu_retries(day, window_start, first_sohu, retries, retry)
+        earliest = max(instant(row['requested_at_utc']) for row in retries.values())
+        retries.update(checked_records(retry, more, captured[len(first_jobs):], earliest, ready))
+        additional = [job['name'] for job in more]
+    else:
+        retries = records_for(retry, first_jobs, start, ready)
+    details = {}
+    if version == 2:
+        if result.get('additionalSohuRequests') != additional or (bundle / EXTRA_RETRY_STAGE).exists():
+            raise ValueError('Recorded additional Sohu requests differ from the close plan')
+        details.update(closePlanVersion=version, additionalSohuRequests=additional)
+    elif 'additionalSohuRequests' in result:
+        raise ValueError('Legacy close plan cannot include additional Sohu requests')
     checks = close_result(funds, day, window_start, raw, retry, primary, retries, first_sohu)
     requests = [*primary.values(), *retries.values()]
     if (checks != result['checks'] or len(requests) != result['tryCount']
@@ -76,7 +106,7 @@ def verify_close(root, bundle, require_scheduled=False):
                 volumeAgreement=sum(row['volume']['status']=='confirmed' for row in checks.values()),
                 verifiedCatalogs=sum(row['catalog']['status']=='complete' for row in checks.values()),
                 completeFundCount=sum(row['marketEvidenceReady'] for row in checks.values()),
-                receiptManifestSha256=sha(bundle/'manifest.json'), researchAdmission=False)
+                receiptManifestSha256=sha(bundle/'manifest.json'), researchAdmission=False, **details)
 
 
 def verify_registration(root, bundle, require_scheduled=False):

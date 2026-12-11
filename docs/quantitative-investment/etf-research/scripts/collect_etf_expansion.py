@@ -1,5 +1,6 @@
 """Collect dated ETF expansion evidence without updating accounts or research versions."""
 import argparse
+from calendar import monthrange
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 from hashlib import sha256
@@ -8,6 +9,7 @@ import logging
 import os
 from pathlib import Path
 import re
+from shutil import copyfileobj
 import sys
 from urllib.parse import urlencode
 from uuid import uuid4
@@ -24,7 +26,7 @@ from etf_research.exchange_calendar import calendar_at
 from etf_research.forward_timer import capture_service_clock, confirmed_service_activation
 from etf_research.official_history import parse_dayk
 from etf_research.policy_events import TZ
-from etf_research.publication import create, lock, read, seal, verify_bundle
+from etf_research.publication import atomic, create, lock, read, seal, sha, verify_bundle
 
 TIMER = 'etf-research-expansion.timer'
 SERVICE = 'etf-research-expansion.service'
@@ -36,6 +38,8 @@ PAGE = {'pageHelp.pageSize': 1000, 'pageHelp.pageNo': 1, 'pageHelp.beginPage': 1
         'pageHelp.endPage': 1, 'pageHelp.cacheSize': 1}
 REGISTRATION_VERSION = 2
 REGISTER_TARGETS = {1: ('513500',), 2: ('513500', '513100')}
+CLOSE_PLAN_VERSION = 2
+EXTRA_RETRY_STAGE = 'additional-sohu-capture'
 
 
 def clock():
@@ -210,6 +214,53 @@ def sohu_retries(day, window_start, observations):
             for start in dict.fromkeys(starts) if start != window_start - timedelta(days=28)]
 
 
+def additional_sohu_retries(day, window_start, observations, retries, folder):
+    previous_year = day.year - 3
+    starts = {
+        '511010': day.replace(month=1, day=1),
+        '512100': day - timedelta(days=88),
+        '513180': day.replace(day=1) - timedelta(days=1),
+        '511160': day.replace(year=previous_year, day=min(day.day, monthrange(previous_year, day.month)[1])),
+    }
+    resolved = set()
+    for name, row in retries.items():
+        _, code, _ = name.split('_')
+        if code in starts and quote_observation(folder, row, 'sohu', code, day)[0]['state'] == 'present':
+            resolved.add(code)
+    jobs = []
+    primary_start = window_start - timedelta(days=28)
+    for code, (observed, _, _) in observations.items():
+        if code not in starts or code in resolved or observed['state'] == 'present':
+            continue
+        start = starts[code]
+        name = f'sohu_{code}_{start:%Y%m%d}'
+        if start != primary_start and name not in retries:
+            jobs.append(sohu(code, start, day, name))
+    return jobs
+
+
+def capture_additional_sohu(retried, jobs, retries):
+    # Stage the extra wave separately so a technical failure keeps both waves' raw evidence.
+    staging = retried.parent / EXTRA_RETRY_STAGE
+    capture(jobs, staging)
+    verify_bundle(staging)
+    verify_bundle(retried)
+    extra_rows = read(staging / 'requests.json')
+    for row in extra_rows:
+        body = row['name'] + '.body'
+        with (staging / body).open('rb') as source, (retried / body).open('xb') as target:
+            copyfileobj(source, target)
+    atomic(retried / 'requests.json', [*retries.values(), *extra_rows])
+    atomic(retried / 'manifest.json', {
+        path.name: sha(path) for path in sorted(retried.iterdir()) if path.name != 'manifest.json'
+    })
+    verify_bundle(retried)
+    for path in staging.iterdir():
+        path.unlink()
+    staging.rmdir()
+    return {row['name']: row for row in extra_rows}
+
+
 def close_result(rows, day, window_start, raw, retry, primary, retries, primary_sohu):
     checks = {}
     for fund in rows:
@@ -286,8 +337,11 @@ def collect(root, out, day, phase, timer_evidence=None):
     window_start = prior[-1] + timedelta(days=1)
 
     out.mkdir(parents=True, exist_ok=False)
-    create(out / 'started.json', dict(day=str(day), phase=phase, startedAt=observed.isoformat(),
-                                     calendarSha256=calendar.digest, timerEvidence=timer_evidence))
+    started = dict(day=str(day), phase=phase, startedAt=observed.isoformat(),
+                   calendarSha256=calendar.digest, timerEvidence=timer_evidence)
+    if phase == 'close':
+        started['closePlanVersion'] = CLOSE_PLAN_VERSION
+    create(out / 'started.json', started)
     try:
         result = collect_responses(out, rows, day, phase, prior[0], window_start, timer_evidence is None)
     except (OSError, ValueError, KeyError, TypeError) as failure:
@@ -307,6 +361,7 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
     capture(jobs, raw)
     primary = {row['name']: row for row in read(raw / 'requests.json')}
     retries = {}
+    details = {}
     if phase == 'close':
         primary_sohu = {fund['code']: quote_observation(raw, primary['sohu_' + fund['code']],
                                                       'sohu', fund['code'], day) for fund in rows}
@@ -314,13 +369,17 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
         if fallback:
             capture(fallback, retried)
             retries = {row['name']: row for row in read(retried / 'requests.json')}
+        more = additional_sohu_retries(day, window_start, primary_sohu, retries, retried)
+        if more:
+            retries.update(capture_additional_sohu(retried, more, retries))
         checks = close_result(rows, day, window_start, raw, retried, primary, retries, primary_sohu)
+        details.update(closePlanVersion=CLOSE_PLAN_VERSION, additionalSohuRequests=[job['name'] for job in more])
     else:
         checks, _ = registration_checks(raw, primary, REGISTRATION_VERSION, day)
     return dict(day=str(day), phase=phase, state='evidence_collected', checks=checks,
                 readyAt=clock().isoformat(), manual=manual, tryCount=len(primary) + len(retries),
                 failedAttempts=[row['name'] for row in [*primary.values(), *retries.values()] if not successful(row)],
-                researchAdmission=False)
+                researchAdmission=False, **details)
 
 
 def publish_ready_reviews(root):

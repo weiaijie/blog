@@ -12,9 +12,12 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import collect_etf_expansion as expansion
-from etf_expansion_status import completed_phases, phase_summary
+from etf_expansion_status import completed_phases, phase_summary, read_attempts
 from etf_research.publication import create, read, seal, verify_bundle
-from verify_etf_expansion_close import verify_registration
+from verify_etf_expansion_close import verify_close, verify_registration
+
+
+SCHEDULED_CLOSE = ROOT / 'data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603'
 
 
 class ExpansionCaptureTests(unittest.TestCase):
@@ -80,7 +83,121 @@ class ExpansionCaptureTests(unittest.TestCase):
         self.assertEqual(check['catalog']['count'], 0)
         self.assertEqual(check['quoteChecks']['sohu'][0]['state'], 'missing_target_day')
         self.assertEqual(check['quoteChecks']['sohu'][0]['latestDay'], str(previous))
+        self.assertEqual(result['additionalSohuRequests'], [])
         self.assertFalse(result['researchAdmission'])
+
+    def test_real_scheduled_close_without_version_reproduces_as_legacy(self):
+        result = verify_close(ROOT, SCHEDULED_CLOSE, require_scheduled=True)
+        self.assertEqual(result, dict(
+            day='2026-12-11', scheduled=True, readyAt='2026-12-11T09:30:03.209044+00:00',
+            sourceRequests=72, sourceRetries=24, funds=12, priceAgreement=7, volumeAgreement=12,
+            verifiedCatalogs=12, completeFundCount=7,
+            receiptManifestSha256='02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09',
+            researchAdmission=False))
+
+    def test_additional_sohu_plan_skips_used_windows_and_clamps_leap_day(self):
+        missing = ({'state': 'transport_failed'}, None, None)
+        observations = {code: missing for code in ('511010', '511160', '518880')}
+        target = date(2028, 2, 29)
+        jobs = expansion.additional_sohu_retries(target, target, observations, {}, None)
+        self.assertEqual([row['name'] for row in jobs], ['sohu_511010_20280101', 'sohu_511160_20250228'])
+        target = date(2028, 1, 29)
+        jobs = expansion.additional_sohu_retries(target, target, observations, {}, None)
+        self.assertEqual([row['name'] for row in jobs], ['sohu_511160_20250129'])
+        target = date(2027, 1, 1)
+        jobs = expansion.sohu_retries(target, target, observations)
+        retries = {job['name']: dict(job, status=503, requested_at_utc='2027-01-01T09:30:00Z') for job in jobs}
+        jobs = expansion.additional_sohu_retries(target, target, observations, retries, None)
+        self.assertEqual([row['name'] for row in jobs], ['sohu_511160_20240101'])
+
+    def test_versioned_close_replays_extra_wave_only_for_unresolved_eligible_funds(self):
+        # Replay sealed bytes in a temporary manual fixture. The later positive response
+        # is supplied at a simulated time here only to exercise successful collection.
+        started = datetime.fromisoformat(read(SCHEDULED_CLOSE / 'started.json')['startedAt'])
+        ready = started + timedelta(seconds=5)
+        target = date(2026, 12, 11)
+        positive = 'sohu_512100_20260914'
+        later_body = ROOT / ('data/snapshots/20261211T094048Z-expansion-close-sohu-followup/' + positive + '.body')
+        blocked = (SCHEDULED_CLOSE / 'primary/sohu_512100.body').read_bytes()
+        expected = ['sohu_511010_20260101', positive, 'sohu_513180_20261130', 'sohu_511160_20231211']
+        attempted = []
+
+        def reply(jobs, folder):
+            attempted.append([job['name'] for job in jobs])
+            folder.mkdir()
+            records = []
+            for job in jobs:
+                name = job['name']
+                if folder.name == expansion.EXTRA_RETRY_STAGE:
+                    content = later_body.read_bytes() if name == positive else blocked
+                    row = dict(job, status=200 if name == positive else 503, exit_code=0, error='',
+                               effective_url=job['url'], requested_at_utc=(ready - timedelta(seconds=1)).isoformat(),
+                               bytes=len(content), sha256=sha256(content).hexdigest())
+                else:
+                    source = SCHEDULED_CLOSE / folder.name
+                    row = next(row for row in read(source / 'requests.json') if row['name'] == name)
+                    content = (source / (name + '.body')).read_bytes()
+                records.append(row)
+                (folder / (name + '.body')).write_bytes(content)
+            create(folder / 'requests.json', records)
+            seal(folder)
+
+        def replace_json(path, value):
+            path.unlink()
+            create(path, value)
+
+        def reseal(folder):
+            (folder / 'manifest.json').unlink()
+            seal(folder)
+
+        with (TemporaryDirectory() as temp, patch.object(expansion, 'clock', side_effect=[started, ready]),
+              patch.object(expansion, 'capture', side_effect=reply)):
+            fixture = Path(temp)
+            out = fixture / 'data/snapshots/etf-expansion-fixture'
+            result = expansion.collect(ROOT, out, target, 'close')
+            self.assertEqual([len(wave) for wave in attempted], [48, 24, 4])
+            self.assertEqual(attempted[-1], expected)
+            self.assertEqual(result['additionalSohuRequests'], expected)
+            self.assertEqual(read(out / 'started.json')['closePlanVersion'], 2)
+            self.assertTrue(result['checks']['512100']['marketEvidenceReady'])
+            self.assertFalse(result['checks']['511010']['marketEvidenceReady'])
+            self.assertFalse(result['checks']['518880']['marketEvidenceReady'])
+            self.assertFalse(result['researchAdmission'])
+            replay = verify_close(ROOT, out)
+            self.assertEqual(replay['priceAgreement'], 8)
+            self.assertEqual(replay['sourceRequests'], 76)
+            self.assertEqual(replay['additionalSohuRequests'], expected)
+            status = read_attempts(fixture, ready)[target][0]
+            self.assertEqual((status['requestCount'], status['retryCount'], len(status['failedAttempts'])), (76, 28, 32))
+
+            for name, key, value, error in (
+                ('started.json', 'closePlanVersion', True, 'inconsistent expansion close plan version'),
+                ('result.json', 'additionalSohuRequests', expected[:-1], 'additional Sohu requests differ'),
+            ):
+                original = read(out / name)
+                replace_json(out / name, {**original, key: value})
+                reseal(out)
+                with self.assertRaisesRegex(ValueError, error):
+                    verify_close(ROOT, out)
+                replace_json(out / name, original)
+                reseal(out)
+
+            retry_folder = out / 'retries'
+            request_path = retry_folder / 'requests.json'
+            rows = read(request_path)
+            premature = {**rows[-1], 'requested_at_utc': started.isoformat()}
+            replace_json(request_path, [*rows[:-1], premature])
+            reseal(retry_folder)
+            reseal(out)
+            with self.assertRaisesRegex(ValueError, 'request identity or availability differs'):
+                verify_close(ROOT, out)
+            replace_json(request_path, rows)
+
+            (retry_folder / (positive + '.body')).write_bytes(b'altered')
+            reseal(retry_folder)
+            reseal(out)
+            with self.assertRaisesRegex(ValueError, 'response hash or size differs'):
+                verify_close(ROOT, out)
 
     def test_volume_mismatch_blocks_using_exact_registered_gate(self):
         target = date(2025, 4, 7)
