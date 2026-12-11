@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "targetDate": "2026-09-30",
+  "checkedAt": "2026-12-11T15:22:00.407634+00:00",
+  "publicReportCenter": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+  "outcome": "unknown",
+  "cases": {
+    "hsi": {
+      "indexCode": "00001.00",
+      "indexName": "Hang Seng Index",
+      "verifiedTargetWeights": null,
+      "currentTopTen": {
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2?data=top10&indexCode=00001.00&language=en-hk",
+        "method": "GET",
+        "status": 200,
+        "type": "fetch",
+        "observedAt": "2026-12-11T15:16:50.349Z",
+        "sha256": "1bfff1d187704e92f72d50925e1c7b11f6c74d7749d8664367295dc638c8ee3b",
+        "path": "hsi-top10.body",
+        "fields": [
+          "changePercentage",
+          "changeValue",
+          "exchangeListed",
+          "indexPointContribution",
+          "isin",
+          "price",
+          "stockCode",
+          "stockName",
+          "tradeDate",
+          "tradingCurrency",
+          "weightOrder"
+        ],
+        "rowCount": 10,
+        "tradeDate": "2026-12-10"
+      },
+      "officialReportCenter": {
+        "observedAt": "2026-12-11T15:20:24.658Z",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/series/metadata/v2?data=dailyReport&seriesCode=hsi",
+        "status": 200,
+        "contentType": "application/json",
+        "sha256": "102c322d7d212704bc083e7e52ca0932c3d2676be3d20d1ea0745207019c95ea",
+        "path": "hsi-report-catalog.body",
+        "visibleMonthEndOptions": [
+          "30-11-2026"
+        ],
+        "constituentReportCount": 30,
+        "earliest": "2026-11-02",
+        "latest": "2026-12-11",
+        "targetListed": false,
+        "chooser": "hsi-official-report-ui.json",
+        "chooserSha256": "948c7f7601c2fc8a696ce8b108005d5e15c8146b63ed6d6fc5b448890ca228d2"
+      },
+      "officialPositiveControl": {
+        "observedAt": "2026-12-11T15:20:25.551Z",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Nov26.pdf",
+        "status": 200,
+        "contentType": "application/pdf",
+        "sha256": "32ffc76c96c65fd6867d9d85da39a09c8bc17f1abc7f3ca3b5d6998c8c5d15f3",
+        "tradeDate": "2026-11-30",
+        "pageCount": 10,
+        "field": "Weighting (%)",
+        "denominator": "index weighting",
+        "targetMatch": false,
+        "projectEvidence": "reports/2026-12-11-etf-index-followup/20261211T081008Z-hsi-reports/requests.json",
+        "projectRecord": "hsi_november_positive",
+        "bodyIncluded": false
+      },
+      "earlierTargetPathCheck": {
+        "name": "hsi_september_public_name_check",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Sep26.pdf",
+        "referer": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+        "requested_at_utc": "2026-12-11T08:10:08.577725+00:00",
+        "status": 404,
+        "effective_url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Sep26.pdf",
+        "exit_code": 0,
+        "error": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "projectEvidence": "reports/2026-12-11-etf-index-followup/20261211T081008Z-hsi-reports/requests.json"
+      }
+    },
+    "hstech": {
+      "indexCode": "02083.00",
+      "indexName": "Hang Seng TECH Index",
+      "verifiedTargetWeights": null,
+      "currentTopTen": {
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2?data=top10&indexCode=02083.00&language=en-hk",
+        "method": "GET",
+        "status": 200,
+        "type": "fetch",
+        "observedAt": "2026-12-11T15:16:50.633Z",
+        "sha256": "fd570bbeaa97458b2421a043a803a09a2dd5f77d4bf11fea0fc7220fbf20caaf",
+        "path": "hstech-top10.body",
+        "fields": [
+          "changePercentage",
+          "changeValue",
+          "exchangeListed",
+          "indexPointContribution",
+          "isin",
+          "price",
+          "stockCode",
+          "stockName",
+          "tradeDate",
+          "tradingCurrency",
+          "weightOrder"
+        ],
+        "rowCount": 10,
+        "tradeDate": "2026-12-10"
+      },
+      "officialReportCenter": {
+        "observedAt": "2026-12-11T15:20:25.356Z",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/series/metadata/v2?data=dailyReport&seriesCode=hstech",
+        "status": 200,
+        "contentType": "application/json",
+        "sha256": "7de9abc38a3669a008a3e05929f4d12fa5085ad81e6456749d33bf65b4801620",
+        "path": "hstech-report-catalog.body",
+        "visibleMonthEndOptions": [
+          "30-11-2026"
+        ],
+        "constituentReportCount": 30,
+        "earliest": "2026-11-02",
+        "latest": "2026-12-11",
+        "targetListed": false,
+        "chooser": "hstech-official-report-ui.json",
+        "chooserSha256": "a38d6ee9a3bbcb21ed83bb840271b732d369245e45ed6651e279e06bd88b50ca"
+      },
+      "officialPositiveControl": {
+        "observedAt": "2026-12-11T15:20:26.445Z",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_30Nov26.pdf",
+        "status": 200,
+        "contentType": "application/pdf",
+        "sha256": "33e89e5a5445c21b66f0a20aa9c8abab79e688d7fa78f466f21daa713168987b",
+        "tradeDate": "2026-11-30",
+        "pageCount": 3,
+        "field": "Weighting (%)",
+        "denominator": "index weighting",
+        "targetMatch": false,
+        "projectEvidence": "reports/2026-12-11-etf-index-followup/20261211T081008Z-hsi-reports/requests.json",
+        "projectRecord": "hstech_november_positive",
+        "bodyIncluded": false
+      },
+      "earlierTargetPathCheck": {
+        "name": "hstech_september_public_name_check",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_30Sep26.pdf",
+        "referer": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+        "requested_at_utc": "2026-12-11T08:10:08.577725+00:00",
+        "status": 404,
+        "effective_url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_30Sep26.pdf",
+        "exit_code": 0,
+        "error": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "projectEvidence": "reports/2026-12-11-etf-index-followup/20261211T081008Z-hsi-reports/requests.json"
+      }
+    }
+  },
+  "index360Anonymous": {
+    "index360_hstech": {
+      "startingUrl": "https://www.hsi.com.hk/index360/eng/indexes/?id=02083.00",
+      "title": "Login | Hang Seng INdex360",
+      "loginRequired": true,
+      "observations": [
+        {
+          "url": "https://www.hsi.com.hk/index360/eng/indexes/?id=02083.00",
+          "status": 200,
+          "observedAt": "2026-12-11T15:16:45.641Z",
+          "sha256": "aafc202b6c53c1a4dcc92a4552c27162a2d5cbb7050ccf354e40a602b83305a4"
+        },
+        {
+          "url": "https://www.hsi.com.hk/en-hk/index360/login/",
+          "status": 200,
+          "observedAt": "2026-12-11T15:16:47.779Z",
+          "sha256": "3476b629464d97514dddf98de79022d57fcc562d9c291b766ceb98d9afb3fd87"
+        }
+      ]
+    },
+    "index360_control": {
+      "startingUrl": "https://www.hsi.com.hk/index360/eng/indexes/?id=00014.00",
+      "title": "Login | Hang Seng INdex360",
+      "loginRequired": true,
+      "observations": [
+        {
+          "url": "https://www.hsi.com.hk/index360/eng/indexes/?id=00014.00",
+          "status": 200,
+          "observedAt": "2026-12-11T15:16:45.673Z",
+          "sha256": "19c0517f9b0fd03dcb89ca420562814492b1b96c06ed83ba0f76e2e1d67b8602"
+        },
+        {
+          "url": "https://www.hsi.com.hk/en-hk/index360/login/",
+          "status": 200,
+          "observedAt": "2026-12-11T15:16:47.908Z",
+          "sha256": "3476b629464d97514dddf98de79022d57fcc562d9c291b766ceb98d9afb3fd87"
+        }
+      ]
+    }
+  },
+  "basis": "Index weights denominator; date must match target exactly."
+}

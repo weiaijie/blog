@@ -1,0 +1,75 @@
+{
+  "provider": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+  "slug": "hsi",
+  "traces": [
+    {
+      "label": "comboboxes",
+      "value": [
+        {
+          "holder": "react-select-value-placeholder",
+          "disabled": false,
+          "outer": "Search By Series"
+        },
+        {
+          "holder": "react-select-value-placeholder",
+          "disabled": true,
+          "outer": "Please select date"
+        }
+      ]
+    },
+    {
+      "label": "seriesOptions",
+      "value": [
+        "Hang Seng Index and Sub-indexes"
+      ]
+    },
+    {
+      "label": "monthOptions",
+      "value": [
+        "30-11-2026"
+      ]
+    },
+    {
+      "label": "wanted",
+      "value": null
+    },
+    {
+      "label": "download",
+      "value": {
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Nov26.pdf",
+        "suggestedFilename": "con_30Nov26.pdf",
+        "bytes": 130499,
+        "sha256": "32ffc76c96c65fd6867d9d85da39a09c8bc17f1abc7f3ca3b5d6998c8c5d15f3",
+        "observedAt": "2026-12-11T15:20:26.424Z"
+      }
+    }
+  ],
+  "records": [
+    {
+      "observedAt": "2026-12-11T15:20:23.664Z",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/series/metadata/v2?data=allSeries&language=en-hk",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "a77e30595f0b796e56a6c1ab902322c7031a30bb821f8a370e61e7fe57dc75c4",
+      "bodyIncluded": false
+    },
+    {
+      "observedAt": "2026-12-11T15:20:24.658Z",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/series/metadata/v2?data=dailyReport&seriesCode=hsi",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "102c322d7d212704bc083e7e52ca0932c3d2676be3d20d1ea0745207019c95ea",
+      "path": "hsi-report-catalog.body"
+    },
+    {
+      "observedAt": "2026-12-11T15:20:25.551Z",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Nov26.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "sha256": "32ffc76c96c65fd6867d9d85da39a09c8bc17f1abc7f3ca3b5d6998c8c5d15f3",
+      "bodyIncluded": false,
+      "projectEvidence": "reports/2026-12-11-etf-index-followup/20261211T081008Z-hsi-reports/requests.json",
+      "projectRecord": "hsi_november_positive"
+    }
+  ]
+}

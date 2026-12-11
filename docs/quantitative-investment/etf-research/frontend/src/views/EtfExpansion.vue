@@ -3,6 +3,7 @@ import {computed, onBeforeUnmount, onMounted, ref, shallowRef} from 'vue';
 import {getJson} from '../state';
 import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
+import ExpansionHoldingsChanges from '../components/ExpansionHoldingsChanges.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
 import ExpansionQualifications from '../components/ExpansionQualifications.vue';
@@ -311,6 +312,7 @@ onBeforeUnmount(() => {
     <div v-show="section==='fund'">
       <ExpansionFundSnapshot v-if="fund" :code="fundCode" :fund="fund"
         :period-end="holdings.period_end" :index="index" :index-error="indexError" />
+      <ExpansionHoldingsChanges v-if="fund" :code="fundCode" />
     </div>
     <div v-show="section==='portfolio'">
       <ExpansionPortfolio :key="holdings.as_of" :report="holdings" :requested="custom"

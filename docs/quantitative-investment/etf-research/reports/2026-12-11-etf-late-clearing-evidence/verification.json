@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "valuationDate": "2026-12-11",
+  "researchOnly": true,
+  "changesOfficialLedger": false,
+  "evidenceReceivedThrough": "2026-12-11T15:18:37.809724+00:00",
+  "independentNextRegistrationDueAt": "2026-12-12T08:15:00+08:00",
+  "independentRegistrationEvidence": null,
+  "nextShenzhenFinalShareCount": null,
+  "clearing": {
+    "2026-12-10": {
+      "count": 941,
+      "shares": {
+        "510300": "59447287700.00",
+        "511010": "75676300.00",
+        "513100": "9684610600.00",
+        "513180": "90031759500.00",
+        "513500": "10684638600.00"
+      },
+      "source": {
+        "name": "shares_20261210",
+        "requestedAt": "2026-12-11T15:16:09.358363+00:00",
+        "receivedAt": "2026-12-11T15:16:09.488358+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-10&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+        "status": 200,
+        "sha256": "94bce09055858e81e51aba3adce9f12f87ca2b25665cab6beb5fdc0cfe8002ef"
+      }
+    },
+    "2026-12-11": {
+      "count": 941,
+      "shares": {
+        "510300": "59775787700.00",
+        "511010": "77236300.00",
+        "513100": "9684610600.00",
+        "513180": "90054759500.00",
+        "513500": "10684638600.00"
+      },
+      "source": {
+        "name": "shares_20261211",
+        "requestedAt": "2026-12-11T15:16:09.359054+00:00",
+        "receivedAt": "2026-12-11T15:16:09.482494+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-11&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+        "status": 200,
+        "sha256": "d234c422eda14a3d59cc4e5aced9ded2cd15ebfeb00f754ddfdcdd436d923fb1"
+      }
+    }
+  },
+  "domesticEstimates": {
+    "510300": {
+      "previousShares": "59447287700.00",
+      "shares": "59775787700.00",
+      "changeShares": "328500000.00",
+      "unitNavCny": "4.0640",
+      "estimatedNetSubscriptionCny": "1335024000.000000",
+      "publishedAt": null,
+      "positiveInputsReceivedBy": "2026-12-11T15:16:09.500670+00:00",
+      "regulatorCrossCheckReceivedBy": "2026-12-11T15:16:09.542181+00:00",
+      "fundManagerSource": {
+        "name": "nav_510300",
+        "requestedAt": "2026-12-11T15:16:09.362215+00:00",
+        "receivedAt": "2026-12-11T15:16:09.500670+00:00",
+        "url": "https://www.huatai-pb.com/common-web/chart/fundnettable/getFundNetTableJson?fundcode=510300&from=2026-12-10&to=2026-12-11&pages=1-10&siteId=9496d23c648f4a72a79150c3f2ac669b",
+        "status": 200,
+        "sha256": "334b0d902a690094c94eed05d09fa311397d1a38aa3fd074c5c4b0c5750b5d64"
+      },
+      "scope": "isolated later evidence; no update to the scheduled training ledger"
+    },
+    "511010": {
+      "previousShares": "75676300.00",
+      "shares": "77236300.00",
+      "changeShares": "1560000.00",
+      "unitNavCny": "141.926",
+      "estimatedNetSubscriptionCny": "221404560.00000",
+      "publishedAt": null,
+      "positiveInputsReceivedBy": "2026-12-11T15:16:09.482494+00:00",
+      "regulatorCrossCheckReceivedBy": "2026-12-11T15:16:09.546093+00:00",
+      "fundManagerSource": {
+        "name": "nav_511010_20261214",
+        "requestedAt": "2026-12-11T15:16:09.362372+00:00",
+        "receivedAt": "2026-12-11T15:16:09.431503+00:00",
+        "url": "https://m.gtfund.com/cochin/etf/download/511010/20261214",
+        "status": 200,
+        "sha256": "e68842378673cd2780d3983e3aaca9960ba9897e7a6e157fc9ec53d097561d5b"
+      },
+      "scope": "isolated later evidence; no update to the scheduled training ledger"
+    }
+  },
+  "szseScale": {
+    "code": "159920",
+    "priorShares": "5425559200.00",
+    "provisionalShares": "5413559200.00",
+    "provisionalChangeShares": "-12000000.00",
+    "currentClearedShares": null,
+    "sources": [
+      {
+        "name": "szse_prev",
+        "requestedAt": "2026-12-11T15:18:37.604330+00:00",
+        "receivedAt": "2026-12-11T15:18:37.756847+00:00",
+        "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&jjlb=ETF&txtDm=159920&PAGENO=1&txtStart=2026-12-10&txtEnd=2026-12-10",
+        "status": 200,
+        "sha256": "aab31e73c19531aca6ce48edb9b67e1de620d0afd617088fff4ee97e7d49599f"
+      },
+      {
+        "name": "szse_current",
+        "requestedAt": "2026-12-11T15:18:37.602429+00:00",
+        "receivedAt": "2026-12-11T15:18:37.754043+00:00",
+        "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&jjlb=ETF&txtDm=159920&PAGENO=1&txtStart=2026-12-11&txtEnd=2026-12-11",
+        "status": 200,
+        "sha256": "2eed1b35abdc5da695975ffa0adedea1e1da5017f9e8da5d131d4708d106200d"
+      },
+      {
+        "name": "szse_both",
+        "requestedAt": "2026-12-11T15:18:37.604045+00:00",
+        "receivedAt": "2026-12-11T15:18:37.755041+00:00",
+        "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&jjlb=ETF&txtDm=159920&PAGENO=1&txtStart=2026-12-10&txtEnd=2026-12-11",
+        "status": 200,
+        "sha256": "17b810168eeaeb2f01a9f41cc4ab4a162f9b1dabbf368afec5482cce725e45f9"
+      }
+    ]
+  },
+  "szseInitialFailures": [
+    {
+      "name": "prev",
+      "requestedAt": "2026-12-11T15:17:35.731535+00:00",
+      "receivedAt": "2026-12-11T15:17:35.878183+00:00",
+      "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159920&PAGENO=1&txtStart=2026-12-10&txtEnd=2026-12-10",
+      "status": 403,
+      "sha256": "d5086c31d9a9d3da1e5a28e3c5f516c997b4508b20dee99ccda33b1b75d3976b"
+    },
+    {
+      "name": "current",
+      "requestedAt": "2026-12-11T15:17:35.731338+00:00",
+      "receivedAt": "2026-12-11T15:17:35.878243+00:00",
+      "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159920&PAGENO=1&txtStart=2026-12-11&txtEnd=2026-12-11",
+      "status": 403,
+      "sha256": "d5086c31d9a9d3da1e5a28e3c5f516c997b4508b20dee99ccda33b1b75d3976b"
+    },
+    {
+      "name": "both",
+      "requestedAt": "2026-12-11T15:17:35.733386+00:00",
+      "receivedAt": "2026-12-11T15:17:35.860570+00:00",
+      "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159920&PAGENO=1&txtStart=2026-12-10&txtEnd=2026-12-11",
+      "status": 403,
+      "sha256": "d5086c31d9a9d3da1e5a28e3c5f516c997b4508b20dee99ccda33b1b75d3976b"
+    }
+  ],
+  "navFromRegulator": {
+    "159920": {
+      "2026-12-11": {
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "navCny": "1.3127"
+          }
+        ],
+        "source": {
+          "name": "eid_159920_11",
+          "requestedAt": "2026-12-11T15:16:09.365279+00:00",
+          "receivedAt": "2026-12-11T15:16:09.470090+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22159920%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "43a2b43b743964c35e202fdb98db82ec7829390bfb3a22e564186fd6e4ab9772"
+        }
+      }
+    },
+    "510300": {
+      "2026-12-11": {
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "navCny": "4.0640"
+          }
+        ],
+        "source": {
+          "name": "eid_510300_11",
+          "requestedAt": "2026-12-11T15:16:09.421469+00:00",
+          "receivedAt": "2026-12-11T15:16:09.542181+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22510300%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "ae740e84b0502ea4db5ebb238dbfa8ccf44f54bfb62a8477f5eccdc85fd48f60"
+        }
+      }
+    },
+    "511010": {
+      "2026-12-11": {
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "navCny": "141.926"
+          }
+        ],
+        "source": {
+          "name": "eid_511010_11",
+          "requestedAt": "2026-12-11T15:16:09.431642+00:00",
+          "receivedAt": "2026-12-11T15:16:09.546093+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22511010%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "fad557a62c1e639322f0b9a50cf0567d43f40f171fd2d0bdc5341a551672d5d0"
+        }
+      }
+    },
+    "513100": {
+      "2026-12-10": {
+        "rows": [
+          {
+            "date": "2026-12-10",
+            "navCny": "1.7352"
+          }
+        ],
+        "source": {
+          "name": "eid_513100_10",
+          "requestedAt": "2026-12-11T15:16:09.470249+00:00",
+          "receivedAt": "2026-12-11T15:16:09.569899+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22513100%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-10%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "1dad4c8ebb2c0552974035c68a1ec9f3d5c182b3e9b06f5fba2956ccdd2e396f"
+        }
+      },
+      "2026-12-11": {
+        "rows": [],
+        "source": {
+          "name": "eid_513100_11",
+          "requestedAt": "2026-12-11T15:16:09.482612+00:00",
+          "receivedAt": "2026-12-11T15:16:09.589572+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22513100%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "969272c2c2c43ade35816ecf0670d9a49984ede2541399b6cbddb945ce74189a"
+        }
+      }
+    },
+    "513180": {
+      "2026-12-11": {
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "navCny": "0.4454"
+          }
+        ],
+        "source": {
+          "name": "eid_513180_11",
+          "requestedAt": "2026-12-11T15:16:09.488636+00:00",
+          "receivedAt": "2026-12-11T15:16:10.284429+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22513180%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "ac5302f030a35aff91cd520428618354d674e19c790a3f3c592d782885f6d9ce"
+        }
+      }
+    },
+    "513500": {
+      "2026-12-10": {
+        "rows": [
+          {
+            "date": "2026-12-10",
+            "navCny": "2.2338"
+          }
+        ],
+        "source": {
+          "name": "eid_513500_10",
+          "requestedAt": "2026-12-11T15:16:09.500872+00:00",
+          "receivedAt": "2026-12-11T15:16:09.616822+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22513500%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-10%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "463490937fa5a0bd753ed5b5d484770c0d5fb8e64d96443c6b9108cb6e19661f"
+        }
+      },
+      "2026-12-11": {
+        "rows": [],
+        "source": {
+          "name": "eid_513500_11",
+          "requestedAt": "2026-12-11T15:16:09.542468+00:00",
+          "receivedAt": "2026-12-11T15:16:09.644922+00:00",
+          "url": "https://eid.csrc.gov.cn/fund/disclose/getPublicFundJZInfoMore.do?aoData=%5B%7B%22name%22%3A%22sEcho%22%2C%22value%22%3A1%7D%2C%7B%22name%22%3A%22iColumns%22%2C%22value%22%3A5%7D%2C%7B%22name%22%3A%22sColumns%22%2C%22value%22%3A%22%2C%2C%2C%2C%22%7D%2C%7B%22name%22%3A%22iDisplayStart%22%2C%22value%22%3A0%7D%2C%7B%22name%22%3A%22iDisplayLength%22%2C%22value%22%3A20%7D%2C%7B%22name%22%3A%22fundType%22%2C%22value%22%3A%22all%22%7D%2C%7B%22name%22%3A%22fundCompanyShortName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22fundCode%22%2C%22value%22%3A%22513500%22%7D%2C%7B%22name%22%3A%22fundName%22%2C%22value%22%3A%22%22%7D%2C%7B%22name%22%3A%22startDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22endDate%22%2C%22value%22%3A%222026-12-11%22%7D%2C%7B%22name%22%3A%22mDataProp_0%22%2C%22value%22%3A%22fundCode%22%7D%2C%7B%22name%22%3A%22mDataProp_1%22%2C%22value%22%3A%22fundName%22%7D%2C%7B%22name%22%3A%22mDataProp_2%22%2C%22value%22%3A%22shareNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_3%22%2C%22value%22%3A%22totalNetValue%22%7D%2C%7B%22name%22%3A%22mDataProp_4%22%2C%22value%22%3A%22valuationDate%22%7D%5D",
+          "status": 200,
+          "sha256": "969272c2c2c43ade35816ecf0670d9a49984ede2541399b6cbddb945ce74189a"
+        }
+      }
+    }
+  },
+  "boseraSameDateNav": null,
+  "nasdaqSameDateNav": null,
+  "hongKongSameValuationCloseGap": {
+    "159920": {
+      "closeCny": "1.305",
+      "navCny": "1.3127",
+      "priceGapCny": "-0.0077",
+      "priceGapPct": "-0.586577",
+      "navKnownAtClose": null,
+      "officialClosingPriceSource": "2026-12-11 pinned official close readiness: prior verified report"
+    },
+    "513180": {
+      "closeCny": "0.442",
+      "navCny": "0.4454",
+      "priceGapCny": "-0.0034",
+      "priceGapPct": "-0.763359",
+      "navKnownAtClose": null,
+      "officialClosingPriceSource": "2026-12-11 pinned official close readiness: prior verified report"
+    }
+  },
+  "nextManagerPCFs": {
+    "511010": {
+      "FundInstrumentID": "511010",
+      "TradingDay": "20261214",
+      "PreTradingDay": "20261211",
+      "NAV": "141.926",
+      "NAVperCU": "1419256.16",
+      "CreationRedemptionUnit": "10000",
+      "CreationRedemptionSwitch": "1",
+      "CreationLimit": "20000000",
+      "CreationLimitPerAcct": null,
+      "RedemptionLimit": "3350000",
+      "basketNavCnyPerShare": "141.925616",
+      "source": {
+        "name": "nav_511010_20261214",
+        "requestedAt": "2026-12-11T15:16:09.362372+00:00",
+        "receivedAt": "2026-12-11T15:16:09.431503+00:00",
+        "url": "https://m.gtfund.com/cochin/etf/download/511010/20261214",
+        "status": 200,
+        "sha256": "e68842378673cd2780d3983e3aaca9960ba9897e7a6e157fc9ec53d097561d5b"
+      }
+    },
+    "513100": {
+      "FundInstrumentID": "513100",
+      "TradingDay": "20261214",
+      "PreTradingDay": "20261210",
+      "NAV": "1.7352",
+      "NAVperCU": "867586.54",
+      "CreationRedemptionUnit": "500000",
+      "CreationRedemptionSwitch": "3",
+      "CreationLimit": "2500000",
+      "CreationLimitPerAcct": "500000",
+      "RedemptionLimit": "500000000",
+      "basketNavCnyPerShare": "1.73517308",
+      "source": {
+        "name": "guotai_pcf_513100_14",
+        "requestedAt": "2026-12-11T15:16:09.570049+00:00",
+        "receivedAt": "2026-12-11T15:16:09.648534+00:00",
+        "url": "https://m.gtfund.com/cochin/etf/download/513100/20261214",
+        "status": 200,
+        "sha256": "1bbc7777c8f40095919d45f8625d6486b95dd7ab8cde6ab2263981de840eda37"
+      }
+    }
+  },
+  "latestExchangePCFs": {
+    "511010": {
+      "FundInstrumentID": "511010",
+      "TradingDay": "20261211",
+      "PreTradingDay": "20261210",
+      "NAV": "141.814",
+      "NAVperCU": "1418144.27",
+      "CreationRedemptionUnit": "10000",
+      "CreationRedemptionSwitch": "1",
+      "CreationLimit": "20000000",
+      "CreationLimitPerAcct": null,
+      "RedemptionLimit": "2490000",
+      "basketNavCnyPerShare": "141.814427",
+      "source": {
+        "name": "sse_pcf_511010",
+        "requestedAt": "2026-12-11T15:18:37.606631+00:00",
+        "receivedAt": "2026-12-11T15:18:37.663020+00:00",
+        "url": "https://query.sse.com.cn/etfDownload/downloadETF2Bulletin.do?fundCode=511010",
+        "status": 200,
+        "sha256": "7813f62c2e4b95bc4977776af60442e0248d36386212564ac4994b3b3c251efc"
+      },
+      "displayedStatus": "申购和赎回皆允许",
+      "bulletinSource": {
+        "name": "sse_pcf_info_511010",
+        "requestedAt": "2026-12-11T15:18:37.606345+00:00",
+        "receivedAt": "2026-12-11T15:18:37.655147+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&FUNDID2=511010&sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C",
+        "status": 200,
+        "sha256": "904defad966e6769d46e44025dea6807051fb18f953fe5594af64f14f0a296f0"
+      }
+    },
+    "513500": {
+      "FundInstrumentID": "513500",
+      "TradingDay": "20261211",
+      "PreTradingDay": "20261209",
+      "NAV": "2.3021",
+      "NAVperCU": "2302104.3",
+      "CreationRedemptionUnit": "1000000",
+      "CreationRedemptionSwitch": "3",
+      "CreationLimit": "1000000",
+      "CreationLimitPerAcct": "1000000",
+      "RedemptionLimit": "800000000",
+      "basketNavCnyPerShare": "2.3021043",
+      "source": {
+        "name": "sse_pcf_513500",
+        "requestedAt": "2026-12-11T15:18:37.655275+00:00",
+        "receivedAt": "2026-12-11T15:18:37.735917+00:00",
+        "url": "https://query.sse.com.cn/etfDownload/downloadETF2Bulletin.do?fundCode=513500",
+        "status": 200,
+        "sha256": "8ebf14f6076b11f7ad84e853da142e51849a71db5d49f12f1fcb0f154abc8759"
+      },
+      "displayedStatus": "仅允许赎回",
+      "bulletinSource": {
+        "name": "sse_pcf_info_513500",
+        "requestedAt": "2026-12-11T15:18:37.663130+00:00",
+        "receivedAt": "2026-12-11T15:18:37.733792+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&FUNDID2=513500&sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C",
+        "status": 200,
+        "sha256": "6e7dbc9c171608db9406ebcfcdfeeb0f003db7eca843b4a891e1d9c5c01a0c7e"
+      }
+    },
+    "513100": {
+      "FundInstrumentID": "513100",
+      "TradingDay": "20261211",
+      "PreTradingDay": "20261209",
+      "NAV": "1.7939",
+      "NAVperCU": "896953.81",
+      "CreationRedemptionUnit": "500000",
+      "CreationRedemptionSwitch": "3",
+      "CreationLimit": "2500000",
+      "CreationLimitPerAcct": "500000",
+      "RedemptionLimit": "500000000",
+      "basketNavCnyPerShare": "1.79390762",
+      "source": {
+        "name": "sse_pcf_513100",
+        "requestedAt": "2026-12-11T15:18:37.734021+00:00",
+        "receivedAt": "2026-12-11T15:18:37.798358+00:00",
+        "url": "https://query.sse.com.cn/etfDownload/downloadETF2Bulletin.do?fundCode=513100",
+        "status": 200,
+        "sha256": "717c762b089fa5cd72337183fbe0c43d410661919635d7ce1f4b845d41672d11"
+      },
+      "displayedStatus": "仅允许赎回",
+      "bulletinSource": {
+        "name": "sse_pcf_info_513100",
+        "requestedAt": "2026-12-11T15:18:37.736075+00:00",
+        "receivedAt": "2026-12-11T15:18:37.786826+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&FUNDID2=513100&sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C",
+        "status": 200,
+        "sha256": "31c37b46045bcb55b5cee2af60ca0f5137ddc6c9e348f642603beb8edea73455"
+      }
+    },
+    "513180": {
+      "FundInstrumentID": "513180",
+      "TradingDay": "20261211",
+      "PreTradingDay": "20261210",
+      "NAV": "0.4439",
+      "NAVperCU": "443914.02",
+      "CreationRedemptionUnit": "1000000",
+      "CreationRedemptionSwitch": "1",
+      "CreationLimit": "5000000000",
+      "CreationLimitPerAcct": null,
+      "RedemptionLimit": "500000000",
+      "basketNavCnyPerShare": "0.44391402",
+      "source": {
+        "name": "sse_pcf_513180",
+        "requestedAt": "2026-12-11T15:18:37.754549+00:00",
+        "receivedAt": "2026-12-11T15:18:37.809724+00:00",
+        "url": "https://query.sse.com.cn/etfDownload/downloadETF2Bulletin.do?fundCode=513180",
+        "status": 200,
+        "sha256": "369cb0fad9adf88caea31f18f45d68c2a687bcf3c1e38122eca0496a150cbfdd"
+      },
+      "displayedStatus": "申购和赎回皆允许",
+      "bulletinSource": {
+        "name": "sse_pcf_info_513180",
+        "requestedAt": "2026-12-11T15:18:37.755172+00:00",
+        "receivedAt": "2026-12-11T15:18:37.809396+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&FUNDID2=513180&sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C",
+        "status": 200,
+        "sha256": "c341a9f7061211972475100c9fbefd0640b666ee943c15b3c49a0996d61b1fd4"
+      }
+    }
+  },
+  "hangSengMondayPcf": {
+    "name": "szse_hsi_14",
+    "requestedAt": "2026-12-11T15:18:37.606696+00:00",
+    "receivedAt": "2026-12-11T15:18:37.781873+00:00",
+    "url": "https://reportdocs.static.szse.cn/files/text/ETFDown/pcf_159920_20261214.xml",
+    "status": 404,
+    "sha256": "fc2051278f454ecd0aeafcf4ba1483f1f9bdcc644af901f4b5f464b3bdacaf8f"
+  },
+  "officialNotices": {
+    "510300": {
+      "status": "complete",
+      "provider": "sse",
+      "code": "510300",
+      "fromDate": "2026-12-11",
+      "through": "2026-12-14",
+      "count": 0,
+      "rows": [],
+      "source": {
+        "name": "catalog_510300",
+        "requestedAt": "2026-12-11T15:16:09.288751+00:00",
+        "receivedAt": "2026-12-11T15:16:09.365013+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+        "status": 200,
+        "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996"
+      }
+    },
+    "511010": {
+      "status": "complete",
+      "provider": "sse",
+      "code": "511010",
+      "fromDate": "2026-12-11",
+      "through": "2026-12-14",
+      "count": 0,
+      "rows": [],
+      "source": {
+        "name": "catalog_511010",
+        "requestedAt": "2026-12-11T15:16:09.292447+00:00",
+        "receivedAt": "2026-12-11T15:16:09.361941+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+        "status": 200,
+        "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996"
+      }
+    },
+    "513500": {
+      "status": "complete",
+      "provider": "sse",
+      "code": "513500",
+      "fromDate": "2026-12-11",
+      "through": "2026-12-14",
+      "count": 2,
+      "rows": [
+        {
+          "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示公告",
+          "date": "2026-12-11",
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_FB6F.pdf"
+        },
+        {
+          "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示及停复牌公告",
+          "date": "2026-12-11",
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_5X6V.pdf"
+        }
+      ],
+      "source": {
+        "name": "catalog_513500",
+        "requestedAt": "2026-12-11T15:16:09.289732+00:00",
+        "receivedAt": "2026-12-11T15:16:09.357910+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513500&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+        "status": 200,
+        "sha256": "9eb7cddc795ccfbfdff62d4df93f541a2695a5215504bf344cc4ea3f0720ecab"
+      }
+    },
+    "159920": {
+      "status": "complete",
+      "provider": "cninfo",
+      "code": "159920",
+      "fromDate": "2026-12-11",
+      "through": "2026-12-14",
+      "count": 0,
+      "rows": [],
+      "source": {
+        "name": "catalog_159920",
+        "requestedAt": "2026-12-11T15:16:09.288658+00:00",
+        "receivedAt": "2026-12-11T15:16:09.421201+00:00",
+        "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+        "status": 200,
+        "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114"
+      }
+    },
+    "513100": {
+      "status": "complete",
+      "provider": "sse",
+      "code": "513100",
+      "fromDate": "2026-12-11",
+      "through": "2026-12-14",
+      "count": 2,
+      "rows": [
+        {
+          "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+          "date": "2026-12-11",
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf"
+        },
+        {
+          "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+          "date": "2026-12-11",
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf"
+        }
+      ],
+      "source": {
+        "name": "catalog_513100",
+        "requestedAt": "2026-12-11T15:16:09.291932+00:00",
+        "receivedAt": "2026-12-11T15:16:09.358812+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513100&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+        "status": 200,
+        "sha256": "c3a81dcfcd6151ab0dd1096dc5513f78c9d8b9361a2b1389904ebf434095d7d7"
+      }
+    },
+    "513180": {
+      "status": "complete",
+      "provider": "sse",
+      "code": "513180",
+      "fromDate": "2026-12-11",
+      "through": "2026-12-14",
+      "count": 0,
+      "rows": [],
+      "source": {
+        "name": "catalog_513180",
+        "requestedAt": "2026-12-11T15:16:09.292254+00:00",
+        "receivedAt": "2026-12-11T15:16:09.362065+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513180&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+        "status": 200,
+        "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996"
+      }
+    }
+  },
+  "margin": {
+    "report": {
+      "schemaVersion": 1,
+      "date": "2026-12-11",
+      "previousDate": "2026-12-10",
+      "scope": "SSE A-share and STAR turnover, SSE exchange-wide margin",
+      "status": "partial_capture",
+      "historicalPointInTime": false,
+      "researchOnly": true,
+      "receivedAt": "2026-12-11T15:17:36.036957+00:00",
+      "featureReadyAt": "2026-12-11T15:17:36.037387+00:00",
+      "checkedAt": "2026-12-11T15:17:36.037387+00:00",
+      "publishedAt": null,
+      "turnoverCny": "859378000000.00",
+      "margin": null,
+      "relativeTurnover20": null,
+      "breadth": null,
+      "issues": {
+        "margin": "Incomplete or inconsistent adjacent-session financing summary"
+      }
+    },
+    "summaryRows": [
+      "20261210"
+    ],
+    "targetDetailRows": 0,
+    "sources": [
+      {
+        "name": "margin",
+        "requestedAt": "2026-12-11T15:17:35.775566+00:00",
+        "receivedAt": "2026-12-11T15:17:35.831240+00:00",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&beginDate=20261210&endDate=20261211&isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=1",
+        "status": 200,
+        "sha256": "4e0a7506616c3f767d5e14a39c2e09fa8712cec823c5a251a9cd37bade8a720a"
+      },
+      {
+        "name": "market_20261211",
+        "requestedAt": "2026-12-11T15:17:35.831371+00:00",
+        "receivedAt": "2026-12-11T15:17:35.883221+00:00",
+        "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_SCGM_C&TRADE_DATE=2026-12-11&isPagination=false",
+        "status": 200,
+        "sha256": "bf6ea5804599370092f89b1224b06956e50f917c4c4ba9809ac063240f167d8a"
+      },
+      {
+        "name": "detail_20261211_1",
+        "requestedAt": "2026-12-11T15:17:35.883353+00:00",
+        "receivedAt": "2026-12-11T15:17:36.036957+00:00",
+        "url": "https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_MX_INFO&beginDate=20261211&endDate=20261211&isPagination=true&pageHelp.pageSize=1500&pageHelp.pageNo=1",
+        "status": 200,
+        "sha256": "3258a392459610b62707df027800a1a5e233387af4937f42c7e4ec9712279036"
+      }
+    ]
+  }
+}

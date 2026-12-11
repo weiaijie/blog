@@ -18,6 +18,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
+    'holdings-change',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
     'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
@@ -56,6 +57,10 @@ ARCHIVED_STUDIES = {
     'holdings-coverage': (
         'reports/2026-12-11-etf-holdings-nav-coverage/coverage.json',
         '6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42',
+    ),
+    'holdings-change': (
+        'reports/2026-12-11-etf-holdings-quarter-change/results.json',
+        '17ee99a1da3a00bd7a55daa5c56baacf7746efc794b977e01d4b4349f94e9b29',
     ),
     'cross-border-close': (
         'reports/2026-12-11-us-etf-nav-after-close/observations.json',

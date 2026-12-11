@@ -19,6 +19,34 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_holdings_change_preserves_common_scope_and_unlisted_sides(self):
+        study = api.answer('holdings-change', '', ROOT, NOW)
+        self.assertEqual(study['scope'], 'disclosed_primary_position_snapshots')
+        self.assertEqual((study['junePeriodEnd'], study['septemberPeriodEnd']), ('2026-06-30', '2026-09-30'))
+        self.assertEqual((len(study['funds']), len(study['portfolios'])), (12, 5))
+        for code, fund in study['funds'].items():
+            with self.subTest(fund=code):
+                for period, coverage in (('june', 'juneCoverage'), ('september', 'septemberCoverage')):
+                    covered = sum(D(row[period]['navFraction']) for row in fund['rows'] if row[period])
+                    self.assertAlmostEqual(covered, D(fund[coverage]), delta=D('1e-25'))
+                for row in fund['rows']:
+                    if row['june'] and row['september']:
+                        self.assertEqual(D(row['change']),
+                                         D(row['september']['navFraction']) - D(row['june']['navFraction']))
+                    else:
+                        self.assertIsNone(row['change'])
+        issue = next(row for row in study['funds']['511010']['rows']
+                     if row['id'] == 'GB:2026年记账式附息（八期）国债')
+        self.assertEqual(set(issue['june']['codes']), {'019834', '260008'})
+        self.assertEqual(set(issue['september']['codes']), {'019834', '260008'})
+        alias, = study['portfolios']['mainland_hong_kong']['repeated']
+        self.assertEqual(alias['id'], 'AH:688347')
+        self.assertEqual(sum(map(D, alias['june']['byFund'].values())), D(alias['june']['navFraction']))
+        self.assertIsNone(alias['september'])
+        self.assertIsNone(alias['change'])
+        with self.assertRaises(InputError):
+            api.answer('holdings-change', 'observedAt=2026-06-30T00:00:00Z', ROOT, NOW)
+
     def test_pre_gap_nasdaq_retains_two_distinct_anniversary_replays(self):
         scope = api.answer('nasdaq-pre-gap', '', ROOT, NOW)
         self.assertEqual((scope['firstSession'], scope['lastSession'], scope['sessionCount']),
