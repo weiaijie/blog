@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "gitInputsRecoveredFrom": "2cc380bf4577a6885f1b6e3e9364cc7b0f538b96",
+  "v8ModelSourceCheckedAt": "ee121fb40fe6a24db07581679e138af61431ff1d",
+  "publishedV8": {
+    "state": "v8_control_verified",
+    "profile": "verified-2026-12-10",
+    "through": "2026-12-10",
+    "optionsSha256": "9b39a5f4f535eeb23141f4e4f8f06e66f163d3f04df7d73caa2c8801ac865ca9",
+    "defaultArchiveSha256": {
+      "method-windows": "fbb1253d1bbc5d65d19449585974ee4fb5112483637389a368642ccb60a43f4c",
+      "technical-factors": "bd44b19b90400b49a62dcb0f1985d9ff58729e74431ab7a22e089d073923d91e"
+    },
+    "controls": {
+      "openingHalt": {
+        "parameters": {
+          "start": "2026-12-09",
+          "end": "2026-12-10",
+          "capital": "100000",
+          "weights": "0,1,0,1",
+          "rebalance": "monthly",
+          "fees": "base"
+        },
+        "sessions": 2,
+        "filledOrders": 1,
+        "unfilledOrders": 1,
+        "commissions": "12.76",
+        "endingCash": "57443.940",
+        "endingEquity": "99991.1400",
+        "netPnl": "-8.8600",
+        "dividendPayments": [],
+        "paymentDayCashHeld": 0,
+        "dailyBalances": [
+          {
+            "day": "2026-12-09",
+            "cash": "100000",
+            "availableCash": "100000",
+            "receivables": "0",
+            "marketValue": "0.0000",
+            "equity": "100000.0000",
+            "holdings": {
+              "513500": 0,
+              "511010": 0
+            }
+          },
+          {
+            "day": "2026-12-10",
+            "cash": "57443.940",
+            "availableCash": "57443.940",
+            "receivables": "0",
+            "marketValue": "42547.2000",
+            "equity": "99991.1400",
+            "holdings": {
+              "513500": 0,
+              "511010": 300
+            }
+          }
+        ],
+        "prefixSteps": 1,
+        "accountSha256": "e3226ebfa778f79af79486b596144ec688dbeb5cab5715005aea3cf4d55a2134",
+        "replaySha256": "b4159d4b65ad29ba159635f57bfd018177f7269cd5c42010f9fbce54e8063a1b",
+        "haltedOrder": {
+          "day": "2026-12-10",
+          "signal": "2026-12-09",
+          "symbol": "513500",
+          "side": "buy",
+          "target": 19600,
+          "requested": 19600,
+          "filled": 0,
+          "open": "2.5460",
+          "modeled_price": "2.548",
+          "fee": "0",
+          "reason": "opening_halt",
+          "session_low": "2.5400",
+          "session_high": "2.5540",
+          "outside_range": false
+        },
+        "filledTreasuryOrder": {
+          "day": "2026-12-10",
+          "signal": "2026-12-09",
+          "symbol": "511010",
+          "side": "buy",
+          "target": 300,
+          "requested": 300,
+          "filled": 300,
+          "open": "141.7400",
+          "modeled_price": "141.811",
+          "fee": "12.76",
+          "reason": "filled",
+          "session_low": "141.6920",
+          "session_high": "141.8270",
+          "outside_range": false
+        },
+        "archivedCase": "market-sp500-0-diagnostic-2026-12-09"
+      },
+      "officialDividend": {
+        "parameters": {
+          "start": "2026-09-16",
+          "end": "2026-09-24",
+          "capital": "100000",
+          "weights": "1,0,0,1",
+          "rebalance": "monthly",
+          "fees": "base"
+        },
+        "sessions": 7,
+        "filledOrders": 2,
+        "unfilledOrders": 0,
+        "commissions": "27.57",
+        "endingCash": "8257.4500",
+        "endingEquity": "99685.4500",
+        "netPnl": "-314.5500",
+        "dividendPayments": [
+          {
+            "day": "2026-09-23",
+            "symbol": "511010",
+            "amount": "186.1200"
+          }
+        ],
+        "paymentDayCashHeld": 1,
+        "dailyBalances": [
+          {
+            "day": "2026-09-16",
+            "cash": "100000",
+            "availableCash": "100000",
+            "receivables": "0",
+            "marketValue": "0.0000",
+            "equity": "100000.0000",
+            "holdings": {
+              "510300": 0,
+              "511010": 0
+            }
+          },
+          {
+            "day": "2026-09-17",
+            "cash": "8071.330",
+            "availableCash": "8071.330",
+            "receivables": "0",
+            "marketValue": "91773.8000",
+            "equity": "99845.1300",
+            "holdings": {
+              "510300": 10900,
+              "511010": 300
+            }
+          },
+          {
+            "day": "2026-09-18",
+            "cash": "8071.330",
+            "availableCash": "8071.330",
+            "receivables": "186.1200",
+            "marketValue": "92144.8000",
+            "equity": "100402.2500",
+            "holdings": {
+              "510300": 10900,
+              "511010": 300
+            }
+          },
+          {
+            "day": "2026-09-21",
+            "cash": "8071.330",
+            "availableCash": "8071.330",
+            "receivables": "186.1200",
+            "marketValue": "92428.8000",
+            "equity": "100686.2500",
+            "holdings": {
+              "510300": 10900,
+              "511010": 300
+            }
+          },
+          {
+            "day": "2026-09-22",
+            "cash": "8071.330",
+            "availableCash": "8071.330",
+            "receivables": "186.1200",
+            "marketValue": "92494.4000",
+            "equity": "100751.8500",
+            "holdings": {
+              "510300": 10900,
+              "511010": 300
+            }
+          },
+          {
+            "day": "2026-09-23",
+            "cash": "8257.4500",
+            "availableCash": "8071.3300",
+            "receivables": "0",
+            "marketValue": "92230.2000",
+            "equity": "100487.6500",
+            "holdings": {
+              "510300": 10900,
+              "511010": 300
+            }
+          },
+          {
+            "day": "2026-09-24",
+            "cash": "8257.4500",
+            "availableCash": "8257.4500",
+            "receivables": "0",
+            "marketValue": "91428.0000",
+            "equity": "99685.4500",
+            "holdings": {
+              "510300": 10900,
+              "511010": 300
+            }
+          }
+        ],
+        "prefixSteps": 6,
+        "accountSha256": "7d6fcf10b70b145111d187952388799831da6a83002bedb4eae63bf43e7d98c3",
+        "replaySha256": "e7c95c4e33a1c0b83dac846c7046344354eaca8c3adbd2a32ca2de50449b5a3c"
+      }
+    }
+  },
+  "productionReadOnlyHttp": {
+    "checkedAt": "2026-12-11T18:46:26.635055+00:00",
+    "matchedResponseCount": 4,
+    "controls": {
+      "openingHalt": {
+        "account": {
+          "responseSha256": "e3226ebfa778f79af79486b596144ec688dbeb5cab5715005aea3cf4d55a2134",
+          "httpStatus": 200,
+          "byteCount": 1411
+        },
+        "replay": {
+          "responseSha256": "b4159d4b65ad29ba159635f57bfd018177f7269cd5c42010f9fbce54e8063a1b",
+          "httpStatus": 200,
+          "byteCount": 1457
+        }
+      },
+      "officialDividend": {
+        "account": {
+          "responseSha256": "7d6fcf10b70b145111d187952388799831da6a83002bedb4eae63bf43e7d98c3",
+          "httpStatus": 200,
+          "byteCount": 1818
+        },
+        "replay": {
+          "responseSha256": "e7c95c4e33a1c0b83dac846c7046344354eaca8c3adbd2a32ca2de50449b5a3c",
+          "httpStatus": 200,
+          "byteCount": 3534
+        }
+      }
+    }
+  },
+  "isolatedV9": {
+    "through": "2026-12-11",
+    "observedAt": "2026-12-11T18:45:14.349780+00:00",
+    "registration": {
+      "state": "upcoming",
+      "coverage": null,
+      "dueAt": "2026-12-12T08:15:00+08:00",
+      "readyAt": null,
+      "receipt": null
+    },
+    "researchAdmission": false,
+    "replayVersionPublished": false,
+    "state": "awaiting_scheduled_registration"
+  },
+  "inputs": {
+    "v8-control.json": "f595090ef2809d7e60ab18fe75a4132f77296154c0d91891a20587b92a378037",
+    "current-v9-waiting.json": "3bd74957097f27ee27530192cbb18a825ddc6a500d5f4ff86d38332044215a81",
+    "v8-http-readback.json": "740b9084009752b9de0d824ada02b2efca60767c1f395141301623992c722cf6"
+  }
+}
