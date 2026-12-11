@@ -1,5 +1,9 @@
 # 项目计划与当前状态
 
+中证500、中证1000和上证红利的 2026 年 9 月末前十权重仍未知。官方日期正对照为 11 月 30 日，恒生指数和恒生科技也未取得可确认的同期原件。存档错期与基金持仓误标已单列，核验覆盖继续为 3/8。[境内三个指数的原件与复算](reports/2026-12-11-csi-q3-three-index-source-check/README.md) · [香港两个指数的取证](reports/2026-12-11-hk-quarter-index-direct-audit/README.md)
+
+扩容工作台和 Agent 已接入 12 只 ETF 组合净值对账，支持自定义权重。直接股票按上市市场分开，行业分母、未逐只披露证券、同一公司或国债、现金与负债可核对。[组合敞口与线上核验](reports/2026-12-11-etf-lookthrough-release/README.md)
+
 逐基金准入已接到日台账、五日复盘和 Agent。同季美股与港股组补核上市市场、行业和重复公司。纳斯达克100 ETF 的 2025 年 4 月 7 日量额仍缺目标日官方原件，保留 0.40 元差额阻断。[逐日准入与复算](reports/2026-12-11-expansion-admission-ledger/README.md) · [行业与公司复核](reports/2026-12-11-cross-market-company-sector/README.md) · [纳指 ETF 量额证据](reports/2026-12-11-513100-official-turnover-proof/README.md)
 
 最深回撤同窗回放已覆盖一年七组及两年六组。工作台和 Agent 可分别按候选或原对照定位同一期，查看双方逐日权益、回撤恢复和模拟订单。[回放证据](reports/2026-12-11-expansion-drawdown-replays/README.md)

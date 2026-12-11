@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import {computed, ref, watch} from 'vue';
-import {encodeWeights, expansionUrl, fraction, fundLabel, sampleNames, type Holdings, type WeightInput} from '../etfExpansion';
+import {computed, ref, shallowRef, watch} from 'vue';
+import {getJson} from '../state';
+import {
+  encodeWeights, expansionUrl, fraction, fundLabel, matchPortfolioLookthrough, sampleNames, shanghaiClock,
+  type Holdings, type LookthroughReport, type WeightInput,
+} from '../etfExpansion';
+import ExpansionPortfolioCoverage from './ExpansionPortfolioCoverage.vue';
 
 type Draft = WeightInput & {id:number};
 const props = defineProps<{report:Holdings; requested?:Holdings; requestError:string; busy:boolean}>();
@@ -9,6 +14,9 @@ const sample = ref('us_equity');
 const filter = ref('all');
 const selection = ref('');
 const formError = ref('');
+const lookthrough = shallowRef<LookthroughReport>();
+const lookthroughError = ref('');
+const lookthroughLoading = ref(false);
 let draftId = 0;
 
 function freshDraft(weights: Record<string,string|number>) {
@@ -18,9 +26,8 @@ function freshDraft(weights: Record<string,string|number>) {
 }
 const draft = ref<Draft[]>(freshDraft(props.report.portfolios.us_equity?.weights ?? {}));
 const samples = computed(() => Object.keys(props.report.portfolios));
-const active = computed(() => sample.value === 'requested'
-  ? props.requested?.portfolios.requested
-  : props.report.portfolios[sample.value]);
+const activeSnapshot = computed(() => sample.value === 'requested' ? props.requested : props.report);
+const active = computed(() => activeSnapshot.value?.portfolios[sample.value]);
 const displayed = computed(() => {
   const value = active.value;
   if (!value) return [];
@@ -28,13 +35,16 @@ const displayed = computed(() => {
   return keys.map(key => ({key, ...value.direct_positions[key]!}));
 });
 const details = computed(() => displayed.value.find(item => item.key === selection.value) ?? displayed.value[0]);
-const agentLink = computed(() => {
-  const portfolio = active.value;
-  if (!portfolio) return '';
-  const asOf = sample.value === 'requested' ? props.requested?.as_of : props.report.as_of;
-  const weights = Object.entries(portfolio.weights).map(([code,weight]) => `${code}:${weight}`).join(',');
-  return expansionUrl('holdings', asOf, weights);
-});
+const activeWeights = computed(() => Object.entries(active.value?.weights ?? {})
+  .map(([code,weight]) => `${code}:${weight}`).join(','));
+const agentLink = computed(() => active.value
+  ? expansionUrl('holdings',activeSnapshot.value?.as_of,activeWeights.value) : '');
+const lookthroughUrl = computed(() => active.value
+  ? expansionUrl('lookthrough',activeSnapshot.value?.as_of,sample.value==='requested' ? activeWeights.value : '') : '');
+const lookthroughAgentLink = computed(() => active.value
+  ? expansionUrl('lookthrough',activeSnapshot.value?.as_of,activeWeights.value,lookthrough.value?.observedAt) : '');
+const coverage = computed(() => matchPortfolioLookthrough(lookthrough.value,activeSnapshot.value,sample.value));
+const repeatedDetail = computed(() => coverage.value?.repeatedEntities.items?.find(item=>item.id===details.value?.key));
 const marketNames:Record<string,string> = {CN:'境内', HK:'港股', US:'美国', SGE:'上海黄金交易所'};
 const sectorTotal = (values:Record<string,string|number>) => Object.values(values).reduce<number>((sum,value)=>sum+Number(value),0);
 
@@ -45,6 +55,23 @@ watch(active, value => {
   selection.value = '';
   filter.value = value?.repeated_across_funds.length ? 'overlapping' : 'all';
 }, {immediate:true});
+
+watch(lookthroughUrl, async (url,_,onCleanup) => {
+  lookthrough.value = undefined;
+  lookthroughError.value = '';
+  lookthroughLoading.value = Boolean(url);
+  if (!url) return;
+  const request = new AbortController();
+  onCleanup(()=>request.abort());
+  try {
+    const data = await getJson<LookthroughReport>(url,request.signal);
+    if (!request.signal.aborted) lookthrough.value = data;
+  } catch (error) {
+    if (!request.signal.aborted) lookthroughError.value = (error as Error).message;
+  } finally {
+    if (!request.signal.aborted) lookthroughLoading.value = false;
+  }
+},{immediate:true});
 
 function addDraft() {
   draft.value.push({id:++draftId,code:'',percent:''});
@@ -88,6 +115,20 @@ function computePortfolio() {
       </details>
       <details>
         <summary>市场与行业敞口</summary>
+        <template v-if="coverage">
+          <p class="muted">报告期末 {{lookthrough?.periodEnd}}。
+            <template v-if="lookthrough?.readyAt">复算就绪
+              <time :datetime="lookthrough.readyAt">{{shanghaiClock(lookthrough.readyAt)}}（北京时间）</time>。
+            </template>
+            <a :href="lookthroughAgentLink" target="_blank" rel="noopener">Agent 当前覆盖 JSON ↗</a>
+          </p>
+          <ExpansionPortfolioCoverage :coverage="coverage" />
+        </template>
+        <template v-else>
+          <p v-if="lookthroughLoading" class="muted" role="status">正在读取组合净值覆盖…</p>
+          <p v-else-if="lookthroughError" class="muted" role="status">组合净值覆盖读取失败。{{lookthroughError}}</p>
+          <p v-else-if="lookthrough?.status==='verified'" class="muted">净值覆盖与当前查询日、报告期或配比未对上。</p>
+          <p v-else class="muted">截至查询日，尚无已核验的组合净值覆盖。</p>
         <ul class="contribution-list">
           <li v-for="(value,market) in active.disclosed_markets" :key="market">{{marketNames[market] ?? market}} · 已核持仓占组合 {{fraction(value)}}</li>
         </ul>
@@ -102,6 +143,7 @@ function computePortfolio() {
             </tr></tbody>
           </table>
         </div>
+        </template>
       </details>
       <div class="position-block">
         <div class="section-head">
@@ -122,6 +164,7 @@ function computePortfolio() {
           <div v-if="details" class="detail-card">
             <h4>{{details.name}}</h4>
             <p>合计占组合 <strong>{{fraction(details.portfolio_fraction)}}</strong></p>
+            <p v-if="repeatedDetail">参与基金中较小贡献 <strong>{{fraction(repeatedDetail.matchedLowerFraction)}}</strong></p>
             <ul class="contribution-list" aria-label="逐基金贡献">
               <li v-for="(row,code) in details.funds" :key="code">
                 <strong>{{fundLabel(code)}} · {{fraction(row.portfolio_fraction)}}</strong>

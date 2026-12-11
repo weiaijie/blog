@@ -1,0 +1,123 @@
+"""Reconcile portfolio NAV, directly held stocks and repeated disclosed issuers."""
+from decimal import Decimal as D
+
+from etf_expansion_day import checked_json
+from etf_expansion_holdings import build
+from etf_research.policy_events import TZ, instant
+
+
+ASSESSMENT = 'reports/2026-12-11-cross-market-company-sector/assessment.json'
+ASSESSMENT_SHA = 'f0ca600d55ec06facf9d21b2989f39b2958b1c664cd077d770c7e766776deb45'
+COVERAGE = 'reports/2026-12-11-etf-holdings-nav-coverage/coverage.json'
+COVERAGE_SHA = '6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42'
+READY = instant('2026-12-11T19:03:07.034382+08:00')
+PERIOD = '2026-09-30'
+TOLERANCE = D('1e-24')
+STOCK_FIELDS = ('directFraction', 'namedFraction', 'unnamedFraction')
+
+
+def total_by_fund(values):
+    return dict(portfolioFraction=sum(values.values(), D(0)), byFund=values)
+
+
+def same_value(left, right, subject):
+    if abs(left - right) > TOLERANCE:
+        raise ValueError('ETF look-through does not reconcile: ' + subject)
+
+
+def stock_record(code, fund, nav, overseas):
+    if fund['kind'] != 'equity':
+        return None
+    classified = overseas.get(code)
+    source = nav['coverageOfNav']
+    named = D(source['disclosedDirectSecurities'])
+    unnamed = D(source['otherSecuritiesInMainSleeve'])
+    direct = named + unnamed
+    if classified is not None:
+        market = classified['tradingMarket']
+        sectors = {name: D(value) for name, value in classified['coveredIndustryNavFractions'].items()}
+        if classified['source'] != fund['source'] or D(classified['netAssetsCny']) != fund['net_assets_cny']:
+            raise ValueError('Cross-market report uses different fund disclosures')
+        same_value(direct, D(classified['directEquityNavFraction']), code + ' listed stocks')
+        same_value(named, D(classified['directStockDisclosureFraction']), code + ' named stocks')
+    else:
+        if fund['industry_classification'] != '证监会行业' or nav['mainSleeveValueSource'] != 'industry_details':
+            raise ValueError('ETF direct stock market lacks evidence: ' + code)
+        market, sectors = 'CN', fund['industry_nav_fractions']
+    same_value(sum(sectors.values()), direct, code + ' industry totals')
+    return market, fund['industry_classification'], sectors, dict(zip(STOCK_FIELDS, (direct, named, unnamed), strict=True))
+
+
+def repeated_entities(portfolio):
+    items = []
+    for identity in portfolio['repeated_across_funds']:
+        position = portfolio['direct_positions'][identity]
+        by_fund = position['funds']
+        items.append(dict(id=identity, name=position['name'],
+                          kind='government_issue' if identity.startswith('GB:') else 'company',
+                          portfolioFraction=position['portfolio_fraction'],
+                          matchedLowerFraction=min(row['portfolio_fraction'] for row in by_fund.values()),
+                          byFund=by_fund))
+    issues = sum(item['kind'] == 'government_issue' for item in items)
+    return dict(knownExposure=sum((item['portfolioFraction'] for item in items), D(0)),
+                matchedLowerExposure=sum((item['matchedLowerFraction'] for item in items), D(0)),
+                companies=len(items)-issues, governmentIssues=issues, items=items, fullOverlap=None)
+
+
+def portfolio_record(portfolio, funds, coverage, market_funds):
+    asset_categories, market_fractions, by_industry, denominators = {}, {}, {}, {}
+    for code, weight in portfolio['weights'].items():
+        fund, nav = funds[code], coverage[code]
+        if fund['source'] != nav['source'] or fund['net_assets_cny'] != D(nav['netAssetsCny']):
+            raise ValueError('ETF coverage differs from its fund disclosure: ' + code)
+        for category, fraction in nav['coverageOfNav'].items():
+            asset_categories.setdefault(category, {})[code] = weight * D(fraction)
+        stocks = stock_record(code, fund, nav, market_funds)
+        if stocks is None:
+            continue
+        market, classification, sectors, fractions = stocks
+        market_fractions.setdefault(market, {})[code] = {key: weight * value for key, value in fractions.items()}
+        denominators[classification] = denominators.get(classification, D(0)) + weight * fractions['directFraction']
+        for sector, ratio in sectors.items():
+            by_industry.setdefault((classification, sector), {})[code] = weight * ratio
+
+    assets = {key: total_by_fund(values) for key, values in asset_categories.items()}
+    same_value(sum(row['portfolioFraction'] for row in assets.values()), D(1), 'net assets')
+    same_value(assets['disclosedDirectSecurities']['portfolioFraction'],
+               portfolio['known_portfolio_fraction'], 'disclosed securities')
+
+    industries = {}
+    for (classification, sector), values in by_industry.items():
+        row = total_by_fund(values)
+        industries[f'{classification}:{sector}'] = dict(
+            classification=classification, name=sector, **row,
+            directStockFraction=row['portfolioFraction'] / denominators[classification],
+        )
+    markets = {
+        market: dict(**{key: sum(row[key] for row in values.values()) for key in STOCK_FIELDS}, byFund=values)
+        for market, values in market_fractions.items()
+    }
+    return dict(weights=portfolio['weights'], assetCoverage=assets, stockMarkets=markets, industries=industries,
+                repeatedEntities=repeated_entities(portfolio))
+
+
+def lookthrough(root, as_of, observed, weights):
+    result = dict(asOf=as_of.isoformat(), observedAt=observed.isoformat(), periodEnd=PERIOD,
+                  readyAt=READY.isoformat(), status='not_yet_available', portfolios={})
+    if observed < READY or as_of < READY.astimezone(TZ).date():
+        return result
+    assessment = checked_json(root, ASSESSMENT, ASSESSMENT_SHA)
+    coverage = checked_json(root, COVERAGE, COVERAGE_SHA)
+    holdings = build(as_of, weights)
+    if (assessment['periodEnd'], coverage['periodEnd'], holdings['period_end']) != (PERIOD,) * 3:
+        raise ValueError('ETF coverage evidence belongs to a different quarter')
+    result.update(
+        status='verified',
+        sources=dict(stockMarkets=dict(path=ASSESSMENT, sha256=ASSESSMENT_SHA),
+                     navCoverage=dict(path=COVERAGE, sha256=COVERAGE_SHA)),
+        portfolios={
+            name: portfolio_record(value, holdings['funds'], coverage['funds'], assessment['funds'])
+            for name, value in holdings['portfolios'].items()
+        },
+    )
+    return result

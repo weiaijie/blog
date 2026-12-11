@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  comparableTopTen, encodeWeights, expansionReviewUrl, expansionUrl, verifiedReview,
-  type ExpansionPeriod, type ExpansionReviewResponse, type Fund, type IndexEvidence,
+  comparableTopTen, encodeWeights, expansionReviewUrl, expansionUrl, matchPortfolioLookthrough, verifiedReview,
+  type ExpansionPeriod, type ExpansionReviewResponse, type Fund, type Holdings, type IndexEvidence,
+  type LookthroughReport,
 } from '../src/etfExpansion.ts';
 
 test('custom percentages reach Agent as exact fractional weights', () => {
@@ -36,6 +37,32 @@ test('index comparison exposes only matched date and verified rows with publishe
   assert.equal(comparableTopTen(fund,index,'2026-09-30')[1]?.fundFraction,null);
   assert.deepEqual(comparableTopTen(fund,index,'2026-11-30'),[]);
   assert.deepEqual(comparableTopTen(fund,{...index,status:'wrong_weight_date'},'2026-09-30'),[]);
+});
+
+test('lookthrough evidence follows the selected quarter, snapshot and allocation',()=>{
+  const holdings = {
+    as_of:'2026-12-11',period_end:'2026-09-30',portfolios:{
+      requested:{weights:{'513100':'0.25','513500':'0.25','511010':'0.5'}},
+    },
+  } as Holdings;
+  const evidence = {
+    status:'verified',asOf:holdings.as_of,periodEnd:holdings.period_end,
+    observedAt:'2026-12-11T19:03:07.034382+08:00',
+    portfolios:{requested:{weights:{'513500':'0.2500','513100':'0.25','511010':'0.500'}}},
+  } as LookthroughReport;
+  assert.equal(matchPortfolioLookthrough(evidence,holdings,'requested'),evidence.portfolios.requested);
+  assert.equal(matchPortfolioLookthrough({...evidence,asOf:'2026-12-12'},holdings,'requested'),undefined);
+  assert.equal(matchPortfolioLookthrough({...evidence,periodEnd:'2026-12-31'},holdings,'requested'),undefined);
+  assert.equal(matchPortfolioLookthrough({...evidence,status:'not_yet_available'},holdings,'requested'),undefined);
+  assert.equal(matchPortfolioLookthrough(evidence,holdings,'hk_equity'),undefined);
+  const wrong = {...evidence,portfolios:{requested:{...evidence.portfolios.requested!,weights:{
+    ...evidence.portfolios.requested!.weights,'513500':'0.3',
+  }}}};
+  assert.equal(matchPortfolioLookthrough(wrong,holdings,'requested'),undefined);
+  const url = new URL(expansionUrl('lookthrough',holdings.as_of,'513100:0.25,513500:0.25,511010:0.5',
+    evidence.observedAt),'https://etf.test');
+  assert.equal(url.pathname,'/api/v1/research/etf-expansion/lookthrough');
+  assert.equal(url.searchParams.get('observedAt'),evidence.observedAt);
 });
 
 test('a sealed review uses the same period and observation clock as Agent', () => {

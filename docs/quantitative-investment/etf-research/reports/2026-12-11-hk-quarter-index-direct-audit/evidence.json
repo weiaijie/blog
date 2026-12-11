@@ -1,0 +1,303 @@
+{
+  "asOf": "2026-09-30",
+  "status": "blocked_missing_original_index_weights",
+  "indexWeights": {
+    "HSI": null,
+    "HSTECH": null
+  },
+  "originalFirstPublishedAt": null,
+  "trahkControl": {
+    "requestedAsOf": "2026-09-30",
+    "liveIndexWeightDate": "2026-12-10",
+    "archivePageCapturedAt": "2026-10-03T09:00:24Z",
+    "archivePageBase32Sha1": "UC6RU5YRXGGWK5XE64UPNCHHIGO3CYPN",
+    "archivePageWeightsPresent": false,
+    "archiveApiActualCapture": "2026-04-20T08:50:32Z",
+    "archiveApiActualWeightDate": "2026-04-17"
+  },
+  "rollingFundDocumentControls": {
+    "tra-pdf": {
+      "weightDate": "2026-10-30",
+      "scope": "fund_net_assets"
+    },
+    "lion-hst": {
+      "weightDate": "2026-10-31",
+      "scope": "fund_net_assets"
+    }
+  },
+  "ktecRejectedWeights": {
+    "tentativeLabel": "Index Weight",
+    "labelPage": 5,
+    "sameFundHoldingsPage": 12,
+    "issuerDeckUrl": "https://engage.kraneshares.com/s/cd01d5ef/ktec-presentation",
+    "issuerDeckRawPdfTransportStatus": "unavailable_tls_or_dns",
+    "fundNetAssetsUsd": 46894828,
+    "roundedWeightSumPct": "66.05",
+    "rows": [
+      {
+        "hkCode": "09999",
+        "secSecurityName": "NetEase",
+        "secFairValueUsd": 4428076,
+        "deckDisplayWeightPct": "9.44"
+      },
+      {
+        "hkCode": "00700",
+        "secSecurityName": "Tencent Holdings",
+        "secFairValueUsd": 4234887,
+        "deckDisplayWeightPct": "9.03"
+      },
+      {
+        "hkCode": "09988",
+        "secSecurityName": "Alibaba Group Holding",
+        "secFairValueUsd": 4193764,
+        "deckDisplayWeightPct": "8.94"
+      },
+      {
+        "hkCode": "00992",
+        "secSecurityName": "Lenovo Group",
+        "secFairValueUsd": 4005658,
+        "deckDisplayWeightPct": "8.54"
+      },
+      {
+        "hkCode": "01810",
+        "secSecurityName": "Xiaomi, Cl B",
+        "secFairValueUsd": 3978957,
+        "deckDisplayWeightPct": "8.48"
+      },
+      {
+        "hkCode": "09618",
+        "secSecurityName": "JD.com, Cl A",
+        "secFairValueUsd": 2136164,
+        "deckDisplayWeightPct": "4.56"
+      },
+      {
+        "hkCode": "03690",
+        "secSecurityName": "Meituan, Cl B",
+        "secFairValueUsd": 2134347,
+        "deckDisplayWeightPct": "4.55"
+      },
+      {
+        "hkCode": "09888",
+        "secSecurityName": "Baidu, Cl A",
+        "secFairValueUsd": 2104338,
+        "deckDisplayWeightPct": "4.49"
+      },
+      {
+        "hkCode": "01211",
+        "secSecurityName": "BYD, Cl H",
+        "secFairValueUsd": 2082029,
+        "deckDisplayWeightPct": "4.44"
+      },
+      {
+        "hkCode": "09961",
+        "secSecurityName": "Trip.com Group",
+        "secFairValueUsd": 1677145,
+        "deckDisplayWeightPct": "3.58"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "name": "tra-latest",
+      "url": "https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800",
+      "startedAt": "2026-12-11T11:07:15.235+00:00",
+      "status": 200,
+      "size": 58743,
+      "sha256": "88e4b8d5f20dad9068757fd91bc23e5ece8ca0a8f0876bb3888a37fd81cc6e02",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800",
+      "receivedAt": "2026-12-11T11:07:18.847+00:00"
+    },
+    {
+      "name": "tra-asof",
+      "url": "https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800&asOfDate=2026-09-30",
+      "startedAt": "2026-12-11T11:07:15.238+00:00",
+      "status": 200,
+      "size": 58743,
+      "sha256": "88e4b8d5f20dad9068757fd91bc23e5ece8ca0a8f0876bb3888a37fd81cc6e02",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800&asOfDate=2026-09-30",
+      "receivedAt": "2026-12-11T11:07:18.936+00:00"
+    },
+    {
+      "name": "tra-date",
+      "url": "https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800&date=2026-09-30",
+      "startedAt": "2026-12-11T11:07:15.239+00:00",
+      "status": 200,
+      "size": 58743,
+      "sha256": "88e4b8d5f20dad9068757fd91bc23e5ece8ca0a8f0876bb3888a37fd81cc6e02",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800&date=2026-09-30",
+      "receivedAt": "2026-12-11T11:07:19.028+00:00"
+    },
+    {
+      "name": "tra-pdf",
+      "url": "https://www.trahk.com.hk/content/dam/wpb/hsvm/trahk/fund_docs/offering/TraHK_Factsheet-Chinese.pdf",
+      "startedAt": "2026-12-11T11:07:15.824+00:00",
+      "status": 200,
+      "size": 786512,
+      "sha256": "1085405b264566d8c4d0ec18608448aa161479f2927f45fe0f9a762465b70615",
+      "contentType": "application/pdf",
+      "lastmodified": "Fri, 13 Nov 2026 07:47:18 GMT",
+      "urlFinal": "https://www.trahk.com.hk/content/dam/wpb/hsvm/trahk/fund_docs/offering/TraHK_Factsheet-Chinese.pdf",
+      "receivedAt": "2026-12-11T11:07:19.996+00:00"
+    },
+    {
+      "name": "lion-hst",
+      "url": "https://fsm.global/sg/fsm/admin/etf/factsheet/factsheet_SGX_HST.pdf",
+      "startedAt": "2026-12-11T11:07:15.922+00:00",
+      "status": 200,
+      "size": 168018,
+      "sha256": "d68c0de5132c4c8b400d7e1e70184f3ed0ead42d2987b490ee4172f99b5e6f44",
+      "contentType": "application/pdf",
+      "lastmodified": "Tue, 01 Dec 2026 13:51:56 GMT",
+      "urlFinal": "https://fsm.global/sg/fsm/admin/etf/factsheet/factsheet_SGX_HST.pdf",
+      "receivedAt": "2026-12-11T11:07:18.752+00:00"
+    },
+    {
+      "name": "hao",
+      "url": "https://www.haoenjoylife.com/articles/0ccfece2-c17b-4ce4-a00a-80ac87abc2ef",
+      "startedAt": "2026-12-11T11:07:16.174+00:00",
+      "status": 200,
+      "size": 228745,
+      "sha256": "6b9713a65fbfdb9b2050470551d9985227168808ad3bfcae6dc643564ec5b7c0",
+      "contentType": "text/html; charset=utf-8",
+      "lastmodified": null,
+      "urlFinal": "https://www.haoenjoylife.com/articles/0ccfece2-c17b-4ce4-a00a-80ac87abc2ef",
+      "receivedAt": "2026-12-11T11:07:18.206+00:00"
+    },
+    {
+      "name": "wma",
+      "url": "https://world-market-atlas.eu/?lang=en&post=hong-kong-market-2026-10-27&view=commentary",
+      "startedAt": "2026-12-11T11:07:16.408+00:00",
+      "status": 200,
+      "size": 78322,
+      "sha256": "5176ed46333356344b575e58f185b0e43f6c7e3af26c770400207cf7af86035a",
+      "contentType": "text/html; charset=utf-8",
+      "lastmodified": null,
+      "urlFinal": "https://world-market-atlas.eu/?lang=en&post=hong-kong-market-2026-10-27&view=commentary",
+      "receivedAt": "2026-12-11T11:07:21.698+00:00"
+    },
+    {
+      "name": "ktec-sec",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547576/000182912626013021/kraneshares_ncsrs.htm",
+      "startedAt": "2026-12-11T11:07:16.679+00:00",
+      "status": 200,
+      "size": 15959057,
+      "sha256": "5624f18ccf23b505e81b2b7cb695211fe9e3ec2fca477b5ab8fabee9af6a898f",
+      "contentType": "text/html",
+      "lastmodified": "Wed, 02 Dec 2026 18:46:56 GMT",
+      "urlFinal": "https://www.sec.gov/Archives/edgar/data/1547576/000182912626013021/kraneshares_ncsrs.htm",
+      "receivedAt": "2026-12-11T11:07:17.835+00:00"
+    },
+    {
+      "name": "cdx-trahk-api",
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Frbwm-api.hsbc.com.hk%2Fpws-hk-hase-hsvm2-papi-prod-proxy%2Fv1%2Fhsvm%2Faem%2FtrahkEtffunddetail%3FtrustNo%3DH02800&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40",
+      "startedAt": "2026-12-11T11:07:16.840+00:00",
+      "status": 200,
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Frbwm-api.hsbc.com.hk%2Fpws-hk-hase-hsvm2-papi-prod-proxy%2Fv1%2Fhsvm%2Faem%2FtrahkEtffunddetail%3FtrustNo%3DH02800&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40",
+      "receivedAt": "2026-12-11T11:07:18.017+00:00"
+    },
+    {
+      "name": "cdx-trahk-page-prefix",
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.trahk.com.hk%2Fen-hk%2Ftrahk-fund%2Ffund-information%2F&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40&matchType=prefix",
+      "startedAt": "2026-12-11T11:07:17.835+00:00",
+      "status": 200,
+      "size": 218,
+      "sha256": "6d7a3708390abbbb44aa3f98e3e2a0ec96adcb17bd227b80d060e568e450d1b1",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.trahk.com.hk%2Fen-hk%2Ftrahk-fund%2Ffund-information%2F&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40&matchType=prefix",
+      "receivedAt": "2026-12-11T11:07:32.072+00:00"
+    },
+    {
+      "name": "cdx-trahk-page-zh-prefix",
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.trahk.com.hk%2Fzh-hk%2Ftrahk-fund%2Ffund-information%2F&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40&matchType=prefix",
+      "startedAt": "2026-12-11T11:07:18.017+00:00",
+      "status": 200,
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.trahk.com.hk%2Fzh-hk%2Ftrahk-fund%2Ffund-information%2F&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40&matchType=prefix",
+      "receivedAt": "2026-12-11T11:07:31.656+00:00"
+    },
+    {
+      "name": "cdx-hsi-gcs-encoded",
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhsi.pdf&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40",
+      "startedAt": "2026-12-11T11:07:18.847+00:00",
+      "status": 200,
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhsi.pdf&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40",
+      "receivedAt": "2026-12-11T11:07:20.005+00:00"
+    },
+    {
+      "name": "cdx-hstech-gcs-encoded",
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhstech.pdf&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40",
+      "startedAt": "2026-12-11T11:07:18.936+00:00",
+      "status": 200,
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "contentType": "application/json",
+      "lastmodified": null,
+      "urlFinal": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhstech.pdf&from=20260930&to=20261031&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&limit=40",
+      "receivedAt": "2026-12-11T11:07:20.005+00:00"
+    },
+    {
+      "name": "trahk-oct3-saved",
+      "url": "https://web.archive.org/web/20261003090024id_/https://www.trahk.com.hk/en-hk/trahk-fund/fund-information/?FundClass=NA&FundUnit=NA",
+      "urlFinal": "https://web.archive.org/web/20261003090024id_/https://www.trahk.com.hk/en-hk/trahk-fund/fund-information/?FundClass=NA&FundUnit=NA",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "startedAt": "2026-12-11T11:07:55.561+00:00",
+      "receivedAt": "2026-12-11T11:07:58.107+00:00",
+      "sha256": "b5c5cdb1bf0ec15861923ea167d474e2091fb5a644d573e06764b4c99a2d7708",
+      "sha1b32": "UC6RU5YRXGGWK5XE64UPNCHHIGO3CYPN",
+      "size": 25362
+    },
+    {
+      "name": "trahk-oct3-api",
+      "url": "https://web.archive.org/web/20261003090024id_/https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800",
+      "urlFinal": "https://web.archive.org/web/20260420085032id_/https://rbwm-api.hsbc.com.hk/pws-hk-hase-hsvm2-papi-prod-proxy/v1/hsvm/aem/trahkEtffunddetail?trustNo=H02800",
+      "status": 200,
+      "contentType": "application/json",
+      "startedAt": "2026-12-11T11:07:55.562+00:00",
+      "receivedAt": "2026-12-11T11:08:01.431+00:00",
+      "sha256": "beae30851da3e5bf7afa0db8abb677a69122ac597d7d29fe1c68b0edcb825f2a",
+      "sha1b32": "SO6A66QTUEZYXK7VUDEHT7IQCO4OATBT",
+      "size": 12130
+    },
+    {
+      "name": "hs-data-products",
+      "url": "https://www.hsi.com.hk/solutions/data-analytics/our-data-analytics-offerings/",
+      "startedAt": "2026-12-11T11:09:17.007171+00:00",
+      "status": 200,
+      "urlFinal": "https://www.hsi.com.hk/solutions/data-analytics/our-data-analytics-offerings/",
+      "contentType": "text/html;charset=utf-8",
+      "size": 7151,
+      "sha256": "c6ca9710207b6f30d2c88bd28aa90bcb404d78b03734f1a52617b6b76c29190a",
+      "receivedAt": "2026-12-11T11:09:18.964363+00:00"
+    },
+    {
+      "name": "ktec-content",
+      "url": "https://p2api.celero.io/api/content/214e9497-c99d-4c29-af5d-6b45ff00304e/?is_bot=false",
+      "urlFinal": "https://p2api.celero.io/api/content/214e9497-c99d-4c29-af5d-6b45ff00304e/?is_bot=false",
+      "status": 200,
+      "contentType": "application/json",
+      "size": 11011,
+      "sha256": "934a8e418c5afb7832235e06b62001f4f5410a87e9e8152082c0659d35141d1d",
+      "startedAt": "2026-12-11T11:10:54.489052+00:00",
+      "receivedAt": "2026-12-11T11:10:56.139105+00:00"
+    }
+  ]
+}

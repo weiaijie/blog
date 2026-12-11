@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "targetWeightDate": "2026-09-30",
+  "verifiedIndexes": 0,
+  "indexes": {
+    "000905": {
+      "indexName": "中证500",
+      "status": "unknown",
+      "fullWeightDate": null,
+      "top10": null,
+      "evidenceReadyAt": null,
+      "firstPublishedAt": null
+    },
+    "000852": {
+      "indexName": "中证1000",
+      "status": "unknown",
+      "fullWeightDate": null,
+      "top10": null,
+      "evidenceReadyAt": null,
+      "firstPublishedAt": null
+    },
+    "000015": {
+      "indexName": "上证红利",
+      "status": "unknown",
+      "fullWeightDate": null,
+      "top10": null,
+      "evidenceReadyAt": null,
+      "firstPublishedAt": null
+    }
+  },
+  "jointMonthly": {
+    "publishedDate": "2026-10-21",
+    "selectedIndexWeightTables": [
+      "000300",
+      "000906",
+      "000001",
+      "000010",
+      "000009"
+    ],
+    "observedAtUtc": "2026-12-11T11:08:08.134310+00:00"
+  },
+  "officialWorkbookDirectories": {
+    "000300": {
+      "workbookUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls?20261211190059",
+      "observedAtUtc": "2026-12-11T11:05:20.273637+00:00",
+      "publicHistoricalAlternatives": 0,
+      "queryArgument": "20261211190059",
+      "queryTimeIsDataDate": false
+    },
+    "000905": {
+      "workbookUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000905closeweight.xls?20261211190042",
+      "observedAtUtc": "2026-12-11T11:05:20.272499+00:00",
+      "publicHistoricalAlternatives": 0,
+      "queryArgument": "20261211190042",
+      "queryTimeIsDataDate": false
+    },
+    "000852": {
+      "workbookUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls?20261211190039",
+      "observedAtUtc": "2026-12-11T11:05:20.272937+00:00",
+      "publicHistoricalAlternatives": 0,
+      "queryArgument": "20261211190039",
+      "queryTimeIsDataDate": false
+    },
+    "000015": {
+      "workbookUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000015closeweight.xls?20261211190235",
+      "observedAtUtc": "2026-12-11T11:05:20.273221+00:00",
+      "publicHistoricalAlternatives": 0,
+      "queryArgument": "20261211190235",
+      "queryTimeIsDataDate": false
+    }
+  },
+  "currentDateControls": {
+    "csi_facts_000852_zh_cn": {
+      "dataDate": "2026-11-30",
+      "originalSha256": "cece19d1bad753816eb4d2b7c7d8a8470921d9cdd0211d8d4172456f62b8ed42",
+      "observedAtUtc": "2026-12-11T11:07:09.329900+00:00",
+      "matchesTarget": false
+    },
+    "csi_current_weight_000015": {
+      "dataDate": "2026-11-30",
+      "originalSha256": "903874c8e8cd715f01fd099e4a80b564215b4b4a4b598171bd81f128d698cc83",
+      "observedAtUtc": "2026-12-11T11:07:53.859074+00:00",
+      "matchesTarget": false,
+      "securityRows": 50
+    }
+  },
+  "publicTop10Endpoint": {
+    "000300": {
+      "live": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.813272+00:00",
+        "snapshotDate": null
+      },
+      "observation": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.813431+00:00",
+        "snapshotDate": null
+      }
+    },
+    "000905": {
+      "live": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.766183+00:00",
+        "snapshotDate": null
+      },
+      "observation": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.766622+00:00",
+        "snapshotDate": null
+      }
+    },
+    "000852": {
+      "live": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.766850+00:00",
+        "snapshotDate": null
+      },
+      "observation": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.767145+00:00",
+        "snapshotDate": null
+      }
+    },
+    "000015": {
+      "live": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.767472+00:00",
+        "snapshotDate": null
+      },
+      "observation": {
+        "httpStatus": 200,
+        "businessCode": "500",
+        "observedAtUtc": "2026-12-11T11:07:26.809037+00:00",
+        "snapshotDate": null
+      }
+    }
+  },
+  "octoberCommonCrawlIndex": {
+    "000905": {
+      "weight": {
+        "httpStatus": 404,
+        "observedAtUtc": "2026-12-11T11:07:09.329007+00:00",
+        "captureFound": false
+      },
+      "pdf": {
+        "httpStatus": 504,
+        "observedAtUtc": "2026-12-11T11:07:09.329121+00:00",
+        "captureFound": false
+      }
+    },
+    "000852": {
+      "weight": {
+        "httpStatus": 404,
+        "observedAtUtc": "2026-12-11T11:07:41.540840+00:00",
+        "captureFound": false
+      },
+      "pdf": {
+        "httpStatus": 404,
+        "observedAtUtc": "2026-12-11T11:07:42.351835+00:00",
+        "captureFound": false
+      }
+    },
+    "000015": {
+      "weight": {
+        "httpStatus": 404,
+        "observedAtUtc": "2026-12-11T11:07:54.307572+00:00",
+        "captureFound": false
+      },
+      "pdf": {
+        "httpStatus": 502,
+        "observedAtUtc": "2026-12-11T11:07:57.364042+00:00",
+        "captureFound": false
+      }
+    }
+  },
+  "captureManifests": {
+    "capture-designated-files": "9d8f94e81568cb672f76711ba2d5a0bfd7d05fd44760d0da168286220f4e29f9",
+    "capture-official-directory": "9a9a8e476f42dc971ae9de782493afb01251526077f08556f9adeb5e7c60e06b",
+    "capture-official-directory-ubuntu": "c5a3d2035d0359cc203cbc59d4ad0e3ae0c6bf360fb2932ce11e2cae4dc7f1eb",
+    "capture-public-top10": "4e8e4053bc5e1221a7fe55ea24936f660ca0649648363a2afc11be203b2f8dee"
+  }
+}

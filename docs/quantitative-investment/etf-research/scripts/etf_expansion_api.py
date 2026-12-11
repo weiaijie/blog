@@ -8,13 +8,14 @@ import re
 from etf_research.policy_events import TZ, instant
 from interactive_backtest import InputError, request_params
 from etf_expansion_holdings import build
+from etf_expansion_lookthrough import lookthrough
 from etf_expansion_review import period_progress
 from etf_expansion_status import InvalidTradingDay, daily_status, status
 
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
-    'cross-border-close', 'drawdown-window', 'day',
+    'cross-border-close', 'drawdown-window', 'day', 'lookthrough',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
@@ -240,12 +241,16 @@ def answer(view, query, root, now):
         observed = observed_time(params.get('observedAt'), now)
         day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
         return index_report(root, day, observed)
-    params = request_params(query, (), ('asOf', 'weights'))
-    day = as_of_day(params.get('asOf'), now.astimezone(TZ).date())
+    optional = ('asOf', 'weights', 'observedAt') if view == 'lookthrough' else ('asOf', 'weights')
+    params = request_params(query, (), optional)
+    observed = observed_time(params.get('observedAt'), now)
+    day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
     weights = portfolio_weights(params['weights']) if 'weights' in params else None
     if weights is not None:
         universe = json.loads((root / 'config/etf_expansion.json').read_bytes())
         codes = {row['code'] for key in ('benchmarkFunds', 'candidates') for row in universe[key]}
         if not set(weights) <= codes:
             raise InputError('组合包含尚未纳入研究池的 ETF。')
+    if view == 'lookthrough':
+        return lookthrough(root, day, observed, weights)
     return build(day, weights)

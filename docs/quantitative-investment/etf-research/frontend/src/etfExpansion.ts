@@ -39,6 +39,26 @@ export type Holdings = {
   as_of:string; period_end:string; published_date:string; earliest_as_of:string;
   funds:Record<string,Fund>; portfolios:Record<string,Portfolio>;
 };
+type StockMarketFractions = {directFraction:Numeric; namedFraction:Numeric; unnamedFraction:Numeric};
+export type PortfolioLookthrough = {
+  weights:Record<string,Numeric>;
+  assetCoverage:Record<string,{portfolioFraction:Numeric; byFund:Record<string,Numeric>}>;
+  stockMarkets:Record<string,StockMarketFractions & {byFund:Record<string,StockMarketFractions>}>;
+  industries:Record<string,{
+    classification:string; name:string; portfolioFraction:Numeric; directStockFraction:Numeric;
+    byFund:Record<string,Numeric>;
+  }>;
+  repeatedEntities:{
+    knownExposure:Numeric; matchedLowerExposure:Numeric; companies:number; governmentIssues:number;
+    fullOverlap:Numeric|null;
+    items?:{id:string; name:string; kind:'company'|'government_issue'; portfolioFraction:Numeric;
+      matchedLowerFraction:Numeric; byFund:Exposure['funds']}[];
+  };
+};
+export type LookthroughReport = {
+  status:'verified'|'not_yet_available'; asOf:string; observedAt:string; periodEnd:string;
+  readyAt:string|null; portfolios:Record<string,PortfolioLookthrough>;
+};
 type IndexSource = {url:string; requested_at_utc:string; status:number};
 type IndexRow = {rank:number; ticker:string; name:string; weightPercent:Numeric};
 export type IndexEvidence = {
@@ -125,11 +145,25 @@ export type ExpansionStatus = {
 };
 export type WeightInput = {code:string; percent:string};
 
-export function expansionUrl(resource: 'holdings'|'index'|'status'|'holdings-coverage'|'common-windows', asOf = '', weights = '') {
+export function expansionUrl(resource: 'holdings'|'index'|'status'|'holdings-coverage'|'common-windows'|'lookthrough',
+  asOf = '', weights = '', observedAt = '') {
   const query = new URLSearchParams();
   if (asOf) query.set('asOf', asOf);
   if (weights) query.set('weights', weights);
+  if (observedAt) query.set('observedAt',observedAt);
   return expansionAPI + '/' + resource + (query.size ? '?' + query : '');
+}
+
+export function matchPortfolioLookthrough(
+  report:LookthroughReport|undefined, holdings:Holdings|undefined, key:string,
+) {
+  if (report?.status!=='verified' || !holdings
+      || report.asOf!==holdings.as_of || report.periodEnd!==holdings.period_end) return undefined;
+  const portfolio = report.portfolios[key];
+  const expected = holdings.portfolios[key]?.weights;
+  if (!portfolio || !expected || Object.keys(portfolio.weights).length!==Object.keys(expected).length) return undefined;
+  return Object.entries(expected).every(([code,weight])=>Number(portfolio.weights[code])===Number(weight))
+    ? portfolio : undefined;
 }
 
 export const expansionReviewUrl = (period:number, asOf:string) =>

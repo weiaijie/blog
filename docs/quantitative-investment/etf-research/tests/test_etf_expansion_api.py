@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import etf_expansion_api as api
 from interactive_backtest import InputError, encode
 from etf_expansion_holdings import verified_fund_data
+from etf_expansion_lookthrough import ASSESSMENT, READY
 
 NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
@@ -30,6 +31,61 @@ class ExpansionApiTests(unittest.TestCase):
             custom['direct_positions']['US:NVDA']['portfolio_fraction'].quantize(D('0.000001')),
             D('0.039158'),
         )
+
+    def test_lookthrough_reconciles_archived_market_issuer_and_portfolio_values(self):
+        query = 'asOf=2026-12-11&observedAt=2026-12-11T11:03:07.034382Z'
+        value = api.answer('lookthrough', query, ROOT, READY)
+        self.assertEqual(value['status'], 'verified')
+        self.assertEqual(value['periodEnd'], '2026-09-30')
+        originals = json.loads((ROOT / ASSESSMENT).read_bytes())['portfolios']
+        for name, source in originals.items():
+            with self.subTest(name=name):
+                matched = value['portfolios'][name]
+                mixed = matched['assetCoverage']
+                self.assertAlmostEqual(sum(row['portfolioFraction'] for row in mixed.values()), D(1), delta=D('1e-24'))
+                self.assertAlmostEqual(mixed['fundInvestment']['portfolioFraction'],
+                                       D(source['nestedFundWithoutSecurityDisclosureFraction']), delta=D('1e-24'))
+                market = matched['stockMarkets'][source['directStockTradingMarket']]
+                for key, field in (('directFraction', 'directStockFraction'), ('namedFraction', 'namedDirectStockFraction'),
+                                   ('unnamedFraction', 'unnamedDirectStockFraction')):
+                    self.assertAlmostEqual(market[key], D(source[field]), delta=D('1e-24'))
+                    self.assertEqual(sum(row[key] for row in market['byFund'].values()), market[key])
+                for sector, amount in source['sectors'].items():
+                    row = matched['industries']['GICS:'+sector]
+                    self.assertAlmostEqual(row['portfolioFraction'], D(amount), delta=D('1e-24'))
+                    self.assertAlmostEqual(row['directStockFraction'], D(source['sectorsAmongDirectStockValue'][sector]),
+                                           delta=D('1e-24'))
+                repeated = matched['repeatedEntities']
+                self.assertIsNone(repeated['fullOverlap'])
+                self.assertEqual(repeated['companies'], len(source['duplicateIssuers']))
+                self.assertAlmostEqual(repeated['knownExposure'], D(source['confirmedDuplicateIssuerExposure']),
+                                       delta=D('1e-24'))
+                self.assertAlmostEqual(repeated['matchedLowerExposure'], D(source['confirmedMatchedSmallerContribution']),
+                                       delta=D('1e-24'))
+        equity = value['portfolios']['us_equity']['repeatedEntities']
+        alphabet = next(row for row in equity['items'] if row['id']=='US:Alphabet')
+        self.assertEqual({security for row in alphabet['byFund'].values() for security in row['securities']},
+                         {'GOOG','GOOGL'})
+
+    def test_lookthrough_respects_cutoff_and_uses_custom_weights_across_markets(self):
+        for query in ('asOf=2026-12-10', 'observedAt=2026-12-11T11:03:07.034381Z'):
+            with self.subTest(query=query):
+                result = api.answer('lookthrough', query, ROOT, READY)
+                self.assertEqual(result['status'], 'not_yet_available')
+                self.assertFalse(result['portfolios'])
+        query = 'weights=510300:0.2,159920:0.2,513100:0.2,511010:0.2,518880:0.2'
+        requested = api.answer('lookthrough', query, ROOT, READY)['portfolios']['requested']
+        self.assertEqual(set(requested['stockMarkets']), {'CN','US','HK'})
+        industries = requested['industries']
+        self.assertEqual({row['classification'] for row in industries.values()}, {'GICS', '证监会行业'})
+        for classification in ('GICS', '证监会行业'):
+            self.assertAlmostEqual(sum(row['directStockFraction'] for row in industries.values()
+                                      if row['classification']==classification), D(1), delta=D('1e-24'))
+        self.assertAlmostEqual(sum(row['portfolioFraction'] for row in requested['assetCoverage'].values()),
+                               D(1), delta=D('1e-24'))
+        for query in ('weights=000001:1', 'weights=510300:0.1', 'observedAt=2026-12-11T19:04:00%2B08:00'):
+            with self.subTest(query=query), self.assertRaises(InputError):
+                api.answer('lookthrough', query, ROOT, READY)
 
     def test_cutoffs_and_query_rejections(self):
         old = api.answer('holdings', 'asOf=2026-10-27', ROOT, NOW)
