@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台「组合穿透」新增两只港股 ETF 的中报全部直持及逐券组合贡献。Agent `holdings-direct` 可按带时区时点复查，核对完成前返回待核元信息。[19 只共同证券和可用时点](reports/2026-12-12-hk-h1-direct-workbench/README.md)
+
 已从实际 GitHub 头提交全量恢复工作台。原 18 户各 27 次估值、独立公开记录 15 批、v8 及两类候选回放均可在隔离 Ubuntu 读回。首份正式标签的旧清单继续绑定原提交，两份后续更新的前端文件已按自身版本核验。首个定时登记仍是起算前的待验环节。[完整恢复与原件](reports/2026-12-12-latest-github-workbench-recovery/README.md)
 
 港股两份中报全披露的直持股已另存逐只组合贡献。纳指 513100 的目标日公开大宗交易无该基金记录，仍须独立取得全日精确金额。[中报直持](reports/2026-12-12-hk-h1-full-direct-equity/README.md) · [大宗补证](reports/2026-12-12-513100-block-trade-control/README.md)

@@ -4,6 +4,7 @@ from decimal import Decimal as D
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -17,9 +18,71 @@ from etf_expansion_lookthrough import ASSESSMENT, READY
 from etf_expansion_qualifications import qualification_scope_summary
 
 NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
+DIRECT_HOLDINGS = 'reports/2026-12-12-hk-h1-full-direct-equity/results.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_direct_holdings_respect_cutoff_and_preserve_interim_scope(self):
+        now = datetime.fromisoformat('2026-12-11T16:20:00+00:00')
+        ready = '2026-12-11T16:15:04.578087Z'
+        previous = '2026-12-11T16:15:04.578086Z'
+        sealed = json.loads((ROOT / DIRECT_HOLDINGS).read_bytes())
+        self.assertEqual(api.PATHS[api.PREFIX + 'holdings-direct'], 'holdings-direct')
+
+        for observed, day in ((previous, '2026-12-12'), (ready, '2026-12-11')):
+            with self.subTest(observed=observed, asOf=day):
+                query = f'asOf={day}&observedAt={observed}'
+                result = api.answer('holdings-direct', query, ROOT, now)
+                self.assertEqual(set(result), {'status', 'asOf', 'observedAt', 'periodEnd', 'checkedAt', 'scope'})
+                self.assertEqual((result['status'], result['asOf']), ('not_yet_available', day))
+                self.assertEqual(datetime.fromisoformat(result['observedAt']), datetime.fromisoformat(observed))
+                for key in ('periodEnd', 'checkedAt', 'scope'):
+                    self.assertEqual(result[key], sealed[key])
+
+        result = api.answer('holdings-direct', 'observedAt=' + ready, ROOT, now)
+        timing = {'status', 'asOf', 'observedAt'}
+        self.assertEqual((result['status'], result['asOf']), ('verified', '2026-12-12'))
+        self.assertEqual(datetime.fromisoformat(result['observedAt']), datetime.fromisoformat(ready))
+        self.assertEqual({name: value for name, value in result.items() if name not in timing}, sealed)
+        self.assertEqual(result['periodEnd'], '2026-06-30')
+        self.assertEqual(result['scope'], 'all_direct_hong_kong_share_rows_of_two_disclosed_interim_fund_portfolios')
+
+        for code, count, amount in (('159920', 93, '8106049244.23'), ('513180', 31, '40606919832.59')):
+            with self.subTest(fund=code):
+                fund = result['funds'][code]
+                self.assertEqual((fund['market'], fund['directEquityCount'], len(fund['rows'])), ('HK', count, count))
+                self.assertEqual(fund['marketTableFairValueCny'], amount)
+                self.assertEqual(sum(D(row['fairValueCny']) for row in fund['rows']), D(amount))
+                self.assertNotIn('03088', {row['code'] for row in fund['rows']})
+                self.assertIsNone(fund['source']['firstPublishedAt'])
+                self.assertIsNone(fund['source']['receivedAt'])
+        bank = next(row for row in result['funds']['159920']['rows'] if row['code'] == '00939')
+        self.assertEqual(bank['fairValueCny'], '420520123.29')
+        portfolio = result['portfolio']
+        self.assertEqual(portfolio['weights'], {'159920': '0.25', '513180': '0.25', '511010': '0.50'})
+        self.assertEqual((portfolio['repeatedSecurityCount'], portfolio['priorTopHoldingsRepeatedCount']), (19, 4))
+        self.assertEqual(len(portfolio['repeatedSecurities']), 19)
+        self.assertEqual((D(portfolio['repeatedKnownExposure']) * 100).quantize(D('0.00000001')),
+                         D('28.30189939'))
+        self.assertIsNone(portfolio['nestedFundLookthrough'])
+
+    def test_direct_holdings_reject_unsupported_parameters_and_changed_evidence(self):
+        now = datetime.fromisoformat('2026-12-11T16:20:00+00:00')
+        for query in ('weights=159920:0.25,513180:0.25,511010:0.50',
+                      'asOf=2026-12-12&asOf=2026-12-12', 'asOf=2026-12-13',
+                      'observedAt=2026-12-11T16:15:04Z&observedAt=2026-12-11T16:15:04Z',
+                      'observedAt=2026-12-11T16:20:00.000001Z'):
+            with self.subTest(query=query), self.assertRaises(InputError):
+                api.answer('holdings-direct', query, ROOT, now)
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / DIRECT_HOLDINGS
+            archive.parent.mkdir(parents=True)
+            archive.write_bytes((ROOT / DIRECT_HOLDINGS).read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'digest'):
+                api.answer('holdings-direct', '', root, now)
+
     def test_holdings_change_preserves_common_scope_and_unlisted_sides(self):
         study = api.answer('holdings-change', '', ROOT, NOW)
         self.assertEqual(study['scope'], 'disclosed_primary_position_snapshots')
@@ -507,9 +570,10 @@ class ExpansionApiTests(unittest.TestCase):
             self.assertEqual(result['phases']['close']['state'], 'not_captured')
         self.assertEqual(evidence['publishedAdmission']['profile'], 'verified-2026-12-10')
 
-    def test_archived_studies_match_the_shared_evidence(self):
-        for route, (path, _) in api.ARCHIVED_STUDIES.items():
+    def test_fixed_archived_studies_match_the_shared_evidence(self):
+        for route in api.ARCHIVED_STUDIES.keys() - {'holdings-direct'}:
             with self.subTest(route=route):
+                path, _ = api.ARCHIVED_STUDIES[route]
                 self.assertIn(api.PREFIX + route, api.PATHS)
                 self.assertEqual(api.answer(route, '', ROOT, NOW), json.loads((ROOT / path).read_bytes()))
                 with self.assertRaises(InputError):

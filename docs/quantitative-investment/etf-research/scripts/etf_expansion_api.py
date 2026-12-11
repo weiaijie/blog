@@ -18,7 +18,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
-    'holdings-change',
+    'holdings-change', 'holdings-direct',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
     'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
@@ -61,6 +61,10 @@ ARCHIVED_STUDIES = {
     'holdings-change': (
         'reports/2026-12-11-etf-holdings-quarter-change/results.json',
         '17ee99a1da3a00bd7a55daa5c56baacf7746efc794b977e01d4b4349f94e9b29',
+    ),
+    'holdings-direct': (
+        'reports/2026-12-12-hk-h1-full-direct-equity/results.json',
+        '794d66c1d3623f5efe804a0596536cf2833124207861006e2cc9beb8828e8a6e',
     ),
     'cross-border-close': (
         'reports/2026-12-11-us-etf-nav-after-close/observations.json',
@@ -218,6 +222,17 @@ def drawdown_window(root, query):
 
 
 def answer(view, query, root, now):
+    if view == 'holdings-direct':
+        params = request_params(query, (), ('asOf', 'observedAt'))
+        observed = observed_time(params.get('observedAt'), now)
+        day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
+        report = archived_study(root, view, '')
+        checked = instant(report['checkedAt'])
+        clock = dict(asOf=day.isoformat(), observedAt=observed.isoformat())
+        if observed < checked or day < checked.astimezone(TZ).date():
+            return dict(status='not_yet_available', periodEnd=report['periodEnd'], checkedAt=report['checkedAt'],
+                        scope=report['scope'], **clock)
+        return dict(report, status='verified', **clock)
     if view in ARCHIVED_STUDIES:
         return archived_study(root, view, query)
     if view in ('nasdaq-scope', 'nasdaq-scope-worst'):
