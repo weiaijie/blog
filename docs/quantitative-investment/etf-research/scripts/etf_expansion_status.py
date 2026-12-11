@@ -94,8 +94,8 @@ def phase_summary(day, phase, attempts, observed):
         chosen = min(finished, key=lambda item: instant(item['finishedAt']))
         checks = chosen['checks']
         coverage = 'complete'
-        if phase == 'close' and not all(value['threeSourceOhlc'] and value['catalogTransport']
-                                        for value in checks.values()):
+        if phase == 'close' and (not checks or not all(value.get('marketEvidenceReady') is True
+                                                         for value in checks.values())):
             coverage = 'partial'
         return dict(state='captured', coverage=coverage, dueAt=due.isoformat(),
                     readyAt=chosen['finishedAt'], receipt=chosen['id'])
@@ -142,7 +142,18 @@ def status(root, observed, *, include_reviews=True):
             progress = period_progress(root, period, sessions, ledger, observed, interval)
             item['reviewStatus'] = {key: value for key, value in progress.items() if key != 'report'}
         periods.append(item)
+    latest_close = next((day for day in sorted(by_day, reverse=True)
+                         if day <= through and any(item['scheduled'] and item['phase'] == 'close'
+                                                   for item in by_day[day])), None)
+    latest_scheduled = None
+    if latest_close is not None:
+        latest_phases = {phase: phase_summary(latest_close, phase, by_day[latest_close], observed)
+                         for phase in SLOTS}
+        close_id = latest_phases['close']['receipt']
+        details = next((item['checks'] for item in by_day[latest_close] if item['id'] == close_id), None)
+        latest_scheduled = dict(day=str(latest_close), phases=latest_phases, closeChecks=details)
     return dict(observedAt=observed.isoformat(), firstScheduledDay=str(first) if first else None,
+                latestScheduledSession=latest_scheduled,
                 targetTradingDays=config['runDays'], calendarVerifiedThrough=str(coverage),
                 tradingDaysInWindow=len(days),
                 scheduledPairs=sum(completed_phases(by_day[day], observed) == set(SLOTS) for day in days),

@@ -61,7 +61,9 @@ class ExpansionReviewTests(unittest.TestCase):
             create(folder / 'failure.json', dict(failedAt=finished.isoformat(), reason='fixture transport failure'))
         else:
             checks = (dict(allRecords=0, spRecords=0) if phase == 'register' else
-                      {code: dict(threeSourceOhlc=not partial or code != '513100', catalogTransport=True)
+                      {code: dict(threeSourceOhlc=not partial or code != '513100', catalogTransport=True,
+                                  volume={'status':'confirmed'}, catalog={'status':'complete'},
+                                  marketEvidenceReady=not partial or code != '513100')
                        for code in self.codes})
             create(folder / 'result.json', dict(day=day.isoformat(), phase=phase, state='evidence_collected',
                                                  readyAt=finished.isoformat(), checks=checks, researchAdmission=False,
@@ -100,6 +102,19 @@ class ExpansionReviewTests(unittest.TestCase):
                                                     if fund['code'] == '513100')['missingQuoteDays'])
         self.assertEqual(seal_ready_reviews(self.root, sealed), [])
         self.assertEqual(verify_review(self.root, 1, sealed)['reportSha256'], detail['reportSha256'])
+
+    def test_first_actual_close_is_visible_before_it_counts_as_a_paired_day(self):
+        take = self.days[0]
+        _, ready = self.receipt(take, 'close', partial=True)
+        view = status(self.root, ready + timedelta(seconds=1))
+        self.assertEqual(view['scheduledPairs'], 0)
+        self.assertIsNone(view['firstScheduledDay'])
+        self.assertEqual(view['weeklyPeriods'], [])
+        stage = view['latestScheduledSession']
+        self.assertEqual(stage['day'], str(take))
+        self.assertEqual(stage['phases']['close']['coverage'], 'partial')
+        self.assertEqual(stage['phases']['register']['state'], 'upcoming')
+        self.assertFalse(stage['closeChecks']['513100']['marketEvidenceReady'])
 
     def test_missing_and_failed_scheduled_phases_remain_in_all_six_denominators(self):
         for i, day in enumerate(self.days):

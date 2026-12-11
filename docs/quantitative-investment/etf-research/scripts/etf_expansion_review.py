@@ -112,8 +112,8 @@ def build_review(root, overview, period, interval):
     register = ledger[sessions[-1]]['phases']['register']
     if register['state'] not in ('captured', 'failed') and observed < instant(due_at) + GRACE:
         raise ValueError('ETF review is not ready for seal')
-    funds = [dict(code=row['code'], name=row['index'], threeSourceDays=0, catalogDays=0,
-                  missingQuoteDays=[], missingCatalogDays=[]) for row in fund_universe(root)]
+    funds = [dict(code=row['code'], name=row['index'], threeSourceDays=0, volumeDays=0, catalogDays=0,
+                  missingQuoteDays=[], missingVolumeDays=[], missingCatalogDays=[]) for row in fund_universe(root)]
     counts = dict(expectedSessions=len(sessions), scheduledPairs=cohort['schedulePairs'],
                   closeCaptured=0, registerCaptured=0, completeMarketSessions=0,
                   requestCount=0, failedRequests=0, retryRequests=0, manualAttempts=0,
@@ -136,11 +136,12 @@ def build_review(root, overview, period, interval):
         checks = complete.get('close', {}).get('checks', {})
         for row in funds:
             check = checks.get(row['code'], {})
-            for field, tally, missing in (
-                ('threeSourceOhlc', 'threeSourceDays', 'missingQuoteDays'),
-                ('catalogTransport', 'catalogDays', 'missingCatalogDays'),
+            for passed, tally, missing in (
+                (check.get('threeSourceOhlc') is True, 'threeSourceDays', 'missingQuoteDays'),
+                (check.get('volume', {}).get('status') == 'confirmed', 'volumeDays', 'missingVolumeDays'),
+                (check.get('catalog', {}).get('status') == 'complete', 'catalogDays', 'missingCatalogDays'),
             ):
-                if check.get(field) is True:
+                if passed:
                     row[tally] += 1
                 else:
                     row[missing].append(day)

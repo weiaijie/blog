@@ -143,6 +143,8 @@ onBeforeUnmount(()=>request?.abort());
             <li v-for="fund in report.funds" :key="fund.code">
               <strong>{{fund.name}} · {{fund.code}}</strong>
               <p>三源行情 {{fund.threeSourceDays}} 日 · 公告目录 {{fund.catalogDays}} 日</p>
+              <p v-if="fund.volumeDays!==undefined" class="muted">成交量额核验 {{fund.volumeDays}} 日</p>
+              <p v-if="fund.missingVolumeDays?.length" class="muted">缺量额 {{fund.missingVolumeDays.join('、')}}</p>
               <p v-if="fund.missingQuoteDays.length" class="muted">缺行情 {{fund.missingQuoteDays.join('、')}}</p>
               <p v-if="fund.missingCatalogDays.length" class="muted">缺公告目录 {{fund.missingCatalogDays.join('、')}}</p>
             </li>

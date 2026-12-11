@@ -22,6 +22,7 @@ const customError = ref('');
 const pending = ref(true);
 const customPending = ref(false);
 const statusRequest = new AbortController();
+const refreshingStatus = ref(false);
 let evidenceRequest:AbortController|undefined;
 let customRequest:AbortController|undefined;
 
@@ -29,6 +30,13 @@ const fund = computed(() => holdings.value?.funds[fundCode.value]);
 const fundCount = computed(() => Object.keys(holdings.value?.funds ?? {}).length);
 const index = computed(() => Object.values(indexCoverage.value?.indexes ?? {}).find(row => row.etf === fundCode.value));
 const latestAttempts = computed(() => Object.entries(status.value?.attemptsByDay ?? {}).reverse().slice(0,3));
+const latestSession = computed(() => status.value?.latestScheduledSession);
+const closeChecks = computed(() => Object.entries(latestSession.value?.closeChecks ?? {}));
+const sourceCounts = computed(() => ({
+  ohlc:closeChecks.value.filter(([,row])=>row.threeSourceOhlc).length,
+  volume:closeChecks.value.filter(([,row])=>row.volume?.status==='confirmed').length,
+  catalog:closeChecks.value.filter(([,row])=>row.catalog?.status==='complete').length,
+}));
 const attemptStates:Record<string,string> = {
   evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
 };
@@ -70,11 +78,15 @@ async function loadEvidence(asOf = '') {
 }
 
 async function loadStatus() {
+  if (refreshingStatus.value) return;
+  refreshingStatus.value = true;
   statusError.value = '';
   try {
     status.value = await getJson<ExpansionStatus>(expansionUrl('status'),statusRequest.signal);
   } catch (error) {
     if (!statusRequest.signal.aborted) statusError.value = (error as Error).message;
+  } finally {
+    if (!statusRequest.signal.aborted) refreshingStatus.value = false;
   }
 }
 
@@ -121,7 +133,10 @@ onBeforeUnmount(() => {
   <section class="panel" aria-labelledby="expansion-review-title">
     <div class="section-head">
       <h2 id="expansion-review-title">交易日运行验收</h2>
-      <a :href="expansionUrl('status')" target="_blank" rel="noopener">Agent 运行回执 JSON ↗</a>
+      <div class="agent-links">
+        <el-button :loading="refreshingStatus" @click="loadStatus">刷新回执</el-button>
+        <a :href="expansionUrl('status')" target="_blank" rel="noopener">Agent 运行回执 JSON ↗</a>
+      </div>
     </div>
     <p v-if="statusError" role="alert">{{statusError}} <el-button @click="loadStatus">重试</el-button></p>
     <p v-else-if="!status" role="status" class="muted">正在核对定时采集回执…</p>
@@ -130,6 +145,33 @@ onBeforeUnmount(() => {
         <strong>{{status.scheduledPairs}}</strong> 日收齐定时收盘证据和登记回执。</p>
       <p class="muted">{{status.firstScheduledDay ? '首个确认的定时交易日为 '+status.firstScheduledDay+'。' : '等待首个完整定时回执。'}}
         交易日历已核验至 {{status.calendarVerifiedThrough}}。</p>
+      <section v-if="latestSession" class="latest-session" aria-labelledby="expansion-latest-title">
+        <h3 id="expansion-latest-title">{{latestSession.day}} 定时取证</h3>
+        <p>收盘 {{expansionPhaseLabel(latestSession.phases.close)}} ·
+          跨日登记 {{expansionPhaseLabel(latestSession.phases.register)}}。</p>
+        <template v-if="closeChecks.length">
+          <p class="muted">
+            三源价格 {{sourceCounts.ohlc}} / {{closeChecks.length}} ·
+            成交量额 {{sourceCounts.volume}} / {{closeChecks.length}} ·
+            公告目录 {{sourceCounts.catalog}} / {{closeChecks.length}}。
+          </p>
+          <details>
+            <summary>逐基金收盘证据</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="逐基金收盘证据表">
+              <table>
+                <thead><tr><th scope="col">基金</th><th scope="col">三源价格</th>
+                  <th scope="col">成交量额</th><th scope="col">公告目录</th></tr></thead>
+                <tbody><tr v-for="[code,row] in closeChecks" :key="code">
+                  <th scope="row">{{fundLabel(code)}}</th>
+                  <td>{{row.threeSourceOhlc ? '一致' : '待核 ('+row.receivedSources.length+' / 3)'}}</td>
+                  <td>{{row.volume?.status==='confirmed' ? '已核验' : '待核验'}}</td>
+                  <td>{{row.catalog?.status==='complete' ? '已核验 · '+row.catalog.count+' 条' : '待核验'}}</td>
+                </tr></tbody>
+              </table>
+            </div>
+          </details>
+        </template>
+      </section>
       <section class="weekly-reviews" aria-labelledby="expansion-weekly-title">
         <h3 id="expansion-weekly-title">每 5 个交易日复盘</h3>
         <p v-if="!status.weeklyPeriods.length" class="muted">预告 · 首个验收交易日确认后开始第 1 期。</p>
@@ -219,7 +261,7 @@ onBeforeUnmount(() => {
 .attempts { list-style:none; padding:0; }
 .attempts li p { margin:0; }
 .weekly-reviews { margin-bottom:14px; }
-.weekly-reviews h3 { margin:14px 0 6px; }
+.latest-session h3, .weekly-reviews h3 { margin:14px 0 6px; }
 details { margin-top:10px; }
 @media (max-width:570px) {
   .selector { align-items:start; flex-direction:column; }

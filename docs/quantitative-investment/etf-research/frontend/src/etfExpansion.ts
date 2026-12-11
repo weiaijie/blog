@@ -60,7 +60,14 @@ export type ExpansionPeriod = {
 type PhaseState = {
   state:string; coverage:string|null; dueAt?:string|null; readyAt?:string|null; receipt?:string|null;
 };
+export type ExpansionCloseCheck = {
+  threeSourceOhlc:boolean; receivedSources:string[];
+  volume?:{status:string; shares?:number; tradedAmountCny?:string; reason?:string};
+  catalog?:{status:string; count?:number; reason?:string};
+  issues?:string[];
+};
 export type ExpansionSession = {day:string; phases:Record<'close'|'register',PhaseState>};
+export type ScheduledSession = ExpansionSession & {closeChecks:Record<string,ExpansionCloseCheck>|null};
 type ReportAttempt = Attempt & {
   manifestSha256?:string; failedAttempts:string[]; requestCount?:number; retryCount?:number;
 };
@@ -72,8 +79,8 @@ export type ExpansionReviewReport = {
     manualAttempts:number; admittedSessions:number|null;
   };
   funds:{
-    code:string; name:string; threeSourceDays:number; catalogDays:number;
-    missingQuoteDays:string[]; missingCatalogDays:string[];
+    code:string; name:string; threeSourceDays:number; catalogDays:number; volumeDays?:number;
+    missingQuoteDays:string[]; missingCatalogDays:string[]; missingVolumeDays?:string[];
   }[];
   days:(ExpansionSession & {attempts:ReportAttempt[]; admission:string})[];
   research:{
@@ -89,6 +96,7 @@ export type ExpansionStatus = {
   tradingDaysInWindow:number; scheduledPairs:number;
   weeklyPeriods:ExpansionPeriod[]; attemptsByDay:Record<string,Attempt[]>;
   sessionLedger?:ExpansionSession[];
+  latestScheduledSession?:ScheduledSession|null;
 };
 export type WeightInput = {code:string; percent:string};
 

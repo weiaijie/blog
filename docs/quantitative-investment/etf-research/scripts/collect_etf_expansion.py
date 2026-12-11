@@ -1,6 +1,8 @@
 """Collect dated ETF expansion evidence without updating accounts or research versions."""
 import argparse
 from datetime import date, datetime, time, timedelta, timezone
+from decimal import Decimal
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -13,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
 from capture_market_sources import capture
+from etf_expansion_close_notices import catalog_check
 from audit_suspensions import validate as validate_register
 from etf_research.admission import completed_date, parse_prices, sessions_between
 from etf_research.data import RawBar
@@ -96,36 +99,86 @@ def successful(row):
             and row['url'] == row['effective_url'] and row['bytes'] > 0)
 
 
-def close_result(rows, day, raw, retry, primary, retries):
+def response_body(folder, row):
+    body = (folder / (row['name'] + '.body')).read_bytes()
+    if len(body) != row['bytes'] or sha256(body).hexdigest() != row['sha256']:
+        raise ValueError('Captured response identity differs')
+    return body
+
+
+def quote_observation(folder, row, kind, code, day):
+    observation = dict(name=row['name'], requestedAt=row['requested_at_utc'],
+                       httpStatus=row['status'], state='transport_failed', latestDay=None)
+    if not successful(row):
+        return observation, None, None
+    try:
+        body = response_body(folder, row)
+        if kind == 'official':
+            bars = {date_: RawBar(date_, **values)
+                    for date_, values in parse_dayk(body.decode('utf-8'), code).items() if date_ <= day}
+        else:
+            if kind == 'sohu':
+                payload = json.loads(body.decode('gb18030'))
+                if len(payload) != 1 or payload[0]['code'] != 'cn_' + code:
+                    raise ValueError('Unexpected Sohu code')
+            bars = parse_prices(body, kind, day)
+        observation['latestDay'] = str(max(bars)) if bars else None
+        if day not in bars:
+            observation['state'] = 'missing_target_day'
+            return observation, None, None
+        observation['state'] = 'present'
+        return observation, bars[day], body
+    except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as error:
+        observation.update(state='invalid_response', reason=str(error))
+        return observation, None, None
+
+
+def volume_result(code, day, sources, raw_quotes):
+    official, sina = sources.get('official'), sources.get('sina')
+    if official is None or sina is None:
+        return dict(status='unknown', reason='Missing official or Sina target-day price')
+    if official != sina:
+        return dict(status='blocked', reason='Official and Sina target-day prices differ')
+    from technical_factors import admit_volume
+
+    try:
+        official_series = json.loads(raw_quotes['official'], parse_float=Decimal)
+        text = raw_quotes['sina'].decode('utf-8')
+        sina_series = json.loads(text[text.index('([') + 1:text.rindex(')')])
+        volumes, _ = admit_volume((day,), {code:{day:official}}, {code:official_series}, {code:sina_series},
+                                  symbols=(code,))
+        stamp = int(day.strftime('%Y%m%d'))
+        amount = next(row[6] for row in official_series['kline'] if row[0] == stamp)
+        return dict(status='confirmed', shares=volumes[code][day], tradedAmountCny=str(amount))
+    except (ValueError, KeyError, TypeError, IndexError, ArithmeticError) as error:
+        return dict(status='blocked', reason=str(error))
+
+
+def sohu_retries(day, window_start, observations):
+    last_month = window_start.replace(day=1) - timedelta(days=1)
+    starts = (day, last_month.replace(day=1), day - timedelta(days=90), day - timedelta(days=180))
+    return [sohu(code, start, day, f'sohu_{code}_{start:%Y%m%d}')
+            for code, (observation, _, _) in observations.items() if observation['state'] != 'present'
+            for start in dict.fromkeys(starts) if start != window_start - timedelta(days=28)]
+
+
+def close_result(rows, day, window_start, raw, retry, primary, retries, primary_sohu):
     checks = {}
     for fund in rows:
         code = fund['code']
-        sources, errors = {}, []
+        sources, raw_quotes, errors, quote_checks = {}, {}, [], {}
         for kind in ('official', 'sina', 'sohu'):
             name = kind + '_' + code
-            versions = set()
-            locations = [(raw, primary[name])]
             if kind == 'sohu':
-                locations.extend((retry, value) for value in retries.values()
-                                 if value['name'].startswith(name + '_'))
-            for folder, row in locations:
-                if not successful(row):
-                    continue
-                body = (folder / (row['name'] + '.body')).read_bytes()
-                try:
-                    if kind == 'official':
-                        bars = parse_dayk(body.decode('utf-8'), code)
-                        versions.add(RawBar(day, **bars[day]))
-                    else:
-                        if kind == 'sohu':
-                            payload = json.loads(body.decode('gb18030'))
-                            if len(payload) != 1 or payload[0]['code'] != 'cn_' + code:
-                                raise ValueError('Unexpected Sohu code')
-                        versions.add(parse_prices(body, kind, day)[day])
-                except (ValueError, KeyError, TypeError) as error:
-                    errors.append(f'{row["name"]}: {type(error).__name__}')
+                observations = [primary_sohu[code]]
+                observations.extend(quote_observation(retry, value, kind, code, day)
+                                    for key, value in retries.items() if key.startswith(name + '_'))
+            else:
+                observations = [quote_observation(raw, primary[name], kind, code, day)]
+            quote_checks[kind] = [observation for observation, _, _ in observations]
+            versions = {bar: body for _, bar, body in observations if bar is not None}
             if len(versions) == 1:
-                sources[kind] = versions.pop()
+                sources[kind], raw_quotes[kind] = next(iter(versions.items()))
             elif versions:
                 errors.append(kind + ': conflicting retry responses')
             else:
@@ -134,10 +187,22 @@ def close_result(rows, day, raw, retry, primary, retries):
         if len(sources) == 3 and not equal:
             errors.append('Cross-source OHLC conflict')
         catalog = primary.get('catalog_' + code)
+        catalog_transport = bool(catalog and successful(catalog))
+        catalog_proof = dict(status='unknown')
+        if catalog_transport:
+            try:
+                catalog_proof = catalog_check(catalog, response_body(raw, catalog), code, window_start, day)
+            except (OSError, ValueError) as error:
+                catalog_proof = dict(status='blocked', reason=str(error))
+                errors.append('catalog: unqualified content')
+        else:
+            errors.append('catalog: transport unavailable')
+        volume = volume_result(code, day, sources, raw_quotes)
+        market_ready = equal and volume['status'] == 'confirmed' and catalog_proof['status'] == 'complete'
         checks[code] = dict(threeSourceOhlc=equal, receivedSources=list(sources), issues=errors,
-                            catalogTransport=bool(catalog and successful(catalog)))
+                            quoteChecks=quote_checks, volume=volume, catalogTransport=catalog_transport,
+                            catalog=catalog_proof, marketEvidenceReady=market_ready)
     return checks
-
 
 def scheduled_phase(environ, observed):
     invocation = environ.get('INVOCATION_ID')
@@ -195,14 +260,13 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
     primary = {row['name']: row for row in read(raw / 'requests.json')}
     retries = {}
     if phase == 'close':
-        last_month = window_start.replace(day=1) - timedelta(days=1)
-        starts = (last_month.replace(day=2), day - timedelta(days=90), day - timedelta(days=180))
-        fallback = [sohu(fund['code'], start, day, f'sohu_{fund["code"]}_{start:%Y%m%d}')
-                    for fund in rows if not successful(primary['sohu_' + fund['code']]) for start in starts]
+        primary_sohu = {fund['code']: quote_observation(raw, primary['sohu_' + fund['code']],
+                                                      'sohu', fund['code'], day) for fund in rows}
+        fallback = sohu_retries(day, window_start, primary_sohu)
         if fallback:
             capture(fallback, retried)
             retries = {row['name']: row for row in read(retried / 'requests.json')}
-        checks = close_result(rows, day, raw, retried, primary, retries)
+        checks = close_result(rows, day, window_start, raw, retried, primary, retries, primary_sohu)
     else:
         selected = {}
         for name, row in primary.items():

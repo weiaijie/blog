@@ -1,5 +1,7 @@
 """Guard the expansion sidecar's date, timer and evidence boundaries."""
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -25,6 +27,64 @@ class ExpansionCaptureTests(unittest.TestCase):
         self.assertIn('column=fund', shenzhen['post'])
         self.assertIn('2026-12-10~2026-12-10', shenzhen['post'])
         self.assertEqual(len(expansion.register_jobs(day, day)), 2)
+
+    def test_stale_http_200_retries_same_provider_and_pins_volume_and_catalog(self):
+        target = date(2026, 12, 11)
+        previous = target - timedelta(days=1)
+        rows = [dict(code='511010', exchange='sh')]
+        sent = []
+
+        def reply(jobs, folder):
+            sent.append(jobs)
+            folder.mkdir()
+            records = []
+            for job in jobs:
+                name = job['name']
+                if name.startswith('official'):
+                    body = json.dumps(dict(code='511010', begin=0, end=1, total=1,
+                                           kline=[[20261211, '1.1', '1.2', '1.0', '1.1', 1000, '1100']]))
+                elif name.startswith('sina'):
+                    body = 'v=(' + json.dumps([dict(day=str(target), open='1.1', high='1.2',
+                                                   low='1.0', close='1.1', volume='1000')]) + ');'
+                elif name.startswith('sohu'):
+                    day = previous if name == 'sohu_511010' else target
+                    values = [str(day), '1.1', '1.1', '0', '0', '1.0', '1.2', '10', '0.11']
+                    body = json.dumps([dict(code='cn_511010', status=0, hq=[values])])
+                else:
+                    body = json.dumps(dict(sqlId='COMMON_PL_JJXX_JJGG_NEW_L', isPagination='true',
+                                           actionErrors=[], fieldErrors={}, result=[],
+                                           pageHelp=dict(pageNo=1, pageCount=0, pageSize=1000, total=0, data=[])))
+                content = body.encode('utf-8')
+                (folder / (name+'.body')).write_bytes(content)
+                records.append(dict(job, status=200, exit_code=0, error='', effective_url=job['url'],
+                                    requested_at_utc='2026-12-11T09:30:01Z', bytes=len(content),
+                                    sha256=sha256(content).hexdigest()))
+            (folder/'requests.json').write_text(json.dumps(records),encoding='utf-8')
+
+        with TemporaryDirectory() as temp, patch.object(expansion, 'capture', side_effect=reply):
+            result = expansion.collect_responses(Path(temp), rows, target, 'close', previous, target, True)
+        assert len(sent) == 2
+        self.assertTrue(any(job['name']=='sohu_511010_20261101' for job in sent[1]))
+        self.assertTrue(all('q.stock.sohu.com' in job['url'] for job in sent[1]))
+        check = result['checks']['511010']
+        self.assertTrue(check['marketEvidenceReady'])
+        self.assertEqual(check['volume'], dict(status='confirmed', shares=1000, tradedAmountCny='1100'))
+        self.assertEqual(check['catalog']['count'], 0)
+        self.assertEqual(check['quoteChecks']['sohu'][0]['state'], 'missing_target_day')
+        self.assertEqual(check['quoteChecks']['sohu'][0]['latestDay'], str(previous))
+        self.assertFalse(result['researchAdmission'])
+
+    def test_volume_mismatch_blocks_using_exact_registered_gate(self):
+        target = date(2025, 4, 7)
+        bar = expansion.RawBar(target, *[expansion.Decimal('1.272')]*4)
+        quotes = dict(official=bar, sina=bar)
+        official = dict(code='513100',total=1,kline=[[20250407, '1.272','1.272','1.272','1.272',
+                                                    372858700,474276266]])
+        sina = 'v=([{"day":"2025-04-07","volume":"372858700"}]);'
+        result = expansion.volume_result('513100',target,quotes,
+                                         dict(official=json.dumps(official).encode(),sina=sina.encode()))
+        self.assertEqual(result['status'], 'blocked')
+        self.assertIn('range conflict', result['reason'])
 
     def test_register_that_has_not_crossed_utc_is_rejected(self):
         clock = datetime(2026, 12, 10, 16, 59, tzinfo=timezone.utc)
