@@ -1,0 +1,1984 @@
+{
+  "tradeDate": "2026-12-11",
+  "rateLimitRefusals": [
+    {
+      "at": "2026-12-11T16:16:12.721322+08:00",
+      "message": "etf-research-daily.service: Start request repeated too quickly."
+    },
+    {
+      "at": "2026-12-11T16:46:12.468117+08:00",
+      "message": "etf-research-daily.service: Start request repeated too quickly."
+    }
+  ],
+  "observedAt": "2026-12-11T16:46:56.911328+08:00",
+  "account": {
+    "through": "2026-12-10",
+    "checkpoint": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+    "pointer": {
+      "path": "config/active_run.json",
+      "sha256": "dd0cede20a1d379c321758b7ccbe345bcd6429893ef2281ba3baf8fa09a7cf64"
+    },
+    "bundle": "reports/daily/20261210T171001-45ec3e86",
+    "bundleManifest": {
+      "path": "reports/daily/20261210T171001-45ec3e86/manifest.json",
+      "sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+    },
+    "checkpointFile": {
+      "path": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+      "sha256": "34b893bb9bbc4bba67d9542831ab086acef24cc7225cb3c174b17401e7251af1"
+    },
+    "simulatedAccounts": 18,
+    "forwardSessions": 26
+  },
+  "timer": {
+    "ActiveState": "active",
+    "UnitFileState": "enabled",
+    "NextElapseUSecRealtime": "Fri 2026-12-11 17:10:00 CST",
+    "LastTriggerUSec": "Fri 2026-12-11 16:40:00 CST"
+  },
+  "service": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "StartLimitIntervalUSec": "20min",
+    "StartLimitBurst": "3",
+    "InvocationID": "a907a1fd56924e34a13c3a13f9881533",
+    "RestartUSec": "2min",
+    "Result": "exit-code",
+    "NRestarts": "3",
+    "ExecMainStartTimestamp": "Fri 2026-12-11 16:44:08 CST",
+    "ExecMainExitTimestamp": "Fri 2026-12-11 16:44:12 CST",
+    "ExecMainStatus": "1"
+  },
+  "managerEvents": [
+    {
+      "at": "2026-12-11T16:10:00.577394+08:00",
+      "message": "Starting etf-research-daily.service - ETF research daily admission and report pipeline..."
+    },
+    {
+      "at": "2026-12-11T16:10:04.567004+08:00",
+      "message": "etf-research-daily.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "at": "2026-12-11T16:10:04.568402+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:10:04.568577+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:10:04.568680+08:00",
+      "message": "etf-research-daily.service: Consumed 2.134s CPU time over 3.990s wall clock time, 105.2M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:12:04.715896+08:00",
+      "message": "etf-research-daily.service: Scheduled restart job, restart counter is at 1."
+    },
+    {
+      "at": "2026-12-11T16:12:04.719795+08:00",
+      "message": "Starting etf-research-daily.service - ETF research daily admission and report pipeline..."
+    },
+    {
+      "at": "2026-12-11T16:12:08.612513+08:00",
+      "message": "etf-research-daily.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "at": "2026-12-11T16:12:08.613031+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:12:08.613102+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:12:08.613239+08:00",
+      "message": "etf-research-daily.service: Consumed 2.121s CPU time over 2min 4.043s wall clock time, 102.5M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:14:08.715124+08:00",
+      "message": "etf-research-daily.service: Scheduled restart job, restart counter is at 2."
+    },
+    {
+      "at": "2026-12-11T16:14:08.716482+08:00",
+      "message": "Starting etf-research-daily.service - ETF research daily admission and report pipeline..."
+    },
+    {
+      "at": "2026-12-11T16:14:12.492982+08:00",
+      "message": "etf-research-daily.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "at": "2026-12-11T16:14:12.493332+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:14:12.493475+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:14:12.493615+08:00",
+      "message": "etf-research-daily.service: Consumed 2.015s CPU time over 2min 3.879s wall clock time, 98.9M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:16:12.715155+08:00",
+      "message": "etf-research-daily.service: Scheduled restart job, restart counter is at 3."
+    },
+    {
+      "at": "2026-12-11T16:16:12.721322+08:00",
+      "message": "etf-research-daily.service: Start request repeated too quickly."
+    },
+    {
+      "at": "2026-12-11T16:16:12.721417+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:16:12.721477+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:16:12.721583+08:00",
+      "message": "etf-research-daily.service: Consumed 2.015s CPU time over 2min 221ms wall clock time, 98.9M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:40:00.577168+08:00",
+      "message": "Starting etf-research-daily.service - ETF research daily admission and report pipeline..."
+    },
+    {
+      "at": "2026-12-11T16:40:04.451023+08:00",
+      "message": "etf-research-daily.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "at": "2026-12-11T16:40:04.452470+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:40:04.452772+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:40:04.453043+08:00",
+      "message": "etf-research-daily.service: Consumed 2.134s CPU time over 3.874s wall clock time, 98.6M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:42:04.465948+08:00",
+      "message": "etf-research-daily.service: Scheduled restart job, restart counter is at 1."
+    },
+    {
+      "at": "2026-12-11T16:42:04.469466+08:00",
+      "message": "Starting etf-research-daily.service - ETF research daily admission and report pipeline..."
+    },
+    {
+      "at": "2026-12-11T16:42:08.416423+08:00",
+      "message": "etf-research-daily.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "at": "2026-12-11T16:42:08.416988+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:42:08.417247+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:42:08.417456+08:00",
+      "message": "etf-research-daily.service: Consumed 2.118s CPU time over 2min 3.963s wall clock time, 98.1M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:44:08.465879+08:00",
+      "message": "etf-research-daily.service: Scheduled restart job, restart counter is at 2."
+    },
+    {
+      "at": "2026-12-11T16:44:08.469718+08:00",
+      "message": "Starting etf-research-daily.service - ETF research daily admission and report pipeline..."
+    },
+    {
+      "at": "2026-12-11T16:44:12.357446+08:00",
+      "message": "etf-research-daily.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "at": "2026-12-11T16:44:12.358483+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:44:12.358572+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:44:12.358687+08:00",
+      "message": "etf-research-daily.service: Consumed 2.116s CPU time over 2min 3.940s wall clock time, 100.4M memory peak."
+    },
+    {
+      "at": "2026-12-11T16:46:12.465897+08:00",
+      "message": "etf-research-daily.service: Scheduled restart job, restart counter is at 3."
+    },
+    {
+      "at": "2026-12-11T16:46:12.468117+08:00",
+      "message": "etf-research-daily.service: Start request repeated too quickly."
+    },
+    {
+      "at": "2026-12-11T16:46:12.468442+08:00",
+      "message": "etf-research-daily.service: Failed with result 'exit-code'."
+    },
+    {
+      "at": "2026-12-11T16:46:12.468674+08:00",
+      "message": "Failed to start etf-research-daily.service - ETF research daily admission and report pipeline."
+    },
+    {
+      "at": "2026-12-11T16:46:12.468934+08:00",
+      "message": "etf-research-daily.service: Consumed 2.116s CPU time over 2min 107ms wall clock time, 100.4M memory peak."
+    }
+  ],
+  "operations": [
+    {
+      "operation": {
+        "path": "reports/operations/20261211T081000Z-72e5d601/result.json",
+        "sha256": "bd052c466bc4e64cf842b3b41de13b28981314b57b758654275643b5dc47abd7"
+      },
+      "operationManifest": {
+        "path": "reports/operations/20261211T081000Z-72e5d601/manifest.json",
+        "sha256": "17b3cef0b1f658d24ec10dc2c0d07f6c3a8cd5b7b2be5741697950efec79f0e9"
+      },
+      "result": {
+        "schema_version": 1,
+        "started_at_utc": "2026-12-11T08:10:00.671732+00:00",
+        "mode": "scheduled",
+        "operation": "reports/operations/20261211T081000Z-72e5d601",
+        "unfinished_prior_operations": [],
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "52f9438518894016bc954af14cb5c82c",
+          "trigger_unix_usec": 1796973607715260,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "52f9438518894016bc954af14cb5c82c",
+            "last_trigger_usec": 1796976600573567,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-11T08:10:00.671614+00:00"
+        },
+        "finished_at_utc": "2026-12-11T08:10:04.481720+00:00",
+        "phase": "failed",
+        "exit_code": 1,
+        "result": {
+          "status": "blocked",
+          "bundle": "reports/daily/20261211T161001-cea32d85",
+          "error_type": "ValueError",
+          "error": "New source has missing/extra exchange dates",
+          "account_published": false
+        },
+        "error": null,
+        "account_through": "2026-12-10",
+        "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+        "account_changed": false,
+        "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+        "scheduler": {
+          "timer_enabled": "enabled",
+          "timer_active": "active",
+          "linger": "yes"
+        },
+        "last_success": {
+          "finished_at_utc": "2026-12-11T07:52:47.661819+00:00",
+          "operation": "reports/operations/20261211T075246Z-fe1c1799",
+          "mode": "scheduled"
+        },
+        "account_before": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        },
+        "account_after": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        }
+      },
+      "sources": {
+        "510300": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:01.506913+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-prices/sina_510300.body",
+              "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:01.506604+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-prices/sohu_510300.body",
+              "sha256": "edff49f56efb2f3e5d1b922753d88acfd800b87b047f3bb2e03cf5d5091fbd31"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:03.945553+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-official/sse_dayk_510300.body",
+              "sha256": "6253e8e1f83f13ec4af3adf058bd48b399002c0da19b83802320ba5165044ee8"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:03.945111+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-official/sse_snap_510300.body",
+              "sha256": "f66735703de1684ae2d078d3217139afc36ca27494d0681687a1ab59a0cd6830"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 161003,
+            "sourceCode": "510300",
+            "sourceOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ]
+          }
+        },
+        "511010": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:01.506811+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-prices/sina_511010.body",
+              "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:03.673390+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-prices/sohu_511010.body",
+              "sha256": "bf2050a5f6fb9762c8dbc4107dbc73682065218b2ae089000e003d4ceea6936d"
+            },
+            "wireAttempts": 2,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:03.945444+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-official/sse_dayk_511010.body",
+              "sha256": "a63c0be6b1e796a9afc247222cf5c2a5bde285b4e246df3a0d1e01dcdad02a95"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:10:03.946093+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161001-cea32d85-official/sse_snap_511010.body",
+              "sha256": "2900c08ea5d6939a243200da80c70625664837179ec89327ff95a6e282430ef5"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 161003,
+            "sourceCode": "511010",
+            "sourceOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ]
+          }
+        }
+      },
+      "catalogReview": {
+        "510300": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:10:01.506957+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T161001-cea32d85-prices/catalog_510300.body",
+            "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44"
+          },
+          "wireAttempts": 1,
+          "total": 261,
+          "changesFromFrozenBaseline": 2,
+          "approved": 2,
+          "unapproved": 0,
+          "publishedToday": []
+        },
+        "511010": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:10:01.734145+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T161001-cea32d85-prices/catalog_511010.body",
+            "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07"
+          },
+          "wireAttempts": 1,
+          "total": 230,
+          "changesFromFrozenBaseline": 0,
+          "approved": 0,
+          "unapproved": 0,
+          "publishedToday": []
+        }
+      },
+      "exactPriceMatches": {
+        "510300": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        },
+        "511010": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        }
+      },
+      "sourceReceipts": [
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T161001-cea32d85-prices/manifest.json",
+            "sha256": "809e8ed0bfaf86b5b22a464e67b04a16bb79af4a7a8711792f51ab03879f8ed3"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T161001-cea32d85-prices/requests.json",
+            "sha256": "59c6330d6cd6e47ed900b982133918ee443471f596a0d7c93107db0447c3a8fb"
+          }
+        },
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T161001-cea32d85-official/manifest.json",
+            "sha256": "40b18c8c121f8fe32d00bb0939e53b241ff6624fa266c10d7b00aee05fcef09c"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T161001-cea32d85-official/requests.json",
+            "sha256": "46b713bf43f921ea7e9bef99f5a9549b80e88efbc29c2842642712fd57099e04"
+          }
+        }
+      ],
+      "failure": {
+        "path": "reports/daily/20261211T161001-cea32d85/failure.json",
+        "sha256": "eb9290862023398545a4b729ec444595e5c28f4b917baf80d854968aba5c05c2"
+      }
+    },
+    {
+      "operation": {
+        "path": "reports/operations/20261211T081204Z-04212d77/result.json",
+        "sha256": "5c3518b13d03ba4dbe053a23a9e8baf69da275a3fbd588e06cc21bf25c1eded4"
+      },
+      "operationManifest": {
+        "path": "reports/operations/20261211T081204Z-04212d77/manifest.json",
+        "sha256": "ef7d5c3d783fb77376dc651549ac474bad5716c56a45926fd9fe068afc3a99af"
+      },
+      "result": {
+        "schema_version": 1,
+        "started_at_utc": "2026-12-11T08:12:04.802922+00:00",
+        "mode": "scheduled",
+        "operation": "reports/operations/20261211T081204Z-04212d77",
+        "unfinished_prior_operations": [],
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "838e830fa1204f329a707af48fd44975",
+          "trigger_unix_usec": 1796973607715260,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "838e830fa1204f329a707af48fd44975",
+            "last_trigger_usec": 1796976600573567,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-11T08:12:04.802796+00:00"
+        },
+        "finished_at_utc": "2026-12-11T08:12:08.560729+00:00",
+        "phase": "failed",
+        "exit_code": 1,
+        "result": {
+          "status": "blocked",
+          "bundle": "reports/daily/20261211T161205-48a4a300",
+          "error_type": "ValueError",
+          "error": "New source has missing/extra exchange dates",
+          "account_published": false
+        },
+        "error": null,
+        "account_through": "2026-12-10",
+        "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+        "account_changed": false,
+        "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+        "scheduler": {
+          "timer_enabled": "enabled",
+          "timer_active": "active",
+          "linger": "yes"
+        },
+        "last_success": {
+          "finished_at_utc": "2026-12-11T07:52:47.661819+00:00",
+          "operation": "reports/operations/20261211T075246Z-fe1c1799",
+          "mode": "scheduled"
+        },
+        "account_before": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        },
+        "account_after": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        }
+      },
+      "sources": {
+        "510300": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:05.594435+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-prices/sina_510300.body",
+              "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:05.594908+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-prices/sohu_510300.body",
+              "sha256": "edff49f56efb2f3e5d1b922753d88acfd800b87b047f3bb2e03cf5d5091fbd31"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:07.978545+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-official/sse_dayk_510300.body",
+              "sha256": "6253e8e1f83f13ec4af3adf058bd48b399002c0da19b83802320ba5165044ee8"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:07.980288+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-official/sse_snap_510300.body",
+              "sha256": "afc592f2f228235f3da545934fc93a7b7da60d118e99034fbf81fbc2683295c0"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 161208,
+            "sourceCode": "510300",
+            "sourceOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ]
+          }
+        },
+        "511010": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:05.594797+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-prices/sina_511010.body",
+              "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:07.730152+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-prices/sohu_511010.body",
+              "sha256": "bf2050a5f6fb9762c8dbc4107dbc73682065218b2ae089000e003d4ceea6936d"
+            },
+            "wireAttempts": 2,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:07.980840+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-official/sse_dayk_511010.body",
+              "sha256": "a63c0be6b1e796a9afc247222cf5c2a5bde285b4e246df3a0d1e01dcdad02a95"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:12:07.980793+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161205-48a4a300-official/sse_snap_511010.body",
+              "sha256": "24d8888f7f0bca27e9863cf2120db06a9538c0fa0f715e30e4b92aeec33be960"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 161208,
+            "sourceCode": "511010",
+            "sourceOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ]
+          }
+        }
+      },
+      "catalogReview": {
+        "510300": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:12:05.594855+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T161205-48a4a300-prices/catalog_510300.body",
+            "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44"
+          },
+          "wireAttempts": 1,
+          "total": 261,
+          "changesFromFrozenBaseline": 2,
+          "approved": 2,
+          "unapproved": 0,
+          "publishedToday": []
+        },
+        "511010": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:12:05.726095+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T161205-48a4a300-prices/catalog_511010.body",
+            "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07"
+          },
+          "wireAttempts": 1,
+          "total": 230,
+          "changesFromFrozenBaseline": 0,
+          "approved": 0,
+          "unapproved": 0,
+          "publishedToday": []
+        }
+      },
+      "exactPriceMatches": {
+        "510300": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        },
+        "511010": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        }
+      },
+      "sourceReceipts": [
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T161205-48a4a300-prices/manifest.json",
+            "sha256": "39f266497f4da2a7a4d909e9ecaa956a4326f0d085d94e0e8c33353d44db5c41"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T161205-48a4a300-prices/requests.json",
+            "sha256": "99821de782bdf412eac9cc840e5e1bcb36a8f33ceadc61c88138e39142756b02"
+          }
+        },
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T161205-48a4a300-official/manifest.json",
+            "sha256": "21574604e87ed80c06b00f42e186708c5f5cc5a76f36a77ee44d2f2335687217"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T161205-48a4a300-official/requests.json",
+            "sha256": "0195fdcb59355633e2af44a1f495310a632337f68e32a161111244346b29207f"
+          }
+        }
+      ],
+      "failure": {
+        "path": "reports/daily/20261211T161205-48a4a300/failure.json",
+        "sha256": "eb9290862023398545a4b729ec444595e5c28f4b917baf80d854968aba5c05c2"
+      }
+    },
+    {
+      "operation": {
+        "path": "reports/operations/20261211T081408Z-ee118fb0/result.json",
+        "sha256": "3efa896e9b89a584115648be594ca89612ff200d48fecfa4e065c419139dc82e"
+      },
+      "operationManifest": {
+        "path": "reports/operations/20261211T081408Z-ee118fb0/manifest.json",
+        "sha256": "13ab5a50c5a45a41ca67fc3ab6d2a04bfe266e2c57802b9d322b2d2a07f00422"
+      },
+      "result": {
+        "schema_version": 1,
+        "started_at_utc": "2026-12-11T08:14:08.792854+00:00",
+        "mode": "scheduled",
+        "operation": "reports/operations/20261211T081408Z-ee118fb0",
+        "unfinished_prior_operations": [],
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "b7a384ab03f7454e86926ee0273b3121",
+          "trigger_unix_usec": 1796973607715260,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "b7a384ab03f7454e86926ee0273b3121",
+            "last_trigger_usec": 1796976600573567,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-11T08:14:08.792694+00:00"
+        },
+        "finished_at_utc": "2026-12-11T08:14:12.413763+00:00",
+        "phase": "failed",
+        "exit_code": 1,
+        "result": {
+          "status": "blocked",
+          "bundle": "reports/daily/20261211T161409-7bf9194a",
+          "error_type": "ValueError",
+          "error": "New source has missing/extra exchange dates",
+          "account_published": false
+        },
+        "error": null,
+        "account_through": "2026-12-10",
+        "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+        "account_changed": false,
+        "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+        "scheduler": {
+          "timer_enabled": "enabled",
+          "timer_active": "active",
+          "linger": "yes"
+        },
+        "last_success": {
+          "finished_at_utc": "2026-12-11T07:52:47.661819+00:00",
+          "operation": "reports/operations/20261211T075246Z-fe1c1799",
+          "mode": "scheduled"
+        },
+        "account_before": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        },
+        "account_after": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        }
+      },
+      "sources": {
+        "510300": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:09.616007+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-prices/sina_510300.body",
+              "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:09.616150+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-prices/sohu_510300.body",
+              "sha256": "edff49f56efb2f3e5d1b922753d88acfd800b87b047f3bb2e03cf5d5091fbd31"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:11.885766+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-official/sse_dayk_510300.body",
+              "sha256": "6253e8e1f83f13ec4af3adf058bd48b399002c0da19b83802320ba5165044ee8"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:11.889199+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-official/sse_snap_510300.body",
+              "sha256": "7c9e6c78fbe777c916b42c5798d84462dc6f78618a825d8d658686464d5b10bc"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 161411,
+            "sourceCode": "510300",
+            "sourceOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ]
+          }
+        },
+        "511010": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:09.615840+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-prices/sina_511010.body",
+              "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:11.744122+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-prices/sohu_511010.body",
+              "sha256": "bf2050a5f6fb9762c8dbc4107dbc73682065218b2ae089000e003d4ceea6936d"
+            },
+            "wireAttempts": 2,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:11.886834+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-official/sse_dayk_511010.body",
+              "sha256": "a63c0be6b1e796a9afc247222cf5c2a5bde285b4e246df3a0d1e01dcdad02a95"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:14:11.889109+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T161409-7bf9194a-official/sse_snap_511010.body",
+              "sha256": "7c1434f6a296c100d0452b66c9029cbebdc7e1fa0696ae6fbf98402edfa456e5"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 161411,
+            "sourceCode": "511010",
+            "sourceOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ]
+          }
+        }
+      },
+      "catalogReview": {
+        "510300": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:14:09.613699+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T161409-7bf9194a-prices/catalog_510300.body",
+            "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44"
+          },
+          "wireAttempts": 1,
+          "total": 261,
+          "changesFromFrozenBaseline": 2,
+          "approved": 2,
+          "unapproved": 0,
+          "publishedToday": []
+        },
+        "511010": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:14:09.748470+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T161409-7bf9194a-prices/catalog_511010.body",
+            "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07"
+          },
+          "wireAttempts": 1,
+          "total": 230,
+          "changesFromFrozenBaseline": 0,
+          "approved": 0,
+          "unapproved": 0,
+          "publishedToday": []
+        }
+      },
+      "exactPriceMatches": {
+        "510300": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        },
+        "511010": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        }
+      },
+      "sourceReceipts": [
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T161409-7bf9194a-prices/manifest.json",
+            "sha256": "b5f21bc2be7e8f40eabed1fe6e93936fd3240ad3b746751ce95a1d84d8670938"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T161409-7bf9194a-prices/requests.json",
+            "sha256": "a8fbcafa466910cc29d8d1042aa63e82d2fd2c37cec188082fdbcdc84fb283d1"
+          }
+        },
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T161409-7bf9194a-official/manifest.json",
+            "sha256": "dacd8fa8129451b18479d2a02d80c7b73e70547a69632c167c3ecc5bc29db815"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T161409-7bf9194a-official/requests.json",
+            "sha256": "bc3fdc618cc539b1a88ebf8abc5b59771d5cdfccfaf82d5f87e07a61de416e50"
+          }
+        }
+      ],
+      "failure": {
+        "path": "reports/daily/20261211T161409-7bf9194a/failure.json",
+        "sha256": "eb9290862023398545a4b729ec444595e5c28f4b917baf80d854968aba5c05c2"
+      }
+    },
+    {
+      "operation": {
+        "path": "reports/operations/20261211T084000Z-bfb21615/result.json",
+        "sha256": "647affbf45b003acb02c0f61a75da6f4a290d4a99a9c75c7e3abc5021d801cd4"
+      },
+      "operationManifest": {
+        "path": "reports/operations/20261211T084000Z-bfb21615/manifest.json",
+        "sha256": "3c39d42430807d3ac86c7ec2132c5455e5639a260d0b9300adec3816ca323167"
+      },
+      "result": {
+        "schema_version": 1,
+        "started_at_utc": "2026-12-11T08:40:00.661535+00:00",
+        "mode": "scheduled",
+        "operation": "reports/operations/20261211T084000Z-bfb21615",
+        "unfinished_prior_operations": [],
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "e6774acb1ee242e080ebb5fd5f8a5703",
+          "trigger_unix_usec": 1796973607715260,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "e6774acb1ee242e080ebb5fd5f8a5703",
+            "last_trigger_usec": 1796978400573535,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-11T08:40:00.661415+00:00"
+        },
+        "finished_at_utc": "2026-12-11T08:40:04.366870+00:00",
+        "phase": "failed",
+        "exit_code": 1,
+        "result": {
+          "status": "blocked",
+          "bundle": "reports/daily/20261211T164001-e857dbbe",
+          "error_type": "ValueError",
+          "error": "New source has missing/extra exchange dates",
+          "account_published": false
+        },
+        "error": null,
+        "account_through": "2026-12-10",
+        "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+        "account_changed": false,
+        "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+        "scheduler": {
+          "timer_enabled": "enabled",
+          "timer_active": "active",
+          "linger": "yes"
+        },
+        "last_success": {
+          "finished_at_utc": "2026-12-11T07:52:47.661819+00:00",
+          "operation": "reports/operations/20261211T075246Z-fe1c1799",
+          "mode": "scheduled"
+        },
+        "account_before": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        },
+        "account_after": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        }
+      },
+      "sources": {
+        "510300": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:01.433547+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-prices/sina_510300.body",
+              "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:01.434152+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-prices/sohu_510300.body",
+              "sha256": "edff49f56efb2f3e5d1b922753d88acfd800b87b047f3bb2e03cf5d5091fbd31"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:03.807492+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-official/sse_dayk_510300.body",
+              "sha256": "6253e8e1f83f13ec4af3adf058bd48b399002c0da19b83802320ba5165044ee8"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:03.808635+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-official/sse_snap_510300.body",
+              "sha256": "012973b84b197effca6d05f49ffca377ac75a9a2a0179c9d225b1ab9cc7bbb59"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 162900,
+            "sourceCode": "510300",
+            "sourceOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ]
+          }
+        },
+        "511010": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:01.435536+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-prices/sina_511010.body",
+              "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:03.556448+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-prices/sohu_511010.body",
+              "sha256": "bf2050a5f6fb9762c8dbc4107dbc73682065218b2ae089000e003d4ceea6936d"
+            },
+            "wireAttempts": 2,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:03.807992+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-official/sse_dayk_511010.body",
+              "sha256": "a63c0be6b1e796a9afc247222cf5c2a5bde285b4e246df3a0d1e01dcdad02a95"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:40:03.807892+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164001-e857dbbe-official/sse_snap_511010.body",
+              "sha256": "4c7648434ad8a5e9c47edd52b478c1142abbab01cc1c11a55cb9d9804a72bf1e"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 162900,
+            "sourceCode": "511010",
+            "sourceOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ]
+          }
+        }
+      },
+      "catalogReview": {
+        "510300": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:40:01.435459+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T164001-e857dbbe-prices/catalog_510300.body",
+            "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44"
+          },
+          "wireAttempts": 1,
+          "total": 261,
+          "changesFromFrozenBaseline": 2,
+          "approved": 2,
+          "unapproved": 0,
+          "publishedToday": []
+        },
+        "511010": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:40:01.557969+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T164001-e857dbbe-prices/catalog_511010.body",
+            "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07"
+          },
+          "wireAttempts": 1,
+          "total": 230,
+          "changesFromFrozenBaseline": 0,
+          "approved": 0,
+          "unapproved": 0,
+          "publishedToday": []
+        }
+      },
+      "exactPriceMatches": {
+        "510300": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        },
+        "511010": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        }
+      },
+      "sourceReceipts": [
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T164001-e857dbbe-prices/manifest.json",
+            "sha256": "a57def279c302ef107ad15396e59075e1c7e140024bbdeddcb7555b69f1474d2"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T164001-e857dbbe-prices/requests.json",
+            "sha256": "96a728f1c17b85cdf01476f853b3511b2807521160f2114a1a960dd6f0a87ba7"
+          }
+        },
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T164001-e857dbbe-official/manifest.json",
+            "sha256": "f178e14b23448d3e9b3b52234dc612812c7ca90b10d29088ffb154330eda9720"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T164001-e857dbbe-official/requests.json",
+            "sha256": "7600ebc2c445ec2220cc9531689ade814351ff3d2a4be468fb4bb898e6adb5ed"
+          }
+        }
+      ],
+      "failure": {
+        "path": "reports/daily/20261211T164001-e857dbbe/failure.json",
+        "sha256": "eb9290862023398545a4b729ec444595e5c28f4b917baf80d854968aba5c05c2"
+      }
+    },
+    {
+      "operation": {
+        "path": "reports/operations/20261211T084204Z-3d00689c/result.json",
+        "sha256": "0e71a3fa7f95deac6a28cdb4a42459fe823b646af3c36f5855c2c9b90672eb50"
+      },
+      "operationManifest": {
+        "path": "reports/operations/20261211T084204Z-3d00689c/manifest.json",
+        "sha256": "2f5887148f4e0f4954bfa7f245f3dd3cd4cead950ed6fd3f577ffa3847adb8f4"
+      },
+      "result": {
+        "schema_version": 1,
+        "started_at_utc": "2026-12-11T08:42:04.553150+00:00",
+        "mode": "scheduled",
+        "operation": "reports/operations/20261211T084204Z-3d00689c",
+        "unfinished_prior_operations": [],
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "596227353fa6441b911716e48a6157ad",
+          "trigger_unix_usec": 1796973607715260,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "596227353fa6441b911716e48a6157ad",
+            "last_trigger_usec": 1796978400573535,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-11T08:42:04.553025+00:00"
+        },
+        "finished_at_utc": "2026-12-11T08:42:08.324841+00:00",
+        "phase": "failed",
+        "exit_code": 1,
+        "result": {
+          "status": "blocked",
+          "bundle": "reports/daily/20261211T164205-3b73f64c",
+          "error_type": "ValueError",
+          "error": "New source has missing/extra exchange dates",
+          "account_published": false
+        },
+        "error": null,
+        "account_through": "2026-12-10",
+        "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+        "account_changed": false,
+        "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+        "scheduler": {
+          "timer_enabled": "enabled",
+          "timer_active": "active",
+          "linger": "yes"
+        },
+        "last_success": {
+          "finished_at_utc": "2026-12-11T07:52:47.661819+00:00",
+          "operation": "reports/operations/20261211T075246Z-fe1c1799",
+          "mode": "scheduled"
+        },
+        "account_before": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        },
+        "account_after": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        }
+      },
+      "sources": {
+        "510300": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:05.346799+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-prices/sina_510300.body",
+              "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:05.346679+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-prices/sohu_510300.body",
+              "sha256": "edff49f56efb2f3e5d1b922753d88acfd800b87b047f3bb2e03cf5d5091fbd31"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:07.756284+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-official/sse_dayk_510300.body",
+              "sha256": "6253e8e1f83f13ec4af3adf058bd48b399002c0da19b83802320ba5165044ee8"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:07.758184+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-official/sse_snap_510300.body",
+              "sha256": "012973b84b197effca6d05f49ffca377ac75a9a2a0179c9d225b1ab9cc7bbb59"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 162900,
+            "sourceCode": "510300",
+            "sourceOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ]
+          }
+        },
+        "511010": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:05.347013+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-prices/sina_511010.body",
+              "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:07.463545+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-prices/sohu_511010.body",
+              "sha256": "bf2050a5f6fb9762c8dbc4107dbc73682065218b2ae089000e003d4ceea6936d"
+            },
+            "wireAttempts": 2,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:07.756815+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-official/sse_dayk_511010.body",
+              "sha256": "a63c0be6b1e796a9afc247222cf5c2a5bde285b4e246df3a0d1e01dcdad02a95"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:42:07.758276+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164205-3b73f64c-official/sse_snap_511010.body",
+              "sha256": "4c7648434ad8a5e9c47edd52b478c1142abbab01cc1c11a55cb9d9804a72bf1e"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 162900,
+            "sourceCode": "511010",
+            "sourceOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ]
+          }
+        }
+      },
+      "catalogReview": {
+        "510300": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:42:05.347100+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T164205-3b73f64c-prices/catalog_510300.body",
+            "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44"
+          },
+          "wireAttempts": 1,
+          "total": 261,
+          "changesFromFrozenBaseline": 2,
+          "approved": 2,
+          "unapproved": 0,
+          "publishedToday": []
+        },
+        "511010": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:42:05.478567+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T164205-3b73f64c-prices/catalog_511010.body",
+            "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07"
+          },
+          "wireAttempts": 1,
+          "total": 230,
+          "changesFromFrozenBaseline": 0,
+          "approved": 0,
+          "unapproved": 0,
+          "publishedToday": []
+        }
+      },
+      "exactPriceMatches": {
+        "510300": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        },
+        "511010": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        }
+      },
+      "sourceReceipts": [
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T164205-3b73f64c-prices/manifest.json",
+            "sha256": "d71c42205d5a96defb1c2d16c016c1b7643d616f14c1f4df4f6cda2a19ce27c0"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T164205-3b73f64c-prices/requests.json",
+            "sha256": "6b3163bdf99d92ad6355963ec1a408bf258634e2e81f143282e314c1cd051df5"
+          }
+        },
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T164205-3b73f64c-official/manifest.json",
+            "sha256": "a35d1f064b2297f602131f70b39d8b6d0b28b903cefd38c2ed30479ea3819aa7"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T164205-3b73f64c-official/requests.json",
+            "sha256": "9a995793e490d62a1f30ac0820fb4c50eed6f4264c686e92ddecb3983a6754f3"
+          }
+        }
+      ],
+      "failure": {
+        "path": "reports/daily/20261211T164205-3b73f64c/failure.json",
+        "sha256": "eb9290862023398545a4b729ec444595e5c28f4b917baf80d854968aba5c05c2"
+      }
+    },
+    {
+      "operation": {
+        "path": "reports/operations/20261211T084408Z-8026ab89/result.json",
+        "sha256": "3a096c1575fa64cee8476194e4914ad958f23dd076bb8cb9acac60df3e4549e4"
+      },
+      "operationManifest": {
+        "path": "reports/operations/20261211T084408Z-8026ab89/manifest.json",
+        "sha256": "763976d4af749d4a7fc8e99e7ddf2d9ea861fbc75d75905cea5c67de06c8f663"
+      },
+      "result": {
+        "schema_version": 1,
+        "started_at_utc": "2026-12-11T08:44:08.546069+00:00",
+        "mode": "scheduled",
+        "operation": "reports/operations/20261211T084408Z-8026ab89",
+        "unfinished_prior_operations": [],
+        "systemd_trigger": {
+          "daily_timer": true,
+          "invocation_id": "a907a1fd56924e34a13c3a13f9881533",
+          "trigger_unix_usec": 1796973607715260,
+          "manager_clock": {
+            "timer": "etf-research-daily.timer",
+            "service": "etf-research-daily.service",
+            "invocation_id": "a907a1fd56924e34a13c3a13f9881533",
+            "last_trigger_usec": 1796978400573535,
+            "start_limit_interval_usec": 1200000000
+          },
+          "manager_clock_error": null,
+          "manager_clock_checked_at": "2026-12-11T08:44:08.545954+00:00"
+        },
+        "finished_at_utc": "2026-12-11T08:44:12.262045+00:00",
+        "phase": "failed",
+        "exit_code": 1,
+        "result": {
+          "status": "blocked",
+          "bundle": "reports/daily/20261211T164409-86f50e01",
+          "error_type": "ValueError",
+          "error": "New source has missing/extra exchange dates",
+          "account_published": false
+        },
+        "error": null,
+        "account_through": "2026-12-10",
+        "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+        "account_changed": false,
+        "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+        "scheduler": {
+          "timer_enabled": "enabled",
+          "timer_active": "active",
+          "linger": "yes"
+        },
+        "last_success": {
+          "finished_at_utc": "2026-12-11T07:52:47.661819+00:00",
+          "operation": "reports/operations/20261211T075246Z-fe1c1799",
+          "mode": "scheduled"
+        },
+        "account_before": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        },
+        "account_after": {
+          "schema_version": 1,
+          "as_of": "2026-12-10",
+          "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+          "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+          "bundle": "reports/daily/20261210T171001-45ec3e86",
+          "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+          "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+          "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+          "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+        }
+      },
+      "sources": {
+        "510300": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:09.327976+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-prices/sina_510300.body",
+              "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:09.328326+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-prices/sohu_510300.body",
+              "sha256": "edff49f56efb2f3e5d1b922753d88acfd800b87b047f3bb2e03cf5d5091fbd31"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/510300?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:11.726248+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-official/sse_dayk_510300.body",
+              "sha256": "6253e8e1f83f13ec4af3adf058bd48b399002c0da19b83802320ba5165044ee8"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:11.726882+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-official/sse_snap_510300.body",
+              "sha256": "012973b84b197effca6d05f49ffca377ac75a9a2a0179c9d225b1ab9cc7bbb59"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 162900,
+            "sourceCode": "510300",
+            "sourceOHLC": [
+              "4.06",
+              "4.075",
+              "4.025",
+              "4.067"
+            ]
+          }
+        },
+        "511010": {
+          "sina": {
+            "url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh511010&scale=240&ma=no&datalen=1970",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:09.328081+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-prices/sina_511010.body",
+              "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sohu": {
+            "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:11.488952+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-prices/sohu_511010.body",
+              "sha256": "bf2050a5f6fb9762c8dbc4107dbc73682065218b2ae089000e003d4ceea6936d"
+            },
+            "wireAttempts": 2,
+            "lastDay": "2026-12-10",
+            "targetOHLC": null,
+            "status": "target_date_absent"
+          },
+          "sse_dayk": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/511010?begin=-64&end=-1&period=day",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:11.726947+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-official/sse_dayk_511010.body",
+              "sha256": "a63c0be6b1e796a9afc247222cf5c2a5bde285b4e246df3a0d1e01dcdad02a95"
+            },
+            "wireAttempts": 1,
+            "lastDay": "2026-12-11",
+            "targetOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ],
+            "status": "target_date_present"
+          },
+          "sse_snap": {
+            "url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/511010?select=name,prev_close,open,high,low,last,up_limit,down_limit,tradephase,hlt_tag",
+            "httpStatus": 200,
+            "requestedAtUtc": "2026-12-11T08:44:11.727332+00:00",
+            "body": {
+              "path": "data/snapshots/20261211T164409-86f50e01-official/sse_snap_511010.body",
+              "sha256": "4c7648434ad8a5e9c47edd52b478c1142abbab01cc1c11a55cb9d9804a72bf1e"
+            },
+            "wireAttempts": 1,
+            "sourceDate": 20261211,
+            "sourceTime": 162900,
+            "sourceCode": "511010",
+            "sourceOHLC": [
+              "141.85",
+              "141.95",
+              "141.85",
+              "141.927"
+            ]
+          }
+        }
+      },
+      "catalogReview": {
+        "510300": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=510300&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:44:09.328126+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T164409-86f50e01-prices/catalog_510300.body",
+            "sha256": "9fce0729f1d183fcc9ea4d353040641d61592585ead492076e1641b1b9198d44"
+          },
+          "wireAttempts": 1,
+          "total": 261,
+          "changesFromFrozenBaseline": 2,
+          "approved": 2,
+          "unapproved": 0,
+          "publishedToday": []
+        },
+        "511010": {
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511010&TITLE=&START_DATE=2012-01-01&END_DATE=2026-12-11",
+          "httpStatus": 200,
+          "requestedAtUtc": "2026-12-11T08:44:09.455752+00:00",
+          "body": {
+            "path": "data/snapshots/20261211T164409-86f50e01-prices/catalog_511010.body",
+            "sha256": "0a6284491e607f6e20b8bbcb24247dcd7f2da94188f5f1f118445367d6149c07"
+          },
+          "wireAttempts": 1,
+          "total": 230,
+          "changesFromFrozenBaseline": 0,
+          "approved": 0,
+          "unapproved": 0,
+          "publishedToday": []
+        }
+      },
+      "exactPriceMatches": {
+        "510300": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        },
+        "511010": {
+          "sinaMatchesSse": true,
+          "sohuMatchesSse": false,
+          "sohuHasRow": false,
+          "sseSnapshotMatchesDayk": true
+        }
+      },
+      "sourceReceipts": [
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T164409-86f50e01-prices/manifest.json",
+            "sha256": "fc379a3521cece6ebedd5a5c1d15cdc0e1de84a1efb18b4201d7d401c38c3f7e"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T164409-86f50e01-prices/requests.json",
+            "sha256": "2450af5b70b14c359d5016a332066344806aedead3f7afd83fa3733ebb46ef19"
+          }
+        },
+        {
+          "manifest": {
+            "path": "data/snapshots/20261211T164409-86f50e01-official/manifest.json",
+            "sha256": "cb7d7441d7499ff93be270f443a7a01305dcd0530dec96e912ad5ef2ae631ddd"
+          },
+          "requests": {
+            "path": "data/snapshots/20261211T164409-86f50e01-official/requests.json",
+            "sha256": "2446e8af70ae4022baafa0a91d0480352fee50275ede15abad5546f91212f7c3"
+          }
+        }
+      ],
+      "failure": {
+        "path": "reports/daily/20261211T164409-86f50e01/failure.json",
+        "sha256": "eb9290862023398545a4b729ec444595e5c28f4b917baf80d854968aba5c05c2"
+      }
+    }
+  ]
+}

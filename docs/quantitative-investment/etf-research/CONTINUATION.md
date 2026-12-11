@@ -6,7 +6,7 @@
 
 五交易日复盘由原扩容调用在合格期末封存。先在 Ubuntu 核对首个 17:30 收盘和次日 08:15 登记，再查第一期真实报告。浏览器展开和 Agent 详情使用实际封存时间，同期报价不齐与正式准入另列。[运行验收口径](docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘) · [线上验收](reports/2026-12-11-expansion-weekly-review/README.md)
 
-原 18 户 16:10 日更及两次自动重试因第三源行情缺日停在 12 月 10 日。下一原定时为 16:40。[只读运行回执](reports/2026-12-11-expansion-weekly-review/forward-daily-watch.json)
+12 月 11 日原 18 户的 16:10 与 16:40 两轮共六次执行因第三源行情缺日停在 12 月 10 日。下一原定时为 17:10，扩容另于 17:30 开始收盘取证。[失败原件与回执](reports/2026-12-11-forward-afternoon-retries/README.md)
 
 12 月 10、11 日两只跨境 ETF 的上交所日终 IOPV 已核回。日线无播发秒数，回测时点、同日净值和 513100 的历史 0.40 元量额差仍按证据门槛处理。七个股票指数的 9 月 30 日期因来源携带较晚日期或缺原件继续未知。[跨境数据复核](reports/2026-12-11-expansion-cross-border-followup/README.md) · [指数成分跟进](reports/2026-12-11-etf-index-followup/README.md)
 
