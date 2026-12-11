@@ -93,12 +93,12 @@ def price_controls(old_bars, old_volume):
         results[code] = dict(unchangedOverlap=overlaps, ohlc=[str(x) for x in
                             (today.open, today.high, today.low, today.close)],
                             sourceSha256={provider: info['sha256'] for provider, (_, info) in sources.items()})
-    counts, _ = admit_volume((previous.THROUGH, DAY), bars, official, sina, symbols=CODES)
+    counts, volume_checks = admit_volume((previous.THROUGH, DAY), bars, official, sina, symbols=CODES)
     for code, values in counts.items():
         if values[previous.THROUGH] != old_volume[code]:
             raise ValueError('Previous checked trade volume changed: ' + code)
         results[code].update(previousDayVolume=values[previous.THROUGH], volume=values[DAY])
-    return bars, results
+    return bars, results, counts, volume_checks
 
 
 def verify_opening_limits(register, day, announced_halts):
@@ -123,11 +123,12 @@ def verify_opening_limits(register, day, announced_halts):
     return sorted(announced_halts.intersection(CODES))
 
 
-def audit(register_bundle=None):
+def checked_inputs(register_bundle=None):
     close = verify_close(ROOT, CLOSE, require_scheduled=True)
     if close['receiptManifestSha256'] != CLOSE_SHA:
         raise ValueError('Expected the published December 11 close')
-    (base, _, old_bars, _), prior_audit, (old_volume, _) = previous.admitted()
+    prior = previous.admitted()
+    (base, _, old_bars, _), prior_audit, (old_volume, _) = prior
     calendar = calendar_at(ROOT, instant(close['readyAt']))
     start = previous.THROUGH + timedelta(days=1)
     if sessions_between(calendar.ranges, start, DAY) != (DAY,):
@@ -136,7 +137,7 @@ def audit(register_bundle=None):
     official = official_forward_close(DOMESTIC_OFFICIAL, DOMESTIC, DAY)
     prior_volume_by_code = {code: values[previous.THROUGH] for code, values in old_volume.items()}
     prior_volume_by_code.update({code: check['shares'] for code, check in prior_audit['offshoreVolumeChecks'].items()})
-    bars, quotes = price_controls(old_bars, prior_volume_by_code)
+    bars, quotes, counts, volume_checks = price_controls(old_bars, prior_volume_by_code)
     if (data.sessions[-1] != DAY or data.dividends != tuple(
         event for event in base.dividends if event.record_date >= data.sessions[0]
     ) or any(data.bars[code][DAY] != bars[code][DAY] for code in data.bars)):
@@ -155,7 +156,7 @@ def audit(register_bundle=None):
         if instant(register['readyAt']) > datetime.now(timezone.utc):
             raise ValueError('Registration was not ready at the time of this check')
         blocked = verify_opening_limits(register, DAY, announced)
-    return dict(day=str(DAY), previousThrough=str(previous.THROUGH), calendarSha256=calendar.digest,
+    proof = dict(day=str(DAY), previousThrough=str(previous.THROUGH), calendarSha256=calendar.digest,
                 close=close, previousEvidenceSeals=prior_audit['snapshotSeals'], quotes=quotes,
                 domesticForwardCatalogCounts=domestic['official_catalog_counts'],
                 domesticOfficialManifestSha256=official['source_manifest_sha256'],
@@ -164,6 +165,12 @@ def audit(register_bundle=None):
                 status='checked_for_separate_release' if register else 'awaiting_cross_utc_register',
                 replayVersionPublished=False, researchAdmission=False,
                 independentShenzhenRegister=None)
+    return proof, prior, bars, counts, volume_checks
+
+
+def audit(register_bundle=None):
+    proof, *_ = checked_inputs(register_bundle)
+    return proof
 
 
 if __name__ == '__main__':

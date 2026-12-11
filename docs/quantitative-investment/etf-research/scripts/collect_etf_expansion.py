@@ -4,6 +4,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 from hashlib import sha256
 import json
+import logging
 import os
 from pathlib import Path
 import re
@@ -322,6 +323,13 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
                 researchAdmission=False)
 
 
+def publish_ready_reviews(root):
+    from etf_expansion_review import seal_ready_reviews
+
+    for review in seal_ready_reviews(root, clock()):
+        print(json.dumps(dict(state='review_sealed', **review), ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--day', type=date.fromisoformat)
@@ -337,13 +345,19 @@ def main():
     suffix = clock().strftime('%Y%m%dT%H%M%SZ') + '-' + uuid4().hex[:8]
     out = ROOT / 'data' / 'snapshots' / f'etf-expansion-{day}-{phase}-{suffix}'
     with lock(ROOT / '.runtime' / 'expansion.lock'):
-        print(json.dumps(collect(ROOT, out, day, phase, evidence), ensure_ascii=False))
+        try:
+            result = collect(ROOT, out, day, phase, evidence)
+        except Exception:
+            # A sealed failure or an expired registration window can make a review ready.
+            if evidence is not None:
+                try:
+                    publish_ready_reviews(ROOT)
+                except Exception:
+                    logging.getLogger(__name__).exception('ETF review failed after scheduled collection failed')
+            raise
+        print(json.dumps(result, ensure_ascii=False))
         if evidence is not None:
-            from etf_expansion_review import seal_ready_reviews
-
-            reviews = seal_ready_reviews(ROOT, clock())
-            for review in reviews:
-                print(json.dumps(dict(state='review_sealed', **review), ensure_ascii=False))
+            publish_ready_reviews(ROOT)
 
 
 if __name__ == '__main__':

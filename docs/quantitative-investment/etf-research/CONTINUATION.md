@@ -1,5 +1,7 @@
 # 自主接续入口
 
+先核验 12 月 12 日 08:15 扩容定时登记。到齐后从现行源目录准备定时配对包，将新登记原件导入可信 Git 副本，运行候选工具。随后核对开盘限制、旧版历史不变及独立发布。[镜像、复盘和候选证据](reports/2026-12-11-expansion-recovery-and-review/README.md)
+
 扩容组合穿透可在工作台及 Agent 按原配比或自定义权重复算季报披露。首日定时登记仍按 12 月 12 日 08:15 时点核对。[组合敞口与线上核验](reports/2026-12-11-etf-lookthrough-release/README.md) · [境内指数复核](reports/2026-12-11-csi-q3-three-index-source-check/README.md) · [香港指数复核](reports/2026-12-11-hk-quarter-index-direct-audit/README.md)
 
 扩容逐日准入已能按真实时点从收报、补证与发布读取。先核对 12 月 12 日 08:15 原定时登记和首日计数，再按公告及停复牌门槛判断 12 月 11 日能否另立历史版。[逐日准入与复算](reports/2026-12-11-expansion-admission-ledger/README.md) · [行业与公司复核](reports/2026-12-11-cross-market-company-sector/README.md) · [纳指 ETF 量额证据](reports/2026-12-11-513100-official-turnover-proof/README.md)

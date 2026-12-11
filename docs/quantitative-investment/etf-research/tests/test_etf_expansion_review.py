@@ -17,7 +17,7 @@ from etf_expansion_status import status
 from etf_research.admission import sessions_between
 from etf_research.exchange_calendar import BASE_PATH, calendar_at
 from etf_research.policy_events import TZ
-from etf_research.publication import create, seal, verify_bundle
+from etf_research.publication import create, read, seal, verify_bundle
 from interactive_backtest import InputError
 from prepare_etf_expansion_receipts import prepare
 
@@ -40,14 +40,17 @@ class ExpansionReviewTests(unittest.TestCase):
         self.days = sessions_between(CALENDAR.ranges, date(2026, 10, 19), date(2026, 12, 10))[:30]
         self.codes = [entry['code'] for entry in collector.fund_universe(self.root)]
 
+    def timer_evidence(self, trigger):
+        clock = dict(timer=collector.TIMER, service=collector.SERVICE, invocation_id='a' * 32,
+                     start_limit_interval_usec=300_000_000,
+                     last_trigger_usec=int(trigger.timestamp() * 1_000_000))
+        return dict(manager_clock=clock, manager_clock_checked_at=trigger.isoformat(), manager_clock_error=None)
+
     def receipt(self, day, phase, *, manual=False, failed=False, partial=False, wait=5, suffix='fixture'):
         nominal = datetime.combine(day + timedelta(days=phase == 'register'), collector.SLOTS[phase], TZ)
         trigger = nominal + timedelta(seconds=1)
         started = trigger + timedelta(seconds=1)
-        clock = dict(timer=collector.TIMER, service=collector.SERVICE, invocation_id='a' * 32,
-                     start_limit_interval_usec=300_000_000,
-                     last_trigger_usec=int(trigger.timestamp() * 1_000_000))
-        evidence = dict(manager_clock=clock, manager_clock_checked_at=trigger.isoformat(), manager_clock_error=None)
+        evidence = self.timer_evidence(trigger)
         finished = started + timedelta(seconds=wait)
         folder = self.root / 'data/snapshots' / f'etf-expansion-{day}-{phase}-{suffix}'
         create(folder / 'started.json', dict(day=day.isoformat(), phase=phase, startedAt=started.isoformat(),
@@ -107,6 +110,86 @@ class ExpansionReviewTests(unittest.TestCase):
                                                     if fund['code'] == '513100')['missingQuoteDays'])
         self.assertEqual(seal_ready_reviews(self.root, sealed), [])
         self.assertEqual(verify_review(self.root, 1, sealed)['reportSha256'], detail['reportSha256'])
+
+    def test_scheduled_registration_failure_seals_review_and_propagates(self):
+        for i, day in enumerate(self.days[:5]):
+            self.receipt(day, 'close')
+            if i < 4:
+                self.receipt(day, 'register')
+        day = self.days[4]
+        due = datetime.combine(day + timedelta(days=1), collector.SLOTS['register'], TZ)
+        trigger = due + timedelta(seconds=1)
+        observed = trigger + timedelta(seconds=1)
+        failure = ValueError('fixture registration failed')
+        with (patch.object(collector, 'ROOT', self.root),
+              patch.object(sys, 'argv', ['collect_etf_expansion.py']),
+              patch.object(collector, 'clock', return_value=observed),
+              patch.object(collector, 'scheduled_phase', return_value=('register', day, self.timer_evidence(trigger))),
+              patch.object(collector, 'capture', side_effect=failure),
+              patch('etf_expansion_review.seal_ready_reviews',
+                    side_effect=lambda root, cutoff: seal_ready_reviews(root, cutoff, clock=lambda: observed)),
+              self.assertRaises(ValueError) as raised):
+            collector.main()
+        self.assertIs(raised.exception, failure)
+        report = read(review_folder(self.root, 1) / 'review.json')
+        last = report['days'][-1]
+        self.assertEqual(last['phases']['register']['state'], 'failed')
+        self.assertEqual(report['counts']['scheduledPairs'], 4)
+        receipt, = [item for item in last['attempts'] if item['phase'] == 'register']
+        self.assertTrue(receipt['scheduled'])
+        self.assertEqual(receipt['error'], str(failure))
+        self.assertTrue(verify_review(self.root, 1, observed)['verified'])
+
+    def test_pre_capture_failure_respects_grace_period_and_manual_run_never_seals(self):
+        for i, day in enumerate(self.days[:5]):
+            self.receipt(day, 'close')
+            if i < 4:
+                self.receipt(day, 'register')
+        day = self.days[4]
+        due = datetime.combine(day + timedelta(days=1), collector.SLOTS['register'], TZ)
+        error = ValueError('fixture failure before any receipt')
+        for observed, expected in ((due + timedelta(seconds=3), False), (due + timedelta(days=1, seconds=3), True)):
+            target = observed.date() - timedelta(days=1)
+            with (
+                self.subTest(observed=observed),
+                patch.object(collector, 'ROOT', self.root),
+                patch.object(sys, 'argv', ['collect_etf_expansion.py']),
+                patch.object(collector, 'clock', return_value=observed),
+                patch.object(collector, 'scheduled_phase', return_value=('register', target, self.timer_evidence(observed))),
+                patch.object(collector, 'collect', side_effect=error),
+                patch('etf_expansion_review.seal_ready_reviews',
+                      side_effect=lambda root, cutoff: seal_ready_reviews(root, cutoff, clock=lambda: observed)),
+                self.assertRaises(ValueError) as raised,
+            ):
+                collector.main()
+            self.assertIs(raised.exception, error)
+            self.assertEqual(review_folder(self.root, 1).is_dir(), expected)
+        report = read(review_folder(self.root, 1) / 'review.json')
+        self.assertEqual(report['days'][-1]['phases']['register']['state'], 'not_captured')
+
+        with (patch.object(collector, 'ROOT', self.root),
+              patch.object(sys, 'argv', ['collect_etf_expansion.py', '--day', str(day), '--phase', 'register']),
+              patch.object(collector, 'collect', side_effect=error),
+              patch.object(collector, 'publish_ready_reviews') as publish,
+              self.assertRaises(ValueError)):
+            collector.main()
+        publish.assert_not_called()
+
+    def test_review_exception_does_not_replace_original_collection_failure(self):
+        day = self.days[0]
+        observed = datetime.combine(day + timedelta(days=1), collector.SLOTS['register'], TZ)
+        error = ValueError('fixture collection failure')
+        with (patch.object(collector, 'ROOT', self.root),
+              patch.object(sys, 'argv', ['collect_etf_expansion.py']),
+              patch.object(collector, 'clock', return_value=observed),
+              patch.object(collector, 'scheduled_phase', return_value=('register', day, self.timer_evidence(observed))),
+              patch.object(collector, 'collect', side_effect=error),
+              patch.object(collector, 'publish_ready_reviews', side_effect=OSError('fixture review failure')),
+              self.assertLogs('collect_etf_expansion', 'ERROR') as logged,
+              self.assertRaises(ValueError) as raised):
+            collector.main()
+        self.assertIs(raised.exception, error)
+        self.assertIn('fixture review failure', logged.output[0])
 
     def test_review_retains_earlier_price_supplements_and_verifies_legacy_schema(self):
         close = Path('data/snapshots') / PRICE_CLOSE
