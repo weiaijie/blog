@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_PACKAGE ?? 'playwright');
-const [mode,base] = process.argv.slice(2);
-if (!['fixture','live'].includes(mode) || !base) {
-  throw Error('Usage: node tests/etf_dec10_changes_checks.mjs <fixture|live> <workbench-base>');
+const [mode,base,riskFixtureFile] = process.argv.slice(2);
+if (!['fixture','risk','live'].includes(mode) || !base || (mode === 'risk' && !riskFixtureFile)) {
+  throw Error('Usage: node tests/etf_dec10_changes_checks.mjs <fixture|risk|live> <workbench-base> [risk-fixture.json]');
 }
-if (mode === 'fixture' && !['127.0.0.1','localhost','[::1]'].includes(new URL(base).hostname)) {
+if (mode !== 'live' && !['127.0.0.1','localhost','[::1]'].includes(new URL(base).hostname)) {
   throw Error('Fixtures require an isolated workbench.');
 }
 
@@ -19,19 +20,36 @@ const count = value => value > 0 ? '+'+value : String(value);
 const money = value => Number(value).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const cents = value => Math.round(Number(value)*100);
 
+async function riskControl(path) {
+  const proof=JSON.parse(await readFile(path,'utf8'));
+  const raw=await readFile(new URL('../../reports/2026-12-11-dec10-version-change/comparison.json',import.meta.url));
+  assert.equal(createHash('sha256').update(raw).digest('hex'),proof.comparisonSha256);
+  const report=JSON.parse(raw);
+  assert.equal(report.newThrough,proof.through);
+  const windows=report.scenarios.flatMap(row=>Object.values(row.periods).flatMap(period=>period.newWindows));
+  assert.equal(windows.length,Object.keys(proof.windows).length);
+  for (const window of windows) {
+    const {start,end,years,pnl,...drawdown}=proof.windows[window.case];
+    assert.deepEqual([start,end,years,pnl],[window.start,window.end,window.years,window.pnl]);
+    window.drawdown=drawdown;
+  }
+  return report;
+}
+const riskFixture = mode === 'risk' ? await riskControl(riskFixtureFile) : null;
+
 const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE});
 try {
   for (const width of [1440,390,320]) {
     const page = await browser.newPage({viewport:{width,height:960},reducedMotion:'reduce'});
     const errors = [];
     page.on('pageerror',error=>errors.push(error.message));
-    if (mode === 'fixture') {
+    if (mode !== 'live') {
       const fixtures = await Promise.all([
-        archive('2026-12-11-dec10-version-change'),archive('2026-11-23-six-session-change'),
+        riskFixture ?? archive('2026-12-11-dec10-version-change'),archive('2026-11-23-six-session-change'),
         archive('2026-11-13-data-change'),
       ]);
       // Distinct fixture value confirms the page derives the count from the payload.
-      fixtures[0].scenarios[0].newHaltBlockedOrders = 7;
+      if (mode === 'fixture') fixtures[0].scenarios[0].newHaltBlockedOrders = 7;
       for (const [index,api] of ['v8','v3','v2'].entries()) {
         await page.route(endpoint(api),request=>request.fulfill({json:fixtures[index]}));
       }
@@ -54,6 +72,7 @@ try {
     assert.equal(blocked,mode === 'fixture' ? 7 : 0);
     await page.getByText(new RegExp('合计新增 11 个一年窗口、11 个两年窗口。新增满期窗口共 '+blocked+' 笔')).waitFor();
 
+    let riskWindows=0,recoveredWindows=0,pendingWindows=0;
     for (const [group,expected] of [['domestic',7],['markets',4]]) {
       await page.getByRole('combobox',{name:'比较范围',exact:true}).selectOption(group);
       const scenarios = result.scenarios.filter(scenario=>scenario.group === group);
@@ -75,12 +94,33 @@ try {
             assert.ok(value.includes('（'+count(period.delta[key])+'）'));
           }
           assert.ok((await cells.nth(3).innerText()).includes(money(period.before.worstPnl)+' → '+money(period.after.worstPnl)));
+          if (riskFixture) {
+            await row.getByRole('button').click();
+            const table=page.locator('.new-window-table');
+            await table.locator('thead th').filter({hasText:/^最大收盘回撤$/}).waitFor();
+            const risk=period.newWindows[0].drawdown;
+            const riskCells=table.locator('tbody td');
+            assert.ok(risk && Number(risk.max_drawdown)<0,'The fixture must cover a real drawdown for all 22 windows.');
+            assert.equal(await riskCells.nth(4).innerText(),(100*Number(risk.max_drawdown)).toFixed(2)+'%');
+            assert.deepEqual(await riskCells.nth(5).locator('time').allTextContents(),[risk.peak,risk.trough]);
+            if (risk.recovery) {
+              assert.equal(await riskCells.nth(6).locator('time').textContent(),risk.recovery);
+              await riskCells.nth(6).getByText('谷后 '+risk.trough_to_recovery_sessions+' 个交易日',{exact:true}).waitFor();
+              recoveredWindows++;
+            } else {
+              await riskCells.nth(6).getByText('到期未恢复',{exact:true}).waitFor();
+              await riskCells.nth(6).getByText('谷后观察 '+risk.observed_since_trough_sessions+' 个交易日',{exact:true}).waitFor();
+              pendingWindows++;
+            }
+            if (width<650) assert.ok(await table.locator('..').evaluate(element=>element.scrollWidth>element.clientWidth));
+            riskWindows++;
+          }
         }
       }
     }
 
     assert.equal(result.controls.length,2);
-    await page.getByRole('columnheader',{name:'12月10日权益差（元）',exact:true}).waitFor();
+    await page.locator('thead th').filter({hasText:/^12月10日权益差（元）$/}).waitFor();
     const announcement = page.getByRole('link',{name:'2026-12-10 停牌公告 ↗',exact:true});
     assert.equal(await announcement.getAttribute('href'),result.haltNotices[0].url);
     for (const [quantity,effect] of [[19600,5418],[6500,1800]]) {
@@ -88,7 +128,7 @@ try {
       assert.equal(control.order.filled,0);
       assert.equal(cents(control.endingEffect),effect);
       await page.getByText(quantity+' / 0',{exact:true}).waitFor();
-      if (mode === 'fixture') continue;
+      if (mode !== 'live') continue;
       const detailUrl = endpoint('v8')+'-detail?'+new URLSearchParams({case:control.case});
       const waiting = page.waitForResponse(detailUrl);
       await page.getByRole('button',{name:control.order.day+' · '+control.label,exact:true}).click();
@@ -118,10 +158,28 @@ try {
       assert.ok((await next).ok());
       await link.waitFor();
       assert.equal(new URL(await link.getAttribute('href'),base).href,endpoint(api));
+      assert.equal(await page.locator('.new-window-table thead th').filter({hasText:/^最大收盘回撤$/}).count(),0);
+    }
+    if (riskFixture) {
+      assert.deepEqual([riskWindows,recoveredWindows,pendingWindows],[22,2,20]);
+      // Check a synthetic flat window separately from the 22 archived v8 inputs.
+      const zero=structuredClone(riskFixture);
+      zero.scenarios[0].periods['1'].newWindows[0].drawdown={max_drawdown:'0',peak:null,trough:null,recovery:null,
+        trough_to_recovery_sessions:null,observed_since_trough_sessions:null};
+      await page.route(endpoint('v8'),request=>request.fulfill({json:zero}));
+      const next=page.waitForResponse(endpoint('v8'));
+      await page.goto(route('/dec10'));
+      assert.ok((await next).ok());
+      await page.getByRole('combobox',{name:'比较范围',exact:true}).selectOption('domestic');
+      await page.getByRole('combobox',{name:'持有期限',exact:true}).selectOption('1');
+      const table=page.locator('.new-window-table');
+      await table.getByText('无回撤',{exact:true}).waitFor();
+      assert.equal(await table.locator('time').count(),0);
     }
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({mode,width,modelAndBenchmarkRows:22,newMatureWindows:22,
-      blocked,controls:result.controls.length,liveAttribution:mode==='live',legacyRoutes:true,noOverflow:true}));
+      blocked,controls:result.controls.length,liveAttribution:mode==='live',legacyRoutes:true,noOverflow:true,
+      riskWindows,recoveredWindows,pendingWindows,zeroDrawdownFixture:Boolean(riskFixture)}));
     await page.close();
   }
 } finally {

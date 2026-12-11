@@ -97,7 +97,7 @@ def candidate_comparison(provider, next_scope, home_after):
     notes = [*bridge.NOTES[:3],
              '条件对照只放开12月11日标普开盘临停，仍按当日日线开盘价模拟。该价格可能来自复牌后，实际可成交价及数量未知。']
     return bridge.build_comparison(previous, provider, DEC10, next_profile, bridge.metrics_for_home(DEC10), home_after,
-                                   notices=notices, notes=notes, replay_context=replay_context)
+                                   notices=notices, notes=notes, replay_context=replay_context, include_drawdown=True)
 
 
 def prepare_change(output, candidate, defaults, observed, *, notice_refresh=None):
@@ -152,18 +152,39 @@ def reproduce_v8():
                                     for period in scenario['periods'].values()))
 
 
+def reproduce_v8_drawdowns():
+    comparison = bridge.build(include_drawdown=True)
+    windows = {}
+    for scenario in comparison['scenarios']:
+        for period in scenario['periods'].values():
+            for window in period['newWindows']:
+                risk = window.pop('drawdown')
+                windows[window['case']] = {key: window[key] for key in ('start', 'end', 'years', 'pnl')}
+                windows[window['case']].update(risk)
+    if work.encode(comparison) != bridge.REPORT.read_bytes() or len(windows) != 22:
+        raise ValueError('The drawdown windows do not match the 22 published maturities')
+    return dict(schemaVersion=1, comparisonSha256=bridge.REPORT_SHA, through=bridge.THROUGH,
+                windows=windows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--verify-v8', action='store_true')
+    mode.add_argument('--v8-drawdowns', type=Path, metavar='NEW_JSON')
     mode.add_argument('--output', type=Path)
     parser.add_argument('--candidate', type=Path)
     parser.add_argument('--defaults', type=Path)
     parser.add_argument('--notice-refresh', type=Path)
     parser.add_argument('--as-of', type=instant, default=clock())
     args = parser.parse_args()
-    if args.verify_v8 and any(path is not None for path in (args.candidate, args.defaults, args.notice_refresh)):
+    if args.output is None and any(path is not None for path in (args.candidate, args.defaults, args.notice_refresh)):
         parser.error('Candidate inputs are only valid with --output')
+    if args.v8_drawdowns is not None:
+        body = work.encode(reproduce_v8_drawdowns())
+        with args.v8_drawdowns.open('xb') as output:
+            output.write(body)
+        return
     result = (reproduce_v8() if args.verify_v8
               else prepare_change(args.output, args.candidate, args.defaults, args.as_of,
                                   notice_refresh=args.notice_refresh))

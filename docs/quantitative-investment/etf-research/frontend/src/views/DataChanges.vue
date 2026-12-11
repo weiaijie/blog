@@ -4,7 +4,8 @@ import {getJson,download} from '../state';
 import {money,pct,apiUrl,v9Enabled,type Decimal,type Replay,type Point,type Attribution,type Gap} from '../domain';
 import Chart from '../components/Chart.vue';import DayDetail from '../components/DayDetail.vue';import AttributionTable from '../components/AttributionTable.vue';
 interface Metrics{count:number;profitable:number;reached:number;worstPnl:Decimal;profitRate:Decimal;targetRate:Decimal;worstStart:string;worstEnd:string;worstCase:string}
-interface NewWindow{start:string;end:string;pnl:Decimal;annualized_return:Decimal;case:string;haltEffectPnl:Decimal;blockedOrders:number;withoutHaltAnnualizedReturn?:Decimal;haltTargetDelta?:number}
+interface WindowDrawdown{max_drawdown:Decimal;peak:string|null;trough:string|null;recovery:string|null;trough_to_recovery_sessions:number|null;observed_since_trough_sessions:number|null}
+interface NewWindow{start:string;end:string;pnl:Decimal;annualized_return:Decimal;case:string;haltEffectPnl:Decimal;blockedOrders:number;withoutHaltAnnualizedReturn?:Decimal;haltTargetDelta?:number;drawdown?:WindowDrawdown|null}
 interface Period{before:Metrics;after:Metrics;delta:Metrics;sampleEffect:Metrics;haltEffect:Metrics;addedMaturities:number;oldMaturitiesUnchanged:number;haltChangedWindows:number;newWindows:NewWindow[]}
 interface Scenario{id:string;label:string;group:string;start:string;periods:Record<string,Period>;newHaltBlockedOrders:number}
 interface Control{case:string;label:string;order:{day:string;signal:string;requested:number;filled:number};closeEffect:Decimal;endingEffect:Decimal}
@@ -38,6 +39,7 @@ let controller:AbortController|undefined,generation=0;
 const detailHeading=ref<HTMLHeadingElement>();
 const rows=computed(()=>report.value?.scenarios.filter(s=>s.group===group.value)||[]);
 const scenario=computed(()=>rows.value.find(s=>s.id===selected.value));const period=computed(()=>scenario.value?.periods[year.value]);
+const hasWindowDrawdown=computed(()=>period.value?.newWindows.some(window=>window.drawdown!=null)??false);
 function clear(){generation++;controller?.abort();detail.value=undefined;detailUrl.value='';busy.value=false;error.value='';}
 watch([group,year],()=>{clear();selected.value=rows.value[0]?.id||'';});onBeforeUnmount(clear);
 async function load(){clear();const run=generation;controller=new AbortController();busy.value=true;try{const data=await getJson<Report>(endpoint.value,controller.signal);if(run!==generation)return;report.value=data;selected.value=data.scenarios.find(s=>s.group===group.value)!.id;}catch(e){if(run===generation)error.value=(e as Error).message;}finally{if(run===generation)busy.value=false;}}
@@ -111,7 +113,40 @@ const precisePct=(value:Decimal)=>(100*Number(value)).toFixed(6)+'%';
  <p class="muted">{{group==='domestic'?'沪深300与国债：一次建仓、分三批建仓后持有；趋势/因子按原规则交易。':'四组均股债50/50，按月再平衡；三市场组将股票仓位等分。为避开标普拆分断点，起点为2022-03-30。'}} 两个范围的起点不同，不直接比较总次数。</p>
  <div class="table-scroll" tabindex="0"><table class="change-table"><thead><tr><th>模型 / 组合</th><th>满期次数<br>旧 → 新（变化）</th><th>赚钱次数<br>旧 → 新（变化）</th><th>年化≥4%次数<br>旧 → 新（变化）</th><th>最差盈亏（元）<br>旧 → 新（变化）</th><th>停牌规则影响<br>赚钱 / 达标 / 最差</th></tr></thead><tbody><tr v-for="s in rows" :key="s.id"><th><button class="text-button" :aria-pressed="selected===s.id" @click="select(s.id)">{{s.label}}</button></th><td>{{s.periods[year]!.before.count}} → {{s.periods[year]!.after.count}}<br>（{{countDelta(s.periods[year]!.delta.count)}}）</td><td>{{s.periods[year]!.before.profitable}} → {{s.periods[year]!.after.profitable}}<br>（{{countDelta(s.periods[year]!.delta.profitable)}}）<br><small>{{pct(s.periods[year]!.before.profitRate)}} → {{pct(s.periods[year]!.after.profitRate)}}</small></td><td>{{s.periods[year]!.before.reached}} → {{s.periods[year]!.after.reached}}<br>（{{countDelta(s.periods[year]!.delta.reached)}}）<br><small>{{pct(s.periods[year]!.before.targetRate)}} → {{pct(s.periods[year]!.after.targetRate)}}</small></td><td>{{money(s.periods[year]!.before.worstPnl)}} → {{money(s.periods[year]!.after.worstPnl)}}<br>（{{signed(s.periods[year]!.delta.worstPnl)}}）<br><small v-if="Number(s.periods[year]!.after.worstPnl)>0">最差一期仍盈利</small></td><td>{{countDelta(s.periods[year]!.haltEffect.profitable)}} / {{countDelta(s.periods[year]!.haltEffect.reached)}} / {{signed(s.periods[year]!.haltEffect.worstPnl)}}元</td></tr></tbody></table></div></section>
  <section v-if="scenario&&period" class="panel"><h2>{{scenario.label}} · 新到期的{{year}}年窗口</h2><p>旧有{{period.oldMaturitiesUnchanged}}期结果不变，新增{{period.addedMaturities}}期。赚钱次数变化={{countDelta(period.sampleEffect.profitable)}}（样本）+{{countDelta(period.haltEffect.profitable)}}（停牌规则）；达标次数同样为{{countDelta(period.sampleEffect.reached)}}+{{countDelta(period.haltEffect.reached)}}。</p>
- <div class="table-scroll" tabindex="0"><table class="new-window-table"><thead><tr><th>新到期窗口</th><th>净盈亏（元）</th><th>年化收益</th><th>新增停牌阻断订单</th><th>停牌条件差额（元）</th></tr></thead><tbody><tr v-for="w in period.newWindows" :key="w.case"><th><button class="text-button" :disabled="busy" @click="openCase(w.case)">{{w.start}} 至 {{w.end}}</button></th><td>{{money(w.pnl)}}</td><td>{{pct(w.annualized_return)}}</td><td>{{w.blockedOrders}}</td><td>{{signed(w.haltEffectPnl)}}</td></tr></tbody></table></div>
+ <div class="table-scroll" tabindex="0">
+  <table class="new-window-table">
+   <thead><tr><th scope="col">新到期窗口</th><th scope="col">净盈亏（元）</th><th scope="col">年化收益</th><th scope="col">新增停牌阻断订单</th><th scope="col">停牌条件差额（元）</th>
+    <template v-if="hasWindowDrawdown"><th scope="col">最大收盘回撤</th><th scope="col">前高和谷底</th><th scope="col">恢复到前高</th></template>
+   </tr></thead>
+   <tbody>
+    <tr v-for="w in period.newWindows" :key="w.case">
+     <th scope="row"><button class="text-button" :disabled="busy" @click="openCase(w.case)">{{w.start}} 至 {{w.end}}</button></th>
+     <td>{{money(w.pnl)}}</td><td>{{pct(w.annualized_return)}}</td><td>{{w.blockedOrders}}</td><td>{{signed(w.haltEffectPnl)}}</td>
+     <template v-if="hasWindowDrawdown">
+      <td>{{w.drawdown && Number(w.drawdown.max_drawdown)===0 ? '无回撤' : pct(w.drawdown?.max_drawdown)}}</td>
+      <td v-if="w.drawdown?.peak && w.drawdown?.trough" class="window-dates">
+       <span>前高 <time :datetime="w.drawdown.peak">{{w.drawdown.peak}}</time></span>
+       <span>谷底 <time :datetime="w.drawdown.trough">{{w.drawdown.trough}}</time></span>
+      </td>
+      <td v-else>—</td>
+      <td class="window-dates">
+       <template v-if="w.drawdown && Number(w.drawdown.max_drawdown)<0">
+        <template v-if="w.drawdown.recovery">
+         <time :datetime="w.drawdown.recovery">{{w.drawdown.recovery}}</time>
+         <small v-if="w.drawdown.trough_to_recovery_sessions!==null">谷后 {{w.drawdown.trough_to_recovery_sessions}} 个交易日</small>
+        </template>
+        <template v-else>
+         <span>到期未恢复</span>
+         <small v-if="w.drawdown.observed_since_trough_sessions!==null">谷后观察 {{w.drawdown.observed_since_trough_sessions}} 个交易日</small>
+        </template>
+       </template>
+       <span v-else>—</span>
+      </td>
+     </template>
+    </tr>
+   </tbody>
+  </table>
+ </div>
  <div class="actions"><el-button :disabled="busy" @click="openCase(period.before.worstCase)">打开旧最差一期</el-button><el-button :disabled="busy" @click="openCase(period.after.worstCase)">打开新最差一期</el-button></div><p class="muted">旧最差：{{period.before.worstStart}} 至 {{period.before.worstEnd}}；新最差：{{period.after.worstStart}} 至 {{period.after.worstEnd}}。最小值可能对应不同账户，差额不解释为同一账户延长持有期的盈亏。</p></section>
  <section v-if="report.controls?.length" class="panel"><h2>{{props.version==='nov20-dec10'?'未满期的开盘拦单诊断':'标普停牌拦了哪些开盘单'}}</h2><p>以下为在停牌前一交易日新开的独立模拟账户，持有至{{monthDay(newThrough)}}，尚未满一年。</p>
  <p v-if="props.version==='nov20-dec10'">短期账户持有期间可能经过其余停牌日。假设账户只放开这次新增的 {{report.openingHalts.length}} 日开盘停牌，继续按原规则计算剩余交易。</p>
@@ -132,4 +167,5 @@ const precisePct=(value:Decimal)=>(100*Number(value)).toFixed(6)+'%';
 
 <style scoped>
 .version-links { display:flex; flex-wrap:wrap; gap:6px 16px; }
+.window-dates span,.window-dates small { display:block; }
 </style>

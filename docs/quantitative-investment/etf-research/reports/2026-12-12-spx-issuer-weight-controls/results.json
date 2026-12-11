@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "indexCode": "SPX",
+  "targetWeightDate": "2026-09-30",
+  "scope": "issuer_rank_control_and_reported_one_decimal_benchmark_weight",
+  "existingTopTenSecuritiesWeightPercent": "39.06",
+  "existingTenSecurityIssuerCount": 9,
+  "alphabetShareClasses": {
+    "GOOGL": "3.06",
+    "GOOG": "2.46",
+    "combinedPercent": "5.52",
+    "oneDecimalIssuerBenchmarkPercent": "5.5"
+  },
+  "amd": {
+    "ticker": "AMD",
+    "name": "Advanced Micro Devices",
+    "indexWeightPercentAsPrinted": "1.5",
+    "indexWeightPrecisionDecimalPlaces": 1,
+    "indexWeightDenominator": "sp500_index_total_weight",
+    "indexExactWeightPercent": null,
+    "indexExactSeptemberCloseRank": null
+  },
+  "rankingControl": {
+    "source": "jpm",
+    "dataThrough": "2026-09-30",
+    "chartPeriod": "2026-10",
+    "chartTiming": "first_day_of_indicated_month",
+    "exactEffectiveTimestamp": null,
+    "displayedCombinedTopTenIssuerWeightPercent": "41",
+    "displayedCombinedPrecisionDecimalPlaces": 0,
+    "rankOfAmd": 10,
+    "ascendingRankIssuers": [
+      "nvidia",
+      "apple",
+      "microsoft",
+      "alphabet",
+      "amazon",
+      "broadcom",
+      "meta",
+      "micron",
+      "tesla",
+      "amd"
+    ]
+  },
+  "independentFundControl": {
+    "source": "bmo",
+    "code": "ZSP",
+    "fundNavWeightPercentAsPrinted": "1.5"
+  },
+  "primaryIndexProviderExactIssuerTable": null,
+  "exactTopTenIssuersIndexWeightPercent": null,
+  "domesticFundFullQuarterlyHoldings": null,
+  "firstPublicAvailabilityAt": null,
+  "sourceReceiptSha256": "a8c5068f7d564f020d8f4a48ffb6c80423b322a4d6346c24dd45d7ef57dc0d53",
+  "existingIndexEvidenceSha256": "8143c7fc67184fa1481fc82154befffb0d471bd8349d5e7642747f6a6e9f4202",
+  "checkedAt": "2026-12-11T20:03:10.288338+00:00"
+}

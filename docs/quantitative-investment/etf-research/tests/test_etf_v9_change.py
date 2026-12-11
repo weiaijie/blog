@@ -1,6 +1,7 @@
 """Exercise the prepared comparison while the scheduled December 11 receipt is pending."""
 
-from datetime import datetime
+from datetime import date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -20,6 +21,28 @@ CUTOFF = datetime.fromisoformat('2026-12-11T18:45:14+00:00')
 
 
 class IsolatedV9ChangeTests(unittest.TestCase):
+
+    def test_mature_window_drawdown_uses_own_peak_and_first_recovery(self):
+        start = date(2024, 1, 1)
+
+        def risk(values):
+            rows = [dict(date=start + timedelta(days=i), equity=Decimal(value))
+                    for i, value in enumerate(values)]
+            return comparison.bridge.maturity_drawdown(rows)
+
+        recovered = risk([100, 120, 120, 90, 90, 119, 120, 130])
+        self.assertEqual(recovered, dict(max_drawdown=Decimal('-.25'),
+                                        peak=date(2024, 1, 3), trough=date(2024, 1, 4),
+                                        recovery=date(2024, 1, 7), trough_to_recovery_sessions=3,
+                                        observed_since_trough_sessions=None))
+        unrecovered = risk([100, 125, 100, 110, 115])
+        self.assertEqual(unrecovered['max_drawdown'], Decimal('-.2'))
+        self.assertIsNone(unrecovered['recovery'])
+        self.assertIsNone(unrecovered['trough_to_recovery_sessions'])
+        self.assertEqual(unrecovered['observed_since_trough_sessions'], 2)
+        self.assertEqual(risk([100, 100, 110]), dict(max_drawdown=Decimal(0), peak=None, trough=None,
+                                                  recovery=None, trough_to_recovery_sessions=None,
+                                                  observed_since_trough_sessions=None))
     def test_real_cutoff_waits_without_inspecting_fake_paths_or_writing(self):
         with TemporaryDirectory() as temporary:
             missing = Path(temporary) / 'missing'
@@ -120,7 +143,9 @@ class IsolatedV9ChangeTests(unittest.TestCase):
         scope = 'isolated-comparison-control-v8'
         original = comparison.work.current.get()
 
-        def check_replay_context(previous, following, before_profile, after_profile, *args, replay_context, **kwargs):
+        def check_replay_context(previous, following, before_profile, after_profile, *args,
+                                 replay_context, include_drawdown, **kwargs):
+            self.assertTrue(include_drawdown)
             self.assertIs(following, v8)
             with replay_context(after_profile):
                 self.assertEqual(comparison.work.current.get(), scope)

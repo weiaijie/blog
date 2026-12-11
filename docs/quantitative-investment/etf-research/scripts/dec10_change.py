@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from build_entry_windows import TARGET, entry_schedule, measure_entry
+from compare_three_markets import metrics
 import data_change_report as change
 import dec09_market_data as before
 import dec10_market_data as after
@@ -122,8 +123,18 @@ def home_period(baseline, published, rows, prior_maturities):
                 haltChangedWindows=0)
 
 
+def maturity_drawdown(rows):
+    risk = metrics(rows)
+    return dict(max_drawdown=risk['max_drawdown'],
+                peak=risk['peak'] if risk['max_drawdown'] else None,
+                trough=risk['trough'] if risk['max_drawdown'] else None,
+                recovery=risk['recovery'] if risk['max_drawdown'] else None,
+                trough_to_recovery_sessions=risk['trough_to_recovery_sessions'] if risk['max_drawdown'] else None,
+                observed_since_trough_sessions=risk['observed_since_trough_sessions'])
+
+
 def build_comparison(previous, following, prior_profile, next_profile, home_before, home_after,
-                     *, notices=None, notes=NOTES, replay_context=using):
+                     *, notices=None, notes=NOTES, replay_context=using, include_drawdown=False):
     prior, through = previous.THROUGH, following.THROUGH
     domestic_days, common_days, audit, new_halts = checked_versions(previous, following)
     if (audit['priorThrough'] != str(prior) or audit['addedSessions'] != [str(through)]
@@ -154,8 +165,8 @@ def build_comparison(previous, following, prior_profile, next_profile, home_befo
                 if end != through:
                     raise ValueError('Unexpected new maturity date')
                 if home:
-                    frame = change.model_replay.replay(change.replay_params(scenario,start,end))['frames'][-1]
-                    actual = alternative = change.measure(start,end,years,frame['equity'])
+                    ledger = change.model_replay.replay(change.replay_params(scenario,start,end))['frames']
+                    actual = alternative = change.measure(start,end,years,ledger[-1]['equity'])
                     name = scenario['model']
                     period = home_period(home_before[str(years)][name],home_after[str(years)][name],
                                          [actual],sum(y==years for _,_,y in old_dates))
@@ -174,6 +185,8 @@ def build_comparison(previous, following, prior_profile, next_profile, home_befo
                 code = case_at(cases,scenario,start,end,years,'new',next_profile)
                 period['newWindows'] = [dict(actual,case=code,blockedOrders=len(blocked),orders=blocked,
                                              haltEffectPnl=actual['pnl']-alternative['pnl'])]
+                if include_drawdown:
+                    period['newWindows'][0]['drawdown'] = maturity_drawdown(ledger)
                 for label, profile in (('before',prior_profile),('after',next_profile)):
                     point = period[label]
                     point['worstCase'] = case_at(cases,scenario,point['worstStart'],point['worstEnd'],years,
@@ -192,8 +205,9 @@ def build_comparison(previous, following, prior_profile, next_profile, home_befo
                 openingHalts=audit['openingHalts'],controls=controls,haltNotices=warnings,notes=notes)
 
 
-def build():
-    return build_comparison(before, after, DEC09, DEC10, metrics_for_home(DEC09), metrics_for_home(DEC10))
+def build(*, include_drawdown=False):
+    return build_comparison(before, after, DEC09, DEC10, metrics_for_home(DEC09), metrics_for_home(DEC10),
+                            include_drawdown=include_drawdown)
 
 
 @lru_cache(maxsize=1)

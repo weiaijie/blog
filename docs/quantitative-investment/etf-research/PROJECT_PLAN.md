@@ -1,5 +1,9 @@
 # 项目计划与当前状态
 
+七个境内模型与四个市场基准的 22 个新增到期窗口已补最大回撤、前高、谷底和恢复。实际 v8 接口的 8,019 个收盘点逐一核对，原比较归档可逐字节还原。v9 工作台及 Agent 共用同一字段，正式数据待登记。[同起点回撤与实测回执](reports/2026-12-12-v8-maturity-drawdowns/README.md)
+
+持仓补证确认标普500指数在 9 月 30 日披露的 AMD 权重为 1.5%，十月初公司图列第十，九月收盘精确排名继续未知。恒生 ETF 159920 的深交所基金规模、中国结算清算文件和证券状态分别归档，12 月 11 日最终清算和深市独立停复牌仍待证。[标普发行人](reports/2026-12-12-spx-issuer-weight-controls/README.md) · [恒生结算与登记](reports/2026-12-12-szse-159920-settlement-source-controls/README.md)
+
 首日单日包加入原截止恢复核验，实际从 GitHub 独立读回 6 个基线和 79 个生产原件，复算定时收盘 7/12、补证 12/12。原 18 户和独立观察同截点回证已封存。工作台及 Agent 按披露行业名称比较两只美股 ETF，并保留彭博与 GICS 原分类。[首日恢复及验收](reports/2026-12-12-etf-first-day-portable-recheck/README.md) · [美股原行业口径](reports/2026-12-12-us-etf-sector-coverage-change/README.md)
 
 v9 已接入隔离运行包、接口与工作台的发布流程。默认构建仍选择 v8，实际登记前不生成正式发布标记。159920 两日份额已取到逐份原表。黄金 ETF 518880 工作台和 Agent 增加两期现货、延期、净额与租借披露，分母沿用报告期净值。[v9 预验收](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [逐份份额](reports/2026-12-12-159920-share-units/README.md) · [黄金原件与复算](reports/2026-12-12-518880-gold-asset-exposure/README.md)
