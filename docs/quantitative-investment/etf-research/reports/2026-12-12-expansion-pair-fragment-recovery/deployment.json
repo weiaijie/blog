@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "eba74696f02bc2d061956c91755bbf9164499bbb",
+  "observedAt": "2026-12-11T22:21:06.990312+00:00",
+  "timerSchedulesChecked": 15,
+  "protectedApiResponsesChecked": 13,
+  "accountAndHealthPointersChecked": 3,
+  "versionApiStatus": {
+    "v7": 200,
+    "v8": 200,
+    "v9": 404
+  },
+  "closingPreflight": {
+    "day": "2026-12-11",
+    "paired": false,
+    "verifiedStages": [
+      "close"
+    ],
+    "diagnosticStages": [
+      "primary",
+      "retries"
+    ]
+  },
+  "actualProgress": {
+    "paired": 0,
+    "target": 30,
+    "reviews": 0,
+    "next": "2026-12-12T08:15:00+08:00",
+    "latest": {
+      "day": "2026-12-11",
+      "phase": "close",
+      "state": "captured"
+    }
+  },
+  "workbenchIndexSha256": "9c33b31e8b6eeb6cf63b5094130c2711ce6f6d7d047ebf2b1f7eeea31b779c01",
+  "runtimeFileSha256": {
+    "scripts/collect_etf_expansion.py": "db108814b30d1e6434b379ae203953a73f7e1e1aeb5273aed4ec0ffedbada355",
+    "scripts/prepare_etf_expansion_receipts.py": "0ba4e177536911429d2f945fa9fab7962bf2a69636760d1f95c093e6812c8767",
+    "scripts/etf_expansion_capture_fragments.py": "e2b7b5a924709460e02a137418331ff2ec140190ad83ef64daf4d828e52b41de"
+  }
+}
