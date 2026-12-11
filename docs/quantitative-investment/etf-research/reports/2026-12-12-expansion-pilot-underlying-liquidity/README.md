@@ -48,3 +48,5 @@ python -B reports/2026-12-12-expansion-pilot-underlying-liquidity/reproduce.py -
 在「ETF 扩容」的「基金持仓」选择首批四只，即可查看「底层股票流通限制」。Agent 可用 `/api/v1/research/etf-expansion/holdings-restrictions` 查询同一份证据。支持 `asOf` 和带时区的 `observedAt`。早于核对完成时点或查询更早日期时返回 `not_yet_available`，不展示逐券值和链接。
 
 Ubuntu 全量 893 项及前端单元测试 25 项通过。新增边界专项重跑 5 项通过。隔离工作台用真实接口跑通 1440、390 和 320 像素三种宽度。检查了 15 条披露、同日微秒和历史日期两个时点门槛、原件页号、短债范围，明细四列保持完整。[隔离浏览器回执](browser-isolated.jsonl) · [桌面](holdings-restrictions-1440.png) · [手机](holdings-restrictions-390.png)
+
+Ubuntu 原网址于北京时间 05:35 核验，正式站三种宽度均使用实际接口独立通过。32 个静态响应来自 GitHub 已读回版本，15 项定时任务及账户和健康指针在发布前后对账。v9 继续等待实际登记。 [生产浏览器回执](browser-production.jsonl) · [发布到 Ubuntu 回执](deployment.json)
