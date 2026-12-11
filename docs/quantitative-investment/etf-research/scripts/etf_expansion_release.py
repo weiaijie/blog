@@ -92,26 +92,43 @@ def check_response(body, report, profile, funds):
         raise ValueError('Live ETF options do not match the reviewed admission report')
 
 
-def registered_release(root, day, observed):
-    registry = read(safe_path(root, REGISTRY))
+def registry_sessions(registry):
     if registry['schemaVersion'] != 1:
         raise ValueError('Unknown ETF release registry version')
-    requested = iso_day(day)
-    chosen = None
-    days = set()
+    days = {}
     previous = None
     for release in registry['releases']:
         when = instant(release['observedAt'])
         sessions = session_dates(release['addedSessions'])
-        if (previous is not None and when <= previous) or days.intersection(sessions):
+        if (previous is not None and when <= previous) or any(day in days for day in sessions):
             raise ValueError('ETF release chronology or added sessions overlap')
         if sessions[-1] > completed_date(when):
             raise ValueError('ETF release includes a session not yet completed at readback')
-        days.update(sessions)
+        days.update((day, (when, release)) for day in sessions)
         previous = when
-        if requested in sessions and when <= observed:
-            chosen = release
-    return chosen
+    return days
+
+
+def registered_release(root, day, observed):
+    requested = iso_day(day)
+    registry = read(safe_path(root, REGISTRY))
+    entry = registry_sessions(registry).get(requested)
+    return entry[1] if entry is not None and entry[0] <= observed else None
+
+
+def check_receipt(root, report, receipt, profile):
+    if profile not in API_VERSIONS:
+        raise ValueError('ETF release profile is not served')
+    endpoint = '/api/' + API_VERSIONS[profile] + '/backtest/options'
+    dates, funds = release_scope(report, profile)
+    if (receipt['source'] != endpoint or receipt['httpStatus'] != 200
+            or receipt['through'] != report['through'] or receipt['profile'] != profile
+            or receipt['addedSessions'] != report['addedSessions'] or receipt['fundCodes'] != funds
+            or receipt['evidenceSha256'] != evidence_hash(report)
+            or not DIGEST.fullmatch(receipt['bodySha256'])):
+        raise ValueError('ETF historical admission and its production proof differ')
+    check_calendar(root, report, dates, instant(receipt['observedAt']))
+    return funds
 
 
 def published_admission(root, day, observed):
@@ -121,19 +138,12 @@ def published_admission(root, day, observed):
     profile = release['profile']
     if profile not in API_VERSIONS:
         raise ValueError('ETF release profile is not served')
-    endpoint = '/api/' + API_VERSIONS[profile] + '/backtest/options'
     report = json.loads(verified_blob(root, release['admissionFile'], release['admissionSha256']))
     receipt = json.loads(verified_blob(root, release['readbackFile'], release['readbackSha256']))
-    dates, funds = release_scope(report, profile)
     if (release['addedSessions'] != report['addedSessions'] or day not in report['addedSessions']
-            or receipt['source'] != endpoint or receipt['httpStatus'] != 200
-            or receipt['through'] != report['through'] or receipt['profile'] != profile
-            or instant(receipt['observedAt']) != instant(release['observedAt'])
-            or receipt['addedSessions'] != report['addedSessions'] or receipt['fundCodes'] != funds
-            or receipt['evidenceSha256'] != evidence_hash(report)
-            or not DIGEST.fullmatch(receipt['bodySha256'])):
+            or instant(receipt['observedAt']) != instant(release['observedAt'])):
         raise ValueError('ETF historical admission and its production proof differ')
-    check_calendar(root, report, dates, instant(receipt['observedAt']))
+    funds = check_receipt(root, report, receipt, profile)
     prior_summary = (profile == DEC10 and release['readbackSha256'] == LEGACY_RECEIPT_SHA
                      and 'responseFile' not in release)
     if not prior_summary:

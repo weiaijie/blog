@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+历史版本的候选登记可由真实生产读回在隔离端封存和复验。已用 v7、v8 的实际回证对账，重建现行登记逐字节一致，等待后续真实 v9。[登记工具与回执](reports/2026-12-12-etf-release-registry-preflight/README.md)
+
 扩容工作台和 Agent 接入共同窗口恢复汇总及逐窗查询，继承原 2,608 对已核起止日。并发持仓读取只解析一次经验证的季报，隔离四并发实测结果逐字节一致。[恢复入口](reports/2026-12-12-recovery-workbench/README.md) · [冷启动复核](reports/2026-12-12-expansion-cold-start/README.md)
 
 两千余个共同起点的回撤恢复已逐窗复算，区分回到前高的日期、谷底后等待时长和到期仍未恢复。513100 的缺口取得新供应商到分日线，13 组正对照支持公开整数的解释，交易所原规则仍待证，自定义股债配比可复算 03088 已知转投。[逐窗恢复](reports/2026-12-12-expansion-recovery-windows/README.md) · [量额精度](reports/2026-12-12-513100-source-precision/README.md) · [自定义穿透](reports/2026-12-12-custom-03088-lookthrough/README.md)
