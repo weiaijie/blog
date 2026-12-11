@@ -21,6 +21,7 @@ from etf_research.policy_events import TZ
 from etf_research.publication import create, read, seal, verify_bundle
 from interactive_backtest import InputError
 from prepare_etf_expansion_receipts import prepare
+from verify_etf_expansion_run import audit_run, compare_archives
 
 CALENDAR = calendar_at(ROOT, datetime(2026, 12, 11, 8, tzinfo=timezone.utc))
 REFERENCE = dict(comparisonSha256='reference-fixture', pairedCases=4, holdingsFunds=12, indexesVerified=1)
@@ -331,10 +332,42 @@ class ExpansionReviewTests(unittest.TestCase):
         self.assertEqual(details[1]['counts']['missingPhases'], 1)
         self.assertEqual(details[2]['counts']['latePhases'], 1)
         self.assertTrue(all(verify_review(self.root, i, observed)['verified'] for i in range(1, 7)))
+        with (patch('verify_etf_expansion_run.verify_close', side_effect=self.replay_test_receipt),
+              patch('verify_etf_expansion_run.verify_registration', side_effect=self.replay_test_receipt)):
+            audit = audit_run(self.root, observed)
+        self.assertEqual((audit['elapsedSessions'], audit['scheduledPairs'], audit['verifiedReviews']), (30, 28, 6))
+        self.assertTrue(audit['archiveReady'])
+        self.assertEqual(audit['days'][4]['phases']['register']['state'], 'failed')
+        self.assertEqual(audit['days'][8]['phases']['close']['state'], 'not_captured')
+        self.assertEqual(audit['days'][8]['attempts'], 2)
+        compare_archives(audit, dict(audit))
+        with self.assertRaisesRegex(ValueError, 'scheduledPairs'):
+            compare_archives(audit, dict(audit, scheduledPairs=29))
         report = review_folder(self.root, 6) / 'review.json'
         report.write_bytes(report.read_bytes() + b' ')
         with self.assertRaisesRegex(ValueError, 'Bundle hash mismatch'):
             verify_review(self.root, 6, observed)
+
+    @staticmethod
+    def replay_test_receipt(root, bundle, require_scheduled):
+        from etf_research.publication import sha
+
+        result = read(bundle / 'result.json')
+        return dict(day=result['day'], readyAt=result['readyAt'], receiptManifestSha256=sha(bundle / 'manifest.json'))
+
+    def test_run_audit_reparses_actual_partial_close_without_claiming_any_reviews(self):
+        observed = datetime(2026, 12, 11, 12, tzinfo=timezone.utc)
+        result = audit_run(ROOT, observed)
+        self.assertFalse(result['archiveReady'])
+        self.assertIsNone(result['firstScheduledDay'])
+        self.assertEqual((result['elapsedSessions'], result['scheduledPairs'], result['verifiedReviews']), (0, 0, 0))
+        self.assertEqual(result['reviews'][5], dict(period=6, sessions=[], state='collecting', verified=False))
+        preview = result['firstClosePreview']
+        self.assertEqual(preview['day'], '2026-12-11')
+        self.assertEqual(preview['scheduledPrices'], 7)
+        self.assertEqual(preview['reconciledPrices'], 12)
+        self.assertEqual(preview['phases']['close']['verification']['sourceRequests'], 72)
+        self.assertIsNone(preview['phases']['register']['verification'])
 
     def test_agent_requires_valid_period_and_exposes_empty_actual_state(self):
         now = datetime(2026, 12, 11, 8, tzinfo=timezone.utc)

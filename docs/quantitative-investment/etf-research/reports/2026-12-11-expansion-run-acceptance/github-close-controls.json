@@ -1,0 +1,68 @@
+{
+  "source": {
+    "repository": "https://github.com/weiaijie/blog",
+    "ref": "refs/heads/redesign-pc",
+    "commit": "aafca99cc29f2feaa88a83edb78efd798856e9f0",
+    "archiveSha256": "cc15a4cdd7ffbfeeb3bbbcf87fcb0ba7c350efb0a42897267557b9e13babc440",
+    "transport": "fresh remote fetch and Git archive",
+    "retainedOriginalBytes": true
+  },
+  "acceptFrom": "2026-12-11T12:14:24.392593+00:00",
+  "acceptThrough": "2026-12-11T12:14:27.268036+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "networkGuard": true,
+    "productionImported": false
+  },
+  "close": {
+    "receipt": "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603",
+    "fileCount": 79,
+    "comparedWith": "reports/2026-12-11-expansion-first-scheduled-close/preparation.json",
+    "parsedSummaryMatches": true,
+    "fields": {
+      "day": "2026-12-11",
+      "scheduled": true,
+      "readyAt": "2026-12-11T09:30:03.209044+00:00",
+      "sourceRequests": 72,
+      "sourceRetries": 24,
+      "funds": 12,
+      "priceAgreement": 7,
+      "volumeAgreement": 12,
+      "verifiedCatalogs": 12,
+      "completeFundCount": 7,
+      "receiptManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+      "researchAdmission": false
+    }
+  },
+  "negativeControls": [
+    {
+      "source": "primary/official_513100.body",
+      "change": "one_byte_same_length",
+      "originalSha256": "25bddf940bbfde22c93547b5b5cac31423195f7c2570449deca7364e79b025de",
+      "alteredSha256": "163e0a4c74bacb47aac4ffd4756befa9da11cc64b7d1c12bab7de758c2228e18",
+      "exitCode": 1,
+      "error": "ValueError: Bundle hash mismatch: primary/official_513100.body"
+    },
+    {
+      "source": "primary/sohu_513180.body",
+      "change": "omitted_http_503_response",
+      "originalSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "httpStatus": 503,
+      "exitCode": 1,
+      "error": "ValueError: Bundle file set changed"
+    }
+  ],
+  "asOfMissingPair": {
+    "asOf": "2026-12-11T18:27:00+08:00",
+    "status": "awaiting_receipts",
+    "registration": {
+      "state": "upcoming",
+      "coverage": null,
+      "dueAt": "2026-12-12T08:15:00+08:00",
+      "readyAt": null,
+      "receipt": null
+    },
+    "createdPair": false,
+    "createdReview": false
+  }
+}

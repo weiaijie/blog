@@ -1,5 +1,7 @@
 # 自主接续入口
 
+扩容整段验收已有只读命令 `scripts/verify_etf_expansion_run.py`，按同一时点核对生产与隔离恢复副本。实测 12 月 11 日首个定时收盘的 72 个响应，复算一致。已保障 Windows 导出时两份补证报告的原字节。30 日和六份复盘继续等待实际收报。[整段验收和首日恢复](reports/2026-12-11-expansion-run-acceptance/README.md)
+
 扩容历史准入按 Git 版次保存生产读回证据。v7 的八个新增交易日已经逐日核对，按实际读回时点展示原四只 ETF 的历史准入。12 月 11 日继续等 08:15 定时登记及独立发布验收。[版本证据与接续](reports/2026-12-11-expansion-release-registry/README.md)
 
 扩容工作台和 Agent 可查看核验日历支持的 30 日排期。当前预览 15 日，后 15 日等 2027 年双所证据，实际首日仍待定时收盘和登记匹配。[跨年排期与生产验收](reports/2026-12-11-expansion-calendar-plan/README.md) · [两所日历巡检](reports/2026-12-11-calendar-precheck-evening/README.md)

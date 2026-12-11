@@ -1,0 +1,175 @@
+{
+  "asOf": "2026-12-11T20:00:00+08:00",
+  "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+  "calendarVerifiedThrough": "2026-12-31",
+  "firstScheduledDay": null,
+  "calendarPlan": {
+    "basis": "awaiting_registration",
+    "startDay": "2026-12-11",
+    "verifiedThrough": "2026-12-31",
+    "targetTradingDays": 30,
+    "plannedSessions": [
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "awaitingCalendarDays": 15,
+    "reviewTargets": [
+      {
+        "period": 1,
+        "sessions": [
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "endDay": "2026-12-17",
+        "registerDueAt": "2026-12-18T08:15:00+08:00"
+      },
+      {
+        "period": 2,
+        "sessions": [
+          "2026-12-18",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "endDay": "2026-12-24",
+        "registerDueAt": "2026-12-25T08:15:00+08:00"
+      },
+      {
+        "period": 3,
+        "sessions": [
+          "2026-12-25",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "endDay": "2026-12-31",
+        "registerDueAt": "2027-01-01T08:15:00+08:00"
+      },
+      {
+        "period": 4,
+        "sessions": [],
+        "endDay": null,
+        "registerDueAt": null
+      },
+      {
+        "period": 5,
+        "sessions": [],
+        "endDay": null,
+        "registerDueAt": null
+      },
+      {
+        "period": 6,
+        "sessions": [],
+        "endDay": null,
+        "registerDueAt": null
+      }
+    ]
+  },
+  "elapsedSessions": 0,
+  "targetSessions": 30,
+  "scheduledPairs": 0,
+  "verifiedReviews": 0,
+  "targetReviews": 6,
+  "archiveReady": false,
+  "days": [],
+  "reviews": [
+    {
+      "period": 1,
+      "sessions": [],
+      "state": "collecting",
+      "verified": false
+    },
+    {
+      "period": 2,
+      "sessions": [],
+      "state": "collecting",
+      "verified": false
+    },
+    {
+      "period": 3,
+      "sessions": [],
+      "state": "collecting",
+      "verified": false
+    },
+    {
+      "period": 4,
+      "sessions": [],
+      "state": "collecting",
+      "verified": false
+    },
+    {
+      "period": 5,
+      "sessions": [],
+      "state": "collecting",
+      "verified": false
+    },
+    {
+      "period": 6,
+      "sessions": [],
+      "state": "collecting",
+      "verified": false
+    }
+  ],
+  "firstClosePreview": {
+    "day": "2026-12-11",
+    "phases": {
+      "close": {
+        "state": "captured",
+        "coverage": "partial",
+        "dueAt": "2026-12-11T17:30:00+08:00",
+        "readyAt": "2026-12-11T09:30:03.209044+00:00",
+        "receipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603",
+        "verification": {
+          "day": "2026-12-11",
+          "scheduled": true,
+          "readyAt": "2026-12-11T09:30:03.209044+00:00",
+          "sourceRequests": 72,
+          "sourceRetries": 24,
+          "funds": 12,
+          "priceAgreement": 7,
+          "volumeAgreement": 12,
+          "verifiedCatalogs": 12,
+          "completeFundCount": 7,
+          "receiptManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+          "researchAdmission": false
+        }
+      },
+      "register": {
+        "state": "upcoming",
+        "coverage": null,
+        "dueAt": "2026-12-12T08:15:00+08:00",
+        "readyAt": null,
+        "receipt": null,
+        "verification": null
+      }
+    },
+    "attemptsSha256": "8f203c6b8c4ede7fbc726aefac6f6667ae0ecc47729f2f6b264a6246e87ef6d4",
+    "attempts": 1,
+    "failedRequests": 29,
+    "retryRequests": 24,
+    "evidenceSha256": "0f7876475df92ad8a651bb0662aabec70bea92ae9490b271b6619924241682d4",
+    "scheduledPrices": 7,
+    "reconciledPrices": 12,
+    "benchmarkAdmission": "unreviewed",
+    "allAdmission": "unreviewed"
+  },
+  "restoreMatchesReference": true
+}
