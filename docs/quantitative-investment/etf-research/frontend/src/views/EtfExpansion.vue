@@ -321,6 +321,7 @@ onBeforeUnmount(() => {
         :request-error="customError" :busy="customPending" @request="loadPortfolio" />
       <ExpansionHongKongDirect v-if="section==='portfolio'" :as-of="holdings.as_of" />
       <ExpansionDomesticDirect v-if="section==='portfolio'" :as-of="holdings.as_of" />
+      <ExpansionHongKongDirect v-if="section==='portfolio'" :as-of="holdings.as_of" market="us" />
     </div>
   </template>
   <ExpansionComparisons ref="comparisons" />

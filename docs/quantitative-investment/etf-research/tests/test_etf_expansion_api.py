@@ -21,11 +21,12 @@ from etf_expansion_qualifications import qualification_scope_summary
 NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 DIRECT_HOLDINGS = 'reports/2026-12-12-hk-h1-full-direct-equity/results.json'
 DIRECT_DOMESTIC_HOLDINGS = 'reports/2026-12-12-cn-h1-full-direct-equity/results.json'
+DIRECT_US_HOLDINGS = 'reports/2026-12-12-us-h1-full-direct-equity/results.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
     def check_direct_holdings_release(self, route, archive, ready):
-        now = datetime.fromisoformat('2026-12-11T16:50:00+00:00')
+        now = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
         ready = datetime.fromisoformat(ready)
         previous = ready - timedelta(microseconds=1)
         sealed = json.loads((ROOT / archive).read_bytes())
@@ -101,13 +102,46 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(cross_role['byFund']['510300']['fairValueByRole'], {'active': '13632.25'})
         self.assertEqual(cross_role['byFund']['510500']['fairValueByRole'], {'index': '9970858.25'})
 
+    def test_direct_holdings_us_reconcile_securities_and_confirmed_share_classes(self):
+        result = self.check_direct_holdings_release('holdings-direct-us', DIRECT_US_HOLDINGS,
+                                                    '2026-12-11T16:52:05.604330Z')
+        self.assertEqual((result['periodEnd'], result['scope']),
+                         ('2026-06-30', 'all_direct_us_market_equity_rows_of_two_disclosed_interim_fund_portfolios'))
+        self.assertEqual(set(result['funds']), {'513500', '513100'})
+        for code, count, amount, nav in (('513500', 500, '22998930462.18', '23999003872.62'),
+                                         ('513100', 102, '17686928778.66', '19468268721.53')):
+            with self.subTest(fund=code):
+                fund = result['funds'][code]
+                self.assertEqual((fund['market'], fund['directEquityCount'], len(fund['rows'])), ('US', count, count))
+                self.assertEqual((fund['marketTableFairValueCny'], fund['netAssetsCny']), (amount, nav))
+                self.assertEqual(sum(D(row['fairValueCny']) for row in fund['rows']), D(amount))
+                self.assertIsNone(fund['source']['firstPublishedAt'])
+                self.assertIsNone(fund['source']['receivedAt'])
+        nasdaq = {row['code']: row['fairValueCny'] for row in result['funds']['513100']['rows']}
+        self.assertEqual(nasdaq['GOOGL'], '577941386.95')
+        self.assertEqual(nasdaq['GOOG'], '535303220.36')
+        portfolio = result['portfolio']
+        self.assertEqual(portfolio['weights'], {'513500': '0.25', '513100': '0.25', '511010': '0.50'})
+        self.assertEqual((portfolio['repeatedSecurityCount'], portfolio['priorTopHoldingsRepeatedCount'],
+                          portfolio['priorTopHoldingsIssuerCount']), (88, 9, 8))
+        self.assertEqual(len(portfolio['repeatedSecurities']), 88)
+        self.assertEqual(D(portfolio['repeatedKnownExposure']).quantize(D('0.0000000001')), D('0.3483243439'))
+        self.assertEqual(D(portfolio['matchedLowerExposure']).quantize(D('0.0000000001')), D('0.1287154149'))
+        alphabet = portfolio['confirmedIssuerExample']
+        self.assertEqual(alphabet['id'], 'US:Alphabet')
+        self.assertEqual(set(alphabet['bySecurity']), {'GOOGL', 'GOOG'})
+        self.assertEqual(sum(map(D, alphabet['bySecurity'].values())), D(alphabet['portfolioFraction']))
+        for key in ('portfolioCompositionFile', 'officialIndexWeights', 'indirectHoldings'):
+            self.assertIsNone(portfolio[key])
+
     def test_direct_holdings_reject_unsupported_parameters_and_changed_evidence(self):
-        now = datetime.fromisoformat('2026-12-11T16:50:00+00:00')
+        now = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
         for route, evidence in (('holdings-direct', DIRECT_HOLDINGS),
-                                ('holdings-direct-domestic', DIRECT_DOMESTIC_HOLDINGS)):
+                                ('holdings-direct-domestic', DIRECT_DOMESTIC_HOLDINGS),
+                                ('holdings-direct-us', DIRECT_US_HOLDINGS)):
             for query in ('weights=511010:1', 'asOf=2026-12-12&asOf=2026-12-12', 'asOf=2026-12-13',
                           'observedAt=2026-12-11T16:15:04Z&observedAt=2026-12-11T16:15:04Z',
-                          'observedAt=2026-12-11T16:50:00.000001Z'):
+                          'observedAt=2026-12-11T17:00:00.000001Z'):
                 with self.subTest(route=route, query=query), self.assertRaises(InputError):
                     api.answer(route, query, ROOT, now)
 
