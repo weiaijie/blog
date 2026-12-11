@@ -1,0 +1,22 @@
+# 扩容五交易日复盘的发布打包
+
+新增 `prepare_etf_expansion_receipts.py --period`。发布前先从原项目复算已经封存的复盘，再提取当期及其前序取证。保留按时收报、非定时补采、失败和重试。报告截止后才封存的尝试只随包保留当时已有的启动记录。每份准备清单记录报告和原始文件的 SHA256。
+
+## 实际首日取证
+
+北京时间 12 月 11 日 23:41:58 从 Ubuntu 原项目运行新工具。第 1 期查询为等待封存，未产生复盘发布目录。另用同一工具准备已存在的当日收盘回执。它独立复算 72 次请求，其中 24 次为重试，确认 7/12 只基金当时三源价格一致、12/12 只量额和目录通过。准备出的 79 个文件与 GitHub 公开原件逐字节一致。2026 年 12 月 12 日 08:15 登记仍处于预定状态，首次配对和正式复盘均未计数。 [当日实际读回](actual-day-readback.json) · [同期复盘查询](review-1-status.json)
+
+## 隔离验收
+
+用独立的明确测试回执，复算一份含前序失败、当期人工失败及截止后才完成的补采的五日复盘。在新目录恢复测试包，核对封存时点、报告和归档清单 SHA256 均一致；原失败的请求字节完整，晚到尝试只带启动原件。封存前和封存时间尚未到达时均返回等待。以现有日历和测试数据确认 6 期分母仍各为 5 日。
+
+从项目根运行。第一条准备原件，第二条在叠加原件后的可信 Git 副本运行。
+
+```bash
+export PYTHONPATH=src:scripts
+python -B scripts/prepare_etf_expansion_receipts.py --source "$ACTIVE_PROJECT" \
+  --period 1 --output "$NEW_REVIEW_DIRECTORY"
+python -B scripts/etf_expansion_review.py --verify 1
+```
+
+发布继续使用真实定时回执和独立日历。校验、原流程和 GitHub 读回见[扩容复盘约定](../../docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘)。

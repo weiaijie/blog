@@ -20,7 +20,7 @@ from etf_research.exchange_calendar import BASE_PATH, calendar_at
 from etf_research.policy_events import TZ
 from etf_research.publication import create, read, seal, verify_bundle
 from interactive_backtest import InputError
-from prepare_etf_expansion_receipts import prepare
+from prepare_etf_expansion_receipts import prepare, prepare_review
 from verify_etf_expansion_run import audit_run, compare_archives
 
 CALENDAR = calendar_at(ROOT, datetime(2026, 12, 11, 8, tzinfo=timezone.utc))
@@ -311,6 +311,45 @@ class ExpansionReviewTests(unittest.TestCase):
             self.assertEqual(replay.call_count, 2)
             with self.assertRaisesRegex(ValueError, 'new directory'):
                 prepare(self.root, package, day, ready)
+
+    def test_weekly_package_rebuilds_the_sealed_cutoff_and_keeps_failed_sources(self):
+        before, _ = self.receipt(self.days[0], 'register', failed=True)
+        for day in self.days[1:6]:
+            self.receipt(day, 'close')
+            _, cutoff = self.receipt(day, 'register')
+        failed, _ = self.receipt(self.days[2], 'close', failed=True, manual=True, suffix='failed-manual')
+        later, later_finished = self.receipt(self.days[5], 'register', manual=True, wait=900, suffix='late-manual')
+        sealed_at = cutoff + timedelta(seconds=2)
+        with TemporaryDirectory() as output:
+            package = Path(output)/'publication'
+            self.assertEqual(prepare_review(self.root, package, 1, cutoff)['status'], 'awaiting_review')
+            self.assertFalse(package.exists())
+
+            seal_ready_reviews(self.root, cutoff, clock=lambda: sealed_at)
+            self.assertEqual(prepare_review(self.root, package, 1, cutoff)['status'], 'awaiting_review')
+            result = prepare_review(self.root, package, 1, later_finished)
+            self.assertEqual(result['asOf'], cutoff.isoformat())
+            self.assertEqual(result['contextDays'], [self.days[0].isoformat()])
+            self.assertEqual(result['sealedAttemptBundles'], 12)
+            self.assertEqual(result['startedOnlyAttempts'], 1)
+            self.assertEqual(read(package/'preparation.json'), result)
+            project = package/'project'
+            for bundle in (failed, before):
+                restored = project/bundle.relative_to(self.root)
+                verify_bundle(restored)
+                source = 'primary/requests.json'
+                self.assertEqual((restored/source).read_bytes(), (bundle/source).read_bytes())
+
+            pending = project/later.relative_to(self.root)
+            self.assertEqual(sorted(path.name for path in pending.iterdir()), ['started.json'])
+            self.assertEqual((pending/'started.json').read_bytes(), (later/'started.json').read_bytes())
+            for name in (BASE_PATH, 'config/etf_expansion.json', 'config/etf_expansion_releases.json'):
+                target = project/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(self.root/name, target)
+            rebuilt = verify_review(project, 1, later_finished)
+            self.assertEqual(rebuilt['reportSha256'], result['reviewSha256'])
+            self.assertEqual(rebuilt['manifestSha256'], result['reviewManifestSha256'])
 
     def test_missing_and_failed_scheduled_phases_remain_in_all_six_denominators(self):
         for i, day in enumerate(self.days):

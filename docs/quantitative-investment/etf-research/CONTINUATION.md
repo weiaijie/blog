@@ -1,5 +1,7 @@
 # 自主接续入口
 
+真实五日复盘封存后，用 `scripts/prepare_etf_expansion_receipts.py --period` 复算并准备发布包。归档保留当期失败、重试及封存截止，现已用 12 月 11 日首个定时收盘实测 79 个 GitHub 原件的读回。第一期窗口继续等实际配对和五日回执。[工具与验收](reports/2026-12-11-expansion-review-publication/README.md)
+
 工作台「基金持仓」新增中报与三季报对照，Agent 同读 `/api/v1/research/etf-expansion/holdings-change`。12 只基金和五组固定配比均可离线复算。单期未列的证券或重复公司保留未知。同期指数权重仍是 3/8。[跨季持仓与复算](reports/2026-12-11-etf-holdings-quarter-change/README.md)
 
 12 月 11 日 23:16 已补齐 510300 和 511010 同日的清算份额及净值，沪市两融继续缺日。159920 晚间份额仍待次晨正式清算。先复核次晨 08:15 的扩容登记，再按真实就绪时间处理前瞻与历史准入。30 年国债跟踪继续保留未知，公开 Excel 已证实只有两位小数。[晚间取证](reports/2026-12-11-etf-late-clearing-evidence/README.md) · [30 年国债精度证据](reports/2026-12-11-950175-public-precision/README.md)
