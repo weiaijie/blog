@@ -103,6 +103,12 @@ Agent 持仓 `/api/v1/research/etf-expansion/holdings` 可传带时区的 `obser
 
 同期指数前十大仍核验通过 3/8。国证历史入口对中证500、中证1000和上证红利返回空结果，创业板正对照有 100 项但日期为 11 月 30 日。恒生指数公司固定报告确认 9 月 30 日恒生科技最低成分权重 0.06%，该页未披露前十大权重。[国证原件与正对照](../reports/2026-12-11-cnindex-quarter-control/README.md) · [恒生固定报告](../reports/2026-12-11-hk-index-flash-provenance/README.md)
 
+12 月 12 日复核三条新线索，逐项权重仍等同期指数原件。
+
+- 中证 500 的报道正文列出 9 月末名单与合计，配图的十项逐一对上平安 510590 披露的 6 月末基金净值权重。[报道](https://www.fx168news.com/article/1105346) · [平安二季报第 8 页](https://fund.pingan.com/nasfile/1784597139506.pdf#page=8) · [平安招募书第 50 页](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-20/510590_20261020_71GF.pdf#page=50)
+- 中证 1000 报道的名单、次序与 4.96% 合计均与 CGS Fullgoal 同期材料一致。该材料注明为母 ETF 持仓，十项合计 4.959%。富国 159629 三季报以自身基金净值为分母，显示权重加总为 4.83%。[报道](https://www.fx168news.com/article/1103623) · [CGS Fullgoal 第 2 页](https://www.cgsi.com.sg/en/resources/CGS%20Fullgoal%20CSI%201000%20ETF%20Factsheet%2030%20Sep%202026.pdf#page=2) · [富国三季报第 11 页起](https://static.cninfo.com.cn/finalpage/2026-10-27/1225626302.PDF#page=11)
+- 恒生科技两个网站展示相同逐项数字。其中一处指向的恒生指数公司滚动文件此时为 11 月 30 日版，9 月 30 日仅为文件的 ESG 日期。[报道](https://k.sina.com.cn/article_7651844612_1c815e20400102270i.html) · [同值页面](https://kzzdata.com/temperature?index=HSTECH&range=1y) · [恒生指数公司滚动文件](https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=/public-website/webapp/factsheets/en-hk/hstech.pdf)
+
 资产管理 One 的中证500权重逐项对上 10 月 30 日指数工作簿。Mirae 恒生科技 ETF 同季数字的明确分母为该基金净资产。同期期末指数覆盖维持 3/8。[日期和分母核验](../reports/2026-12-11-etf-qualification-source-controls/README.md)
 
 同公司跨股类合计以可验证身份为前提。组合公司的已知权重为各 ETF 权重乘以该公司在相应基金净值中的权重之和。保留每个来源基金的贡献。行业同时显示底层原分类，转换需要独立映射并记录无法归类的覆盖量。当前披露不能回填至当时尚未公开的历史截止。缺项显示未知，区分前十大覆盖回测所需信息与组合完整穿透率。
