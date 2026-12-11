@@ -13,6 +13,8 @@ TRACKING = 'reports/2026-12-11-expansion-qualification/tracking.json'
 TRACKING_SHA = '126fe54f32046bd0b38c6fd80f9cb48b960ad70bc773d68274749fcaa4589572'
 TRACKING_DISCLOSURES = 'reports/2026-12-11-etf-tracking-disclosures/disclosures.json'
 TRACKING_DISCLOSURES_SHA = 'de744804d12754a6844581310a3d76fa1ddd71dc79de36c7bbf1ac64681b94a4'
+DAILY_TRACKING = 'reports/2026-12-11-etf-tracking-daily/results.json'
+DAILY_TRACKING_SHA = '32b5308be063b179f29dc8c07fb43de41b8757af70bee841a972f4d34f1310e4'
 GOLD = 'reports/2026-12-11-expansion-518880/admission.json'
 UNIVERSE = 'config/etf_expansion.json'
 COMPARISONS = 'config/etf_expansion_comparisons.json'
@@ -30,7 +32,7 @@ def gate(label, status, detail, **evidence):
     return dict(label=label, status=status, detail=detail, evidence=evidence)
 
 
-def candidate_gates(price, notice, tracking, period, manager_reports, admitted, shortfall, turnover, gold):
+def candidate_gates(price, notice, tracking, period, manager_reports, daily_tracking, admitted, shortfall, turnover, gold):
     liquid = price['liquidity']
     latest = max(notice['productFeeObservations'], key=lambda row: row['announced'])
     changes = notice['contractAndFeeChanges']
@@ -60,7 +62,12 @@ def candidate_gates(price, notice, tracking, period, manager_reports, admitted, 
     )
     if daily := annual['reportedDailyError']:
         tracking_detail += f'2025 年报披露日跟踪误差 {daily["trackingErrorPct"]}%。'
-    tracking_detail += '独立复算的年化跟踪误差未知。'
+    if daily_tracking:
+        tracking_detail += (f'2026 上半年按 {daily_tracking["returns"]} 个日收益复算，'
+                            f'年化跟踪误差 {Decimal(daily_tracking["annualizedTrackingErrorPct"]):.4f}%，'
+                            '基金和基准的区间收益均与中报一致。')
+    else:
+        tracking_detail += '独立复算的年化跟踪误差未知。'
 
     return [
         gate('日线与量额', 'blocked' if shortfall else 'verified' if verified == expected else 'unknown',
@@ -73,8 +80,9 @@ def candidate_gates(price, notice, tracking, period, manager_reports, admitted, 
              f'{latest["announced"]} 披露的年管理费 {latest["managementAnnualPct"]}%、托管费 {latest["custodyAnnualPct"]}%。'
              f'期内留档合同或费率变更 {len(changes)} 份。',
              latestDisclosure=latest, feeAndContractNotices=changes),
-        gate('跟踪表现', 'unknown',
-             tracking_detail, reportPeriodEnd=period, managerReports=manager_reports, **tracking),
+        gate('跟踪表现', 'verified' if daily_tracking else 'unknown',
+             tracking_detail, reportPeriodEnd=period, managerReports=manager_reports,
+             independentDailySample=daily_tracking, **tracking),
         gate('公告、分红和折算', 'verified' if admitted else 'unknown',
              events, officialCatalogRows=notice['catalogRows'], officialDividends=dividends,
              bookedDividends=admitted['bookedDividends'] if admitted else None,
@@ -94,6 +102,7 @@ def qualification_report(root, summary, scopes, archive_path):
     config = checked_report(root, COMPARISONS, scopes['comparisonConfigSha256'])
     tracking = checked_report(root, TRACKING, TRACKING_SHA)
     disclosures = checked_report(root, TRACKING_DISCLOSURES, TRACKING_DISCLOSURES_SHA)
+    daily = checked_report(root, DAILY_TRACKING, DAILY_TRACKING_SHA)
     digest = sha256((root / archive_path).read_bytes()).hexdigest()
     if digest != scopes['releaseSha256'] or len({summary['through'], prices['through'], notices['through']}) != 1:
         raise ValueError('ETF qualification archives are for different releases')
@@ -102,6 +111,11 @@ def qualification_report(root, summary, scopes, archive_path):
     if (set(disclosures['funds']) != candidates
             or disclosures['verifiedComparativeRows'] != len(candidates) * 2):
         raise ValueError('ETF tracking disclosures do not cover the registered candidates')
+    if (daily['interimLedgerSha256'] != TRACKING_DISCLOSURES_SHA
+            or daily['noticeLedgerSha256'] != provenance['additionalNoticeAuditSha256']
+            or not daily['funds'].keys() <= candidates
+            or any(not sample['matchedInterimDisclosure'] for sample in daily['funds'].values())):
+        raise ValueError('Independent daily tracking does not match the qualification input evidence')
     pairs = {}
     for pair in config['comparisons']:
         code, = set(pair['weights']) & candidates
@@ -130,6 +144,9 @@ def qualification_report(root, summary, scopes, archive_path):
             dict(label='同期季报跟踪核对', path=TRACKING),
             dict(label='年报和中报跟踪原件', path=TRACKING_DISCLOSURES),
         ]
+        daily_tracking = daily['funds'].get(code)
+        if daily_tracking:
+            sources.append(dict(label='官方净值和指数的日频跟踪复算', path=DAILY_TRACKING))
         if code == '513100' and shortfall:
             detail = checked_report(root, TURNOVER, '95dcfb318ba91637fda9db5098c2a57c9b7de38fb8a38252cf6910ce73e2b2e3')
             turnover = detail['inheritedDiscrepancy']
@@ -150,7 +167,7 @@ def qualification_report(root, summary, scopes, archive_path):
             sources.append(dict(label='黄金一级申赎调整', path=GOLD))
         row = dict(code=code, name=fund['index'], status=state,
                    gates=candidate_gates(price, notice, tracking['funds'][code], tracking['reportPeriodEnd'],
-                                         disclosures['funds'][code], admitted, shortfall, turnover, gold),
+                                         disclosures['funds'][code], daily_tracking, admitted, shortfall, turnover, gold),
                    sources=sources)
         if published:
             if (admitted['fromDate'] != published['firstSession'] or admitted['through'] != published['lastSession']
