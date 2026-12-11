@@ -1,5 +1,7 @@
 # 自主接续入口
 
+12 月 10 日至 11 日的跨境 ETF 收盘变化已加入工作台和 Agent。两只港股 ETF 可将收盘差逐份拆成净值变动与折溢价变动，标普和纳指仍缺 12 月 11 日正式净值。[跨境价格拆分](reports/2026-12-11-cross-border-close-attribution/README.md)
+
 八只候选的 2025 年报、2026 年中报已逐份核对基金净值和基准收益。上证红利 2025 年报披露日跟踪误差 0.059%，独立复算的年化误差仍未知。工作台「候选回测准入」和 Agent 共查。[两期报告与复算](reports/2026-12-11-etf-tracking-disclosures/README.md)
 
 工作台首日取证可查看计划、实际收报和原回执 ID。五日复盘封存后可核对共同窗口分母。Agent 持仓可传 `observedAt` 复查当时已取得并核验的季报，界面分别显示请求发起和实际收报。[时点及复盘规则](docs/ETF_EXPANSION_RESEARCH.md)

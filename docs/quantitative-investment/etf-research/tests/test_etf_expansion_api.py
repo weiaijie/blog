@@ -105,6 +105,51 @@ class ExpansionApiTests(unittest.TestCase):
         with self.assertRaises(InputError):
             api.answer('cross-border-timing', 'observedAt=2026-12-12T00:00:00Z', ROOT, current)
 
+    def test_cross_border_price_change_reconciles_without_advancing_nav_clock(self):
+        current = datetime.fromisoformat('2026-12-11T20:22:00+08:00')
+        prior = api.answer('cross-border-timing', 'observedAt=2026-12-11T12:20:29.777353Z', ROOT, current)
+        self.assertTrue(all(row['status'] == 'missing_same_day_nav' for row in prior['changes']))
+        self.assertTrue(all(row['navDrivenChangeCny'] is None for row in prior['changes']))
+        current_report = api.answer('cross-border-timing', '', ROOT, current)
+        rows = {row['code']: row for row in current_report['changes']}
+        self.assertEqual(len(rows), 4)
+        for code, price, nav, ratio in (('159920', '-0.015000', '-0.011547', '-0.003453'),
+                                        ('513180', '-0.002000', '0.001494', '-0.003494')):
+            with self.subTest(code=code):
+                row = rows[code]
+                self.assertEqual(row['status'], 'available')
+                self.assertEqual(row['marketPriceChangeCny'], price)
+                self.assertEqual(row['navDrivenChangeCny'], nav)
+                self.assertEqual(row['premiumDrivenChangeCny'], ratio)
+                self.assertEqual(D(nav) + D(ratio), D(price))
+                self.assertEqual(row['reconciliationErrorCny'], '0.000000')
+                self.assertEqual(row['marketFx1500ReturnPct'], '0.088040')
+        for code in ('513500', '513100'):
+            row = rows[code]
+            self.assertEqual(row['status'], 'missing_same_day_nav')
+            self.assertEqual(row['missingNavDates'], ['2026-12-11'])
+            self.assertIsNone(row['premiumDrivenChangeCny'])
+            self.assertEqual(row['marketFx1500ReturnPct'], '0.094441')
+
+    def test_regulatory_nav_recheck_is_visible_only_after_verified_receipt(self):
+        def at(cutoff):
+            now = datetime.fromisoformat('2026-12-11T22:00:00+08:00')
+            report = api.answer('cross-border-timing', 'observedAt=' + cutoff, ROOT, now)
+            return {(row['code'], row['tradingDay']): row for row in report['rows']}
+
+        earlier = at('2026-12-11T13:44:05.445676Z')
+        later = at('2026-12-11T13:44:05.445677Z')
+        key = ('513500', '2026-12-10')
+        original = dict(later[key]['sameValuationNav'])
+        control = original.pop('regulatoryCrossCheck')
+        self.assertEqual(earlier[key]['sameValuationNav'], original)
+        self.assertEqual(control['valueCny'], '2.2338')
+        self.assertEqual(control['observedAt'], '2026-12-11T13:41:51.223956+00:00')
+        self.assertTrue((ROOT / control['sourcePath']).exists())
+        self.assertTrue(all(later[code, '2026-12-11']['sameValuationNav'] is None
+                            for code in ('513500', '513100')))
+        self.assertTrue(all(row['navKnownAtClose'] is None for row in later.values()))
+
     def test_candidate_qualifications_keep_history_fees_tracking_and_execution_distinct(self):
         report = api.answer('qualifications', '', ROOT, NOW)
         self.assertEqual(api.PATHS[api.PREFIX + 'qualifications'], 'qualifications')

@@ -13,6 +13,7 @@ type FundTiming = {
   sameValuationNav:{
     valueCny:string; observedAt:string; gapPct:string; independentMatch?:boolean;
     sourcePath?:string; previousEmptyAt?:string;
+    regulatoryCrossCheck?:{valueCny:string; observedAt:string; sourcePath:string};
   }|null;
   navKnownAtClose:{valueCny:string; valuationDay:string; publishedAt:string}|null;
   closingNavPremiumPct:string|null;
@@ -29,11 +30,28 @@ type FxTiming = {
   observedAt:string;
   kind:'central_parity'|'domestic_reference';
 };
+type CloseChange = {
+  code:string;
+  name:string;
+  firstTradingDay:string;
+  lastTradingDay:string;
+  status:'available'|'missing_same_day_nav';
+  marketPriceChangeCny:string;
+  marketReturnPct:string;
+  navDrivenChangeCny:string|null;
+  premiumDrivenChangeCny:string|null;
+  premiumChangePp:string|null;
+  missingNavDates:string[];
+  marketFxCurrency:'HKD'|'USD';
+  marketFx1500ReturnPct:string|null;
+  reconciliationErrorCny:string|null;
+};
 type TimingReport = {
   asOf:string;
   rows:FundTiming[];
   fxRows:FxTiming[];
   sources:{label:string; path:string}[];
+  changes?:CloseChange[];
 };
 
 const endpoint = expansionAPI + '/cross-border-timing';
@@ -51,6 +69,7 @@ const days = computed(() => {
 });
 const rows = computed(() => report.value?.rows.filter(row => row.tradingDay === selectedDay.value) ?? []);
 const fxRows = computed(() => report.value?.fxRows.filter(row => row.day === selectedDay.value) ?? []);
+const changes = computed(() => report.value?.changes ?? []);
 
 function sourceUrl(path:string) {
   const relative = path.startsWith(sourceRoot) ? path.slice(sourceRoot.length) : path;
@@ -59,9 +78,12 @@ function sourceUrl(path:string) {
   return 'https://github.com/weiaijie/blog/blob/redesign-pc/' + sourceRoot + parts.map(encodeURIComponent).join('/');
 }
 
-function percent(value:string) {
-  return (Number(value) > 0 ? '+' : '') + value + '%';
+function signed(value:string) {
+  return (Number(value) > 0 ? '+' : '') + value;
 }
+
+const percent = (value:string) => signed(value) + '%';
+const monthDay = (day:string) => Number(day.slice(5,7)) + '月' + Number(day.slice(8)) + '日';
 
 function minuteLabel(value:string) {
   return value.includes('T') ? shanghaiClock(value) : value;
@@ -146,6 +168,12 @@ onBeforeUnmount(() => request?.abort());
                   <small v-else-if="row.sameValuationNav.independentMatch === false">官方单源</small>
                   <a v-if="row.sameValuationNav.sourcePath && sourceUrl(row.sameValuationNav.sourcePath)"
                      :href="sourceUrl(row.sameValuationNav.sourcePath)" target="_blank" rel="noopener">净值核验来源 ↗</a>
+                  <small v-if="row.sameValuationNav.regulatoryCrossCheck">
+                    证监会同估值日核对 {{row.sameValuationNav.regulatoryCrossCheck.valueCny}} 元。
+                    项目实收 {{shanghaiClock(row.sameValuationNav.regulatoryCrossCheck.observedAt)}}。
+                    <a v-if="sourceUrl(row.sameValuationNav.regulatoryCrossCheck.sourcePath)"
+                       :href="sourceUrl(row.sameValuationNav.regulatoryCrossCheck.sourcePath)" target="_blank" rel="noopener">查看监管来源 ↗</a>
+                  </small>
                 </dd>
                 <dd v-else>未知</dd>
               </div>
@@ -183,6 +211,40 @@ onBeforeUnmount(() => request?.abort());
           </div>
         </details>
       </div>
+
+      <section v-if="changes.length" class="timing-changes" aria-labelledby="expansion-cross-border-changes-title">
+        <h3 id="expansion-cross-border-changes-title">相邻两日收盘变化拆分</h3>
+        <p class="muted">
+          {{changes[0]!.firstTradingDay}} 至 {{changes[0]!.lastTradingDay}}，金额为人民币元/份。
+          以盘后收得的同估值日净值对称分解。净值贡献用两日平均溢价倍数乘净值变化，
+          折溢价贡献用两日平均净值乘溢价率变化，两项加总核对收盘价变化。
+        </p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="相邻两日收盘变动明细">
+          <table class="timing-change-table">
+            <thead>
+              <tr><th scope="col">基金</th><th scope="col">收盘变化</th><th scope="col">净值贡献</th>
+                <th scope="col">折溢价贡献</th><th scope="col">汇率参考</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="change in changes" :key="change.code">
+                <th scope="row">
+                  {{change.name}} <small>{{change.code}}</small>
+                  <small v-if="change.missingNavDates.length">缺 {{change.missingNavDates.map(monthDay).join('、')}}净值</small>
+                </th>
+                <td><strong>{{signed(change.marketPriceChangeCny)}}</strong><small>{{percent(change.marketReturnPct)}}</small></td>
+                <td>{{change.status==='available' && change.navDrivenChangeCny!==null ? signed(change.navDrivenChangeCny) : '未知'}}</td>
+                <td>
+                  <span>{{change.status==='available' && change.premiumDrivenChangeCny!==null ? signed(change.premiumDrivenChangeCny) : '未知'}}</span>
+                  <small v-if="change.status==='available' && change.premiumChangePp!==null">{{signed(change.premiumChangePp)}} 个百分点</small>
+                  <small v-if="change.status==='available' && change.reconciliationErrorCny!==null">加总差 {{change.reconciliationErrorCny}}</small>
+                </td>
+                <td><small>{{change.marketFxCurrency}}</small><span>{{change.marketFx1500ReturnPct===null?'未知':percent(change.marketFx1500ReturnPct)}}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">汇率参考是中国外汇交易中心 15:00 每单位外币兑人民币的参考价变动。基金实际估值汇率及取价时点仍未知。</p>
+      </section>
 
       <h3>人民币汇率参考</h3>
       <p class="muted">
@@ -228,6 +290,13 @@ onBeforeUnmount(() => request?.abort());
 .timing-fx li { padding:7px 0; border-top:1px solid var(--workbench-border); font-variant-numeric:tabular-nums; }
 .timing-fx li span { margin-inline-start:.45rem; }
 .timing-metrics small, .timing-fx small { display:block; margin-top:2px; }
+.timing-change-table th, .timing-change-table td { vertical-align:top; padding:7px 8px; }
+.timing-change-table small { display:block; color:var(--workbench-muted); white-space:normal; }
+.timing-change-table th:first-child { white-space:normal; }
 .timing-fx, .timing-sources { list-style:none; margin:0; padding:0; }
 .timing-sources { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:10px; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .timing-change-table { min-width:23rem; font-size:.82rem; }
+  .timing-change-table th, .timing-change-table td { padding:6px 5px; }
+}
 </style>
