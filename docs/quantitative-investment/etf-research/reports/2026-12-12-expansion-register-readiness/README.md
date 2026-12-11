@@ -37,3 +37,5 @@ python -B scripts/dec11_market_data.py --output "$NEW_CANDIDATE"
 ```bash
 PYTHONPATH=src:scripts python -B reports/2026-12-12-expansion-register-readiness/verify.py --check
 ```
+
+隔离的无参读取入口已实现。用真实回执准备新目录后，运行 `PYTHONPATH=src python -B scripts/prepare_etf_v9_provider.py --candidate <隔离候选目录>`。它以同一个已捕获定时登记的目录和摘要复算旧版本、四只 ETF 的行情与量额，并对照候选的完整文件封存。缺登记时实测返回 `awaiting_scheduled_registration`，不会产生生产版本证据。四项专项测试包括隔离接口接入、错误日期／路径／时点／基金证据的拒绝、重封后量额仍需独立复核，以及已上线 v8 选项响应的字节对照。
