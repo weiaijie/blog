@@ -22,12 +22,13 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 DIRECT_HOLDINGS = 'reports/2026-12-12-hk-h1-full-direct-equity/results.json'
 DIRECT_DOMESTIC_HOLDINGS = 'reports/2026-12-12-cn-h1-full-direct-equity/results.json'
 DIRECT_US_HOLDINGS = 'reports/2026-12-12-us-h1-full-direct-equity/results.json'
+NESTED_HK_HOLDINGS = 'reports/2026-12-12-hk-03088-interim-lookthrough/results.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
     def check_direct_holdings_release(self, route, archive, ready):
-        now = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
         ready = datetime.fromisoformat(ready)
+        now = ready + timedelta(minutes=1)
         previous = ready - timedelta(microseconds=1)
         sealed = json.loads((ROOT / archive).read_bytes())
         self.assertEqual(api.PATHS[api.PREFIX + route], route)
@@ -134,11 +135,42 @@ class ExpansionApiTests(unittest.TestCase):
         for key in ('portfolioCompositionFile', 'officialIndexWeights', 'indirectHoldings'):
             self.assertIsNone(portfolio[key])
 
+    def test_nested_hong_kong_holdings_reconcile_interim_only(self):
+        result = self.check_direct_holdings_release('holdings-nested-hk', NESTED_HK_HOLDINGS,
+                                                    '2026-12-11T17:41:08.130738Z')
+        self.assertEqual((result['periodEnd'], result['scope']),
+                         ('2026-06-30', 'june_parent_etf_513180_with_03088_lookthrough'))
+        fund = result['fund']
+        rows = fund['rows']
+        self.assertEqual((fund['code'], fund['listedEquityCount'], len({row['code'] for row in rows})),
+                         ('03088', 30, 30))
+        self.assertEqual(fund['netAssetsHkd'], 1007877803)
+        self.assertEqual(fund['listedEquityFairValueHkd'], 1002024307)
+        self.assertEqual(sum(row['fairValueHkd'] for row in rows), fund['listedEquityFairValueHkd'])
+        self.assertEqual(fund['netAssetsHkd'] - fund['listedEquityFairValueHkd'], 5853496)
+        source = result['source']
+        self.assertEqual((source['currency'], source['sha256']),
+                         ('HKD', '383645ce2c212ee03de9151e25a160b3b50f3c40efe75dd7acf6d46bdc3aeb64'))
+        portfolio = result['portfolio']
+        self.assertEqual(portfolio['weights'], {'159920': '0.25', '513180': '0.25', '511010': '0.50'})
+        self.assertEqual(portfolio['parentFundHoldingFairValueCny'], '158701456.00')
+        self.assertEqual(portfolio['repeatedSecuritiesCount'], 19)
+        self.assertEqual(D(portfolio['portfolioFractionThroughListedEquities']).quantize(D('0.0000000001')),
+                         D('0.0009482917'))
+        self.assertAlmostEqual(sum(D(row['nestedPortfolioContribution']) for row in rows),
+                               D(portfolio['portfolioFractionThroughListedEquities']), delta=D('1e-27'))
+        self.assertAlmostEqual(D(portfolio['portfolioFractionThroughListedEquities']) +
+                               D(portfolio['residualParentFundPortfolioFraction']),
+                               D(portfolio['holdingPortfolioFraction']), delta=D('1e-27'))
+        self.assertEqual(result['september'], dict(periodEnd='2026-09-30', verifiedNestedPositions=None,
+                                                  status='awaiting_same_date_fund_source'))
+
     def test_direct_holdings_reject_unsupported_parameters_and_changed_evidence(self):
         now = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
         for route, evidence in (('holdings-direct', DIRECT_HOLDINGS),
                                 ('holdings-direct-domestic', DIRECT_DOMESTIC_HOLDINGS),
-                                ('holdings-direct-us', DIRECT_US_HOLDINGS)):
+                                ('holdings-direct-us', DIRECT_US_HOLDINGS),
+                                ('holdings-nested-hk', NESTED_HK_HOLDINGS)):
             for query in ('weights=511010:1', 'asOf=2026-12-12&asOf=2026-12-12', 'asOf=2026-12-13',
                           'observedAt=2026-12-11T16:15:04Z&observedAt=2026-12-11T16:15:04Z',
                           'observedAt=2026-12-11T17:00:00.000001Z'):

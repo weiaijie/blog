@@ -2,6 +2,7 @@
 import {computed, onBeforeUnmount, ref, shallowRef, watch} from 'vue';
 import {amount, evidenceUrl, expansionAPI, fundLabel, shanghaiClock} from '../etfExpansion';
 import {getJson} from '../state';
+import ExpansionNestedHongKong from './ExpansionNestedHongKong.vue';
 
 type Numeric = number|string;
 type Holding = {code:string; fairValueCny:Numeric; navFraction:Numeric; portfolioContribution:Numeric};
@@ -150,7 +151,7 @@ onBeforeUnmount(() => request?.abort());
         </template>
         <p v-else class="muted">
           以上占组合净值。共同比较按香港上市证券代码匹配。「较小贡献」逐只取两只基金中较小的那份。
-          513180 转投的 03088 同日底层证券权重仍未知。
+          513180 转投 03088 的证据见下方「03088 转投穿透」。
         </p>
         <details class="hk-details">
           <summary>展开 {{response.portfolio.repeatedSecurityCount}} 只共同持有证券</summary>
@@ -220,6 +221,7 @@ onBeforeUnmount(() => request?.abort());
         </div>
       </template>
     </template>
+    <ExpansionNestedHongKong v-if="!isUS" :as-of="asOf" />
   </section>
 </template>
 
