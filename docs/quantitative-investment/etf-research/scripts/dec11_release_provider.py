@@ -68,6 +68,8 @@ def verify_release(root, marker, observed):
         raise ValueError('The v9 runtime artifacts do not reproduce from the official registration')
     refreshed = sealed_folder(root, marker['noticeRefreshDirectory'])
     notice = verify(root, refreshed)
+    if notice.get('postRegistrationNoticeGate') is not True:
+        raise ValueError('The v9 runtime package lacks post-registration notice evidence')
     if (sha(refreshed / 'manifest.json') != release['noticeRefreshManifestSha256']
             or instant(notice['readyAt']) > assembled):
         raise ValueError('The v9 runtime package differs from the bound notice refresh')
@@ -103,6 +105,11 @@ def validate_reports(payloads, release):
     summary = dict(scenarioCount=11, maturityCount=22, shortControls=2,
                    newHaltBlockedOrders=sum(row['newHaltBlockedOrders'] for row in comparison['scenarios']))
     comparison_scope(comparison, summary, through, metrics)
+    proof = release.get('maturityReplay')
+    if (not isinstance(proof, dict) or proof.get('windows') != summary['maturityCount']
+            or type(proof.get('closingObservations')) is not int
+            or proof['closingObservations'] < 2 * summary['maturityCount']):
+        raise ValueError('The v9 release lacks its complete daily maturity replay receipt')
 
 
 @lru_cache(maxsize=1)

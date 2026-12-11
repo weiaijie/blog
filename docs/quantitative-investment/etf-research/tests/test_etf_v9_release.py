@@ -1,6 +1,8 @@
 """Check isolated release packaging without fabricating a production registration."""
 
+from copy import deepcopy
 from datetime import date, datetime
+from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
 import sys
@@ -15,10 +17,24 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import dec10_change as bridge
 from etf_research.publication import create, read, seal, sha, verify_bundle
 import prepare_etf_v9_release as release
+from interactive_backtest import encode
 from recent_backtest import DEC10_REPORT
 
 
 CUTOFF = datetime.fromisoformat('2026-12-11T19:30:00+00:00')
+
+
+def v8_comparison_with_drawdowns():
+    archived = read(ROOT / 'reports/2026-12-12-v8-maturity-drawdowns/drawdowns.json')
+    frozen = deepcopy(bridge.report())
+    assert archived['comparisonSha256'] == bridge.REPORT_SHA
+    for row in frozen['scenarios']:
+        for period in row['periods'].values():
+            for window in period['newWindows']:
+                risk = archived['windows'][window['case']]
+                assert all(risk[key] == window[key] for key in ('start', 'end', 'years', 'pnl'))
+                window['drawdown'] = {key: value for key, value in risk.items() if key in release.DRAWDOWN_FIELDS}
+    return frozen
 
 
 class V9ReleaseTests(unittest.TestCase):
@@ -31,12 +47,13 @@ class V9ReleaseTests(unittest.TestCase):
             self.assertFalse(result['replayVersionPublished'])
             self.assertFalse(missing.exists())
 
-    def test_runtime_package_retains_actual_v8_bytes_with_only_test_registration_binding(self):
+    def test_runtime_package_replays_authentic_v8_paths_with_only_test_registration_binding(self):
         status = dict(state='isolated_provider_ready', through='2026-12-10', observedAt=CUTOFF.isoformat(),
                       sourceRegisterManifestSha256='a' * 64, candidateManifestSha256='b' * 64,
                       researchAdmission=False, replayVersionPublished=False, historicalSessionCount=1,
                       registration=dict(receipt='synthetic-binding-only', readyAt=CUTOFF.isoformat()))
-        provider = SimpleNamespace(THROUGH=date(2026, 12, 10))
+        provider = release.previous
+        raw = encode(v8_comparison_with_drawdowns())
         metrics = bridge.default_metrics(read(DEC10_REPORT/'default-methods.json'), read(DEC10_REPORT/'default-technical.json'))
         with (TemporaryDirectory() as temporary,
               patch.object(release, 'prepare_provider', return_value=(status, provider)),
@@ -58,19 +75,35 @@ class V9ReleaseTests(unittest.TestCase):
             self.assertFalse(output.exists())
 
             metadata = dict(status, state='isolated_comparison_prepared', defaultsManifestSha256=defaults_digest,
-                            noticeRefreshManifestSha256='c' * 64, comparisonSha256=bridge.REPORT_SHA,
+                            noticeRefreshManifestSha256='c' * 64, comparisonSha256=sha256(raw).hexdigest(),
                             scenarioCount=11, maturityCount=22, newHaltBlockedOrders=0, shortControls=2)
 
-            def comparison_bundle(path, new_metadata):
+            def comparison_bundle(path, new_metadata, contents=raw):
                 path.mkdir()
-                copyfile(bridge.REPORT, path/'comparison.json')
-                create(path/'change.json', new_metadata)
+                (path/'comparison.json').write_bytes(contents)
+                create(path/'change.json', dict(new_metadata, comparisonSha256=sha256(contents).hexdigest()))
                 seal(path)
 
             mismatch = root/'mismatched-comparison'
             comparison_bundle(mismatch, dict(metadata, noticeRefreshManifestSha256='d' * 64))
             with self.assertRaisesRegex(ValueError, 'post-registration notices differ'):
                 release.prepare_release(output, None, defaults, notices, mismatch, CUTOFF)
+            self.assertFalse(output.exists())
+
+            bad = v8_comparison_with_drawdowns()
+            window = bad['scenarios'][0]['periods']['1']['newWindows'][0]
+            risk = window.pop('drawdown')
+            missing_risk = root/'missing-risk'
+            comparison_bundle(missing_risk, metadata, encode(bad))
+            with self.assertRaisesRegex(ValueError, 'missing its complete drawdown'):
+                release.prepare_release(output, None, defaults, notices, missing_risk, CUTOFF)
+            self.assertFalse(output.exists())
+
+            window['drawdown'] = dict(risk, max_drawdown='-0.111')
+            altered_risk = root/'altered-risk'
+            comparison_bundle(altered_risk, metadata, encode(bad))
+            with self.assertRaisesRegex(ValueError, 'drawdown differs from the daily replay'):
+                release.prepare_release(output, None, defaults, notices, altered_risk, CUTOFF)
             self.assertFalse(output.exists())
 
             comparison_bundle(comparison, metadata)
@@ -81,6 +114,8 @@ class V9ReleaseTests(unittest.TestCase):
             self.assertEqual(result['comparisonManifestSha256'], sha(comparison/'manifest.json'))
             self.assertEqual(result['noticeRefreshManifestSha256'], 'c' * 64)
             self.assertFalse(result['researchAdmission'])
+            self.assertEqual(result['maturityReplay'], dict(windows=22, closingObservations=8019))
+            self.assertEqual(sha(bridge.REPORT), bridge.REPORT_SHA)
             for name in release.RUNTIME_FILES:
                 source = comparison if name == 'comparison.json' else defaults
                 self.assertEqual((output/name).read_bytes(), (source/name).read_bytes(), name)

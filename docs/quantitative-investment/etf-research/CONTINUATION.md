@@ -1,5 +1,9 @@
 # 自主接续入口
 
+08:15 的实际登记结束后，用同一回执准备 v9 及正式公告复核。公告采集异常会封存 `failure.json` 与原响应，按 `--verify` 可验其哈希与登记。运行包另复放 22 个到期窗口，保存逐日收盘点计数；缺档继续阻断。[打包复核](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [失败归档](reports/2026-12-12-etf-v9-notice-refresh/README.md)
+
+上证红利的成分与行业接口不能补足 9 月末逐只指数权重。首批四只做市公告与其他时点的报价样本分别留证，下次仅用实际同期覆盖完整的盘中证据更新准入。[上证红利原件](reports/2026-12-12-sse-dividend-index-interface-control/README.md) · [报价和范围](reports/2026-12-12-expansion-pilot-execution-controls/README.md)
+
 工作台「组合穿透」及 Agent `holdings-direct-ah` 已接入四组中报同发行人持仓。研究此范围时按同日直接披露和身份原件对账。九月全量及跨市场间接敞口仍待相应证据。[同发行人持仓与验收](reports/2026-12-12-ah-direct-workbench/README.md)
 
 v9 同起点比较发布前，用归档的 22 个真实 v8 到期窗口核对工作台与 Agent 的最大回撤、峰谷和恢复字段。12 月 11 日正式结果依照真实回执生成。持仓继续按报告期和分母复核，标普 AMD 只保存一位小数及十月排序，159920 公开规模保留与最终清算分开的证据。[回撤复算](reports/2026-12-12-v8-maturity-drawdowns/README.md) · [标普发行人](reports/2026-12-12-spx-issuer-weight-controls/README.md) · [恒生结算及登记](reports/2026-12-12-szse-159920-settlement-source-controls/README.md)

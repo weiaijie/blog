@@ -1,24 +1,30 @@
 """Seal an offline v9 runtime package from the four verified source bundles."""
 
 import argparse
+from datetime import date
 from decimal import Decimal
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import data_change_report as change
 import dec10_market_data as previous
+import interactive_backtest as work
+from build_entry_windows import entry_schedule
+from dec10_change import maturity_drawdown
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import instant
 from etf_research.publication import create, lock, read, seal, sha, sync_dir, verify_bundle
-from interactive_backtest import encode
 from prepare_etf_v9_change import isolated_defaults, notice_refresh_digest
-from prepare_etf_v9_defaults import STABLE_REPORTS
+from prepare_etf_v9_defaults import STABLE_REPORTS, isolated_inputs
 from prepare_etf_v9_provider import ROOT, clock, prepare_provider
 
 
 RUNTIME_FILES = (*STABLE_REPORTS, 'comparison.json')
 RELEASE_FILES = {*RUNTIME_FILES, 'release.json'}
+DRAWDOWN_FIELDS = {'max_drawdown', 'peak', 'trough', 'recovery',
+                   'trough_to_recovery_sessions', 'observed_since_trough_sessions'}
 
 
 def comparison_scope(report, metadata, through, metrics):
@@ -54,6 +60,9 @@ def comparison_scope(report, metadata, through, metrics):
                     or any(item['day'] != through or item['symbol'] != '513500' or item['filled'] != 0
                            or item['reason'] != 'opening_halt' for item in window['orders'])):
                 raise ValueError('A matured window does not match the approved case or halt scope')
+            risk = window.get('drawdown')
+            if not isinstance(risk, dict) or set(risk) != DRAWDOWN_FIELDS:
+                raise ValueError('A matured window is missing its complete drawdown and recovery')
             maturities += len(additions)
             blocked += window['blockedOrders']
             if scenario['group'] == 'domestic':
@@ -77,6 +86,43 @@ def comparison_scope(report, metadata, through, metrics):
         raise ValueError('The comparison summary does not match its matured and short-control scenarios')
 
 
+def verify_maturity_paths(report, provider, scope):
+    """Read the candidate through the same daily replay used by the workbench and Agent."""
+    base, common, _, _ = provider.admitted()[0]
+    end = provider.THROUGH
+    windows = observations = 0
+    with isolated_inputs(provider, scope):
+        token = work.current.set(scope)
+        try:
+            for row in report['scenarios']:
+                scenario = change.SCENARIOS[row['id']]
+                calendar = base.sessions if scenario['group'] == 'domestic' else common
+                days = tuple(day for day in calendar if str(day) >= scenario['start'])
+                maturities = {(session[0], years): session for session, ends in entry_schedule(days)
+                              for years, offset in ends.items() if session[offset] == end}
+                expected = [window for period in row['periods'].values() for window in period['newWindows']]
+                if set(maturities) != {(date.fromisoformat(window['start']), window['years']) for window in expected}:
+                    raise ValueError('Matured dates differ from the verified replay calendar: ' + row['id'])
+                for window in expected:
+                    case, years = window['case'], window['years']
+                    start = date.fromisoformat(window['start'])
+                    frames = change.model_replay.replay(change.replay_params(scenario, start, end))['frames']
+                    sessions = tuple(frame['date'] for frame in frames)
+                    schedule = maturities[start, years]
+                    if not sessions or sessions != schedule[:len(sessions)] or sessions[-1] != end:
+                        raise ValueError('Matured sessions differ from the verified replay calendar: ' + case)
+                    outcome = change.measure(start, end, years, frames[-1]['equity'])
+                    outcome['drawdown'] = maturity_drawdown(frames)
+                    verified = json.loads(work.encode(outcome))
+                    if any(window.get(key) != value for key, value in verified.items()):
+                        raise ValueError('Matured profit or drawdown differs from the daily replay: ' + case)
+                    windows += 1
+                    observations += len(frames)
+        finally:
+            work.current.reset(token)
+    return dict(windows=windows, closingObservations=observations)
+
+
 def comparison_sources(folder, defaults, notice_refresh, provider, status, observed):
     path = folder.resolve()
     if folder.is_symlink():
@@ -96,13 +142,18 @@ def comparison_sources(folder, defaults, notice_refresh, provider, status, obser
             or any(metadata[key] != status[key] for key in identity)):
         raise ValueError('The isolated comparison does not belong to this candidate and cutoff')
 
-    _, metrics, defaults_digest = isolated_defaults(defaults, provider, status, cutoff)
+    scope, metrics, defaults_digest = isolated_defaults(defaults, provider, status, cutoff)
     notice_digest = notice_refresh_digest(notice_refresh, status, cutoff)
     if (metadata['defaultsManifestSha256'] != defaults_digest or metadata['noticeRefreshManifestSha256'] != notice_digest
             or metadata['comparisonSha256'] != manifest['comparison.json'] or sha(manifest_path) != comparison_digest):
         raise ValueError('The isolated comparison, defaults or post-registration notices differ')
-    comparison_scope(read(comparison), metadata, status['through'], metrics)
-    return defaults_digest, notice_digest, comparison_digest
+    comparison_body = comparison.read_bytes()
+    if sha256(comparison_body).hexdigest() != manifest['comparison.json']:
+        raise ValueError('The comparison changed before replay verification')
+    report = json.loads(comparison_body)
+    comparison_scope(report, metadata, status['through'], metrics)
+    maturity_replay = verify_maturity_paths(report, provider, scope)
+    return defaults_digest, notice_digest, comparison_digest, maturity_replay
 
 
 def runtime_payload(folder, expected_manifest, names):
@@ -135,8 +186,8 @@ def prepare_release(output, candidate, defaults, notice_refresh, comparison, obs
     if missing:
         return dict(status, state='awaiting_release_inputs', missing=missing)
 
-    defaults_digest, notice_digest, comparison_digest = comparison_sources(comparison, defaults, notice_refresh,
-                                                                           provider, status, observed)
+    defaults_digest, notice_digest, comparison_digest, maturity_replay = comparison_sources(
+        comparison, defaults, notice_refresh, provider, status, observed)
     files = runtime_payload(defaults, defaults_digest, STABLE_REPORTS)
     files.update(runtime_payload(comparison, comparison_digest, ('comparison.json',)))
     through = status['through']
@@ -145,6 +196,7 @@ def prepare_release(output, candidate, defaults, notice_refresh, comparison, obs
                   sourceRegisterManifestSha256=status['sourceRegisterManifestSha256'],
                   candidateManifestSha256=status['candidateManifestSha256'], defaultsManifestSha256=defaults_digest,
                   noticeRefreshManifestSha256=notice_digest, comparisonManifestSha256=comparison_digest,
+                  maturityReplay=maturity_replay,
                   observedAt=observed.isoformat(), researchAdmission=False, replayVersionPublished=False,
                   runtimeFileSha256={name: sha256(body).hexdigest() for name, body in files.items()})
 
@@ -177,7 +229,7 @@ def main():
     parser.add_argument('--as-of', type=instant, default=clock())
     args = parser.parse_args()
     result = prepare_release(args.output, args.candidate, args.defaults, args.notice_refresh, args.comparison, args.as_of)
-    print(encode(result).decode())
+    print(work.encode(result).decode())
 
 
 if __name__ == '__main__':

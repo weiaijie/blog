@@ -72,9 +72,9 @@ def notice_refresh_digest(folder, status, observed):
     path = folder.resolve()
     manifest = sha(path / 'manifest.json')
     report = verify(ROOT, path)
+    check_candidate_binding(report, status)
     if instant(report['readyAt']) > observed or sha(path / 'manifest.json') != manifest:
         raise ValueError('The post-registration notice refresh is after the cutoff or changed during verification')
-    check_candidate_binding(report, status)
     return manifest
 
 

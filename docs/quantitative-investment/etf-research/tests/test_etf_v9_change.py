@@ -102,6 +102,13 @@ class IsolatedV9ChangeTests(unittest.TestCase):
             seal(notice_path)
             record = dict(readyAt=CUTOFF.isoformat(), marketDay=str(THROUGH), postRegistrationNoticeGate=True,
                           registration=dict(identity['registration'], manifestSha256='c' * 64))
+            failure = dict(state='capture_failed', registration=identity['registration'],
+                           postRegistrationNoticeGate=False)
+            verify_notices.return_value = failure
+            with self.assertRaisesRegex(ValueError, 'same completed scheduled register'):
+                comparison.prepare_change(output, None, path, CUTOFF, notice_refresh=notice_path)
+            self.assertFalse(output.exists())
+
             verify_notices.return_value = record
             with self.assertRaisesRegex(ValueError, 'same completed scheduled register'):
                 comparison.prepare_change(output, None, path, CUTOFF, notice_refresh=notice_path)

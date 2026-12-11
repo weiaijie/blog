@@ -1,5 +1,9 @@
 # 项目计划与当前状态
 
+v9 打包会用候选交易日历和正常逐日回放独立核验所有到期窗口的起止、净盈亏、年化、回撤与恢复；缺字段或重封后改值会阻断打包。公告中途异常会封存收到的原件和失败原因。既有 v8 真数据对照 22 窗、8,019 个收盘点通过；正式 v9 仍待实际登记。[运行包复核](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [公告失败留证](reports/2026-12-12-etf-v9-notice-refresh/README.md)
+
+A/H 上线后的双盘归档实测恢复 39 个文件，35 个运行文件与 Git 读回一致，原 18 户检查点复算一致。上证红利官方成分表和索引日期的边界，以及首批四只基金的做市与样本报价已重新取证。9 月末逐只指数权重、历史盘中完整性与实际成交量继续未知。[归档恢复](reports/2026-12-12-ah-direct-workbench/README.md) · [指数取证](reports/2026-12-12-sse-dividend-index-interface-control/README.md) · [首批执行证据](reports/2026-12-12-expansion-pilot-execution-controls/README.md)
+
 四组境内与香港 ETF 的中报同发行人持仓已接入工作台和 Agent。沪深300／恒生指数已核 21 家共同发行人，两边合计占组合净值 11.65454%；股类、各基金贡献和原件可逐项追查。间接持仓及完整发行人覆盖继续未知。[同发行人持仓与验收](reports/2026-12-12-ah-direct-workbench/README.md)
 
 七个境内模型与四个市场基准的 22 个新增到期窗口已补最大回撤、前高、谷底和恢复。实际 v8 接口的 8,019 个收盘点逐一核对，原比较归档可逐字节还原。v9 工作台及 Agent 共用同一字段，正式数据待登记。[同起点回撤与实测回执](reports/2026-12-12-v8-maturity-drawdowns/README.md)

@@ -22,6 +22,7 @@ CATALOG_BASELINE = 'reports/2026-12-11-etf-preregister-readback/verification.jso
 CATALOG_SHA = '0e5479673f5c495b92633d33788e9d68c1db5f73f2e2ebf420e36bc61ef9c45e'
 BODY_BASELINE = 'reports/2026-12-11-expansion-close-official-notices/scheduled-close-comparison.json'
 BODY_SHA = 'd1a2b54e1aaacde8620d25224b355d479a9ee97f8b2fae22c509294cf7d2a680'
+CAPTURE_STAGES = ('catalog_capture', 'catalog_verification', 'document_capture', 'refresh_verification')
 
 
 def frozen(root):
@@ -128,6 +129,44 @@ def evaluate(root, folder, start, ready, registration):
                 researchAdmission=False, replayVersionPublished=False)
 
 
+def failure_files(folder):
+    return sorted(path.relative_to(folder).as_posix() for path in folder.rglob('*')
+                  if path.is_file() and not (path.parent == folder and path.name in {'failure.json','manifest.json'}))
+
+
+def seal_capture_failure(root, output, start, registration, stage, failure):
+    reason = str(failure).replace(str(output), '.').replace(str(root.resolve()), '.') or type(failure).__name__
+    report = dict(schemaVersion=1, marketDay=DAY.isoformat(), catalogThrough=THROUGH.isoformat(),
+                  state='capture_failed', startedAt=start.isoformat(), failedAt=clock().isoformat(),
+                  registration=registration, priorCatalogSha256=CATALOG_SHA, priorBodyReviewSha256=BODY_SHA,
+                  failedStage=stage, errorType=type(failure).__name__, reason=reason,
+                  retainedFiles=failure_files(output), postRegistrationNoticeGate=False,
+                  researchAdmission=False, replayVersionPublished=False)
+    create(output / 'failure.json', report)
+    seal(output)
+    verify_bundle(output)
+
+
+def verify_capture_failure(root, folder):
+    original = read(safe_path(folder, 'failure.json'))
+    start, failed = (instant(original[key]) for key in ('startedAt', 'failedAt'))
+    if ((folder / 'verification.json').exists() or not start <= failed <= clock()
+            or original['schemaVersion'] != 1 or original['state'] != 'capture_failed'
+            or original['marketDay'] != DAY.isoformat() or original['catalogThrough'] != THROUGH.isoformat()
+            or original['priorCatalogSha256'] != CATALOG_SHA or original['priorBodyReviewSha256'] != BODY_SHA
+            or original['failedStage'] not in CAPTURE_STAGES or not original['errorType'] or not original['reason']
+            or original['retainedFiles'] != failure_files(folder)
+            or any(original[key] is not False for key in (
+                'postRegistrationNoticeGate','researchAdmission','replayVersionPublished',
+            ))):
+        raise ValueError('Invalid ETF notice capture failure identity')
+    frozen(root)
+    _, selected = source_registration(root, start)
+    if selected != original['registration']:
+        raise ValueError('ETF notice capture failure differs from its registration')
+    return original
+
+
 def collect(root, output, *, control=False):
     output = output.resolve()
     if output.exists() or output.is_relative_to(root) or root.is_relative_to(output):
@@ -143,10 +182,19 @@ def collect(root, output, *, control=False):
     expected, known = frozen(root)
     jobs = catalog_jobs(root)
     raw = output / 'catalogs'
-    capture(jobs, raw)
-    _, urls = review_catalogs(capture_rows(raw, jobs, started, clock()), expected)
-    capture(body_jobs(urls | known.keys()), output / 'documents')
-    report = evaluate(root, output, started, clock(), register)
+    output.mkdir(parents=True, exist_ok=False)
+    stage = 'catalog_capture'
+    try:
+        capture(jobs, raw)
+        stage = 'catalog_verification'
+        _, urls = review_catalogs(capture_rows(raw, jobs, started, clock()), expected)
+        stage = 'document_capture'
+        capture(body_jobs(urls | known.keys()), output / 'documents')
+        stage = 'refresh_verification'
+        report = evaluate(root, output, started, clock(), register)
+    except Exception as failure:
+        seal_capture_failure(root, output, started, register, stage, failure)
+        raise
     create(output / 'verification.json', report)
     seal(output)
     verify_bundle(output)
@@ -155,6 +203,8 @@ def collect(root, output, *, control=False):
 
 def verify(root, folder):
     verify_bundle(folder)
+    if (folder / 'failure.json').is_file():
+        return verify_capture_failure(root, folder)
     original = read(safe_path(folder, 'verification.json'))
     start, ready = (instant(original[key]) for key in ('startedAt', 'readyAt'))
     if not start <= ready <= clock():

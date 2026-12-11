@@ -12,6 +12,7 @@ import prepare_etf_v9_release as package
 import recent_backtest as api
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, seal, sha
+from test_etf_v9_release import v8_comparison_with_drawdowns
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,14 +43,14 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
             result = read(ROOT / 'reports/2026-12-11-dec10-replay' / filename)
             result['dataVersion'] = 'isolated-2026-12-10-' + CANDIDATE
             create(self.folder / filename, result)
-        (self.folder / 'comparison.json').write_bytes(
-            (ROOT / 'reports/2026-12-11-dec10-version-change/comparison.json').read_bytes())
+        create(self.folder / 'comparison.json', v8_comparison_with_drawdowns())
         create(self.folder / 'release.json', dict(
             schemaVersion=1, state='isolated_release_prepared', profile=VERSION, through='2026-12-10',
             registration={key: REGISTRATION[key] for key in ('receipt', 'readyAt')},
             candidateManifestSha256=CANDIDATE, sourceRegisterManifestSha256=REGISTRATION['manifestSha256'],
             defaultsManifestSha256='c' * 64, noticeRefreshManifestSha256=sha(notices / 'manifest.json'),
             comparisonManifestSha256='d' * 64, observedAt='2026-12-12T00:50:00+00:00',
+            maturityReplay=dict(windows=22, closingObservations=8019),
             researchAdmission=False, replayVersionPublished=False,
             runtimeFileSha256={name: sha(self.folder / name) for name in provider.MEMBERS},
         ))
@@ -81,6 +82,18 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
         (self.folder / 'comparison.json').write_text('{}', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Bundle hash mismatch'):
             provider.verify_release(self.root, self.marker, AT)
+
+    def test_runtime_requires_the_offline_replay_receipt(self):
+        result = read(self.folder / 'release.json')
+        del result['maturityReplay']
+        path = self.folder / 'release.json'
+        path.unlink()
+        create(path, result)
+        (self.folder / 'manifest.json').unlink()
+        seal(self.folder)
+        marker = dict(self.marker, releaseManifestSha256=sha(self.folder / 'manifest.json'))
+        with self.assertRaisesRegex(ValueError, 'lacks its complete daily maturity replay receipt'):
+            provider.verify_release(self.root, marker, AT)
 
     def test_normal_api_requires_the_matching_provider_and_defaults(self):
         expected = read(ROOT / 'reports/2026-12-11-dec10-replay/default-methods.json')

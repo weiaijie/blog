@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11T20:29:54.203863+00:00",
+  "scope": "historical opening execution evidence controls",
+  "priorEvidence": {
+    "pilot": {
+      "path": "reports/2026-12-11-etf-official-notices/pilot-proof.json",
+      "sha256": "0038ec3477e5db3b9100ca541fc102be70ef86c9c4231b4d2b7f1052c69d4814"
+    },
+    "prices": {
+      "path": "reports/2026-12-11-expansion-prices/prices.json",
+      "sha256": "00635370617dbfdb8349f29ffe04139de53f04bb3ffdf60874922e36e3627f83"
+    },
+    "officialSampleReceipt": {
+      "path": "reports/2026-12-11-513100-official-turnover-proof/ciis-receipts.json",
+      "sha256": "44dfea6ed35f852f7a88c39dd09ea56cc0f805ec8014e60ba5af2bc2aa49a87c"
+    }
+  },
+  "marketMaking": {
+    "effectiveDate": "2026-03-30",
+    "articles": [
+      18,
+      19
+    ],
+    "sseMarketMakerNoticesAndCurrentRule": {
+      "marketmaker-510500.html": {
+        "url": "https://www.sse.com.cn/disclosure/announcement/general/jjzssgg/c/c_20260403_10814116.shtml",
+        "requestedAt": "2026-12-11T20:23:01.240850+00:00",
+        "status": 200,
+        "finalUrl": "https://www.sse.com.cn/disclosure/announcement/general/jjzssgg/c/c_20260403_10814116.shtml",
+        "contentType": "text/html",
+        "sha256": "cc81cb70d5503a4a276ff2b8e9e232071078a8310aaaf8ec0ee4a33d7befde68",
+        "bytes": 26618,
+        "observedAt": "2026-12-11T20:23:01.699205+00:00"
+      },
+      "marketmaker-512100.html": {
+        "url": "https://etf.sse.com.cn/disclosure/ssenotice/c/c_20260128_10807226.shtml",
+        "requestedAt": "2026-12-11T20:23:01.241520+00:00",
+        "status": 200,
+        "finalUrl": "https://etf.sse.com.cn/disclosure/ssenotice/c/c_20260128_10807226.shtml",
+        "contentType": "text/html",
+        "sha256": "8f6e453427062bfc72b38d50988ccdb509b2c0d3061ed728bc55d2779fa17974",
+        "bytes": 16547,
+        "observedAt": "2026-12-11T20:23:01.642283+00:00"
+      },
+      "marketmaker-510880.html": {
+        "url": "https://www.sse.com.cn/disclosure/announcement/general/jjzssgg/c/c_20260206_10808793.shtml",
+        "requestedAt": "2026-12-11T20:23:01.242221+00:00",
+        "status": 200,
+        "finalUrl": "https://www.sse.com.cn/disclosure/announcement/general/jjzssgg/c/c_20260206_10808793.shtml",
+        "contentType": "text/html",
+        "sha256": "176902bcd911aebccf1de138ccdc3858851caac75e33f2d4ed66e04eb54289b3",
+        "bytes": 26703,
+        "observedAt": "2026-12-11T20:23:01.860719+00:00"
+      },
+      "marketmaker-511160.html": {
+        "url": "https://www.sse.com.cn/disclosure/announcement/general/jjzssgg/c/c_20260429_10817159.shtml",
+        "requestedAt": "2026-12-11T20:23:01.242761+00:00",
+        "status": 200,
+        "finalUrl": "https://www.sse.com.cn/disclosure/announcement/general/jjzssgg/c/c_20260429_10817159.shtml",
+        "contentType": "text/html",
+        "sha256": "bc566c589ee388283a7fda4d6d013ebcafd53d510b47578f87f1f1a4816ccab7",
+        "bytes": 26709,
+        "observedAt": "2026-12-11T20:23:01.800941+00:00"
+      },
+      "marketmaking-rule.html": {
+        "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/fund/trading/c/c_20260130_10807555.shtml",
+        "requestedAt": "2026-12-11T20:23:01.243283+00:00",
+        "status": 200,
+        "finalUrl": "https://www.sse.com.cn/lawandrules/sselawsrules2025/fund/trading/c/c_20260130_10807555.shtml",
+        "contentType": "text/html",
+        "sha256": "ed5aa1245365d7f1c314dcc21dcb2ddc47720a0e98ad53d4c8d845763a710a9a",
+        "bytes": 31466,
+        "observedAt": "2026-12-11T20:23:01.641180+00:00"
+      },
+      "marketmaking-rule.docx": {
+        "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/fund/trading/c/10807555/files/2ac64d42c321440a849f6e79397dfc28.docx",
+        "requestedAt": "2026-12-11T20:29:42.076912+00:00",
+        "status": 200,
+        "finalUrl": "https://www.sse.com.cn/lawandrules/sselawsrules2025/fund/trading/c/10807555/files/2ac64d42c321440a849f6e79397dfc28.docx",
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "bytes": 26595,
+        "sha256": "2b2561d5528ee85655d41176b6346288ab9d760759a2cc276fa9f00e3868cec0",
+        "observedAt": "2026-12-11T20:29:42.217453+00:00"
+      }
+    }
+  },
+  "snapshot": {
+    "classification": "Level-1 public example, outside all pilot periods",
+    "rowCount": 3000,
+    "date": "2023-06-01",
+    "source": {
+      "name": "snapshot_workbook",
+      "url": "https://www.ciis.com.hk/hongkong/sc/uploadfiles/202306/09/2023060910371286605011.xlsx",
+      "finalUrl": "https://www.ciis.com.hk/hongkong/sc/uploadfiles/202306/09/2023060910371286605011.xlsx",
+      "status": 200,
+      "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+      "requestedAt": "2026-12-11T10:40:04.600049+00:00",
+      "readyAt": "2026-12-11T10:41:05.994775+00:00",
+      "bytes": 648137,
+      "sha256": "c35766e15efd5cc38b68e05ef4d966324a0869abe91c52a4b05cff62a05fd965"
+    },
+    "formatSpec": "https://www.sseinfo.com/services/assortment/market/hqywwd/wdzsjk/c/10800481/files/43b75567ae224148bd576acf11d30bd3.pdf#page=5",
+    "formatSpecPrintedPages": [
+      5,
+      6
+    ],
+    "formatSection": "3.1.1.1, table 3-2",
+    "fiveLevelDisplayedQtyUnit": "shares",
+    "control513100": {
+      "sheetRow": 2057,
+      "exchangeStamp": "2023-06-01T09:31:15+08:00",
+      "phase": "T111",
+      "tradeCumulativeShares": 40906100,
+      "bestBid": {
+        "price": "1.028",
+        "shares": 13067300
+      },
+      "bestAsk": {
+        "price": "1.029",
+        "shares": 4794100
+      },
+      "fiveLevelBidShares": 46775700,
+      "fiveLevelAskShares": 11901100,
+      "lastCny": "1.028"
+    },
+    "readbackAt": "2026-12-11T20:26:14.172977+00:00"
+  },
+  "failedPublicLookups": {
+    "official-l2-snapshot.xls": {
+      "url": "https://www.ciis.com.hk/hongkong/sc/uploadfiles/202306/09/2023060910413568620578.xlsx",
+      "requestedAt": "2026-12-11T20:25:29.153720+00:00",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+      "observedAt": "2026-12-11T20:25:29.476678+00:00"
+    },
+    "official-l2-root-snapshot.xls": {
+      "url": "https://ciis.com.hk/hongkong/sc/uploadfiles/202306/09/2023060910413568620578.xlsx",
+      "requestedAt": "2026-12-11T20:25:29.153720+00:00",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+      "observedAt": "2026-12-11T20:25:29.971505+00:00"
+    },
+    "official-l1-fields.pdf": {
+      "url": "https://www.sseinfo.com/services/assortment/market/hqywwd/wdzsjk/c/10800481/files/43b75567ae224148bd576acf11d30bd3.pdf",
+      "requestedAt": "2026-12-11T20:25:29.154726+00:00",
+      "status": 404,
+      "finalUrl": "https://www.sseinfo.com/services/assortment/market/hqywwd/wdzsjk/c/10800481/files/43b75567ae224148bd576acf11d30bd3.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "observedAt": "2026-12-11T20:25:29.529171+00:00"
+    },
+    "ciisEnglishCatalog": {
+      "url": "https://www.ciis.com.hk/hongkong/en/historicaldata1/sampledata/index.shtml",
+      "requestedAt": "2026-12-11T20:23:01.244404+00:00",
+      "observedAt": "2026-12-11T20:23:02.160954+00:00",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
+    },
+    "ciisChineseCatalogSchannel": {
+      "url": "https://www.ciis.com.hk/hongkong/sc/historicaldata1/sampledata/index.shtml",
+      "requestedAt": "2026-12-11T20:24:03.2774206+00:00",
+      "observedAt": "2026-12-11T20:24:03.7170101+00:00",
+      "error": "The SSL connection could not be established, see inner exception."
+    }
+  },
+  "funds": {
+    "510500": {
+      "from": "2023-12-11",
+      "through": "2026-12-10",
+      "dailyVerified": 727,
+      "officialRegisterRows": 0,
+      "sameExchangeQuarterlyCheckAligned": true,
+      "historicalIntradayHaltCensus": null,
+      "actualExecutableShares": null,
+      "historicalMakerNotice": {
+        "sourceFile": "marketmaker-510500.html",
+        "maker": "财通证券",
+        "effectiveDate": "2026-04-07",
+        "availabilityAtSpecificTimesVerified": false
+      },
+      "l1Sample": {
+        "sheetRow": 1440,
+        "exchangeStamp": "2023-06-01T09:31:15+08:00",
+        "phase": "T111",
+        "tradeCumulativeShares": 4340684,
+        "bestBid": {
+          "price": "6.071",
+          "shares": 91500
+        },
+        "bestAsk": {
+          "price": "6.074",
+          "shares": 87600
+        },
+        "fiveLevelBidShares": 1317600,
+        "fiveLevelAskShares": 1175800,
+        "lastCny": "6.072"
+      }
+    },
+    "512100": {
+      "from": "2023-12-11",
+      "through": "2026-12-10",
+      "dailyVerified": 727,
+      "officialRegisterRows": 0,
+      "sameExchangeQuarterlyCheckAligned": true,
+      "historicalIntradayHaltCensus": null,
+      "actualExecutableShares": null,
+      "historicalMakerNotice": {
+        "sourceFile": "marketmaker-512100.html",
+        "maker": "兴业证券",
+        "effectiveDate": "2026-01-29",
+        "availabilityAtSpecificTimesVerified": false
+      },
+      "l1Sample": {
+        "sheetRow": 1117,
+        "exchangeStamp": "2023-06-01T09:31:14+08:00",
+        "phase": "T111",
+        "tradeCumulativeShares": 2963800,
+        "bestBid": {
+          "price": "2.620",
+          "shares": 370700
+        },
+        "bestAsk": {
+          "price": "2.621",
+          "shares": 2770000
+        },
+        "fiveLevelBidShares": 4248400,
+        "fiveLevelAskShares": 6693800,
+        "lastCny": "2.621"
+      }
+    },
+    "510880": {
+      "from": "2023-12-11",
+      "through": "2026-12-10",
+      "dailyVerified": 727,
+      "officialRegisterRows": 0,
+      "sameExchangeQuarterlyCheckAligned": true,
+      "historicalIntradayHaltCensus": null,
+      "actualExecutableShares": null,
+      "historicalMakerNotice": {
+        "sourceFile": "marketmaker-510880.html",
+        "maker": "国泰海通证券",
+        "effectiveDate": "2026-02-09",
+        "availabilityAtSpecificTimesVerified": false
+      },
+      "l1Sample": {
+        "sheetRow": 1896,
+        "exchangeStamp": "2023-06-01T09:31:15+08:00",
+        "phase": "T111",
+        "tradeCumulativeShares": 1217800,
+        "bestBid": {
+          "price": "2.984",
+          "shares": 3000
+        },
+        "bestAsk": {
+          "price": "2.985",
+          "shares": 106800
+        },
+        "fiveLevelBidShares": 638900,
+        "fiveLevelAskShares": 487000,
+        "lastCny": "2.985"
+      }
+    },
+    "511160": {
+      "from": "2025-01-06",
+      "through": "2026-12-10",
+      "dailyVerified": 468,
+      "officialRegisterRows": 0,
+      "sameExchangeQuarterlyCheckAligned": true,
+      "historicalIntradayHaltCensus": null,
+      "actualExecutableShares": null,
+      "historicalMakerNotice": {
+        "sourceFile": "marketmaker-511160.html",
+        "maker": "国泰海通证券",
+        "effectiveDate": "2026-04-30",
+        "availabilityAtSpecificTimesVerified": false
+      },
+      "l1Sample": null
+    }
+  },
+  "admissionChanged": false
+}
