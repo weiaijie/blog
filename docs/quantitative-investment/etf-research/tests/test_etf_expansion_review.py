@@ -31,7 +31,7 @@ class ExpansionReviewTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for name in (BASE_PATH, 'config/etf_expansion.json'):
+        for name in (BASE_PATH, 'config/etf_expansion.json', 'config/etf_expansion_releases.json'):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             copyfile(ROOT / name, path)

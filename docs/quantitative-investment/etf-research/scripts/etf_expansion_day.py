@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 
+from etf_expansion_release import published_admission
 from etf_research.policy_events import instant
 from etf_research.publication import read
 
@@ -18,15 +19,6 @@ PRICE_REPORTS = (
 NOTICE_REVIEW = 'reports/2026-12-11-expansion-close-official-notices/scheduled-close-comparison.json'
 NOTICE_SHA = 'd1a2b54e1aaacde8620d25224b355d479a9ee97f8b2fae22c509294cf7d2a680'
 NOTICE_AVAILABLE = instant('2026-12-11T17:38:17+08:00')
-PUBLISHED = {
-    '2026-12-10': (
-        instant('2026-12-11T18:40:21.161204+08:00'),
-        'reports/2026-12-11-dec10-replay/admission.json',
-        '0e93c39ec4a726d95179c43133dda8c52787ed71a7cb8fb911ed63d0f661aea2',
-        'reports/2026-12-11-expansion-admission-ledger/live-v8.json',
-        '3d04ee70d714d29394b8be46ac233e24409fd466d29b4b85fe6073f451d11091',
-    ),
-}
 
 
 def checked_json(root, path, expected):
@@ -69,26 +61,6 @@ def notices_reviewed(root, day, close, observed):
             or comparison['actualRunManifestSha256'] != close['manifestSha256']):
         raise ValueError('ETF announcement review differs from the daily scope')
     return {row['url']: row['bodySha256'] for row in source['notices']}
-
-
-def published_admission(root, day, observed):
-    release = PUBLISHED.get(day)
-    if release is None or observed < release[0]:
-        return None
-    available, source, source_sha, runtime, runtime_sha = release
-    report = checked_json(root, source, source_sha)
-    receipt = checked_json(root, runtime, runtime_sha)
-    canonical = json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
-    funds = sorted(report['unchangedOverlap'])
-    if (receipt['source'] != '/api/v8/backtest/options' or receipt['httpStatus'] != 200
-            or receipt['through'] != report['through']
-            or instant(receipt['observedAt']) != available or day not in report['addedSessions']
-            or receipt['addedSessions'] != report['addedSessions'] or receipt['fundCodes'] != funds
-            or receipt['evidenceSha256'] != sha256(canonical).hexdigest()
-            or receipt['profile'] != 'verified-' + report['through']):
-        raise ValueError('ETF historical admission and its production proof differ')
-    return dict(profile=receipt['profile'], fundCodes=funds, observedAt=receipt['observedAt'],
-                sourceSha256=source_sha, readbackSha256=runtime_sha)
 
 
 def registration_states(root, register, phase):
