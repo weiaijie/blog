@@ -1,8 +1,11 @@
 """Project the frozen ETF comparison archives into a candidate evidence ledger."""
 from collections import Counter
+from datetime import date
 from decimal import Decimal
 from hashlib import sha256
 import json
+
+from etf_research.policy_events import instant
 
 
 PRICES = 'reports/2026-12-11-expansion-prices/prices.json'
@@ -35,6 +38,11 @@ COMPARISONS = 'config/etf_expansion_comparisons.json'
 BASELINE_ADMISSION = 'reports/2026-12-11-dec10-replay/admission.json'
 TRACKING_GATE = '跟踪表现'
 EXECUTION_GATE = '停复牌与执行'
+PILOT_EXECUTION = 'reports/2026-12-12-expansion-pilot-execution-controls/evidence.json'
+PILOT_EXECUTION_SHA = 'e452e2d564f3d730aee8ae3602981ad58254fea0acf8598fa01bc5bef5777030'
+PILOT_EXECUTION_READY_AT = instant('2026-12-11T20:29:54.203863+00:00')
+PILOT_EXECUTION_THROUGH = '2026-12-10'
+PILOT_CODES = ('510500', '512100', '510880', '511160')
 
 
 def checked_report(root, path, expected):
@@ -295,3 +303,71 @@ def qualification_report(root, summary, scopes, archive_path):
     return dict(asOf=summary['through'], scope='historical_comparison', rows=rows,
                 counts={key: counts[key] for key in ('baseline', 'admitted', 'blocked', 'unreviewed')},
                 scopeSummary=qualification_scope_summary(rows[len(baseline):], universe['minAdmittedAdditions']))
+
+
+def pilot_execution_report(root, observed, qualifications):
+    clock = dict(
+        observedAt=observed.isoformat(), evidenceReadyAt=PILOT_EXECUTION_READY_AT.isoformat(),
+        researchThrough=PILOT_EXECUTION_THROUGH, pilotSize=len(PILOT_CODES),
+    )
+    if observed < PILOT_EXECUTION_READY_AT:
+        return dict(status='not_yet_available', strictFullVerified=None, candidates=[], **clock)
+
+    report = checked_report(root, PILOT_EXECUTION, PILOT_EXECUTION_SHA)
+    if (report['schemaVersion'] != 1 or instant(report['checkedAt']) != PILOT_EXECUTION_READY_AT
+            or set(report['funds']) != set(PILOT_CODES) or report['admissionChanged']):
+        raise ValueError('ETF pilot execution evidence is outside its verified scope')
+    ledger = qualifications(root)
+    if ledger['asOf'] != PILOT_EXECUTION_THROUGH:
+        raise ValueError('ETF pilot execution evidence and qualification periods differ')
+    rows = {row['code']: row for row in ledger['rows']}
+    result = []
+    for code in PILOT_CODES:
+        row, fund = rows[code], report['funds'][code]
+        gates = {item['label']: item for item in row['gates']}
+        execution = gates[EXECUTION_GATE]['evidence']
+        if (row['status'] != 'admitted'
+                or fund['from'] != row['from'] or fund['through'] != row['through']
+                or fund['dailyVerified'] != gates['日线与量额']['evidence']['verifiedPriceVolumeDays']
+                or fund['officialRegisterRows'] != execution['targetRegisterRows']
+                or fund['sameExchangeQuarterlyCheckAligned'] is not execution['matchesQuarterMarketRegister']):
+            raise ValueError(f'ETF pilot execution evidence disagrees with the qualification of {code}')
+
+        maker = fund['historicalMakerNotice']
+        source = report['marketMaking']['sseMarketMakerNoticesAndCurrentRule'][maker['sourceFile']]
+        if (source['status'] != 200 or instant(source['observedAt']) > PILOT_EXECUTION_READY_AT
+                or maker['effectiveDate'] > fund['through']):
+            raise ValueError(f'ETF pilot market-making record is outside the verified scope of {code}')
+        quote = fund['l1Sample']
+        if quote is not None:
+            stamp = date.fromisoformat(quote['exchangeStamp'][:10])
+            sample = report['snapshot']['source']
+            if (stamp.isoformat() != report['snapshot']['date'] or stamp >= date.fromisoformat(fund['from'])
+                    or sample['status'] != 200 or instant(sample['readyAt']) > PILOT_EXECUTION_READY_AT):
+                raise ValueError(f'ETF pilot quote sample is outside the archived control scope of {code}')
+            quote = dict(quote, sourceUrl=sample['url'], outsideResearchPeriod=True)
+
+        tracking = gates[TRACKING_GATE]['status'] == 'verified'
+        intraday = execution['independentlyCompleteHistoricalHaltCensus'] and fund['historicalIntradayHaltCensus'] is not None
+        actual = execution['actualExecutablePricesVerified'] and fund['actualExecutableShares'] is not None
+        barriers = []
+        if not intraday:
+            barriers.append('研究区间的独立盘中停复牌覆盖未核实。')
+        if not actual:
+            barriers.append('缺少能匹配订单时点、方向、价位和队列的可成交份额证据。')
+        result.append(dict(
+            code=code, name=row['name'], pairId=row['pairId'], historicalStatus=row['status'],
+            windowCounts=row['windowCounts'], through=fund['through'],
+            dailyVerified=fund['dailyVerified'], officialRegisterRows=fund['officialRegisterRows'],
+            dailyTrackingVerified=tracking, independentIntradayVerified=intraday, actualExecutionVerified=actual,
+            barriers=barriers, quoteSample=quote,
+            marketMaker=dict(maker=maker['maker'], effectiveDate=maker['effectiveDate'], url=source['url'],
+                             availabilityAtSpecificTimesVerified=maker['availabilityAtSpecificTimesVerified']),
+            **{'from': fund['from']},
+        ))
+    strict = sum(
+        item['historicalStatus'] == 'admitted' and item['dailyTrackingVerified']
+        and item['independentIntradayVerified'] and item['actualExecutionVerified']
+        for item in result
+    )
+    return dict(status='verified', strictFullVerified=strict, candidates=result, reportPath=PILOT_EXECUTION, **clock)

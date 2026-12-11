@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台「候选回测准入」有首批四只的「首批候选的盘口与执行证据」。Agent 同样可查 `pilot-execution` 并传入带时区的 `observedAt`。补证时需按指定交易时段、订单时间、队列和数量核对。晚到的官方做市公告另存真实收报时点。[接口与首批证据](docs/ETF_EXPANSION_RESEARCH.md)
+
 首期五日复盘必须按其封存截止重算包成员、前序日期与尝试数。新封存使用第三版的研究可见时点，保留截止内的原始终态与坏清单供诊断。实际首日的 Git 恢复已通过，等待 08:15 实际登记并完成五个真实交易日后再封首期。[恢复实测](reports/2026-12-12-first-review-portable-check/README.md)
 
 08:15 到时可展开工作台「Ubuntu 当前采集进程」，用同一 InvocationID 对照定时触发、启动、退出和实际封存。旧回执照常按数据时点读回，双终态和损坏清单继续阻断。[接入与复验](reports/2026-12-12-expansion-runtime-integrity/README.md)

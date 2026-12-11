@@ -12,7 +12,7 @@ from etf_expansion_day import checked_json
 from etf_expansion_holdings import build
 from etf_expansion_lookthrough import lookthrough
 from etf_expansion_government_bonds import government_bonds
-from etf_expansion_qualifications import qualification_report
+from etf_expansion_qualifications import pilot_execution_report, qualification_report
 from etf_cross_border_timing import timing_report
 from etf_expansion_review import period_progress
 from etf_expansion_status import InvalidTradingDay, daily_status, status
@@ -24,7 +24,7 @@ PATHS = {PREFIX + view: view for view in (
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
     'holdings-nested-hk',
     'holdings-nested-hk-september',
-    'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
+    'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications', 'pilot-execution',
     'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
@@ -352,6 +352,13 @@ def recovery_windows(root, query):
                 candidate=recovery_side(row, 'candidate'), reference=recovery_side(row, 'reference'))
 
 
+def qualifications(root):
+    return qualification_report(
+        root, paired_reports(root, '', False), archived_study(root, 'common-windows', ''),
+        f'{NEXT_PAIRED_REPORTS}/comparisons.json',
+    )
+
+
 def answer(view, query, root, now):
     if view == 'runtime':
         from etf_expansion_runtime import runtime_status
@@ -391,10 +398,10 @@ def answer(view, query, root, now):
         return timing_report(root, observed_time(params.get('observedAt'), now))
     if view == 'qualifications':
         request_params(query, (), ())
-        return qualification_report(
-            root, paired_reports(root, '', False), archived_study(root, 'common-windows', ''),
-            f'{NEXT_PAIRED_REPORTS}/comparisons.json',
-        )
+        return qualifications(root)
+    if view == 'pilot-execution':
+        params = request_params(query, (), ('observedAt',))
+        return pilot_execution_report(root, observed_time(params.get('observedAt'), now), qualifications)
     if view in ('comparisons', 'worst-window'):
         return paired_reports(root, query, view == 'worst-window')
     if view == 'drawdown-window':

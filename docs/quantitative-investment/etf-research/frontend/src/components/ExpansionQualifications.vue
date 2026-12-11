@@ -2,6 +2,7 @@
 import {onBeforeUnmount, onMounted, ref, shallowRef} from 'vue';
 import {expansionAPI} from '../etfExpansion';
 import {getJson} from '../state';
+import ExpansionPilotExecution from './ExpansionPilotExecution.vue';
 
 type QualificationStatus = 'baseline'|'admitted'|'blocked'|'unreviewed';
 type GateStatus = 'verified'|'blocked'|'unknown';
@@ -154,6 +155,7 @@ onBeforeUnmount(() => request?.abort());
       </ul>
     </template>
   </section>
+  <ExpansionPilotExecution @compare="emit('compare',$event)" />
 </template>
 
 <style scoped>
