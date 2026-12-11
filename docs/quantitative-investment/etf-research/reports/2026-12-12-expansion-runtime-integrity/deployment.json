@@ -1,0 +1,229 @@
+{
+  "state": "verified",
+  "commit": "abbdd24f658d3ab8dbc0420daeebad910ed461ee",
+  "observedAt": "2026-12-11T20:48:34.264259+00:00",
+  "liveAgentSha256": "f26acd2d5ee1cbfb0c6be289ce8bdc1fe631d7103b3b743df7880e1c487c960f",
+  "runtime": {
+    "state": "observed",
+    "observedAt": "2026-12-11T20:48:20.098640+00:00",
+    "timer": {
+      "activeState": "active",
+      "enabled": true,
+      "lastTriggerAt": "2026-12-11T17:30:00+08:00",
+      "nextTriggerAt": "2026-12-12T08:15:00+08:00"
+    },
+    "service": {
+      "activeState": "inactive",
+      "subState": "dead",
+      "invocationId": "6d5109d0ac8048c3b7d2d166c1c7ee20",
+      "startedAt": "2026-12-11T17:30:00+08:00",
+      "exitedAt": "2026-12-11T17:30:03+08:00",
+      "result": "success"
+    },
+    "latestTrigger": {
+      "day": "2026-12-11",
+      "phase": "close",
+      "triggeredAt": "2026-12-11T17:30:00+08:00",
+      "attempt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603",
+      "attemptState": "evidence_collected",
+      "state": "captured"
+    }
+  },
+  "indexBoundary": {
+    "before": {
+      "observedAt": "2026-12-11T15:49:08.084966+08:00",
+      "indexes": 0,
+      "sha256": "f4d2821170f05457db3f2974ce058f588f24f069929dff7c206ab989b02778aa"
+    },
+    "at": {
+      "observedAt": "2026-12-11T15:49:08.084967+08:00",
+      "indexes": 1,
+      "sha256": "73281f42822a1f699d0411fe04b08d286796848afc67a8528e050cd60a636125"
+    }
+  },
+  "timers": {
+    "etf-research-archive.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "9eb926fd93468a0a438650771520309c8c44ccadf6362e961c961a9b0d0fadf1",
+      "next": "Sat 2026-12-12 17:45:00 CST"
+    },
+    "etf-research-breadth-pilot.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "a83e5be45d6e40c5eb46859a579e3b41ed03ee9f094d42717d22a9e588550273",
+      "next": "Mon 2026-12-14 18:10:00 CST"
+    },
+    "etf-research-calendar-watch.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "3cd2bd3486877697ce08ab15b5e8b3dff094250e4ceff37b99520441497dbc70",
+      "next": "Sat 2026-12-12 08:05:00 CST"
+    },
+    "etf-research-daily.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "d1e5800a103726b895fc6e1d2dce23c64489f7bb4ae8510610b7d409d944eaf0",
+      "next": "Mon 2026-12-14 16:10:00 CST"
+    },
+    "etf-research-decision.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "a4668f620367322ba092e898471dafd514bef4f23111422408da36c42ed70f5d",
+      "next": "Sat 2026-12-12 08:52:00 CST"
+    },
+    "etf-research-evaluation.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "21ca45e93401c26c2450ccd379d9474cac1a27aa9f5cf1f4a1f96d049cdb66f8",
+      "next": "Sat 2026-12-12 20:45:00 CST"
+    },
+    "etf-research-expansion.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "2032fd3bd182fab84f9f43edb1bd5f9ae619532fa5193c1fc95320d545e6af18",
+      "next": "Sat 2026-12-12 08:15:00 CST"
+    },
+    "etf-research-forecast.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "56668310e0c9dbfcd44dbc9ee001b7de356dab95b0272e2d5019b0e4c1649c54",
+      "next": "Sat 2026-12-12 08:53:00 CST"
+    },
+    "etf-research-health.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "9ee7b7a20cd16722286044f163eaad89980715e79bb505bdc2a58bd184c05481",
+      "next": "Sat 2026-12-12 05:00:00 CST"
+    },
+    "etf-research-label.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "7946ff725bb640691752d6c99a19da9f6b0c47037b7ce8ec8c35f8e087a637d1",
+      "next": "Sat 2026-12-12 20:15:00 CST"
+    },
+    "etf-research-model.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "e064c3a70b9d0aa139d86126b2d2b140e6865c7ce9ee829fe7f05aebec393903",
+      "next": "Sat 2026-12-12 07:45:00 CST"
+    },
+    "etf-research-monthly-coverage.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "677a8b3fa6dde7deca93387897bf6a67fda9efcfbda812f823dd072cbb1d0604",
+      "next": "Sat 2026-12-12 21:05:00 CST"
+    },
+    "etf-research-observation-export.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "e2e14be665c116724bb6ad9ffc7783c106ffd0450a251681cc9f6568d693d4f8",
+      "next": "Sat 2026-12-12 22:20:00 CST"
+    },
+    "etf-research-observation.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "3a68e16c1bd8f51b47c17b021227830acac8397d638a2a45e257040729f9cb66",
+      "next": "Sat 2026-12-12 08:25:00 CST"
+    },
+    "etf-research-opening.timer": {
+      "state": "enabled",
+      "active": "active",
+      "unitSha256": "5bede6949149670f66365f2cac2c6bbc15a9d6c73b8ebf6184c08dc8544e14f2",
+      "next": "Sat 2026-12-12 09:26:00 CST"
+    }
+  },
+  "activePointers": {
+    "config/active_run.json": "73b26dc6e74486bc71083f5c9dd53867f577ce3c3593864ae86ba01c9bd0653f",
+    "site/operation_status.json": "a103df36ccad54c2e980361f73f453aa3117f29accf2ab3cb8a01b424cb57f6e",
+    "site/health_status.json": "6c9fbcf70303360e4957260a01e4435455117b62bfffca1a91f13f207c355881"
+  },
+  "previousPid": "3428673",
+  "currentPid": "3439104",
+  "protectedAgentResponses": {
+    "/api/v7/backtest/options": {
+      "status": 200,
+      "sha256": "f15782055e449f2bb796e17c630cace38e0ab48edb56ce7ff1343b9f7151e227"
+    },
+    "/api/v8/backtest/options": {
+      "status": 200,
+      "sha256": "9b39a5f4f535eeb23141f4e4f8f06e66f163d3f04df7d73caa2c8801ac865ca9"
+    },
+    "/api/v9/backtest/options": {
+      "status": 404,
+      "sha256": "c96cf8ce66abd86013abd1e0052663681b6d57a5b0920274cea85b3060759aaa"
+    },
+    "/api/v1/research/etf-expansion/status?asOf=2026-12-12T04%3A04%3A00%2B08%3A00": {
+      "status": 200,
+      "sha256": "adc45dbac8ba3f71765ce1e6fcaa3bc44fe3f1cbaeeb9583e28a9698f1932a8d"
+    },
+    "/api/v1/research/etf-expansion/day?day=2026-12-11&asOf=2026-12-12T04%3A04%3A00%2B08%3A00": {
+      "status": 200,
+      "sha256": "e66f92dec28bac945b1515fef377c56068daabd5baf1e49d111e31a92f2c5396"
+    },
+    "/api/v1/research/etf-expansion/qualifications": {
+      "status": 200,
+      "sha256": "4b4bcb031fc4f21d381ff49e45f7eec8be1b9976bb8126e39bc9dcd033390691"
+    },
+    "/api/v1/research/etf-expansion/recovery-windows": {
+      "status": 200,
+      "sha256": "6345de18539c117848b40d3b4d1d3d07298f7ce5d2eb80ae03244b46a979f068"
+    },
+    "/api/v1/research/etf-expansion/holdings-direct?asOf=2026-12-12&observedAt=2026-12-12T04%3A04%3A00%2B08%3A00": {
+      "status": 200,
+      "sha256": "3006c09f3506c397d7eb4fdacbc6a1cbf5406c9980d0569c2cdc826e9f312888"
+    },
+    "/api/v1/research/etf-expansion/holdings-direct-domestic?asOf=2026-12-12&observedAt=2026-12-12T04%3A04%3A00%2B08%3A00": {
+      "status": 200,
+      "sha256": "e8cab064ceca3e7f24e6e029692e0a8581b31420642c4d8c44b44df6daa8652c"
+    },
+    "/api/v1/research/etf-expansion/holdings-direct-us?asOf=2026-12-12&observedAt=2026-12-12T04%3A04%3A00%2B08%3A00": {
+      "status": 200,
+      "sha256": "f598d208f8404e0a310cb04e6797ae7f7bbfe68a44cfe50307593868aeb0197c"
+    }
+  },
+  "staticResponses": 32,
+  "runtimeFiles": {
+    "scripts/etf_expansion_api.py": "7cfaaf1056b440c15f23fb645b4c925cd655e8d8b394dc8884a0d1fbfede4103",
+    "scripts/etf_expansion_runtime.py": "90bb77de1414cdcf89e6ec100c2834120575db80038a7ac55f2aeb62a4b64acb",
+    "scripts/etf_expansion_status.py": "39f10ac664d2c9ac3f4513875a73be874e75d22fbe15a37909be84dc91ae81c9",
+    "scripts/verify_etf_expansion_close.py": "29218c1b699bcac290d6f70dc845da795163be869ccbb4c9cad4747fa07f6d5a",
+    "site/workbench/.vite/manifest.json": "98949cffa64ff2525aff7b7162815f572397c0a5789a9f6a528c3d297d6e4500",
+    "site/workbench/assets/AttributionTable-B6yiIMUO.js": "82bbda0040e0467f14490a75e9fa11be56e54566831f53f07d299d375297eefa",
+    "site/workbench/assets/Catalog-CeAi_Yy_.js": "a33374976728861423d52952012fb93c496e7991b882e01c32192e8f7a11cf7f",
+    "site/workbench/assets/Catalog-DFATclK1.css": "d0f24920d8fcea9ce21a17c98152d3441220be4f96f22219d505c32730851fa3",
+    "site/workbench/assets/Chart-t3G8QSRK.js": "acec5612d4f864588ab6f4d6dc97f0bc913fc77c70153fe5def2e70e10391d58",
+    "site/workbench/assets/Compare-C5UEaZjc.js": "74e4004ab516da6165555432fc3ba081fc0a8c376889a35ddb6b2372531133da",
+    "site/workbench/assets/DataChanges-B-rFfPHh.css": "ed945efaa6630080eb4e80ad007eb58a5cce0f427007963d06872b5548d3dce9",
+    "site/workbench/assets/DataChanges-BsTTTvwR.js": "9d335ed470c88b172644ca0b9829f49b00ba480265d2c01ddd972418c96e57df",
+    "site/workbench/assets/DayDetail-DdRxK1bL.js": "746e67a755613ea7d3936b422f1c3f5ec8aacba8372e26b2f4c74009c01d054e",
+    "site/workbench/assets/EntryHold-DvBLPBAM.css": "2f45c28b73cb77e4a46cfb5779aab6fd358de27d291b6a416f50375e62cfb12a",
+    "site/workbench/assets/EntryHold-Xze0NWMP.js": "f9a7878543fb07f15fad8b6fa3eae4b85a22036234603f5ce53e17739bb2216e",
+    "site/workbench/assets/EntryHoldDetail-8Xt85UPm.css": "7c3ce30191937b205382c17cfddc8c707cec0896ce2ffa516df710d8ae829e4d",
+    "site/workbench/assets/EntryHoldDetail-BQyq7tC9.js": "660796fde7f377781fc8eb24f63951df42f3a4f9d82acf2b23120e20e5f6ea04",
+    "site/workbench/assets/EntryHoldStudy-BZ70-GiW.js": "6e81ed312672fa6366f08ade20e608583070d6553d260f6b6ff8579e21b1d55d",
+    "site/workbench/assets/EntryHoldStudy-BZHJ4xhI.css": "6abf8dcea9f26642a4546d811fb461a9ec1777b7f923359560ab7282086eba03",
+    "site/workbench/assets/EtfExpansion-BN6NcdxU.css": "39dc0abc7ddcef4c033b8f42cce007b38c1b770a12c58e2654ae39f56919e7dd",
+    "site/workbench/assets/EtfExpansion-C2r4b4iz.js": "f2c810ad46b4cf06b49089017dd571ecfd1398c44de93071087359a594abd61c",
+    "site/workbench/assets/Market-B8-xeri7.js": "74162b5bb60164213c034ae14b4e9a66bb9eb0a78043462a14fd3e92a15b156f",
+    "site/workbench/assets/NewWindows-DVpPyIaA.js": "d066c9918635655fed6ee1f54d9dde566896d8da59f845e859dd3d00b757cc91",
+    "site/workbench/assets/Overview-BlxtVdLx.js": "b0132627a42416961b5e7eb9259cad51d27729fdb5a2175b707869e1ebc6fa1c",
+    "site/workbench/assets/Overview-CuFa_0DA.css": "08f9b7d43e6375c963c2b045d4690a6ff5accc2c5bdb12ef163d134233f3b9f4",
+    "site/workbench/assets/PlanEditor-4OOELxiq.js": "95699a1ae63b31c3603ccfe2e21e9630f40141f844c29d67ce8822c1db24876d",
+    "site/workbench/assets/PolicyResearch-CMzGEJOa.css": "bc90746b3193eafde37a732ee9315a0057aec2c79c5b8c25066678cca7d282a9",
+    "site/workbench/assets/PolicyResearch-Dh129oaR.js": "d653ea1da4a2e9c042f1a4712c616e51a057d317fe32c172e9b3b4742962483e",
+    "site/workbench/assets/Reports-BHYRN-sM.js": "b4d2d197e352d2167ac30905e96773471997670cdd29819164c58485a6453934",
+    "site/workbench/assets/Research-DhuT60Sq.js": "4cdbe2f88c2216054e5831b172ff49658e4c0f53590023a2c4b1a7ffc243b669",
+    "site/workbench/assets/StrategyGraph-Bls7v8Zr.js": "d77e5df754132a9d2b61411aefc12bab7cdcfe97008158f14955515c68bef8ed",
+    "site/workbench/assets/StrategyGraph-CcuGbYhV.css": "09124ad1eab39acda71b12f0ea9ab3da5dcee91cc15ce8597596b664a4e1d0ef",
+    "site/workbench/assets/_plugin-vue_export-helper-BDNMzG2s.js": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7",
+    "site/workbench/assets/index-CsQGDIj5.js": "a634380e572d93b0f168d6b06da1d405b021e06b0d2635a053cf61ed8a6fac57",
+    "site/workbench/assets/index-Dpm0DBzJ.css": "868d799bda746571bfd873c0fabaa67a5a399930078b9cc42dbe9bc88a5df4a6",
+    "site/workbench/index.html": "b1aa3c0fdca427c105e368beac67de148cfbf7f5b63cebf7f05c1f940cdd1c05"
+  },
+  "inventoryAdded": [
+    "scripts/etf_expansion_runtime.py"
+  ],
+  "inventoryBeforeSha256": "3bc2003f6d72400521fde5edeafdf73857cff612df15260d34551c3c7230e5ab",
+  "inventoryAfterSha256": "2ba8714ec118fb09479a50f48551b0c354a1dbd957ae123de8b488da2a1ecae7"
+}
