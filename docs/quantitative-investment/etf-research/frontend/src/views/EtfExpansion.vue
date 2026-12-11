@@ -318,7 +318,8 @@ onBeforeUnmount(() => {
     </div>
     <div v-show="section==='fund'">
       <ExpansionFundSnapshot v-if="fund" :code="fundCode" :fund="fund"
-        :period-end="holdings.period_end" :index="index" :index-error="indexError" />
+        :period-end="holdings.period_end" :index="index" :index-error="indexError"
+        :as-of="holdings.as_of" :observed-at="holdings.observedAt" />
       <ExpansionGoldHoldings v-if="section==='fund' && fund && fundCode==='518880'"
         :as-of="holdings.as_of" :observed-at="holdings.observedAt" />
       <ExpansionHoldingsChanges v-if="fund" :code="fundCode" />

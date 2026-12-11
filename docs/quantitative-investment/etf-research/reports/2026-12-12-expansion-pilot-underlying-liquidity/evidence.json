@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "scope": "q3_disclosed_underlying_stock_transfer_restrictions",
+  "periodEnd": "2026-09-30",
+  "secondaryMarketEtfExecutableShares": null,
+  "secondaryMarketEtfLiquidity": null,
+  "inputs": {
+    "holdings": {
+      "path": "reports/2026-12-11-etf-holdings-pilot/holdings.json",
+      "sha256": "c926413196c7a1cd5381dd272d6f9873239f2d78892b4474fa2beef32063227a"
+    },
+    "requestReceipts": {
+      "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/requests.json",
+      "sha256": "9f26089c5d94855d203932ea70955e48b9efebe30984f351d89f02efce01f4cd"
+    },
+    "snapshotManifest": {
+      "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/manifest.json",
+      "sha256": "1c02e8c14ac1ce497ecec610ffb6f5dcf32b4f842bb022224346672817d03ae4"
+    }
+  },
+  "funds": {
+    "510500": {
+      "kind": "equity",
+      "netAssetsCny": "41907550937.88",
+      "source": {
+        "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/q3_510500.body",
+        "sha256": "a02c5382ef78546f259ae89549e145feff49b03ded5e6cb7a98923dc62ab4f46",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/510500_20261027_JOZV.pdf",
+        "byteCount": 317236,
+        "httpStatus": 200,
+        "officialSubmitDate": "2026-10-27",
+        "requestStartedAt": "2026-12-11T07:06:16.864376+00:00",
+        "receivedAt": null,
+        "firstPublishedAt": null,
+        "page": 14
+      },
+      "reportPages": {
+        "nav": 3,
+        "activeHoldings": 12,
+        "restrictions": 14
+      },
+      "indexTopTenStatus": "no_restricted_stock_reported",
+      "activeRestrictedPositions": {
+        "rows": [
+          {
+            "rank": 1,
+            "code": "688825",
+            "name": "长鑫科技",
+            "holdingQuantityShares": 295247,
+            "holdingFairValueCny": "11411296.55",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "11411296.55",
+            "restrictedNavFraction": "0.0002722969081852357332087203985",
+            "reportedNavPercent": "0.03",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 2,
+            "code": "400174",
+            "name": "中天 3",
+            "holdingQuantityShares": 18775114,
+            "holdingFairValueCny": "2628515.96",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "2628515.96",
+            "restrictedNavFraction": "0.00006272177450541733236276499876",
+            "reportedNavPercent": "0.01",
+            "restrictionType": "transfer_suspended",
+            "restrictionAsReported": "暂停转让"
+          },
+          {
+            "rank": 3,
+            "code": "688801",
+            "name": "燧原科技",
+            "holdingQuantityShares": 3640,
+            "holdingFairValueCny": "1194138.40",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "1194138.40",
+            "restrictedNavFraction": "0.00002849458804619921143638040348",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 4,
+            "code": "001248",
+            "name": "华润新能源",
+            "holdingQuantityShares": 58873,
+            "holdingFairValueCny": "549873.82",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "549873.82",
+            "restrictedNavFraction": "0.00001312111559119939269477489329",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 5,
+            "code": "301666",
+            "name": "大普微",
+            "holdingQuantityShares": 1220,
+            "holdingFairValueCny": "403990.80",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "403990.80",
+            "restrictedNavFraction": "0.000009640047937872575228761145532",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          }
+        ],
+        "knownFairValueCny": "16187815.53",
+        "knownNavFraction": "0.0003862744342659242449314018396"
+      },
+      "totalFundStockRestrictions": null
+    },
+    "512100": {
+      "kind": "equity",
+      "netAssetsCny": "20627817908.02",
+      "source": {
+        "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/q3_512100.body",
+        "sha256": "9f9e7bf7c138df447f37ac724253d3201c0dd6e280c494c3560ddfc136861ec4",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/512100_20261027_2TDM.pdf",
+        "byteCount": 305387,
+        "httpStatus": 200,
+        "officialSubmitDate": "2026-10-27",
+        "requestStartedAt": "2026-12-11T07:06:16.864749+00:00",
+        "receivedAt": null,
+        "firstPublishedAt": null,
+        "page": 12
+      },
+      "reportPages": {
+        "nav": 3,
+        "activeHoldings": 9,
+        "restrictions": 12
+      },
+      "indexTopTenStatus": "no_restricted_stock_reported",
+      "activeRestrictedPositions": {
+        "rows": [
+          {
+            "rank": 1,
+            "code": "688825",
+            "name": "长鑫科技",
+            "holdingQuantityShares": 295247,
+            "holdingFairValueCny": "11411296.55",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "11411296.55",
+            "restrictedNavFraction": "0.0005531994029074369901569838533",
+            "reportedNavPercent": "0.06",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 2,
+            "code": "688801",
+            "name": "燧原科技",
+            "holdingQuantityShares": 3640,
+            "holdingFairValueCny": "1194138.40",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "1194138.40",
+            "restrictedNavFraction": "0.00005788971016346447989968996533",
+            "reportedNavPercent": "0.01",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 3,
+            "code": "001248",
+            "name": "华润新能源",
+            "holdingQuantityShares": 58873,
+            "holdingFairValueCny": "549873.82",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "549873.82",
+            "restrictedNavFraction": "0.00002665690682610745789328585200",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 4,
+            "code": "301666",
+            "name": "大普微",
+            "holdingQuantityShares": 1220,
+            "holdingFairValueCny": "403990.80",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "403990.80",
+            "restrictedNavFraction": "0.00001958475694333767845189441094",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          },
+          {
+            "rank": 5,
+            "code": "688808",
+            "name": "联讯仪器",
+            "holdingQuantityShares": 241,
+            "holdingFairValueCny": "360866.17",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "360866.17",
+            "restrictedNavFraction": "0.00001749415142256500652892755310",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期"
+          }
+        ],
+        "knownFairValueCny": "13920165.74",
+        "knownNavFraction": "0.0006748249282629116129307816347"
+      },
+      "totalFundStockRestrictions": null
+    },
+    "510880": {
+      "kind": "equity",
+      "netAssetsCny": "18856089142.58",
+      "source": {
+        "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/q3_510880.body",
+        "sha256": "2e07ce401acf2c79d17eb1e9bf678f34cc2051bbe324bb3598225c2cb670010f",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/510880_20261027_XKDO.pdf",
+        "byteCount": 465950,
+        "httpStatus": 200,
+        "officialSubmitDate": "2026-10-27",
+        "requestStartedAt": "2026-12-11T07:06:16.865045+00:00",
+        "receivedAt": null,
+        "firstPublishedAt": null,
+        "page": 13
+      },
+      "reportPages": {
+        "nav": 3,
+        "activeHoldings": 11,
+        "restrictions": 13
+      },
+      "indexTopTenStatus": "no_restricted_stock_reported",
+      "activeRestrictedPositions": {
+        "rows": [
+          {
+            "rank": 1,
+            "code": "603459",
+            "name": "红板科技",
+            "holdingQuantityShares": 330,
+            "holdingFairValueCny": "25489.20",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "25489.20",
+            "restrictedNavFraction": "0.000001351775535598280435269327353",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期内"
+          },
+          {
+            "rank": 2,
+            "code": "601091",
+            "name": "沈鼓集团",
+            "holdingQuantityShares": 587,
+            "holdingFairValueCny": "9438.96",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "9438.96",
+            "restrictedNavFraction": "5.005788808393651074686443714E-7",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期内"
+          },
+          {
+            "rank": 3,
+            "code": "603435",
+            "name": "嘉德利",
+            "holdingQuantityShares": 104,
+            "holdingFairValueCny": "4286.88",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "4286.88",
+            "restrictedNavFraction": "2.273472493466078351751869044E-7",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期内"
+          },
+          {
+            "rank": 4,
+            "code": "601123",
+            "name": "马矿股份",
+            "holdingQuantityShares": 275,
+            "holdingFairValueCny": "3390.75",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "3390.75",
+            "restrictedNavFraction": "1.798225482686733748367728968E-7",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期内"
+          },
+          {
+            "rank": 5,
+            "code": "603448",
+            "name": "天博智能",
+            "holdingQuantityShares": 51,
+            "holdingFairValueCny": "2760.12",
+            "restrictedQuantityShares": null,
+            "restrictedFairValueCny": "2760.12",
+            "restrictedNavFraction": "1.463781794373901807430431639E-7",
+            "reportedNavPercent": "0.00",
+            "restrictionType": "ipo_lockup",
+            "restrictionAsReported": "新股锁定期内"
+          }
+        ],
+        "knownFairValueCny": "45365.91",
+        "knownNavFraction": "0.000002405902393490316933492974690"
+      },
+      "totalFundStockRestrictions": null
+    },
+    "511160": {
+      "kind": "government_bonds",
+      "netAssetsCny": "2263076006.46",
+      "source": {
+        "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/q3_511160.body",
+        "sha256": "05cb943408d3a7405b166dfc325dbdfbfe0e7d7ead63904556c8a7e7471c20ea",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/511160_20261027_YZAS.pdf",
+        "byteCount": 270235,
+        "httpStatus": 200,
+        "officialSubmitDate": "2026-10-27",
+        "requestStartedAt": "2026-12-11T07:06:16.939141+00:00",
+        "receivedAt": null,
+        "firstPublishedAt": null,
+        "page": 9
+      },
+      "reportPages": {
+        "nav": 3,
+        "activeHoldings": 7,
+        "restrictions": 9
+      },
+      "indexTopTenStatus": "not_applicable_no_stocks",
+      "activeRestrictedPositions": {
+        "rows": [],
+        "knownFairValueCny": null,
+        "knownNavFraction": null
+      },
+      "totalFundStockRestrictions": null
+    }
+  },
+  "checkedAt": "2026-12-11T21:25:46.086807+00:00"
+}

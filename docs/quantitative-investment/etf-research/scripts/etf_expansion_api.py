@@ -10,6 +10,7 @@ from etf_research.policy_events import TZ, instant
 from interactive_backtest import InputError, request_params
 from etf_expansion_day import checked_json
 from etf_expansion_holdings import build
+from etf_expansion_holdings_restrictions import restrictions_report
 from etf_expansion_lookthrough import lookthrough
 from etf_expansion_government_bonds import government_bonds
 from etf_expansion_qualifications import pilot_execution_report, qualification_report
@@ -19,7 +20,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
-    'holdings', 'index', 'status', 'runtime', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
+    'holdings', 'holdings-restrictions', 'index', 'status', 'runtime', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
     'holdings-coverage', 'holdings-gold',
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
     'holdings-nested-hk',
@@ -431,10 +432,12 @@ def answer(view, query, root, now):
         ledger = {entry['day']: entry for entry in overview['sessionLedger']}
         progress = period_progress(root, period, sessions, ledger, observed, interval)
         return dict(period=period, sessions=sessions, **progress)
-    if view == 'index':
+    if view in ('index', 'holdings-restrictions'):
         params = request_params(query, (), ('asOf', 'observedAt'))
         observed = observed_time(params.get('observedAt'), now)
         day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
+        if view == 'holdings-restrictions':
+            return restrictions_report(root, day, observed)
         return index_report(root, day, observed)
     params = request_params(query, (), ('asOf', 'weights', 'observedAt'))
     observed = observed_time(params.get('observedAt'), now)

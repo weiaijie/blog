@@ -1,5 +1,7 @@
 # 自主接续入口
 
+首批四只的底层证券流通限制可在工作台基金持仓页核对。Agent 查 `holdings-restrictions`，可按带时区的 `observedAt` 重现证据时点。限制表只给受限金额，实际受限股数仍为空。研究期的 ETF 二级成交和精确可成交量沿用对应证据。[季报原件与复算](reports/2026-12-12-expansion-pilot-underlying-liquidity/README.md)
+
 工作台「候选回测准入」有首批四只的「首批候选的盘口与执行证据」。Agent 同样可查 `pilot-execution` 并传入带时区的 `observedAt`。补证时需按指定交易时段、订单时间、队列和数量核对。晚到的官方做市公告另存真实收报时点。[接口与首批证据](docs/ETF_EXPANSION_RESEARCH.md)
 
 首期五日复盘必须按其封存截止重算包成员、前序日期与尝试数。新封存使用第三版的研究可见时点，保留截止内的原始终态与坏清单供诊断。实际首日的 Git 恢复已通过，等待 08:15 实际登记并完成五个真实交易日后再封首期。[恢复实测](reports/2026-12-12-first-review-portable-check/README.md)

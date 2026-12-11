@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import {computed} from 'vue';
 import {amount, comparableTopTen, evidenceUrl, fraction, fundLabel, shanghaiClock, type Fund, type IndexEvidence} from '../etfExpansion';
+import ExpansionHoldingsRestrictions from './ExpansionHoldingsRestrictions.vue';
 
-const props = defineProps<{code:string;fund:Fund;periodEnd:string;index?:IndexEvidence;indexError:string}>();
+const props = defineProps<{code:string;fund:Fund;periodEnd:string;index?:IndexEvidence;indexError:string;asOf:string;observedAt?:string}>();
+const restrictionFunds = new Set(['510500','512100','510880','511160']);
 const knownIndex = computed(() => comparableTopTen(props.fund, props.index, props.periodEnd));
 const mainPositions = computed(() => props.fund.positions.filter(row => row.role === 'primary'));
 const otherPositions = computed(() => props.fund.positions.filter(row => row.role !== 'primary'));
@@ -55,6 +57,8 @@ const markets:Record<string,string> = {CN:'境内', HK:'港股', US:'美国', SG
         <li v-for="row in otherPositions" :key="row.code"><span>{{row.name}} · {{row.code}}</span><strong>{{fraction(row.nav_fraction)}}</strong></li>
       </ul>
     </details>
+    <ExpansionHoldingsRestrictions v-if="restrictionFunds.has(code)" :code="code" :period-end="periodEnd"
+      :as-of="asOf" :observed-at="observedAt" />
     <p v-if="fund.complementary_disclosure.nested_fund" class="muted">
       另披露持有 {{fund.complementary_disclosure.nested_fund.name}}，占净值
       {{fraction(fund.complementary_disclosure.nested_fund.nav_fraction)}}，下层持仓尚未核验。
