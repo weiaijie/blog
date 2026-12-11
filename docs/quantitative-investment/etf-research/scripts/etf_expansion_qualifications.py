@@ -9,6 +9,9 @@ PRICES = 'reports/2026-12-11-expansion-prices/prices.json'
 NOTICES = 'reports/2026-12-11-etf-official-notices/full-findings.json'
 TURNOVER = 'reports/2026-12-11-513100-official-turnover-proof/verification.json'
 MINUTE_CHECK = 'reports/2026-12-11-513100-official-minute-readback/verification.json'
+TURNOVER_PRECISION = 'reports/2026-12-12-513100-source-precision/verification.json'
+TURNOVER_PRECISION_SHA = '1a009847b9291afa654fcc07ba36744c5f29433f1daa9ce30d030e651a9e46f4'
+SEGMENTED_NASDAQ_RESEARCH = 'reports/2026-12-12-matched-window-dependence/README.md'
 TRACKING = 'reports/2026-12-11-expansion-qualification/tracking.json'
 TRACKING_SHA = '126fe54f32046bd0b38c6fd80f9cb48b960ad70bc773d68274749fcaa4589572'
 TRACKING_DISCLOSURES = 'reports/2026-12-11-etf-tracking-disclosures/disclosures.json'
@@ -61,8 +64,18 @@ def candidate_gates(price, notice, tracking, period, manager_reports, daily_trac
     if shortfall:
         history += (f'{shortfall["date"]} 上交所公开成交额比按收盘价和成交份额推得的下界少 '
                     f'{shortfall["exchangeAmountShortfallCny"]} 元。')
+    separate_notice_review = turnover is not None and admitted is None
+    if separate_notice_review:
+        comparison = turnover['independentPrecisionCrossCheck']
+        history += (f'{comparison["source"]} 同日成交额为 {Decimal(comparison["amountCny"]):,.2f} 元。'
+                    '这是数据商对照，交易所同日精确原件及整数转换规则仍待核。')
 
     events = f'复核公告目录 {notice["catalogRows"]} 条，识别正式现金分红 {dividends} 次。'
+    event_scope = {}
+    if separate_notice_review:
+        events += f'已审范围 {notice["from"]} 至 {notice["through"]}。全段模拟待准入，入账次数留空。'
+        event_scope = dict(reviewedFrom=notice['from'], reviewedThrough=notice['through'],
+                           replayBookingStatus='awaiting_full_history_admission')
     if conversion:
         events += f'{conversion["conversionDate"]} 上市前折算，每旧份折 {conversion["newSharesPerOldShare"]} 新份。'
     if gold:
@@ -103,10 +116,10 @@ def candidate_gates(price, notice, tracking, period, manager_reports, daily_trac
         gate(TRACKING_GATE, 'verified' if daily_tracking else 'unknown',
              tracking_detail, reportPeriodEnd=period, managerReports=manager_reports,
              independentDailySample=daily_tracking, independentDailyBlocker=tracking_blocker, **tracking),
-        gate('公告、分红和折算', 'verified' if admitted else 'unknown',
+        gate('公告、分红和折算', 'verified' if admitted or separate_notice_review else 'unknown',
              events, officialCatalogRows=notice['catalogRows'], officialDividends=dividends,
              bookedDividends=admitted['bookedDividends'] if admitted else None,
-             prelistingConversion=conversion, goldPrimaryMarketEvent=gold),
+             prelistingConversion=conversion, goldPrimaryMarketEvent=gold, **event_scope),
         gate(EXECUTION_GATE, 'unknown',
              f'专项与季度市场登记{"一致" if aligns else "未对齐"}，已核登记 {halt_count} 条。独立盘中完整性和实际可成交量未知。',
              targetRegisterRows=halt_count, matchesQuarterMarketRegister=aligns,
@@ -232,6 +245,30 @@ def qualification_report(root, summary, scopes, archive_path):
                     minute['authoritativeTargetDayAmountCny'] is not None):
                 raise ValueError('ETF minute evidence does not match the unresolved target')
             sources.append(dict(label='上交所公开分钟查询与日期对照', path=MINUTE_CHECK))
+            precision = checked_report(root, TURNOVER_PRECISION, TURNOVER_PRECISION_SHA)
+            target = precision['target']
+            if (precision['code'] != code or precision['targetDay'] != shortfall['date']
+                    or precision['frozenAdmission'] != 'blocked'
+                    or precision['authoritativeTargetDayFineAmountCny'] is not None
+                    or precision['officialIntegerConversion'] is not None
+                    or Decimal(target['ssePublicCny']) != Decimal(turnover['ssePublicAmountCny'])
+                    or Decimal(target['ftFineCny']) != Decimal(turnover['impliedAmountCny'])):
+                raise ValueError('ETF provider precision evidence does not match the unresolved target')
+            if ((notice['from'], notice['through']) != (price['firstExpected'], price['through'])
+                    or notice['matchesQuarterMarketRegister'] is not True
+                    or len(notice['secondaryHalts']) != notice['targetRegisterRows']):
+                raise ValueError('ETF document review scope differs from the blocked comparison')
+            turnover = dict(turnover, independentPrecisionCrossCheck=dict(
+                source=precision['source'], amountCny=target['ftFineCny'],
+                distinctProviders=precision['distinctHighPrecisionProviders'],
+                nearestWholeYuanMatches=precision['nearestWholeYuanMatches'],
+                truncationMatches=precision['truncationMatches'],
+                sampleCount=len(precision['comparisons']),
+            ))
+            sources.extend((
+                dict(label='第三方精确成交额及公开整元对照', path=TURNOVER_PRECISION),
+                dict(label='缺口前后分段研究与边界', path=SEGMENTED_NASDAQ_RESEARCH),
+            ))
         gold = None
         if code == '518880':
             gold = checked_report(root, GOLD, '3a970bbfb534222688be11ee46765c3f3e6e043847111a5b3dfafe074edfdba7')['primaryMarketEvent']

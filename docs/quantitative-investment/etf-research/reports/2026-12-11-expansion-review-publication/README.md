@@ -22,3 +22,16 @@ python -B scripts/etf_expansion_review.py --verify 1
 ```
 
 发布继续使用真实定时回执和独立日历。校验、原流程和 GitHub 读回见[扩容复盘约定](../../docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘)。
+
+## 准备带 Git 基线的五日发布包
+
+五日真实复盘封存后，`--period` 打包原定时及人工尝试、失败和已启动未封存记录，并在 `preparation.json` 记录复算需用的 Git 基线文件及 SHA256。恢复到新目录后使用该基线叠加 `project/` 目录。确认 Git 基线文件与指定提交原字节一致，再按已封存的原截止完整重算。基线使用发布时实际读回的完整提交号，后续追加证据可能改动索引摘要。
+
+```bash
+export PYTHONPATH=src:scripts
+python -B scripts/prepare_etf_expansion_receipts.py --source "$ACTIVE_PROJECT" --period 1 --output "$WEEKLY_PACK"
+python -B scripts/prepare_etf_expansion_receipts.py --source "$RESTORED_PROJECT" \
+  --verify-package "$WEEKLY_PACK" --git-commit "$READ_BACK_BASE_COMMIT"
+```
+
+未包含基线信息的历史包可以复算并显示 `legacy_unbound`。同时提供已绑定的基线文件和对应 Git 提交时，验收结果为 `git_verified`。第一期的实际封存仍需五个真实观察交易日。

@@ -1,5 +1,7 @@
 # 数据源与证据
 
+恒生指数与恒生科技的 9 月末同期权重继续保留未知。Global X 中报的指数权重列只适用于单一证券超过基金净值 10% 的情形。新交所转引的恒指名单无权重，媒体 Wind 署名表的十行与 Mirae 基金资产权重逐项相同。[四个入口的收报与复算](reports/2026-12-12-hk-index-issuer-filing-controls/README.md)
+
 上交所 IS124 3.20 第 3.15 节确认中证指数行情文件的转发渠道。尚缺 950175 的实际历史行和精度。FtShare 可取得同期 117 个四位小数的沪深 300 日线作为正对照，950175 查询仍缺有效行。[上交所原文](https://www.sse.com.cn/services/tradingtech/development/c/10811034/files/4672a0a84fe044db9aaf4aad49ae364a.pdf#page=81) · [来源与对照](reports/2026-12-12-950175-index-feed-controls/README.md)
 
 513100 的目标日 FtShare 未复权日线实收成交额 474,276,266.4000 元，单码与批量均属同一家供应商。13 组与上交所公开整数的配对支持最近整元假说，缺交易所到分原件和发布规则。[来源、对照及冻结边界](reports/2026-12-12-513100-source-precision/README.md)

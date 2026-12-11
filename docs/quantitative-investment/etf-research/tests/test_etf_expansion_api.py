@@ -466,12 +466,32 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(short['windowCounts'], {'1': 226, '2': 0})
         self.assertEqual(short['from'], '2025-01-06')
         block = rows['513100']
+        self.assertEqual(block['status'], 'blocked')
         self.assertNotIn('pairId', block)
-        history = next(gate for gate in block['gates'] if gate['label'] == '日线与量额')
+        self.assertNotIn('windowCounts', block)
+        gates = {gate['label']: gate for gate in block['gates']}
+        history = gates['日线与量额']
         self.assertEqual(history['status'], 'blocked')
         detail = history['evidence']['amountDiscrepancy']
         self.assertEqual(D(detail['sseMinusImpliedCny']), D('-0.40'))
         self.assertIsNone(detail['authoritativeFinePrecisionAmountCny'])
+        self.assertIsNone(detail['publicApiIntegerConversionRule'])
+        self.assertEqual(detail['independentPrecisionCrossCheck'], dict(
+            source='FtShare', amountCny='474276266.4000', distinctProviders=1,
+            nearestWholeYuanMatches=13, truncationMatches=7, sampleCount=13,
+        ))
+        review = gates['公告、分红和折算']
+        self.assertEqual(review['status'], 'verified')
+        self.assertIn('全段模拟待准入', review['detail'])
+        self.assertEqual(review['evidence'], dict(
+            reviewedFrom='2023-12-11', reviewedThrough='2026-12-10',
+            officialCatalogRows=715, officialDividends=0, bookedDividends=None, prelistingConversion=None,
+            goldPrimaryMarketEvent=None, replayBookingStatus='awaiting_full_history_admission',
+        ))
+        paths = {source['path'] for source in block['sources']}
+        self.assertIn('reports/2026-12-12-513100-source-precision/verification.json', paths)
+        self.assertIn('reports/2026-12-12-matched-window-dependence/README.md', paths)
+        self.assertTrue(all((ROOT / path).is_file() for path in paths))
         with self.assertRaises(InputError):
             api.answer('qualifications', 'asOf=2026-12-01', ROOT, NOW)
 

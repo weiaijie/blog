@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "targetDay": "2026-09-30",
+  "checkedAt": "2026-12-11T19:12:00.712891+00:00",
+  "verifiedWeightDates": {
+    "HSI": null,
+    "HSTECH": null
+  },
+  "readyAt": null,
+  "observedWorkbenchCounts": [
+    3,
+    8
+  ],
+  "priorMiraeComparisonSha256": "4af8ee5979fcc9ea50f2a2332bddc2b90252d28e9963e816f02c708b459125b6",
+  "requests": [
+    {
+      "id": "globalx_september",
+      "url": "https://investments.miraeasset.com.hk/docs/ETF/eSeries_I.pdf?v=8",
+      "requestedAt": "2026-12-11T19:09:51.729004+00:00",
+      "status": 200,
+      "finalUrl": "https://investments.miraeasset.com.hk/docs/ETF/eSeries_I.pdf?v=8",
+      "contentType": "application/pdf",
+      "lastModified": "Mon, 30 Nov 2026 09:00:03 GMT",
+      "finishedAt": "2026-12-11T19:09:52.928452+00:00",
+      "bytes": 1759245,
+      "sha256": "c2ff3d9aab36b5bdede76bc5f44f4593e7420963c4afa8902b121fe1ab3e2cfb",
+      "pages": 103
+    },
+    {
+      "id": "hsbc_finnish_roll",
+      "url": "https://fi.assetmanagement.hsbc.com/api/v1/download/document/ie00bmwxkn31/fi/en/factsheet",
+      "requestedAt": "2026-12-11T19:09:51.730003+00:00",
+      "status": 200,
+      "finalUrl": "https://fi.assetmanagement.hsbc.com/api/v1/download/document/ie00bmwxkn31/fi/en/factsheet",
+      "contentType": "application/pdf",
+      "lastModified": null,
+      "finishedAt": "2026-12-11T19:09:55.413502+00:00",
+      "bytes": 413191,
+      "sha256": "dd994c8847eb16b47913cf068ba2e6fb71b79c32500347741e56c70738aa91ed",
+      "pages": 5
+    },
+    {
+      "id": "wind_table_mirror",
+      "url": "https://cj.sina.com.cn/articles/view/7651844612/1c815e204001022m1w?finpagefr=p_103",
+      "requestedAt": "2026-12-11T19:09:51.730003+00:00",
+      "status": 200,
+      "finalUrl": "https://cj.sina.com.cn/articles/view/7651844612/1c815e204001022m1w?finpagefr=p_103",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "finishedAt": "2026-12-11T19:09:52.288413+00:00",
+      "bytes": 78716,
+      "sha256": "970e436e3582a5b2ffdb8f9a1db77c57e07a496b5129dcaeb1a620231e818fdc",
+      "markers": [
+        "8.74%",
+        "73.19%",
+        "8.36%",
+        "指数总权重",
+        "2026年9月30日",
+        "Wind",
+        "同壁"
+      ]
+    },
+    {
+      "id": "sgx_hsi_structured_warrant",
+      "url": "https://links.sgx.com/FileOpen/.HSI_27%2C200_Call_SLD.ashx?App=Prospectus&FileID=71286",
+      "requestedAt": "2026-12-11T19:09:51.730997+00:00",
+      "status": 200,
+      "finalUrl": "https://links.sgx.com/FileOpen/.HSI_27%2C200_Call_SLD.ashx?App=Prospectus&FileID=71286",
+      "contentType": "application/pdf",
+      "lastModified": null,
+      "finishedAt": "2026-12-11T19:09:52.733745+00:00",
+      "bytes": 215512,
+      "sha256": "77ace5a275e5e91a12714de02672325811f0509918a37824a1d4fca498feb79c",
+      "pages": 56
+    }
+  ],
+  "scopeBySource": {
+    "globalx_september": {
+      "pdfPages": [
+        38,
+        39
+      ],
+      "periodEnd": "2026-09-30",
+      "netAssetDisclosureThresholdPct": "10",
+      "hangSengTechWeights": null,
+      "referenceFundControl": "MSCI China ETF"
+    },
+    "sgx_hsi_structured_warrant": {
+      "pdfPages": [
+        41,
+        42
+      ],
+      "listEffective": "2026-09-07",
+      "hasWeightColumn": false
+    },
+    "hsbc_finnish_roll": {
+      "pdfPages": [
+        1,
+        2,
+        3
+      ],
+      "actualPeriodEnd": "2026-10-31",
+      "indexedSeptemberShowsFundTopHoldings": true,
+      "verifiedIndexWeights": null
+    },
+    "wind_table_mirror": {
+      "claimedDate": "2026-09-30",
+      "claimedDenominator": "index_weight",
+      "rawWindExport": null,
+      "verifiedIndexWeights": null
+    }
+  },
+  "windTableRows": [
+    {
+      "code": "09999",
+      "displayName": "网易",
+      "percent": "8.74"
+    },
+    {
+      "code": "00700",
+      "displayName": "腾讯控股",
+      "percent": "8.36"
+    },
+    {
+      "code": "09988",
+      "displayName": "阿里巴巴-W",
+      "percent": "8.27"
+    },
+    {
+      "code": "03690",
+      "displayName": "美团-W",
+      "percent": "8.01"
+    },
+    {
+      "code": "00992",
+      "displayName": "联想集团",
+      "percent": "7.94"
+    },
+    {
+      "code": "01810",
+      "displayName": "小米集团-W",
+      "percent": "7.84"
+    },
+    {
+      "code": "00981",
+      "displayName": "中芯国际",
+      "percent": "7.54"
+    },
+    {
+      "code": "01211",
+      "displayName": "比亚迪股份",
+      "percent": "7.34"
+    },
+    {
+      "code": "09618",
+      "displayName": "京东集团-SW",
+      "percent": "5.00"
+    },
+    {
+      "code": "09888",
+      "displayName": "百度集团-W",
+      "percent": "4.15"
+    }
+  ]
+}

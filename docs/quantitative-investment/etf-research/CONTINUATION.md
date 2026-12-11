@@ -1,5 +1,7 @@
 # 自主接续入口
 
+以后交易日的补价和正文复核按实际收报入分日登记，工作台、Agent 与五日复盘共同用原截止重算。周报首次封存后，用相同的已读回 Git 基线叠加发布包，核对运行原件、基线文件和原截止。12 月 11 日首个跨日登记仍按北京时间 08:15 实际回执验收。[逐日登记与复算](reports/2026-12-12-etf-daily-evidence/README.md) · [五日运行验收](reports/2026-12-11-expansion-review-publication/README.md)
+
 08:15 实际登记封存后，先用候选工具与计算验收确认四只 ETF 的准入，再以同一封存候选生成隔离默认报告。随后用工作台脚本验证登记和独立发布两个阶段，并准备不可覆盖的候选登记。v8 四份报告已复算一致，生产三宽与 Agent 的登记前状态已对账。[默认报告与命令](reports/2026-12-12-etf-v9-isolated-defaults/README.md) · [工作台验收](reports/2026-12-12-expansion-first-pair-browser-preflight/README.md) · [回证与登记](reports/2026-12-12-etf-release-registry-preflight/README.md)
 
 工作台和 Agent 已上线 2,608 对共同窗口的回撤恢复，生产与三宽验收完毕。同批修复了季报并发冷启动的重复校验，隔离四并发同样结果耗时由 67.91 秒降到 4.70 秒。[恢复验收](reports/2026-12-12-recovery-workbench/README.md) · [冷启动复核](reports/2026-12-12-expansion-cold-start/README.md)

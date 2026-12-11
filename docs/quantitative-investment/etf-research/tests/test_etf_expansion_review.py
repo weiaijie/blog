@@ -13,14 +13,14 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import collect_etf_expansion as collector
 import etf_expansion_api as api
 from etf_expansion_day import NOTICE_REVIEW, PRICE_CLOSE, PRICE_REPORTS
-from etf_expansion_review import build_review, research_evidence, review_folder, seal_ready_reviews, verify_review
+from etf_expansion_review import HOLDINGS_FILE, build_review, research_evidence, review_folder, seal_ready_reviews, verify_review
 from etf_expansion_status import status
 from etf_research.admission import sessions_between
 from etf_research.exchange_calendar import BASE_PATH, calendar_at
 from etf_research.policy_events import TZ
 from etf_research.publication import create, read, seal, verify_bundle
 from interactive_backtest import InputError
-from prepare_etf_expansion_receipts import prepare, prepare_review
+from prepare_etf_expansion_receipts import prepare, prepare_review, verify_package
 from verify_etf_expansion_run import audit_run, compare_archives
 
 CALENDAR = calendar_at(ROOT, datetime(2026, 12, 11, 8, tzinfo=timezone.utc))
@@ -313,6 +313,12 @@ class ExpansionReviewTests(unittest.TestCase):
                 prepare(self.root, package, day, ready)
 
     def test_weekly_package_rebuilds_the_sealed_cutoff_and_keeps_failed_sources(self):
+        self.mock_reference.stop()
+        comparison = api.PAIR_RELEASES['initial'][0]
+        for name in (HOLDINGS_FILE, api.INDEX_REPORT, f'{comparison}/manifest.json', f'{comparison}/comparisons.json'):
+            target = self.root/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(ROOT/name, target)
         before, _ = self.receipt(self.days[0], 'register', failed=True)
         for day in self.days[1:6]:
             self.receipt(day, 'close')
@@ -343,13 +349,43 @@ class ExpansionReviewTests(unittest.TestCase):
             pending = project/later.relative_to(self.root)
             self.assertEqual(sorted(path.name for path in pending.iterdir()), ['started.json'])
             self.assertEqual((pending/'started.json').read_bytes(), (later/'started.json').read_bytes())
-            for name in (BASE_PATH, 'config/etf_expansion.json', 'config/etf_expansion_releases.json'):
-                target = project/name
+            baseline = result['baselineFileSha256']
+            self.assertIn(BASE_PATH, baseline)
+            self.assertIn(f'{comparison}/manifest.json', baseline)
+            self.assertIn(HOLDINGS_FILE, baseline)
+            self.assertFalse(set(baseline) & set(result['fileSha256']))
+            restored_root = Path(output)/'restored'
+            copytree(project, restored_root)
+            for name in baseline:
+                target = restored_root/name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 copyfile(self.root/name, target)
-            rebuilt = verify_review(project, 1, later_finished)
+            # A later sealed attempt may exist in the full restore, but the weekly package only knew it had started.
+            for filename in ('manifest.json', 'result.json', 'primary/requests.json'):
+                target = restored_root/later.relative_to(self.root)/filename
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(later/filename, target)
+            rebuilt = verify_package(restored_root, package, later_finished)
             self.assertEqual(rebuilt['reportSha256'], result['reviewSha256'])
             self.assertEqual(rebuilt['manifestSha256'], result['reviewManifestSha256'])
+            self.assertEqual(rebuilt['baselineStatus'], 'files_verified')
+            with patch('observation_public_readback.compare_git_blobs') as check:
+                self.assertEqual(verify_package(restored_root, package, later_finished,
+                                                git_commit='1' * 40)['baselineStatus'], 'git_verified')
+            check.assert_called_once_with(restored_root.resolve(), '1' * 40, sorted(baseline), baseline)
+
+            legacy = dict(result)
+            legacy.pop('baselineFileSha256')
+            (package/'preparation.json').unlink()
+            create(package/'preparation.json', legacy)
+            self.assertEqual(verify_package(restored_root, package, later_finished)['baselineStatus'], 'legacy_unbound')
+            (package/'preparation.json').unlink()
+            create(package/'preparation.json', result)
+
+            target = restored_root/HOLDINGS_FILE
+            target.write_bytes(target.read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'weekly baseline'):
+                verify_package(restored_root, package, later_finished)
 
     def test_missing_and_failed_scheduled_phases_remain_in_all_six_denominators(self):
         for i, day in enumerate(self.days):

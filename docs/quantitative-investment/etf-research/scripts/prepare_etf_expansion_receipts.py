@@ -3,16 +3,19 @@ import argparse
 from datetime import date, datetime, timezone
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from collect_etf_expansion import ROOT, SLOTS
-from etf_expansion_review import read_review, review_folder, verify_review
+from etf_expansion_day import daily_review_dependencies
+from etf_expansion_release import REGISTRY, registered_release
+from etf_expansion_review import HOLDINGS_FILE, read_review, review_folder, verify_review
 from etf_expansion_status import phase_summary, read_attempts
 from etf_research.admission import sessions_between
 from etf_research.evidence_archive import safe_path
 from etf_research.exchange_calendar import calendar_at
 from etf_research.policy_events import instant
-from etf_research.publication import create, sha
+from etf_research.publication import create, read, sha
 from prepare_forward_publication import copy_bundle
 from verify_etf_expansion_close import verify_close, verify_registration
 
@@ -103,8 +106,87 @@ def prepare_review(root, output, period, observed):
                 reviewSha256=verified['reportSha256'], reviewManifestSha256=verified['manifestSha256'],
                 universeConfigSha256=report['universeSha256'], calendarSha256=report['calendarSha256'],
                 contextDays=sorted(visible.keys() - set(sessions)),
-                sealedAttemptBundles=len(bundles) - 1, startedOnlyAttempts=len(started))
+                sealedAttemptBundles=len(bundles) - 1, startedOnlyAttempts=len(started),
+                baselineFileSha256=review_baseline(root, report, attempts))
     return stage(root, output, base, bundles, started)
+
+
+def review_baseline(root, report, attempts):
+    from etf_expansion_api import ARCHIVED_STUDIES, INDEX_REPORT, INDEX_UPDATES, PAIR_RELEASES
+
+    cutoff = instant(report['asOf'])
+    calendar = calendar_at(root, cutoff, pinned=report['calendarSha256'])
+    paths = {'config/etf_expansion.json', REGISTRY, HOLDINGS_FILE, INDEX_REPORT, *calendar.files}
+    research = report['research']
+    for group, (folder, _) in PAIR_RELEASES.items():
+        manifest = safe_path(root, folder + '/manifest.json')
+        if manifest.is_file() and read(manifest)['comparisons.json'] == research['comparisonSha256']:
+            paths.update((folder + '/manifest.json', folder + '/comparisons.json'))
+            if group == 'latest':
+                paths.add(folder + '/readiness.json')
+            break
+    else:
+        raise ValueError('The sealed review has no matching comparison archive')
+    paths.update(path for _, _, path, _, _, key in INDEX_UPDATES if key in research)
+    for field, key in (('commonWindowEvidence', 'common-windows'), ('navCoverageEvidence', 'holdings-coverage')):
+        if field in research:
+            paths.add(ARCHIVED_STUDIES[key][0])
+
+    for day in report['days']:
+        day_value = date.fromisoformat(day['day'])
+        receipt = day['phases']['close']['receipt']
+        close = next((item for item in attempts.get(day_value, []) if item['id'] == receipt), None)
+        paths.update(daily_review_dependencies(root, day['day'], close, cutoff))
+        release = registered_release(root, day['day'], cutoff)
+        if release:
+            paths.update(release[key] for key in ('admissionFile', 'readbackFile', 'responseFile') if key in release)
+    return {name: sha(safe_path(root, name)) for name in sorted(paths)}
+
+
+def verify_package(root, package, observed, *, git_commit=None):
+    root, package = root.resolve(), package.resolve()
+    evidence = read(safe_path(package, 'preparation.json'))
+    if evidence['status'] != 'prepared' or not 1 <= evidence['period'] <= 6:
+        raise ValueError('Expected a prepared ETF weekly review package')
+    period = evidence['period']
+    files = evidence['fileSha256']
+    project = safe_path(package, 'project')
+    members = {entry.relative_to(project).as_posix() for entry in project.rglob('*')
+               if entry.is_file() or entry.is_symlink()}
+    if members != set(files):
+        raise ValueError('The weekly package file set differs from preparation.json')
+    for name, expected in files.items():
+        if sha(safe_path(project, name)) != expected or sha(safe_path(root, name)) != expected:
+            raise ValueError('ETF weekly package or restored bytes differ: ' + name)
+
+    sealed = read_review(root, period, observed)
+    if sealed is None:
+        raise ValueError('The restored review is not sealed at the requested time')
+    report = sealed['report']
+    facts = dict(sessions=report['sessions'], asOf=report['asOf'], sealedAt=sealed['sealedAt'],
+                 reviewSha256=sealed['reportSha256'], reviewManifestSha256=sealed['manifestSha256'],
+                 universeConfigSha256=report['universeSha256'], calendarSha256=report['calendarSha256'])
+    if any(evidence[key] != value for key, value in facts.items()):
+        raise ValueError('The restored review does not match the package identity')
+
+    baseline = evidence.get('baselineFileSha256')
+    binding = 'legacy_unbound'
+    if baseline is not None:
+        cutoff = instant(report['asOf'])
+        expected = review_baseline(root, report, read_attempts(root, cutoff))
+        if baseline != expected:
+            raise ValueError('ETF weekly baseline file names or SHA256 differ')
+        binding = 'files_verified'
+    if git_commit is not None:
+        from observation_public_readback import compare_git_blobs
+
+        if not re.fullmatch('[a-f0-9]{40}', git_commit) or baseline is None:
+            raise ValueError('Git confirmation requires a full commit ID and a bound weekly baseline')
+        compare_git_blobs(root, git_commit, sorted(baseline), baseline)
+        binding = 'git_verified'
+    verified = verify_review(root, period, observed)
+    return dict(status='verified', **verified, baselineStatus=binding,
+                baselineFileCount=len(baseline or {}), gitCommit=git_commit)
 
 
 if __name__ == '__main__':
@@ -113,7 +195,9 @@ if __name__ == '__main__':
     scope = parser.add_mutually_exclusive_group(required=True)
     scope.add_argument('--day', type=date.fromisoformat)
     scope.add_argument('--period', type=int, choices=range(1, 7))
-    parser.add_argument('--output', type=Path, required=True)
+    scope.add_argument('--verify-package', type=Path)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--git-commit')
     parser.add_argument('--as-of', type=instant)
     parser.add_argument('--require-pair', action='store_true')
     options = parser.parse_args()
@@ -123,8 +207,15 @@ if __name__ == '__main__':
         parser.error('The evidence cutoff is in the future')
     if options.require_pair and options.day is None:
         parser.error('--require-pair is only valid with --day')
-    if options.period is not None:
+    if (options.verify_package is None) == (options.output is None):
+        parser.error('Provide --output when staging and omit it with --verify-package')
+    if options.git_commit is not None and options.verify_package is None:
+        parser.error('--git-commit is only valid with --verify-package')
+    if options.verify_package is not None:
+        result = verify_package(options.source, options.verify_package, observed, git_commit=options.git_commit)
+    elif options.period is not None:
         result = prepare_review(options.source, options.output, options.period, observed)
     else:
         result = prepare(options.source, options.output, options.day, observed, require_pair=options.require_pair)
-    print(json.dumps({key:value for key,value in result.items() if key!='fileSha256'}, ensure_ascii=False, indent=2))
+    print(json.dumps({key:value for key,value in result.items()
+                      if key not in ('fileSha256', 'baselineFileSha256')}, ensure_ascii=False, indent=2))
