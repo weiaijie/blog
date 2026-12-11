@@ -1,5 +1,7 @@
 # 自主接续入口
 
+工作台「组合穿透」及 Agent `holdings-direct-ah` 已接入四组中报同发行人持仓。研究此范围时按同日直接披露和身份原件对账。九月全量及跨市场间接敞口仍待相应证据。[同发行人持仓与验收](reports/2026-12-12-ah-direct-workbench/README.md)
+
 v9 同起点比较发布前，用归档的 22 个真实 v8 到期窗口核对工作台与 Agent 的最大回撤、峰谷和恢复字段。12 月 11 日正式结果依照真实回执生成。持仓继续按报告期和分母复核，标普 AMD 只保存一位小数及十月排序，159920 公开规模保留与最终清算分开的证据。[回撤复算](reports/2026-12-12-v8-maturity-drawdowns/README.md) · [标普发行人](reports/2026-12-12-spx-issuer-weight-controls/README.md) · [恒生结算及登记](reports/2026-12-12-szse-159920-settlement-source-controls/README.md)
 
 首个跨日登记到齐后，将双回执包放入可信 Git 基线恢复，先按自身原截止复算，再做 v9 服务已就绪、公开登记待完成的中间验收。使用首日报告内的前瞻基线，核对原 18 户和独立观察。[首日恢复及验收](reports/2026-12-12-etf-first-day-portable-recheck/README.md) · [美股原行业口径](reports/2026-12-12-us-etf-sector-coverage-change/README.md)

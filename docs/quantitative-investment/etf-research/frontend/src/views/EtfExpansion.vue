@@ -7,6 +7,7 @@ import ExpansionHoldingsChanges from '../components/ExpansionHoldingsChanges.vue
 import ExpansionGoldHoldings from '../components/ExpansionGoldHoldings.vue';
 import ExpansionDomesticDirect from '../components/ExpansionDomesticDirect.vue';
 import ExpansionHongKongDirect from '../components/ExpansionHongKongDirect.vue';
+import ExpansionAhDirect from '../components/ExpansionAhDirect.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
 import ExpansionQualifications from '../components/ExpansionQualifications.vue';
@@ -324,6 +325,7 @@ onBeforeUnmount(() => {
         :request-error="customError" :busy="customPending" @request="loadPortfolio" />
       <ExpansionHongKongDirect v-if="section==='portfolio'" :as-of="holdings.as_of" />
       <ExpansionDomesticDirect v-if="section==='portfolio'" :as-of="holdings.as_of" />
+      <ExpansionAhDirect v-if="section==='portfolio'" :as-of="holdings.as_of" :observed-at="holdings.observedAt" />
       <ExpansionHongKongDirect v-if="section==='portfolio'" :as-of="holdings.as_of" market="us" />
     </div>
   </template>

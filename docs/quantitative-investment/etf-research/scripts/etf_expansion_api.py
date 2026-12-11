@@ -8,6 +8,7 @@ import re
 
 from etf_research.policy_events import TZ, instant
 from interactive_backtest import InputError, request_params
+from etf_expansion_day import checked_json
 from etf_expansion_holdings import build
 from etf_expansion_lookthrough import lookthrough
 from etf_expansion_government_bonds import government_bonds
@@ -20,7 +21,8 @@ PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
     'holdings-coverage', 'holdings-gold',
-    'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-nested-hk',
+    'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
+    'holdings-nested-hk',
     'holdings-nested-hk-september',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
     'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
@@ -53,8 +55,9 @@ NASDAQ_SCOPE = 'reports/2026-12-11-nasdaq-post-gap/release'
 NASDAQ_SCOPE_MANIFEST_SHA = '0475a40d7f5cca1003102f463af76c80fa1c624339041caf93765b6327f44422'
 NASDAQ_PRE_GAP = 'reports/2026-12-11-nasdaq-pre-gap/release'
 NASDAQ_PRE_GAP_MANIFEST_SHA = '289a7e45ed2b499cbfda56af575e40ed3a9b373696447b6b0e4643ee1cf56695'
+AH_IDENTITIES = 'reports/2026-12-12-ah-interim-full-holdings/identities.json'
 TIMED_ARCHIVED_STUDIES = {
-    'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us',
+    'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
     'holdings-nested-hk', 'holdings-nested-hk-september', 'holdings-gold',
 }
 ARCHIVED_STUDIES = {
@@ -90,6 +93,10 @@ ARCHIVED_STUDIES = {
         'reports/2026-12-12-us-h1-full-direct-equity/results.json',
         'abba564877fb81d1373253679efcf0dcea7ee5e0d70d34b5c9caf77ae62cff25',
     ),
+    'holdings-direct-ah': (
+        'reports/2026-12-12-ah-interim-full-holdings/results.json',
+        '8dfc265538cac71ac23fcdf75e3193407173e6405b8b4ba6fbe9955b1a0f2e68',
+    ),
     'holdings-nested-hk': (
         'reports/2026-12-12-hk-03088-interim-lookthrough/results.json',
         'f989200893094181d42678c06d74cecc4ff7dddfca6e505b70fbcfaaac779b34',
@@ -112,6 +119,32 @@ def archived_study(root, view, query):
     if sha256(body).hexdigest() != expected:
         raise ValueError('ETF study digest differs')
     return json.loads(body)
+
+
+def ah_issuer_identities(root, report):
+    identities = checked_json(root, AH_IDENTITIES, report['identitySha256'])
+    by_id = {'CNHK:' + row['aCode']: row for row in identities['verified']}
+    if (identities['periodEnd'] != report['periodEnd']
+            or instant(identities['reviewedAt']) > instant(report['checkedAt'])
+            or len(by_id) != len(identities['verified']) or len(by_id) != report['verifiedIdentityCount']):
+        raise ValueError('A/H issuer identity evidence has a different scope')
+
+    covered = {}
+    for comparison in report['comparisons'].values():
+        for company in comparison['issuers']:
+            issuer_id = company['issuerId']
+            identity = by_id.get(issuer_id)
+            securities = {position['security'] for position in company['byFund'].values()}
+            if (identity is None or securities != {identity['aCode'], identity['hkCode']}
+                    or company['identitySource'] != identity['source']):
+                raise ValueError('A/H issuer position does not match its documented securities')
+            source = identities['sources'][identity['source']]
+            covered[issuer_id] = {key: identity[key] for key in (
+                'aCode', 'hkCode', 'domesticClass', 'hongKongClass', 'page',
+            )} | dict(sourceUrl=source['url'], sourceSha256=source['sha256'], sourceReceivedAt=source['receivedAt'])
+    if covered.keys() != by_id.keys():
+        raise ValueError('A/H issuer evidence is incomplete for the archived comparisons')
+    return covered
 
 
 def portfolio_weights(value):
@@ -327,6 +360,8 @@ def answer(view, query, root, now):
         if observed < checked or day < checked.astimezone(TZ).date():
             return dict(status='not_yet_available', periodEnd=report['periodEnd'], checkedAt=report['checkedAt'],
                         scope=report['scope'], **clock)
+        if view == 'holdings-direct-ah':
+            report['issuerIdentities'] = ah_issuer_identities(root, report)
         return dict(report, status='verified', **clock)
     if view == 'recovery-windows':
         return recovery_windows(root, query)

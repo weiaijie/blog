@@ -23,13 +23,14 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 DIRECT_HOLDINGS = 'reports/2026-12-12-hk-h1-full-direct-equity/results.json'
 DIRECT_DOMESTIC_HOLDINGS = 'reports/2026-12-12-cn-h1-full-direct-equity/results.json'
 DIRECT_US_HOLDINGS = 'reports/2026-12-12-us-h1-full-direct-equity/results.json'
+DIRECT_AH_HOLDINGS = 'reports/2026-12-12-ah-interim-full-holdings/results.json'
 NESTED_HK_HOLDINGS = 'reports/2026-12-12-hk-03088-interim-lookthrough/results.json'
 NESTED_HK_SEPTEMBER = 'reports/2026-12-12-hk-03088-september-top10/workbench.json'
 GOLD_HOLDINGS = 'reports/2026-12-12-518880-gold-asset-exposure/results.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
-    def check_direct_holdings_release(self, route, archive, ready):
+    def check_direct_holdings_release(self, route, archive, ready, added_fields=()):
         ready = datetime.fromisoformat(ready)
         now = ready + timedelta(minutes=1)
         previous = ready - timedelta(microseconds=1)
@@ -46,9 +47,80 @@ class ExpansionApiTests(unittest.TestCase):
                 self.assertEqual(encode(result), encode(expected))
 
         result = api.answer(route, urlencode(dict(observedAt=ready.isoformat())), ROOT, now)
-        self.assertEqual(encode(result),
-                         encode(dict(sealed, status='verified', asOf='2026-12-12', observedAt=ready.isoformat())))
+        added = {key: result[key] for key in added_fields}
+        self.assertEqual(encode(result), encode(dict(
+            sealed, **added, status='verified', asOf='2026-12-12', observedAt=ready.isoformat(),
+        )))
         return result
+
+    def test_direct_ah_holdings_require_timed_and_official_issuer_evidence(self):
+        route = 'holdings-direct-ah'
+        result = self.check_direct_holdings_release(route, DIRECT_AH_HOLDINGS,
+                                                    '2026-12-11T17:41:05.790116Z', ('issuerIdentities',))
+        self.assertEqual(result['periodEnd'], '2026-06-30')
+        self.assertEqual(result['scope'], 'verified_cross_market_issuers_in_official_interim_direct_holdings')
+        self.assertIsNone(result['issuerUniverseCoverage'])
+        self.assertIsNone(result['indirectExposure'])
+        identities_path = (ROOT / DIRECT_AH_HOLDINGS).with_name('identities.json')
+        identity_body = identities_path.read_bytes()
+        self.assertEqual(sha256(identity_body).hexdigest(), result['identitySha256'])
+        identities = json.loads(identity_body)
+        self.assertEqual(identities['periodEnd'], result['periodEnd'])
+        pairs = {(row['aCode'], row['hkCode']): row['source'] for row in identities['verified']}
+        self.assertEqual(len(pairs), result['verifiedIdentityCount'])
+        self.assertEqual(len(result['issuerIdentities']), len(pairs))
+        for code, label in (('600941', '港股港币柜台'), ('688235', '香港普通股'), ('688981', '港股')):
+            pair = result['issuerIdentities']['CNHK:' + code]
+            source = identities['sources'][pairs[(code, pair['hkCode'])]]
+            self.assertEqual(pair['aCode'], code)
+            self.assertEqual(pair['hongKongClass'], label)
+            self.assertEqual(pair['sourceUrl'], source['url'])
+            self.assertEqual(pair['sourceSha256'], source['sha256'])
+            self.assertEqual(pair['sourceReceivedAt'], source['receivedAt'])
+        self.assertEqual([(row['aCode'], row['hkCode']) for row in result['excludedRelations']],
+                         [('600050', '00762')])
+
+        expected = {
+            'mainland_300_hang_seng': (21, 0, '11.65454'),
+            'mainland_300_hang_seng_tech': (4, 0, '5.87141'),
+            'mainland_500_hang_seng': (1, 0, '0.38470'),
+            'mainland_hong_kong': (1, 1, '1.58280'),
+        }
+        self.assertEqual(result['comparisons'].keys(), expected.keys())
+        for key, (direct_count, prior_count, contribution) in expected.items():
+            with self.subTest(comparison=key):
+                record = result['comparisons'][key]
+                direct = record['verifiedDirect']
+                self.assertEqual(len(record['issuers']), direct_count)
+                self.assertEqual(direct['issuerCount'], direct_count)
+                self.assertEqual(record['priorBothLeading']['issuerCount'], prior_count)
+                self.assertEqual((D(direct['contribution']) * 100).quantize(D('0.00001')), D(contribution))
+                self.assertEqual(sum(D(row['portfolioFraction']) for row in record['issuers']), D(direct['contribution']))
+                self.assertEqual(sum(D(row['matchedLowerFraction']) for row in record['issuers']),
+                                 D(direct['matchedLowerContribution']))
+                for row in record['issuers']:
+                    funded = row['byFund']
+                    a_code = next(code for code in funded if code in ('510300', '510500'))
+                    hk_code = next(code for code in funded if code in ('159920', '513180'))
+                    self.assertEqual(row['identitySource'], pairs[(funded[a_code]['security'], funded[hk_code]['security'])])
+                    parts = [D(part['portfolioFraction']) for part in funded.values()]
+                    self.assertEqual(sum(parts), D(row['portfolioFraction']))
+                    self.assertEqual(min(parts), D(row['matchedLowerFraction']))
+
+        new_enough = datetime(2026, 12, 12, 7, tzinfo=timezone.utc)
+        for query in ('company=中国联通', 'weights=510300:0.5,159920:0.5'):
+            with self.subTest(query=query), self.assertRaises(InputError):
+                api.answer(route, query, ROOT, new_enough)
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            evidence = root / DIRECT_AH_HOLDINGS
+            evidence.parent.mkdir(parents=True)
+            evidence.write_bytes((ROOT / DIRECT_AH_HOLDINGS).read_bytes())
+            (root / api.AH_IDENTITIES).write_bytes(identity_body + b'\n')
+            before = api.answer(route, 'asOf=2026-12-11', root, new_enough)
+            self.assertNotIn('issuerIdentities', before)
+            with self.assertRaisesRegex(ValueError, 'digest differs'):
+                api.answer(route, '', root, new_enough)
 
     def test_gold_holdings_separate_market_value_book_net_and_unknown_lease_balance(self):
         result = self.check_direct_holdings_release('holdings-gold', GOLD_HOLDINGS,
