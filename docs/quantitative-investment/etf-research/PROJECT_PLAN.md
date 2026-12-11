@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+首个扩容定时收盘已封存并隔离重放。12 月 12 日 08:15 的实际跨日登记仍待核验，扩容正式 30 日计数尚未起算。[真实回执](reports/2026-12-11-expansion-first-scheduled-close/README.md)
+
 原 18 户已推进至 12 月 11 日 17:10 的正式收盘。独立复算及公开记录覆盖当日完整三源、正式账本及定时回执。[当日发布](reports/2026-12-11-forward-after-close/README.md)
 
 扩容收盘证据已加同源内容补采、逐基金日线量额、公告目录正文入口及隔离回执复算。工作台显示最新收盘与待登记的真实阶段。[核验报告](reports/2026-12-11-expansion-close-validation/README.md)

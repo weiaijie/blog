@@ -14,6 +14,14 @@
 PYTHONPATH=src:scripts python scripts/verify_etf_expansion_close.py --bundle <snapshot> --require-scheduled
 ```
 
+跨 UTC 登记可用同一复算工具指定 `--phase register`。导出某个交易日的实际定时回执可调用下列命令。只有收盘时会封存已见阶段，添加 `--require-pair` 后须收盘及次晨登记都核验通过。
+
+```bash
+PYTHONPATH=src:scripts python scripts/prepare_etf_expansion_receipts.py --day 2026-12-11 --output <staging>
+```
+
 新版在 12 月 11 日 17:00 于 Ubuntu 原网址验证。15 个定时器的启用和运行状态逐项核对。桌面与手机完成隔离状态演练。
 
 [上线回执](deployment.json) · [回归与复算](verification.json)
+
+当天 17:30 触发的真实收盘原件另行封存。[实际服务、覆盖明细及桌面手机](../2026-12-11-expansion-first-scheduled-close/README.md)

@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "mode": "production_read_only",
+  "synthetic": false,
+  "browser": "Chromium",
+  "workbench": "http://10.1.1.120:18766/workbench/#/etf-expansion",
+  "agentEndpoint": "/api/v1/research/etf-expansion/status",
+  "browserCheck": "frontend/tests/etf_expansion_close_checks.mjs",
+  "firstReadAt": "2026-12-11T17:31:02.173281+08:00",
+  "apiReadbackAt": "2026-12-11T17:33:08.605978+08:00",
+  "day": "2026-12-11",
+  "close": {
+    "state": "captured",
+    "coverage": "partial",
+    "dueAt": "2026-12-11T17:30:00+08:00",
+    "readyAt": "2026-12-11T17:30:03.209044+08:00",
+    "receipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603"
+  },
+  "register": {
+    "state": "upcoming",
+    "coverage": null,
+    "dueAt": "2026-12-12T08:15:00+08:00",
+    "readyAt": null,
+    "receipt": null
+  },
+  "tradingDaysInWindow": 0,
+  "targetTradingDays": 30,
+  "scheduledPairs": 0,
+  "coverage": {
+    "funds": 12,
+    "threeSourcePrices": 7,
+    "volumeAndTurnover": 12,
+    "announcementCatalogs": 12
+  },
+  "fundChecks": [
+    {
+      "code": "510300",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "513500",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 2
+    },
+    {
+      "code": "159920",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "511010",
+      "threeSource": false,
+      "received": [
+        "official",
+        "sina"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "510500",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "512100",
+      "threeSource": false,
+      "received": [
+        "official",
+        "sina"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "510880",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "513180",
+      "threeSource": false,
+      "received": [
+        "official",
+        "sina"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "513100",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 2
+    },
+    {
+      "code": "511160",
+      "threeSource": false,
+      "received": [
+        "official",
+        "sina"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "511130",
+      "threeSource": true,
+      "received": [
+        "official",
+        "sina",
+        "sohu"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    },
+    {
+      "code": "518880",
+      "threeSource": false,
+      "received": [
+        "official",
+        "sina"
+      ],
+      "volume": "confirmed",
+      "catalog": "complete",
+      "announcements": 0
+    }
+  ],
+  "browserChecks": [
+    {
+      "width": 1440,
+      "tableOverflowPx": 0,
+      "refreshVerified": true,
+      "agentLinkVerified": true,
+      "agentJsonCompared": true,
+      "fundRows": 12,
+      "tableKeyboardFocus": true,
+      "pageHorizontalOverflow": false,
+      "pageErrors": [],
+      "screenshotVisuallyReviewed": true,
+      "screenshot": {
+        "path": "live-close-1440.png",
+        "bytes": 66621,
+        "sha256": "a8aff5e61b777eaaa06fa326c0b2864c98674d62b0bfdf2645dc1604397f8542"
+      }
+    },
+    {
+      "width": 390,
+      "tableOverflowPx": 55,
+      "refreshVerified": true,
+      "agentLinkVerified": true,
+      "agentJsonCompared": true,
+      "fundRows": 12,
+      "tableKeyboardFocus": true,
+      "pageHorizontalOverflow": false,
+      "pageErrors": [],
+      "screenshotVisuallyReviewed": true,
+      "screenshot": {
+        "path": "live-close-390.png",
+        "bytes": 56138,
+        "sha256": "1698a5b7d6fe074d558aecb70a603390101f5be6d20a3e40c726b06ae5975703"
+      }
+    },
+    {
+      "width": 320,
+      "tableOverflowPx": 125,
+      "refreshVerified": true,
+      "agentLinkVerified": true,
+      "agentJsonCompared": true,
+      "fundRows": 12,
+      "tableKeyboardFocus": true,
+      "pageHorizontalOverflow": false,
+      "pageErrors": [],
+      "screenshotVisuallyReviewed": true,
+      "screenshot": {
+        "path": "live-close-320.png",
+        "bytes": 50721,
+        "sha256": "ce0dc31e2f59d8393bb95015f5b211bc734610e89caab0b47ee9e0604a11d893"
+      }
+    }
+  ]
+}

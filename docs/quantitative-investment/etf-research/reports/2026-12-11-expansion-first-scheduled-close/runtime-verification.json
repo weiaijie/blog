@@ -1,0 +1,891 @@
+{
+  "day": "2026-12-11",
+  "scheduled": true,
+  "readyAt": "2026-12-11T09:30:03.209044+00:00",
+  "sourceRequests": 72,
+  "sourceRetries": 24,
+  "funds": 12,
+  "priceAgreement": 7,
+  "volumeAgreement": 12,
+  "verifiedCatalogs": 12,
+  "completeFundCount": 7,
+  "receiptManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+  "researchAdmission": false,
+  "sourceBundle": "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603",
+  "observedAtUtc": "2026-12-11T09:30:43.668357+00:00",
+  "scheduledRun": {
+    "day": "2026-12-11",
+    "phases": {
+      "close": {
+        "state": "captured",
+        "coverage": "partial",
+        "dueAt": "2026-12-11T17:30:00+08:00",
+        "readyAt": "2026-12-11T09:30:03.209044+00:00",
+        "receipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603"
+      },
+      "register": {
+        "state": "upcoming",
+        "coverage": null,
+        "dueAt": "2026-12-12T08:15:00+08:00",
+        "readyAt": null,
+        "receipt": null
+      }
+    },
+    "closeChecks": {
+      "510300": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_510300",
+              "requestedAt": "2026-12-11T09:30:00.695063+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_510300",
+              "requestedAt": "2026-12-11T09:30:00.695379+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_510300",
+              "requestedAt": "2026-12-11T09:30:00.695624+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 1097390930,
+          "tradedAmountCny": "4444856259"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "510300",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": true
+      },
+      "513500": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_513500",
+              "requestedAt": "2026-12-11T09:30:00.696721+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_513500",
+              "requestedAt": "2026-12-11T09:30:00.760121+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_513500",
+              "requestedAt": "2026-12-11T09:30:00.766562+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513500_20261211",
+              "requestedAt": "2026-12-11T09:30:02.156699+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513500_20261101",
+              "requestedAt": "2026-12-11T09:30:02.156880+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513500_20260912",
+              "requestedAt": "2026-12-11T09:30:02.157102+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513500_20260614",
+              "requestedAt": "2026-12-11T09:30:02.157338+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 86042685,
+          "tradedAmountCny": "215129062"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "513500",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 2,
+          "rows": [
+            {
+              "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_FB6F.pdf"
+            },
+            {
+              "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示及停复牌公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_5X6V.pdf"
+            }
+          ]
+        },
+        "marketEvidenceReady": true
+      },
+      "159920": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_159920",
+              "requestedAt": "2026-12-11T09:30:00.856584+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_159920",
+              "requestedAt": "2026-12-11T09:30:00.891161+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_159920",
+              "requestedAt": "2026-12-11T09:30:00.914461+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 205848100,
+          "tradedAmountCny": "266855334"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "cninfo",
+          "code": "159920",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": true
+      },
+      "511010": {
+        "threeSourceOhlc": false,
+        "receivedSources": [
+          "official",
+          "sina"
+        ],
+        "issues": [
+          "sohu: missing completed quote"
+        ],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_511010",
+              "requestedAt": "2026-12-11T09:30:00.973806+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_511010",
+              "requestedAt": "2026-12-11T09:30:00.997457+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_511010",
+              "requestedAt": "2026-12-11T09:30:01.096496+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511010_20261211",
+              "requestedAt": "2026-12-11T09:30:02.157634+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511010_20261101",
+              "requestedAt": "2026-12-11T09:30:02.193379+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511010_20260912",
+              "requestedAt": "2026-12-11T09:30:02.195323+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511010_20260614",
+              "requestedAt": "2026-12-11T09:30:02.195453+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 10887200,
+          "tradedAmountCny": "1545050696"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "511010",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": false
+      },
+      "510500": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_510500",
+              "requestedAt": "2026-12-11T09:30:01.126295+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_510500",
+              "requestedAt": "2026-12-11T09:30:01.137616+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_510500",
+              "requestedAt": "2026-12-11T09:30:01.158289+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 605351670,
+          "tradedAmountCny": "3938761775"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "510500",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": true
+      },
+      "512100": {
+        "threeSourceOhlc": false,
+        "receivedSources": [
+          "official",
+          "sina"
+        ],
+        "issues": [
+          "sohu: missing completed quote"
+        ],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_512100",
+              "requestedAt": "2026-12-11T09:30:01.232444+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_512100",
+              "requestedAt": "2026-12-11T09:30:01.234312+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_512100",
+              "requestedAt": "2026-12-11T09:30:01.291741+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_512100_20261211",
+              "requestedAt": "2026-12-11T09:30:02.195722+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_512100_20261101",
+              "requestedAt": "2026-12-11T09:30:02.223840+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_512100_20260912",
+              "requestedAt": "2026-12-11T09:30:02.224142+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_512100_20260614",
+              "requestedAt": "2026-12-11T09:30:02.232031+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 1702623197,
+          "tradedAmountCny": "4218561129"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "512100",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": false
+      },
+      "510880": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_510880",
+              "requestedAt": "2026-12-11T09:30:01.372901+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_510880",
+              "requestedAt": "2026-12-11T09:30:01.381327+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_510880",
+              "requestedAt": "2026-12-11T09:30:01.402283+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 113067778,
+          "tradedAmountCny": "386439982"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "510880",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": true
+      },
+      "513180": {
+        "threeSourceOhlc": false,
+        "receivedSources": [
+          "official",
+          "sina"
+        ],
+        "issues": [
+          "sohu: missing completed quote"
+        ],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_513180",
+              "requestedAt": "2026-12-11T09:30:01.449064+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_513180",
+              "requestedAt": "2026-12-11T09:30:01.476362+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_513180",
+              "requestedAt": "2026-12-11T09:30:01.508507+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513180_20261211",
+              "requestedAt": "2026-12-11T09:30:02.233460+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513180_20261101",
+              "requestedAt": "2026-12-11T09:30:02.259540+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513180_20260912",
+              "requestedAt": "2026-12-11T09:30:02.261540+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_513180_20260614",
+              "requestedAt": "2026-12-11T09:30:02.263709+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 6898560189,
+          "tradedAmountCny": "3016264560"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "513180",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": false
+      },
+      "513100": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_513100",
+              "requestedAt": "2026-12-11T09:30:01.628430+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_513100",
+              "requestedAt": "2026-12-11T09:30:01.638134+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_513100",
+              "requestedAt": "2026-12-11T09:30:01.640998+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 127719869,
+          "tradedAmountCny": "261554248"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "513100",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 2,
+          "rows": [
+            {
+              "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf"
+            },
+            {
+              "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf"
+            }
+          ]
+        },
+        "marketEvidenceReady": true
+      },
+      "511160": {
+        "threeSourceOhlc": false,
+        "receivedSources": [
+          "official",
+          "sina"
+        ],
+        "issues": [
+          "sohu: missing completed quote"
+        ],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_511160",
+              "requestedAt": "2026-12-11T09:30:01.699328+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_511160",
+              "requestedAt": "2026-12-11T09:30:01.711449+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_511160",
+              "requestedAt": "2026-12-11T09:30:01.712018+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511160_20261211",
+              "requestedAt": "2026-12-11T09:30:02.267798+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511160_20261101",
+              "requestedAt": "2026-12-11T09:30:02.292139+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511160_20260912",
+              "requestedAt": "2026-12-11T09:30:02.292499+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_511160_20260614",
+              "requestedAt": "2026-12-11T09:30:02.294369+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 316200,
+          "tradedAmountCny": "32438217"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "511160",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": false
+      },
+      "511130": {
+        "threeSourceOhlc": true,
+        "receivedSources": [
+          "official",
+          "sina",
+          "sohu"
+        ],
+        "issues": [],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_511130",
+              "requestedAt": "2026-12-11T09:30:01.810846+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_511130",
+              "requestedAt": "2026-12-11T09:30:01.846348+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_511130",
+              "requestedAt": "2026-12-11T09:30:01.854656+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 34304650,
+          "tradedAmountCny": "3894360284"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "511130",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": true
+      },
+      "518880": {
+        "threeSourceOhlc": false,
+        "receivedSources": [
+          "official",
+          "sina"
+        ],
+        "issues": [
+          "sohu: missing completed quote"
+        ],
+        "quoteChecks": {
+          "official": [
+            {
+              "name": "official_518880",
+              "requestedAt": "2026-12-11T09:30:01.898708+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sina": [
+            {
+              "name": "sina_518880",
+              "requestedAt": "2026-12-11T09:30:01.925430+00:00",
+              "httpStatus": 200,
+              "state": "present",
+              "latestDay": "2026-12-11"
+            }
+          ],
+          "sohu": [
+            {
+              "name": "sohu_518880",
+              "requestedAt": "2026-12-11T09:30:01.932432+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_518880_20261211",
+              "requestedAt": "2026-12-11T09:30:02.301155+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_518880_20261101",
+              "requestedAt": "2026-12-11T09:30:02.323148+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_518880_20260912",
+              "requestedAt": "2026-12-11T09:30:02.328707+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            },
+            {
+              "name": "sohu_518880_20260614",
+              "requestedAt": "2026-12-11T09:30:02.331609+00:00",
+              "httpStatus": 503,
+              "state": "transport_failed",
+              "latestDay": null
+            }
+          ]
+        },
+        "volume": {
+          "status": "confirmed",
+          "shares": 647710132,
+          "tradedAmountCny": "4831955884"
+        },
+        "catalogTransport": true,
+        "catalog": {
+          "status": "complete",
+          "provider": "sse",
+          "code": "518880",
+          "fromDate": "2026-12-11",
+          "through": "2026-12-11",
+          "count": 0,
+          "rows": []
+        },
+        "marketEvidenceReady": false
+      }
+    }
+  },
+  "scheduledPairs": 0,
+  "firstScheduledDay": null,
+  "service": {
+    "ActiveState": "inactive",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Fri 2026-12-11 17:30:00 CST",
+    "ExecMainExitTimestamp": "Fri 2026-12-11 17:30:03 CST",
+    "ExecMainStatus": "0"
+  },
+  "invocationId": "6d5109d0ac8048c3b7d2d166c1c7ee20",
+  "snapshotFiles": 78
+}

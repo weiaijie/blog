@@ -16,8 +16,9 @@ from etf_expansion_status import status
 from etf_research.admission import sessions_between
 from etf_research.exchange_calendar import BASE_PATH, calendar_at
 from etf_research.policy_events import TZ
-from etf_research.publication import create, seal
+from etf_research.publication import create, seal, verify_bundle
 from interactive_backtest import InputError
+from prepare_etf_expansion_receipts import prepare
 
 CALENDAR = calendar_at(ROOT, datetime(2026, 12, 11, 8, tzinfo=timezone.utc))
 REFERENCE = dict(comparisonSha256='reference-fixture', pairedCases=4, holdingsFunds=12, indexesVerified=1)
@@ -115,6 +116,25 @@ class ExpansionReviewTests(unittest.TestCase):
         self.assertEqual(stage['phases']['close']['coverage'], 'partial')
         self.assertEqual(stage['phases']['register']['state'], 'upcoming')
         self.assertFalse(stage['closeChecks']['513100']['marketEvidenceReady'])
+
+    def test_date_package_replays_actual_stage_and_remains_partial_before_registration(self):
+        day = self.days[0]
+        source, ready = self.receipt(day, 'close')
+        with TemporaryDirectory() as output, patch('prepare_etf_expansion_receipts.verify_close',
+                                                  return_value={'scheduled':True}) as replay:
+            package = Path(output)/'publication'
+            waiting = prepare(self.root, package, day, ready, require_pair=True)
+            self.assertEqual(waiting['status'], 'awaiting_receipts')
+            self.assertFalse(package.exists())
+            proof = prepare(self.root, package, day, ready)
+            self.assertEqual(proof['status'], 'prepared')
+            self.assertFalse(proof['completeScheduledPair'])
+            self.assertEqual(proof['scheduledAttempts'], 1)
+            self.assertTrue((package/'preparation.json').is_file())
+            verify_bundle(package/'project'/source.relative_to(self.root))
+            self.assertEqual(replay.call_count, 2)
+            with self.assertRaisesRegex(ValueError, 'new directory'):
+                prepare(self.root, package, day, ready)
 
     def test_missing_and_failed_scheduled_phases_remain_in_all_six_denominators(self):
         for i, day in enumerate(self.days):

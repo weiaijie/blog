@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import collect_etf_expansion as expansion
 from etf_expansion_status import completed_phases
 from etf_research.publication import read, verify_bundle
+from verify_etf_expansion_close import verify_registration
 
 
 class ExpansionCaptureTests(unittest.TestCase):
@@ -85,6 +86,17 @@ class ExpansionCaptureTests(unittest.TestCase):
                                          dict(official=json.dumps(official).encode(),sina=sina.encode()))
         self.assertEqual(result['status'], 'blocked')
         self.assertIn('range conflict', result['reason'])
+
+    def test_registration_archive_reproduces_and_manual_probe_stays_outside_clock(self):
+        snapshot = ROOT/'data/snapshots/etf-expansion-2026-12-10-register-20261211T071354Z-a6f72a52'
+        result = verify_registration(ROOT, snapshot)
+        self.assertEqual(result['day'], '2026-12-10')
+        self.assertEqual(result['sourceRequests'], 2)
+        self.assertEqual(len(result['coveredFundIntervals']), 12)
+        self.assertFalse(result['researchAdmission'])
+        self.assertFalse(result['scheduled'])
+        with self.assertRaisesRegex(ValueError, 'scope or clock'):
+            verify_registration(ROOT, snapshot, require_scheduled=True)
 
     def test_register_that_has_not_crossed_utc_is_rejected(self):
         clock = datetime(2026, 12, 10, 16, 59, tzinfo=timezone.utc)
