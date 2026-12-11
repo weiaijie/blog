@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+原 18 户已补登记 12 月 10 日和 11 日公开读回。两天分别从实际 GitHub 提交核验 42 个账号证据文件，以 Ubuntu 校时记录真实读回时刻。[读回登记](reports/2026-12-11-forward-readback-registration/README.md)
+
 纳指 ETF 已有两个独立历史区间。缺口前验证 544 个连续交易日、303 个一年窗口及 60 个两年窗口，缺口后继续查看原 167 个一年窗口。4 月 7 日量额差和 30 日真实运行验收继续核对。[本轮证据](reports/2026-12-11-nasdaq-pre-gap/README.md)
 
 跨境 ETF 的收盘变化可按同估值日净值与折溢价对账。已有两组港股 ETF 对照，保留美股 ETF 两项贡献的未知状态和盘后证据时间。[对账与证据口径](reports/2026-12-11-cross-border-close-attribution/README.md)
