@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11T16:21:31.342164+00:00",
+  "recoveredCommit": "84b9a6f5b077776c5112f7390725681559abdf25",
+  "restoredAndProductionBytesMatch": true,
+  "checks": {
+    "holdings-change": {
+      "path": "/api/v1/research/etf-expansion/holdings-change",
+      "responseSha256": "95965684ad7ab235ce642e02a7c9cdc41deefedcd3906eb677eda0418409713a",
+      "funds": 12,
+      "portfolios": 5,
+      "june": "2026-06-30",
+      "september": "2026-09-30"
+    },
+    "lookthrough": {
+      "path": "/api/v1/research/etf-expansion/lookthrough?asOf=2026-12-11&observedAt=2026-12-11T16%3A06%3A00%2B00%3A00&weights=510300%3A0.25%2C159920%3A0.25%2C511010%3A0.5",
+      "responseSha256": "6a9e967eb51ef33e3a8701c42ff071018ff834355a62d44829b0659d2931b6b5",
+      "periodEnd": "2026-09-30",
+      "requestedWeights": "510300:0.25,159920:0.25,511010:0.5"
+    },
+    "government-bonds": {
+      "path": "/api/v1/research/etf-expansion/government-bonds?asOf=2026-12-11&observedAt=2026-12-11T16%3A06%3A00%2B00%3A00",
+      "responseSha256": "4e1f4d89aedf6d509bfb11020924fc0b6807c4bce3a819a74d4ddca08c561cf2",
+      "verifiedIssues": 13,
+      "actualDurationYears": null
+    }
+  }
+}
