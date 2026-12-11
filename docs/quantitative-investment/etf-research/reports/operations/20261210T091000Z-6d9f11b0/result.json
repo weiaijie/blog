@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T09:10:00.666151+00:00",
+  "mode": "scheduled",
+  "operation": "reports/operations/20261210T091000Z-6d9f11b0",
+  "unfinished_prior_operations": [],
+  "systemd_trigger": {
+    "daily_timer": true,
+    "invocation_id": "5a282efb04554e528dfe344f991bbcd5",
+    "trigger_unix_usec": 1796768473715310,
+    "manager_clock": {
+      "timer": "etf-research-daily.timer",
+      "service": "etf-research-daily.service",
+      "invocation_id": "5a282efb04554e528dfe344f991bbcd5",
+      "last_trigger_usec": 1796893800573414,
+      "start_limit_interval_usec": 1200000000
+    },
+    "manager_clock_error": null,
+    "manager_clock_checked_at": "2026-12-10T09:10:00.665964+00:00"
+  },
+  "finished_at_utc": "2026-12-10T09:10:18.094873+00:00",
+  "phase": "success",
+  "exit_code": 0,
+  "result": {
+    "status": "published",
+    "bundle": "reports/daily/20261210T171001-45ec3e86",
+    "as_of": "2026-12-10",
+    "forward_sessions": 26
+  },
+  "error": null,
+  "account_through": "2026-12-10",
+  "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+  "account_changed": true,
+  "transport_version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+  "scheduler": {
+    "timer_enabled": "enabled",
+    "timer_active": "active",
+    "linger": "yes"
+  },
+  "last_success": {
+    "finished_at_utc": "2026-12-10T09:10:18.094873+00:00",
+    "operation": "reports/operations/20261210T091000Z-6d9f11b0",
+    "mode": "scheduled"
+  },
+  "account_before": {
+    "schema_version": 1,
+    "as_of": "2026-12-09",
+    "checkpoint": "reports/daily/20261209T171001-8d8457e7/forward_checkpoint.json",
+    "checkpoint_sha256": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+    "bundle": "reports/daily/20261209T171001-8d8457e7",
+    "dashboard": "reports/daily/20261209T171001-8d8457e7/site/index.html",
+    "research_config": "reports/daily/20261209T171001-8d8457e7/research.json",
+    "extensions_config": "reports/daily/20261209T171001-8d8457e7/risk_extensions_config.json",
+    "bundle_manifest_sha256": "32eac1579716ca32f5d315301e4ac50bd5e537ab8dfa69127e5351ca860fd727"
+  },
+  "account_after": {
+    "schema_version": 1,
+    "as_of": "2026-12-10",
+    "checkpoint": "reports/daily/20261210T171001-45ec3e86/forward_checkpoint.json",
+    "checkpoint_sha256": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+    "bundle": "reports/daily/20261210T171001-45ec3e86",
+    "dashboard": "reports/daily/20261210T171001-45ec3e86/site/index.html",
+    "research_config": "reports/daily/20261210T171001-45ec3e86/research.json",
+    "extensions_config": "reports/daily/20261210T171001-45ec3e86/risk_extensions_config.json",
+    "bundle_manifest_sha256": "37ab2ba390d47db8d2ff1333769a8302440ca0cd7985fd6d2c4e7ba32303e208"
+  }
+}

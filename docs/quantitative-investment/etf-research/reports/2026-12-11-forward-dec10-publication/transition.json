@@ -1,0 +1,40 @@
+{
+  "day": "2026-12-10",
+  "timer_extension_verified": true,
+  "operations": [
+    {
+      "status": "timer_published_new_sessions",
+      "bundle": "20261210T171001-45ec3e86",
+      "target": "2026-12-10",
+      "old_through": "2026-12-09",
+      "sessions_appended": [
+        "2026-12-10"
+      ],
+      "accounts": 18,
+      "prior_checkpoint": "d397b46d9250c3cc2f5e6529d52230a8378d7a65c99922f16bba406880e217dc",
+      "checkpoint": "5dd9f78a49da1bba33b8b9e2e51d98ecafb963e245180c0c2fbe59035aca2e9e",
+      "offline": false,
+      "prices": "20261210T171001-45ec3e86-prices",
+      "official": "20261210T171001-45ec3e86-official",
+      "prior_daily_rows": 450,
+      "new_daily_rows": 468,
+      "added_model_trades": 0,
+      "operation": "20261210T091000Z-6d9f11b0",
+      "mode": "scheduled",
+      "systemd_trigger": {
+        "daily_timer": true,
+        "invocation_id": "5a282efb04554e528dfe344f991bbcd5",
+        "trigger_unix_usec": 1796768473715310,
+        "manager_clock": {
+          "timer": "etf-research-daily.timer",
+          "service": "etf-research-daily.service",
+          "invocation_id": "5a282efb04554e528dfe344f991bbcd5",
+          "last_trigger_usec": 1796893800573414,
+          "start_limit_interval_usec": 1200000000
+        },
+        "manager_clock_error": null,
+        "manager_clock_checked_at": "2026-12-10T09:10:00.665964+00:00"
+      }
+    }
+  ]
+}
