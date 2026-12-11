@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+v9 已接入隔离运行包、接口与工作台的发布流程。默认构建仍选择 v8，实际登记前不生成正式发布标记。159920 两日份额已取到逐份原表。黄金 ETF 518880 工作台和 Agent 增加两期现货、延期、净额与租借披露，分母沿用报告期净值。[v9 预验收](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [逐份份额](reports/2026-12-12-159920-share-units/README.md) · [黄金原件与复算](reports/2026-12-12-518880-gold-asset-exposure/README.md)
+
 七个模型、四组基准的逐日起点版本对照已复用至 v9 准备入口。全量复算 v7→v8 的 22 个新增到期窗口与封存对照逐字节相同。v9 结果封存绑定同一候选的默认报告、实际登记和登记后公告正文复核。[同起点复算和命令](reports/2026-12-12-etf-v9-isolated-change/README.md)
 
 12 月 12 日 03:25 重新收报核对六份官方公告目录和四份正文，目录和正文均与原件一致。新增跨登记后的真实收报和候选绑定检查。同周期的恒生 ETF 盘中 IOPV 与正式净值使用不同汇率规则，实际盘中取价流水继续待证。上证红利同期指数权重仍未知。[公告重新收报](reports/2026-12-12-etf-v9-notice-refresh/README.md) · [恒生 ETF 估值规则](reports/2026-12-12-159920-close-pricing-rules/README.md) · [上证红利原件](reports/2026-12-12-sse-dividend-sgx-source-controls/README.md)

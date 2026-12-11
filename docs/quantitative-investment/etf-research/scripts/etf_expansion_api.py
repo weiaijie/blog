@@ -19,7 +19,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
-    'holdings-coverage',
+    'holdings-coverage', 'holdings-gold',
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-nested-hk',
     'holdings-nested-hk-september',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
@@ -55,7 +55,7 @@ NASDAQ_PRE_GAP = 'reports/2026-12-11-nasdaq-pre-gap/release'
 NASDAQ_PRE_GAP_MANIFEST_SHA = '289a7e45ed2b499cbfda56af575e40ed3a9b373696447b6b0e4643ee1cf56695'
 TIMED_ARCHIVED_STUDIES = {
     'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us',
-    'holdings-nested-hk', 'holdings-nested-hk-september',
+    'holdings-nested-hk', 'holdings-nested-hk-september', 'holdings-gold',
 }
 ARCHIVED_STUDIES = {
     'common-windows': (
@@ -73,6 +73,10 @@ ARCHIVED_STUDIES = {
     'holdings-change': (
         'reports/2026-12-11-etf-holdings-quarter-change/results.json',
         '17ee99a1da3a00bd7a55daa5c56baacf7746efc794b977e01d4b4349f94e9b29',
+    ),
+    'holdings-gold': (
+        'reports/2026-12-12-518880-gold-asset-exposure/results.json',
+        '9b5e87bb4fc6ef01ef75d1c88bcd821f43a17ef7518df72073bc0c6d70cf8c83',
     ),
     'holdings-direct': (
         'reports/2026-12-12-hk-h1-full-direct-equity/results.json',

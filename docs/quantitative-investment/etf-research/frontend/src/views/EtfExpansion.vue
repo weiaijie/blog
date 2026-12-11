@@ -4,6 +4,7 @@ import {getJson} from '../state';
 import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionHoldingsChanges from '../components/ExpansionHoldingsChanges.vue';
+import ExpansionGoldHoldings from '../components/ExpansionGoldHoldings.vue';
 import ExpansionDomesticDirect from '../components/ExpansionDomesticDirect.vue';
 import ExpansionHongKongDirect from '../components/ExpansionHongKongDirect.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
@@ -314,6 +315,8 @@ onBeforeUnmount(() => {
     <div v-show="section==='fund'">
       <ExpansionFundSnapshot v-if="fund" :code="fundCode" :fund="fund"
         :period-end="holdings.period_end" :index="index" :index-error="indexError" />
+      <ExpansionGoldHoldings v-if="section==='fund' && fund && fundCode==='518880'"
+        :as-of="holdings.as_of" :observed-at="holdings.observedAt" />
       <ExpansionHoldingsChanges v-if="fund" :code="fundCode" />
     </div>
     <div v-show="section==='portfolio'">

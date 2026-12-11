@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import {plan,savePlan,storedPlans,applyPlan,download,notice,setDataset} from '../state';
-import {parsePlan,agentManifest,datasets,symbols,names,models,type Plan} from '../domain';
+import {parsePlan,agentManifest,datasets,availableDatasets,symbols,names,models,type Plan} from '../domain';
 const emit=defineEmits<{done:[]}>();
 const error=ref(''),saved=ref<Plan[]>([]),selected=ref(''),link=ref('');
 function refresh(){try{saved.value=storedPlans();}catch(e){error.value=(e as Error).message;}}
@@ -24,7 +24,7 @@ function done(){attempt(()=>{parsePlan(plan);notice.value='研究设置已应用
   <p class="muted">本金、日期和费用由回测与比较共用。数据和模型约束仍由服务端核验。</p>
   <el-alert v-if="error" :title="error" type="error" :closable="false"/>
   <form class="settings-form" @submit.prevent="done">
-    <label>数据版本<select :value="plan.dataset" @change="changeDataset" name="dataset"><option v-for="(meta,key) in datasets" :key="key" :value="key">{{meta.label}} · 截至{{key.slice(-10)}}</option></select></label>
+    <label>数据版本<select :value="plan.dataset" @change="changeDataset" name="dataset"><option v-for="key in availableDatasets" :key="key" :value="key">{{datasets[key].label}} · 截至{{key.slice(-10)}}</option></select></label>
     <p class="muted">旧方案恢复时保留原样本。近期版按公告阻止停牌日开盘成交，不假设10:30补单；原历史报告与前瞻账户独立保留。</p>
     <label>方案名称<input v-model="plan.name" maxlength="80" name="plan-name" autocomplete="off"></label>
     <div class="two-col"><label>开始日期<input v-model="plan.start" type="date" name="start"></label><label>结束日期<input v-model="plan.end" type="date" name="end" :max="plan.dataset.slice(-10)" ></label></div>

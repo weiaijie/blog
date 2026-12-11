@@ -14,6 +14,7 @@ import 'element-plus/theme-chalk/el-alert.css';
 import './style.css';
 import './workbench.css';
 import App from './App.vue';
+import {v9Enabled} from './domain';
 const router = createRouter({history:createWebHashHistory(), routes:[
   {path:'/',component:()=>import('./views/Overview.vue'),meta:{title:'研究总览'}},
   {path:'/policy',component:()=>import('./views/PolicyResearch.vue'),meta:{title:'政策与市场研究'}},
@@ -28,6 +29,7 @@ const router = createRouter({history:createWebHashHistory(), routes:[
   {path:'/changes',component:()=>import('./views/DataChanges.vue'),meta:{title:'数据更新对比'}},
   {path:'/changes/nov20',component:()=>import('./views/DataChanges.vue'),props:{version:'nov20'},meta:{title:'11月20日版对比'}},
   {path:'/changes/dec10',component:()=>import('./views/DataChanges.vue'),props:{version:'dec10'},meta:{title:'12月10日版对比'}},
+  ...(v9Enabled?[{path:'/changes/dec11',component:()=>import('./views/DataChanges.vue'),props:{version:'dec11'},meta:{title:'12月11日版对比'}}]:[]),
   {path:'/changes/nov20-dec10',component:()=>import('./views/DataChanges.vue'),props:{version:'nov20-dec10'},meta:{title:'11月20日至12月10日版对比'}},
   {path:'/changes/attribution',component:()=>import('./views/NewWindows.vue'),meta:{title:'新增两年窗口归因'}},
   {path:'/reports',component:()=>import('./views/Reports.vue'),meta:{title:'研究报告'}},

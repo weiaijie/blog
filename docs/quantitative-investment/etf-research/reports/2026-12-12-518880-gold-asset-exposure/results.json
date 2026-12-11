@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "code": "518880",
+  "scope": "gold_spot_and_deferred_reporting_periods",
+  "periodEnd": "2026-09-30",
+  "periods": {
+    "2026-06-30": {
+      "source": {
+        "path": "reports/2026-12-11-etf-tracking-disclosures/sources/518880_interim2026.body",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/518880_20260831_BLZG.pdf",
+        "sha256": "839e02ee15dc6b7334ad1cfe91e0a899394bb572874c5172d4a2de875099c9c1",
+        "publishedDate": "2026-08-31",
+        "requestedAt": "2026-12-11T13:26:37.620551+00:00",
+        "receivedAt": null
+      },
+      "spotPage": 38,
+      "goldLeasing": {
+        "periodRegistrationFeeCny": "59200.00",
+        "periodEndLeasedOutAmountCny": null,
+        "periodEndLeasedOutQuantity": null,
+        "counterparties": null
+      },
+      "netAssetsCny": "86208039412.35",
+      "netAssetsPage": 6,
+      "spot": {
+        "code": "Au9999",
+        "disclosedRowCount": 1,
+        "reportedQuantity": "97662280",
+        "reportedQuantityUnit": "份",
+        "fairValueCny": "85848073988.40",
+        "fundNavFraction": "0.9958244564381262098739846914",
+        "reportedNavPercent": "99.58"
+      },
+      "spotAccountingPage": 22,
+      "derivativeAccounting": {
+        "scope": "gold_deferred_contract",
+        "carryingNetCny": "0.00",
+        "page": 23
+      },
+      "deferredContract": {
+        "code": "Au(T+D)",
+        "reportedPositionQuantity": "389000.00",
+        "positionSide": "long",
+        "marketValueCny": "338752870.00",
+        "fairValueChangeCny": "60586546.69",
+        "offsettableFuturesReceiptsCny": "60586546.69",
+        "marketValueToFundNavFraction": "0.003929481198147639432371508649"
+      },
+      "spotPlusSignedDeferredMarketValueCny": "86186826858.40",
+      "spotPlusSignedDeferredMarketValueToFundNavFraction": "0.9997539376362738493063562000",
+      "goldLeasingFeePage": 27
+    },
+    "2026-09-30": {
+      "source": {
+        "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/q3_518880.body",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/518880_20261027_GQGW.pdf",
+        "sha256": "1f72a2f50f936b94b61016447d4f5985efda2c5f383fd3d34117fcf996ac2cec",
+        "publishedDate": "2026-10-27",
+        "requestedAt": "2026-12-11T07:06:16.958892+00:00",
+        "receivedAt": null
+      },
+      "spotPage": 10,
+      "goldLeasing": {
+        "periodRegistrationFeeCny": null,
+        "periodEndLeasedOutAmountCny": null,
+        "periodEndLeasedOutQuantity": null,
+        "counterparties": null
+      },
+      "netAssetsCny": "102615562842.83",
+      "netAssetsPage": 3,
+      "spot": {
+        "code": "Au9999",
+        "disclosedRowCount": 1,
+        "reportedQuantity": "112854390",
+        "reportedQuantityUnit": "份",
+        "fairValueCny": "102395045134.80",
+        "fundNavFraction": "0.9978510305657266283674266269",
+        "reportedNavPercent": "99.79"
+      },
+      "spotAccountingPage": 8,
+      "derivativeAccounting": {
+        "scope": "all_financial_derivatives_allocation",
+        "printedAmount": "-",
+        "carryingNetCny": "0.00",
+        "page": 8
+      },
+      "deferredContract": null,
+      "spotPlusSignedDeferredMarketValueCny": null,
+      "spotPlusSignedDeferredMarketValueToFundNavFraction": null,
+      "goldLeasingFeePage": null
+    }
+  },
+  "checkedAt": "2026-12-11T19:36:28.691486+00:00"
+}

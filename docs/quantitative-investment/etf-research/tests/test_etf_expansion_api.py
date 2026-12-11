@@ -25,6 +25,7 @@ DIRECT_DOMESTIC_HOLDINGS = 'reports/2026-12-12-cn-h1-full-direct-equity/results.
 DIRECT_US_HOLDINGS = 'reports/2026-12-12-us-h1-full-direct-equity/results.json'
 NESTED_HK_HOLDINGS = 'reports/2026-12-12-hk-03088-interim-lookthrough/results.json'
 NESTED_HK_SEPTEMBER = 'reports/2026-12-12-hk-03088-september-top10/workbench.json'
+GOLD_HOLDINGS = 'reports/2026-12-12-518880-gold-asset-exposure/results.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
@@ -48,6 +49,32 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(encode(result),
                          encode(dict(sealed, status='verified', asOf='2026-12-12', observedAt=ready.isoformat())))
         return result
+
+    def test_gold_holdings_separate_market_value_book_net_and_unknown_lease_balance(self):
+        result = self.check_direct_holdings_release('holdings-gold', GOLD_HOLDINGS,
+                                                    '2026-12-11T19:36:28.691486+00:00')
+        self.assertEqual(result['code'], '518880')
+        june, september = (result['periods'][day] for day in ('2026-06-30', '2026-09-30'))
+        self.assertEqual((june['netAssetsCny'], september['netAssetsCny']),
+                         ('86208039412.35', '102615562842.83'))
+        self.assertEqual((june['spot']['fairValueCny'], september['spot']['fairValueCny']),
+                         ('85848073988.40', '102395045134.80'))
+        deferred = june['deferredContract']
+        self.assertEqual((deferred['positionSide'], deferred['reportedPositionQuantity'],
+                          deferred['marketValueCny']), ('long', '389000.00', '338752870.00'))
+        self.assertEqual(deferred['fairValueChangeCny'], '60586546.69')
+        self.assertEqual(deferred['offsettableFuturesReceiptsCny'], '60586546.69')
+        self.assertEqual(june['derivativeAccounting']['carryingNetCny'], '0.00')
+        self.assertEqual(june['spotPlusSignedDeferredMarketValueCny'], '86186826858.40')
+        self.assertEqual(september['derivativeAccounting']['printedAmount'], '-')
+        self.assertIsNone(september['deferredContract'])
+        self.assertIsNone(september['spotPlusSignedDeferredMarketValueCny'])
+        self.assertEqual(june['goldLeasing']['periodRegistrationFeeCny'], '59200.00')
+        self.assertIsNone(september['goldLeasing']['periodRegistrationFeeCny'])
+        for period in (june, september):
+            self.assertIsNone(period['goldLeasing']['periodEndLeasedOutAmountCny'])
+            self.assertIsNone(period['goldLeasing']['periodEndLeasedOutQuantity'])
+            self.assertIsNone(period['goldLeasing']['counterparties'])
 
     def test_direct_holdings_respect_cutoff_and_preserve_interim_scope(self):
         result = self.check_direct_holdings_release('holdings-direct', DIRECT_HOLDINGS,

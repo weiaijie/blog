@@ -1,0 +1,92 @@
+"""Validate staged runtime bytes using the real, previously published v8 control."""
+from datetime import date
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import dec09_market_data
+import dec11_release_provider as provider
+import prepare_etf_v9_release as package
+import recent_backtest as api
+from etf_research.policy_events import instant
+from etf_research.publication import create, read, seal, sha
+
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRATION = dict(receipt='etf-expansion-2026-12-11-register-20261212T001500Z-1234abcd',
+                    readyAt='2026-12-12T00:15:04+00:00', manifestSha256='a' * 64)
+AT = instant('2026-12-12T01:00:00+00:00')
+VERSION = 'verified-2026-12-10'  # Existing published data, deliberately outside the v9 release.
+CANDIDATE = 'b' * 64
+
+
+class Dec11ReleaseRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.folder = self.root / 'reports/fixture/runtime'
+        notices = self.root / 'reports/fixture/notices'
+        verified_notice = dict(registration=REGISTRATION, marketDay='2026-12-10', readyAt='2026-12-12T00:35:00+00:00',
+                               postRegistrationNoticeGate=True)
+        create(notices / 'verification.json', verified_notice)
+        seal(notices)
+        audit = dict(registration=dict(receiptManifestSha256=REGISTRATION['manifestSha256'], readyAt=REGISTRATION['readyAt']),
+                     researchAdmission=False, replayVersionPublished=False)
+        volumes = {'510300': 'test-only'}
+        create(self.folder / 'admission.json', audit)
+        create(self.folder / 'volume.json', volumes)
+        for filename in provider.REPORTS.values():
+            result = read(ROOT / 'reports/2026-12-11-dec10-replay' / filename)
+            result['dataVersion'] = 'isolated-2026-12-10-' + CANDIDATE
+            create(self.folder / filename, result)
+        (self.folder / 'comparison.json').write_bytes(
+            (ROOT / 'reports/2026-12-11-dec10-version-change/comparison.json').read_bytes())
+        create(self.folder / 'release.json', dict(
+            schemaVersion=1, state='isolated_release_prepared', profile=VERSION, through='2026-12-10',
+            registration={key: REGISTRATION[key] for key in ('receipt', 'readyAt')},
+            candidateManifestSha256=CANDIDATE, sourceRegisterManifestSha256=REGISTRATION['manifestSha256'],
+            defaultsManifestSha256='c' * 64, noticeRefreshManifestSha256=sha(notices / 'manifest.json'),
+            comparisonManifestSha256='d' * 64, observedAt='2026-12-12T00:50:00+00:00',
+            researchAdmission=False, replayVersionPublished=False,
+            runtimeFileSha256={name: sha(self.folder / name) for name in provider.MEMBERS},
+        ))
+        seal(self.folder)
+        self.marker = dict(schemaVersion=1, profile=VERSION, releaseDirectory='reports/fixture/runtime',
+                           releaseManifestSha256=sha(self.folder / 'manifest.json'),
+                           noticeRefreshDirectory='reports/fixture/notices')
+        for repl in (patch.object(provider, 'DEC11', VERSION), patch.object(provider, 'THROUGH', date(2026, 12, 10)),
+                     patch.object(package, 'previous', dec09_market_data),
+                     patch.object(provider.dec11_market_data, 'admitted', return_value=((), audit, ({}, volumes))),
+                     patch.object(provider, 'verify', return_value=verified_notice)):
+            repl.start()
+            self.addCleanup(repl.stop)
+
+    def test_preserves_metrics_and_changes_only_served_profile_fields(self):
+        release = provider.verify_release(self.root, self.marker, AT)
+        self.assertTrue(release.inputs[1]['researchAdmission'])
+        self.assertTrue(release.inputs[1]['replayVersionPublished'])
+        self.assertIs(read(self.folder / 'admission.json')['researchAdmission'], False)
+        with patch.object(provider, 'runtime', return_value=release):
+            for operation, filename in provider.REPORTS.items():
+                expected = read(ROOT / 'reports/2026-12-11-dec10-replay' / filename)
+                self.assertEqual(provider.default_report(operation, expected['parameters']), expected)
+            self.assertEqual(provider.report(), json.loads((self.folder / 'comparison.json').read_bytes()))
+
+    def test_runtime_rejects_a_changed_member_or_early_cutoff(self):
+        with self.assertRaisesRegex(ValueError, 'assembled outside'):
+            provider.verify_release(self.root, self.marker, instant('2026-12-12T00:49:59+00:00'))
+        (self.folder / 'comparison.json').write_text('{}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Bundle hash mismatch'):
+            provider.verify_release(self.root, self.marker, AT)
+
+    def test_normal_api_requires_the_matching_provider_and_defaults(self):
+        expected = read(ROOT / 'reports/2026-12-11-dec10-replay/default-methods.json')
+        with (patch.object(api, 'DEC11', VERSION), patch.object(api, 'data_module', return_value=provider),
+              patch.object(provider, 'admitted', return_value=((), {}, ())),
+              patch.object(provider, 'default_report', return_value=expected) as load):
+            actual = api.calculate('method-windows', expected['parameters'], VERSION)
+            self.assertEqual(actual, expected)
+            load.assert_called_once_with('method-windows', expected['parameters'])

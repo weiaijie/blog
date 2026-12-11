@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref,computed,defineAsyncComponent,watch,onBeforeUnmount} from 'vue';
 import {plan,getJson,download,setDataset} from '../state';
-import {parsePlan,replayParams,endpoint,apiUrl,money,pct,names,models,datasets,symbols,type Dataset,type Replay} from '../domain';
+import {parsePlan,replayParams,endpoint,apiUrl,money,pct,names,models,datasets,availableDatasets,symbols,type Dataset,type Replay} from '../domain';
 import DayDetail from '../components/DayDetail.vue';
 const Chart=defineAsyncComponent(()=>import('../components/Chart.vue'));
 const data=ref<Replay>(),shown=ref(0),selected=ref(''),symbol=ref('510300'),error=ref(''),busy=ref(false),auto=ref(false),url=ref('');let controller:AbortController|undefined;let generation=0;
@@ -35,7 +35,7 @@ const rules=computed(()=>plan.model==='allocation'?'按组合A配比生成目标
     <h2>回测参数</h2>
     <div class="replay-fields">
       <label>回测模型<select v-model="plan.model" name="replay-model"><option v-for="(name,key) in models" :key="key" :value="key">{{name}}</option></select></label>
-      <label>行情版本<select :value="plan.dataset" name="replay-dataset" @change="setDataset(($event.target as HTMLSelectElement).value as Dataset)"><option v-for="(value,key) in datasets" :key="key" :value="key">{{value.label}} · {{key.slice(-5)}}</option></select></label>
+      <label>行情版本<select :value="plan.dataset" name="replay-dataset" @change="setDataset(($event.target as HTMLSelectElement).value as Dataset)"><option v-for="key in availableDatasets" :key="key" :value="key">{{datasets[key].label}} · {{key.slice(-5)}}</option></select></label>
       <label>回测起始日<input v-model="plan.start" type="date" name="replay-start"></label>
       <label>回测截止日<input v-model="plan.end" type="date" name="replay-end" :max="plan.dataset.slice(-10)"></label>
       <label>回测本金（元）<input :value="plan.capital" type="number" name="replay-capital" min="1" max="1000000000" step="0.01" @input="plan.capital=($event.target as HTMLInputElement).value"></label>

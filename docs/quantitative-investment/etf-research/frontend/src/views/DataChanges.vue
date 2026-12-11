@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref,computed,nextTick,onBeforeUnmount,watch} from 'vue';
 import {getJson,download} from '../state';
-import {money,pct,apiUrl,type Decimal,type Replay,type Point,type Attribution,type Gap} from '../domain';
+import {money,pct,apiUrl,v9Enabled,type Decimal,type Replay,type Point,type Attribution,type Gap} from '../domain';
 import Chart from '../components/Chart.vue';import DayDetail from '../components/DayDetail.vue';import AttributionTable from '../components/AttributionTable.vue';
 interface Metrics{count:number;profitable:number;reached:number;worstPnl:Decimal;profitRate:Decimal;targetRate:Decimal;worstStart:string;worstEnd:string;worstCase:string}
 interface NewWindow{start:string;end:string;pnl:Decimal;annualized_return:Decimal;case:string;haltEffectPnl:Decimal;blockedOrders:number;withoutHaltAnnualizedReturn?:Decimal;haltTargetDelta?:number}
@@ -14,6 +14,7 @@ const versions = {
   nov12:{path:'/changes',endpoint:'/api/v2/backtest/data-change',oldThrough:'2026-10-30',newThrough:'2026-11-12',sessions:9,link:'查看11月12日版对比'},
   nov20:{path:'/changes/nov20',endpoint:'/api/v3/backtest/data-change',oldThrough:'2026-11-12',newThrough:'2026-11-20',sessions:6,link:'查看11月20日版对比'},
   dec10:{path:'/changes/dec10',endpoint:'/api/v8/backtest/data-change',oldThrough:'2026-12-09',newThrough:'2026-12-10',sessions:1,link:'12月9日 → 12月10日对比'},
+  dec11:{path:'/changes/dec11',endpoint:'/api/v9/backtest/data-change',oldThrough:'2026-12-10',newThrough:'2026-12-11',sessions:1,link:'12月10日 → 12月11日对比'},
   'nov20-dec10':{path:'/changes/nov20-dec10',endpoint:'/api/v8/backtest/data-change-from-nov20',
     oldThrough:'2026-11-20',newThrough:'2026-12-10',sessions:14,link:'11月20日 → 12月10日对比'},
 } as const;
@@ -82,8 +83,8 @@ const precisePct=(value:Decimal)=>(100*Number(value)).toFixed(6)+'%';
    <h1>新增{{newSessions}}{{props.version==='nov12'?'天':'个交易日'}}，结果改变了什么</h1>
    <p>{{monthDay(oldThrough)}}版 → {{monthDay(newThrough)}}版。每个账户从{{money(report?.capital??'100000')}}元开始，使用基准费用。</p>
    <nav class="version-links" aria-label="数据版本对比">
-    <template v-for="item in versions" :key="item.path">
-     <RouterLink v-if="item.path!==version.path" :to="item.path">{{item.link}}</RouterLink>
+    <template v-for="(item,key) in versions" :key="item.path">
+     <RouterLink v-if="item.path!==version.path&&(key!=='dec11'||v9Enabled)" :to="item.path">{{item.link}}</RouterLink>
     </template>
    </nav>
   </div>

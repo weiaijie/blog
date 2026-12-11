@@ -10,7 +10,7 @@ import method_windows
 import factor_lab
 import entry_hold
 import entry_hold_study_api
-from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, DEC09, DEC10, API_VERSIONS, data_module, using
+from research_profile import RECENT, LATEST, NOV23, NOV26, NOV27, DEC09, DEC10, DEC11, API_VERSIONS, data_module, using
 
 REPORT = Path(__file__).resolve().parents[1]/'reports/2026-11-13-recent-data'
 DEFAULT_ARCHIVES = {
@@ -91,7 +91,7 @@ def options(profile=RECENT):
                       lowTurnoverEntriesEndpoint=prefix+'/entry-hold-study-entries',
                       lowTurnoverDetailEndpoint=prefix+'/entry-hold-study-detail',
                       lowTurnoverDefaults={'scope': 'extended', 'fees': 'base'})
-    if profile in (RECENT, LATEST):
+    if profile in (RECENT, LATEST, DEC11):
         result.update(dataChangeEndpoint=prefix+'/data-change',dataChangeDetailEndpoint=prefix+'/data-change-detail')
     if profile == RECENT:
         result.update(newWindowAttributionEndpoint=prefix+'/new-window-attribution',
@@ -121,6 +121,14 @@ def calculate(operation, params, profile=RECENT):
         raise work.InputError('入场与持有实验使用 2026-11-27 版数据。')
     provider = data_module(profile)
     end = provider.THROUGH
+    if profile != RECENT:
+        provider.admitted()
+    if operation not in OPERATIONS:
+        raise work.InputError('不支持的研究操作。')
+    defaults = {'method-windows':method_windows.DEFAULTS,'technical-factors':factor_lab.DEFAULTS}.get(operation)
+    is_default = defaults is not None and params == dict(defaults,end=str(end))
+    if profile == DEC11 and is_default:
+        return provider.default_report(operation, params)
     archive, folder = {
         RECENT: (DEFAULT_ARCHIVES, REPORT),
         LATEST: (LATEST_ARCHIVES, LATEST_REPORT),
@@ -129,13 +137,9 @@ def calculate(operation, params, profile=RECENT):
         NOV27: (NOV27_ARCHIVES, NOV27_REPORT),
         DEC09: (DEC09_ARCHIVES, DEC09_REPORT),
         DEC10: (DEC10_ARCHIVES, DEC10_REPORT),
+        DEC11: ({}, None),
     }[profile]
-    if profile != RECENT:
-        provider.admitted()
-    if operation not in OPERATIONS:
-        raise work.InputError('不支持的研究操作。')
-    defaults = {'method-windows':method_windows.DEFAULTS,'technical-factors':factor_lab.DEFAULTS}.get(operation)
-    if operation in archive and defaults is not None and params == dict(defaults,end=str(end)):
+    if operation in archive and is_default:
         if profile == RECENT:
             provider.admitted()
             provider.volumes()
