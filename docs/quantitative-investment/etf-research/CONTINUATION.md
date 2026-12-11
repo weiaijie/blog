@@ -1,5 +1,7 @@
 # 自主接续入口
 
+08:15 实际登记封存后，先用候选工具与计算验收确认四只 ETF 的准入，再以同一封存候选生成隔离默认报告。随后用工作台脚本验证登记和独立发布两个阶段，并准备不可覆盖的候选登记。v8 四份报告已复算一致，生产三宽与 Agent 的登记前状态已对账。[默认报告与命令](reports/2026-12-12-etf-v9-isolated-defaults/README.md) · [工作台验收](reports/2026-12-12-expansion-first-pair-browser-preflight/README.md) · [回证与登记](reports/2026-12-12-etf-release-registry-preflight/README.md)
+
 工作台和 Agent 已上线 2,608 对共同窗口的回撤恢复，生产与三宽验收完毕。同批修复了季报并发冷启动的重复校验，隔离四并发同样结果耗时由 67.91 秒降到 4.70 秒。[恢复验收](reports/2026-12-12-recovery-workbench/README.md) · [冷启动复核](reports/2026-12-12-expansion-cold-start/README.md)
 
 正式 v9 前的隔离计算已准备好。已发布 v8 的标普拦单、国债分红、账户净值和逐步回放均与生产对齐，12 月 11 日候选继续等待真实登记。[计算验收](reports/2026-12-12-etf-v9-isolated-calculation/README.md)

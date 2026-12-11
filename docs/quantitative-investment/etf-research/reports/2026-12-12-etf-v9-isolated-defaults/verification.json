@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "gitReference": {
+    "commit": "2dd07c7dc11ec3376fa5535fe0cb5ec512690e4a",
+    "checkedAt": "2026-12-11T19:00:22.835679+00:00",
+    "files": {
+      "default-methods.json": {
+        "blob": "0ba8de9043de35015dbe23190f1ab9f35d8dc6d8",
+        "sha256": "fbb1253d1bbc5d65d19449585974ee4fb5112483637389a368642ccb60a43f4c",
+        "bytes": 1701
+      },
+      "default-technical.json": {
+        "blob": "1969f80e253e7b7ba7c735a51dbcfb3c9463d429",
+        "sha256": "bd44b19b90400b49a62dcb0f1985d9ff58729e74431ab7a22e089d073923d91e",
+        "bytes": 3536
+      },
+      "admission.json": {
+        "blob": "349c25d1830ef2639c4ba045c1c49cf482c60722",
+        "sha256": "0e93c39ec4a726d95179c43133dda8c52787ed71a7cb8fb911ed63d0f661aea2",
+        "bytes": 13053
+      },
+      "volume.json": {
+        "blob": "e6044513328aaa169862d6425b380ae9c66e0583",
+        "sha256": "7d681f124b3faf052d71e0e3739bc977f313a0262528ba94024d649f3ca59a3c",
+        "bytes": 213
+      }
+    }
+  },
+  "publishedV8": {
+    "state": "published_v8_defaults_reproduced",
+    "profile": "verified-2026-12-10",
+    "through": "2026-12-10",
+    "deterministicFiles": {
+      "admission.json": "0e93c39ec4a726d95179c43133dda8c52787ed71a7cb8fb911ed63d0f661aea2",
+      "volume.json": "7d681f124b3faf052d71e0e3739bc977f313a0262528ba94024d649f3ca59a3c",
+      "default-methods.json": "fbb1253d1bbc5d65d19449585974ee4fb5112483637389a368642ccb60a43f4c",
+      "default-technical.json": "bd44b19b90400b49a62dcb0f1985d9ff58729e74431ab7a22e089d073923d91e"
+    },
+    "productionOptionsSha256": "9b39a5f4f535eeb23141f4e4f8f06e66f163d3f04df7d73caa2c8801ac865ca9"
+  },
+  "elapsedSeconds": {
+    "method-windows": 265.861,
+    "technical-factors": 31.396
+  },
+  "productionReadOnlyDefaults": {
+    "checkedAt": "2026-12-11T18:59:58.810141+00:00",
+    "productionDefaults": {
+      "method-windows": {
+        "httpStatus": 200,
+        "responseSha256": "fbb1253d1bbc5d65d19449585974ee4fb5112483637389a368642ccb60a43f4c",
+        "byteCount": 1701,
+        "through": "2026-12-10"
+      },
+      "technical-factors": {
+        "httpStatus": 200,
+        "responseSha256": "bd44b19b90400b49a62dcb0f1985d9ff58729e74431ab7a22e089d073923d91e",
+        "byteCount": 3536,
+        "through": "2026-12-10"
+      }
+    }
+  },
+  "isolatedV9": {
+    "through": "2026-12-11",
+    "observedAt": "2026-12-11T18:59:21.552110+00:00",
+    "registration": {
+      "state": "upcoming",
+      "coverage": null,
+      "dueAt": "2026-12-12T08:15:00+08:00",
+      "readyAt": null,
+      "receipt": null
+    },
+    "researchAdmission": false,
+    "replayVersionPublished": false,
+    "state": "awaiting_scheduled_registration"
+  },
+  "v9DefaultsCreated": false,
+  "tested": 3,
+  "inputSha256": {
+    "v8-reproduction.json": "8a80028aaa1436caa4974faa8ff75c0cc3157205104fb0428564d9c3e05e5c02",
+    "v9-waiting.json": "b4ec30c787b07a7428c51f9452669e67ca338eb015b704f527836a7a01c46e55",
+    "production-default-readback.json": "9d4b5c2782243b895699c22d3ec2c28967e538274c7b85b0625c94421a4af532"
+  }
+}

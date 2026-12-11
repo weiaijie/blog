@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "benchmarkCode": "950175",
+  "fundCode": "511130",
+  "period": {
+    "anchor": "2025-12-31",
+    "through": "2026-06-30",
+    "expectedMarks": 117,
+    "expectedDailyReturns": 116
+  },
+  "sourceObservedThrough": "2026-12-11T18:58:29.557809+00:00",
+  "targetFineOfficialDailySeries": null,
+  "officialSamePeriodAnnualizedTrackingErrorPct": null,
+  "documentedOfficialIndexTransfer": {
+    "request": "sse-is124-revision",
+    "version": "3.20",
+    "coverDate": "2026-03",
+    "pdfPage": 81,
+    "printedPage": 75,
+    "section": "3.15",
+    "delivery": "MDGW",
+    "filePattern": "csiYYYYMMDD.txt",
+    "publisher": "上海证券交易所转发中证指数公司",
+    "documentedPrecisionFor950175": null,
+    "observed950175Files": 0
+  },
+  "publishedExternalContexts": [
+    {
+      "request": "morningstar",
+      "asOf": "2026-11-30",
+      "window": "近一年",
+      "reportedTrackingErrorPct": "0.69",
+      "benchmark": "上证30年期国债指数",
+      "alternativeCategoryBenchmark": "中证国债及政策性金融债指数",
+      "alternativeReportedTrackingErrorPct": "2.78",
+      "usedForHalfYear": false
+    },
+    {
+      "request": "eastmoney-feature",
+      "asOf": "2026-12-11",
+      "window": null,
+      "reportedAnnualizedTrackingErrorPct": "0.77",
+      "benchmark": "上证30年期国债指数",
+      "usedForHalfYear": false
+    }
+  ],
+  "requests": [
+    {
+      "name": "ft-950175-sh",
+      "url": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=950175.SH&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "requestedAt": "2026-12-11T18:57:22.481897+00:00",
+      "observedAt": "2026-12-11T18:57:23.204526+00:00",
+      "httpStatus": 400,
+      "urlFinal": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=950175.SH&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "byteCount": 74,
+      "sha256": "eedeed73180ab99613e3f4b881c761f329d8cd4ea6c90b0b15a5c63479f19e77",
+      "archivedAs": "ft-950175-sh.body"
+    },
+    {
+      "name": "ft-950175-csi",
+      "url": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=950175.CSI&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "requestedAt": "2026-12-11T18:57:22.482903+00:00",
+      "observedAt": "2026-12-11T18:57:23.199855+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=950175.CSI&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "byteCount": 42,
+      "sha256": "17d23d0db7da15eb43d6534270daf62f55b786837fac25daec2b5d8c9638840b",
+      "archivedAs": "ft-950175-csi.body"
+    },
+    {
+      "name": "ft-950175-bare",
+      "url": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=950175&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "requestedAt": "2026-12-11T18:57:22.483897+00:00",
+      "observedAt": "2026-12-11T18:57:23.182812+00:00",
+      "httpStatus": 400,
+      "urlFinal": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=950175&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "byteCount": 109,
+      "sha256": "e4f2e4ac1d7c355b252753741934810e9bdf756fa2ad206ba4c4e1ff689c8edc",
+      "archivedAs": "ft-950175-bare.body"
+    },
+    {
+      "name": "ft-000300-control",
+      "url": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=000300.SH&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "requestedAt": "2026-12-11T18:57:22.483897+00:00",
+      "observedAt": "2026-12-11T18:57:23.223399+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks?symbol=000300.SH&interval_unit=day&adjust_kind=none&since_ts_millis=1767110400000&until_ts_millis=1782835199000&limit=130",
+      "byteCount": 21926,
+      "sha256": "36e22bf683c02ba3939cf6b598ded77d57a6311b2d9e02086b109c619887099d",
+      "archivedAs": "ft-000300-control.body"
+    },
+    {
+      "name": "ft-index-doc",
+      "url": "https://market.ft.tech/gateway/doc/pages/gr2q0bjx.md",
+      "requestedAt": "2026-12-11T18:57:22.483897+00:00",
+      "observedAt": "2026-12-11T18:57:23.199855+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://market.ft.tech/gateway/doc/pages/gr2q0bjx.md",
+      "byteCount": 4884,
+      "sha256": "4ce3dc9da6e1389d28621138369fc018374568a80977b3549e01191da536962d"
+    },
+    {
+      "name": "ths-950175",
+      "url": "https://d.10jqka.com.cn/v6/line/hs_950175/01/last1200.js",
+      "requestedAt": "2026-12-11T18:57:22.484897+00:00",
+      "observedAt": "2026-12-11T18:57:22.955068+00:00",
+      "httpStatus": 404,
+      "urlFinal": "https://d.10jqka.com.cn/v6/line/hs_950175/01/last1200.js",
+      "byteCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archivedAs": "ths-950175.body"
+    },
+    {
+      "name": "lix-fund-fitting",
+      "url": "https://www.lixinger.com/equity/fund/detail/sh/511130/511130/valuation/fitting",
+      "requestedAt": "2026-12-11T18:57:22.484897+00:00",
+      "observedAt": "2026-12-11T18:57:23.039286+00:00",
+      "httpStatus": 403,
+      "urlFinal": "https://www.lixinger.com/equity/fund/detail/sh/511130/511130/valuation/fitting",
+      "byteCount": 163,
+      "sha256": "a5f81402d925689a576fc1b45bb252ba7ffd5d20e8b7b9aa444518aed9e6763b",
+      "archivedAs": "lix-fund-fitting.body"
+    },
+    {
+      "name": "lix-index-catalog",
+      "url": "https://www.lixinger.com/equity/index/detail/sh/950175/950175",
+      "requestedAt": "2026-12-11T18:57:22.485898+00:00",
+      "observedAt": "2026-12-11T18:57:23.042161+00:00",
+      "httpStatus": 403,
+      "urlFinal": "https://www.lixinger.com/equity/index/detail/sh/950175/950175",
+      "byteCount": 163,
+      "sha256": "a5f81402d925689a576fc1b45bb252ba7ffd5d20e8b7b9aa444518aed9e6763b",
+      "archivedAs": "lix-fund-fitting.body"
+    },
+    {
+      "name": "lix-index-api-doc",
+      "url": "https://www.lixinger.com/api/open-api/html-doc/cn/index/candlestick",
+      "requestedAt": "2026-12-11T18:57:22.485898+00:00",
+      "observedAt": "2026-12-11T18:57:24.828545+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.lixinger.com/api/open-api/html-doc/cn/index/candlestick",
+      "byteCount": 7463,
+      "sha256": "8d946d2fb12ed90d5a37fc028f6fa7765224521dab39ea41c01f7d33094477d3"
+    },
+    {
+      "name": "sse-is124-may",
+      "url": "https://www.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "requestedAt": "2026-12-11T18:57:22.486897+00:00",
+      "observedAt": "2026-12-11T18:57:22.961122+00:00",
+      "httpStatus": 404,
+      "urlFinal": "https://www.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "byteCount": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "archivedAs": "sse-is124-may.body"
+    },
+    {
+      "name": "morningstar",
+      "url": "https://www.morningstar.cn/fund/511130.html",
+      "requestedAt": "2026-12-11T18:57:22.955641+00:00",
+      "observedAt": "2026-12-11T18:57:24.102490+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.morningstar.cn/fund/511130.html",
+      "byteCount": 391411,
+      "sha256": "ada68e254b075248747d0bcfd593baecb8d5d0b0a67cbb5b2f0ac357ddd3fe29"
+    },
+    {
+      "name": "eastmoney-feature",
+      "url": "https://fundf10.eastmoney.com/tsdata_511130.html",
+      "requestedAt": "2026-12-11T18:57:22.961733+00:00",
+      "observedAt": "2026-12-11T18:57:23.176058+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://fundf10.eastmoney.com/tsdata_511130.html",
+      "byteCount": 55673,
+      "sha256": "7d849eb37f045d674fb6a65dd2071d5159da04246146549f09aceb4227a2c796"
+    },
+    {
+      "name": "db-catalog-950175",
+      "url": "https://api.databull.cn/cn/index/list?keyword=950175&page=1&page_size=5",
+      "requestedAt": "2026-12-11T18:58:28.584631+00:00",
+      "observedAt": "2026-12-11T18:58:29.082909+00:00",
+      "httpStatus": 401,
+      "urlFinal": "https://api.databull.cn/cn/index/list?keyword=950175&page=1&page_size=5",
+      "byteCount": 117,
+      "sha256": "9ac6caae3124837fbd59c7802434d4dd2268e0de892a9a4ac5c2a9b4da5d762a",
+      "emptyReason": null,
+      "archivedAs": "db-catalog-950175.body"
+    },
+    {
+      "name": "db-950175",
+      "url": "https://api.databull.cn/cn/index/history?index_code=950175&start_date=20251231&end_date=20260630",
+      "requestedAt": "2026-12-11T18:58:28.585630+00:00",
+      "observedAt": "2026-12-11T18:58:29.086604+00:00",
+      "httpStatus": 401,
+      "urlFinal": "https://api.databull.cn/cn/index/history?index_code=950175&start_date=20251231&end_date=20260630",
+      "byteCount": 117,
+      "sha256": "9ac6caae3124837fbd59c7802434d4dd2268e0de892a9a4ac5c2a9b4da5d762a",
+      "emptyReason": null,
+      "archivedAs": "db-catalog-950175.body"
+    },
+    {
+      "name": "db-000300",
+      "url": "https://api.databull.cn/cn/index/history?index_code=000300&start_date=20260629&end_date=20260630",
+      "requestedAt": "2026-12-11T18:58:28.585630+00:00",
+      "observedAt": "2026-12-11T18:58:29.089758+00:00",
+      "httpStatus": 401,
+      "urlFinal": "https://api.databull.cn/cn/index/history?index_code=000300&start_date=20260629&end_date=20260630",
+      "byteCount": 117,
+      "sha256": "9ac6caae3124837fbd59c7802434d4dd2268e0de892a9a4ac5c2a9b4da5d762a",
+      "emptyReason": null,
+      "archivedAs": "db-catalog-950175.body"
+    },
+    {
+      "name": "db-history-doc",
+      "url": "https://www.databull.cn/docs/indices",
+      "requestedAt": "2026-12-11T18:58:28.585630+00:00",
+      "observedAt": "2026-12-11T18:58:29.164223+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.databull.cn/docs/indices",
+      "byteCount": 70489,
+      "sha256": "75f3b7ac2480bb14c8c639c15bc48aa12abed8562a9cfeafeebdf12b075bad6e",
+      "emptyReason": null
+    },
+    {
+      "name": "sse-is124-big5",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "requestedAt": "2026-12-11T18:58:28.586634+00:00",
+      "observedAt": "2026-12-11T18:58:29.038324+00:00",
+      "httpStatus": 404,
+      "urlFinal": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "byteCount": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "emptyReason": null,
+      "archivedAs": "sse-is124-may.body"
+    },
+    {
+      "name": "sse-is124-star",
+      "url": "https://star.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "requestedAt": "2026-12-11T18:58:28.586634+00:00",
+      "observedAt": "2026-12-11T18:58:28.938932+00:00",
+      "httpStatus": 404,
+      "urlFinal": "https://star.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "byteCount": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "emptyReason": null,
+      "archivedAs": "sse-is124-may.body"
+    },
+    {
+      "name": "sse-is124-revision",
+      "url": "https://www.sse.com.cn/services/tradingtech/development/c/10811034/files/4672a0a84fe044db9aaf4aad49ae364a.pdf",
+      "requestedAt": "2026-12-11T18:58:28.588636+00:00",
+      "observedAt": "2026-12-11T18:58:29.557809+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.sse.com.cn/services/tradingtech/development/c/10811034/files/4672a0a84fe044db9aaf4aad49ae364a.pdf",
+      "byteCount": 5010823,
+      "sha256": "8b3fabba13afac8979255865953b35d705d815600bc1da1e0981744f52022d16",
+      "emptyReason": null
+    }
+  ]
+}
