@@ -1,5 +1,6 @@
 """Exercise all six ETF review slots with isolated, explicitly synthetic receipts."""
 from datetime import date, datetime, time, timedelta, timezone
+from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile, copytree
 import sys
@@ -358,6 +359,10 @@ class ExpansionReviewTests(unittest.TestCase):
             _, cutoff = self.receipt(day, 'register')
         failed, _ = self.receipt(self.days[2], 'close', failed=True, manual=True, suffix='failed-manual')
         later, later_finished = self.receipt(self.days[5], 'register', manual=True, wait=900, suffix='late-manual')
+        unsealed, _ = self.receipt(self.days[3], 'close', manual=True, failed=True, suffix='unsealed-failure')
+        (unsealed/'manifest.json').unlink()
+        damaged, _ = self.receipt(self.days[4], 'close', manual=True, failed=True, suffix='damaged-manifest')
+        (damaged/'manifest.json').write_bytes(b'{')
         sealed_at = cutoff + timedelta(seconds=2)
         with TemporaryDirectory() as output:
             package = Path(output)/'publication'
@@ -370,7 +375,7 @@ class ExpansionReviewTests(unittest.TestCase):
             self.assertEqual(result['asOf'], cutoff.isoformat())
             self.assertEqual(result['contextDays'], [self.days[0].isoformat()])
             self.assertEqual(result['sealedAttemptBundles'], 12)
-            self.assertEqual(result['startedOnlyAttempts'], 1)
+            self.assertEqual(result['startedOnlyAttempts'], 3)
             self.assertEqual(read(package/'preparation.json'), result)
             project = package/'project'
             for bundle in (failed, before):
@@ -382,10 +387,18 @@ class ExpansionReviewTests(unittest.TestCase):
             pending = project/later.relative_to(self.root)
             self.assertEqual(sorted(path.name for path in pending.iterdir()), ['started.json'])
             self.assertEqual((pending/'started.json').read_bytes(), (later/'started.json').read_bytes())
+            self.assertFalse((project/unsealed.relative_to(self.root)/'manifest.json').exists())
+            self.assertEqual((project/unsealed.relative_to(self.root)/'failure.json').read_bytes(),
+                             (unsealed/'failure.json').read_bytes())
+            self.assertEqual((project/damaged.relative_to(self.root)/'manifest.json').read_bytes(), b'{')
             baseline = result['baselineFileSha256']
+            report = read(project/review_folder(self.root, 1).relative_to(self.root)/'review.json')
             self.assertIn(BASE_PATH, baseline)
-            self.assertIn(f'{comparison}/manifest.json', baseline)
-            self.assertIn(HOLDINGS_FILE, baseline)
+            self.assertEqual(report['schemaVersion'], 3)
+            self.assertNotIn(f'{comparison}/manifest.json', baseline)
+            self.assertNotIn(HOLDINGS_FILE, baseline)
+            self.assertNotIn(api.INDEX_REPORT, baseline)
+            self.assertIsNone(report['research']['indexesVerified'])
             self.assertFalse(set(baseline) & set(result['fileSha256']))
             restored_root = Path(output)/'restored'
             copytree(project, restored_root)
@@ -407,15 +420,44 @@ class ExpansionReviewTests(unittest.TestCase):
                                                 git_commit='1' * 40)['baselineStatus'], 'git_verified')
             check.assert_called_once_with(restored_root.resolve(), '1' * 40, sorted(baseline), baseline)
 
-            legacy = dict(result)
-            legacy.pop('baselineFileSha256')
-            (package/'preparation.json').unlink()
-            create(package/'preparation.json', legacy)
-            self.assertEqual(verify_package(restored_root, package, later_finished)['baselineStatus'], 'legacy_unbound')
-            (package/'preparation.json').unlink()
-            create(package/'preparation.json', result)
+            preparation = package/'preparation.json'
+            def replace_receipt(receipt):
+                preparation.unlink()
+                create(preparation, receipt)
 
-            target = restored_root/HOLDINGS_FILE
+            without_file = dict(result, fileSha256=dict(result['fileSha256']))
+            member = (failed/'failure.json').relative_to(self.root).as_posix()
+            missing = project/member
+            original = missing.read_bytes()
+            missing.unlink()
+            del without_file['fileSha256'][member]
+            replace_receipt(without_file)
+            with self.assertRaisesRegex(ValueError, 'weekly package omits'):
+                verify_package(restored_root, package, later_finished)
+            missing.write_bytes(original)
+
+            future_member = (later/'result.json').relative_to(self.root).as_posix()
+            future = project/future_member
+            copyfile(later/'result.json', future)
+            with_later = dict(result, fileSha256=dict(result['fileSha256']))
+            with_later['fileSha256'][future_member] = sha256(future.read_bytes()).hexdigest()
+            replace_receipt(with_later)
+            with self.assertRaisesRegex(ValueError, 'outside its cutoff'):
+                verify_package(restored_root, package, later_finished)
+            future.unlink()
+
+            replace_receipt(dict(result, sealedAttemptBundles=0))
+            with self.assertRaisesRegex(ValueError, 'attempt counts'):
+                verify_package(restored_root, package, later_finished)
+
+            without_baseline = dict(result)
+            without_baseline.pop('baselineFileSha256')
+            replace_receipt(without_baseline)
+            with self.assertRaisesRegex(ValueError, 'missing its required evidence baseline'):
+                verify_package(restored_root, package, later_finished)
+            replace_receipt(result)
+
+            target = restored_root/'config/etf_expansion_releases.json'
             target.write_bytes(target.read_bytes() + b' ')
             with self.assertRaisesRegex(ValueError, 'weekly baseline'):
                 verify_package(restored_root, package, later_finished)

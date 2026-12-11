@@ -1,6 +1,7 @@
 """Stage verified ETF expansion receipts and sealed five-session reviews."""
 import argparse
 from datetime import date, datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -29,7 +30,7 @@ def staging_paths(root, output, observed):
     return root, output
 
 
-def stage(root, output, base, bundles, started=()):
+def stage(root, output, base, bundles, started):
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(prefix='etf-receipt-stage-', dir=output.parent) as directory:
         staged = Path(directory)/'result'
@@ -37,9 +38,8 @@ def stage(root, output, base, bundles, started=()):
         sources = {}
         for bundle, digest in bundles.items():
             sources.update(copy_bundle(root, project, bundle, digest))
-        for relative in started:
-            source = safe_path(root, f'{relative}/started.json')
-            name = source.relative_to(root).as_posix()
+        for name in sorted(draft_members(started)):
+            source = safe_path(root, name)
             body = source.read_bytes()
             target = safe_path(project, name)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -76,15 +76,30 @@ def day_receipts(root, session, observed):
 
 
 def attempt_files(root, attempts):
-    bundles, started = {}, []
+    bundles, started = {}, {}
     for item in attempts:
         relative = f'data/snapshots/{item["id"]}'
+        folder = safe_path(root, relative)
         manifest = item.get('manifestSha256')
-        if manifest is None:
-            started.append(relative)
+        if manifest is not None:
+            bundles[folder] = manifest
+        elif item['state'] == 'invalid_receipt' or item.get('pendingTerminal'):
+            # Retain the visible raw documents without marking them as a sealed attempt.
+            raw = sorted(path.relative_to(folder).as_posix() for path in folder.rglob('*')
+                         if path.is_file() or path.is_symlink())
+            if item['state'] == 'invalid_receipt':
+                started[relative] = raw
+            else:
+                terminal = item['pendingTerminal']
+                later = {'result': 'failure.json', 'failure': 'result.json'}.get(terminal)
+                started[relative] = [name for name in raw if name not in ('manifest.json', later)]
         else:
-            bundles[safe_path(root, relative)] = manifest
+            started[relative] = ['started.json']
     return bundles, started
+
+
+def draft_members(started):
+    return {f'{relative}/{name}' for relative, names in started.items() for name in names}
 
 
 def day_baseline(root, day, close, cutoff, calendar_files):
@@ -114,6 +129,29 @@ def prepare(root, output, session, observed, *, require_pair=False):
     return stage(root, output, enriched, bundles, started)
 
 
+def review_attempt_files(root, period, sessions, cutoff, manifest):
+    attempts = read_attempts(root, cutoff)
+    last = date.fromisoformat(sessions[-1])
+    visible = {str(day): items for day, items in sorted(attempts.items()) if day <= last}
+    attempt_bundles, started = attempt_files(root, (item for items in visible.values() for item in items))
+    bundles = {review_folder(root, period): manifest, **attempt_bundles}
+    counts = dict(contextDays=sorted(visible.keys() - set(sessions)),
+                  sealedAttemptBundles=len(attempt_bundles), startedOnlyAttempts=len(started))
+    return attempts, bundles, started, counts
+
+
+def receipt_members(root, bundles, started):
+    members = draft_members(started)
+    for folder, expected in bundles.items():
+        prefix = folder.relative_to(root).as_posix() + '/'
+        manifest = (folder / 'manifest.json').read_bytes()
+        if sha256(manifest).hexdigest() != expected:
+            raise ValueError('The ETF receipt manifest changed while verifying package coverage')
+        members.add(prefix + 'manifest.json')
+        members.update(prefix + name for name in json.loads(manifest))
+    return members
+
+
 def prepare_review(root, output, period, observed):
     root, output = staging_paths(root, output, observed)
     sealed = read_review(root, period, observed)
@@ -123,17 +161,12 @@ def prepare_review(root, output, period, observed):
     report = sealed['report']
     cutoff = instant(report['asOf'])
     sessions = verified['sessions']
-    attempts = read_attempts(root, cutoff)
-    last = date.fromisoformat(sessions[-1])
-    visible = {str(day): items for day, items in sorted(attempts.items()) if day <= last}
-    attempt_bundles, started = attempt_files(root, (item for items in visible.values() for item in items))
-    bundles = {review_folder(root, period): verified['manifestSha256'], **attempt_bundles}
+    attempts, bundles, started, counts = review_attempt_files(
+        root, period, sessions, cutoff, verified['manifestSha256'])
     base = dict(period=period, sessions=sessions, asOf=cutoff.isoformat(), sealedAt=sealed['sealedAt'],
                 reviewSha256=verified['reportSha256'], reviewManifestSha256=verified['manifestSha256'],
                 universeConfigSha256=report['universeSha256'], calendarSha256=report['calendarSha256'],
-                contextDays=sorted(visible.keys() - set(sessions)),
-                sealedAttemptBundles=len(bundles) - 1, startedOnlyAttempts=len(started),
-                baselineFileSha256=review_baseline(root, report, attempts))
+                **counts, baselineFileSha256=review_baseline(root, report, attempts))
     return stage(root, output, base, bundles, started)
 
 
@@ -142,17 +175,22 @@ def review_baseline(root, report, attempts):
 
     cutoff = instant(report['asOf'])
     calendar = calendar_at(root, cutoff, pinned=report['calendarSha256'])
-    paths = {'config/etf_expansion.json', REGISTRY, HOLDINGS_FILE, INDEX_REPORT, *calendar.files}
+    paths = {'config/etf_expansion.json', REGISTRY, *calendar.files}
     research = report['research']
-    for group, (folder, _) in PAIR_RELEASES.items():
-        manifest = safe_path(root, folder + '/manifest.json')
-        if manifest.is_file() and read(manifest)['comparisons.json'] == research['comparisonSha256']:
-            paths.update((folder + '/manifest.json', folder + '/comparisons.json'))
-            if group == 'latest':
-                paths.add(folder + '/readiness.json')
-            break
-    else:
-        raise ValueError('The sealed review has no matching comparison archive')
+    if research.get('holdingsSha256') is not None:
+        paths.add(HOLDINGS_FILE)
+    if research.get('indexSha256') is not None:
+        paths.add(INDEX_REPORT)
+    if research.get('comparisonSha256') is not None:
+        for group, (folder, _) in PAIR_RELEASES.items():
+            manifest = safe_path(root, folder + '/manifest.json')
+            if manifest.is_file() and read(manifest)['comparisons.json'] == research['comparisonSha256']:
+                paths.update((folder + '/manifest.json', folder + '/comparisons.json'))
+                if group == 'latest':
+                    paths.add(folder + '/readiness.json')
+                break
+        else:
+            raise ValueError('The sealed review has no matching comparison archive')
     paths.update(path for _, _, path, _, _, key in INDEX_UPDATES if key in research)
     for field, key in (('commonWindowEvidence', 'common-windows'), ('navCoverageEvidence', 'holdings-coverage')):
         if field in research:
@@ -213,11 +251,7 @@ def verify_day(root, evidence, observed, git_commit):
         rebuilt = base
         selected = [item for item in attempts if item['scheduled'] and item.get('manifestSha256')]
     bundles, started = attempt_files(root, selected)
-    members = {name + '/started.json' for name in started}
-    for folder in bundles:
-        relative = folder.relative_to(root).as_posix()
-        members.add(relative + '/manifest.json')
-        members.update(relative + '/' + name for name in read(folder / 'manifest.json'))
+    members = receipt_members(root, bundles, started)
     if members != set(evidence['fileSha256']):
         raise ValueError('The daily package omits a receipt or includes one outside its cutoff')
     binding = verify_baseline(root, baseline, rebuilt.pop('baselineFileSha256', None), git_commit, 'daily')
@@ -248,14 +282,22 @@ def verify_package(root, package, observed, *, git_commit=None):
     if any(evidence[key] != value for key, value in facts.items()):
         raise ValueError('The restored review does not match the package identity')
 
+    cutoff = instant(report['asOf'])
+    attempts, bundles, started, counts = review_attempt_files(
+        root, period, report['sessions'], cutoff, sealed['manifestSha256'])
+    members = receipt_members(root, bundles, started)
+    if members != set(evidence['fileSha256']):
+        raise ValueError('The weekly package omits a receipt file or includes one outside its cutoff')
+    if any(evidence.get(key) != value for key, value in counts.items()):
+        raise ValueError('The weekly package context days or attempt counts differ from its cutoff')
+
     baseline = evidence.get('baselineFileSha256')
-    expected = None
-    if baseline is not None:
-        cutoff = instant(report['asOf'])
-        expected = review_baseline(root, report, read_attempts(root, cutoff))
+    if report['schemaVersion'] >= 3 and baseline is None:
+        raise ValueError('The weekly package is missing its required evidence baseline')
+    expected = review_baseline(root, report, attempts) if baseline is not None else None
     binding = verify_baseline(root, baseline, expected, git_commit, 'weekly')
     verified = verify_review(root, period, observed)
-    return dict(status='verified', **verified, **binding)
+    return dict(status='verified', **verified, fileCount=len(members), **counts, **binding)
 
 
 if __name__ == '__main__':

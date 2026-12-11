@@ -12,6 +12,10 @@ from etf_research.publication import create, lock, read, seal, sha, sync_dir, ve
 SNAPSHOTS = 'data/snapshots'
 HOLDINGS_FILE = 'reports/2026-12-11-etf-holdings-pilot/holdings.json'
 HOLDINGS_SHA = 'c926413196c7a1cd5381dd272d6f9873239f2d78892b4474fa2beef32063227a'
+# The expansion workbench deployment receipt verifies the initial comparison archive hashes.
+INITIAL_COMPARISON_READY = instant('2026-12-11T07:49:08.084967+00:00')
+LATEST_COMPARISON_READY = instant('2026-12-11T08:27:41.456549+00:00')
+LATEST_COMPARISON_READINESS_SHA = 'fe9c45c7f139e4398a15a83286c1b867c32573090802c425136bfda7766705de'
 COMMON_STUDIES_READY = instant('2026-12-11T09:55:41.576333+00:00')
 GRACE = timedelta(minutes=10)
 
@@ -30,7 +34,7 @@ def read_review(root, period, observed):
     proof = read(folder / 'seal.json')
     report = read(folder / 'review.json')
     sealed = instant(proof['sealedAt'])
-    if report['schemaVersion'] not in (1, 2) or report['period'] != period or sealed < instant(report['asOf']):
+    if report['schemaVersion'] not in (1, 2, 3) or report['period'] != period or sealed < instant(report['asOf']):
         raise ValueError('Invalid ETF review identity or seal time')
     if sealed > observed:
         return None
@@ -81,26 +85,9 @@ def common_studies(root):
     )
 
 
-def research_evidence(root, observed=None):
-    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, INDEX_SUPPLEMENT_READY, INDEX_UPDATES, PAIR_RELEASES, index_report, paired_reports
+def comparison_evidence(root, release):
+    from etf_expansion_api import PAIR_RELEASES, paired_reports
 
-    readiness = root / PAIR_RELEASES['latest'][0] / 'readiness.json'
-    release = 'initial'
-    if observed is not None and readiness.is_file():
-        if sha(readiness) != 'fe9c45c7f139e4398a15a83286c1b867c32573090802c425136bfda7766705de':
-            raise ValueError('ETF comparison readiness checksum differs')
-        recorded = read(readiness)
-        if recorded['manifestSha256'] != PAIR_RELEASES['latest'][1]:
-            raise ValueError('ETF comparison readiness differs from the reviewed archive')
-        if instant(recorded['readyAt']) <= observed:
-            release = 'latest'
-
-    path = root / HOLDINGS_FILE
-    indexes = root / INDEX_REPORT
-    if sha(path) != HOLDINGS_SHA or sha(indexes) != INDEX_SHA:
-        raise ValueError('ETF review reference evidence differs')
-    holdings = read(path)
-    index = read(indexes)
     comparisons = paired_reports(root, 'version=' + release, False)
     summary = []
     for case in comparisons['comparisons']:
@@ -114,6 +101,15 @@ def research_evidence(root, observed=None):
             }
         summary.append(dict(case=case['name'], firstSession=case['firstSession'],
                             lastSession=case['lastSession'], results=results))
+    return dict(comparisonSha256=sha(root / PAIR_RELEASES[release][0] / 'comparisons.json'),
+                comparisonThrough=comparisons['through'], pairedCases=len(summary), historicalComparisons=summary)
+
+
+def holdings_evidence(root):
+    path = root / HOLDINGS_FILE
+    if sha(path) != HOLDINGS_SHA:
+        raise ValueError('ETF review reference evidence differs')
+    holdings = read(path)
     concentrations = []
     for name, portfolio in holdings['portfolios'].items():
         repeated = portfolio['repeated_across_funds']
@@ -122,11 +118,48 @@ def research_evidence(root, observed=None):
                                    repeatedEntities=len(repeated), largestRepeatedEntity=largest,
                                    largestRepeatedPortfolioFraction=(
                                        portfolio['direct_positions'][largest]['portfolio_fraction'] if largest else None)))
-    result = dict(comparisonSha256=sha(root / PAIR_RELEASES[release][0] / 'comparisons.json'),
-                  comparisonThrough=comparisons['through'], pairedCases=len(summary), historicalComparisons=summary,
-                  holdingsSha256=HOLDINGS_SHA, holdingsFunds=len(holdings['funds']), holdingsPeriod=holdings['period_end'],
-                  examplePortfolioConcentration=concentrations, indexSha256=INDEX_SHA,
-                  indexesVerified=index['verifiedIndexes'], indexWeightDate=index['targetWeightDate'])
+    return dict(holdingsSha256=HOLDINGS_SHA, holdingsFunds=len(holdings['funds']),
+                holdingsPeriod=holdings['period_end'], examplePortfolioConcentration=concentrations)
+
+
+def research_evidence(root, observed=None, *, strict_clock=False):
+    from etf_expansion_api import (
+        INDEX_BASE_VERIFIED_AT, INDEX_REPORT, INDEX_SHA, INDEX_SUPPLEMENT_READY, INDEX_UPDATES,
+        PAIR_RELEASES, index_report,
+    )
+    from etf_expansion_holdings import EVIDENCE_READY
+
+    if strict_clock and observed is None:
+        raise ValueError('A strict ETF review requires its evidence cutoff')
+    result = dict(comparisonSha256=None, comparisonThrough=None, pairedCases=None, historicalComparisons=[],
+                  holdingsSha256=None, holdingsFunds=None, holdingsPeriod=None, examplePortfolioConcentration=[],
+                  indexSha256=None, indexesVerified=None, indexWeightDate=None)
+    readiness = root / PAIR_RELEASES['latest'][0] / 'readiness.json'
+    release = 'initial'
+    if strict_clock and observed < INITIAL_COMPARISON_READY:
+        release = None
+    if observed is not None and (observed >= LATEST_COMPARISON_READY if strict_clock else readiness.is_file()):
+        if sha(readiness) != LATEST_COMPARISON_READINESS_SHA:
+            raise ValueError('ETF comparison readiness checksum differs')
+        recorded = read(readiness)
+        ready_at = instant(recorded['readyAt'])
+        if (recorded['manifestSha256'] != PAIR_RELEASES['latest'][1]
+                or strict_clock and ready_at != LATEST_COMPARISON_READY):
+            raise ValueError('ETF comparison readiness differs from the reviewed archive')
+        if ready_at <= observed:
+            release = 'latest'
+
+    if release is not None:
+        result.update(comparison_evidence(root, release))
+    if not strict_clock or observed >= EVIDENCE_READY:
+        result.update(holdings_evidence(root))
+    if not strict_clock or observed >= INDEX_BASE_VERIFIED_AT:
+        indexes = root / INDEX_REPORT
+        if sha(indexes) != INDEX_SHA:
+            raise ValueError('ETF review reference evidence differs')
+        index = read(indexes)
+        result.update(indexSha256=INDEX_SHA, indexesVerified=index['verifiedIndexes'],
+                      indexWeightDate=index['targetWeightDate'])
     if observed is not None and observed >= COMMON_STUDIES_READY:
         result.update(common_studies(root))
     if observed is not None and observed >= INDEX_SUPPLEMENT_READY:
@@ -155,7 +188,7 @@ def build_review(root, overview, period, interval, *, version=2):
                   closeCaptured=0, registerCaptured=0, completeMarketSessions=0,
                   requestCount=0, failedRequests=0, retryRequests=0, manualAttempts=0,
                   missingPhases=0, latePhases=0, admittedSessions=None)
-    if version == 2:
+    if version >= 2:
         counts.update(completePriceSessions=0, admittedBenchmarkSessions=0, admittedSessions=0,
                       unknownAdmissionSessions=0, blockedAdmissionSessions=0)
     days = []
@@ -197,7 +230,7 @@ def build_review(root, overview, period, interval, *, version=2):
             counts['retryRequests'] += item.get('retryCount') or 0
             normalized.append(item)
         item = dict(day=day, phases=phases, attempts=normalized, admission='unreviewed')
-        if version == 2:
+        if version >= 2:
             evidence = ledger[day]['evidence']
             admission = evidence['allAdmission']
             counts['completePriceSessions'] += evidence['reconciledPrices'] == evidence['fundCount']
@@ -208,13 +241,13 @@ def build_review(root, overview, period, interval, *, version=2):
             item.update(evidence=evidence, admission=admission)
         days.append(item)
     scope = 'Scheduled evidence coverage. Daily market admission requires a separate reviewed record.'
-    if version == 2:
+    if version >= 2:
         scope = 'Scheduled coverage, supplementary price evidence, and verified daily releases at the report cutoff.'
     return dict(schemaVersion=version, period=period, sessions=sessions, asOf=overview['observedAt'], dueAt=due_at,
                 scope=scope,
                 calendarVerifiedThrough=overview['calendarVerifiedThrough'],
                 calendarSha256=overview['calendarSha256'], universeSha256=sha(root / 'config/etf_expansion.json'),
-                counts=counts, funds=funds, days=days, research=research_evidence(root, observed))
+                counts=counts, funds=funds, days=days, research=research_evidence(root, observed, strict_clock=version >= 3))
 
 
 def seal_ready_reviews(root, observed, *, clock=lambda: datetime.now(timezone.utc)):
@@ -228,7 +261,7 @@ def seal_ready_reviews(root, observed, *, clock=lambda: datetime.now(timezone.ut
             continue
         period = cohort['review']
         target = review_folder(root, period)
-        report = build_review(root, view, period, interval)
+        report = build_review(root, view, period, interval, version=3)
         # Stage outside the dynamic archive until the verified directory is complete.
         runtime = root / '.runtime'
         runtime.mkdir(exist_ok=True)

@@ -1,5 +1,7 @@
 # 自主接续入口
 
+首期五日复盘必须按其封存截止重算包成员、前序日期与尝试数。新封存使用第三版的研究可见时点，保留截止内的原始终态与坏清单供诊断。实际首日的 Git 恢复已通过，等待 08:15 实际登记并完成五个真实交易日后再封首期。[恢复实测](reports/2026-12-12-first-review-portable-check/README.md)
+
 08:15 到时可展开工作台「Ubuntu 当前采集进程」，用同一 InvocationID 对照定时触发、启动、退出和实际封存。旧回执照常按数据时点读回，双终态和损坏清单继续阻断。[接入与复验](reports/2026-12-12-expansion-runtime-integrity/README.md)
 
 08:15 的实际登记结束后，用同一回执准备 v9 及正式公告复核。公告采集异常会封存 `failure.json` 与原响应，按 `--verify` 可验其哈希与登记。运行包另复放 22 个到期窗口，保存逐日收盘点计数；缺档继续阻断。[打包复核](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [失败归档](reports/2026-12-12-etf-v9-notice-refresh/README.md)

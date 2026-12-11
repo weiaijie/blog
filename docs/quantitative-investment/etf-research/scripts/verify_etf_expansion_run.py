@@ -55,6 +55,8 @@ def run_coverage(days, target):
     for name in ('close', 'register'):
         states = Counter(row['phases'][name]['timing'] for row in days)
         coverage[name] = {state: states[state] for state in timing_states}
+        if states['invalid_receipt']:
+            coverage[name]['invalid_receipt'] = states['invalid_receipt']
         if sum(coverage[name].values()) != len(days):
             raise ValueError('Unexpected phase state in the verified run')
     admitted = {}

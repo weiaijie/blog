@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11T20:57:32.180342+00:00",
+  "service": {
+    "unit": "etf-research-archive.service",
+    "invocationId": "e0bf5cbe1765467e8bdd78ba8863bed1",
+    "startedAt": "2026-12-11T20:49:34+00:00",
+    "finishedAt": "2026-12-11T20:50:57.654211+00:00",
+    "activeStateAfter": "inactive",
+    "result": "success",
+    "exitStatus": 0
+  },
+  "archive": {
+    "snapshot": "e91219fd50fe39ec2f0b7358caf5970efe3447f6c251a2f90a4659dbec1bb119",
+    "manifestCreatedAt": "2026-12-11T20:50:23.408112+00:00",
+    "files": 28909,
+    "newObjects": 36,
+    "newBytes": 2849293,
+    "primaryCompressedManifestSha256": "7c34399a0cb298f2ff79bdafe6593e345d6fd13fe5d00a2a72d889c9bdebcd21",
+    "mirrorCompressedManifestSha256": "7c34399a0cb298f2ff79bdafe6593e345d6fd13fe5d00a2a72d889c9bdebcd21",
+    "primaryDeviceId": 2097,
+    "mirrorDeviceId": 2050,
+    "mirrorStatus": "verified",
+    "mirrorReceiptSha256": "7d0a9b50367c3cd8e3b3d79302b450944fd637e4c0d0e4c7ab11a6b3d3c07365",
+    "mirrorVerifiedFiles": 28909,
+    "mirrorReusedObjects": 15132,
+    "restoredFiles": 0,
+    "activatedServices": false
+  },
+  "deployedRuntime": {
+    "commit": "abbdd24f658d3ab8dbc0420daeebad910ed461ee",
+    "runtimeFilesSource": "github-readback.json",
+    "runtimeFilesSourceSha256": "752de7deccc81c832b81b6282ae1216d80a68b74fa700e6bf9976732c218286d",
+    "verifiedFiles": 36,
+    "verifiedAgainst": [
+      "Git exact blobs",
+      "production files",
+      "primary archive content objects",
+      "mirror archive content objects"
+    ],
+    "missing": [],
+    "mismatch": [],
+    "previousSnapshot": "0084a112cfae504fad15c55d25e8fc95fd9b7f48df2cddabfd04a596f5b79f3a",
+    "addedOrChangedArchivePaths": 40,
+    "addedOrChangedDeployedRuntimePaths": 26,
+    "otherAddedOrChangedArchivePaths": 14
+  },
+  "expansionClock": {
+    "observedAt": "2026-12-12T04:51:59.263295+08:00",
+    "source": "/api/v1/research/etf-expansion/status",
+    "firstScheduledDay": null,
+    "scheduledPairs": 0,
+    "sealedWeeklyPeriods": 0,
+    "sessionLedgerDays": 0,
+    "latestSession": "2026-12-11",
+    "latestCloseReceipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603",
+    "latestCloseCoverage": "partial",
+    "registerState": "upcoming",
+    "registerDueAt": "2026-12-12T08:15:00+08:00",
+    "registerReceipt": null
+  }
+}
