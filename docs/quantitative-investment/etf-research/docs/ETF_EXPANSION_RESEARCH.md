@@ -39,7 +39,7 @@ PYTHONPATH=src python scripts/etf_expansion_review.py --verify 1
 
 发布已封存的复盘时，从生产目录使用 `scripts/prepare_etf_expansion_receipts.py --period 1 --source "$ACTIVE_PROJECT" --output "$NEW_REVIEW_DIRECTORY"`。工具先独立复算当期，再按该期观察截止打包原定时回执、非定时补采、失败和重试，以及可追溯首次配对的前序尝试。当时尚未封存的尝试仅取启动原件。待封存的期次返回等待状态。打包不改变生产和该期截止时点。
 
-以新目录中的 `preparation.json` 核对每个文件的 SHA256。将 `project/` 内文件按原相对路径叠加到从目标分支取得的独立副本，并保留原始字节。复盘所引用的独立日历、公告审核、行情补证和历史研究档案沿用该副本中的已发布版本。在隔离副本执行同一条 `--verify` 命令，核对回传的报告和清单 SHA256 后提交。再从远端读取实际提交的文件核对。
+以新目录中的 `preparation.json` 核对每个文件的 SHA256。将 `project/` 内文件按原相对路径叠加到从目标分支取得的独立副本，并保留原始字节。复盘所引用的独立日历、公告审核、行情补证和历史研究档案沿用该副本中的已发布版本。在隔离副本执行同一条 `--verify` 命令，核对回传的报告和清单 SHA256 后提交。再从远端读取实际提交的文件核对。整段运行的生产对账使用备份镜像中的完整原件，其中包括迟到尝试后来实际封存的结果。
 
 用 `scripts/verify_etf_expansion_run.py` 复查整段验收。传同一个带时区的 `--as-of`，再用 `--reference-root` 对比生产和隔离恢复副本。工具重算已收的原定时回执及已封存复盘，保留缺日、失败和迟到。到期 30 日与六份复盘均可复算时，`archiveReady` 为真。另查 `scheduledPairs`、逐日准入和实际数据完整度，再做桌面、手机、Agent 及 GitHub 发布验收。[首日恢复实测](../reports/2026-12-11-expansion-run-acceptance/README.md)
 

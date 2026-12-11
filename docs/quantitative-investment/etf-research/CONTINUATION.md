@@ -1,5 +1,9 @@
 # 自主接续入口
 
+先核对北京时间 12 月 12 日 08:15 的正式扩容登记。登记前已从 Git 独立恢复 12 月 11 日四只 ETF 的输入，行情与公告证据可复算。23:39 两融仍缺 12 月 11 日，23:41 六只基金公告目录无新增。实际定时回执到齐后再验证新历史版。[登记前证据](reports/2026-12-11-etf-preregister-readback/README.md)
+
+中证500的发行商前十表不能确认 9 月 30 日，恒生和恒生科技仍缺目标日原表，指数同期覆盖保持 3/8。[中证500](reports/2026-12-11-csi500-dws-september-weights/README.md) · [恒生指数来源](reports/2026-12-11-hk-quarter-provider-audit/README.md)
+
 真实五日复盘封存后，用 `scripts/prepare_etf_expansion_receipts.py --period` 复算并准备发布包。归档保留当期失败、重试及封存截止，现已用 12 月 11 日首个定时收盘实测 79 个 GitHub 原件的读回。第一期窗口继续等实际配对和五日回执。[工具与验收](reports/2026-12-11-expansion-review-publication/README.md)
 
 工作台「基金持仓」新增中报与三季报对照，Agent 同读 `/api/v1/research/etf-expansion/holdings-change`。12 只基金和五组固定配比均可离线复算。单期未列的证券或重复公司保留未知。同期指数权重仍是 3/8。[跨季持仓与复算](reports/2026-12-11-etf-holdings-quarter-change/README.md)

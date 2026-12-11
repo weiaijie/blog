@@ -1,5 +1,9 @@
 # 项目计划与当前状态
 
+中证500发行商的三个月报复用了同一张权重表，与中证官方 10 月末权重也逐项不同，9 月末仍未知。恒生与恒生科技补查供应商，公开证据仍缺目标日逐项指数原表。同期指数核验保持 3/8。[中证权重反证](reports/2026-12-11-csi500-dws-september-weights/README.md) · [恒生数据范围](reports/2026-12-11-hk-quarter-provider-audit/README.md)
+
+12 月 11 日四只 ETF 的回测输入已从 Git 恢复复算。23:39 官方两融仍缺当日，23:41 六只基金公告目录未见新增。历史新版仍等 12 月 12 日 08:15 定时登记。[登记前复核](reports/2026-12-11-etf-preregister-readback/README.md)
+
 五交易日复盘已可从已封存报告准备发布包，按原截止提取失败、重试和当时未封存的启动记录。实际首日收盘的 79 个原件已与 GitHub 逐字节核对。首期正式复盘仍待按期运行。[归档与独立复算](reports/2026-12-11-expansion-review-publication/README.md)
 
 12 只 ETF 的 2026 年中报与三季报已逐只对照。工作台与 Agent 可查两期具名持仓、净值权重变动，以及五组固定组合内的重复公司或同一期国债。仍缺五个指数 9 月末的同期前十权重。[跨季持仓复算](reports/2026-12-11-etf-holdings-quarter-change/README.md)

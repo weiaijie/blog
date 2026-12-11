@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "targetWeightDate": "2026-09-30",
+  "checkedAt": "2026-12-11T15:44:56.849683+00:00",
+  "outcome": "unknown",
+  "indexes": {
+    "HSI": {
+      "hsiCode": "00001.00",
+      "refinitivPriceRIC": ".HSI",
+      "windPriceCode": "HSI.HI",
+      "stockeQuoteCode": "0000100.HK",
+      "actualTop10": null,
+      "evidenceReadyAt": null
+    },
+    "HSTECH": {
+      "hsiCode": "02083.00",
+      "refinitivPriceRIC": ".HSTECH",
+      "windPriceCode": "HSTECH.HI",
+      "stockeQuoteCode": "0208300.HK",
+      "actualTop10": null,
+      "evidenceReadyAt": null
+    }
+  },
+  "providerScopes": {
+    "lseg": {
+      "candidate": "Workspace historical constituents and index weight field",
+      "weightField": "TR.IndexConstituentWeightPercent",
+      "dateFieldExample": "TR.IndexConstituentWeightPercent.date",
+      "requiresAuthorizedSession": true,
+      "actualRowsObtained": 0
+    },
+    "bigquant": {
+      "dataset": "cnhk_stock_index_component",
+      "fields": [
+        "date",
+        "instrument",
+        "name",
+        "member_code",
+        "member_name"
+      ],
+      "applies": [
+        "HSI.HK",
+        "HSTECH.HK"
+      ],
+      "containsWeights": false,
+      "containsOriginalPublicationTime": false,
+      "actualRowsObtained": 0
+    },
+    "stocke": {
+      "documentedWeightFunction": "get_index_weights",
+      "dateParameter": "trad_date",
+      "hsiAndHstechWeightCoverage": "unverified",
+      "actualRowsObtained": 0,
+      "operator": "浙商证券",
+      "requiresAuthorizedSession": true
+    },
+    "ice": {
+      "historicalEodProduct": "ICE Consolidated History",
+      "targetDatePerStockWeightCoverage": "unverified",
+      "actualRowsObtained": 0
+    }
+  },
+  "hstechSecondaryAndFundControls": {
+    "ifindDisclosedByFundManagerViaDzh": {
+      "reportedTop10CombinedPct": "73.33",
+      "perSecurityWeights": null,
+      "directDatedIndexFileAvailable": false,
+      "fifthListed": "联想集团",
+      "secondListed": "阿里巴巴",
+      "thirdListed": "腾讯控股",
+      "status": "partial_secondary_claim"
+    },
+    "windDisclosedViaSina": {
+      "reportedWeights": [
+        {
+          "label": "网易",
+          "vendorClaimWeightPct": "8.74"
+        },
+        {
+          "label": "腾讯控股",
+          "vendorClaimWeightPct": "8.36"
+        },
+        {
+          "label": "阿里巴巴",
+          "vendorClaimWeightPct": "8.27"
+        },
+        {
+          "label": "美团",
+          "vendorClaimWeightPct": "8.01"
+        },
+        {
+          "label": "联想集团",
+          "vendorClaimWeightPct": "7.94"
+        },
+        {
+          "label": "中芯国际",
+          "vendorClaimWeightPct": "7.54"
+        },
+        {
+          "label": "比亚迪",
+          "vendorClaimWeightPct": "7.34"
+        },
+        {
+          "label": "京东",
+          "vendorClaimWeightPct": "5.00"
+        },
+        {
+          "label": "百度",
+          "vendorClaimWeightPct": "4.15"
+        }
+      ],
+      "comparator": "indexed Lion-OCBC fund September 2026 factsheet holdings column",
+      "comparatorRowsMatchAtDisplayedPrecision": 9,
+      "indexedComparatorIsDatedRawFile": false,
+      "directDatedIndexFileAvailable": false,
+      "status": "secondary_claim_not_admitted"
+    },
+    "lion": {
+      "targetDateDatedPatternProvidesPdf": false,
+      "historicalPositiveControlDate": "2023-09-30",
+      "rollingPdfActualWeightDate": "2026-10-31",
+      "denominator": "fund_holdings"
+    }
+  }
+}
