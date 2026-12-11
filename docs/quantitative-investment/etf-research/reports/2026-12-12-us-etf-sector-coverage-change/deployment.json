@@ -1,0 +1,76 @@
+{
+  "state": "verified",
+  "commit": "51e07bb8bb406cd8d4ca6d1a761cf05464a7c26f",
+  "observedAt": "2026-12-11T19:57:33.498464+00:00",
+  "previousPid": "3415188",
+  "currentPid": "3419497",
+  "timers": 15,
+  "protectedAgentResponses": {
+    "/api/v7/backtest/options": "f15782055e449f2bb796e17c630cace38e0ab48edb56ce7ff1343b9f7151e227",
+    "/api/v8/backtest/options": "9b39a5f4f535eeb23141f4e4f8f06e66f163d3f04df7d73caa2c8801ac865ca9",
+    "/api/v1/research/etf-expansion/status?asOf=2026-12-12T03%3A31%3A00%2B08%3A00": "e6cc1a7cdbded045a57115f43112cd024e514c346e44aec053d0ab040926dc2e",
+    "/api/v1/research/etf-expansion/day?day=2026-12-11&asOf=2026-12-12T03%3A31%3A00%2B08%3A00": "0be42de92b80418c1acb2560853e9d143b6413f444d2c8e753dbd43ab3c2b8ec",
+    "/api/v1/research/etf-expansion/qualifications": "4b4bcb031fc4f21d381ff49e45f7eec8be1b9976bb8126e39bc9dcd033390691",
+    "/api/v1/research/etf-expansion/recovery-windows": "6345de18539c117848b40d3b4d1d3d07298f7ce5d2eb80ae03244b46a979f068"
+  },
+  "staticResponses": 31,
+  "runtimeFiles": {
+    "scripts/etf_expansion_lookthrough.py": "f9c755d3e2c11b8930c2999e5cc7584140d841c23673f70c2e6519e4933f9598",
+    "site/workbench/.vite/manifest.json": "46ea8b4b14100a3a7af8bca0d3b221c12dee7926eee24b9081ac70e971c327a3",
+    "site/workbench/assets/AttributionTable-CFIpEaY5.js": "d1e1400c9f89775426f149c444cd7c0deb172d63fbf262f6cae98c583e4b6810",
+    "site/workbench/assets/Catalog-BZjsz058.js": "f0920e20da5b508929fc148efc638af1a3e3759140fa0fdff39407f39ba65693",
+    "site/workbench/assets/Catalog-DFATclK1.css": "d0f24920d8fcea9ce21a17c98152d3441220be4f96f22219d505c32730851fa3",
+    "site/workbench/assets/Chart-DSltXs9p.js": "60dc0bb49d128b8d45c299a47c864ff858159544569ccb427b31086d2c45a59d",
+    "site/workbench/assets/Compare-xoavrBU7.js": "be4d1193d5c042b003b5ab046a5158174e770dcc085042b2924b730ecc73f863",
+    "site/workbench/assets/DataChanges-C2eeGGMB.js": "a0b9004f22db722dc4585a1eb3c0716e473a64797b5c3975d4a11e2d837337df",
+    "site/workbench/assets/DataChanges-lDnQIQYU.css": "f37786e776c8b1615a54bef4a95d25f0b0ce3699fb0278519be664b153c3a2ae",
+    "site/workbench/assets/DayDetail-B3VUxm_M.js": "f458786bfe082f8b4960ce7c041e2af297f69391ec6eaf7e9575309a9d9a12a2",
+    "site/workbench/assets/EntryHold-DvBLPBAM.css": "2f45c28b73cb77e4a46cfb5779aab6fd358de27d291b6a416f50375e62cfb12a",
+    "site/workbench/assets/EntryHold-RNMcYVRB.js": "9b8004907d8ca2bdd04c7d1cafb5634ce4d5359d5dc7380229a2f373503e3b2a",
+    "site/workbench/assets/EntryHoldDetail-8Xt85UPm.css": "7c3ce30191937b205382c17cfddc8c707cec0896ce2ffa516df710d8ae829e4d",
+    "site/workbench/assets/EntryHoldDetail-BYMm98IY.js": "5b8cc03a85e7ef48ceb00eec7efd00c9dbea405ef9ee83aa89edcd1d3a85f658",
+    "site/workbench/assets/EntryHoldStudy-BQ6RhjSr.js": "7f3d222e8c50cf2bd162be28fa0dc73fdb66f6aa7193ac7b269e05fe827fefaf",
+    "site/workbench/assets/EntryHoldStudy-BZHJ4xhI.css": "6abf8dcea9f26642a4546d811fb461a9ec1777b7f923359560ab7282086eba03",
+    "site/workbench/assets/EtfExpansion-DIRMbAtm.js": "fd35bb5f75a4818d3c9349d35e59531ac55d2b6313ed4ab703d82afe7d531352",
+    "site/workbench/assets/EtfExpansion-DKvGy7Ea.css": "f4ff9640a8477ad46043d02469cc1a03b3d3ad7fe34aa0ee07fc665c9dd8e09c",
+    "site/workbench/assets/Market-CB-TvXBK.js": "33118d952ffbc7e64c6c54aae1c5c48cfd7cc024774eca1e9dbee5f6b08b4c92",
+    "site/workbench/assets/NewWindows-DTvLUMc-.js": "9ccb1e6e633c7a835b25cf4d0018111f224d721c72d593449b545f334aa35602",
+    "site/workbench/assets/Overview-CuFa_0DA.css": "08f9b7d43e6375c963c2b045d4690a6ff5accc2c5bdb12ef163d134233f3b9f4",
+    "site/workbench/assets/Overview-DJg-5rK0.js": "84ffc9589b154abc20e595df2201aaa7e8935da1a8003cc7b7c5b9569a48c35b",
+    "site/workbench/assets/PlanEditor-DeIJQB5D.js": "2c91bee1a1d36ed4f341d908e69e5df255211a4fc13dbdebdeebf9886ffbe7a8",
+    "site/workbench/assets/PolicyResearch-CMzGEJOa.css": "bc90746b3193eafde37a732ee9315a0057aec2c79c5b8c25066678cca7d282a9",
+    "site/workbench/assets/PolicyResearch-DOr38iA2.js": "c9d2db35ef1c3fd6e83f8bffa22722591f07f96f19a3072294b82cae925cdda4",
+    "site/workbench/assets/Reports-DK74mVSr.js": "8ec5aa1f1d44498429827557fe731ef1bfbfd617c712dded89a701a5d0bfabc6",
+    "site/workbench/assets/Research-D2LEcLSM.js": "7c4c54d2b11949a1218a2c2678c56845923236860c1c4df87af3f8695afaf46b",
+    "site/workbench/assets/StrategyGraph-C6xER7eu.js": "1dcea1ca98ed304432b92f30b53b8e8eade219f1a2a767e8961d5dbf3459ec33",
+    "site/workbench/assets/StrategyGraph-CcuGbYhV.css": "09124ad1eab39acda71b12f0ea9ab3da5dcee91cc15ce8597596b664a4e1d0ef",
+    "site/workbench/assets/_plugin-vue_export-helper-BDNMzG2s.js": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7",
+    "site/workbench/assets/index-DSCes3nY.js": "91adc8d49c5ea46e5c11168e0d71e813bc1a003e5d5e19bb2fc8b72d6aedcfd7",
+    "site/workbench/assets/index-Dpm0DBzJ.css": "868d799bda746571bfd873c0fabaa67a5a399930078b9cc42dbe9bc88a5df4a6",
+    "site/workbench/index.html": "5d925338309c1ffa5ab0fa3d366e9bc6a9e4da4479d5ddd093840f0306ceb173"
+  },
+  "v9Options": 404,
+  "lookthrough": {
+    "caseCount": 5,
+    "sameNumericAndScopeEvidence": true,
+    "normalizedSha256": "206a8013dabe17545f747f29f6e6fbe11baefab1f7e8e191f717cc841bc89c6d",
+    "informationTechnology": {
+      "classification": "按披露行业名称对齐",
+      "name": "信息技术",
+      "portfolioFraction": "0.2313071833846092774670493026",
+      "byFund": {
+        "513500": "0.09612156474038419739034369165",
+        "513100": "0.1351856186442250800767056109"
+      },
+      "directStockFraction": "0.4961574559671576906402849280",
+      "fundClassifications": {
+        "513500": "彭博提供的国际通用行业分类标准",
+        "513100": "GICS"
+      }
+    }
+  },
+  "gold": {
+    "marketValueCny": "338752870.00",
+    "laterContract": null
+  }
+}
