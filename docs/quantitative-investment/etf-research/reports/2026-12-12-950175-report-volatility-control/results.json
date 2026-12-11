@@ -1,0 +1,129 @@
+{
+  "fundCode": "511130",
+  "benchmarkCode": "950175",
+  "through": "2026-06-30",
+  "gate": "blocked",
+  "annualizedTrackingErrorPct": null,
+  "actualHigherPrecisionSeries": null,
+  "marks": 117,
+  "dailyReturns": 116,
+  "reports": {
+    "q1": {
+      "report": "reports/2026-12-11-950175-public-precision/public-candidates/q1_fund_report.body",
+      "sourceUrl": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-04-22/511130_20260422_IYHJ.pdf",
+      "sourceSha256": "4bcc4d4332da02c1a0c2376874b7b26c9cbd2ac8e1fdf209b648b3b302914bbd",
+      "requestedAt": "2026-12-11T15:18:19.837948+00:00",
+      "pdfPage": 3,
+      "rowLabel": "过去三个月",
+      "fundReturnPct": "-0.08",
+      "fundVolatilityPct": "0.30",
+      "benchmarkReturnPct": "0.29",
+      "benchmarkVolatilityPct": "0.30",
+      "differencePp": "-0.37",
+      "volatilityDifferencePp": "0.00"
+    },
+    "q2": {
+      "report": "reports/2026-12-11-950175-public-precision/public-candidates/q2_fund_report.body",
+      "sourceUrl": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-21/511130_20260721_TXEU.pdf",
+      "sourceSha256": "98280de62f5e3b6ecfc1c07e1156ed70034277a74191e5fd6e64e37cf2c1dfb6",
+      "requestedAt": "2026-12-11T15:18:19.837364+00:00",
+      "pdfPage": 4,
+      "rowLabel": "过去三个月",
+      "fundReturnPct": "1.90",
+      "fundVolatilityPct": "0.28",
+      "benchmarkReturnPct": "2.37",
+      "benchmarkVolatilityPct": "0.27",
+      "differencePp": "-0.47",
+      "volatilityDifferencePp": "0.01"
+    },
+    "h1": {
+      "report": "reports/2026-12-11-etf-tracking-supplement/bonds/verified-documents/interim_511130.body",
+      "sourceUrl": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/511130_20260831_R9SN.pdf",
+      "sourceSha256": "2f66a352d540385fd9fb39544e62803d8c0c285b597583a6264f7f731ddf9a78",
+      "requestedAt": "2026-12-11T14:53:47.874337+00:00",
+      "pdfPage": 7,
+      "rowLabel": "过去六个月",
+      "fundReturnPct": "1.82",
+      "fundVolatilityPct": "0.29",
+      "benchmarkReturnPct": "2.66",
+      "benchmarkVolatilityPct": "0.28",
+      "differencePp": "-0.84",
+      "volatilityDifferencePp": "0.01"
+    }
+  },
+  "periodChecks": {
+    "q1": {
+      "dailyReturns": 56,
+      "fundVolatility": {
+        "samplePct": "0.300487931",
+        "populationPct": "0.297792918"
+      }
+    },
+    "q2": {
+      "dailyReturns": 60,
+      "fundVolatility": {
+        "samplePct": "0.283350742",
+        "populationPct": "0.280979564"
+      }
+    },
+    "h1": {
+      "dailyReturns": 116,
+      "fundVolatility": {
+        "samplePct": "0.290936252",
+        "populationPct": "0.289679502"
+      }
+    }
+  },
+  "hypotheticalWitnesses": [
+    {
+      "periodReturnPct": {
+        "q1": "0.290062445",
+        "q2": "2.368059678",
+        "h1": "2.664990976"
+      },
+      "annualizedTrackingErrorPct": "0.714167796",
+      "benchmarkVolatility": {
+        "q1": {
+          "samplePct": "0.297860822",
+          "populationPct": "0.295189371"
+        },
+        "q2": {
+          "samplePct": "0.269163645",
+          "populationPct": "0.266911190"
+        },
+        "h1": {
+          "samplePct": "0.282645463",
+          "populationPct": "0.281424526"
+        }
+      }
+    },
+    {
+      "periodReturnPct": {
+        "q1": "0.289420985",
+        "q2": "2.368686950",
+        "h1": "2.664963411"
+      },
+      "annualizedTrackingErrorPct": "0.712622904",
+      "benchmarkVolatility": {
+        "q1": {
+          "samplePct": "0.298000189",
+          "populationPct": "0.295327488"
+        },
+        "q2": {
+          "samplePct": "0.269220421",
+          "populationPct": "0.266967491"
+        },
+        "h1": {
+          "samplePct": "0.282744090",
+          "populationPct": "0.281522727"
+        }
+      }
+    }
+  ],
+  "feedEvidence": {
+    "officialIndexSha256": "8d1d39349fcef178a2d19cff90e38f583892f59a16151f857f448c4ffd6de057",
+    "officialNavSha256": "3ca353581274e268194106a150a33e88a024d9c19dc2d889a2145db9846d5964",
+    "indexRequestedAt": "2026-12-11T14:52:37.605829+00:00",
+    "navRequestedAt": "2026-12-11T14:52:37.605981+00:00"
+  }
+}

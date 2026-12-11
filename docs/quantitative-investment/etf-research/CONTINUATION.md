@@ -1,5 +1,7 @@
 # 自主接续入口
 
+08:15 定时登记及后续公告正文复验通过后，从已封存 v8 统计逐项对照 v9 的 22 个新增窗口和两组未满期停牌对照。运行包清单 SHA256 同时核对准入、线上 options、读回回执与公开登记。次晨是项目核验时点；159920 基金份额合同为 T 日交收，公开实际清算份额继续待证。[v9 绑定与回放](reports/2026-12-12-etf-v9-runtime-binding/README.md) · [份额时点原件](reports/2026-12-12-159920-csdc-share-settlement-boundary/README.md)
+
 首批四只的底层证券流通限制可在工作台基金持仓页核对。Agent 查 `holdings-restrictions`，可按带时区的 `observedAt` 重现证据时点。限制表只给受限金额，实际受限股数仍为空。研究期的 ETF 二级成交和精确可成交量沿用对应证据。[季报原件与复算](reports/2026-12-12-expansion-pilot-underlying-liquidity/README.md)
 
 工作台「候选回测准入」有首批四只的「首批候选的盘口与执行证据」。Agent 同样可查 `pilot-execution` 并传入带时区的 `observedAt`。补证时需按指定交易时段、订单时间、队列和数量核对。晚到的官方做市公告另存真实收报时点。[接口与首批证据](docs/ETF_EXPANSION_RESEARCH.md)
@@ -18,7 +20,7 @@ v9 同起点比较发布前，用归档的 22 个真实 v8 到期窗口核对工
 
 首个跨日登记到齐后，将双回执包放入可信 Git 基线恢复，先按自身原截止复算，再做 v9 服务已就绪、公开登记待完成的中间验收。使用首日报告内的前瞻基线，核对原 18 户和独立观察。[首日恢复及验收](reports/2026-12-12-etf-first-day-portable-recheck/README.md) · [美股原行业口径](reports/2026-12-12-us-etf-sector-coverage-change/README.md)
 
-真实登记完成后，沿用隔离打包和运行标记工具。工作台先保持 v8；收到正式 v9 回包并追加读回登记后，再启用 v9 构建。159920 已有 12 月 11 日的逐份报表，最终清算仍等次晨。[运行接入与验收](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [深交所份额](reports/2026-12-12-159920-share-units/README.md)
+真实登记完成后，沿用隔离打包和运行标记工具。工作台先保持 v8；收到正式 v9 回包并追加读回登记后，再启用 v9 构建。159920 已有 12 月 11 日的逐份公开规模报表，实际最终清算份额仍待当日原件。[运行接入与验收](reports/2026-12-12-etf-v9-runtime-preflight/README.md) · [深交所份额](reports/2026-12-12-159920-share-units/README.md)
 
 登记后的公告刷新与候选绑定通过后，以同一候选重新生成默认报告，运行 v9 对照入口核对七模型、四基准的两个持有期。结果和实际证据一同封存后再进行正式发布。[同起点复算和命令](reports/2026-12-12-etf-v9-isolated-change/README.md)
 

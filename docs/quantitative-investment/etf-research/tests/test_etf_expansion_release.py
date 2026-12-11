@@ -11,8 +11,10 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import etf_expansion_release as release
 from etf_expansion_release import (
-    API_VERSIONS, PRODUCTION_BASE, REGISTRY, digest, evidence_hash, published_admission,
+    API_VERSIONS, DEC11, PRODUCTION_BASE, REGISTRY, RUNTIME_RELEASE_DIGEST, digest, evidence_hash,
+    published_admission,
 )
 from etf_research.exchange_calendar import BASE_PATH
 from etf_research.policy_events import instant
@@ -35,6 +37,44 @@ class ExpansionReleaseTests(unittest.TestCase):
         old = published_admission(ROOT, '2026-12-10', before)
         self.assertEqual(old['profile'], 'verified-2026-12-10')
         self.assertEqual(old, published_admission(ROOT, '2026-12-10', at))
+        self.assertNotIn(RUNTIME_RELEASE_DIGEST, old)
+
+    def test_v9_capture_rejects_replacement_manifest_and_keeps_the_matching_digest(self):
+        expected = 'a' * 64
+        funds = ['159920', '510300', '511010', '513500']
+        report = dict(through='2026-12-11', priorThrough='2026-12-10', addedSessions=['2026-12-11'],
+                      unchangedOverlap={code: {} for code in funds}, researchAdmission=True,
+                      replayVersionPublished=True, runtimeReleaseManifestSha256=expected)
+        endpoint = '/api/v9/backtest/options'
+        options = dict(dataVersion=DEC11, last=report['through'], symbols=funds, evidence=report)
+        with (TemporaryDirectory() as directory, patch.dict(API_VERSIONS, {DEC11:'v9'}),
+              patch.object(release, 'build_opener') as opener,
+              patch.object(release, 'datetime') as clock):
+            clock.now.return_value = instant('2026-12-12T01:00:00+00:00')
+            folder = Path(directory)
+            admission, output = folder / 'admission.json', folder / 'readback'
+            admission.write_text(json.dumps(report), encoding='utf-8')
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.geturl.return_value = PRODUCTION_BASE + endpoint
+            response.status = 200
+            for value in (None, 'A' * 64, 'b' * 64):
+                with self.subTest(options_manifest=value):
+                    response.read.return_value = json.dumps(dict(
+                        options, evidence=dict(report, runtimeReleaseManifestSha256=value))).encode()
+                    with self.assertRaisesRegex(ValueError, 'Live v9 options identify a different runtime'):
+                        release.capture(DEC11, admission, output)
+                    self.assertFalse(output.exists())
+            response.read.return_value = json.dumps(options).encode()
+            without_digest = {key: value for key, value in report.items() if key != RUNTIME_RELEASE_DIGEST}
+            admission.write_text(json.dumps(without_digest), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'admission requires the verified runtime'):
+                release.capture(DEC11, admission, output)
+            self.assertFalse(output.exists())
+            admission.write_text(json.dumps(report), encoding='utf-8')
+            receipt = release.capture(DEC11, admission, output)
+            self.assertEqual(receipt[RUNTIME_RELEASE_DIGEST], expected)
+            self.assertEqual(json.loads((output / 'receipt.json').read_bytes())[RUNTIME_RELEASE_DIGEST], expected)
+            self.assertEqual((output / 'response.body').read_bytes(), response.read.return_value)
 
     def fixture(self, root, *, days=None, candidate=False, source=PRODUCTION_BASE, symbols=None):
         folder = root / 'reports/test-release'

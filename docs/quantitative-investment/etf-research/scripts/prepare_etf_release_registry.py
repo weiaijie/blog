@@ -7,7 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from etf_expansion_release import (
-    REGISTRY, ROOT, PRODUCTION_BASE, check_receipt, check_response, digest, registry_sessions, session_dates,
+    PRODUCTION_BASE, REGISTRY, ROOT, RUNTIME_RELEASE_DIGEST, check_receipt, check_response, digest,
+    registry_sessions, runtime_release_digest, session_dates,
 )
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import instant
@@ -44,6 +45,9 @@ def proposal(root, profile, admission, readback, observed):
                  admissionFile=admission, admissionSha256=digest(report_blob),
                  readbackFile=readback+'/receipt.json', readbackSha256=manifest['receipt.json'],
                  responseFile=readback+'/response.body')
+    runtime_digest = runtime_release_digest(report, profile)
+    if runtime_digest is not None:
+        entry[RUNTIME_RELEASE_DIGEST] = runtime_digest
     current_blob = safe_path(root, REGISTRY).read_bytes()
     registry = json.loads(current_blob)
     days = registry_sessions(registry)

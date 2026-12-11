@@ -43,7 +43,10 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
             result = read(ROOT / 'reports/2026-12-11-dec10-replay' / filename)
             result['dataVersion'] = 'isolated-2026-12-10-' + CANDIDATE
             create(self.folder / filename, result)
-        create(self.folder / 'comparison.json', v8_comparison_with_drawdowns())
+        comparison = v8_comparison_with_drawdowns()
+        prior_cohorts = {row['id']: {year: part['before'] for year,part in row['periods'].items()}
+                         for row in comparison['scenarios']}
+        create(self.folder / 'comparison.json', comparison)
         create(self.folder / 'release.json', dict(
             schemaVersion=1, state='isolated_release_prepared', profile=VERSION, through='2026-12-10',
             registration={key: REGISTRATION[key] for key in ('receipt', 'readyAt')},
@@ -60,6 +63,7 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
                            noticeRefreshDirectory='reports/fixture/notices')
         for repl in (patch.object(provider, 'DEC11', VERSION), patch.object(provider, 'THROUGH', date(2026, 12, 10)),
                      patch.object(package, 'previous', dec09_market_data),
+                     patch.object(package, 'published_cohorts', return_value=prior_cohorts),
                      patch.object(provider.dec11_market_data, 'admitted', return_value=((), audit, ({}, volumes))),
                      patch.object(provider, 'verify', return_value=verified_notice)):
             repl.start()
@@ -69,6 +73,7 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
         release = provider.verify_release(self.root, self.marker, AT)
         self.assertTrue(release.inputs[1]['researchAdmission'])
         self.assertTrue(release.inputs[1]['replayVersionPublished'])
+        self.assertEqual(release.inputs[1]['runtimeReleaseManifestSha256'], self.marker['releaseManifestSha256'])
         self.assertIs(read(self.folder / 'admission.json')['researchAdmission'], False)
         with patch.object(provider, 'runtime', return_value=release):
             for operation, filename in provider.REPORTS.items():
@@ -94,6 +99,22 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
         marker = dict(self.marker, releaseManifestSha256=sha(self.folder / 'manifest.json'))
         with self.assertRaisesRegex(ValueError, 'lacks its complete daily maturity replay receipt'):
             provider.verify_release(self.root, marker, AT)
+
+    def test_marker_uses_the_same_reviewed_notice_and_rechecks_the_replay_receipt(self):
+        comparison = read(self.folder / 'comparison.json')
+        with (tempfile.TemporaryDirectory() as temporary,
+              patch.object(provider, 'ROOT', self.root),
+              patch.object(provider, 'clock', return_value=AT),
+              patch.object(provider, 'reviewed_halts', return_value=comparison['haltNotices']),
+              patch.object(provider, 'verify_maturity_paths', return_value=dict(windows=22, closingObservations=8018)) as replay):
+            output = Path(temporary) / 'marker.json'
+            with self.assertRaisesRegex(ValueError, 'replay counts differ'):
+                provider.stage_marker(self.marker['releaseDirectory'], self.marker['noticeRefreshDirectory'], output)
+            self.assertFalse(output.exists())
+            replay.return_value = dict(windows=22, closingObservations=8019)
+            self.assertEqual(provider.stage_marker(self.marker['releaseDirectory'], self.marker['noticeRefreshDirectory'], output),
+                             self.marker)
+            self.assertEqual(read(output), self.marker)
 
     def test_normal_api_requires_the_matching_provider_and_defaults(self):
         expected = read(ROOT / 'reports/2026-12-11-dec10-replay/default-methods.json')

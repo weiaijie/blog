@@ -13,7 +13,7 @@ from etf_research.evidence_archive import publish_archive_bytes, safe_path
 from etf_research.exchange_calendar import calendar_at
 from etf_research.policy_events import instant
 from etf_research.publication import create, read, seal, sync_dir, verify_bundle
-from research_profile import API_VERSIONS, DEC09, DEC10
+from research_profile import API_VERSIONS, DEC09, DEC10, DEC11
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +25,7 @@ LEGACY_ADMISSIONS = {
 }
 LEGACY_RECEIPT_SHA = '3d04ee70d714d29394b8be46ac233e24409fd466d29b4b85fe6073f451d11091'
 DIGEST = re.compile(r'[a-f0-9]{64}')
+RUNTIME_RELEASE_DIGEST = 'runtimeReleaseManifestSha256'
 
 
 def iso_day(value):
@@ -60,6 +61,15 @@ def evidence_hash(report):
     return digest(json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode())
 
 
+def runtime_release_digest(report, profile):
+    if profile != DEC11:
+        return None
+    value = report.get(RUNTIME_RELEASE_DIGEST)
+    if not isinstance(value, str) or not DIGEST.fullmatch(value):
+        raise ValueError('v9 admission requires the verified runtime release manifest digest')
+    return value
+
+
 def release_scope(report, profile):
     dates = session_dates(report['addedSessions'])
     through = iso_day(report['through'])
@@ -72,6 +82,7 @@ def release_scope(report, profile):
             raise ValueError('The earlier ETF releases must retain their original admission report')
     elif report.get('researchAdmission') is not True or report.get('replayVersionPublished') is not True:
         raise ValueError('A candidate report cannot be used for ETF publication')
+    runtime_release_digest(report, profile)
     return dates, funds
 
 
@@ -86,9 +97,13 @@ def check_calendar(root, report, dates, observed):
 
 def check_response(body, report, profile, funds):
     options = json.loads(body)
+    evidence = options['evidence']
+    runtime_digest = runtime_release_digest(report, profile)
+    if runtime_digest is not None and (not isinstance(evidence, dict) or evidence.get(RUNTIME_RELEASE_DIGEST) != runtime_digest):
+        raise ValueError('Live v9 options identify a different runtime release manifest')
     if (options['dataVersion'] != profile or options['last'] != report['through']
             or sorted(options['symbols']) != funds
-            or evidence_hash(options['evidence']) != evidence_hash(report)):
+            or evidence_hash(evidence) != evidence_hash(report)):
         raise ValueError('Live ETF options do not match the reviewed admission report')
 
 
@@ -121,6 +136,9 @@ def check_receipt(root, report, receipt, profile):
         raise ValueError('ETF release profile is not served')
     endpoint = '/api/' + API_VERSIONS[profile] + '/backtest/options'
     dates, funds = release_scope(report, profile)
+    runtime_digest = runtime_release_digest(report, profile)
+    if runtime_digest is not None and receipt.get(RUNTIME_RELEASE_DIGEST) != runtime_digest:
+        raise ValueError('v9 production readback identifies a different runtime release manifest')
     if (receipt['source'] != endpoint or receipt['httpStatus'] != 200
             or receipt['through'] != report['through'] or receipt['profile'] != profile
             or receipt['addedSessions'] != report['addedSessions'] or receipt['fundCodes'] != funds
@@ -144,6 +162,9 @@ def published_admission(root, day, observed):
             or instant(receipt['observedAt']) != instant(release['observedAt'])):
         raise ValueError('ETF historical admission and its production proof differ')
     funds = check_receipt(root, report, receipt, profile)
+    runtime_digest = runtime_release_digest(report, profile)
+    if runtime_digest is not None and release.get(RUNTIME_RELEASE_DIGEST) != runtime_digest:
+        raise ValueError('v9 registry identifies a different runtime release manifest')
     prior_summary = (profile == DEC10 and release['readbackSha256'] == LEGACY_RECEIPT_SHA
                      and 'responseFile' not in release)
     if not prior_summary:
@@ -151,8 +172,11 @@ def published_admission(root, day, observed):
             raise ValueError('ETF readback does not identify the production workbench')
         body = verified_blob(root, release['responseFile'], receipt['bodySha256'])
         check_response(body, report, profile, funds)
-    return dict(profile=profile, fundCodes=funds, observedAt=receipt['observedAt'],
-                sourceSha256=release['admissionSha256'], readbackSha256=release['readbackSha256'])
+    result = dict(profile=profile, fundCodes=funds, observedAt=receipt['observedAt'],
+                  sourceSha256=release['admissionSha256'], readbackSha256=release['readbackSha256'])
+    if runtime_digest is not None:
+        result[RUNTIME_RELEASE_DIGEST] = runtime_digest
+    return result
 
 
 def capture(profile, admission, output):
@@ -174,6 +198,9 @@ def capture(profile, admission, output):
                    httpStatus=200, profile=profile, through=report['through'],
                    addedSessions=report['addedSessions'], fundCodes=funds,
                    bodySha256=digest(body), evidenceSha256=evidence_hash(report))
+    runtime_digest = runtime_release_digest(report, profile)
+    if runtime_digest is not None:
+        receipt[RUNTIME_RELEASE_DIGEST] = runtime_digest
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='etf-release-readback-', dir=output.parent) as parent:
         stage = Path(parent) / 'readback'

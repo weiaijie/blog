@@ -1,6 +1,7 @@
 """Seal an offline v9 runtime package from the four verified source bundles."""
 
 import argparse
+from contextlib import nullcontext
 from datetime import date
 from decimal import Decimal
 from hashlib import sha256
@@ -11,8 +12,8 @@ from tempfile import TemporaryDirectory
 import data_change_report as change
 import dec10_market_data as previous
 import interactive_backtest as work
-from build_entry_windows import entry_schedule
-from dec10_change import maturity_drawdown
+from build_entry_windows import TARGET, entry_schedule
+import dec10_change as bridge
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import instant
 from etf_research.publication import create, lock, read, seal, sha, sync_dir, verify_bundle
@@ -27,6 +28,59 @@ DRAWDOWN_FIELDS = {'max_drawdown', 'peak', 'trough', 'recovery',
                    'trough_to_recovery_sessions', 'observed_since_trough_sessions'}
 
 
+def published_cohorts():
+    published = bridge.report()
+    if published['newThrough'] != str(previous.THROUGH):
+        raise ValueError('The published comparison does not match the previous replay version')
+    return {row['id']: {year: stats['after'] for year, stats in row['periods'].items()}
+            for row in published['scenarios']}
+
+
+def updated_cohort(before, outcome, factor_baseline):
+    updated = dict(before, count=before['count'] + 1,
+                   profitable=before['profitable'] + (outcome['pnl'] > 0),
+                   reached=before['reached'] + (outcome['annualized_return'] >= TARGET))
+    if 'losing' in updated:
+        updated['losing'] += outcome['pnl'] < 0
+        updated['flat'] += outcome['pnl'] == 0
+    if 'beatBaseline' in updated:
+        if str(outcome['start']) != factor_baseline['start'] or str(outcome['end']) != factor_baseline['end']:
+            raise ValueError('A factor model baseline uses a different maturity window')
+        updated['beatBaseline'] += outcome['pnl'] > Decimal(factor_baseline['pnl'])
+    if outcome['pnl'] < before['worstPnl']:
+        updated.update(worstPnl=outcome['pnl'], worstReturn=float(outcome['total_return']),
+                       worstStart=str(outcome['start']), worstEnd=str(outcome['end']), worstTies=1)
+    elif outcome['pnl'] == before['worstPnl']:
+        updated['worstTies'] += 1
+    return bridge.normalize(updated)
+
+
+def check_cohort(stats, baseline, window, factor_baseline, scenario, year, cases, profile):
+    before = bridge.normalize({key: value for key, value in baseline.items() if key != 'worstCase'})
+    start, end = (date.fromisoformat(window[key]) for key in ('start', 'end'))
+    actual = change.measure(start, end, int(year), Decimal(window['ending_equity']))
+    difference = Decimal(window['haltEffectPnl'])
+    alternative = change.measure(start, end, int(year), actual['ending_equity'] - difference)
+    after = updated_cohort(before, actual, factor_baseline)
+    without = updated_cohort(before, alternative, factor_baseline)
+    expected = dict(
+        before=before, after=after, withoutNewHalts=without, delta=change.delta(after, before),
+        sampleEffect=change.delta(without, before), haltEffect=change.delta(after, without),
+        oldMaturitiesUnchanged=before['count'], addedMaturities=1, haltChangedWindows=int(difference != 0),
+    )
+    for label, version in (('before', f'verified-{previous.THROUGH}'), ('after', profile)):
+        summary = expected[label]
+        summary['worstCase'] = bridge.case_at(cases, scenario, summary['worstStart'], summary['worstEnd'],
+                                             int(year), 'worst-' + label, version)
+    for key in ('pnl', 'annualized_return', 'total_return'):
+        if Decimal(window[key]) != actual[key]:
+            raise ValueError('A matured window has internally inconsistent returns: ' + scenario['id'])
+    if scenario['group'] == 'domestic' and difference:
+        raise ValueError('A domestic window includes an unrelated opening halt')
+    if any(stats[key] != value for key, value in json.loads(work.encode(expected)).items()):
+        raise ValueError('Cohort statistics differ from the published baseline and appended window: ' + scenario['id'])
+
+
 def comparison_scope(report, metadata, through, metrics):
     profile = f'verified-{through}'
     if (report['schemaVersion'] != 2 or report['oldThrough'] != str(previous.THROUGH)
@@ -36,6 +90,10 @@ def comparison_scope(report, metadata, through, metrics):
             or [row['id'] for row in report['scenarios']] != list(change.SCENARIOS)):
         raise ValueError('The comparison does not cover the published v8 and candidate scopes')
 
+    baseline = published_cohorts()
+    factor_model = 'domestic-' + change.factor_lab.MODEL
+    factor_periods = next(row['periods'] for row in report['scenarios'] if row['id'] == factor_model)
+    cases = {}
     maturities = 0
     blocked_total = 0
     for row in report['scenarios']:
@@ -52,10 +110,8 @@ def comparison_scope(report, metadata, through, metrics):
                     or stats['after']['count'] != stats['before']['count'] + 1):
                 raise ValueError('The candidate changes the approved maturity denominator')
             window, = additions
-            case = report['cases'][window['case']]
-            if (window['end'] != through or window['years'] != int(year) or case['start'] != window['start']
-                    or case['end'] != through or case['years'] != int(year) or case['kind'] != 'new'
-                    or case['dataVersion'] != profile or case['scenario'] != scenario['id']
+            case = bridge.case_at(cases, scenario, window['start'], through, int(year), 'new', profile)
+            if (window['end'] != through or window['years'] != int(year) or window['case'] != case
                     or window['blockedOrders'] != len(window['orders'])
                     or any(item['day'] != through or item['symbol'] != '513500' or item['filled'] != 0
                            or item['reason'] != 'opening_halt' for item in window['orders'])):
@@ -63,6 +119,8 @@ def comparison_scope(report, metadata, through, metrics):
             risk = window.get('drawdown')
             if not isinstance(risk, dict) or set(risk) != DRAWDOWN_FIELDS:
                 raise ValueError('A matured window is missing its complete drawdown and recovery')
+            factor_window, = factor_periods[year]['newWindows']
+            check_cohort(stats, baseline[row['id']][year], window, factor_window, scenario, year, cases, profile)
             maturities += len(additions)
             blocked += window['blockedOrders']
             if scenario['group'] == 'domestic':
@@ -77,13 +135,15 @@ def comparison_scope(report, metadata, through, metrics):
 
     controls = report['controls']
     if (len(controls) != 2 or {row['scenario'] for row in controls} != {'market-sp500', 'market-equal'}
-            or any(report['cases'][row['case']]['dataVersion'] != profile
-                   or report['cases'][row['case']]['years'] != 0
+            or any(row['case'] != bridge.case_at(cases, change.SCENARIOS[row['scenario']],
+                                                 previous.THROUGH, through, 0, 'diagnostic', profile)
                    or row['order']['day'] != through or row['order']['symbol'] != '513500'
                    or row['order']['reason'] != 'opening_halt' or row['order']['filled'] != 0 for row in controls)
             or (metadata['scenarioCount'], metadata['maturityCount'], metadata['newHaltBlockedOrders'],
                 metadata['shortControls']) != (len(report['scenarios']), maturities, blocked_total, len(controls))):
         raise ValueError('The comparison summary does not match its matured and short-control scenarios')
+    if cases != report['cases']:
+        raise ValueError('The comparison cases do not match the verified windows')
 
 
 def verify_maturity_paths(report, provider, scope):
@@ -91,6 +151,8 @@ def verify_maturity_paths(report, provider, scope):
     base, common, _, _ = provider.admitted()[0]
     end = provider.THROUGH
     windows = observations = 0
+    controls, cases = [], {}
+    profile = f'verified-{end}'
     with isolated_inputs(provider, scope):
         token = work.current.set(scope)
         try:
@@ -106,20 +168,38 @@ def verify_maturity_paths(report, provider, scope):
                 for window in expected:
                     case, years = window['case'], window['years']
                     start = date.fromisoformat(window['start'])
-                    frames = change.model_replay.replay(change.replay_params(scenario, start, end))['frames']
+                    if scenario['group'] == 'domestic':
+                        frames = change.model_replay.replay(change.replay_params(scenario, start, end))['frames']
+                        alternative = frames
+                        orders = []
+                    else:
+                        frames, orders = change.cross_book(scenario, start, end)
+                        alternative, _ = change.cross_book(scenario, start, end, True,
+                                                           prior_end=previous.THROUGH, through=end)
                     sessions = tuple(frame['date'] for frame in frames)
                     schedule = maturities[start, years]
                     if not sessions or sessions != schedule[:len(sessions)] or sessions[-1] != end:
                         raise ValueError('Matured sessions differ from the verified replay calendar: ' + case)
                     outcome = change.measure(start, end, years, frames[-1]['equity'])
-                    outcome['drawdown'] = maturity_drawdown(frames)
+                    outcome['drawdown'] = bridge.maturity_drawdown(frames)
+                    blocked = [order for order in orders if order['day'] == end and order['reason'] == 'opening_halt']
+                    outcome.update(orders=blocked, blockedOrders=len(blocked),
+                                   haltEffectPnl=frames[-1]['equity'] - alternative[-1]['equity'])
                     verified = json.loads(work.encode(outcome))
                     if any(window.get(key) != value for key, value in verified.items()):
                         raise ValueError('Matured profit or drawdown differs from the daily replay: ' + case)
                     windows += 1
                     observations += len(frames)
+                if scenario['group'] != 'domestic':
+                    diagnostic = bridge.control(scenario, cases, start=previous.THROUGH, halt=end,
+                                                prior=previous.THROUGH, through=end, profile=profile,
+                                                replay_context=lambda _: nullcontext())
+                    if diagnostic is not None:
+                        controls.append(diagnostic)
         finally:
             work.current.reset(token)
+    if json.loads(work.encode(controls)) != report['controls']:
+        raise ValueError('Short opening-halt controls differ from the daily replay')
     return dict(windows=windows, closingObservations=observations)
 
 

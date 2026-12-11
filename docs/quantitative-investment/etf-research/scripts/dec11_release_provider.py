@@ -5,13 +5,15 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import re
+from types import SimpleNamespace
 
 import dec10_market_data
 import dec11_market_data
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import instant
 from etf_research.publication import create, encoded, read, sha, verify_bundle
-from prepare_etf_v9_release import RUNTIME_FILES, comparison_scope
+from prepare_etf_v9_change import reviewed_halts
+from prepare_etf_v9_release import RUNTIME_FILES, comparison_scope, runtime_payload, verify_maturity_paths
 from prepare_etf_v9_provider import RECEIPT_ID, ROOT, THROUGH, clock
 from research_profile import DEC11, DEC11_RELEASE_CONFIG
 from verify_etf_v9_announcement_refresh import check_candidate_binding, verify
@@ -36,17 +38,21 @@ def sealed_folder(root, relative):
     return folder
 
 
-def verify_release(root, marker, observed):
+def verify_release(root, marker, observed, *, verify_replay=False):
     if marker['schemaVersion'] != 1 or marker['profile'] != DEC11 or observed.utcoffset() is None:
         raise ValueError('Unexpected v9 runtime marker or cutoff')
     folder = sealed_folder(root, marker['releaseDirectory'])
-    if sha(folder / 'manifest.json') != marker['releaseManifestSha256']:
+    manifest_digest = sha(folder / 'manifest.json')
+    if manifest_digest != marker['releaseManifestSha256']:
         raise ValueError('v9 runtime package differs from the approved manifest')
     manifest = read(folder / 'manifest.json')
-    release = read(folder / 'release.json')
+    if set(manifest) != MEMBERS | {'release.json'}:
+        raise ValueError('Unexpected sealed v9 release artifact set')
+    payloads = runtime_payload(folder, manifest_digest, sorted(manifest))
+    release = json.loads(payloads.pop('release.json'))
     fields = ('candidateManifestSha256', 'sourceRegisterManifestSha256', 'defaultsManifestSha256',
               'noticeRefreshManifestSha256', 'comparisonManifestSha256')
-    if (set(manifest) != MEMBERS | {'release.json'} or release['schemaVersion'] != 1
+    if (release['schemaVersion'] != 1
             or release['state'] != 'isolated_release_prepared' or release['profile'] != DEC11
             or release['through'] != str(THROUGH) or release['researchAdmission'] is not False
             or release['replayVersionPublished'] is not False
@@ -63,8 +69,8 @@ def verify_release(root, marker, observed):
     official = audit['registration']
     if (registered_at != instant(official['readyAt'])
             or official['receiptManifestSha256'] != release['sourceRegisterManifestSha256']
-            or (folder / 'admission.json').read_bytes() != encoded(audit)
-            or (folder / 'volume.json').read_bytes() != encoded(volumes[1])):
+            or payloads.pop('admission.json') != encoded(audit)
+            or payloads.pop('volume.json') != encoded(volumes[1])):
         raise ValueError('The v9 runtime artifacts do not reproduce from the official registration')
     refreshed = sealed_folder(root, marker['noticeRefreshDirectory'])
     notice = verify(root, refreshed)
@@ -80,10 +86,20 @@ def verify_release(root, marker, observed):
     ))
     if not bound['candidateNoticesBound']:
         raise ValueError('The v9 runtime package lacks post-registration notice evidence')
-    payloads = {name: (folder / name).read_bytes() for name in MEMBERS - {'admission.json', 'volume.json'}}
     validate_reports(payloads, release)
+    if verify_replay:
+        comparison = json.loads(payloads['comparison.json'])
+        if comparison['haltNotices'] != reviewed_halts(audit):
+            raise ValueError('The v9 comparison opening halt notice differs from its verified source')
+        provider = SimpleNamespace(THROUGH=THROUGH, admitted=lambda: (inputs, audit, volumes))
+        scope = f'isolated-{THROUGH}-{release["candidateManifestSha256"]}'
+        if verify_maturity_paths(comparison, provider, scope) != release['maturityReplay']:
+            raise ValueError('The approved v9 replay counts differ from the archived package')
+    if sha(folder / 'manifest.json') != manifest_digest:
+        raise ValueError('The v9 runtime manifest changed during verification')
     evidence = dict(audit, researchAdmission=True, replayVersionPublished=True,
-                    noticeRefreshManifestSha256=release['noticeRefreshManifestSha256'])
+                    noticeRefreshManifestSha256=release['noticeRefreshManifestSha256'],
+                    runtimeReleaseManifestSha256=manifest_digest)
     return RuntimeRelease((inputs, evidence, volumes), payloads)
 
 
@@ -145,7 +161,7 @@ def stage_marker(release_directory, notice_directory, output):
     folder = safe_path(ROOT, release_directory)
     marker = dict(schemaVersion=1, profile=DEC11, releaseDirectory=release_directory,
                   noticeRefreshDirectory=notice_directory, releaseManifestSha256=sha(folder / 'manifest.json'))
-    verify_release(ROOT, marker, clock())
+    verify_release(ROOT, marker, clock(), verify_replay=True)
     create(destination, marker)
     return marker
 

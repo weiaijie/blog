@@ -53,11 +53,15 @@ class V9ReleaseTests(unittest.TestCase):
                       researchAdmission=False, replayVersionPublished=False, historicalSessionCount=1,
                       registration=dict(receipt='synthetic-binding-only', readyAt=CUTOFF.isoformat()))
         provider = release.previous
-        raw = encode(v8_comparison_with_drawdowns())
+        frozen = v8_comparison_with_drawdowns()
+        before = {row['id']: {year: values['before'] for year, values in row['periods'].items()}
+                  for row in frozen['scenarios']}
+        raw = encode(frozen)
         metrics = bridge.default_metrics(read(DEC10_REPORT/'default-methods.json'), read(DEC10_REPORT/'default-technical.json'))
         with (TemporaryDirectory() as temporary,
               patch.object(release, 'prepare_provider', return_value=(status, provider)),
               patch.object(release, 'previous', SimpleNamespace(THROUGH=date(2026, 12, 9))),
+              patch.object(release, 'published_cohorts', return_value=before),
               patch.object(release, 'isolated_defaults') as check_defaults,
               patch.object(release, 'notice_refresh_digest') as check_notices):
             root = Path(temporary)
@@ -104,6 +108,37 @@ class V9ReleaseTests(unittest.TestCase):
             comparison_bundle(altered_risk, metadata, encode(bad))
             with self.assertRaisesRegex(ValueError, 'drawdown differs from the daily replay'):
                 release.prepare_release(output, None, defaults, notices, altered_risk, CUTOFF)
+            self.assertFalse(output.exists())
+
+            for field in ('before', 'after', 'withoutNewHalts', 'sampleEffect', 'haltEffect'):
+                with self.subTest(field=field):
+                    altered = deepcopy(frozen)
+                    # This was compatible with the old structural counts for a market scenario.
+                    period = next(row for row in altered['scenarios'] if row['id'] == 'market-sp500')['periods']['1']
+                    period[field]['profitable'] += 1
+                    corrupt = root / ('changed-' + field)
+                    comparison_bundle(corrupt, metadata, encode(altered))
+                    with self.assertRaisesRegex(ValueError, 'Cohort statistics differ'):
+                        release.prepare_release(output, None, defaults, notices, corrupt, CUTOFF)
+                    self.assertFalse(output.exists())
+
+            counterfactual = deepcopy(frozen)
+            period = next(row for row in counterfactual['scenarios'] if row['id'] == 'market-sp500')['periods']['1']
+            # A one-cent edit leaves all threshold and worst-window summaries consistent.
+            period['newWindows'][0]['haltEffectPnl'] = '0.01'
+            period['haltChangedWindows'] = 1
+            altered_halt = root/'altered-halt-effect'
+            comparison_bundle(altered_halt, metadata, encode(counterfactual))
+            with self.assertRaisesRegex(ValueError, 'differs from the daily replay'):
+                release.prepare_release(output, None, defaults, notices, altered_halt, CUTOFF)
+            self.assertFalse(output.exists())
+
+            diagnostics = deepcopy(frozen)
+            diagnostics['controls'][0]['closeEffect'] = '99.99'
+            wrong_short_control = root/'wrong-short-control'
+            comparison_bundle(wrong_short_control, metadata, encode(diagnostics))
+            with self.assertRaisesRegex(ValueError, 'Short opening-halt controls differ'):
+                release.prepare_release(output, None, defaults, notices, wrong_short_control, CUTOFF)
             self.assertFalse(output.exists())
 
             comparison_bundle(comparison, metadata)

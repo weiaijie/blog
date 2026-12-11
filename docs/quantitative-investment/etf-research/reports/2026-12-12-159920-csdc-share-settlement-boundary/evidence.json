@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "fund": "159920",
+  "tradingDay": "2026-12-11",
+  "checkedAt": "2026-12-11T21:46:10.667980+00:00",
+  "priorEvidence": {
+    "szseScale": {
+      "path": "../2026-12-12-159920-share-units/evidence.json",
+      "sha256": "f7150e8ecab129e50c81de35b6956c87516994bc9df90e23e8f0acee69520f98"
+    },
+    "settlement": {
+      "path": "../2026-12-12-szse-159920-settlement-source-controls/evidence.json",
+      "sha256": "93dbb872135e6594990fdbc98a301bf481740068edb190bcbac28b5b04316048"
+    },
+    "prospectus": {
+      "path": "../2026-12-12-159920-close-pricing-rules/evidence.json",
+      "sha256": "4a14933e44cb48971cf8fe3f46fd1e34487f9627e189329256bee372dfc4f6c7"
+    }
+  },
+  "independentCaptureReceiptSha256": "859305a99f56d395ef1602be9064e982874bef2735de45cc35c8ace0244501ca",
+  "requests": [
+    {
+      "name": "szse-manager-interface-directory",
+      "url": "https://m.chinaclear.cn/zdjs/jszsc/service_list/code_2.shtml",
+      "requestedAt": "2026-12-11T21:44:21.432937+00:00",
+      "observedAt": "2026-12-11T21:44:21.740217+00:00",
+      "status": 200,
+      "finalUrl": "https://m.chinaclear.cn/zdjs/jszsc/service_list/code_2.shtml",
+      "bytes": 7558,
+      "sha256": "24dc5f9ef4ecc2f4c3557ba749695c2c65bba75efa77c094b397e26dd4837e63",
+      "file": "szse-manager-interface-directory.body",
+      "lastModified": null
+    },
+    {
+      "name": "szse-manager-ver184",
+      "url": "https://m.chinaclear.cn/zdjs/jszsc/202501/094f29b7692240e8932a7f51a541f2ef/files/%E4%B8%AD%E5%9B%BD%E7%BB%93%E7%AE%97%E6%B7%B1%E5%9C%B3%E5%88%86%E5%85%AC%E5%8F%B8%E5%9F%BA%E9%87%91%E7%AE%A1%E7%90%86%E4%BA%BA%E7%99%BB%E8%AE%B0%E7%BB%93%E7%AE%97%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83%EF%BC%88Ver1.84%EF%BC%89.pdf",
+      "requestedAt": "2026-12-11T21:44:21.433616+00:00",
+      "observedAt": "2026-12-11T21:44:22.006367+00:00",
+      "status": 200,
+      "finalUrl": "https://m.chinaclear.cn/zdjs/jszsc/202501/094f29b7692240e8932a7f51a541f2ef/files/%E4%B8%AD%E5%9B%BD%E7%BB%93%E7%AE%97%E6%B7%B1%E5%9C%B3%E5%88%86%E5%85%AC%E5%8F%B8%E5%9F%BA%E9%87%91%E7%AE%A1%E7%90%86%E4%BA%BA%E7%99%BB%E8%AE%B0%E7%BB%93%E7%AE%97%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83%EF%BC%88Ver1.84%EF%BC%89.pdf",
+      "bytes": 292527,
+      "sha256": "ba34d2f44834c6bcadd6bdca7f35b5002d1cdfac4c6bd773ae3918a9ab9a60c8",
+      "file": "szse-manager-ver184.body",
+      "lastModified": "Tue, 21 Jan 2025 09:18:08 GMT",
+      "pdfPages": 15,
+      "scopeVerified": true,
+      "publicFile": "public/szse-manager-ver184.pdf"
+    },
+    {
+      "name": "sse-manager-ver124-scope-control",
+      "url": "https://m.chinaclear.cn/zdjs/jshsc/202606/34ab629b903e433f935c43a2c464b76b/files/%E7%99%BB%E8%AE%B0%E7%BB%93%E7%AE%97%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83%EF%BC%88%E5%9F%BA%E9%87%91%E7%AE%A1%E7%90%86%E5%85%AC%E5%8F%B8%E7%89%88V1.24).pdf",
+      "requestedAt": "2026-12-11T21:44:21.435268+00:00",
+      "observedAt": "2026-12-11T21:44:22.011664+00:00",
+      "status": 200,
+      "finalUrl": "https://m.chinaclear.cn/zdjs/jshsc/202606/34ab629b903e433f935c43a2c464b76b/files/%E7%99%BB%E8%AE%B0%E7%BB%93%E7%AE%97%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83%EF%BC%88%E5%9F%BA%E9%87%91%E7%AE%A1%E7%90%86%E5%85%AC%E5%8F%B8%E7%89%88V1.24).pdf",
+      "bytes": 400048,
+      "sha256": "7b039f7f6401c97b8d6503151867082506340200db70f9c2bb6268c206a731c5",
+      "file": "sse-manager-ver124-scope-control.body",
+      "lastModified": "Thu, 18 Jun 2026 08:55:05 GMT",
+      "pdfPages": 37
+    },
+    {
+      "name": "issuer-pcf-latest",
+      "url": "https://www.chinaamc.com/product/getPortfolioCompositionFile.do?fundcode=159920",
+      "requestedAt": "2026-12-11T21:44:21.436061+00:00",
+      "observedAt": "2026-12-11T21:44:21.564500+00:00",
+      "status": 404,
+      "finalUrl": "https://www.chinaamc.com/product/getPortfolioCompositionFile.do?fundcode=159920",
+      "bytes": 127,
+      "sha256": "9028a5f5c621b9997955fab899c605dac44f258ea3f24ac64c8d01101b99e9cc",
+      "file": "issuer-pcf-latest.body",
+      "lastModified": null,
+      "publicFile": "public/issuer-pcf-latest.json",
+      "errorResponseAt": "2026-12-11T21:44:21.548+00:00",
+      "disclosedFundTradeDate": null
+    },
+    {
+      "name": "issuer-pcf-20261214",
+      "url": "https://www.chinaamc.com/product/getPortfolioCompositionFile.do?fundcode=159920&date=2026-12-14",
+      "requestedAt": "2026-12-11T21:44:21.437754+00:00",
+      "observedAt": "2026-12-11T21:44:21.564620+00:00",
+      "status": 404,
+      "finalUrl": "https://www.chinaamc.com/product/getPortfolioCompositionFile.do?fundcode=159920&date=2026-12-14",
+      "bytes": 127,
+      "sha256": "9028a5f5c621b9997955fab899c605dac44f258ea3f24ac64c8d01101b99e9cc",
+      "file": "issuer-pcf-20261214.body",
+      "lastModified": null,
+      "publicFile": "public/issuer-pcf-20261214.json",
+      "errorResponseAt": "2026-12-11T21:44:21.548+00:00",
+      "disclosedFundTradeDate": null
+    },
+    {
+      "name": "issuer-pcf-20261211",
+      "url": "https://www.chinaamc.com/product/getPortfolioCompositionFile.do?fundcode=159920&date=2026-12-11",
+      "requestedAt": "2026-12-11T21:44:21.564844+00:00",
+      "observedAt": "2026-12-11T21:44:21.699030+00:00",
+      "status": 404,
+      "finalUrl": "https://www.chinaamc.com/product/getPortfolioCompositionFile.do?fundcode=159920&date=2026-12-11",
+      "bytes": 127,
+      "sha256": "54767e73fa0ae9c519c4ce7319e7ebcc065039d83b254066d7d9cae14aaf434a",
+      "file": "issuer-pcf-20261211.body",
+      "lastModified": null,
+      "publicFile": "public/issuer-pcf-20261211.json",
+      "errorResponseAt": "2026-12-11T21:44:21.676+00:00",
+      "disclosedFundTradeDate": null
+    },
+    {
+      "name": "issuer-public-prospectus",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-20/1225429219.PDF",
+      "requestedAt": "2026-12-11T21:44:21.565034+00:00",
+      "observedAt": "2026-12-11T21:44:21.608466+00:00",
+      "status": 200,
+      "finalUrl": "https://static.cninfo.com.cn/finalpage/2026-07-20/1225429219.PDF",
+      "bytes": 968582,
+      "sha256": "98a30e27fc065279ad1d8a0396dd59336e289de2a924653a6a1315343cecf631",
+      "file": "issuer-public-prospectus.body",
+      "lastModified": "Sun, 19 Jul 2026 09:00:27 GMT",
+      "pdfPages": 115
+    }
+  ],
+  "szsePublishedScale": {
+    "shares": "5413559219",
+    "observedAt": "2026-12-11T19:36:00.923741+00:00",
+    "rawSourceSha256": "297be16e4c907cfc633bdf88abebb006fe1c48287d46ae075e50d6dd040fcbcf",
+    "basis": "Exchange daily scale workbook, exact unit shares, final-clearance flag absent"
+  },
+  "managerProspectus": {
+    "effectiveDate": "2026-07-20",
+    "sourceName": "issuer-public-prospectus",
+    "priorEvidencePath": "../2026-12-12-159920-close-pricing-rules/evidence.json",
+    "documentKey": "prospectus.pdf",
+    "pdfPages": [
+      40,
+      45
+    ],
+    "printedPages": [
+      36,
+      41
+    ],
+    "unitSettlementTOffset": 0,
+    "cashDifferenceNoticeTOffset": 1,
+    "cashDifferenceClearanceTOffset": 2,
+    "cashDifferenceDeliveryTOffset": 3
+  },
+  "csdcFundManagerDelivery": {
+    "sourceName": "szse-manager-ver184",
+    "version": "1.84",
+    "documentId": "TS(1)-2025-0001",
+    "pdfPages": [
+      6,
+      10,
+      11
+    ],
+    "printedPages": [
+      2,
+      6,
+      7
+    ],
+    "channel": "D-COM",
+    "contractualWorkingDayDeliveryBeforeLocal": "18:00",
+    "fileType": "GLRMXmmdd.dbf",
+    "isPostSettlementInvestorHolding": true,
+    "holdingAmountField": "MXZFES",
+    "sendingDateField": "MXFSRQ",
+    "holdingKeys": [
+      "MXZQDM",
+      "MXTGDY",
+      "MXZQZH",
+      "MXGFXZ",
+      "MXLTLX"
+    ],
+    "fundLevelPublicAggregate": false,
+    "businessFileType": "GLRYWmmdd.dbf",
+    "confirmationAmountField": "YWQRFE",
+    "businessDateFields": [
+      "YWWTRQ",
+      "YWSMRQ",
+      "YWFSRQ"
+    ]
+  },
+  "currentGuideReference": {
+    "source": "https://www.chinaclear.cn/zdjs/fszscbb/202608/9589aee120124e47a4ac8831b2082f7d/files/%E3%80%8A%E4%B8%AD%E5%9B%BD%E8%AF%81%E5%88%B8%E7%99%BB%E8%AE%B0%E7%BB%93%E7%AE%97%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8%E6%B7%B1%E5%9C%B3%E5%88%86%E5%85%AC%E5%8F%B8%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E5%9F%BA%E9%87%91%E7%99%BB%E8%AE%B0%E7%BB%93%E7%AE%97%E4%B8%9A%E5%8A%A1%E6%8C%87%E5%8D%97%E3%80%8B.pdf",
+    "sha256": "f353b8682ae7bb13031c41efc09c590ba03e63e5bd2a840d72e0ba95517a204e",
+    "pdfPages": [
+      37,
+      38
+    ],
+    "printedPages": [
+      29,
+      30
+    ]
+  },
+  "shanghaiControl": {
+    "sourceName": "sse-manager-ver124-scope-control",
+    "pdfPage": 1,
+    "documentId": "中国结算沪-JS-KFB-JKGF-07-2026/C"
+  },
+  "scope": {
+    "participantRecordsObtained": false,
+    "exchangeUpdateFirstPublicAt": null,
+    "finalClearingShares": null,
+    "finalClearingReadyAt": null,
+    "researchScheduledReviewAt": "2026-12-12T08:15:00+08:00",
+    "scheduledReviewTriggeredByThisCheck": false
+  }
+}
