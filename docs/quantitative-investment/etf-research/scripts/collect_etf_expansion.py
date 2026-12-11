@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 from capture_market_sources import capture
 from etf_expansion_close_notices import catalog_check
 from audit_suspensions import validate as validate_register
+from etf_expansion_capture_fragments import write_fragment
 from etf_research.admission import completed_date, parse_prices, sessions_between
 from etf_research.data import RawBar
 from etf_research.exchange_calendar import calendar_at
@@ -359,6 +360,9 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
     raw, retried = out / 'primary', out / 'retries'
     jobs = close_jobs(rows, day, window_start) if phase == 'close' else register_jobs(day, first_day)
     capture(jobs, raw)
+    witnessed_attempt = (out / 'started.json').is_file()
+    if witnessed_attempt:
+        write_fragment(out, 'primary', clock=clock)
     primary = {row['name']: row for row in read(raw / 'requests.json')}
     retries = {}
     details = {}
@@ -372,6 +376,8 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
         more = additional_sohu_retries(day, window_start, primary_sohu, retries, retried)
         if more:
             retries.update(capture_additional_sohu(retried, more, retries))
+        if retries and witnessed_attempt:
+            write_fragment(out, 'retries', clock=clock)
         checks = close_result(rows, day, window_start, raw, retried, primary, retries, primary_sohu)
         details.update(closePlanVersion=CLOSE_PLAN_VERSION, additionalSohuRequests=[job['name'] for job in more])
     else:

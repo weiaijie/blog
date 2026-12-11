@@ -150,7 +150,8 @@ class ExpansionCaptureTests(unittest.TestCase):
             (folder / 'manifest.json').unlink()
             seal(folder)
 
-        with (TemporaryDirectory() as temp, patch.object(expansion, 'clock', side_effect=[started, ready]),
+        capture_times = [started, ready - timedelta(seconds=2), ready - timedelta(microseconds=1), ready]
+        with (TemporaryDirectory() as temp, patch.object(expansion, 'clock', side_effect=capture_times),
               patch.object(expansion, 'capture', side_effect=reply)):
             fixture = Path(temp)
             out = fixture / 'data/snapshots/etf-expansion-fixture'
@@ -159,6 +160,8 @@ class ExpansionCaptureTests(unittest.TestCase):
             self.assertEqual(attempted[-1], expected)
             self.assertEqual(result['additionalSohuRequests'], expected)
             self.assertEqual(read(out / 'started.json')['closePlanVersion'], 2)
+            self.assertEqual(read(out / 'capture-primary.json')['readyAt'], capture_times[1].isoformat())
+            self.assertEqual(read(out / 'capture-retries.json')['readyAt'], capture_times[2].isoformat())
             self.assertTrue(result['checks']['512100']['marketEvidenceReady'])
             self.assertFalse(result['checks']['511010']['marketEvidenceReady'])
             self.assertFalse(result['checks']['518880']['marketEvidenceReady'])

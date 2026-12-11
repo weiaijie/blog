@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import collect_etf_expansion as collector
 import etf_expansion_api as api
+from etf_expansion_capture_fragments import write_fragment
 from etf_expansion_day import NOTICE_REVIEW, PRICE_CLOSE, PRICE_REPORTS
 from etf_expansion_review import HOLDINGS_FILE, build_review, research_evidence, review_folder, seal_ready_reviews, verify_review
 from etf_expansion_status import status
@@ -341,10 +342,107 @@ class ExpansionReviewTests(unittest.TestCase):
             self.assertEqual(rebuilt['baselineStatus'], 'files_verified')
             self.assertEqual(rebuilt['marketEvidence'], proof['marketEvidence'])
             self.assertFalse(rebuilt['completeScheduledPair'])
+            with self.assertRaisesRegex(ValueError, 'lacks its scheduled close and registration pair'):
+                verify_package(restored, package, later, require_pair=True)
             registry = restored/'config/etf_expansion_releases.json'
             registry.write_bytes(registry.read_bytes() + b' ')
             with self.assertRaisesRegex(ValueError, 'daily baseline'):
                 verify_package(restored, package, later)
+
+    def test_strict_daily_restore_requires_the_original_two_scheduled_receipts(self):
+        day = self.days[0]
+        close, _ = self.receipt(day, 'close')
+        manual, before = self.receipt(day, 'register', manual=True, suffix='manual')
+        register, ready = self.receipt(day, 'register', wait=10)
+
+        def verify_fixture(root, folder, *, require_scheduled):
+            self.assertTrue(require_scheduled)
+            self.assertTrue(folder.is_relative_to(root))
+            record = read(folder/'result.json')
+            return dict(day=record['day'], scheduled=True, readyAt=record['readyAt'],
+                        receiptManifestSha256=sha256((folder/'manifest.json').read_bytes()).hexdigest())
+
+        with (TemporaryDirectory() as scratch,
+              patch('prepare_etf_expansion_receipts.verify_close', side_effect=verify_fixture),
+              patch('prepare_etf_expansion_receipts.verify_registration', side_effect=verify_fixture),
+              patch('observation_public_readback.compare_git_blobs') as check_git):
+            output, restored = Path(scratch)/'pair', Path(scratch)/'restored'
+            self.assertEqual(prepare(self.root, output, day, before, require_pair=True)['status'], 'awaiting_receipts')
+            self.assertFalse(output.exists())
+            prepared = prepare(self.root, output, day, ready, require_pair=True)
+            self.assertTrue(prepared['completeScheduledPair'])
+            self.assertEqual(prepared['scheduledAttempts'], 2)
+            self.assertEqual(prepared['manualAttempts'], 1)
+            self.assertEqual(prepared['phases']['register']['receipt'], register.name)
+            self.assertNotEqual(prepared['phases']['register']['receipt'], manual.name)
+
+            copytree(output/'project', restored)
+            for name in prepared['baselineFileSha256']:
+                target = restored/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(self.root/name, target)
+            with self.assertRaisesRegex(ValueError, 'had not reached its recorded cutoff'):
+                verify_package(restored, output, before, require_pair=True)
+            verified = verify_package(restored, output, ready, git_commit='1' * 40, require_pair=True)
+            self.assertTrue(verified['completeScheduledPair'])
+            self.assertEqual(verified['baselineStatus'], 'git_verified')
+            for phase, folder in (('close', close), ('register', register)):
+                digest = sha256((folder/'manifest.json').read_bytes()).hexdigest()
+                self.assertEqual(verified['comparisons'][phase]['receiptManifestSha256'], digest)
+            baseline = prepared['baselineFileSha256']
+            check_git.assert_called_once_with(restored.resolve(), '1' * 40, sorted(baseline), baseline)
+
+    def test_weekly_package_preserves_verified_preterminal_capture_at_its_original_cutoff(self):
+        self.mock_reference.stop()
+        for day in self.days[:4]:
+            self.receipt(day, 'close')
+            self.receipt(day, 'register')
+        day = self.days[4]
+        self.receipt(day, 'close')
+        interrupted, finished = self.receipt(day, 'register')
+        late, _ = self.receipt(day, 'register', manual=True, suffix='manual-later')
+        cutoff = datetime.combine(day + timedelta(days=1), collector.SLOTS['register'], TZ) + timedelta(minutes=11)
+
+        def fragments(folder, ready):
+            (folder / 'result.json').unlink()
+            (folder / 'manifest.json').unlink()
+            group = folder / 'primary'
+            (group / 'requests.json').unlink()
+            body = b'503 diagnostic response'
+            (group / 'interrupted.body').write_bytes(body)
+            create(group / 'requests.json', [dict(name='interrupted', status=503, exit_code=0,
+                                                  requested_at_utc=(ready - timedelta(seconds=1)).isoformat(),
+                                                  sha256=sha256(body).hexdigest(), bytes=len(body),
+                                                  url='https://fixture.invalid')])
+            seal(group)
+            write_fragment(folder, 'primary', clock=lambda: ready)
+
+        fragments(interrupted, finished)
+        fragments(late, cutoff + timedelta(seconds=1))
+        result, = seal_ready_reviews(self.root, cutoff, clock=lambda: cutoff)
+        self.assertEqual(result['period'], 1)
+        report = read(review_folder(self.root, 1) / 'review.json')
+        self.assertEqual(report['counts']['scheduledPairs'], 4)
+        self.assertEqual(report['counts']['failedRequests'], 0)
+
+        with TemporaryDirectory() as temp:
+            package = Path(temp) / 'round-trip'
+            prepared = prepare_review(self.root, package, 1, cutoff)
+            names = set(prepared['fileSha256'])
+            prefix = interrupted.relative_to(self.root).as_posix()
+            future = late.relative_to(self.root).as_posix()
+            self.assertTrue({prefix + suffix for suffix in (
+                '/capture-primary.json', '/primary/manifest.json', '/primary/requests.json', '/primary/interrupted.body',
+            )} <= names)
+            self.assertEqual({name for name in names if name.startswith(future)}, {future + '/started.json'})
+            self.assertEqual(verify_package(self.root, package, cutoff + timedelta(minutes=1))['status'], 'verified')
+            restored = Path(temp) / 'restored'
+            copytree(package / 'project', restored)
+            for name in prepared['baselineFileSha256']:
+                target = restored / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(self.root / name, target)
+            self.assertEqual(verify_package(restored, package, cutoff + timedelta(minutes=1))['status'], 'verified')
 
     def test_weekly_package_rebuilds_the_sealed_cutoff_and_keeps_failed_sources(self):
         self.mock_reference.stop()
@@ -415,6 +513,8 @@ class ExpansionReviewTests(unittest.TestCase):
             self.assertEqual(rebuilt['reportSha256'], result['reviewSha256'])
             self.assertEqual(rebuilt['manifestSha256'], result['reviewManifestSha256'])
             self.assertEqual(rebuilt['baselineStatus'], 'files_verified')
+            with self.assertRaisesRegex(ValueError, 'only be required when verifying a daily evidence package'):
+                verify_package(restored_root, package, later_finished, require_pair=True)
             with patch('observation_public_readback.compare_git_blobs') as check:
                 self.assertEqual(verify_package(restored_root, package, later_finished,
                                                 git_commit='1' * 40)['baselineStatus'], 'git_verified')

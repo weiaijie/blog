@@ -1,5 +1,7 @@
 # 自主接续入口
 
+08:15 实际双回执归档后，在可信 Git 恢复副本用 `--verify-package --git-commit --require-pair` 独立复核。普通复现可显示原单阶段证据，严格复验必须确认两个同次定时阶段。未封存中断的主请求或最终补采有独立完成凭证时，在原截止内随包恢复。[首日复验和中断证据](reports/2026-12-12-expansion-pair-fragment-recovery/README.md)
+
 08:15 定时登记及后续公告正文复验通过后，从已封存 v8 统计逐项对照 v9 的 22 个新增窗口和两组未满期停牌对照。运行包清单 SHA256 同时核对准入、线上 options、读回回执与公开登记。次晨是项目核验时点；159920 基金份额合同为 T 日交收，公开实际清算份额继续待证。[v9 绑定与回放](reports/2026-12-12-etf-v9-runtime-binding/README.md) · [份额时点原件](reports/2026-12-12-159920-csdc-share-settlement-boundary/README.md)
 
 首批四只的底层证券流通限制可在工作台基金持仓页核对。Agent 查 `holdings-restrictions`，可按带时区的 `observedAt` 重现证据时点。限制表只给受限金额，实际受限股数仍为空。研究期的 ETF 二级成交和精确可成交量沿用对应证据。[季报原件与复算](reports/2026-12-12-expansion-pilot-underlying-liquidity/README.md)

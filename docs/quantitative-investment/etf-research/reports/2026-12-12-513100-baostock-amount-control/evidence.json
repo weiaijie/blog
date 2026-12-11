@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "code": "513100",
+  "targetDay": "2025-04-07",
+  "source": {
+    "provider": "BaoStock",
+    "endpoint": "public-api.baostock.com:10030",
+    "sdkVersion": "00.9.40",
+    "packageVersion": "0.9.4",
+    "officialGuide": "https://baostock.com/mainContent?file=DailyUpdates.md",
+    "packageArchive": {
+      "url": "https://files.pythonhosted.org/packages/56/df/6984deaa036cc3467f85411d01a48018eb86ed7477e74f33aa5b012ace05/baostock-0.9.4-py3-none-any.whl",
+      "status": 200,
+      "requestedAt": "2026-12-11T22:05:15.5946577+00:00",
+      "observedAt": "2026-12-11T22:05:16.3061261+00:00",
+      "sha256": "0bf71c6069ab5890ff3596632f9c3f8f1fbc6bfcac582c2f9d6a5c11ab2cfaf8"
+    },
+    "dataScope": "No-adjustment ETF market fields only. Exact extracted UTF-8 quote payloads. The private scratch wire hashes refer to the compressed envelopes, which carry the SDK public login identifier."
+  },
+  "receiptDigest": "655f9ec77e9a3147bb62eeeee50702979175c978845079939ee4fbe2162f4574",
+  "requests": [
+    {
+      "function": "query_history_k_data_plus",
+      "arguments": {
+        "code": "sh.513100",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag",
+        "start_date": "2025-04-03",
+        "end_date": "2025-04-09",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "requestedAt": "2026-12-11T22:06:13.112644+00:00",
+      "observedAt": "2026-12-11T22:06:13.234790+00:00",
+      "errorCode": "0",
+      "errorMessage": "success",
+      "fieldNames": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag"
+      ],
+      "rowsReturned": 4,
+      "rawReply": {
+        "file": "target-and-neighbors.body",
+        "bytes": 333,
+        "sha256": "c8e1e7d9f266a9ea7258839b19f3a6962f00c5d3454ee5a0d2e48e6aa30cd4ae"
+      },
+      "payload": {
+        "originalFile": "target-and-neighbors.body",
+        "payloadFile": "target-and-neighbors.json",
+        "payloadBytes": 436,
+        "payloadSha256": "21c2e94561929642166756348eaa4b23d8ccc6ce8b624139c7daddfd34a8e8b9",
+        "fieldNames": [
+          "date",
+          "code",
+          "open",
+          "high",
+          "low",
+          "close",
+          "preclose",
+          "volume",
+          "amount",
+          "adjustflag"
+        ],
+        "rows": 4,
+        "nonIntegerAmountRows": 0,
+        "missingAmountRows": 0,
+        "exactFourZeroDecimalRows": 4,
+        "path": "capture/target-and-neighbors.json"
+      }
+    },
+    {
+      "function": "query_history_k_data_plus",
+      "arguments": {
+        "code": "sh.510300",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag",
+        "start_date": "2025-04-07",
+        "end_date": "2025-04-08",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "requestedAt": "2026-12-11T22:06:13.234991+00:00",
+      "observedAt": "2026-12-11T22:06:13.318030+00:00",
+      "errorCode": "0",
+      "errorMessage": "success",
+      "fieldNames": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag"
+      ],
+      "rowsReturned": 2,
+      "rawReply": {
+        "file": "control-historical-etf.body",
+        "bytes": 280,
+        "sha256": "a3b9d696339b3da6bcbe9c00c7580d7b35825038891e279ff43b10c01b2cde86"
+      },
+      "payload": {
+        "originalFile": "control-historical-etf.body",
+        "payloadFile": "control-historical-etf.json",
+        "payloadBytes": 228,
+        "payloadSha256": "def54c75a69802184403b13472283d42d5e3db1ed5b1c43071e9c21db8d475fa",
+        "fieldNames": [
+          "date",
+          "code",
+          "open",
+          "high",
+          "low",
+          "close",
+          "preclose",
+          "volume",
+          "amount",
+          "adjustflag"
+        ],
+        "rows": 2,
+        "nonIntegerAmountRows": 0,
+        "missingAmountRows": 0,
+        "exactFourZeroDecimalRows": 2,
+        "path": "capture/control-historical-etf.json"
+      }
+    },
+    {
+      "function": "query_history_k_data_plus",
+      "arguments": {
+        "code": "sh.513100",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag",
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-11",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "requestedAt": "2026-12-11T22:06:13.318175+00:00",
+      "observedAt": "2026-12-11T22:06:13.417732+00:00",
+      "errorCode": "0",
+      "errorMessage": "success",
+      "fieldNames": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag"
+      ],
+      "rowsReturned": 2,
+      "rawReply": {
+        "file": "control-recent-etf.body",
+        "bytes": 270,
+        "sha256": "26cf0b16a2d29f3a57bf79d6de64cf998020aae1f70bb0bf249994183fb90bc3"
+      },
+      "payload": {
+        "originalFile": "control-recent-etf.body",
+        "payloadFile": "control-recent-etf.json",
+        "payloadBytes": 222,
+        "payloadSha256": "7ae0353883d00e5875f50c70a119833aecbd553ef0a50c421e896cf720b79418",
+        "fieldNames": [
+          "date",
+          "code",
+          "open",
+          "high",
+          "low",
+          "close",
+          "preclose",
+          "volume",
+          "amount",
+          "adjustflag"
+        ],
+        "rows": 2,
+        "nonIntegerAmountRows": 0,
+        "missingAmountRows": 0,
+        "exactFourZeroDecimalRows": 2,
+        "path": "capture/control-recent-etf.json"
+      }
+    },
+    {
+      "function": "query_daily_history_k_ETF",
+      "arguments": {
+        "date": "2025-04-07"
+      },
+      "requestedAt": "2026-12-11T22:06:13.417864+00:00",
+      "observedAt": "2026-12-11T22:06:13.565897+00:00",
+      "errorCode": "0",
+      "errorMessage": "success",
+      "fieldNames": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag",
+        "turn",
+        "tradestatus",
+        "pctChg",
+        "peTTM",
+        "pbMRQ",
+        "psTTM",
+        "pcfNcfTTM",
+        "isST"
+      ],
+      "rowsReturned": 1117,
+      "rawReply": {
+        "file": "exact-date-market-etfs.body",
+        "bytes": 47366,
+        "sha256": "a9d719170132e7f0dbee687eee19e8258888b062beb5fa5060b6215ef0b408f3"
+      },
+      "payload": {
+        "originalFile": "exact-date-market-etfs.body",
+        "payloadFile": "exact-date-market-etfs.json",
+        "payloadBytes": 163711,
+        "payloadSha256": "0fb98c5023f84f17935b4cea70ce3c3638142b1c6e3c57eba8f9c45b166e84ce",
+        "fieldNames": [
+          "date",
+          "code",
+          "open",
+          "high",
+          "low",
+          "close",
+          "preclose",
+          "volume",
+          "amount",
+          "adjustflag",
+          "turn",
+          "tradestatus",
+          "pctChg",
+          "peTTM",
+          "pbMRQ",
+          "psTTM",
+          "pcfNcfTTM",
+          "isST"
+        ],
+        "rows": 1117,
+        "nonIntegerAmountRows": 0,
+        "missingAmountRows": 0,
+        "exactFourZeroDecimalRows": 1117,
+        "path": "capture/exact-date-market-etfs.json"
+      }
+    }
+  ],
+  "priorComparisons": {
+    "path": "../2026-12-12-513100-source-precision/verification.json",
+    "sha256": "1a009847b9291afa654fcc07ba36744c5f29433f1daa9ce30d030e651a9e46f4"
+  },
+  "comparesDistinctDates": [
+    {
+      "code": "513100",
+      "day": "2025-04-03",
+      "volumeShares": 590746500,
+      "baoAmountCny": "835938501.0000",
+      "ssePublicAmountCny": "835938501",
+      "ftFineAmountCny": "835938501.2000",
+      "ftMinusBaoCny": "0.2000"
+    },
+    {
+      "code": "513100",
+      "day": "2025-04-07",
+      "volumeShares": 372858700,
+      "baoAmountCny": "474276266.0000",
+      "ssePublicAmountCny": "474276266",
+      "ftFineAmountCny": "474276266.4000",
+      "ftMinusBaoCny": "0.4000"
+    },
+    {
+      "code": "513100",
+      "day": "2025-04-08",
+      "volumeShares": 1178464100,
+      "baoAmountCny": "1553300165.0000",
+      "ssePublicAmountCny": "1553300165",
+      "ftFineAmountCny": "1553300164.8000",
+      "ftMinusBaoCny": "-0.2000"
+    },
+    {
+      "code": "513100",
+      "day": "2025-04-09",
+      "volumeShares": 1823609099,
+      "baoAmountCny": "2341506606.0000",
+      "ssePublicAmountCny": "2341506606",
+      "ftFineAmountCny": "2341506606.2870",
+      "ftMinusBaoCny": "0.2870"
+    },
+    {
+      "code": "510300",
+      "day": "2025-04-07",
+      "volumeShares": 6560988000,
+      "baoAmountCny": "24314516116.0000",
+      "ssePublicAmountCny": "24314516116",
+      "ftFineAmountCny": "24314516116.0710",
+      "ftMinusBaoCny": "0.0710"
+    },
+    {
+      "code": "510300",
+      "day": "2025-04-08",
+      "volumeShares": 5853533299,
+      "baoAmountCny": "21668647143.0000",
+      "ssePublicAmountCny": "21668647143",
+      "ftFineAmountCny": "21668647142.5290",
+      "ftMinusBaoCny": "-0.4710"
+    },
+    {
+      "code": "513100",
+      "day": "2026-12-10",
+      "volumeShares": 107771100,
+      "baoAmountCny": "227258403.0000",
+      "ssePublicAmountCny": "227258403",
+      "ftFineAmountCny": "227258402.6000",
+      "ftMinusBaoCny": "-0.4000"
+    },
+    {
+      "code": "513100",
+      "day": "2026-12-11",
+      "volumeShares": 127719869,
+      "baoAmountCny": "261554248.0000",
+      "ssePublicAmountCny": "261554248",
+      "ftFineAmountCny": "261554248.2370",
+      "ftMinusBaoCny": "0.2370"
+    }
+  ],
+  "target": {
+    "code": "513100",
+    "day": "2025-04-07",
+    "volumeShares": 372858700,
+    "baoAmountCny": "474276266.0000",
+    "ssePublicAmountCny": "474276266",
+    "ftFineAmountCny": "474276266.4000",
+    "ftMinusBaoCny": "0.4000",
+    "allMarketBaoAmountCny": "474276266.0000",
+    "baoMethodsRepresentDistinctProviders": false,
+    "amountFromUnroundedExchangeSource": null,
+    "officialIntegerConversion": null,
+    "frozenAdmission": "blocked"
+  },
+  "researchAdmissionChanged": false
+}

@@ -8,6 +8,7 @@ import re
 from tempfile import TemporaryDirectory
 
 from collect_etf_expansion import ROOT, SLOTS
+from etf_expansion_capture_fragments import read_fragments
 from etf_expansion_day import daily_review_dependencies
 from etf_expansion_release import REGISTRY, registered_release
 from etf_expansion_review import HOLDINGS_FILE, read_review, review_folder, verify_review
@@ -75,7 +76,7 @@ def day_receipts(root, session, observed):
     return base, attempts, available.files
 
 
-def attempt_files(root, attempts):
+def attempt_files(root, attempts, observed):
     bundles, started = {}, {}
     for item in attempts:
         relative = f'data/snapshots/{item["id"]}'
@@ -94,7 +95,8 @@ def attempt_files(root, attempts):
                 later = {'result': 'failure.json', 'failure': 'result.json'}.get(terminal)
                 started[relative] = [name for name in raw if name not in ('manifest.json', later)]
         else:
-            started[relative] = ['started.json']
+            fragments = read_fragments(folder, observed)
+            started[relative] = ['started.json', *(name for members in fragments.values() for name in members)]
     return bundles, started
 
 
@@ -124,7 +126,7 @@ def prepare(root, output, session, observed, *, require_pair=False):
     base, attempts, calendar_files = day_receipts(root, session, observed)
     if not base['scheduledAttempts'] or (require_pair and not base['completeScheduledPair']):
         return dict(status='awaiting_receipts', **base)
-    bundles, started = attempt_files(root, attempts)
+    bundles, started = attempt_files(root, attempts, observed)
     enriched = day_details(root, session, observed, base, attempts, calendar_files)
     return stage(root, output, enriched, bundles, started)
 
@@ -133,7 +135,8 @@ def review_attempt_files(root, period, sessions, cutoff, manifest):
     attempts = read_attempts(root, cutoff)
     last = date.fromisoformat(sessions[-1])
     visible = {str(day): items for day, items in sorted(attempts.items()) if day <= last}
-    attempt_bundles, started = attempt_files(root, (item for items in visible.values() for item in items))
+    visible_attempts = (item for items in visible.values() for item in items)
+    attempt_bundles, started = attempt_files(root, visible_attempts, cutoff)
     bundles = {review_folder(root, period): manifest, **attempt_bundles}
     counts = dict(contextDays=sorted(visible.keys() - set(sessions)),
                   sealedAttemptBundles=len(attempt_bundles), startedOnlyAttempts=len(started))
@@ -235,7 +238,7 @@ def verify_baseline(root, baseline, expected, git_commit, scope):
     return dict(baselineStatus=binding, baselineFileCount=len(baseline or {}), gitCommit=git_commit)
 
 
-def verify_day(root, evidence, observed, git_commit):
+def verify_day(root, evidence, observed, git_commit, *, require_pair=False):
     session = date.fromisoformat(evidence['day'])
     cutoff = instant(evidence['asOf'])
     if cutoff > observed:
@@ -250,24 +253,29 @@ def verify_day(root, evidence, observed, git_commit):
     else:
         rebuilt = base
         selected = [item for item in attempts if item['scheduled'] and item.get('manifestSha256')]
-    bundles, started = attempt_files(root, selected)
+    bundles, started = attempt_files(root, selected, cutoff)
     members = receipt_members(root, bundles, started)
     if members != set(evidence['fileSha256']):
         raise ValueError('The daily package omits a receipt or includes one outside its cutoff')
     binding = verify_baseline(root, baseline, rebuilt.pop('baselineFileSha256', None), git_commit, 'daily')
     if any(evidence[key] != value for key, value in rebuilt.items()):
         raise ValueError('The restored daily receipts differ from the recorded cutoff')
+    if require_pair and not rebuilt['completeScheduledPair']:
+        raise ValueError('The restored daily package lacks its scheduled close and registration pair at the recorded cutoff')
     return dict(status='verified', **rebuilt, fileCount=len(members), **binding)
 
 
-def verify_package(root, package, observed, *, git_commit=None):
+def verify_package(root, package, observed, *, git_commit=None, require_pair=False):
     root, package = root.resolve(), package.resolve()
     evidence = read(safe_path(package, 'preparation.json'))
     if evidence['status'] != 'prepared':
         raise ValueError('Expected a prepared ETF evidence package')
+    daily = 'day' in evidence and 'period' not in evidence
+    if require_pair and not daily:
+        raise ValueError('A scheduled pair can only be required when verifying a daily evidence package')
     verify_package_files(root, package, evidence)
-    if 'day' in evidence and 'period' not in evidence:
-        return verify_day(root, evidence, observed, git_commit)
+    if daily:
+        return verify_day(root, evidence, observed, git_commit, require_pair=require_pair)
     period = evidence.get('period')
     if type(period) is not int or not 1 <= period <= 6 or 'day' in evidence:
         raise ValueError('Expected an ETF daily evidence package or a weekly review package')
@@ -310,20 +318,21 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path)
     parser.add_argument('--git-commit')
     parser.add_argument('--as-of', type=instant)
-    parser.add_argument('--require-pair', action='store_true')
+    parser.add_argument('--require-pair', action='store_true', help='Require both scheduled receipts in a daily package')
     options = parser.parse_args()
     now = datetime.now(timezone.utc)
     observed = options.as_of or now
     if observed > now:
         parser.error('The evidence cutoff is in the future')
-    if options.require_pair and options.day is None:
-        parser.error('--require-pair is only valid with --day')
+    if options.require_pair and options.period is not None:
+        parser.error('--require-pair is only valid with --day or --verify-package for a daily package')
     if (options.verify_package is None) == (options.output is None):
         parser.error('Provide --output when staging and omit it with --verify-package')
     if options.git_commit is not None and options.verify_package is None:
         parser.error('--git-commit is only valid with --verify-package')
     if options.verify_package is not None:
-        result = verify_package(options.source, options.verify_package, observed, git_commit=options.git_commit)
+        result = verify_package(options.source, options.verify_package, observed,
+                                git_commit=options.git_commit, require_pair=options.require_pair)
     elif options.period is not None:
         result = prepare_review(options.source, options.output, options.period, observed)
     else:
