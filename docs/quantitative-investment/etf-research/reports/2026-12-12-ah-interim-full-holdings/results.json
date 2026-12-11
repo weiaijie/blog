@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "periodEnd": "2026-06-30",
+  "scope": "verified_cross_market_issuers_in_official_interim_direct_holdings",
+  "sources": {
+    "domestic": {
+      "path": "reports/2026-12-12-cn-h1-full-direct-equity/results.json",
+      "sha256": "0dde36daf72cc436e4df30e8f8334feea0b43b8d22843f5a0912c88d046b9a13"
+    },
+    "hongKong": {
+      "path": "reports/2026-12-12-hk-h1-full-direct-equity/results.json",
+      "sha256": "794d66c1d3623f5efe804a0596536cf2833124207861006e2cc9beb8828e8a6e"
+    },
+    "leadingPositions": {
+      "path": "reports/2026-12-11-etf-holdings-quarter-change/results.json",
+      "sha256": "17ee99a1da3a00bd7a55daa5c56baacf7746efc794b977e01d4b4349f94e9b29"
+    },
+    "earlierClassReview": {
+      "path": "reports/2026-11-08-three-markets/holdings.json",
+      "sha256": "c64554431a0549261ef48a801a27df7ce781dff1c8803f2f83ef5ba82a1b4038"
+    }
+  },
+  "identitySha256": "ff35fc8b54b7f382d7d4d14507c3f8a4a2b1b4c2983a87934bfa6a27c4d2a880",
+  "verifiedIdentityCount": 23,
+  "issuerUniverseCoverage": null,
+  "indirectExposure": null,
+  "funds": {
+    "510300": {
+      "netAssetsCny": "94872183996.40",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-29/510300_20260829_2Q86.pdf",
+        "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金2026年中期报告",
+        "publishedDate": "2026-08-29",
+        "requestedAt": "2026-12-11T15:16:13.740107+00:00",
+        "sha256": "c58a800bd564014e2d49826a0e9ccd965fdee8333a37f138e41442ad71dfe0ad",
+        "path": "reports/2026-12-11-etf-holdings-quarter-change/holdings-h1-baseline/interim_510300.body",
+        "navPage": 6,
+        "priorTopHoldingsPages": [
+          48
+        ],
+        "requestReceipt": "reports/2026-12-11-etf-holdings-quarter-change/holdings-h1-baseline/requests.json",
+        "requestName": "interim_510300",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "coverageCny": "91003211192.29",
+      "indexRows": 300,
+      "activeRows": 39
+    },
+    "510500": {
+      "netAssetsCny": "38087347510.01",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/510500_20260831_5WK8.pdf",
+        "publishedDate": "2026-08-31",
+        "requestedAt": "2026-12-11T13:26:37.152160+00:00",
+        "sha256": "d447211d6621606fe3cad7b7ab47347bba138d84801c2e7b7d0178cfd72f9e45",
+        "path": "reports/2026-12-11-etf-tracking-disclosures/sources/510500_interim2026.body",
+        "navPage": 6,
+        "priorTopHoldingsPages": [
+          45
+        ],
+        "requestReceipt": "reports/2026-12-11-etf-tracking-disclosures/sources/requests.json",
+        "requestName": "510500_interim2026",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "coverageCny": "36230274854.26",
+      "indexRows": 500,
+      "activeRows": 35
+    },
+    "159920": {
+      "netAssetsCny": "8711769055.61",
+      "source": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225528031.PDF",
+        "title": "恒生交易型开放式指数证券投资基金2026年中期报告",
+        "publishedDate": "2026-08-31",
+        "requestedAt": "2026-12-11T15:16:13.741432+00:00",
+        "sha256": "f9b3af80bf521ed2e4257cbbe93b49b5cbb634ae71ec48f50937b98fbe22be90",
+        "path": "reports/2026-12-11-etf-holdings-quarter-change/holdings-h1-baseline/interim_159920.body",
+        "navPage": 7,
+        "holdingsPages": [
+          39,
+          40
+        ],
+        "marketPage": 38,
+        "requestReceipt": "reports/2026-12-11-etf-holdings-quarter-change/holdings-h1-baseline/requests.json",
+        "requestName": "interim_159920",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "coverageCny": "8106049244.23",
+      "directRows": 93
+    },
+    "513180": {
+      "netAssetsCny": "41595788177.94",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/513180_20260831_164O.pdf",
+        "publishedDate": "2026-08-31",
+        "requestedAt": "2026-12-11T13:26:37.298909+00:00",
+        "sha256": "0a4cc6d90d95ea46368745d2975ec6103d83c394c630675d54a289f7cba0d027",
+        "path": "reports/2026-12-11-etf-tracking-disclosures/sources/513180_interim2026.body",
+        "navPage": 7,
+        "holdingsPages": [
+          40,
+          41
+        ],
+        "marketPage": 39,
+        "requestReceipt": "reports/2026-12-11-etf-tracking-disclosures/sources/requests.json",
+        "requestName": "513180_interim2026",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "coverageCny": "40606919832.59",
+      "directRows": 31
+    }
+  },
+  "comparisons": {
+    "mainland_300_hang_seng": {
+      "weights": {
+        "510300": "0.25",
+        "159920": "0.25",
+        "511010": "0.50"
+      },
+      "verifiedDirect": {
+        "issuerCount": 21,
+        "contribution": "0.1165453693542144042499368280",
+        "matchedLowerContribution": "0.02850944192987897956726561565"
+      },
+      "priorBothLeading": {
+        "issuerCount": 0,
+        "contribution": "0",
+        "matchedLowerContribution": "0"
+      },
+      "issuers": [
+        {
+          "company": "建设银行",
+          "issuerId": "CNHK:601939",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601939",
+              "fairValueCny": "262156016.61",
+              "fundNavFraction": "0.002763254787303596987229607249",
+              "portfolioFraction": "0.0006908136968258992468074018122",
+              "fairValueByRole": {
+                "index": "262156016.61"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00939",
+              "fairValueCny": "420520123.29",
+              "fundNavFraction": "0.04827034791736166929076259606",
+              "portfolioFraction": "0.01206758697934041732269064902"
+            }
+          },
+          "portfolioFraction": "0.01275840067616631656949805083",
+          "matchedLowerFraction": "0.0006908136968258992468074018122",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "宁德时代",
+          "issuerId": "CNHK:300750",
+          "identitySource": "catl",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "300750",
+              "fairValueCny": "3364164420.97",
+              "fundNavFraction": "0.03545996602226060146017233213",
+              "portfolioFraction": "0.008864991505565150365043083032",
+              "fairValueByRole": {
+                "index": "3364164420.97"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "03750",
+              "fairValueCny": "78898039.74",
+              "fundNavFraction": "0.009056488898680469184201177587",
+              "portfolioFraction": "0.002264122224670117296050294397"
+            }
+          },
+          "portfolioFraction": "0.01112911373023526766109337743",
+          "matchedLowerFraction": "0.002264122224670117296050294397",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "工商银行",
+          "issuerId": "CNHK:601398",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601398",
+              "fairValueCny": "736180081.70",
+              "fundNavFraction": "0.007759704169221348746532459456",
+              "portfolioFraction": "0.001939926042305337186633114864",
+              "fairValueByRole": {
+                "index": "736180081.70"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "01398",
+              "fairValueCny": "287286197.53",
+              "fundNavFraction": "0.03297679216427347737810218832",
+              "portfolioFraction": "0.008244198041068369344525547079"
+            }
+          },
+          "portfolioFraction": "0.01018412408337370653115866194",
+          "matchedLowerFraction": "0.001939926042305337186633114864",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国平安",
+          "issuerId": "CNHK:601318",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601318",
+              "fairValueCny": "1639867997.46",
+              "fundNavFraction": "0.01728502421238901896855879768",
+              "portfolioFraction": "0.004321256053097254742139699420",
+              "fairValueByRole": {
+                "index": "1639867997.46"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "02318",
+              "fairValueCny": "185497041.85",
+              "fundNavFraction": "0.02129269505032941395153857846",
+              "portfolioFraction": "0.005323173762582353487884644616"
+            }
+          },
+          "portfolioFraction": "0.009644429815679608230024344036",
+          "matchedLowerFraction": "0.004321256053097254742139699420",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中芯国际",
+          "issuerId": "CNHK:688981",
+          "identitySource": "smic",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "688981",
+              "fairValueCny": "1031373585.96",
+              "fundNavFraction": "0.01087119050615653884200835452",
+              "portfolioFraction": "0.002717797626539134710502088631",
+              "fairValueByRole": {
+                "index": "1031373585.96"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00981",
+              "fairValueCny": "203555201.96",
+              "fundNavFraction": "0.02336554156344621094254866141",
+              "portfolioFraction": "0.005841385390861552735637165353"
+            }
+          },
+          "portfolioFraction": "0.008559183017400687446139253984",
+          "matchedLowerFraction": "0.002717797626539134710502088631",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国移动",
+          "issuerId": "CNHK:600941",
+          "identitySource": "mobile",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "600941",
+              "fairValueCny": "258745975.29",
+              "fundNavFraction": "0.002727311255950620052358257423",
+              "portfolioFraction": "0.0006818278139876550130895643558",
+              "fairValueByRole": {
+                "index": "258745975.29"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00941",
+              "fairValueCny": "256936362.69",
+              "fundNavFraction": "0.02949301812868239066760978797",
+              "portfolioFraction": "0.007373254532170597666902446994"
+            }
+          },
+          "portfolioFraction": "0.008055082346158252679992011350",
+          "matchedLowerFraction": "0.0006818278139876550130895643558",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "招商银行",
+          "issuerId": "CNHK:600036",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "600036",
+              "fairValueCny": "1414400904.50",
+              "fundNavFraction": "0.01490848892604465140313161490",
+              "portfolioFraction": "0.003727122231511162850782903725",
+              "fairValueByRole": {
+                "index": "1414400904.50"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "03968",
+              "fairValueCny": "94963157.44",
+              "fundNavFraction": "0.01090055955728622774769543074",
+              "portfolioFraction": "0.002725139889321556936923857685"
+            }
+          },
+          "portfolioFraction": "0.006452262120832719787706761410",
+          "matchedLowerFraction": "0.002725139889321556936923857685",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国银行",
+          "issuerId": "CNHK:601988",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601988",
+              "fairValueCny": "263513335.80",
+              "fundNavFraction": "0.002777561606571629275274804103",
+              "portfolioFraction": "0.0006943904016429073188187010257",
+              "fairValueByRole": {
+                "index": "263513335.80"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "03988",
+              "fairValueCny": "192196200.94",
+              "fundNavFraction": "0.02206167308994882204382898653",
+              "portfolioFraction": "0.005515418272487205510957246632"
+            }
+          },
+          "portfolioFraction": "0.006209808674130112829775947658",
+          "matchedLowerFraction": "0.0006943904016429073188187010257",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "紫金矿业",
+          "issuerId": "CNHK:601899",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601899",
+              "fairValueCny": "1336887780.24",
+              "fundNavFraction": "0.01409146204846226859681510196",
+              "portfolioFraction": "0.003522865512115567149203775490",
+              "fairValueByRole": {
+                "index": "1336887780.24"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "02899",
+              "fairValueCny": "88862740.18",
+              "fundNavFraction": "0.01020030944493142457833345664",
+              "portfolioFraction": "0.002550077361232856144583364159"
+            }
+          },
+          "portfolioFraction": "0.006072942873348423293787139649",
+          "matchedLowerFraction": "0.002550077361232856144583364159",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "比亚迪",
+          "issuerId": "CNHK:002594",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "002594",
+              "fairValueCny": "701788706.30",
+              "fundNavFraction": "0.007397201969405805257838914080",
+              "portfolioFraction": "0.001849300492351451314459728520",
+              "fairValueByRole": {
+                "index": "701788706.30"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "01211",
+              "fairValueCny": "144598683.71",
+              "fundNavFraction": "0.01659808504874044415543432115",
+              "portfolioFraction": "0.004149521262185111038858580287"
+            }
+          },
+          "portfolioFraction": "0.005998821754536562353318308807",
+          "matchedLowerFraction": "0.001849300492351451314459728520",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国海油",
+          "issuerId": "CNHK:600938",
+          "identitySource": "cnooc",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "600938",
+              "fairValueCny": "208800360.15",
+              "fundNavFraction": "0.002200859634030593147117917464",
+              "portfolioFraction": "0.0005502149085076482867794793660",
+              "fairValueByRole": {
+                "index": "208800360.15"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00883",
+              "fairValueCny": "171625048.50",
+              "fundNavFraction": "0.01970036710161421698385636643",
+              "portfolioFraction": "0.004925091775403554245964091608"
+            }
+          },
+          "portfolioFraction": "0.005475306683911202532743570974",
+          "matchedLowerFraction": "0.0005502149085076482867794793660",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "美的集团",
+          "issuerId": "CNHK:000333",
+          "identitySource": "midea",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "000333",
+              "fairValueCny": "1181393204.81",
+              "fundNavFraction": "0.01245247189476347354690547131",
+              "portfolioFraction": "0.003113117973690868386726367828",
+              "fairValueByRole": {
+                "index": "1181393204.81"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00300",
+              "fairValueCny": "27678152.33",
+              "fundNavFraction": "0.003177098951237289156966208583",
+              "portfolioFraction": "0.0007942747378093222892415521458"
+            }
+          },
+          "portfolioFraction": "0.003907392711500190675967919974",
+          "matchedLowerFraction": "0.0007942747378093222892415521458",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "药明康德",
+          "issuerId": "CNHK:603259",
+          "identitySource": "wuxi",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "603259",
+              "fairValueCny": "991857990.41",
+              "fundNavFraction": "0.01045467647764530049523813093",
+              "portfolioFraction": "0.002613669119411325123809532733",
+              "fairValueByRole": {
+                "index": "991857990.41"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "02359",
+              "fairValueCny": "40395930.45",
+              "fundNavFraction": "0.004636937709452568585937329254",
+              "portfolioFraction": "0.001159234427363142146484332313"
+            }
+          },
+          "portfolioFraction": "0.003772903546774467270293865046",
+          "matchedLowerFraction": "0.001159234427363142146484332313",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国石油",
+          "issuerId": "CNHK:601857",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601857",
+              "fairValueCny": "361655698.04",
+              "fundNavFraction": "0.003812030911544350146735945918",
+              "portfolioFraction": "0.0009530077278860875366839864795",
+              "fairValueByRole": {
+                "index": "361655698.04"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00857",
+              "fairValueCny": "96942131.25",
+              "fundNavFraction": "0.01112772051591214850969136365",
+              "portfolioFraction": "0.002781930128978037127422840911"
+            }
+          },
+          "portfolioFraction": "0.003734937856864124664106827390",
+          "matchedLowerFraction": "0.0009530077278860875366839864795",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国人寿",
+          "issuerId": "CNHK:601628",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601628",
+              "fairValueCny": "188097950.95",
+              "fundNavFraction": "0.001982645945592835992941136567",
+              "portfolioFraction": "0.0004956614863982089982352841418",
+              "fairValueByRole": {
+                "index": "188097950.95"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "02628",
+              "fairValueCny": "107464875.06",
+              "fundNavFraction": "0.01233559732518360309445071741",
+              "portfolioFraction": "0.003083899331295900773612679351"
+            }
+          },
+          "portfolioFraction": "0.003579560817694109771847963493",
+          "matchedLowerFraction": "0.0004956614863982089982352841418",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国神华",
+          "issuerId": "CNHK:601088",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601088",
+              "fairValueCny": "349248326.40",
+              "fundNavFraction": "0.003681251044175946279038262749",
+              "portfolioFraction": "0.0009203127610439865697595656874",
+              "fairValueByRole": {
+                "index": "349248326.40"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "01088",
+              "fairValueCny": "69744721.34",
+              "fundNavFraction": "0.008005804664333639082533792003",
+              "portfolioFraction": "0.002001451166083409770633448001"
+            }
+          },
+          "portfolioFraction": "0.002921763927127396340393013688",
+          "matchedLowerFraction": "0.0009203127610439865697595656874",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "洛阳钼业",
+          "issuerId": "CNHK:603993",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "603993",
+              "fairValueCny": "493550612.10",
+              "fundNavFraction": "0.005202268898107459695807011831",
+              "portfolioFraction": "0.001300567224526864923951752958",
+              "fairValueByRole": {
+                "index": "493550612.10"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "03993",
+              "fairValueCny": "30733276.96",
+              "fundNavFraction": "0.003527788301528620943920045321",
+              "portfolioFraction": "0.0008819470753821552359800113303"
+            }
+          },
+          "portfolioFraction": "0.002182514299909020159931764288",
+          "matchedLowerFraction": "0.0008819470753821552359800113303",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国石化",
+          "issuerId": "CNHK:600028",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "600028",
+              "fairValueCny": "209676793.64",
+              "fundNavFraction": "0.002210097678872411661187653085",
+              "portfolioFraction": "0.0005525244197181029152969132712",
+              "fairValueByRole": {
+                "index": "209676793.64"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00386",
+              "fairValueCny": "48972323.20",
+              "fundNavFraction": "0.005621398235811124480750507460",
+              "portfolioFraction": "0.001405349558952781120187626865"
+            }
+          },
+          "portfolioFraction": "0.001957873978670884035484540136",
+          "matchedLowerFraction": "0.0005525244197181029152969132712",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国电信",
+          "issuerId": "CNHK:601728",
+          "identitySource": "telecom",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601728",
+              "fairValueCny": "259067657.43",
+              "fundNavFraction": "0.002730701945681260241721140697",
+              "portfolioFraction": "0.0006826754864203150604302851742",
+              "fairValueByRole": {
+                "index": "259067657.43"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "00728",
+              "fairValueCny": "30507836.12",
+              "fundNavFraction": "0.003501910567791541915897030105",
+              "portfolioFraction": "0.0008754776419478854789742575261"
+            }
+          },
+          "portfolioFraction": "0.001558153128368200539404542700",
+          "matchedLowerFraction": "0.0006826754864203150604302851742",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "海尔智家",
+          "issuerId": "CNHK:600690",
+          "identitySource": "haier",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "600690",
+              "fairValueCny": "246749307.48",
+              "fundNavFraction": "0.002600860411196637967987623187",
+              "portfolioFraction": "0.0006502151027991594919969057967",
+              "fairValueByRole": {
+                "index": "246749307.48"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "06690",
+              "fairValueCny": "26262982.13",
+              "fundNavFraction": "0.003014655457732523669474518750",
+              "portfolioFraction": "0.0007536638644331309173686296876"
+            }
+          },
+          "portfolioFraction": "0.001403878967232290409365535484",
+          "matchedLowerFraction": "0.0006502151027991594919969057967",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "中国铝业",
+          "issuerId": "CNHK:601600",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "601600",
+              "fairValueCny": "209550700.92",
+              "fundNavFraction": "0.002208768598896717366135770444",
+              "portfolioFraction": "0.0005521921497241793415339426109",
+              "fairValueByRole": {
+                "index": "209550700.92"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "02600",
+              "fairValueCny": "15148797.45",
+              "fundNavFraction": "0.001738888778306724505477940273",
+              "portfolioFraction": "0.0004347221945766811263694850681"
+            }
+          },
+          "portfolioFraction": "0.0009869143443008604679034276790",
+          "matchedLowerFraction": "0.0004347221945766811263694850681",
+          "inBothPriorLeadingPositions": false
+        }
+      ]
+    },
+    "mainland_300_hang_seng_tech": {
+      "weights": {
+        "510300": "0.25",
+        "513180": "0.25",
+        "511010": "0.50"
+      },
+      "verifiedDirect": {
+        "issuerCount": 4,
+        "contribution": "0.05871414367348590191135416178",
+        "matchedLowerContribution": "0.008330431195380613903685090776"
+      },
+      "priorBothLeading": {
+        "issuerCount": 0,
+        "contribution": "0",
+        "matchedLowerContribution": "0"
+      },
+      "issuers": [
+        {
+          "company": "中芯国际",
+          "issuerId": "CNHK:688981",
+          "identitySource": "smic",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "688981",
+              "fairValueCny": "1031373585.96",
+              "fundNavFraction": "0.01087119050615653884200835452",
+              "portfolioFraction": "0.002717797626539134710502088631",
+              "fairValueByRole": {
+                "index": "1031373585.96"
+              }
+            },
+            "513180": {
+              "fund": "513180",
+              "security": "00981",
+              "fairValueCny": "4346289862.39",
+              "fundNavFraction": "0.1044887007260754524665366115",
+              "portfolioFraction": "0.02612217518151886311663415289"
+            }
+          },
+          "portfolioFraction": "0.02883997280805799782713624152",
+          "matchedLowerFraction": "0.002717797626539134710502088631",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "比亚迪",
+          "issuerId": "CNHK:002594",
+          "identitySource": "hkex_directory",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "002594",
+              "fairValueCny": "701788706.30",
+              "fundNavFraction": "0.007397201969405805257838914080",
+              "portfolioFraction": "0.001849300492351451314459728520",
+              "fairValueByRole": {
+                "index": "701788706.30"
+              }
+            },
+            "513180": {
+              "fund": "513180",
+              "security": "01211",
+              "fairValueCny": "2828701131.24",
+              "fundNavFraction": "0.06800450851271955120183522089",
+              "portfolioFraction": "0.01700112712817988780045880522"
+            }
+          },
+          "portfolioFraction": "0.01885042762053133911491853374",
+          "matchedLowerFraction": "0.001849300492351451314459728520",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "美的集团",
+          "issuerId": "CNHK:000333",
+          "identitySource": "midea",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "000333",
+              "fairValueCny": "1181393204.81",
+              "fundNavFraction": "0.01245247189476347354690547131",
+              "portfolioFraction": "0.003113117973690868386726367828",
+              "fairValueByRole": {
+                "index": "1181393204.81"
+              }
+            },
+            "513180": {
+              "fund": "513180",
+              "security": "00300",
+              "fairValueCny": "619881564.09",
+              "fundNavFraction": "0.01490250795196493777272254039",
+              "portfolioFraction": "0.003725626987991234443180635097"
+            }
+          },
+          "portfolioFraction": "0.006838744961682102829907002925",
+          "matchedLowerFraction": "0.003113117973690868386726367828",
+          "inBothPriorLeadingPositions": false
+        },
+        {
+          "company": "海尔智家",
+          "issuerId": "CNHK:600690",
+          "identitySource": "haier",
+          "byFund": {
+            "510300": {
+              "fund": "510300",
+              "security": "600690",
+              "fairValueCny": "246749307.48",
+              "fundNavFraction": "0.002600860411196637967987623187",
+              "portfolioFraction": "0.0006502151027991594919969057967",
+              "fairValueByRole": {
+                "index": "246749307.48"
+              }
+            },
+            "513180": {
+              "fund": "513180",
+              "security": "06690",
+              "fairValueCny": "588128369.71",
+              "fundNavFraction": "0.01413913272166121058958191122",
+              "portfolioFraction": "0.003534783180415302647395477805"
+            }
+          },
+          "portfolioFraction": "0.004184998283214462139392383602",
+          "matchedLowerFraction": "0.0006502151027991594919969057967",
+          "inBothPriorLeadingPositions": false
+        }
+      ]
+    },
+    "mainland_500_hang_seng": {
+      "weights": {
+        "510500": "0.25",
+        "159920": "0.25",
+        "511010": "0.50"
+      },
+      "verifiedDirect": {
+        "issuerCount": 1,
+        "contribution": "0.003847036168267052300530794960",
+        "matchedLowerContribution": "0.0006349131457932196357493750765"
+      },
+      "priorBothLeading": {
+        "issuerCount": 0,
+        "contribution": "0",
+        "matchedLowerContribution": "0"
+      },
+      "issuers": [
+        {
+          "company": "百济神州",
+          "issuerId": "CNHK:688235",
+          "identitySource": "beone",
+          "byFund": {
+            "510500": {
+              "fund": "510500",
+              "security": "688235",
+              "fairValueCny": "96728630.49",
+              "fundNavFraction": "0.002539652583172878542997500306",
+              "portfolioFraction": "0.0006349131457932196357493750765",
+              "fairValueByRole": {
+                "index": "96728630.49"
+              }
+            },
+            "159920": {
+              "fund": "159920",
+              "security": "06160",
+              "fairValueCny": "111933095.80",
+              "fundNavFraction": "0.01284849208989533065912567953",
+              "portfolioFraction": "0.003212123022473832664781419883"
+            }
+          },
+          "portfolioFraction": "0.003847036168267052300530794960",
+          "matchedLowerFraction": "0.0006349131457932196357493750765",
+          "inBothPriorLeadingPositions": false
+        }
+      ]
+    },
+    "mainland_hong_kong": {
+      "weights": {
+        "510500": "0.25",
+        "513180": "0.25",
+        "511010": "0.50"
+      },
+      "verifiedDirect": {
+        "issuerCount": 1,
+        "contribution": "0.01582795063090991018329608566",
+        "matchedLowerContribution": "0.002856250269762391166769449209"
+      },
+      "priorBothLeading": {
+        "issuerCount": 1,
+        "contribution": "0.01582795063090991018329608566",
+        "matchedLowerContribution": "0.002856250269762391166769449209"
+      },
+      "issuers": [
+        {
+          "company": "华虹宏力",
+          "issuerId": "CNHK:688347",
+          "identitySource": "huahong",
+          "byFund": {
+            "510500": {
+              "fund": "510500",
+              "security": "688347",
+              "fairValueCny": "435147986.40",
+              "fundNavFraction": "0.01142500107904956466707779684",
+              "portfolioFraction": "0.002856250269762391166769449209",
+              "fairValueByRole": {
+                "index": "435147986.40"
+              }
+            },
+            "513180": {
+              "fund": "513180",
+              "security": "01347",
+              "fairValueCny": "2158272402.12",
+              "fundNavFraction": "0.05188680144459007606610654581",
+              "portfolioFraction": "0.01297170036114751901652663645"
+            }
+          },
+          "portfolioFraction": "0.01582795063090991018329608566",
+          "matchedLowerFraction": "0.002856250269762391166769449209",
+          "inBothPriorLeadingPositions": true
+        }
+      ]
+    }
+  },
+  "earlier20IssuerBaseline": {
+    "originalCount": 20,
+    "originalFundWeight": "1/6",
+    "originalRoundedContributionPct": "7.525000000000000000000000000",
+    "sameScopeAtNewWeights": {
+      "issuerCount": 20,
+      "contribution": "0.1128104314973502795858300006",
+      "matchedLowerContribution": "0.02755643420199289203058162917"
+    },
+    "additionalVerified": {
+      "issuerCount": 1,
+      "contribution": "0.003734937856864124664106827390",
+      "matchedLowerContribution": "0.0009530077278860875366839864795"
+    }
+  },
+  "excludedRelations": [
+    {
+      "aCode": "600050",
+      "hkCode": "00762",
+      "source": "unicom",
+      "page": 2,
+      "reason": "独立发行主体，境内上市公司通过联通BVI持有香港上市公司的股份。"
+    }
+  ],
+  "checkedAt": "2026-12-11T17:41:05.790116+00:00"
+}
