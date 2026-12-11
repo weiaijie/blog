@@ -2,6 +2,7 @@
 import {computed, onBeforeUnmount, ref, shallowRef, watch} from 'vue';
 import {amount, evidenceUrl, expansionAPI, shanghaiClock} from '../etfExpansion';
 import {getJson} from '../state';
+import ExpansionHongKongSeptember from './ExpansionHongKongSeptember.vue';
 
 type Numeric = number | string;
 type Snapshot = {asOf:string; observedAt:string; periodEnd:string; checkedAt:string};
@@ -103,7 +104,7 @@ onBeforeUnmount(() => request?.abort());
           计入已核转投后，双方共同持有 <strong>{{response.portfolio.repeatedSecuritiesCount}} 只</strong>，
           贡献合计 <strong>{{totalPercent(response.portfolio.allContributionsOfRepeatedSecurities)}}</strong>，
           逐只较小贡献加总 {{totalPercent(response.portfolio.matchedLowerContributions)}}。
-          {{response.september.periodEnd}} 的底层证券仍待同日原件。
+          {{response.september.periodEnd}} 的完整底层持仓仍待核，已核披露见下方。
         </p>
         <details class="nested-details">
           <summary>展开 {{response.fund.listedEquityCount}} 只底层股票</summary>
@@ -157,6 +158,7 @@ onBeforeUnmount(() => request?.abort());
       </template>
     </template>
   </section>
+  <ExpansionHongKongSeptember :as-of="asOf" />
 </template>
 
 <style scoped>

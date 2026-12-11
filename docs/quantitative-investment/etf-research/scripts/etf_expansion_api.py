@@ -19,6 +19,7 @@ PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-nested-hk',
+    'holdings-nested-hk-september',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
     'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
@@ -49,7 +50,10 @@ NASDAQ_SCOPE = 'reports/2026-12-11-nasdaq-post-gap/release'
 NASDAQ_SCOPE_MANIFEST_SHA = '0475a40d7f5cca1003102f463af76c80fa1c624339041caf93765b6327f44422'
 NASDAQ_PRE_GAP = 'reports/2026-12-11-nasdaq-pre-gap/release'
 NASDAQ_PRE_GAP_MANIFEST_SHA = '289a7e45ed2b499cbfda56af575e40ed3a9b373696447b6b0e4643ee1cf56695'
-TIMED_ARCHIVED_STUDIES = {'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-nested-hk'}
+TIMED_ARCHIVED_STUDIES = {
+    'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us',
+    'holdings-nested-hk', 'holdings-nested-hk-september',
+}
 ARCHIVED_STUDIES = {
     'common-windows': (
         'reports/2026-12-11-expansion-pair-scope/comparisons.json',
@@ -78,6 +82,10 @@ ARCHIVED_STUDIES = {
     'holdings-nested-hk': (
         'reports/2026-12-12-hk-03088-interim-lookthrough/results.json',
         'f989200893094181d42678c06d74cecc4ff7dddfca6e505b70fbcfaaac779b34',
+    ),
+    'holdings-nested-hk-september': (
+        'reports/2026-12-12-hk-03088-september-top10/workbench.json',
+        'a209744a749aeb446e484035692f30de1582a9c3d78269fb31bcafcf16bea712',
     ),
     'cross-border-close': (
         'reports/2026-12-11-us-etf-nav-after-close/observations.json',

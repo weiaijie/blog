@@ -1,6 +1,7 @@
 """The holdings page and Agent use the same cutoff, allocation and evidence."""
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal as D
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -23,6 +24,7 @@ DIRECT_HOLDINGS = 'reports/2026-12-12-hk-h1-full-direct-equity/results.json'
 DIRECT_DOMESTIC_HOLDINGS = 'reports/2026-12-12-cn-h1-full-direct-equity/results.json'
 DIRECT_US_HOLDINGS = 'reports/2026-12-12-us-h1-full-direct-equity/results.json'
 NESTED_HK_HOLDINGS = 'reports/2026-12-12-hk-03088-interim-lookthrough/results.json'
+NESTED_HK_SEPTEMBER = 'reports/2026-12-12-hk-03088-september-top10/workbench.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
@@ -165,12 +167,47 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(result['september'], dict(periodEnd='2026-09-30', verifiedNestedPositions=None,
                                                   status='awaiting_same_date_fund_source'))
 
+    def test_nested_hong_kong_september_holdings_admit_the_published_partial_scope(self):
+        ready = '2026-12-11T18:01:52.565154+00:00'
+        result = self.check_direct_holdings_release('holdings-nested-hk-september', NESTED_HK_SEPTEMBER, ready)
+        self.assertEqual((result['periodEnd'], result['scope']),
+                         ('2026-09-30', 'fund_disclosed_top_ten_and_sector_allocation'))
+        self.assertIsNone(result['fullHoldings'])
+        self.assertIsNone(result['independentIndexWeights'])
+        report = (ROOT / NESTED_HK_SEPTEMBER).parent
+        source_bytes = (report / 'source.json').read_bytes()
+        results_bytes = (report / 'results.json').read_bytes()
+        source = json.loads(source_bytes)
+        results = json.loads(results_bytes)
+        self.assertEqual({field: result[field] for field in results}, results)
+        self.assertEqual(result['source'], dict(
+            sourceSha256=sha256(source_bytes).hexdigest(), resultsSha256=sha256(results_bytes).hexdigest(),
+            holdingsPage=2, issuerCatalogPublicationTime=None, filings=source['filings'],
+        ))
+        self.assertEqual(result['source']['filings']['english']['sha256'],
+                         '93b0a119ae3003bdcc2fd73f3317ed6370839bbd5240af497a128c0051b5b4fd')
+        self.assertEqual(result['source']['filings']['traditionalChinese']['sha256'],
+                         '52af633a1907c64297c3c3b39c2312b2dcbb8a5fb4c7f31ffc03fe074f7689af')
+        self.assertEqual(len({row['codeIn513180'] for row in result['companies']}), 10)
+        self.assertEqual(sum(D(row['fundPercent']) for row in result['companies']), D('73.01'))
+        self.assertEqual(D(result['reportedTopTenPortfolioPercent']).quantize(D('0.000001')), D('0.070981'))
+        self.assertEqual(result['sectorPercentAsPrinted'], source['sectorPercentAsPrinted'])
+        self.assertEqual(sum(map(D, result['sectorPercentAsPrinted'].values())), D('99.99'))
+
+        june = json.loads((ROOT / NESTED_HK_HOLDINGS).read_bytes())
+        release = datetime.fromisoformat(ready)
+        for observed in (release - timedelta(microseconds=1), release, release + timedelta(microseconds=1)):
+            with self.subTest(june_observed=observed):
+                self.assertEqual(api.answer('holdings-nested-hk', '', ROOT, observed),
+                                 dict(june, status='verified', asOf='2026-12-12', observedAt=observed.isoformat()))
+
     def test_direct_holdings_reject_unsupported_parameters_and_changed_evidence(self):
         now = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
         for route, evidence in (('holdings-direct', DIRECT_HOLDINGS),
                                 ('holdings-direct-domestic', DIRECT_DOMESTIC_HOLDINGS),
                                 ('holdings-direct-us', DIRECT_US_HOLDINGS),
-                                ('holdings-nested-hk', NESTED_HK_HOLDINGS)):
+                                ('holdings-nested-hk', NESTED_HK_HOLDINGS),
+                                ('holdings-nested-hk-september', NESTED_HK_SEPTEMBER)):
             for query in ('weights=511010:1', 'asOf=2026-12-12&asOf=2026-12-12', 'asOf=2026-12-13',
                           'observedAt=2026-12-11T16:15:04Z&observedAt=2026-12-11T16:15:04Z',
                           'observedAt=2026-12-11T17:00:00.000001Z'):
