@@ -14,6 +14,12 @@ if (mode==='fixture' && !['127.0.0.1','localhost','[::1]'].includes(new URL(base
 const endpoint = new URL('/api/v1/research/etf-expansion/qualifications',base).href;
 const root = 'https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/';
 const counts = {baseline:4,admitted:7,blocked:1,unreviewed:0};
+const trackingRelease = 'reports/2026-12-11-etf-tracking-daily/results.json';
+const expectedTracking = {
+  '510500':{benchmarkCode:'000905',annualizedError:'0.504578',display:'0.5046%'},
+  '512100':{benchmarkCode:'000852',annualizedError:'0.480118',display:'0.4801%'},
+  '510880':{benchmarkCode:'000015',annualizedError:'0.859177',display:'0.8592%'},
+};
 const fixture = {
   scope:'historical_comparison', asOf:'2026-12-11', counts,
   rows:[
@@ -47,12 +53,15 @@ try {
     assert.equal(payload.scope,'historical_comparison');
     assert.deepEqual(payload.counts,counts);
     assert.equal(payload.rows.length,12);
+    const verifiedTracking = [];
+    const unknownTracking = [];
     if (mode==='live') {
       const tracked = payload.rows.filter(row=>row.status!=='baseline');
       assert.equal(tracked.length,8);
       for (const row of tracked) {
         const gate = row.gates.find(item=>item.label==='跟踪表现');
-        assert.equal(gate.status,'unknown');
+        const expected = expectedTracking[row.code];
+        assert.equal(gate.status,expected?'verified':'unknown');
         const audit = gate.evidence;
         assert.equal(audit.reportPeriodEnd,'2026-09-30');
         assert.equal(audit.measuredAnnualizedErrorPct,null);
@@ -63,13 +72,46 @@ try {
         assert.match(audit.source,/^https:\/\/www\.sse\.com\.cn\//);
         assert.match(audit.sourceSha256,/^[a-f0-9]{64}$/);
         assert.ok(audit.page>0);
+        const sample = audit.independentDailySample;
+        if (expected) {
+          assert.deepEqual([sample.anchor,sample.begin,sample.through],
+            ['2025-12-31','2026-01-05','2026-06-30']);
+          assert.deepEqual([sample.marks,sample.returns],[117,116]);
+          assert.equal(sample.benchmarkCode,expected.benchmarkCode);
+          assert.equal(sample.annualizedTrackingErrorPct,expected.annualizedError);
+          assert.equal(sample.matchedInterimDisclosure,true);
+          assert.equal(sample.dividends.length,1);
+          assert.match(sample.returnsSource.officialIndexSha256,/^[a-f0-9]{64}$/);
+          assert.match(sample.returnsSource.officialNavSha256,/^[a-f0-9]{64}$/);
+          assert.ok(row.sources.some(source=>source.path===trackingRelease));
+          verifiedTracking.push({code:row.code,annualizedTrackingErrorPct:sample.annualizedTrackingErrorPct,
+            marks:sample.marks,returns:sample.returns});
+        } else {
+          assert.equal(sample,null);
+          unknownTracking.push(row.code);
+        }
       }
+      assert.equal(verifiedTracking.length,3);
+      assert.equal(unknownTracking.length,5);
     }
     const panel = page.getByRole('region',{name:'候选回测准入',exact:true});
     await panel.getByText('7 只',{exact:true}).waitFor();
     assert.equal(await panel.locator('summary').count(),12);
     const link = panel.getByRole('link',{name:/Agent 准入 JSON/});
     assert.equal(new URL(await link.getAttribute('href'),base).href,endpoint);
+    if (mode==='live') {
+      for (const [code,expected] of Object.entries(expectedTracking)) {
+        const trackingRow = panel.locator('li').filter({hasText:code});
+        await trackingRow.locator('summary').click();
+        const detail = trackingRow.locator('.qualification-gates > div').filter({hasText:'跟踪表现'});
+        await detail.getByText(/2026 上半年按 116 个日收益复算/).waitFor();
+        assert.ok((await detail.innerText()).includes('年化跟踪误差 '+expected.display));
+        if (code==='510880') await detail.getByText(/2025 年报披露日跟踪误差 0\.059%/).waitFor();
+        const evidence = trackingRow.getByRole('link',{name:/官方净值和指数的日频跟踪复算/});
+        assert.equal(await evidence.getAttribute('href'),root+trackingRelease);
+        await trackingRow.locator('summary').click();
+      }
+    }
 
     const blocked = payload.rows.find(row=>row.code==='513100');
     assert.equal(blocked.status,'blocked');
@@ -131,7 +173,7 @@ try {
     const pageOverflow = await page.evaluate(()=>document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(pageOverflow<=1, 'Document must not scroll horizontally at '+width+'px');
     console.log(JSON.stringify({mode,width,rows:payload.rows.length,counts,blocked:blocked.code,
-      agent:true,comparison:eligible.pairId,keyboard:true,pageOverflow}));
+      agent:true,comparison:eligible.pairId,keyboard:true,pageOverflow,verifiedTracking,unknownTracking}));
     await page.close();
   }
 

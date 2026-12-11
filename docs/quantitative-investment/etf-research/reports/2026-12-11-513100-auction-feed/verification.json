@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "code": "513100",
+  "session": "2025-04-07",
+  "admission": "blocked",
+  "preciseTurnoverCny": null,
+  "publicOfficialTargetDayOriginalFound": false,
+  "verifiedAt": "2026-12-11T14:43:49.602129+00:00",
+  "knownAmountsCny": {
+    "SSE_public_dayk": "474276266",
+    "eastmoney": "474276266.000",
+    "sohu": "474276250.000",
+    "singlePriceTimesShares": "474276266.400",
+    "SSE_shortfall": "0.40"
+  },
+  "sources": {
+    "nearTimeBinary": {
+      "name": "sse_binary_2025_ww",
+      "url": "https://www.sse.com.cn/services/tradingtech/development/c/10781329/files/1e69a7367daf4229a742484b0a4b8553.pdf",
+      "requestedAt": "2026-12-11T14:42:03.235323+00:00",
+      "status": 200,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/development/c/10781329/files/1e69a7367daf4229a742484b0a4b8553.pdf",
+      "bytes": 976343,
+      "sha256": "12fa413e004c22c8bf0a3e366ea195d5b58d58c3d14345078b14dcde49ba04ed",
+      "contentType": "application/pdf",
+      "readyAt": "2026-12-11T14:42:03.673767+00:00",
+      "protocol": "IS120",
+      "version": "0.58",
+      "revisionDate": "2025-03-24",
+      "productionActivationAt": null,
+      "documentStatus": "technical_draft_announced_before_session",
+      "pages": {
+        "revision": 3,
+        "header": 9,
+        "marketState": [
+          12,
+          13
+        ],
+        "snapshot": [
+          14,
+          15,
+          16
+        ]
+      },
+      "format": "uint64 N16(2)",
+      "amountUnit": "CNY",
+      "amountDecimalPlaces": 2,
+      "scope": "competitive auction fund MD004 / security type 1"
+    },
+    "releaseNotice": {
+      "name": "sse_20250324_notice",
+      "url": "https://www.sse.com.cn/services/tradingtech/notice/c/10781073/files/a701637067b542739f3c88289b1faa5a.pdf",
+      "requestedAt": "2026-12-11T14:43:08.446783+00:00",
+      "status": 200,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/notice/c/10781073/files/a701637067b542739f3c88289b1faa5a.pdf",
+      "bytes": 161669,
+      "sha256": "9fb992d7fe7c83e8ed7716044252a02b1189bc0c7c19b5d3ae92fc7624cd2a6f",
+      "contentType": "application/pdf",
+      "readyAt": "2026-12-11T14:43:08.864502+00:00",
+      "pdfPage": 1,
+      "documentDateText": [],
+      "providesProductionActivationTime": false
+    },
+    "nearTimeFileCatalog": {
+      "name": "sse_v240_market_data",
+      "url": "https://www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "requestedAt": "2026-12-11T14:38:02.265686+00:00",
+      "status": 404,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:38:02.606688+00:00",
+      "protocol": "IS124",
+      "version": "2.40",
+      "documentMonth": "2024-11",
+      "directPdfSha256": null,
+      "indexedPublisherPrintedPage": 24,
+      "indexedPublisherSection": "3.1 mktdt00.txt via MDGW and UT; references IS101 for field details",
+      "amountFormatInThisSection": null
+    },
+    "laterAuctionText": {
+      "name": "sse_market_file_spec_v370",
+      "url": "https://www.sse.com.cn/services/tradingtech/data/c/10832592/files/98a374cfa623415181710783a1718c28.pdf",
+      "requestedAt": "2026-12-11T14:40:10.226776+00:00",
+      "status": 200,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/data/c/10832592/files/98a374cfa623415181710783a1718c28.pdf",
+      "bytes": 932600,
+      "sha256": "fcf039131f1e70f0f6d29fe51cc4b55554c7c628f7ff96d039ae7d1c7d1e5fd5",
+      "contentType": "application/pdf",
+      "readyAt": "2026-12-11T14:40:10.683783+00:00",
+      "protocol": "IS124",
+      "version": "3.70",
+      "documentDate": "2026-09-18",
+      "temporalScope": "after_target_day",
+      "pages": {
+        "file": 66,
+        "header": 67,
+        "amount": 69,
+        "fundConnectScope": 85,
+        "fundConnectAmount": 87
+      },
+      "amountFormat": "N16(2)",
+      "amountUnit": "CNY",
+      "amountDecimalPlaces": 2,
+      "fileName": "mktdt00.txt",
+      "fundConnectFileName": "mktdt06",
+      "fundConnectRecord": "MD601",
+      "fundConnectAppliesTo513100": null
+    },
+    "followUpIS101": {
+      "name": "sse_auction_is101_2025_followup",
+      "url": "https://www.sse.com.cn/services/tradingtech/development/c/10789328/files/3c6ccdac26eb4639919413594d2d3d62.pdf",
+      "requestedAt": "2026-12-11T14:43:06.743226+00:00",
+      "status": 200,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/development/c/10789328/files/3c6ccdac26eb4639919413594d2d3d62.pdf",
+      "bytes": 4452691,
+      "sha256": "c6321d36a06ee194b66e0d36cb131a8b2864801aed62f67df592ca25613adbb7",
+      "contentType": "application/pdf",
+      "readyAt": "2026-12-11T14:43:08.446644+00:00",
+      "pdfPage": 10,
+      "cover": "上海证券交易所技术文档 上海证券交易所 竞价撮合平台 市场参与者接口规格说明书 1.73 版 上海证券交易所 二〇二五年八月",
+      "format": "N16(2)",
+      "temporalScope": "after_target_day"
+    },
+    "ETFMarketUi": {
+      "name": "sse_etf_market_js_http",
+      "url": "http://etf.sse.com.cn/xhtml/js/marketData.js?v=V3.1.0_20260312",
+      "requestedAt": "2026-12-11T14:40:10.226172+00:00",
+      "status": 200,
+      "finalUrl": "http://etf.sse.com.cn/xhtml/js/marketData.js?v=V3.1.0_20260312",
+      "bytes": 42809,
+      "sha256": "4c04aabdacac6205eb770306cf81fd8132052ff1c4e09d8161ed84b2cf515d8f",
+      "contentType": "application/javascript",
+      "readyAt": "2026-12-11T14:40:10.502864+00:00",
+      "tradeAmountScope": "fund product category aggregates",
+      "singleFundTableFields": [
+        "FUND_CODE",
+        "SCALE",
+        "DAY_SCALE_CHANGE",
+        "MONTH_SCALE_CHANGE",
+        "YEAR_SCALE_CHANGE"
+      ]
+    },
+    "issuerProductUi": {
+      "name": "issue_product_main",
+      "url": "https://www.gtfund.com/product/productlist/haiwai/513100/index.html",
+      "requestedAt": "2026-12-11T14:36:48.685770+00:00",
+      "status": 200,
+      "finalUrl": "https://www.gtfund.com/product/productlist/haiwai/513100/index.html",
+      "bytes": 28485,
+      "sha256": "08c7ef98439068d9cab23f014d45136404ba9c00ca7a4a034693fc2cce495c6a",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:36:51.735185+00:00",
+      "dataScope": "unit and cumulative net value, disclosures, fund profile; no daily secondary-market turnover field"
+    },
+    "publicDisclosureWide": {
+      "name": "sse_trade_open_513100_wide",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=JYGKXX_ZL&token=QUERY&tradeDateStart=2025-04-01&tradeDateEnd=2025-04-30&branchName=&secCode=513100&refType=&bsType=",
+      "requestedAt": "2026-12-11T14:40:10.224574+00:00",
+      "status": 200,
+      "finalUrl": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=JYGKXX_ZL&token=QUERY&tradeDateStart=2025-04-01&tradeDateEnd=2025-04-30&branchName=&secCode=513100&refType=&bsType=",
+      "bytes": 471,
+      "sha256": "a516e0e6e0dcb61f2edbd095965078f445b4c77e86656948a16b36684dba2e15",
+      "contentType": "application/json;charset=UTF-8",
+      "publicSummary": {
+        "actionErrors": [],
+        "actionMessages": [],
+        "fieldErrors": {},
+        "isPagination": "true",
+        "jsonCallBack": null,
+        "locale": "en_CN",
+        "pageNo": null,
+        "pageSize": null,
+        "queryDate": "",
+        "securityCode": "",
+        "sqlId": "JYGKXX_ZL",
+        "texts": null,
+        "type": "",
+        "validateCode": ""
+      },
+      "total": 0,
+      "resultRows": 0,
+      "readyAt": "2026-12-11T14:40:10.915747+00:00",
+      "useAsEvidenceOfNoTrading": false
+    }
+  },
+  "fallbackOriginalEvidence": {
+    "binary": {
+      "snapshotMsgType": "M102",
+      "marketStateMsgType": "M101",
+      "requiredFields": [
+        "SendingTime",
+        "MsgSeqNum",
+        "TradeDate",
+        "LastUpdateTime",
+        "TradSesMode",
+        "SecurityType",
+        "MDStreamID",
+        "SecurityID",
+        "TradingPhaseCode",
+        "TotalVolumeTraded",
+        "TotalValueTraded"
+      ],
+      "expectedMarketState": "SecurityType=1, M101 closed; all and Shanghai market quote end flags 1",
+      "expectedSecurityState": "TradSesMode=3; MD004 513100; phase E; live XSHG archive with no unaccounted sequence gap near close",
+      "use": "cent_precision_independent_check; does not establish third decimal or webpage serialization"
+    },
+    "text": {
+      "file": "mktdt00.txt",
+      "requiredFields": [
+        "MDTime",
+        "SenderCompID",
+        "MDUpdateType",
+        "MDSesStatus",
+        "TotNumTradeReports",
+        "SecurityID",
+        "MDStreamID",
+        "TradeVolume",
+        "TotalValueTraded",
+        "TradingPhaseCode",
+        "Timestamp",
+        "CheckSum"
+      ],
+      "use": "same cent_precision_independent_check; verify original file and market end flags"
+    },
+    "threeDecimal": [
+      "sh1/20250407/Day.csv: Amount",
+      "sh2/20250407/StockTick.csv: complete competitive auction deals with quantities and timestamps"
+    ]
+  },
+  "failures": [
+    {
+      "name": "sse_etf_market",
+      "url": "https://etf.sse.com.cn/marketdata/",
+      "requestedAt": "2026-12-11T14:36:48.683698+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:36:57.715352+00:00"
+    },
+    {
+      "name": "sse_etf_market_js",
+      "url": "https://etf.sse.com.cn/xhtml/js/marketData.js?v=V3.1.0_20260312",
+      "requestedAt": "2026-12-11T14:36:48.684333+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:36:57.712280+00:00"
+    },
+    {
+      "name": "sse_v240_market_data",
+      "url": "https://www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "requestedAt": "2026-12-11T14:38:02.265686+00:00",
+      "status": 404,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:38:02.606688+00:00"
+    },
+    {
+      "name": "sse_ldds_reference_draft",
+      "url": "https://bsp.sseinfo.com/admin/static/public/2024-06-07/163dba54e4334131b2d953ede8a8368c/%E4%B8%8A%E6%B5%B7%E8%AF%81%E5%88%B8%E4%BA%A4%E6%98%93%E6%89%80LDDS%E7%B3%BB%E7%BB%9F%E4%B8%BB%E5%8F%82%E8%80%83%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%8F%A3%E8%AF%B4%E6%98%8E%E4%B9%A6%E6%8A%80%E6%9C%AF%E5%BC%80%E5%8F%91%E7%A8%BF.pdf",
+      "requestedAt": "2026-12-11T14:38:02.266321+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:38:11.299611+00:00"
+    },
+    {
+      "name": "sse_market_file_spec_continuing",
+      "url": "https://www.sse.com.cn/services/tradingtech/data/c/10801493/files/28cf1b43b4734a5d90e6f199560d9550.pdf",
+      "requestedAt": "2026-12-11T14:39:25.877287+00:00",
+      "status": 404,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/data/c/10801493/files/28cf1b43b4734a5d90e6f199560d9550.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:39:26.072607+00:00"
+    },
+    {
+      "name": "sse_market_file_spec_active",
+      "url": "https://www.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "requestedAt": "2026-12-11T14:39:25.877927+00:00",
+      "status": 404,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/data/c/10813252/files/454eeb0a88c843cba9410db2bfd6b0c0.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:39:26.200395+00:00"
+    },
+    {
+      "name": "sse_trade_open_513100_fixed",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=JYGKXX_ZL&token=QUERY&tradeDateStart=2025-04-07&tradeDateEnd=2025-04-07&branchName=&secCode=513100&refType=&bsType=",
+      "requestedAt": "2026-12-11T14:40:10.223762+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:40:18.255353+00:00"
+    },
+    {
+      "name": "sse_trade_open_600121_pos",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=JYGKXX_ZL&token=QUERY&tradeDateStart=2026-03-25&tradeDateEnd=2026-03-25&branchName=&secCode=600121&refType=&bsType=",
+      "requestedAt": "2026-12-11T14:40:10.225075+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:40:18.253950+00:00"
+    },
+    {
+      "name": "sse_trade_open_600121_detail",
+      "url": "https://query.sse.com.cn/marketdata/tradedata/queryTradeOpenInfo.do?orderB=desc&orderS=desc&Token=QUERY&tradeDate=20260325&refType=13&secCode=600121",
+      "requestedAt": "2026-12-11T14:40:10.225555+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:40:18.255502+00:00"
+    },
+    {
+      "name": "sse_market_file_v240_big5",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "requestedAt": "2026-12-11T14:42:03.233665+00:00",
+      "status": 404,
+      "finalUrl": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:42:03.701727+00:00"
+    },
+    {
+      "name": "sse_market_file_v240_star",
+      "url": "https://star.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "requestedAt": "2026-12-11T14:42:03.234330+00:00",
+      "status": 404,
+      "finalUrl": "https://star.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:42:03.454953+00:00"
+    },
+    {
+      "name": "sse_market_file_v240_http",
+      "url": "http://www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "requestedAt": "2026-12-11T14:42:03.234831+00:00",
+      "status": 404,
+      "finalUrl": "http://www.sse.com.cn/services/tradingtech/development/c/10767153/files/eca70392637641b69362873ffd079fc6.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:42:03.442120+00:00"
+    },
+    {
+      "name": "sse_trade_open_513100_fixed_retry",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=JYGKXX_ZL&token=QUERY&tradeDateStart=2025-04-07&tradeDateEnd=2025-04-07&branchName=&secCode=513100&refType=&bsType=",
+      "requestedAt": "2026-12-11T14:42:03.674118+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:42:10.696527+00:00"
+    },
+    {
+      "name": "sse_trade_open_600121_pos_retry",
+      "url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=JYGKXX_ZL&token=QUERY&tradeDateStart=2026-03-25&tradeDateEnd=2026-03-25&branchName=&secCode=600121&refType=&bsType=",
+      "requestedAt": "2026-12-11T14:42:03.701769+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:42:10.716748+00:00"
+    },
+    {
+      "name": "sse_trade_open_600121_detail_retry",
+      "url": "https://query.sse.com.cn/marketdata/tradedata/queryTradeOpenInfo.do?orderB=desc&orderS=desc&Token=QUERY&tradeDate=20260325&refType=13&secCode=600121",
+      "requestedAt": "2026-12-11T14:42:03.987229+00:00",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+      "readyAt": "2026-12-11T14:42:10.998145+00:00"
+    },
+    {
+      "name": "sse_auction_is101_early",
+      "url": "https://www.sse.com.cn/services/tradingtech/historicaldata/c/10642323/files/39ed11f0846a488ca196d7f81e9213fd.pdf",
+      "requestedAt": "2026-12-11T14:43:06.548804+00:00",
+      "status": 404,
+      "finalUrl": "https://www.sse.com.cn/services/tradingtech/historicaldata/c/10642323/files/39ed11f0846a488ca196d7f81e9213fd.pdf",
+      "bytes": 150,
+      "sha256": "d03c9c9c5fef19b7e84125dd79b77167d00e1df5f56da4818992e23e67360bbb",
+      "contentType": "text/html",
+      "readyAt": "2026-12-11T14:43:06.743139+00:00"
+    }
+  ]
+}
