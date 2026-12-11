@@ -1,5 +1,11 @@
 # 自主接续入口
 
+五交易日复盘由原扩容调用在合格期末封存。先在 Ubuntu 核对首个 17:30 收盘和次日 08:15 登记，再查第一期真实报告。浏览器展开和 Agent 详情使用实际封存时间，同期报价不齐与正式准入另列。[运行验收口径](docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘) · [线上验收](reports/2026-12-11-expansion-weekly-review/README.md)
+
+原 18 户 16:10 日更及两次自动重试因第三源行情缺日停在 12 月 10 日。下一原定时为 16:40。[只读运行回执](reports/2026-12-11-expansion-weekly-review/forward-daily-watch.json)
+
+12 月 10、11 日两只跨境 ETF 的上交所日终 IOPV 已核回。日线无播发秒数，回测时点、同日净值和 513100 的历史 0.40 元量额差仍按证据门槛处理。七个股票指数的 9 月 30 日期因来源携带较晚日期或缺原件继续未知。[跨境数据复核](reports/2026-12-11-expansion-cross-border-followup/README.md) · [指数成分跟进](reports/2026-12-11-etf-index-followup/README.md)
+
 12 只 ETF 的持仓和组合穿透、候选历史同窗回测、运行台账已接入工作台及 Agent。首批 510500、512100、510880、511160 使用封存证明及既有模拟规则完成配对，其他候选保持待准入。下一轮核实 17:30 收盘及次日 08:15 登记对是否真实封存，再沿 30 日证据时间表推进。[新工作台验收](reports/2026-12-11-expansion-workbench/README.md) · [首批候选回放](reports/2026-12-11-expansion-first-pairs/README.md)
 
 当前执行[ETF 扩容与 30 个交易日验收](docs/ETF_EXPANSION_RESEARCH.md)。12 月 10 日四 ETF 历史版、12 只基金季度实际持仓及首轮指数证据已经复核。连续运行从新版扩容服务的首对真实定时回执起算，先核对 17:30 收盘、次日 08:15 登记及各候选的独立准入。[启动与试跑](reports/2026-12-11-etf-expansion-kickoff/README.md)

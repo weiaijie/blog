@@ -1,0 +1,147 @@
+"""Exercise all six ETF review slots with isolated, explicitly synthetic receipts."""
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+from shutil import copyfile
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import collect_etf_expansion as collector
+import etf_expansion_api as api
+from etf_expansion_review import research_evidence, review_folder, seal_ready_reviews, verify_review
+from etf_expansion_status import status
+from etf_research.admission import sessions_between
+from etf_research.exchange_calendar import BASE_PATH, calendar_at
+from etf_research.policy_events import TZ
+from etf_research.publication import create, seal
+from interactive_backtest import InputError
+
+CALENDAR = calendar_at(ROOT, datetime(2026, 12, 11, 8, tzinfo=timezone.utc))
+REFERENCE = dict(comparisonSha256='reference-fixture', pairedCases=4, holdingsFunds=12, indexesVerified=1)
+
+
+class ExpansionReviewTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for name in (BASE_PATH, 'config/etf_expansion.json'):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(ROOT / name, path)
+        self.mock_reference = patch('etf_expansion_review.research_evidence', return_value=REFERENCE)
+        self.mock_reference.start()
+        self.addCleanup(self.mock_reference.stop)
+        self.days = sessions_between(CALENDAR.ranges, date(2026, 10, 19), date(2026, 12, 10))[:30]
+        self.codes = [entry['code'] for entry in collector.fund_universe(self.root)]
+
+    def receipt(self, day, phase, *, manual=False, failed=False, partial=False, wait=5, suffix='fixture'):
+        nominal = datetime.combine(day + timedelta(days=phase == 'register'), collector.SLOTS[phase], TZ)
+        trigger = nominal + timedelta(seconds=1)
+        started = trigger + timedelta(seconds=1)
+        clock = dict(timer=collector.TIMER, service=collector.SERVICE, invocation_id='a' * 32,
+                     start_limit_interval_usec=300_000_000,
+                     last_trigger_usec=int(trigger.timestamp() * 1_000_000))
+        evidence = dict(manager_clock=clock, manager_clock_checked_at=trigger.isoformat(), manager_clock_error=None)
+        finished = started + timedelta(seconds=wait)
+        folder = self.root / 'data/snapshots' / f'etf-expansion-{day}-{phase}-{suffix}'
+        create(folder / 'started.json', dict(day=day.isoformat(), phase=phase, startedAt=started.isoformat(),
+                                             timerEvidence=None if manual else evidence))
+        def request(name, good=True):
+            return dict(name=name, status=200 if good else 503, url='https://fixture.invalid',
+                        effective_url='https://fixture.invalid', exit_code=0, error=None, bytes=1)
+
+        create(folder / 'primary/requests.json', [request('primary', not (partial or failed))])
+        if partial:
+            create(folder / 'retries/requests.json', [request('retry', False)])
+        if failed:
+            create(folder / 'failure.json', dict(failedAt=finished.isoformat(), reason='fixture transport failure'))
+        else:
+            checks = (dict(allRecords=0, spRecords=0) if phase == 'register' else
+                      {code: dict(threeSourceOhlc=not partial or code != '513100', catalogTransport=True)
+                       for code in self.codes})
+            create(folder / 'result.json', dict(day=day.isoformat(), phase=phase, state='evidence_collected',
+                                                 readyAt=finished.isoformat(), checks=checks, researchAdmission=False,
+                                                 tryCount=2 if partial else 1,
+                                                 failedAttempts=['primary', 'retry'] if partial else []))
+        seal(folder)
+        return folder, finished
+
+    def test_only_first_confirmed_pair_starts_and_fifth_registration_controls_seal(self):
+        self.receipt(self.days[0], 'close')
+        self.receipt(self.days[0], 'register', manual=True)
+        for day in self.days[1:6]:
+            self.receipt(day, 'close', partial=day == self.days[2])
+            if day != self.days[5]:
+                self.receipt(day, 'register')
+        due = datetime.combine(self.days[5] + timedelta(days=1), collector.SLOTS['register'], TZ)
+        overview = status(self.root, due - timedelta(minutes=1))
+        self.assertEqual(overview['firstScheduledDay'], self.days[1].isoformat())
+        self.assertEqual(overview['weeklyPeriods'][0]['reviewStatus']['state'], 'awaiting_register')
+        self.assertEqual(seal_ready_reviews(self.root, due + timedelta(minutes=2)), [])
+        self.assertFalse(review_folder(self.root, 1).exists())
+
+        _, finished = self.receipt(self.days[5], 'register')
+        sealed = finished + timedelta(seconds=4)
+        result = seal_ready_reviews(self.root, finished, clock=lambda: sealed)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(status(self.root, finished)['weeklyPeriods'][0]['reviewStatus']['state'], 'awaiting_seal')
+        detail = api.answer('review', 'period=1', self.root, sealed)
+        self.assertEqual(detail['state'], 'sealed')
+        self.assertEqual(detail['report']['counts']['scheduledPairs'], 5)
+        self.assertEqual(detail['report']['counts']['completeMarketSessions'], 4)
+        self.assertEqual(detail['report']['counts']['failedRequests'], 2)
+        self.assertEqual(detail['report']['counts']['retryRequests'], 1)
+        self.assertIsNone(detail['report']['counts']['admittedSessions'])
+        self.assertIn(self.days[2].isoformat(), next(fund for fund in detail['report']['funds']
+                                                    if fund['code'] == '513100')['missingQuoteDays'])
+        self.assertEqual(seal_ready_reviews(self.root, sealed), [])
+        self.assertEqual(verify_review(self.root, 1, sealed)['reportSha256'], detail['reportSha256'])
+
+    def test_missing_and_failed_scheduled_phases_remain_in_all_six_denominators(self):
+        for i, day in enumerate(self.days):
+            if i != 8:
+                self.receipt(day, 'close', wait=620 if i == 13 else 5)
+            self.receipt(day, 'register', failed=i == 4)
+        self.receipt(self.days[8], 'close', manual=True, suffix='manual')
+        observed = datetime.combine(self.days[-1] + timedelta(days=1), time(10), TZ)
+        result = seal_ready_reviews(self.root, observed, clock=lambda: observed)
+        self.assertEqual([record['period'] for record in result], list(range(1, 7)))
+        view = status(self.root, observed)
+        self.assertEqual((view['tradingDaysInWindow'], view['scheduledPairs']), (30, 28))
+        self.assertEqual(sum(len(item['sessions']) for item in view['weeklyPeriods']), 30)
+        details = [api.answer('review', f'period={i}', self.root, observed)['report'] for i in range(1, 7)]
+        self.assertTrue(all(review['counts']['expectedSessions'] == 5 for review in details))
+        self.assertEqual(details[0]['days'][-1]['phases']['register']['state'], 'failed')
+        self.assertEqual(details[0]['counts']['failedRequests'], 1)
+        self.assertEqual(details[1]['counts']['manualAttempts'], 1)
+        self.assertEqual(details[1]['counts']['missingPhases'], 1)
+        self.assertEqual(details[2]['counts']['latePhases'], 1)
+        self.assertTrue(all(verify_review(self.root, i, observed)['verified'] for i in range(1, 7)))
+        report = review_folder(self.root, 6) / 'review.json'
+        report.write_bytes(report.read_bytes() + b' ')
+        with self.assertRaisesRegex(ValueError, 'Bundle hash mismatch'):
+            verify_review(self.root, 6, observed)
+
+    def test_agent_requires_valid_period_and_exposes_empty_actual_state(self):
+        now = datetime(2026, 12, 11, 8, tzinfo=timezone.utc)
+        for bad in ('', 'period=0', 'period=7', 'period=01', 'period=1&period=2',
+                    'period=3&asOf=2026-12-12T08:00:00Z'):
+            with self.subTest(query=bad), self.assertRaises(InputError):
+                api.answer('review', bad, self.root, now)
+        early = api.answer('review', 'period=1', self.root, now)
+        self.assertEqual((early['state'], early['sessions']), ('collecting', []))
+        self.assertIsNone(early['manifestSha256'])
+        self.assertNotIn('report', early)
+
+    def test_historical_reference_binds_original_statistics_and_disclosure(self):
+        result = research_evidence(ROOT)
+        self.assertEqual(result['holdingsFunds'], 12)
+        self.assertEqual(result['pairedCases'], 4)
+        self.assertEqual(result['indexesVerified'], 1)
+        self.assertEqual(result['comparisonThrough'], '2026-12-10')
+        self.assertEqual(result['historicalComparisons'][0]['results']['candidate']['2']['count'], 242)
+        self.assertTrue(result['examplePortfolioConcentration'])

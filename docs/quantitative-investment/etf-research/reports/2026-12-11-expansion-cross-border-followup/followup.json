@@ -1,0 +1,189 @@
+{
+  "amount": {
+    "day": "2025-04-07",
+    "code": "513100",
+    "closeCny": "1.2720",
+    "tradedShares": 372858700,
+    "impliedAmountCny": "474276266.4000",
+    "ssePublicAmountCny": "474276266",
+    "ssePublicIntegerRows": 3301,
+    "ssePublicTotalRows": 3301,
+    "eastmoneyAmountCny": "474276266.000",
+    "sohuAmountRaw": "47427.625",
+    "sohuWanCnyConverted": "474276250.000",
+    "sseMinusImpliedCny": "-0.4000",
+    "authoritativeFinePrecisionAmountCny": null,
+    "publicApiIntegerConversionRule": null,
+    "admission": "blocked"
+  },
+  "iopv": {
+    "513100": {
+      "daily": {
+        "20261210": {
+          "closeCny": "2.1070",
+          "exchangeDailyIopvCny": "1.7941",
+          "closeToDailyIopvPct": "17.44049941474834178696839640",
+          "preciseIopvBroadcastTimeShanghai": null
+        },
+        "20261211": {
+          "closeCny": "2.0550",
+          "exchangeDailyIopvCny": "1.7341",
+          "closeToDailyIopvPct": "18.50527651231186206101147570",
+          "preciseIopvBroadcastTimeShanghai": null
+        }
+      },
+      "afterCloseSnapshotDay": 20261211,
+      "afterCloseSnapshotTimeShanghai": "16:05:55"
+    },
+    "513180": {
+      "daily": {
+        "20261210": {
+          "closeCny": "0.4440",
+          "exchangeDailyIopvCny": "0.4418",
+          "closeToDailyIopvPct": "0.497962879130828429153463100",
+          "preciseIopvBroadcastTimeShanghai": null
+        },
+        "20261211": {
+          "closeCny": "0.4420",
+          "exchangeDailyIopvCny": "0.4429",
+          "closeToDailyIopvPct": "-0.2032061413411605328516595200",
+          "preciseIopvBroadcastTimeShanghai": null
+        }
+      },
+      "afterCloseSnapshotDay": 20261211,
+      "afterCloseSnapshotTimeShanghai": "16:05:50"
+    }
+  },
+  "minutes": {
+    "513100": {
+      "20261210": {
+        "firstPositiveMinuteLabelShanghai": "10:31:00",
+        "firstPositiveMinuteShares": 5688400,
+        "officialOpenAndCloseRowsMatched": false,
+        "officialMinuteDifferencesThrough1031": null,
+        "exactFirstExecutionTimeShanghai": null
+      },
+      "20261211": {
+        "firstPositiveMinuteLabelShanghai": "10:31:00",
+        "firstPositiveMinuteShares": 8598400,
+        "officialOpenAndCloseRowsMatched": true,
+        "officialMinuteDifferencesThrough1031": [],
+        "exactFirstExecutionTimeShanghai": null
+      }
+    },
+    "513180": {
+      "20261210": {
+        "firstPositiveMinuteLabelShanghai": "09:30:00",
+        "firstPositiveMinuteShares": 43868700,
+        "officialOpenAndCloseRowsMatched": false,
+        "officialMinuteDifferencesThrough1031": null,
+        "exactFirstExecutionTimeShanghai": null
+      },
+      "20261211": {
+        "firstPositiveMinuteLabelShanghai": "09:30:00",
+        "firstPositiveMinuteShares": 98908500,
+        "officialOpenAndCloseRowsMatched": true,
+        "officialMinuteDifferencesThrough1031": [
+          {
+            "time": 94200,
+            "officialShares": 73480068,
+            "vendorShares": 73480100,
+            "priceAndAmountMatch": true
+          },
+          {
+            "time": 95900,
+            "officialShares": 89302023,
+            "vendorShares": 89302000,
+            "priceAndAmountMatch": true
+          },
+          {
+            "time": 102600,
+            "officialShares": 66723605,
+            "vendorShares": 66723600,
+            "priceAndAmountMatch": true
+          }
+        ],
+        "exactFirstExecutionTimeShanghai": null
+      }
+    }
+  },
+  "pcf": {
+    "513100": {
+      "effectiveDay": "20261211",
+      "valuationDay": "20261209",
+      "unitNavCny": "1.7939",
+      "creationRedemptionStatus": "仅允许赎回",
+      "requestTimestampShanghai": "2026-12-11T16:08:47.332877+08:00",
+      "responseCompletedTimestampShanghai": null,
+      "preciseFirstPublicTimestampShanghai": null,
+      "navKnownAtDomesticClose": null
+    },
+    "513180": {
+      "effectiveDay": "20261211",
+      "valuationDay": "20261210",
+      "unitNavCny": "0.4439",
+      "creationRedemptionStatus": "申购和赎回皆允许",
+      "requestTimestampShanghai": "2026-12-11T16:08:47.333661+08:00",
+      "responseCompletedTimestampShanghai": null,
+      "preciseFirstPublicTimestampShanghai": null,
+      "navKnownAtDomesticClose": null
+    }
+  },
+  "openingHalt513100": {
+    "openingHaltUntilShanghai": "10:30",
+    "documents": [
+      "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-10/513100_20261210_1OBG.pdf",
+      "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf"
+    ],
+    "exactResumeTimeShanghai": null
+  },
+  "historicalMinuteRequestsReturningCurrentSession": [
+    "sse_minute_20250407",
+    "sse_minute_prior_513100",
+    "sse_minute_prior_513180"
+  ],
+  "failedTransport": [
+    {
+      "request": "sse_history_spec",
+      "httpStatus": 404,
+      "exitCode": 0
+    },
+    {
+      "request": "sse_realtime_spec",
+      "httpStatus": 404,
+      "exitCode": 0
+    },
+    {
+      "request": "gt_nav_20261214_pcf",
+      "httpStatus": 404,
+      "exitCode": 0
+    },
+    {
+      "request": "sse_history_spec_113_mirror",
+      "httpStatus": 404,
+      "exitCode": 0
+    },
+    {
+      "request": "sse_history_spec_114_detail",
+      "httpStatus": 404,
+      "exitCode": 0
+    },
+    {
+      "request": "csrc_nav_513100",
+      "httpStatus": 0,
+      "exitCode": 35
+    },
+    {
+      "request": "csrc_nav_513180",
+      "httpStatus": 0,
+      "exitCode": 35
+    }
+  ],
+  "snapshotSeals": {
+    "20261211T080603Z-expansion-cross-border-precision": "cdc48c42560b1e850070941ee0f3b959401d67f39fe2444d7f27381c1a362939",
+    "20261211T080718Z-expansion-cross-border-disclosure": "8198eda2502d00ae3224b0d2739eb5d6d6f7b86a075adb4b1608f48091a7de7b",
+    "20261211T080847Z-expansion-cross-border-pcf": "8675569b635752f460bf31aec5999eb828a6bce24e8ad6ec0e2a3af83f5b110b",
+    "20261211T080930Z-expansion-cross-border-minute": "daf31f1836d8ee1e00f1f6851799eb5d6c9138e69e0a42f81f7f24da22563eb6"
+  },
+  "gatesChanged": false
+}

@@ -5,7 +5,8 @@ from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 
-from collect_etf_expansion import ROOT, SERVICE, SLOTS, TIMER
+from collect_etf_expansion import ROOT, SERVICE, SLOTS, TIMER, successful
+from etf_expansion_review import GRACE, period_progress
 from etf_research.admission import completed_date, sessions_between
 from etf_research.exchange_calendar import calendar_at
 from etf_research.forward_timer import confirmed_service_activation
@@ -55,10 +56,21 @@ def read_attempts(root, observed):
             if instant(finished) > observed:
                 item['state'] = 'unsealed_as_of'
             else:
+                groups = []
+                for stage in ('primary', 'retries'):
+                    request_log = folder / stage / 'requests.json'
+                    groups.append(read(request_log) if request_log.is_file() else [])
+                primary, retries = groups
+                requests = primary + retries
+                failures = [row['name'] for row in requests if not successful(row)]
+                if result_path.exists() and (result.get('tryCount') != len(requests)
+                                             or result.get('failedAttempts') != failures):
+                    raise ValueError('Expansion result differs from the underlying request logs')
                 item.update(manifestSha256=sha(folder / 'manifest.json'),
                             state=result.get('state', 'failed'), finishedAt=finished,
                             checks=result.get('checks'), error=result.get('reason'),
-                            failedAttempts=result.get('failedAttempts', []))
+                            requestCount=len(requests), retryCount=len(retries),
+                            failedAttempts=failures)
         by_day[day].append(item)
     return by_day
 
@@ -91,7 +103,7 @@ def phase_summary(day, phase, attempts, observed):
         state = 'upcoming'
     elif any(item['state'] == 'failed' for item in actual):
         state = 'failed'
-    elif observed < due + timedelta(minutes=10):
+    elif observed < due + GRACE:
         state = 'awaiting_receipt'
     elif actual:
         state = 'unsealed'
@@ -100,7 +112,7 @@ def phase_summary(day, phase, attempts, observed):
     return dict(state=state, coverage=None, dueAt=due.isoformat(), readyAt=None, receipt=None)
 
 
-def status(root, observed):
+def status(root, observed, *, include_reviews=True):
     if observed.utcoffset() is None:
         raise ValueError('Status requires a timestamp with offset')
     by_day = read_attempts(root, observed)
@@ -114,21 +126,27 @@ def status(root, observed):
         days = []
     else:
         days = sessions_between(calendar.ranges, first, through)[:config['runDays']]
-    periods = []
-    for i in range(0, len(days), config['reviewEveryDays']):
-        cohort = days[i:i + config['reviewEveryDays']]
-        periods.append(dict(review=i // config['reviewEveryDays'] + 1, sessions=[str(day) for day in cohort],
-                            schedulePairs=sum(completed_phases(by_day[day], observed) == set(SLOTS)
-                                              for day in cohort)))
-    ledger = [
-        dict(day=str(day), phases={phase: phase_summary(day, phase, by_day[day], observed) for phase in SLOTS})
+    ledger = {
+        str(day): dict(day=str(day), phases={phase: phase_summary(day, phase, by_day[day], observed) for phase in SLOTS})
         for day in days
-    ]
+    }
+    periods = []
+    interval = config['reviewEveryDays']
+    for i in range(0, len(days), interval):
+        cohort = days[i:i + interval]
+        period = i // interval + 1
+        sessions = [str(day) for day in cohort]
+        item = dict(review=period, sessions=sessions,
+                    schedulePairs=sum(completed_phases(by_day[day], observed) == set(SLOTS) for day in cohort))
+        if include_reviews:
+            progress = period_progress(root, period, sessions, ledger, observed, interval)
+            item['reviewStatus'] = {key: value for key, value in progress.items() if key != 'report'}
+        periods.append(item)
     return dict(observedAt=observed.isoformat(), firstScheduledDay=str(first) if first else None,
                 targetTradingDays=config['runDays'], calendarVerifiedThrough=str(coverage),
                 tradingDaysInWindow=len(days),
                 scheduledPairs=sum(completed_phases(by_day[day], observed) == set(SLOTS) for day in days),
-                weeklyPeriods=periods, sessionLedger=ledger,
+                calendarSha256=calendar.digest, weeklyPeriods=periods, sessionLedger=list(ledger.values()),
                 attemptsByDay={str(day): by_day[day] for day in sorted(by_day)},
                 scope='Collection-clock status. Separate reviewed evidence determines backtest admission.')
 

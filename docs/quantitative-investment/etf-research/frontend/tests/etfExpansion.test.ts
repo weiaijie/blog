@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {comparableTopTen, encodeWeights, expansionUrl, type Fund, type IndexEvidence} from '../src/etfExpansion.ts';
+import {
+  comparableTopTen, encodeWeights, expansionReviewUrl, expansionUrl, verifiedReview,
+  type ExpansionPeriod, type ExpansionReviewResponse, type Fund, type IndexEvidence,
+} from '../src/etfExpansion.ts';
 
 test('custom percentages reach Agent as exact fractional weights', () => {
   const weights = encodeWeights([
@@ -33,4 +36,29 @@ test('index comparison exposes only matched date and verified rows with publishe
   assert.equal(comparableTopTen(fund,index,'2026-09-30')[1]?.fundFraction,null);
   assert.deepEqual(comparableTopTen(fund,index,'2026-11-30'),[]);
   assert.deepEqual(comparableTopTen(fund,{...index,status:'wrong_weight_date'},'2026-09-30'),[]);
+});
+
+test('a sealed review uses the same period and observation clock as Agent', () => {
+  const observedAt = '2026-12-19T11:30:00+08:00';
+  const url = new URL(expansionReviewUrl(2,observedAt),'https://etf.test');
+  assert.equal(url.pathname,'/api/v1/research/etf-expansion/review');
+  assert.deepEqual(Object.fromEntries(url.searchParams),{period:'2',asOf:observedAt});
+});
+
+test('requires matching and published evidence before exposing a detailed review', () => {
+  const sessions = ['2026-12-11','2026-12-14','2026-12-15','2026-12-16','2026-12-17'];
+  const status = {
+    state:'sealed', dueAt:null, sealedAt:'2026-12-18T11:00:00+08:00',
+    reportSha256:'a'.repeat(64),manifestSha256:'b'.repeat(64),
+  } as const;
+  const expected:ExpansionPeriod = {review:1,sessions,schedulePairs:5,reviewStatus:status};
+  const result = {
+    ...status,period:1,sessions,report:{period:1,sessions,days:sessions.map(day=>({day}))},
+  } as ExpansionReviewResponse;
+  assert.equal(verifiedReview(result,expected),result.report);
+  assert.equal(verifiedReview({...result,report:null},expected),undefined);
+  assert.equal(verifiedReview({...result,manifestSha256:'c'.repeat(64)},expected),undefined);
+  assert.equal(verifiedReview(result,{...expected,review:2}),undefined);
+  assert.equal(verifiedReview({...result,sessions:[...sessions].reverse()},expected),undefined);
+  assert.equal(verifiedReview(result,{...expected,reviewStatus:{...status,state:'awaiting_seal'} }),undefined);
 });

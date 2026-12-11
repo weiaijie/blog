@@ -234,6 +234,12 @@ def main():
     out = ROOT / 'data' / 'snapshots' / f'etf-expansion-{day}-{phase}-{suffix}'
     with lock(ROOT / '.runtime' / 'expansion.lock'):
         print(json.dumps(collect(ROOT, out, day, phase, evidence), ensure_ascii=False))
+        if evidence is not None:
+            from etf_expansion_review import seal_ready_reviews
+
+            reviews = seal_ready_reviews(ROOT, clock())
+            for review in reviews:
+                print(json.dumps(dict(state='review_sealed', **review), ensure_ascii=False))
 
 
 if __name__ == '__main__':

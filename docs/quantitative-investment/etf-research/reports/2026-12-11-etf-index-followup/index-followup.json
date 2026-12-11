@@ -1,0 +1,266 @@
+{
+  "targetDate": "2026-09-30",
+  "evidenceScope": "index_provider_end_of_day_constituent_weights",
+  "availableExact": [],
+  "previouslyVerified": {
+    "NDX": "../2026-12-11-etf-index-coverage/index-coverage.json"
+  },
+  "batches": [
+    "20261211T080441Z-exact-index-q3-attempt",
+    "20261211T080802Z",
+    "20261211T080833Z-hsi-interface",
+    "20261211T080937Z-hsi-metadata",
+    "20261211T081008Z-hsi-reports",
+    "20261211T081129Z-index-official-sources",
+    "20261211T081208Z-archive-candidate",
+    "20261211T081247Z-archive-replay"
+  ],
+  "hsiPublicDirectory": {
+    "batch": "20261211T080937Z-hsi-metadata",
+    "testBatch": "20261211T081008Z-hsi-reports",
+    "firstDate": "2026-11-02",
+    "lastDate": "2026-12-10",
+    "dateCountPerSeries": 29,
+    "verifiedWeightDate": "2026-11-30"
+  },
+  "hsiQuarterlyReview": {
+    "batch": "20261211T080802Z",
+    "filename": "hsi_quarterly_review_results.body",
+    "url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120T174500.pdf",
+    "httpStatus": 200,
+    "sizeBytes": 802389,
+    "sha256": "8d726fa50e4e739f0920107355cc55a70fee00ebac5bcbcb69cbeebd459aa736",
+    "requestedAtUtc": "2026-12-11T08:08:02.084437+00:00",
+    "publicationDate": "2026-11-20",
+    "reviewCutoff": "2026-09-30",
+    "hypotheticalRebalanceDate": "2026-11-18",
+    "effectiveDate": "2026-12-07",
+    "reviewedWeightPages": [
+      4,
+      5,
+      8,
+      9
+    ]
+  },
+  "indexes": {
+    "000300": {
+      "name": "沪深300",
+      "archivedWorkbooks": [
+        {
+          "batch": "20261211T081208Z-archive-candidate",
+          "filename": "archive_csi_000300_xls.body",
+          "url": "https://web.archive.org/web/20261107075905/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls",
+          "httpStatus": 200,
+          "sizeBytes": 72192,
+          "sha256": "e5d80f178df11853c751029b3069790d4dcd0ae5cf6e15110a0ce87e1e1aaf38",
+          "requestedAtUtc": "2026-12-11T08:12:08.136655+00:00",
+          "archiveCapturedAtUtc": "2026-11-07T07:59:05Z",
+          "weightDate": "2026-10-30",
+          "securityCount": 300
+        }
+      ],
+      "archivedFactsheets": [
+        {
+          "batch": "20261211T081247Z-archive-replay",
+          "filename": "archive_csi_000300_pdf_body.body",
+          "url": "https://web.archive.org/web/20261107063114/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf",
+          "httpStatus": 200,
+          "sizeBytes": 451156,
+          "sha256": "3eb8fd279126c75ef52608fbdbe4397cc722fb93662b8a13dd9665a7110d1ab8",
+          "requestedAtUtc": "2026-12-11T08:12:47.411818+00:00",
+          "archiveCapturedAtUtc": "2026-11-07T06:31:14Z",
+          "documentDate": "2026-10-30"
+        }
+      ],
+      "statusReason": "official_files_use_other_dates",
+      "currentPublicFactsheetDate": "2026-11-30",
+      "primarySource": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf",
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    },
+    "000905": {
+      "name": "中证500",
+      "archivedWorkbooks": [
+        {
+          "batch": "20261211T081247Z-archive-replay",
+          "filename": "archive_csi_000905_xls_lookup_body.body",
+          "url": "https://web.archive.org/web/20261107055814/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000905closeweight.xls",
+          "httpStatus": 200,
+          "sizeBytes": 117248,
+          "sha256": "ab46334e9c79f6f72eeb090bd3aae751bba72f46c2b84c97addcf99eebfdfee3",
+          "requestedAtUtc": "2026-12-11T08:12:47.412824+00:00",
+          "archiveCapturedAtUtc": "2026-11-07T05:58:14Z",
+          "weightDate": "2026-10-30",
+          "securityCount": 500
+        }
+      ],
+      "statusReason": "official_workbook_uses_other_date",
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    },
+    "000852": {
+      "name": "中证1000",
+      "archivedWorkbooks": [
+        {
+          "batch": "20261211T081247Z-archive-replay",
+          "filename": "archive_csi_000852_xls_lookup_body.body",
+          "url": "https://web.archive.org/web/20261107055830/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls",
+          "httpStatus": 200,
+          "sizeBytes": 231424,
+          "sha256": "2988916a8481c8a3842153ed7177cdfc5643855e450e2cab0d192552e80a3941",
+          "requestedAtUtc": "2026-12-11T08:12:47.413823+00:00",
+          "archiveCapturedAtUtc": "2026-11-07T05:58:30Z",
+          "weightDate": "2026-10-30",
+          "securityCount": 1000
+        }
+      ],
+      "archivedFactsheets": [
+        {
+          "batch": "20261211T081247Z-archive-replay",
+          "filename": "archive_csi_000852_pdf_body.body",
+          "url": "https://web.archive.org/web/20251214135129/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000852factsheet.pdf",
+          "httpStatus": 200,
+          "sizeBytes": 449103,
+          "sha256": "77dbe8e51e8dd84d85d991a090175b6897ddd4c34eb8ee73f8fd808d33f4aec7",
+          "requestedAtUtc": "2026-12-11T08:12:47.412824+00:00",
+          "archiveCapturedAtUtc": "2025-12-14T13:51:29Z",
+          "documentDate": "2025-11-28"
+        }
+      ],
+      "statusReason": "official_files_use_other_dates",
+      "currentPublicFactsheetDate": "2026-11-30",
+      "primarySource": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000852factsheet.pdf",
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    },
+    "000015": {
+      "name": "上证红利",
+      "archivedFactsheets": [
+        {
+          "batch": "20261211T081247Z-archive-replay",
+          "filename": "archive_csi_000015_pdf_body.body",
+          "url": "https://web.archive.org/web/20251116133248/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000015factsheet.pdf",
+          "httpStatus": 200,
+          "sizeBytes": 440866,
+          "sha256": "c29e71bde61c2fb6613a1c500d218a949882cac08fba4ab9a9bbe1eb1b623573",
+          "requestedAtUtc": "2026-12-11T08:12:47.412824+00:00",
+          "archiveCapturedAtUtc": "2025-11-16T13:32:48Z",
+          "documentDate": "2025-10-31"
+        }
+      ],
+      "statusReason": "target_date_workbook_missing",
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    },
+    "HSI": {
+      "name": "恒生指数",
+      "statusReason": "date_not_in_public_directory_and_target_file_404",
+      "aliases": {
+        "reviewAppendix": 1,
+        "seriesCode": "hsi"
+      },
+      "positiveControl": {
+        "batch": "20261211T081008Z-hsi-reports",
+        "filename": "hsi_november_positive.body",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Nov26.pdf",
+        "httpStatus": 200,
+        "sizeBytes": 130499,
+        "sha256": "32ffc76c96c65fd6867d9d85da39a09c8bc17f1abc7f3ca3b5d6998c8c5d15f3",
+        "requestedAtUtc": "2026-12-11T08:10:08.576720+00:00"
+      },
+      "targetAttempt": {
+        "batch": "20261211T081008Z-hsi-reports",
+        "filename": "hsi_september_public_name_check.body",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Sep26.pdf",
+        "httpStatus": 404,
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "requestedAtUtc": "2026-12-11T08:10:08.577725+00:00"
+      },
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    },
+    "HSTECH": {
+      "name": "恒生科技",
+      "statusReason": "date_not_in_public_directory_and_target_file_404",
+      "aliases": {
+        "reviewAppendix": 3,
+        "seriesCode": "hstech"
+      },
+      "positiveControl": {
+        "batch": "20261211T081008Z-hsi-reports",
+        "filename": "hstech_november_positive.body",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_30Nov26.pdf",
+        "httpStatus": 200,
+        "sizeBytes": 52716,
+        "sha256": "33e89e5a5445c21b66f0a20aa9c8abab79e688d7fa78f466f21daa713168987b",
+        "requestedAtUtc": "2026-12-11T08:10:08.577725+00:00"
+      },
+      "targetAttempt": {
+        "batch": "20261211T081008Z-hsi-reports",
+        "filename": "hstech_september_public_name_check.body",
+        "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_30Sep26.pdf",
+        "httpStatus": 404,
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "requestedAtUtc": "2026-12-11T08:10:08.577725+00:00"
+      },
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    },
+    "SPX": {
+      "name": "标普500",
+      "statusReason": "official_display_without_individual_weights_and_direct_request_403",
+      "originalAttempts": [
+        {
+          "batch": "20261211T081129Z-index-official-sources",
+          "filename": "sp500_index.body",
+          "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/?index=&p=",
+          "httpStatus": 403,
+          "sizeBytes": 2011,
+          "sha256": "0e1371d4226023ded052cd3a1847cfbce72157d4c19796bb0d6de0abfb1c952d",
+          "requestedAtUtc": "2026-12-11T08:11:29.270084+00:00"
+        },
+        {
+          "batch": "20261211T081129Z-index-official-sources",
+          "filename": "sp500_gauge.body",
+          "url": "https://www.spglobal.com/spdji/en/documents/education/education-the-sp-500-the-gauge-of-the-us-large-cap-market.pdf",
+          "httpStatus": 403,
+          "sizeBytes": 2011,
+          "sha256": "0e1371d4226023ded052cd3a1847cfbce72157d4c19796bb0d6de0abfb1c952d",
+          "requestedAtUtc": "2026-12-11T08:11:29.271088+00:00"
+        }
+      ],
+      "status": "unknown",
+      "observedWeightDate": null,
+      "officialFirstAvailableAt": null,
+      "topTenWeightPct": null,
+      "constituents": null,
+      "eligibleForPointInTimeResearch": false
+    }
+  }
+}

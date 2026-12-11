@@ -1,0 +1,192 @@
+<script setup lang="ts">
+import {computed, onBeforeUnmount, ref, shallowRef} from 'vue';
+import {getJson} from '../state';
+import {
+  expansionPhaseLabel, expansionReviewUrl, shanghaiClock, verifiedReview,
+  type ExpansionPeriod, type ExpansionReviewReport, type ExpansionReviewResponse, type ExpansionSession,
+} from '../etfExpansion';
+
+const props = defineProps<{period:ExpansionPeriod; observedAt:string; sessionLedger:ExpansionSession[]}>();
+const report = shallowRef<ExpansionReviewReport>();
+const error = ref('');
+const loading = ref(false);
+let request:AbortController|undefined;
+const labels = {
+  collecting:'采集中',
+  awaiting_register:'等待跨日登记',
+  awaiting_seal:'待复盘',
+  sealed:'已封存',
+};
+const attemptLabels:Record<string,string> = {
+  evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
+};
+const states:Record<string,string> = {unreviewed:'待准入核验', admitted:'已准入', blocked:'准入受阻'};
+const status = computed(()=>props.period.reviewStatus);
+const label = computed(()=>{
+  if (!status.value) return '复盘状态待核验';
+  if (status.value.state==='collecting' && !props.period.sessions.length) return '预告';
+  return labels[status.value.state] ?? '复盘状态待核验';
+});
+const url = computed(()=>expansionReviewUrl(props.period.review,props.observedAt));
+const days = computed(()=>report.value?.days ??
+  props.period.sessions.map(day=>({
+    day, phases:props.sessionLedger.find(row=>row.day===day)?.phases, attempts:[], admission:null,
+  })));
+const numbers = computed(()=>{
+  const counts = report.value?.counts;
+  if (!counts) return [];
+  return [
+    ['应采交易日',counts.expectedSessions],
+    ['收盘实收日',counts.closeCaptured],
+    ['登记实收日',counts.registerCaptured],
+    ['定时收齐日',counts.scheduledPairs],
+    ['行情齐全日',counts.completeMarketSessions],
+    ['请求次数',counts.requestCount],
+    ['失败请求',counts.failedRequests],
+    ['重试请求',counts.retryRequests],
+    ['非定时尝试',counts.manualAttempts],
+    ['回测准入日',counts.admittedSessions ?? '尚无结论'],
+  ];
+});
+
+async function load() {
+  if (status.value?.state!=='sealed' || report.value || loading.value) return;
+  const controller = new AbortController();
+  request = controller;
+  loading.value = true;
+  error.value = '';
+  try {
+    const result = await getJson<ExpansionReviewResponse>(url.value,controller.signal);
+    if (controller.signal.aborted) return;
+    const reviewed = verifiedReview(result,props.period);
+    if (!reviewed) throw Error('复盘日期或封存摘要未对上。');
+    report.value = reviewed;
+  } catch (reason) {
+    if (!controller.signal.aborted) error.value = (reason as Error).message;
+  } finally {
+    if (!controller.signal.aborted) loading.value = false;
+  }
+}
+function expanded(event:Event) {
+  if ((event.currentTarget as HTMLDetailsElement).open) void load();
+}
+onBeforeUnmount(()=>request?.abort());
+</script>
+
+<template>
+  <details class="review-period" @toggle="expanded">
+    <summary>
+      <strong>第 {{period.review}} 期 · {{label}}</strong>
+      <span class="muted">{{period.sessions.length}} / 5 个交易日 · 定时收齐 {{period.schedulePairs}} 日</span>
+    </summary>
+    <div class="period-body">
+      <div class="period-links">
+        <span v-if="status?.dueAt">当期截止 <time :datetime="status.dueAt">{{shanghaiClock(status.dueAt)}}</time></span>
+        <span v-if="status?.sealedAt">封存 <time :datetime="status.sealedAt">{{shanghaiClock(status.sealedAt)}}</time></span>
+        <a v-if="status" :href="url" target="_blank" rel="noopener">Agent 第 {{period.review}} 期 JSON ↗</a>
+      </div>
+      <p v-if="loading" role="status" class="muted">正在载入封存复盘…</p>
+      <p v-else-if="error" role="alert">{{error}} <el-button @click="load">重试</el-button></p>
+      <template v-if="report">
+        <dl class="review-counts">
+          <div v-for="[title,value] in numbers" :key="title">
+            <dt>{{title}}</dt><dd>{{value}}</dd>
+          </div>
+        </dl>
+        <p class="muted">复盘统计截至 <time :datetime="report.asOf">{{shanghaiClock(report.asOf)}}</time>（北京时间）。</p>
+      </template>
+      <template v-else-if="status?.state!=='sealed'">
+        <p v-if="status?.state==='awaiting_register'" class="muted">等待第五个交易日的跨日登记回执。</p>
+        <p v-else-if="status?.state==='awaiting_seal'" class="muted">等待核验并封存本期复盘。</p>
+      </template>
+
+      <table v-if="days.length" class="day-table">
+        <caption>当期逐日取证</caption>
+        <thead><tr><th scope="col">交易日</th><th scope="col">收盘</th><th scope="col">跨日登记</th></tr></thead>
+        <tbody>
+          <tr v-for="day in days" :key="day.day">
+            <th scope="row">
+              {{day.day}}
+              <small v-if="day.admission">{{states[day.admission] ?? '准入状态未知'}}</small>
+            </th>
+            <td v-for="phase in ['close','register'] as const" :key="phase">
+              {{day.phases ? expansionPhaseLabel(day.phases[phase]) : '待核验'}}
+              <time v-if="day.phases?.[phase].readyAt" :datetime="day.phases[phase].readyAt!">
+                {{shanghaiClock(day.phases[phase].readyAt!)}}
+              </time>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <template v-if="report">
+        <details>
+          <summary>逐日请求、重试与失败明细</summary>
+          <ul class="review-list" aria-label="逐日取证请求明细">
+            <li v-for="day in report.days" :key="day.day">
+              <strong>{{day.day}}</strong>
+              <p v-if="!day.attempts.length" class="muted">当日暂无收报。</p>
+              <ul v-else>
+                <li v-for="attempt in day.attempts" :key="attempt.id">
+                  {{attempt.phase==='register'?'跨日登记':'收盘'}} · {{attempt.scheduled?'定时':'非定时'}} ·
+                  {{attemptLabels[attempt.state] ?? '待核验'}} · {{shanghaiClock(attempt.finishedAt ?? attempt.startedAt)}}
+                  <template v-if="attempt.requestCount!==undefined"> · 请求 {{attempt.requestCount}} 次</template>
+                  <template v-if="attempt.retryCount!==undefined"> · 重试 {{attempt.retryCount}} 次</template>
+                  <span v-if="attempt.failedAttempts.length" class="failed-attempt">失败来源 {{attempt.failedAttempts.join('、')}}</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>逐基金概况（{{report.funds.length}} 只）</summary>
+          <ul class="review-list fund-list" aria-label="逐基金概况">
+            <li v-for="fund in report.funds" :key="fund.code">
+              <strong>{{fund.name}} · {{fund.code}}</strong>
+              <p>三源行情 {{fund.threeSourceDays}} 日 · 公告目录 {{fund.catalogDays}} 日</p>
+              <p v-if="fund.missingQuoteDays.length" class="muted">缺行情 {{fund.missingQuoteDays.join('、')}}</p>
+              <p v-if="fund.missingCatalogDays.length" class="muted">缺公告目录 {{fund.missingCatalogDays.join('、')}}</p>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>封存校验和研究范围</summary>
+          <p>当期留存的研究基线涵盖 {{report.research.pairedCases}} 组回测对照、{{report.research.holdingsFunds}} 只基金持仓和
+            {{report.research.indexesVerified}} 个有核验结果的指数。它们是本期跟踪的已有证据。</p>
+          <dl class="hashes">
+            <div><dt>复盘文件 SHA-256</dt><dd><code>{{status?.reportSha256}}</code></dd></div>
+            <div><dt>归档清单 SHA-256</dt><dd><code>{{status?.manifestSha256}}</code></dd></div>
+          </dl>
+        </details>
+      </template>
+    </div>
+  </details>
+</template>
+
+<style scoped>
+.review-period { margin-top:10px; padding:10px 13px; border:1px solid var(--workbench-border); border-radius:6px; }
+.review-period>summary strong { margin-right:10px; }
+.period-body { padding-top:8px; }
+.period-links { display:flex; gap:6px 16px; flex-wrap:wrap; font-size:.89rem; }
+.review-counts { display:grid; grid-template-columns:repeat(auto-fit,minmax(116px,1fr)); gap:8px; }
+.review-counts div { background:var(--workbench-background); padding:7px 9px; border-radius:4px; }
+.review-counts dt, small, .day-table time { display:block; color:var(--workbench-muted); font-size:.82rem; }
+.review-counts dd { margin:4px 0 0; font-weight:650; font-variant-numeric:tabular-nums; }
+.day-table { table-layout:fixed; white-space:normal; overflow-wrap:anywhere; }
+.day-table th,.day-table td { text-align:left; vertical-align:top; padding:6px 7px; font-size:.86rem; }
+.day-table caption { text-align:left; font-weight:650; margin:12px 0 6px; }
+.period-body details { margin-top:10px; }
+.review-list { list-style:none; margin:6px 0; padding:0; }
+.review-list li { min-width:0; overflow-wrap:anywhere; }
+.review-list>li { padding:6px 0; border-bottom:1px solid var(--workbench-border); }
+.review-list li>ul { padding-left:18px; line-height:1.8; }
+.review-list li p { margin:3px 0; }
+.fund-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0 12px; }
+.failed-attempt { display:block; color:#8b361f; }
+.hashes dt { font-weight:650; }
+.hashes dd { margin:3px 0 9px; overflow-wrap:anywhere; }
+@media(max-width:480px) {
+  .review-period { padding:8px; }
+  .review-period>summary .muted { display:block; margin-left:12px; }
+  .day-table th,.day-table td { padding-inline:4px; }
+}
+</style>

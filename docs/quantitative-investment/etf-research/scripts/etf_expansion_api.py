@@ -8,10 +8,11 @@ import re
 from etf_research.policy_events import TZ, instant
 from interactive_backtest import InputError, request_params
 from etf_expansion_holdings import build
+from etf_expansion_review import period_progress
 from etf_expansion_status import status
 
 PREFIX = '/api/v1/research/etf-expansion/'
-PATHS = {PREFIX + view: view for view in ('holdings', 'index', 'status', 'comparisons', 'worst-window')}
+PATHS = {PREFIX + view: view for view in ('holdings', 'index', 'status', 'comparisons', 'worst-window', 'review')}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
 INDEX_FIRST_CHECKED = date(2026, 12, 11)
@@ -84,15 +85,28 @@ def paired_reports(root, query, worst):
 def answer(view, query, root, now):
     if view in ('comparisons', 'worst-window'):
         return paired_reports(root, query, view == 'worst-window')
-    if view == 'status':
-        params = request_params(query, (), ('asOf',))
+    if view in ('status', 'review'):
+        params = request_params(query, ('period',) if view == 'review' else (), ('asOf',))
         try:
             observed = instant(params['asOf']) if 'asOf' in params else now
         except ValueError as exc:
             raise InputError('查询时点需要包含时区偏移。') from exc
         if observed > now:
             raise InputError('查询时点须早于或等于当前时间。')
-        return status(root, observed)
+        if view == 'status':
+            return status(root, observed)
+        config = json.loads((root / 'config/etf_expansion.json').read_bytes())
+        interval = config['reviewEveryDays']
+        count = config['runDays'] // interval
+        if not re.fullmatch(r'[1-9][0-9]?', params['period']) or int(params['period']) > count:
+            raise InputError(f'复盘期号须为 1 至 {count} 的整数。')
+        period = int(params['period'])
+        overview = status(root, observed, include_reviews=False)
+        cohorts = overview['weeklyPeriods']
+        sessions = cohorts[period - 1]['sessions'] if period <= len(cohorts) else []
+        ledger = {entry['day']: entry for entry in overview['sessionLedger']}
+        progress = period_progress(root, period, sessions, ledger, observed, interval)
+        return dict(period=period, sessions=sessions, **progress)
     params = request_params(query, (), ('asOf', 'weights') if view == 'holdings' else ('asOf',))
     day = as_of_day(params.get('asOf'), now.astimezone(TZ).date())
     if view == 'index':

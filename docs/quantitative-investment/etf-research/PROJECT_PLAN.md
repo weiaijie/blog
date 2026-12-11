@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+五交易日复盘新增定时封存、缺口保留、隔离重算及工作台和 Agent 同源详情。完整六期用隔离演练验证，正式日期以 Ubuntu 回执为准。[复盘口径](docs/ETF_EXPANSION_RESEARCH.md#五交易日运行复盘)
+
 首批四只新增 ETF 完成 1 年及适用的 2 年历史配对回测。现有 12 只基金的持仓穿透、同期指数证据、重叠敞口和最差窗口回放可在新工作台及 Agent 查询。扩容定时取证和正式准入各自按原门槛核对。[候选结果](reports/2026-12-11-expansion-first-pairs/README.md) · [工作台与 Agent 验收](reports/2026-12-11-expansion-workbench/README.md)
 
 新增长期目标为[ETF 扩容与 30 个真实交易日验收](docs/ETF_EXPANSION_RESEARCH.md)。首批 12 只基金的调查包含同期前十大实际持仓、指数成分、重复公司和同一期国债。12 月 10 日旧四只历史补证为起始里程碑。正式新增候选及 30 日连续运行各自按验收条件推进。[已有证据与后续缺口](reports/2026-12-11-etf-expansion-kickoff/README.md)

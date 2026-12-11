@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, shallowRef} from 'vue';
 import {getJson} from '../state';
-import {expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
+import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
+import ExpansionWeeklyReview from '../components/ExpansionWeeklyReview.vue';
 
 const holdings = shallowRef<Holdings>();
 const indexCoverage = shallowRef<IndexCoverage>();
@@ -28,10 +29,6 @@ const fund = computed(() => holdings.value?.funds[fundCode.value]);
 const fundCount = computed(() => Object.keys(holdings.value?.funds ?? {}).length);
 const index = computed(() => Object.values(indexCoverage.value?.indexes ?? {}).find(row => row.etf === fundCode.value));
 const latestAttempts = computed(() => Object.entries(status.value?.attemptsByDay ?? {}).reverse().slice(0,3));
-const reviewStates:Record<string,string> = {
-  captured:'已收证据', upcoming:'未到时点', awaiting_receipt:'待回执', failed:'失败',
-  unsealed:'待封存', not_captured:'缺采集回执',
-};
 const attemptStates:Record<string,string> = {
   evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
 };
@@ -133,6 +130,13 @@ onBeforeUnmount(() => {
         <strong>{{status.scheduledPairs}}</strong> 日收齐定时收盘证据和登记回执。</p>
       <p class="muted">{{status.firstScheduledDay ? '首个确认的定时交易日为 '+status.firstScheduledDay+'。' : '等待首个完整定时回执。'}}
         交易日历已核验至 {{status.calendarVerifiedThrough}}。</p>
+      <section class="weekly-reviews" aria-labelledby="expansion-weekly-title">
+        <h3 id="expansion-weekly-title">每 5 个交易日复盘</h3>
+        <p v-if="!status.weeklyPeriods.length" class="muted">预告 · 首个验收交易日确认后开始第 1 期。</p>
+        <ExpansionWeeklyReview v-for="period in status.weeklyPeriods"
+          :key="period.review+':'+(period.reviewStatus?.reportSha256 ?? '')"
+          :period="period" :observed-at="status.observedAt" :session-ledger="status.sessionLedger ?? []" />
+      </section>
       <details v-if="status.sessionLedger?.length">
         <summary>查看应运行交易日</summary>
         <div class="table-scroll" tabindex="0" role="region" aria-label="应运行交易日的收盘与登记">
@@ -140,8 +144,7 @@ onBeforeUnmount(() => {
             <thead><tr><th scope="col">交易日</th><th scope="col">收盘采集</th><th scope="col">跨日登记</th></tr></thead>
             <tbody><tr v-for="row in status.sessionLedger" :key="row.day">
               <th scope="row">{{row.day}}</th>
-              <td v-for="phase in ['close','register'] as const" :key="phase">{{reviewStates[row.phases[phase].state] ?? '待核验'}}
-                <span v-if="row.phases[phase].coverage === 'partial'"> · 部分来源</span></td>
+              <td v-for="phase in ['close','register'] as const" :key="phase">{{expansionPhaseLabel(row.phases[phase])}}</td>
             </tr></tbody>
           </table>
         </div>
@@ -215,6 +218,8 @@ onBeforeUnmount(() => {
 .agent-links { margin-left:auto; }
 .attempts { list-style:none; padding:0; }
 .attempts li p { margin:0; }
+.weekly-reviews { margin-bottom:14px; }
+.weekly-reviews h3 { margin:14px 0 6px; }
 details { margin-top:10px; }
 @media (max-width:570px) {
   .selector { align-items:start; flex-direction:column; }

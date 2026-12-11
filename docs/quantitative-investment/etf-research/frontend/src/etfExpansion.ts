@@ -50,11 +50,45 @@ export type IndexCoverage = {
 type Attempt = {
   id:string; phase:string; startedAt:string; scheduled:boolean; state:string; finishedAt?:string;
 };
+type ReviewState = 'collecting'|'awaiting_register'|'awaiting_seal'|'sealed';
+export type ExpansionReviewStatus = {
+  state:ReviewState; dueAt:string|null; sealedAt:string|null; reportSha256:string|null; manifestSha256:string|null;
+};
+export type ExpansionPeriod = {
+  review:number; sessions:string[]; schedulePairs:number; reviewStatus?:ExpansionReviewStatus;
+};
+type PhaseState = {
+  state:string; coverage:string|null; dueAt?:string|null; readyAt?:string|null; receipt?:string|null;
+};
+export type ExpansionSession = {day:string; phases:Record<'close'|'register',PhaseState>};
+type ReportAttempt = Attempt & {
+  manifestSha256?:string; failedAttempts:string[]; requestCount?:number; retryCount?:number;
+};
+export type ExpansionReviewReport = {
+  period:number; sessions:string[]; asOf:string;
+  counts:{
+    expectedSessions:number; scheduledPairs:number; closeCaptured:number; registerCaptured:number;
+    completeMarketSessions:number; requestCount:number; failedRequests:number; retryRequests:number;
+    manualAttempts:number; admittedSessions:number|null;
+  };
+  funds:{
+    code:string; name:string; threeSourceDays:number; catalogDays:number;
+    missingQuoteDays:string[]; missingCatalogDays:string[];
+  }[];
+  days:(ExpansionSession & {attempts:ReportAttempt[]; admission:string})[];
+  research:{
+    comparisonSha256:string|null; pairedCases:number; holdingsSha256:string|null;
+    holdingsFunds:number; indexSha256:string|null; indexesVerified:number;
+  };
+};
+export type ExpansionReviewResponse = ExpansionReviewStatus & {
+  period:number; sessions:string[]; report?:ExpansionReviewReport|null;
+};
 export type ExpansionStatus = {
   observedAt:string; firstScheduledDay:string|null; targetTradingDays:number; calendarVerifiedThrough:string;
   tradingDaysInWindow:number; scheduledPairs:number;
-  weeklyPeriods:{review:number;sessions:string[];schedulePairs:number}[]; attemptsByDay:Record<string,Attempt[]>;
-  sessionLedger?:{day:string;phases:Record<'close'|'register',{state:string;coverage:string|null}>}[];
+  weeklyPeriods:ExpansionPeriod[]; attemptsByDay:Record<string,Attempt[]>;
+  sessionLedger?:ExpansionSession[];
 };
 export type WeightInput = {code:string; percent:string};
 
@@ -63,6 +97,32 @@ export function expansionUrl(resource: 'holdings'|'index'|'status', asOf = '', w
   if (asOf) query.set('asOf', asOf);
   if (weights) query.set('weights', weights);
   return expansionAPI + '/' + resource + (query.size ? '?' + query : '');
+}
+
+export const expansionReviewUrl = (period:number, asOf:string) =>
+  expansionAPI+'/review?'+new URLSearchParams({period:String(period),asOf});
+
+export function verifiedReview(result:ExpansionReviewResponse, expected:ExpansionPeriod) {
+  const state = expected.reviewStatus;
+  const report = result.report;
+  if (state?.state !== 'sealed' || result.state !== 'sealed' || !report
+      || !state.reportSha256 || !state.manifestSha256
+      || result.reportSha256 !== state.reportSha256 || result.manifestSha256 !== state.manifestSha256
+      || result.period !== expected.review || report.period !== expected.review
+      || result.sealedAt !== state.sealedAt || result.sessions.length !== expected.sessions.length
+      || report.sessions.length !== expected.sessions.length || report.days.length !== expected.sessions.length
+      || expected.sessions.some((day,i)=>result.sessions[i]!==day || report.sessions[i]!==day || report.days[i]?.day!==day))
+    return undefined;
+  return report;
+}
+
+const phaseLabels:Record<string,string> = {
+  captured:'已收证据', upcoming:'未到时点', awaiting_receipt:'待回执', failed:'失败',
+  unsealed:'待封存', not_captured:'缺采集回执',
+};
+
+export function expansionPhaseLabel(phase:PhaseState) {
+  return (phaseLabels[phase.state] ?? '待核验') + (phase.coverage==='partial' ? ' · 部分来源' : '');
 }
 
 export function encodeWeights(rows: WeightInput[], allowed: string[]) {

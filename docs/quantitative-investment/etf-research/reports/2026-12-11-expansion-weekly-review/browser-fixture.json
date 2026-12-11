@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "environment": "isolated_local_vite",
+  "hostedProduction": false,
+  "apiData": "Playwright-intercepted fixtures",
+  "command": "node frontend/tests/etf_expansion_weekly_checks.mjs <development-base> <screenshots-directory>",
+  "developmentBase": "http://127.0.0.1:5187",
+  "recordedAt": "2026-12-11T16:09:48+08:00",
+  "executionSeconds": 5.8688331,
+  "result": "passed",
+  "coveredCases": [
+    "未起算时显示第1期预告",
+    "采集中、等待跨日登记、待复盘可用键盘 Enter 展开，均无详情自动请求",
+    "已封存展开后才查询详情，页面请求与 Agent 链接的 period 和 asOf 一致",
+    "查看当期五个交易日状态、实收、失败、重试及逐基金缺行情日期",
+    "未判定历史回测准入时显示尚无结论",
+    "展示复盘及清单 SHA-256，检查页面无整体横向溢出或运行错误"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "passed": true,
+      "screenshot": {
+        "name": "mock-weekly-1440.png",
+        "sha256": "3b114c5861cc55c8836bdeafeb23370c07ecd1bce60cb10bdaa73609ef56188e"
+      }
+    },
+    {
+      "width": 390,
+      "height": 900,
+      "passed": true,
+      "screenshot": {
+        "name": "mock-weekly-390.png",
+        "sha256": "1400f4ea06523ca1db9669b855c045bd46651df58cb86675787307c3ab3a3bdf"
+      }
+    },
+    {
+      "width": 320,
+      "height": 900,
+      "passed": true,
+      "screenshot": {
+        "name": "mock-weekly-320.png",
+        "sha256": "c72c2bb883fcf70059dfab585f4d2490555721c1e9582b051a7da8d1a4fbf7c0"
+      }
+    }
+  ],
+  "screenshotCheck": "三张截图取自同一轮隔离测试，文件已核对 SHA-256，并人工查看了 390 像素宽度下展开后的逐日、失败与基金明细。",
+  "evidenceBoundary": "模拟用例只验证页面呈现、键盘交互和请求参数。实际定时采集、复盘封存、历史回测准入及生产回读有独立验收记录。截图文件随此回执仅记录名称及哈希。"
+}
