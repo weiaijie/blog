@@ -28,3 +28,9 @@ python reports/2026-12-12-518880-gold-asset-exposure/reproduce.py --check
 ```
 
 Agent 端点为 `GET /api/v1/research/etf-expansion/holdings-gold`，支持 `asOf` 与带时区的 `observedAt`。在 `checkedAt` 前只返回核对状态和日期，合格时点后返回两个披露期的独立结果。
+
+## 原网址生产验收
+
+北京时间 2026 年 12 月 12 日 03:45:31，Ubuntu 工作台已发布两期黄金持仓对照。进入 ETF 持仓穿透，选「基金持仓」和 518880。页面与 Agent 对账了两期七个关键数值、历史截点未就绪状态及未知项，1440、390、320 像素均通过。[工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [浏览器实测](browser-live.json)
+
+本次生产部署核对了 33 个原字节运行文件、31 条工作台静态响应及 6 条既有 Agent 响应。v7、v8 的选项字节仍符合原登记，15 个定时器的启用状态和单元内容一致。v9 仍待 08:15 实际登记后的准入。[生产读回](deployment.json)
