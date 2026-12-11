@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11T14:33:24.170101+00:00",
+  "route": "/api/v1/research/observation",
+  "checks": {
+    "beforeReadback": {
+      "query": {
+        "asOf": "2026-12-11T14:32:31.118847+00:00"
+      },
+      "httpStatus": 200,
+      "responseSha256": "ae47b2da37febb32acc031a94b25353861e621c2909fd00b20177d7178434bbc",
+      "publicEvidence": {
+        "status": "verified",
+        "through": "2026-12-09T14:20:00.661836+00:00",
+        "verifiedAt": "2026-12-09T14:26:16.488898+00:00",
+        "batchCount": 13,
+        "batchId": "20261209T142000661836Z-19e2a663",
+        "commit": "ae99b464b7cefdf89c52e419f23ffe3827500fe0",
+        "catalogSha256": "9de06684933a3897e2e93e5b096483ac3332998e2e04b617341f1a536b97c19c",
+        "manifestSha256": "138ac32bc9d68581020d13ee683d03e140c3708b63060960504f2c134279ff08",
+        "readbackScope": "catalog_manifests",
+        "filesReadBack": 42,
+        "catalogUrl": "https://github.com/weiaijie/blog/blob/ae99b464b7cefdf89c52e419f23ffe3827500fe0/docs/quantitative-investment/etf-research/reports/research-observation-publication/catalog.json"
+      }
+    },
+    "atReadback": {
+      "query": {
+        "asOf": "2026-12-11T14:32:31.118848+00:00"
+      },
+      "httpStatus": 200,
+      "responseSha256": "3a261ab2662071d01a543a9d49de93b7f4ed3bb2654ed5e318644f47ef446739",
+      "publicEvidence": {
+        "status": "verified",
+        "through": "2026-12-11T14:20:00.103109+00:00",
+        "verifiedAt": "2026-12-11T14:32:31.118848+00:00",
+        "batchCount": 15,
+        "batchId": "20261211T142000103109Z-5eb56393",
+        "commit": "e5490c46821a7afab6292a1ce1c090057cb96883",
+        "catalogSha256": "067e1789ae64734b5d000f2f17b4642b0d329eea29f9fa011b080bbbffc32dc5",
+        "manifestSha256": "cddb14dd0ff86cc19fc67d0bdf58bb34ee7cb4e23de5212054407034f9fc3d58",
+        "clockSource": "ssh_ntp",
+        "readbackScope": "complete_evidence_chain",
+        "filesReadBack": 3000,
+        "inventorySha256": "84fa1a15dcf6dd9c6f98a134a52b3902d647c18752633b0fc8bacb9a8cdb3751",
+        "catalogUrl": "https://github.com/weiaijie/blog/blob/e5490c46821a7afab6292a1ce1c090057cb96883/docs/quantitative-investment/etf-research/reports/research-observation-publication/catalog.json"
+      }
+    },
+    "current": {
+      "query": {},
+      "httpStatus": 200,
+      "responseSha256": "89da822150f22a91e2f107cdaef596024c3332ad7a504dd537755c210f529f70",
+      "publicEvidence": {
+        "status": "verified",
+        "through": "2026-12-11T14:20:00.103109+00:00",
+        "verifiedAt": "2026-12-11T14:32:31.118848+00:00",
+        "batchCount": 15,
+        "batchId": "20261211T142000103109Z-5eb56393",
+        "commit": "e5490c46821a7afab6292a1ce1c090057cb96883",
+        "catalogSha256": "067e1789ae64734b5d000f2f17b4642b0d329eea29f9fa011b080bbbffc32dc5",
+        "manifestSha256": "cddb14dd0ff86cc19fc67d0bdf58bb34ee7cb4e23de5212054407034f9fc3d58",
+        "clockSource": "ssh_ntp",
+        "readbackScope": "complete_evidence_chain",
+        "filesReadBack": 3000,
+        "inventorySha256": "84fa1a15dcf6dd9c6f98a134a52b3902d647c18752633b0fc8bacb9a8cdb3751",
+        "catalogUrl": "https://github.com/weiaijie/blog/blob/e5490c46821a7afab6292a1ce1c090057cb96883/docs/quantitative-investment/etf-research/reports/research-observation-publication/catalog.json"
+      }
+    }
+  }
+}
