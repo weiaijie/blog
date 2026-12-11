@@ -1,0 +1,475 @@
+{
+  "day": "2026-12-11",
+  "scheduledClose": {
+    "day": "2026-12-11",
+    "scheduled": true,
+    "readyAt": "2026-12-11T09:30:03.209044+00:00",
+    "sourceRequests": 72,
+    "sourceRetries": 24,
+    "funds": 12,
+    "priceAgreement": 7,
+    "volumeAgreement": 12,
+    "verifiedCatalogs": 12,
+    "completeFundCount": 7,
+    "receiptManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+    "researchAdmission": false
+  },
+  "supplementalSeals": {
+    "20261211T094048Z-expansion-close-sohu-followup": "a7017b9046191d77082daa1fd8f4ed878fcf132c5be3c99c57a6a9bb6bf9aad6",
+    "20261211T094124Z-expansion-close-sohu-followup": "0ac59295ae19109923aa88b7cf2da88959ebe7c93e99ffdaef705c24b5fd372b",
+    "20261211T102506Z-sohu-513180-source-diagnostic": "e9bbd31f532cb5371d23db93244a62495db175aeba5449f547f4ab77ab6549d4"
+  },
+  "supplementalRequests": 28,
+  "supplementalHttp503": 25,
+  "supplementalMatches": 3,
+  "crossReceiptMatches": 5,
+  "funds": {
+    "511010": {
+      "state": "matched",
+      "officialAndSinaOhlcCny": [
+        "141.8500",
+        "141.9500",
+        "141.8500",
+        "141.9270"
+      ],
+      "officialVolumeAndAmount": {
+        "status": "confirmed",
+        "shares": 10887200,
+        "tradedAmountCny": "1545050696"
+      },
+      "attempts": [
+        {
+          "code": "511010",
+          "origin": "原户日更",
+          "requestTime": "2026-12-11T09:10:03.651877+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 200,
+          "responseSha256": "4b4db44f35dc1f56b5e9237aca104c61e6630ec3e7291c7d36a43d7b8fab8d9f",
+          "source": "data/snapshots/20261211T171001-0fafe10f-prices/sohu_511010.body",
+          "includesTargetDay": true,
+          "matchesOriginalOfficialAndSina": true,
+          "firstDate": "2026-01-05",
+          "lastDate": "2026-12-11"
+        },
+        {
+          "code": "511010",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.074167+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511010&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_511010_20260101.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        }
+      ]
+    },
+    "512100": {
+      "state": "matched",
+      "officialAndSinaOhlcCny": [
+        "2.4740",
+        "2.5160",
+        "2.4480",
+        "2.5030"
+      ],
+      "officialVolumeAndAmount": {
+        "status": "confirmed",
+        "shares": 1702623197,
+        "tradedAmountCny": "4218561129"
+      },
+      "attempts": [
+        {
+          "code": "512100",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:48.965366+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_512100&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_512100_20260101.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "512100",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:48.965735+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_512100&start=20260914&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 200,
+          "responseSha256": "ed70e1987b1abd6f4d7e267b0277674545fe6cc65c081a6f0e41538fc44133d7",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_512100_20260914.body",
+          "includesTargetDay": true,
+          "matchesOriginalOfficialAndSina": true,
+          "firstDate": "2026-09-14",
+          "lastDate": "2026-12-11"
+        },
+        {
+          "code": "512100",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:48.966160+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_512100&start=20261201&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_512100_20261201.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "512100",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:48.966392+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_512100&start=20261210&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_512100_20261210.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        }
+      ]
+    },
+    "513180": {
+      "state": "matched",
+      "officialAndSinaOhlcCny": [
+        "0.4340",
+        "0.4440",
+        "0.4300",
+        "0.4420"
+      ],
+      "officialVolumeAndAmount": {
+        "status": "confirmed",
+        "shares": 6898560189,
+        "tradedAmountCny": "3016264560"
+      },
+      "attempts": [
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:48.966803+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_513180_20260101.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.000533+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20260914&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_513180_20260914.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.000702+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20261201&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_513180_20261201.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.006430+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20261210&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_513180_20261210.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.154078+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20210525&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_513180_20210525.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.183958+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20251211&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_513180_20251211.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.184287+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20260701&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_513180_20260701.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.186168+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20261127&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_513180_20261127.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T10:25:06.180993+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20260615&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T102506Z-sohu-513180-source-diagnostic/sohu_513180_20260615.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "513180",
+          "origin": "补采",
+          "requestTime": "2026-12-11T10:25:06.181468+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_513180&start=20261130&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 200,
+          "responseSha256": "625964853ad5f6848fb23c34fcafa36dbedd413dff87f8e082c3fb7b524ad4ea",
+          "source": "data/snapshots/20261211T102506Z-sohu-513180-source-diagnostic/sohu_513180_20261130.body",
+          "includesTargetDay": true,
+          "matchesOriginalOfficialAndSina": true,
+          "firstDate": "2026-11-30",
+          "lastDate": "2026-12-11"
+        }
+      ]
+    },
+    "511160": {
+      "state": "matched",
+      "officialAndSinaOhlcCny": [
+        "102.5570",
+        "102.6050",
+        "102.5560",
+        "102.6050"
+      ],
+      "officialVolumeAndAmount": {
+        "status": "confirmed",
+        "shares": 316200,
+        "tradedAmountCny": "32438217"
+      },
+      "attempts": [
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.006564+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_511160_20260101.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.029394+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20260914&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_511160_20260914.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.030101+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20261201&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_511160_20261201.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.032774+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20261210&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_511160_20261210.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.152797+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20231211&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 200,
+          "responseSha256": "d86b2c34e2165dea87c9caf2e753b557492ce9040dda220dbee9b7364510156c",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_511160_20231211.body",
+          "includesTargetDay": true,
+          "matchesOriginalOfficialAndSina": true,
+          "firstDate": "2025-01-06",
+          "lastDate": "2026-12-11"
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.153168+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20250106&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_511160_20250106.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.153512+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20251201&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_511160_20251201.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "511160",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:41:24.153736+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_511160&start=20261127&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094124Z-expansion-close-sohu-followup/sohu_511160_20261127.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        }
+      ]
+    },
+    "518880": {
+      "state": "matched",
+      "officialAndSinaOhlcCny": [
+        "7.4750",
+        "7.5060",
+        "7.4340",
+        "7.4730"
+      ],
+      "officialVolumeAndAmount": {
+        "status": "confirmed",
+        "shares": 647710132,
+        "tradedAmountCny": "4831955884"
+      },
+      "attempts": [
+        {
+          "code": "518880",
+          "origin": "早批隔离取证",
+          "requestTime": "2026-12-11T08:50:44.284181+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_518880&start=20260912&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 200,
+          "responseSha256": "3a8310c32363ad02c7b6215fe3cbbd5183eaacc9fee5bafa2094aa6fda654f3d",
+          "source": "reports/2026-12-11-expansion-close-source-controls/captures.zip#20261211T085043Z-expansion-close-source-controls/sohu_518880_20260912.body",
+          "includesTargetDay": true,
+          "matchesOriginalOfficialAndSina": true,
+          "firstDate": "2026-09-14",
+          "lastDate": "2026-12-11"
+        },
+        {
+          "code": "518880",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.040730+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_518880&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_518880_20260101.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "518880",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.041996+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_518880&start=20260914&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_518880_20260914.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "518880",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.059650+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_518880&start=20261201&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_518880_20261201.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        },
+        {
+          "code": "518880",
+          "origin": "补采",
+          "requestTime": "2026-12-11T09:40:49.060061+00:00",
+          "url": "https://q.stock.sohu.com/hisHq?code=cn_518880&start=20261210&end=20261211&stat=1&order=D&period=d&rt=json",
+          "httpStatus": 503,
+          "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+          "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_518880_20261210.body",
+          "includesTargetDay": false,
+          "matchesOriginalOfficialAndSina": null
+        }
+      ]
+    }
+  },
+  "control510300": [
+    {
+      "code": "510300",
+      "origin": "补采",
+      "requestTime": "2026-12-11T09:40:49.067972+00:00",
+      "url": "https://q.stock.sohu.com/hisHq?code=cn_510300&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+      "httpStatus": 503,
+      "responseSha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "source": "data/snapshots/20261211T094048Z-expansion-close-sohu-followup/sohu_510300_20260101.body",
+      "includesTargetDay": false,
+      "matchesOriginalOfficialAndSina": null
+    }
+  ],
+  "researchAdmission": false,
+  "earlierReconciliationSha256": "f793fea4a150784906f642d68a27a3784855def932fd52f7de11fe807c32e814",
+  "additionalDiagnostics": [
+    {
+      "url": "https://q.stock.sohu.com/cn/513180/index.shtml",
+      "requestTime": "2026-12-11T10:25:06.179840+00:00",
+      "httpStatus": 200,
+      "responseSha256": "459d3a06d72eb773acc9951619a118622ba2de59ba856a606c357b8d5a7bf6fb",
+      "source": "data/snapshots/20261211T102506Z-sohu-513180-source-diagnostic/sohu_fund_513180_overview.body"
+    },
+    {
+      "url": "https://q.stock.sohu.com/cn/513180/lshq.shtml",
+      "requestTime": "2026-12-11T10:25:06.180257+00:00",
+      "httpStatus": 200,
+      "responseSha256": "838c684e92f01223f66e81ad9a48bd2f5052e10b6ef084324bf79a96f726f027",
+      "source": "data/snapshots/20261211T102506Z-sohu-513180-source-diagnostic/sohu_fund_513180_daily.body"
+    },
+    {
+      "url": "https://q.stock.sohu.com/cn/513130/lshq.shtml",
+      "requestTime": "2026-12-11T10:25:06.180453+00:00",
+      "httpStatus": 200,
+      "responseSha256": "e64a413c4f8b43345d88b7ab62921fa7857589373395a5448731d221f929f22d",
+      "source": "data/snapshots/20261211T102506Z-sohu-513180-source-diagnostic/sohu_fund_513130_daily_control.body"
+    }
+  ]
+}

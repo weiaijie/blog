@@ -43,6 +43,7 @@ type IndexSource = {url:string; requested_at_utc:string; status:number};
 type IndexRow = {rank:number; ticker:string; name:string; weightPercent:Numeric};
 export type IndexEvidence = {
   etf:string; index:string; status:string; weightDate:string|null; top10:IndexRow[]|null; sources:IndexSource[];
+  sourceScope?:string;
 };
 export type IndexCoverage = {
   targetWeightDate:string; verifiedIndexes:number; requestedIndexes:number; indexes:Record<string,IndexEvidence>;

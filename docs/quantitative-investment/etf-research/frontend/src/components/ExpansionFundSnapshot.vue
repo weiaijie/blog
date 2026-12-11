@@ -71,6 +71,9 @@ const markets:Record<string,string> = {CN:'境内', HK:'港股', US:'美国', SG
       <p v-else-if="!knownIndex.length" class="muted">本查询日的同期指数前十权重尚无可用核验证据。</p>
       <template v-else>
         <p class="muted">{{index?.index}} · 权重日期 {{index?.weightDate}}。以证券代码逐行对照，指数权重分母为指数总权重。</p>
+        <p v-if="index?.sourceScope === 'licensed_index_tables_from_fund_issuers'" class="muted">
+          两家基金发行方披露的授权指数表逐项一致。Alphabet 两类股票分别列示。
+        </p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="指数成分和基金权重对照">
           <table>
             <thead><tr><th scope="col">指数成分</th><th scope="col">指数权重</th><th scope="col">基金净值权重</th></tr></thead>

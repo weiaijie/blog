@@ -3,24 +3,51 @@ import {computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallow
 import {getJson} from '../state';
 import {amount, fraction} from '../etfExpansion';
 import {
-  comparisonName, comparisonsEndpoint, describeAllocation, matchesWorstWindow, recoveryLabel, worstEndpoint,
-  type ComparisonReport, type Horizon, type WorstWindow,
+  commonWindowsEndpoint, comparisonName, comparisonsEndpoint, describeAllocation, drawdownEndpoint,
+  matchesDrawdownWindow, matchesWorstWindow, recoveryLabel, worstEndpoint,
+  type CommonWindowsReport, type ComparisonReport, type ComparisonSide, type DrawdownReplay,
+  type Horizon, type WorstWindow,
 } from '../expansionComparison';
 import type {Line} from './Chart.vue';
 
+type ReplayKind = 'worst'|ComparisonSide;
+
 const Chart = defineAsyncComponent(()=>import('./Chart.vue'));
 const report = shallowRef<ComparisonReport>();
-const windowDetail = shallowRef<WorstWindow>();
+const commonReport = shallowRef<CommonWindowsReport>();
+const windowDetail = shallowRef<WorstWindow|DrawdownReplay>();
 const selected = ref('csi_500');
 const horizon = ref<Horizon>(1);
+const replayKind = ref<ReplayKind>('worst');
 const loading = ref(false);
+const commonLoading = ref(false);
 const detailLoading = ref(false);
 const error = ref('');
+const commonError = ref('');
 const detailError = ref('');
 let summaryRequest:AbortController|undefined;
+let commonRequest:AbortController|undefined;
 let detailRequest:AbortController|undefined;
+const drawdownSides = [
+  {side:'candidate',label:'候选组合'},
+  {side:'reference',label:'原对照组'},
+] as const;
+const orderReasons:Record<string,string> = {
+  filled:'已成交', cash_limited:'可用现金限制', opening_halt:'开盘停牌',
+  known_ex_dividend_day:'除息日保护', conservative_9pct_buffer:'价格保护',
+};
 const comparison = computed(()=>report.value?.comparisons.find(row=>row.name===selected.value));
 const candidate = computed(()=>comparison.value?.periods.candidate[horizon.value]);
+const commonCohort = computed(()=>commonReport.value?.cohorts[horizon.value]);
+const commonPair = computed(()=>commonCohort.value?.comparisons[selected.value]);
+const replayTitle = computed(()=>replayKind.value==='worst' ? '最差盈亏同窗'
+  : (replayKind.value==='candidate' ? '候选组合' : '原对照组')+'最深回撤同窗');
+const windowDrawdowns = computed(()=>{
+  const detail = windowDetail.value;
+  return detail && 'side' in detail
+    ? drawdownSides.map(({side,label})=>({side,label,summary:detail.summary[side]}))
+    : [];
+});
 const rows = computed(()=>{
   const current = comparison.value;
   if (!current) return [];
@@ -61,21 +88,46 @@ async function load() {
   }
 }
 
-async function loadDetail() {
+async function loadCommonWindows() {
+  commonRequest?.abort();
+  const controller = new AbortController();
+  commonRequest = controller;
+  commonLoading.value = true;
+  commonError.value = '';
+  try {
+    const result = await getJson<CommonWindowsReport>(commonWindowsEndpoint,controller.signal);
+    if (!controller.signal.aborted) commonReport.value = result;
+  } catch (reason) {
+    if (!controller.signal.aborted) commonError.value = (reason as Error).message;
+  } finally {
+    if (!controller.signal.aborted) commonLoading.value = false;
+  }
+}
+
+async function loadDetail(kind:ReplayKind) {
   const current = comparison.value;
+  const cohort = commonCohort.value;
   const years = horizon.value;
   if (!current?.periods.candidate[years].count) return;
   detailRequest?.abort();
   const controller = new AbortController();
   detailRequest = controller;
+  replayKind.value = kind;
   detailLoading.value = true;
   detailError.value = '';
   windowDetail.value = undefined;
   try {
-    const data = await getJson<WorstWindow>(detailUrl.value,controller.signal);
-    if (controller.signal.aborted) return;
-    if (!matchesWorstWindow(data,current,years)) throw Error('最差窗口日期与对照报告未对上。');
-    windowDetail.value = data;
+    if (kind==='worst') {
+      const data = await getJson<WorstWindow>(worstEndpoint(current.name,years),controller.signal);
+      if (controller.signal.aborted) return;
+      if (!matchesWorstWindow(data,current,years)) throw Error('最差窗口日期与对照报告未对上。');
+      windowDetail.value = data;
+    } else if (cohort) {
+      const data = await getJson<DrawdownReplay>(drawdownEndpoint(current.name,years,kind),controller.signal);
+      if (controller.signal.aborted) return;
+      if (!matchesDrawdownWindow(data,cohort,current.name,years,kind)) throw Error('回撤窗口与共同样本报告未对上。');
+      windowDetail.value = data;
+    }
   } catch (reason) {
     if (!controller.signal.aborted) detailError.value = (reason as Error).message;
   } finally {
@@ -89,9 +141,13 @@ watch([selected,horizon],()=>{
   detailError.value = '';
   detailLoading.value = false;
 });
-onMounted(()=>void load());
+onMounted(()=>{
+  void load();
+  void loadCommonWindows();
+});
 onBeforeUnmount(()=>{
   summaryRequest?.abort();
+  commonRequest?.abort();
   detailRequest?.abort();
 });
 </script>
@@ -117,7 +173,7 @@ onBeforeUnmount(()=>{
         </div>
       </div>
       <template v-if="comparison">
-        <p class="muted">共同样本 {{comparison.firstSession}} 至 {{comparison.lastSession}} ·
+        <p class="muted">该候选与原对照的样本 {{comparison.firstSession}} 至 {{comparison.lastSession}} ·
           {{comparison.sessionCount}} 个交易日 · 本金各 {{amount(comparison.settings.capitalCny)}} 元 ·
           {{comparison.settings.feeScenario==='base'?'基准费用':comparison.settings.feeScenario}} ·
           {{comparison.settings.rebalance==='monthly'?'月度再平衡':comparison.settings.rebalance}}。</p>
@@ -139,17 +195,61 @@ onBeforeUnmount(()=>{
             </table>
           </div>
           <div class="actions">
-            <el-button :loading="detailLoading" @click="loadDetail">查看候选最差盈亏窗口</el-button>
+            <el-button :loading="detailLoading && replayKind==='worst'" @click="loadDetail('worst')">查看候选最差盈亏窗口</el-button>
             <a :href="detailUrl" target="_blank" rel="noopener">Agent 同窗 JSON ↗</a>
           </div>
-          <p class="muted">最差窗口以候选净盈亏确定；回撤恢复按各组最深回撤窗口统计。滚动窗口可以重叠。</p>
+          <p class="muted">上表和最差盈亏按该组自己的到期窗口计算。滚动窗口可以重叠。</p>
         </template>
+        <section class="drawdown-replay" aria-labelledby="expansion-drawdown-title">
+          <h3 id="expansion-drawdown-title">最深回撤回放</h3>
+          <p v-if="commonLoading" class="muted" role="status">正在读取共同窗口…</p>
+          <p v-else-if="commonError" role="alert">共同窗口读取失败。{{commonError}} <el-button @click="loadCommonWindows">重试</el-button></p>
+          <template v-else-if="commonCohort && commonPair">
+            <p class="muted">{{commonCohort.comparisonCount}} 组共享 {{commonCohort.windowCount}} 个满 {{horizon}} 年窗口。
+              按所选组合在这些窗口中的最深回撤定位一期，再叠加同日起止的双方曲线。</p>
+            <div v-for="{side,label} in drawdownSides" :key="side" class="actions drawdown-actions">
+              <template v-if="commonPair[side].deepestWindow">
+                <el-button :loading="detailLoading && replayKind===side" @click="loadDetail(side)">查看{{label}}最深回撤</el-button>
+                <a :href="drawdownEndpoint(selected,horizon,side)" target="_blank" rel="noopener">Agent {{label}}回撤 JSON ↗</a>
+              </template>
+              <p v-else class="muted">{{label}}尚无可回放的回撤窗口。</p>
+            </div>
+          </template>
+          <p v-else class="muted">该方案没有进入满 {{horizon}} 年的共同窗口。</p>
+        </section>
         <p v-if="detailError" class="notice" role="alert">{{detailError}}</p>
         <section v-if="windowDetail" class="worst-window" aria-labelledby="expansion-worst-title">
-          <h3 id="expansion-worst-title">最差盈亏同窗 · {{windowDetail.start}} 至 {{windowDetail.end}}</h3>
-          <p class="muted">蓝线为候选组合，棕线为原对照组。候选 {{windowDetail.orders.candidate.length}} 条订单记录，
-            对照 {{windowDetail.orders.reference.length}} 条。</p>
+          <h3 id="expansion-worst-title">{{replayTitle}} · {{windowDetail.start}} 至 {{windowDetail.end}}</h3>
+          <dl v-if="windowDrawdowns.length" class="drawdown-stats">
+            <div v-for="{side,label,summary} in windowDrawdowns" :key="side">
+              <dt>{{label}}同窗最大回撤 <strong>{{fraction(summary.max_drawdown)}}</strong></dt>
+              <dd>前高 {{summary.peak}} · 谷底 {{summary.trough}}</dd>
+              <dd>恢复 {{recoveryLabel(summary)}}</dd>
+            </div>
+          </dl>
+          <p class="muted">蓝线为候选组合，棕线为原对照组。</p>
           <Chart :lines="plot" :height="340" label="同起点账户权益（元）与回撤（%）"/>
+          <details v-for="{side,label} in drawdownSides" :key="side" class="replay-orders">
+            <summary>{{label}}模拟订单 · {{windowDetail.orders[side].length}} 条</summary>
+            <div v-if="windowDetail.orders[side].length" class="table-scroll" tabindex="0" role="region" :aria-label="label+'模拟订单明细'">
+              <table>
+                <thead><tr>
+                  <th scope="col">执行日</th><th scope="col">信号日</th><th scope="col">ETF</th><th scope="col">方向</th>
+                  <th scope="col">申请份额</th><th scope="col">成交份额</th><th scope="col">模型价格（元）</th>
+                  <th scope="col">佣金（元）</th><th scope="col">结果</th>
+                </tr></thead>
+                <tbody>
+                  <tr v-for="(order,i) in windowDetail.orders[side]" :key="i">
+                    <th scope="row">{{order.day}}</th><td>{{order.signal}}</td><td>{{order.symbol}}</td>
+                    <td>{{order.side==='buy'?'买入':'卖出'}}</td><td>{{amount(order.requested)}}</td>
+                    <td>{{amount(order.filled)}}</td><td>{{order.modeled_price ?? unknown}}</td><td>{{amount(order.fee)}}</td>
+                    <td>{{orderReasons[order.reason] ?? order.reason}}<small v-if="order.outside_range">超出当日高低价</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p v-else class="muted">该组合在本窗口没有模拟订单。</p>
+          </details>
         </section>
       </template>
       <p v-else class="muted">暂无达到共同样本准入条件的候选方案。</p>
@@ -162,7 +262,14 @@ onBeforeUnmount(()=>{
 .comparison-controls { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:end; margin-bottom:10px; }
 .comparison-controls label { min-width:min(200px,100%); }
 .comparison-controls .actions { margin:0; }
+.drawdown-replay { margin-top:18px; padding-top:14px; border-top:1px solid var(--workbench-border); }
+.drawdown-replay h3 { margin-top:0; }
+.drawdown-actions { flex-wrap:wrap; }
+.drawdown-stats { display:flex; flex-wrap:wrap; gap:10px 24px; }
+.drawdown-stats dd { margin:3px 0 0; color:var(--workbench-muted); }
 small { display:block; color:var(--workbench-muted); font-size:.82rem; white-space:normal; min-width:140px; max-width:30ch; }
 .worst-window { min-width:0; margin-top:16px; }
 .worst-window h3 { margin-top:0; }
+.replay-orders + .replay-orders { margin-top:12px; }
+.replay-orders td, .replay-orders tbody th { white-space:nowrap; }
 </style>

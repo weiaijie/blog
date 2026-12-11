@@ -1,5 +1,9 @@
 # 项目计划与当前状态
 
+最深回撤同窗回放已覆盖一年七组及两年六组。工作台和 Agent 可分别按候选或原对照定位同一期，查看双方逐日权益、回撤恢复和模拟订单。[回放证据](reports/2026-12-11-expansion-drawdown-replays/README.md)
+
+12 月 11 日扩容三源收盘通过跨批次核验 12/12。同期指数前十核验覆盖 3/8 个，标普500按十只证券、九家发行人核对授权指数权重表。[最后一只收盘补证](reports/2026-12-11-expansion-close-complete/README.md) · [标普500指数证据](reports/2026-12-11-spx-quarter-index-weights/README.md)
+
 扩容工作台新增已核验的沪深300期末指数前十，已覆盖 2/8 个指数。追加标普同估值日盘后净值和两天人民币中间价及市场参考汇率。五日封存可按证据就绪时点引用实际共同窗口、季度净资产对账和指数补证。[指数权重](reports/2026-12-11-csi-q3-weight-evidence/README.md) · [跨境净值](reports/2026-12-11-us-etf-nav-after-close/README.md)
 
 原四只 ETF 的 12 月 11 日行情、锚点和公告控制均已复算。次日上午需要真实沪市跨日登记以核对开盘临停，深市独立登记保持未知，历史版继续使用 12 月 10 日准入档。[待登记前的输入复核](reports/2026-12-11-replay-input-check/README.md)

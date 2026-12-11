@@ -1,0 +1,198 @@
+{
+  "type": "production_read_only_browser_and_api",
+  "observedAt": "2026-12-11T10:35:15.726Z",
+  "workbench": "http://10.1.1.120:18766/workbench/#/etf-expansion",
+  "browserWidths": [
+    1440,
+    390,
+    320
+  ],
+  "regression": "frontend/tests/etf_expansion_comparison_checks.mjs",
+  "regressionExitCode": 0,
+  "regressionStdout": [
+    "1440px · 最差盈亏与双方最深回撤回放、Agent 和短债两年样本门槛通过",
+    "390px · 最差盈亏与双方最深回撤回放、Agent 和短债两年样本门槛通过",
+    "320px · 最差盈亏与双方最深回撤回放、Agent 和短债两年样本门槛通过"
+  ],
+  "verifiedFeatures": [
+    "1/2-year shared samples and exact selection keys",
+    "candidate and corresponding reference deepest windows",
+    "same dates on equity and drawdown charts",
+    "both portfolios maximum drawdown, peaks, troughs and recovery",
+    "both order ledgers match Agent",
+    "original candidate worst P&L flow",
+    "short government bond minimum-age guard",
+    "no document-wide horizontal overflow"
+  ],
+  "samples": [
+    {
+      "url": "http://10.1.1.120:18766/api/v1/research/etf-expansion/drawdown-window?case=csi_500&years=1&side=candidate",
+      "sha256": "e23481fe3cd25b9ffc188cd734b670e793ff5414869e6269a1b0bb4b6f8ef0b3",
+      "status": 200,
+      "name": "csi_500",
+      "years": 1,
+      "side": "candidate",
+      "start": "2025-12-05",
+      "end": "2026-12-07",
+      "commonCount": 226,
+      "comparisonCount": 7,
+      "sessions": 243,
+      "candidate": {
+        "orders": 15,
+        "maxDrawdown": "-0.1810565637948327106011713685",
+        "peak": "2026-06-30",
+        "trough": "2026-11-26",
+        "recovery": null
+      },
+      "reference": {
+        "orders": 13,
+        "maxDrawdown": "-0.1120600952037045826159496069",
+        "peak": "2026-06-22",
+        "trough": "2026-11-26",
+        "recovery": null
+      }
+    },
+    {
+      "url": "http://10.1.1.120:18766/api/v1/research/etf-expansion/drawdown-window?case=csi_500&years=1&side=reference",
+      "sha256": "67080db096520cd7bcca3fd8b12802a4e108cd0fb5fb93dc4433c30bce8bdad5",
+      "status": 200,
+      "name": "csi_500",
+      "years": 1,
+      "side": "reference",
+      "start": "2025-12-01",
+      "end": "2026-12-01",
+      "commonCount": 226,
+      "comparisonCount": 7,
+      "sessions": 243,
+      "candidate": {
+        "orders": 15,
+        "maxDrawdown": "-0.1803620226454497003447938307",
+        "peak": "2026-06-30",
+        "trough": "2026-11-26",
+        "recovery": null
+      },
+      "reference": {
+        "orders": 12,
+        "maxDrawdown": "-0.1126935282817759738891130368",
+        "peak": "2026-06-22",
+        "trough": "2026-11-26",
+        "recovery": null
+      }
+    },
+    {
+      "url": "http://10.1.1.120:18766/api/v1/research/etf-expansion/drawdown-window?case=hang_seng_tech&years=2&side=candidate",
+      "sha256": "c8cf7951aa97e976b1b331202a581a045764bb7955c468c2eb8eaefde55c7cc0",
+      "status": 200,
+      "name": "hang_seng_tech",
+      "years": 2,
+      "side": "candidate",
+      "start": "2024-12-02",
+      "end": "2026-12-02",
+      "commonCount": 171,
+      "comparisonCount": 6,
+      "sessions": 486,
+      "candidate": {
+        "orders": 32,
+        "maxDrawdown": "-0.2886211552606642561146739664",
+        "peak": "2025-10-09",
+        "trough": "2026-11-25",
+        "recovery": null
+      },
+      "reference": {
+        "orders": 32,
+        "maxDrawdown": "-0.1148315669801076139429422815",
+        "peak": "2026-01-29",
+        "trough": "2026-11-25",
+        "recovery": null
+      }
+    },
+    {
+      "url": "http://10.1.1.120:18766/api/v1/research/etf-expansion/drawdown-window?case=hang_seng_tech&years=2&side=reference",
+      "sha256": "b127efaa225a1036c66ec40d14c283e54a7b55a12dda2cf2e1efde9e843266c0",
+      "status": 200,
+      "name": "hang_seng_tech",
+      "years": 2,
+      "side": "reference",
+      "start": "2024-12-09",
+      "end": "2026-12-09",
+      "commonCount": 171,
+      "comparisonCount": 6,
+      "sessions": 486,
+      "candidate": {
+        "orders": 28,
+        "maxDrawdown": "-0.2882073518981727815985012507",
+        "peak": "2025-10-09",
+        "trough": "2026-11-25",
+        "recovery": null
+      },
+      "reference": {
+        "orders": 30,
+        "maxDrawdown": "-0.1154129442567536847235752594",
+        "peak": "2026-01-29",
+        "trough": "2026-11-25",
+        "recovery": null
+      }
+    }
+  ],
+  "browserSmoke": [
+    {
+      "width": 1440,
+      "matchedSpxTableRows": 10,
+      "matchedExpandedFollowupChecks": 5,
+      "noPageHorizontalOverflow": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "matchedSpxTableRows": 10,
+      "matchedExpandedFollowupChecks": 5,
+      "noPageHorizontalOverflow": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "matchedSpxTableRows": 10,
+      "matchedExpandedFollowupChecks": 5,
+      "noPageHorizontalOverflow": true,
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "filename": "drawdown-desktop.png",
+      "width": 1440,
+      "sha256": "a24d9e342c7821b52ea7d4e3875b59e385739938e5e8e7920aae7643c3e7ae3b",
+      "bytes": 159628
+    },
+    {
+      "filename": "drawdown-mobile.png",
+      "width": 390,
+      "sha256": "72988c0e60a8807776a5a4694028832a0b7db95c1f3dc70bb464d14669b2ccad",
+      "bytes": 106894
+    }
+  ],
+  "priceFollowup": {
+    "url": "http://10.1.1.120:18766/api/v1/research/etf-expansion/status",
+    "httpStatus": 200,
+    "sha256": "7618780a84e6a5484969339a0fe8944a1f90577050e8923fb3f49333200d93f3",
+    "reportSha256": "42ca5950c30cc7c2d8c348495212ea04ea0cdacd70bc9264b22a69e6ccf5a8b2",
+    "scheduledMatches": 7,
+    "reconciledMatches": 12,
+    "funds": 12,
+    "verifiedAt": "2026-12-11T18:26:34+08:00",
+    "admitted": false
+  },
+  "indexEvidence": {
+    "url": "http://10.1.1.120:18766/api/v1/research/etf-expansion/index",
+    "httpStatus": 200,
+    "sha256": "29288ae2d44be759b3844d7a4be2291410e5e6ce60ff058d400749aa954a6eed",
+    "verified": 3,
+    "requested": 8,
+    "spxWeightDate": "2026-09-30",
+    "spxWeightTotal": "39.06",
+    "spxSecurityRows": 10,
+    "spxDistinctIssuers": 9,
+    "spxFirstPublicationAt": null,
+    "spxIndexProviderOriginalVerified": false
+  }
+}

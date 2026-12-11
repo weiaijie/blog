@@ -64,6 +64,21 @@ class ExpansionApiTests(unittest.TestCase):
         old = api.answer('index', 'asOf=2026-12-10', ROOT, now)
         self.assertEqual(old['verifiedIndexes'], 0)
 
+    def test_spx_licensed_index_rows_preserve_share_classes_and_evidence_time(self):
+        now = datetime(2026, 12, 11, 10, 40, tzinfo=timezone.utc)
+        before = api.answer('index', 'observedAt=2026-12-11T10:28:28.024691Z', ROOT, now)
+        after = api.answer('index', 'observedAt=2026-12-11T10:28:28.024692Z', ROOT, now)
+        self.assertEqual(before['verifiedIndexes'], 2)
+        self.assertIsNone(before['indexes']['SPX']['top10'])
+        self.assertEqual(after['verifiedIndexes'], 3)
+        self.assertEqual(before['indexes']['000300'], after['indexes']['000300'])
+        row = after['indexes']['SPX']
+        self.assertEqual(row['sourceScope'], 'licensed_index_tables_from_fund_issuers')
+        self.assertEqual(len(row['top10']), 10)
+        weights = {entry['ticker']: D(entry['weightPercent']) for entry in row['top10']}
+        self.assertEqual(weights['GOOGL'] + weights['GOOG'], D('5.52'))
+        self.assertEqual(sum(weights.values()), D('39.06'))
+
     def test_status_never_counts_manual_pilot_and_checks_timezone(self):
         result = api.answer('status', 'asOf=2026-12-11T07:30:00Z', ROOT, NOW)
         self.assertEqual(result['scheduledPairs'], 0)
@@ -74,7 +89,7 @@ class ExpansionApiTests(unittest.TestCase):
                 api.answer('status', bad, ROOT, NOW)
 
     def test_price_followup_is_bound_to_its_actual_close_and_check_time(self):
-        now = datetime(2026, 12, 11, 10, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 11, 11, 0, tzinfo=timezone.utc)
         before = api.answer('status', 'asOf=2026-12-11T09:46:59Z', ROOT, now)
         current = api.answer('status', 'asOf=2026-12-11T09:47:00Z', ROOT, now)
         day = current['latestScheduledSession']
@@ -85,6 +100,12 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertNotIn('priceFollowup', before['latestScheduledSession'])
         self.assertEqual(before['latestScheduledSession']['closeChecks'], day['closeChecks'])
         self.assertEqual(before['scheduledPairs'], current['scheduledPairs'])
+        later = api.answer('status', 'asOf=2026-12-11T10:26:34Z', ROOT, now)
+        complete = later['latestScheduledSession']['priceFollowup']
+        self.assertEqual((complete['scheduledAgreement'], complete['reconciledAgreement']), (7, 12))
+        self.assertEqual(complete['fundChecks']['513180']['state'], 'matched')
+        self.assertEqual(later['latestScheduledSession']['closeChecks'], day['closeChecks'])
+        self.assertEqual(later['scheduledPairs'], current['scheduledPairs'])
 
     def test_archived_studies_match_the_shared_evidence(self):
         for route, (path, _) in api.ARCHIVED_STUDIES.items():
@@ -93,6 +114,43 @@ class ExpansionApiTests(unittest.TestCase):
                 self.assertEqual(api.answer(route, '', ROOT, NOW), json.loads((ROOT / path).read_bytes()))
                 with self.assertRaises(InputError):
                     api.answer(route, 'asOf=2026-10-01', ROOT, NOW)
+
+    def test_common_drawdown_windows_replay_both_sides_on_selected_dates(self):
+        study = api.answer('common-windows', '', ROOT, NOW)
+        window_ids = set()
+        selected = 0
+        for years, cohort in study['cohorts'].items():
+            for case, pair in cohort['comparisons'].items():
+                for side in ('candidate', 'reference'):
+                    with self.subTest(case=case, years=years, side=side):
+                        query = f'case={case}&years={years}&side={side}'
+                        actual = api.answer('drawdown-window', query, ROOT, NOW)
+                        expected = pair[side]['deepestWindow']
+                        self.assertEqual(actual['side'], side)
+                        self.assertEqual(actual['commonCount'], cohort['windowCount'])
+                        self.assertEqual(actual['summary'][side], expected)
+                        self.assertEqual((actual['start'], actual['end']), (expected['start'], expected['end']))
+                        self.assertEqual(set(actual['orders']), {'candidate', 'reference'})
+                        dates = [row['date'] for row in actual['lines']['candidate']]
+                        self.assertEqual(dates, [row['date'] for row in actual['lines']['reference']])
+                        self.assertEqual((dates[0], dates[-1]), (actual['start'], actual['end']))
+                        self.assertEqual(dates, sorted(set(dates)))
+                        for key, values in actual['lines'].items():
+                            self.assertEqual(min(D(row['drawdown']) for row in values),
+                                             D(actual['summary'][key]['max_drawdown']))
+                        window_ids.add(actual['windowId'])
+                        selected += 1
+        archive = api.read_replay_archive(ROOT, api.DRAWDOWN_REPLAYS, api.DRAWDOWN_MANIFEST_SHA)[1]('index.json')
+        self.assertEqual(selected, 26)
+        self.assertEqual(len(window_ids), archive['uniqueWindowCount'])
+
+        for query in ('case=short_government&years=2&side=candidate',
+                      'case=nasdaq_100&years=1&side=reference',
+                      'case=../other&years=1&side=reference',
+                      'case=gold&years=1&side=anything',
+                      'case=gold&years=3&side=candidate'):
+            with self.subTest(query=query), self.assertRaises(InputError):
+                api.answer('drawdown-window', query, ROOT, NOW)
 
     def test_reviewed_pairs_and_same_window_overlay(self):
         result = api.answer('comparisons', 'version=initial', ROOT, NOW)

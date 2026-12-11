@@ -82,7 +82,7 @@ def common_studies(root):
 
 
 def research_evidence(root, observed=None):
-    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, INDEX_SUPPLEMENT_READY, PAIR_RELEASES, index_report, paired_reports
+    from etf_expansion_api import INDEX_REPORT, INDEX_SHA, INDEX_SUPPLEMENT_READY, INDEX_UPDATES, PAIR_RELEASES, index_report, paired_reports
 
     readiness = root / PAIR_RELEASES['latest'][0] / 'readiness.json'
     release = 'initial'
@@ -131,8 +131,10 @@ def research_evidence(root, observed=None):
         result.update(common_studies(root))
     if observed is not None and observed >= INDEX_SUPPLEMENT_READY:
         updated_index = index_report(root, observed.astimezone(TZ).date(), observed)
-        result.update(indexesVerified=updated_index['verifiedIndexes'],
-                      indexSupplementSha256=updated_index['indexSupplementSha256'])
+        result['indexesVerified'] = updated_index['verifiedIndexes']
+        for _, _, _, _, _, key in INDEX_UPDATES:
+            if key in updated_index:
+                result[key] = updated_index[key]
     return result
 
 

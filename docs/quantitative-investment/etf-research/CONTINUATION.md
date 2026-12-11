@@ -1,5 +1,9 @@
 # 自主接续入口
 
+12 月 11 日收盘跨批次三源价格已补齐 12/12，恒生科技原件来自 18:25 的搜狐同源补采。17:30 原定时回执保留 7/12。四 ETF 独立新历史版继续等待 12 月 12 日 08:15 实际登记。[收盘补证复算](reports/2026-12-11-expansion-close-complete/README.md)
+
+工作台和 Agent 已接入 25 份最深回撤同窗回放。26 个候选或基准选择逐项复算双方前高、谷底、恢复及模拟订单。同期指数前十补至 3/8，新增两家发行方披露的标普500指数表。[最深回撤回放](reports/2026-12-11-expansion-drawdown-replays/README.md) · [标普500同期指数表](reports/2026-12-11-spx-quarter-index-weights/README.md)
+
 12 月 11 日四只原 ETF 已对账三源价格、量额、历史锚点、境内日更及完整公告。12 月 12 日 08:15 当批实际封存后，用 `scripts/verify_dec11_replay_inputs.py --register <归档目录> --output <新报告>` 对标普与纳指的登记做正对照。只有合格的资料才用于新历史版。当前历史版仍截至 12 月 10 日。[四 ETF 对账](reports/2026-12-11-replay-input-check/README.md)
 
 同期指数前十大已核 2/8，新增沪深300。标普 ETF 12 月 10 日同估值日净值与两日人民币市场参考汇率已入档，境内收盘时能否看到该份净值仍未知。工作台同日对照、Agent 和五日封存引用同一批证据。[沪深300](reports/2026-12-11-csi-q3-weight-evidence/README.md) · [跨境盘后取证](reports/2026-12-11-us-etf-nav-after-close/README.md) · [上线验收](reports/2026-12-11-expansion-source-release/README.md)

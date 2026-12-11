@@ -1,0 +1,148 @@
+{
+  "targetWeightDate": "2026-09-30",
+  "indexCode": "SPX",
+  "etf": "513500",
+  "evidenceReadyAt": "2026-12-11T10:28:28.024692+00:00",
+  "sourceScope": "licensed_index_tables_from_fund_issuers",
+  "evidence": {
+    "etf": "513500",
+    "index": "\u6807\u666e500",
+    "status": "verified",
+    "weightDate": "2026-09-30",
+    "totalTop10WeightPercent": "39.06",
+    "top10": [
+      {
+        "rank": 1,
+        "ticker": "NVDA",
+        "name": "Nvidia",
+        "issuer": "NVIDIA",
+        "weightPercent": "8.38"
+      },
+      {
+        "rank": 2,
+        "ticker": "AAPL",
+        "name": "Apple",
+        "issuer": "Apple",
+        "weightPercent": "7.37"
+      },
+      {
+        "rank": 3,
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "issuer": "Microsoft",
+        "weightPercent": "5.78"
+      },
+      {
+        "rank": 4,
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "issuer": "Amazon",
+        "weightPercent": "3.71"
+      },
+      {
+        "rank": 5,
+        "ticker": "GOOGL",
+        "name": "Alphabet A",
+        "issuer": "Alphabet",
+        "weightPercent": "3.06"
+      },
+      {
+        "rank": 6,
+        "ticker": "AVGO",
+        "name": "Broadcom",
+        "issuer": "Broadcom",
+        "weightPercent": "2.53"
+      },
+      {
+        "rank": 7,
+        "ticker": "GOOG",
+        "name": "Alphabet C",
+        "issuer": "Alphabet",
+        "weightPercent": "2.46"
+      },
+      {
+        "rank": 8,
+        "ticker": "META",
+        "name": "Meta A",
+        "issuer": "Meta",
+        "weightPercent": "2.43"
+      },
+      {
+        "rank": 9,
+        "ticker": "MU",
+        "name": "Micron",
+        "issuer": "Micron",
+        "weightPercent": "1.82"
+      },
+      {
+        "rank": 10,
+        "ticker": "TSLA",
+        "name": "Tesla",
+        "issuer": "Tesla",
+        "weightPercent": "1.52"
+      }
+    ],
+    "weightDenominator": "index",
+    "sourceScope": "licensed_index_tables_from_fund_issuers",
+    "sources": [
+      {
+        "publisher": "ProShares",
+        "name": "proshares_sds",
+        "url": "https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetsds.pdf",
+        "requested_at_utc": "2026-12-11T10:25:19.778897+00:00",
+        "receivedAt": "2026-12-11T10:25:23.522898+00:00",
+        "status": 200,
+        "bytes": 1282422,
+        "sha256": "fe069bdaaa1396a0fb99a8a8aea9305c60cdc48fd810e54dd385e558e1e5c0de",
+        "sourceScope": "licensed_S&P_500_index_factsheet",
+        "pdfPage": 2
+      },
+      {
+        "publisher": "ProShares",
+        "name": "proshares_spxu",
+        "url": "https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetspxu.pdf",
+        "requested_at_utc": "2026-12-11T10:25:19.779898+00:00",
+        "receivedAt": "2026-12-11T10:25:22.050271+00:00",
+        "status": 200,
+        "bytes": 1284289,
+        "sha256": "57a66c24b8f9335c05a844538ef66d3a288d3c2dacb5ce37b350ab62414fc281",
+        "sourceScope": "licensed_S&P_500_index_factsheet",
+        "pdfPage": 2
+      },
+      {
+        "publisher": "State Street",
+        "name": "state_street_archive_20261001",
+        "url": "https://web.archive.org/web/20261001123724id_/https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
+        "requested_at_utc": "2026-12-11T10:26:24.660492+00:00",
+        "receivedAt": "2026-12-11T10:26:26.746357+00:00",
+        "status": 200,
+        "bytes": 36661,
+        "sha256": "2464c57815d120645581b67be0cc61c796896a298e772b3c2635193489b2ec22",
+        "sourceScope": "licensed_S&P_500_index_web_table_archived_HTTP_response",
+        "originalUrl": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
+        "archivedAt": "2026-10-01T12:37:24+00:00"
+      }
+    ],
+    "firstPublicationTimestamp": null,
+    "indexProviderHistoricalOriginalVerified": false,
+    "indexConstituentCount": 503,
+    "topSecuritiesCount": 10,
+    "topDistinctIssuerCount": 9,
+    "alphabetCombinedWeightPercent": "5.52",
+    "completeTop10IssuerWeightPercent": null,
+    "sectorWeightPercent": {
+      "information_technology": "39.71",
+      "financials": "11.40",
+      "communication_services": "9.95",
+      "health_care": "9.26",
+      "consumer_discretionary": "8.60",
+      "industrials": "8.05",
+      "consumer_staples": "4.37",
+      "energy": "3.40",
+      "utilities": "1.88",
+      "materials": "1.70",
+      "real_estate": "1.70"
+    },
+    "quotientForTradingSignals": false
+  }
+}
