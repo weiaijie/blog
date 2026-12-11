@@ -37,6 +37,14 @@ const sourceCounts = computed(() => ({
   volume:closeChecks.value.filter(([,row])=>row.volume?.status==='confirmed').length,
   catalog:closeChecks.value.filter(([,row])=>row.catalog?.status==='complete').length,
 }));
+const priceFollowup = computed(() => latestSession.value?.priceFollowup);
+const registerChecks = computed(() => latestSession.value?.registerChecks);
+const followupStates:Record<string,string> = {
+  matched:'三源一致', missing_sohu:'搜狐缺证', blocked_conflict:'价格冲突，待核',
+};
+const registerStates:Record<string,string> = {
+  rows_agree:'沪市全表与定向结果一致', empty_agreement:'两项查询均无记录', conflict:'全表与定向结果冲突',
+};
 const attemptStates:Record<string,string> = {
   evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存',
 };
@@ -171,6 +179,27 @@ onBeforeUnmount(() => {
             </div>
           </details>
         </template>
+        <details v-if="priceFollowup">
+          <summary>补证后，三源价格 {{priceFollowup.reconciledAgreement}} / {{priceFollowup.funds}}</summary>
+          <p class="muted">复算时间 {{shanghaiClock(priceFollowup.verifiedAt)}}。定时采集时核验 {{priceFollowup.scheduledAgreement}} 只，
+            回测准入另需核对公告和停复牌。</p>
+          <ul class="attempts">
+            <li v-for="(check, code) in priceFollowup.fundChecks" :key="code">
+              {{fundLabel(code)}} · {{followupStates[check.state] ?? '待核验'}}
+            </li>
+          </ul>
+          <a :href="priceFollowup.reportUrl" target="_blank" rel="noopener">补证原件与复算报告 ↗</a>
+        </details>
+        <details v-if="registerChecks">
+          <summary>跨日停复牌登记明细</summary>
+          <ul class="attempts">
+            <li v-for="(check, code) in registerChecks.targetedFundChecks" :key="code">
+              {{fundLabel(code)}} · {{registerStates[check.state] ?? '待核验'}}
+              <span v-if="check.targetedRowsOnDay !== undefined"> · 当日定向查询 {{check.targetedRowsOnDay}} 条</span>
+            </li>
+          </ul>
+          <p v-if="registerChecks.szseRegisterState === 'unknown'" class="muted">深市基金逐日登记覆盖仍未知。</p>
+        </details>
       </section>
       <section class="weekly-reviews" aria-labelledby="expansion-weekly-title">
         <h3 id="expansion-weekly-title">每 5 个交易日复盘</h3>
@@ -214,6 +243,10 @@ onBeforeUnmount(() => {
         <a :href="expansionUrl('index',activeDate)" target="_blank" rel="noopener">Agent 指数 JSON ↗</a>
       </div>
     </div>
+    <p>三季度 12 只 ETF 的净值已对账。查阅前列持仓、未逐只披露证券、现金、转投和负债。
+      <a href="https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/2026-12-11-etf-holdings-nav-coverage/README.md" target="_blank" rel="noopener">持仓覆盖报告 ↗</a>
+      · <a :href="expansionUrl('holdings-coverage')" target="_blank" rel="noopener">Agent 覆盖 JSON ↗</a>
+    </p>
     <form class="controls" @submit.prevent="loadEvidence(chosenDate)">
       <label>历史查询日 <input v-model="chosenDate" type="date" required></label>
       <el-button native-type="submit" :loading="pending">查询当天可见证据</el-button>
@@ -249,6 +282,12 @@ onBeforeUnmount(() => {
     </div>
   </template>
   <ExpansionComparisons />
+  <section class="panel" aria-labelledby="expansion-common-windows-title">
+    <h2 id="expansion-common-windows-title">各候选在同一起止日的比较</h2>
+    <p>一年有 7 组共用 226 个窗口，两年有 6 组共用 171 个窗口。可对照盈利、年化达 4%、最差盈亏、回撤恢复及开盘拦单。</p>
+    <a href="https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/reports/2026-12-11-expansion-pair-scope/README.md" target="_blank" rel="noopener">同窗比较报告 ↗</a>
+    · <a :href="expansionUrl('common-windows')" target="_blank" rel="noopener">Agent 同窗 JSON ↗</a>
+  </section>
 </template>
 
 <style scoped>

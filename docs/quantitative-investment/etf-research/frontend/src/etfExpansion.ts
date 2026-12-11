@@ -67,7 +67,17 @@ export type ExpansionCloseCheck = {
   issues?:string[];
 };
 export type ExpansionSession = {day:string; phases:Record<'close'|'register',PhaseState>};
-export type ScheduledSession = ExpansionSession & {closeChecks:Record<string,ExpansionCloseCheck>|null};
+export type PriceFollowup = {
+  verifiedAt:string; scheduledAgreement:number; reconciledAgreement:number; funds:number; reportUrl:string;
+  fundChecks:Record<string, {state:'matched'|'missing_sohu'|'blocked_conflict'}>;
+};
+export type RegisterChecks = {
+  registrationVersion:number; szseRegisterState:string; absenceProvesNoSuspensions:boolean;
+  targetedFundChecks:Record<string, {state:string; fullRowsOnDay?:number; targetedRowsOnDay?:number}>;
+};
+export type ScheduledSession = ExpansionSession & {
+  closeChecks:Record<string,ExpansionCloseCheck>|null; priceFollowup?:PriceFollowup; registerChecks?:RegisterChecks|null;
+};
 type ReportAttempt = Attempt & {
   manifestSha256?:string; failedAttempts:string[]; requestCount?:number; retryCount?:number;
 };
@@ -100,7 +110,7 @@ export type ExpansionStatus = {
 };
 export type WeightInput = {code:string; percent:string};
 
-export function expansionUrl(resource: 'holdings'|'index'|'status', asOf = '', weights = '') {
+export function expansionUrl(resource: 'holdings'|'index'|'status'|'holdings-coverage'|'common-windows', asOf = '', weights = '') {
   const query = new URLSearchParams();
   if (asOf) query.set('asOf', asOf);
   if (weights) query.set('weights', weights);

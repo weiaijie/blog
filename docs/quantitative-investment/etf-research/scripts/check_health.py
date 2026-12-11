@@ -1,6 +1,8 @@
 """Independent read-only account health, with optional immutable observation output."""
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from datetime import datetime
+from time import monotonic, sleep
 import argparse, json, subprocess, sys, uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -13,6 +15,27 @@ from etf_research.publication import read, sha, inside, verify_bundle, lock, cre
 from etf_research.notice_workflow import review_queue
 from run_scheduled import scheduler_state
 from observation_runtime_health import observe as observe_independent
+
+
+@contextmanager
+def wait_for_health_lock(path, *, timeout=80):
+    """Allow an overlapping archive capture to finish within the health service timeout."""
+    started = monotonic()
+    deadline = started + timeout
+    with ExitStack() as stack:
+        while True:
+            try:
+                stack.enter_context(lock(path))
+            except BlockingIOError as error:
+                remaining = deadline - monotonic()
+                if remaining > 0:
+                    sleep(min(.25, remaining))
+                    if monotonic() < deadline:
+                        continue
+                raise TimeoutError('Timed out waiting for the health and archive lock') from error
+            else:
+                break
+        yield round(monotonic() - started, 3)
 
 
 def inspect(root=ROOT, now=None, scheduler=None):
@@ -64,8 +87,9 @@ def inspect(root=ROOT, now=None, scheduler=None):
 
 
 def record(root=ROOT, *, storage_paths=()):
-    with lock(root / '.runtime/health.lock'):
+    with wait_for_health_lock(root / '.runtime/health.lock') as waited:
         result = inspect(root)
+        result['lock_wait_seconds'] = waited
         result['independent_study'] = observe_independent(root, datetime.now(TZ), storage_paths=storage_paths)
         folder = root / 'reports/health' / (datetime.now(TZ).strftime('%Y%m%dT%H%M%S') + '-' + uuid.uuid4().hex[:8])
         result['observation'] = folder.relative_to(root).as_posix()

@@ -7,12 +7,13 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import collect_etf_expansion as expansion
-from etf_expansion_status import completed_phases
-from etf_research.publication import read, verify_bundle
+from etf_expansion_status import completed_phases, phase_summary
+from etf_research.publication import create, read, seal, verify_bundle
 from verify_etf_expansion_close import verify_registration
 
 
@@ -27,7 +28,13 @@ class ExpansionCaptureTests(unittest.TestCase):
         shenzhen = next(job for job in jobs if job['name'] == 'catalog_159920')
         self.assertIn('column=fund', shenzhen['post'])
         self.assertIn('2026-12-10~2026-12-10', shenzhen['post'])
-        self.assertEqual(len(expansion.register_jobs(day, day)), 2)
+        self.assertEqual(len(expansion.register_jobs(day, day, 1)), 2)
+        jobs = expansion.register_jobs(day, day)
+        self.assertEqual([job['name'] for job in jobs], ['register_all', 'register_513500', 'register_513100'])
+        args = parse_qs(urlparse(jobs[-1]['url']).query)
+        self.assertEqual(args['secCode'], ['513100'])
+        self.assertEqual(args['startDate'], ['20261210'])
+        self.assertEqual(args['endDate'], ['20261210'])
 
     def test_stale_http_200_retries_same_provider_and_pins_volume_and_catalog(self):
         target = date(2026, 12, 11)
@@ -93,10 +100,59 @@ class ExpansionCaptureTests(unittest.TestCase):
         self.assertEqual(result['day'], '2026-12-10')
         self.assertEqual(result['sourceRequests'], 2)
         self.assertEqual(len(result['coveredFundIntervals']), 12)
+        self.assertIsNone(result['coveredFundIntervals']['159920'])
+        self.assertEqual(result['registrationChecks']['registrationVersion'], 1)
+        self.assertNotIn('513100', result['registrationChecks']['targetedFundChecks'])
         self.assertFalse(result['researchAdmission'])
         self.assertFalse(result['scheduled'])
         with self.assertRaisesRegex(ValueError, 'scope or clock'):
             verify_registration(ROOT, snapshot, require_scheduled=True)
+
+    def test_new_registration_replays_nasdaq_full_list_conflict_and_retains_receipt(self):
+        target = date(2026, 12, 10)
+        started = datetime(2026, 12, 11, 0, 15, 1, tzinfo=timezone.utc)
+        rows = [
+            dict(secCode=code, startStopDate='20261210', endStopDate='20261210',
+                 startStopType='LSTP', stopTime='915') for code in ('513500', '513100')
+        ]
+
+        def reply(jobs, folder):
+            folder.mkdir(parents=True)
+            by_request = {'register_all': rows[:1], 'register_513500': rows[:1], 'register_513100': rows[1:]}
+            records = []
+            for job in jobs:
+                found = by_request[job['name']]
+                payload = dict(sqlId='SSE_PL_JYTS_TFPXX_JJ', result=found,
+                               pageHelp=dict(total=len(found), pageNo=1, pageSize=1000,
+                                             pageCount=int(bool(found)), data=found))
+                body = json.dumps(payload).encode('utf-8')
+                (folder / (job['name'] + '.body')).write_bytes(body)
+                records.append(dict(job, status=200, exit_code=0, error='', effective_url=job['url'],
+                                    requested_at_utc=started.isoformat(), bytes=len(body),
+                                    sha256=sha256(body).hexdigest()))
+            create(folder / 'requests.json', records)
+            seal(folder)
+
+        with (TemporaryDirectory() as temp, patch.object(expansion, 'clock', return_value=started),
+              patch.object(expansion, 'capture', side_effect=reply)):
+            out = Path(temp) / 'capture'
+            result = expansion.collect(ROOT, out, target, 'register')
+            replay = verify_registration(ROOT, out)
+        checks = replay['registrationChecks']
+        self.assertEqual(checks, result['checks'])
+        self.assertEqual(checks['targetedFundChecks']['513100'],
+                         dict(state='conflict', fullRows=0, targetedRows=1,
+                              fullRowsOnDay=0, targetedRowsOnDay=1))
+        self.assertEqual(checks['targetedFundChecks']['513500']['state'], 'rows_agree')
+        self.assertEqual(checks['szseRegisterState'], 'unknown')
+        self.assertIsNone(replay['coveredFundIntervals']['513100'])
+        self.assertIsNone(replay['coveredFundIntervals']['159920'])
+        self.assertEqual(replay['coveredFundIntervals']['513500'], rows[:1])
+        self.assertFalse(replay['researchAdmission'])
+        scheduled = dict(id='fixture', phase='register', scheduled=True, state=result['state'],
+                         finishedAt=result['readyAt'], checks=result['checks'])
+        self.assertEqual(completed_phases([scheduled], started), {'register'})
+        self.assertEqual(phase_summary(target, 'register', [scheduled], started)['coverage'], 'partial')
 
     def test_register_that_has_not_crossed_utc_is_rejected(self):
         clock = datetime(2026, 12, 10, 16, 59, tzinfo=timezone.utc)

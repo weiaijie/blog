@@ -29,7 +29,7 @@
 - [长期研究计划与 GitHub 结题复算](docs/LONG_TERM_RESEARCH.md)。
 - [数据来源](DATA_SOURCES.md)、[冻结协议](PROTOCOL_V1.md)、[运行与恢复](docs/OPERATIONS_CLOSURE.md)。
 
-截至此次部署，Ubuntu 的 18 个前瞻账户已估值至 12 月 10 日，每户 26 次。工作台默认使用独立准入到 12 月 10 日的四 ETF 历史回测版，旧版仍可选。[12 月 10 日回测准入](reports/2026-12-11-dec10-replay/README.md) · [ETF 扩容与 30 日验收](docs/ETF_EXPANSION_RESEARCH.md)
+Ubuntu 的 18 个前瞻账户已估值至 12 月 11 日，每户 27 次。工作台默认使用独立准入到 12 月 10 日的四 ETF 历史回测版，旧版仍可选。扩容的 12 月 11 日收盘已取证，首日跨日登记仍待核验。[前瞻账户日更](reports/2026-12-11-forward-after-close/README.md) · [12 月 10 日回测准入](reports/2026-12-11-dec10-replay/README.md) · [ETF 扩容与 30 日验收](docs/ETF_EXPANSION_RESEARCH.md)
 
 ## 使用方式
 

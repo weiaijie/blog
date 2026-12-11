@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 
-from collect_etf_expansion import ROOT, SERVICE, SLOTS, TIMER, successful
+from collect_etf_expansion import ROOT, SERVICE, SLOTS, TIMER, registration_scope, successful
 from etf_expansion_review import GRACE, period_progress
 from etf_research.admission import completed_date, sessions_between
 from etf_research.exchange_calendar import calendar_at
@@ -93,10 +93,11 @@ def phase_summary(day, phase, attempts, observed):
     if finished:
         chosen = min(finished, key=lambda item: instant(item['finishedAt']))
         checks = chosen['checks']
-        coverage = 'complete'
-        if phase == 'close' and (not checks or not all(value.get('marketEvidenceReady') is True
-                                                         for value in checks.values())):
-            coverage = 'partial'
+        # The registration phase can finish while Shenzhen fund register coverage remains unknown.
+        coverage = 'partial'
+        if phase == 'close' and checks and all(value.get('marketEvidenceReady') is True
+                                              for value in checks.values()):
+            coverage = 'complete'
         return dict(state='captured', coverage=coverage, dueAt=due.isoformat(),
                     readyAt=chosen['finishedAt'], receipt=chosen['id'])
     if observed < due:
@@ -150,8 +151,11 @@ def status(root, observed, *, include_reviews=True):
         latest_phases = {phase: phase_summary(latest_close, phase, by_day[latest_close], observed)
                          for phase in SLOTS}
         close_id = latest_phases['close']['receipt']
+        register_id = latest_phases['register']['receipt']
         details = next((item['checks'] for item in by_day[latest_close] if item['id'] == close_id), None)
-        latest_scheduled = dict(day=str(latest_close), phases=latest_phases, closeChecks=details)
+        register = next((item['checks'] for item in by_day[latest_close] if item['id'] == register_id), None)
+        latest_scheduled = dict(day=str(latest_close), phases=latest_phases, closeChecks=details,
+                                registerChecks=registration_scope(register) if register is not None else None)
     return dict(observedAt=observed.isoformat(), firstScheduledDay=str(first) if first else None,
                 latestScheduledSession=latest_scheduled,
                 targetTradingDays=config['runDays'], calendarVerifiedThrough=str(coverage),

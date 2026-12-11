@@ -33,6 +33,8 @@ REGISTER = 'https://query.sse.com.cn/sseQuery/commonSoaQuery.do'
 SSE = 'https://www.sse.com.cn/'
 PAGE = {'pageHelp.pageSize': 1000, 'pageHelp.pageNo': 1, 'pageHelp.beginPage': 1,
         'pageHelp.endPage': 1, 'pageHelp.cacheSize': 1}
+REGISTRATION_VERSION = 2
+REGISTER_TARGETS = {1: ('513500',), 2: ('513500', '513100')}
 
 
 def clock():
@@ -84,13 +86,13 @@ def sohu(code, start, day, name=None):
                    f'&start={start:%Y%m%d}&end={day:%Y%m%d}&stat=1&order=D&period=d&rt=json')
 
 
-def register_jobs(day, from_day):
+def register_jobs(day, from_day, version=REGISTRATION_VERSION):
     jobs = []
-    for name, code in [('register_all', ''), ('register_513500', '513500')]:
+    for code in ('', *REGISTER_TARGETS[version]):
         params = {'isPagination': 'true', 'sqlId': 'SSE_PL_JYTS_TFPXX_JJ', 'secCode': code,
                   'stopReason': '', 'order': 'startStopDate|desc,secCode|asc',
                   'startDate': f'{from_day:%Y%m%d}', 'endDate': f'{day:%Y%m%d}', **PAGE}
-        jobs.append(request(name, REGISTER + '?' + urlencode(params), SSE))
+        jobs.append(request('register_' + (code or 'all'), REGISTER + '?' + urlencode(params), SSE))
     return jobs
 
 
@@ -104,6 +106,51 @@ def response_body(folder, row):
     if len(body) != row['bytes'] or sha256(body).hexdigest() != row['sha256']:
         raise ValueError('Captured response identity differs')
     return body
+
+
+def registration_intersects(row, stamp):
+    return row['startStopDate'] <= stamp and (not row['endStopDate'] or stamp <= row['endStopDate'])
+
+
+def registration_checks(folder, records, version, day):
+    selected = {name: validate_register(dict(row, final_url=row['effective_url']),
+                                       response_body(folder, row))[0] for name, row in records.items()}
+    all_rows = selected['register_all']
+    checks = dict(allRecords=len(all_rows), spRecords=len(selected['register_513500']))
+    if version == 1:
+        if [row for row in all_rows if row['secCode'] == '513500'] != selected['register_513500']:
+            raise ValueError('Full and targeted register disagree')
+        return checks, all_rows
+
+    def encoded(rows):
+        return sorted(json.dumps(row, sort_keys=True) for row in rows)
+
+    stamp = day.strftime('%Y%m%d')
+    targeted = {}
+    for code in REGISTER_TARGETS[version]:
+        full = [row for row in all_rows if row['secCode'] == code]
+        direct = selected['register_' + code]
+        # The endpoint orders by date and code. Equal keys can appear in either order.
+        agrees = encoded(full) == encoded(direct)
+        state = ('rows_agree' if direct else 'empty_agreement') if agrees else 'conflict'
+        targeted[code] = dict(state=state, fullRows=len(full), targetedRows=len(direct),
+                              fullRowsOnDay=sum(registration_intersects(row, stamp) for row in full),
+                              targetedRowsOnDay=sum(registration_intersects(row, stamp) for row in direct))
+    checks.update(registrationVersion=version, targetedFundChecks=targeted,
+                  sseRegisterScope='shanghai_funds', szseRegisterState='unknown',
+                  absenceProvesNoSuspensions=False)
+    return checks, all_rows
+
+
+def registration_scope(checks):
+    if 'registrationVersion' in checks:
+        return checks
+    count = checks['spRecords']
+    state = 'rows_agree' if count else 'empty_agreement'
+    return dict(checks, registrationVersion=1,
+                targetedFundChecks={'513500': dict(state=state, fullRows=count, targetedRows=count)},
+                sseRegisterScope='shanghai_funds', szseRegisterState='unknown',
+                absenceProvesNoSuspensions=False)
 
 
 def quote_observation(folder, row, kind, code, day):
@@ -268,14 +315,7 @@ def collect_responses(out, rows, day, phase, first_day, window_start, manual):
             retries = {row['name']: row for row in read(retried / 'requests.json')}
         checks = close_result(rows, day, window_start, raw, retried, primary, retries, primary_sohu)
     else:
-        selected = {}
-        for name, row in primary.items():
-            selected[name], _ = validate_register(dict(row, final_url=row['effective_url']),
-                                                  (raw / (name + '.body')).read_bytes())
-        sp = [row for row in selected['register_all'] if row['secCode'] == '513500']
-        if sp != selected['register_513500']:
-            raise ValueError('Full and targeted register disagree')
-        checks = dict(allRecords=len(selected['register_all']), spRecords=len(sp))
+        checks, _ = registration_checks(raw, primary, REGISTRATION_VERSION, day)
     return dict(day=str(day), phase=phase, state='evidence_collected', checks=checks,
                 readyAt=clock().isoformat(), manual=manual, tryCount=len(primary) + len(retries),
                 failedAttempts=[row['name'] for row in [*primary.values(), *retries.values()] if not successful(row)],

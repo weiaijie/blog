@@ -1,0 +1,75 @@
+{
+  "observedAt": "2026-12-11T18:01:25.194656+08:00",
+  "previousScheduledFailure": [
+    {
+      "at": "2026-12-11T17:45:00.575207+08:00",
+      "message": "Starting etf-research-health.service - ETF independent calendar and collection health observation..."
+    },
+    {
+      "at": "2026-12-11T17:45:00.667931+08:00",
+      "message": "BlockingIOError: [Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "at": "2026-12-11T17:45:00.680117+08:00",
+      "message": "etf-research-health.service: Failed with result 'exit-code'."
+    }
+  ],
+  "archiveBeforeMirror": {
+    "snapshot": "6564d82063e26c0b7b489a970a74e38aae985ce00ac96fad97ef66b4d6bae94e",
+    "files": 28354,
+    "new_objects": 179,
+    "new_bytes": 8614683,
+    "finished_at_utc": "2026-12-11T09:45:50.851233+00:00"
+  },
+  "mirror": {
+    "schema_version": 1,
+    "snapshot": "6564d82063e26c0b7b489a970a74e38aae985ce00ac96fad97ef66b4d6bae94e",
+    "source_manifest_sha256": "8e390a30898643688e333530ff0cd3122bc80093e02afabf4aab3f4ff84bfadf",
+    "started_at_utc": "2026-12-11T09:45:50.924661+00:00",
+    "status": "verified",
+    "result": {
+      "snapshot": "6564d82063e26c0b7b489a970a74e38aae985ce00ac96fad97ef66b4d6bae94e",
+      "verified_files": 28354,
+      "copied_objects": 179,
+      "copied_bytes": 8614683,
+      "reused_objects": 14653,
+      "manifest_written": true,
+      "activates_services": false
+    },
+    "finished_at_utc": "2026-12-11T09:46:24.989019+00:00",
+    "receipt_sha256": "887238901b7ffe79b2b6875576237c3f7fe222d267cc1d9a69f637931033e1e9"
+  },
+  "scheduledHealthTimer": {
+    "ActiveState": "active",
+    "UnitFileState": "enabled",
+    "NextElapseUSecRealtime": "Fri 2026-12-11 18:15:00 CST",
+    "LastTriggerUSec": "Fri 2026-12-11 18:00:00 CST"
+  },
+  "scheduledHealthService": {
+    "ActiveState": "inactive",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Fri 2026-12-11 18:00:00 CST",
+    "ExecMainExitTimestamp": "Fri 2026-12-11 18:00:02 CST",
+    "ExecMainStatus": "0"
+  },
+  "scheduledSuccess": [
+    {
+      "at": "2026-12-11T18:00:00.450052+08:00",
+      "message": "Starting etf-research-health.service - ETF independent calendar and collection health observation..."
+    },
+    {
+      "at": "2026-12-11T18:00:02.051066+08:00",
+      "message": "Finished etf-research-health.service - ETF independent calendar and collection health observation."
+    }
+  ],
+  "observation": "reports/health/20261211T180002-419ff996",
+  "checkedAt": "2026-12-11T18:00:00.546156+08:00",
+  "issues": [],
+  "resultSha256": "a052ea074e63351ce770c5a70edc3023263180f004b7600e172c94bcbd7da43a",
+  "manifestSha256": "bb2408ceff375e491cf74e5256638300675bd2e728cbb07bb96e80d2eaabd77d",
+  "statusPointerSha256": "a052ea074e63351ce770c5a70edc3023263180f004b7600e172c94bcbd7da43a",
+  "healthState": "current",
+  "lockWaitSeconds": 0.0,
+  "sharedLockMaxSeconds": 80,
+  "checkHealthSha256": "4f87584c8d103f0c36bb5a6940de92a4fb7376c4609b646b38cc2727b3b1f0fa"
+}

@@ -12,7 +12,9 @@ from etf_expansion_review import period_progress
 from etf_expansion_status import status
 
 PREFIX = '/api/v1/research/etf-expansion/'
-PATHS = {PREFIX + view: view for view in ('holdings', 'index', 'status', 'comparisons', 'worst-window', 'review')}
+PATHS = {PREFIX + view: view for view in (
+    'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
+)}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
 INDEX_FIRST_CHECKED = date(2026, 12, 11)
@@ -24,7 +26,55 @@ PAIR_RELEASES = {
     'initial': (PAIRED_REPORTS, PAIRED_MANIFEST_SHA),
     'latest': (NEXT_PAIRED_REPORTS, NEXT_PAIRED_MANIFEST_SHA),
 }
+PRICE_FOLLOWUP = 'reports/2026-12-11-expansion-close-sohu-followup/followup.json'
+PRICE_FOLLOWUP_SHA = 'f793fea4a150784906f642d68a27a3784855def932fd52f7de11fe807c32e814'
+PRICE_FOLLOWUP_CLOSE = 'etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603'
+PRICE_FOLLOWUP_VERIFIED_AT = instant('2026-12-11T17:47:00+08:00')
+ARCHIVED_STUDIES = {
+    'common-windows': (
+        'reports/2026-12-11-expansion-pair-scope/comparisons.json',
+        '80cf303eb97a9c5f94e68d6e5cdeb2f900bc3015fefe7aa73619049a9e462e9a',
+    ),
+    'holdings-coverage': (
+        'reports/2026-12-11-etf-holdings-nav-coverage/coverage.json',
+        '6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42',
+    ),
+}
 
+
+def archived_study(root, view, query):
+    request_params(query, (), ())
+    path, expected = ARCHIVED_STUDIES[view]
+    body = (root / path).read_bytes()
+    if sha256(body).hexdigest() != expected:
+        raise ValueError('ETF study digest differs')
+    return json.loads(body)
+
+
+def add_price_followup(root, overview, observed):
+    latest = overview['latestScheduledSession']
+    if (observed < PRICE_FOLLOWUP_VERIFIED_AT or latest is None
+            or latest['phases']['close']['receipt'] != PRICE_FOLLOWUP_CLOSE):
+        return overview
+    body = (root / PRICE_FOLLOWUP).read_bytes()
+    if sha256(body).hexdigest() != PRICE_FOLLOWUP_SHA:
+        raise ValueError('Price followup digest differs')
+    report = json.loads(body)
+    scheduled = latest['closeChecks']
+    if (report['day'] != latest['day'] or report['scheduledClose']['readyAt'] != latest['phases']['close']['readyAt']
+            or report['researchAdmission'] is not False or report['scheduledClose']['funds'] != len(scheduled)
+            or set(report['funds']) != {code for code, check in scheduled.items() if not check['threeSourceOhlc']}):
+        raise ValueError('Price followup does not match its scheduled receipt')
+    scheduled_agreement = report['scheduledClose']['priceAgreement']
+    reconciled = scheduled_agreement + report['crossReceiptMatches']
+    latest['priceFollowup'] = dict(
+        verifiedAt=PRICE_FOLLOWUP_VERIFIED_AT.isoformat(), reportSha256=PRICE_FOLLOWUP_SHA,
+        scheduledAgreement=scheduled_agreement, reconciledAgreement=reconciled, funds=len(scheduled),
+        fundChecks=report['funds'], researchAdmission=False,
+        reportUrl='https://github.com/weiaijie/blog/blob/c21ea7a4609739cd9672a5543b9cba8e3f0fae10/'
+                  'docs/quantitative-investment/etf-research/' + PRICE_FOLLOWUP.rsplit('/', 1)[0] + '/README.md',
+    )
+    return overview
 
 
 def portfolio_weights(value):
@@ -105,6 +155,8 @@ def paired_reports(root, query, worst):
     return checked(filename)
 
 def answer(view, query, root, now):
+    if view in ARCHIVED_STUDIES:
+        return archived_study(root, view, query)
     if view in ('comparisons', 'worst-window'):
         return paired_reports(root, query, view == 'worst-window')
     if view in ('status', 'review'):
@@ -116,7 +168,7 @@ def answer(view, query, root, now):
         if observed > now:
             raise InputError('查询时点须早于或等于当前时间。')
         if view == 'status':
-            return status(root, observed)
+            return add_price_followup(root, status(root, observed), observed)
         config = json.loads((root / 'config/etf_expansion.json').read_bytes())
         interval = config['reviewEveryDays']
         count = config['runDays'] // interval

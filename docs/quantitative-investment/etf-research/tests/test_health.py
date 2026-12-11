@@ -1,6 +1,16 @@
 from datetime import datetime
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from threading import Event, Thread
 import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+
+from check_health import record, wait_for_health_lock
 from etf_research.health import evaluate
+from etf_research.publication import lock, read, verify_bundle
 
 class HealthTests(unittest.TestCase):
     def check(self, when, account='2026-11-06', **kwargs):
@@ -34,3 +44,70 @@ class HealthTests(unittest.TestCase):
         with self.assertRaises(ValueError):evaluate(datetime(2026,11,6),{}, {}, {}, {})
     def test_missing_operation_not_healthy(self):
         self.assertIn('no_runtime_observation',self.check('2026-11-08T12:00:00',operation=None)['issues'])
+
+
+class HealthArchiveLockTests(unittest.TestCase):
+    def test_records_after_archive_releases_lock(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            busy = Event()
+            release = Event()
+
+            def archive():
+                with lock(root / '.runtime/health.lock'):
+                    busy.set()
+                    release.wait(5)
+
+            worker = Thread(target=archive)
+            worker.start()
+            try:
+                self.assertTrue(busy.wait(5))
+
+                def allow_archive_to_finish(seconds):
+                    self.assertGreater(seconds, 0)
+                    release.set()
+                    worker.join(5)
+                    self.assertFalse(worker.is_alive())
+
+                with (
+                    patch('check_health.sleep', side_effect=allow_archive_to_finish) as retry,
+                    patch('check_health.inspect', return_value={'state': 'current'}),
+                    patch('check_health.observe_independent', return_value={}),
+                ):
+                    result = record(root)
+                retry.assert_called_once()
+                self.assertEqual(read(root / 'site/health_status.json'), result)
+                verify_bundle(root / result['observation'])
+            finally:
+                release.set()
+                worker.join(5)
+
+    def test_contention_times_out_without_overwriting_health(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / '.runtime/health.lock'
+            with lock(path), self.assertRaisesRegex(TimeoutError, 'health and archive lock'):
+                with wait_for_health_lock(path, timeout=0):
+                    self.fail('Held lock was acquired')
+
+    def test_body_failure_is_not_retried_as_lock_contention(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / '.runtime/health.lock'
+            with patch('check_health.sleep') as retry, self.assertRaisesRegex(BlockingIOError, 'body'):
+                with wait_for_health_lock(path):
+                    raise BlockingIOError('body')
+            retry.assert_not_called()
+
+    def test_retry_respects_deadline_after_sleep(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / '.runtime/health.lock'
+            with (
+                lock(path),
+                patch('check_health.lock', wraps=lock) as acquire,
+                patch('check_health.monotonic', side_effect=[0, .8, 1.1]),
+                patch('check_health.sleep') as pause,
+                self.assertRaises(TimeoutError),
+            ):
+                with wait_for_health_lock(path, timeout=1):
+                    self.fail('Attempt continued past the deadline')
+            acquire.assert_called_once_with(path)
+            self.assertAlmostEqual(pause.call_args.args[0], .2)

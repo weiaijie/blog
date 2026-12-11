@@ -42,6 +42,8 @@ systemctl --user status etf-research-health.timer etf-research-health.service
 
 固定基线为config/archive_inventory.json中的Git公开文件；追加data/snapshots、reports/daily、reports/operations、reports/health、reports/notice-reviews、reports/notice-decisions及三个活动指针。任何新增静态代码/文档需更新清单；无关未跟踪文件不自动进入归档。运行目录出现隐藏/未知扩展文件会阻断，缓存排除。绝不扫描用户主目录、.env、.ssh或Git凭据。
 
+健康检查与归档同时触发时共用健康锁。健康服务最多等候 80 秒，取得锁后再读取当前状态、封存报告并更新指针。等待超时以服务失败保留，已有健康报告继续可读。归档镜像单独完成，健康报告按实际读取时刻记录镜像进度。[真实冲突及发布回执](../reports/2026-12-11-expansion-reconciliation-release/README.md)
+
 
 工作台的公开观察目录随整库归档。归档按当前目录及各批清单验收基础包、正式批次文件、同链历史目录及对应的 GitHub 读回回执。批次同步与整库归档共用锁，目录引用的文件缺失或哈希不符会阻止生成新快照。 部署公开证据读取模块时，同步将该模块登记到运行副本的静态归档清单。未进入当前目录的暂存批次不随目录归档。早期快照可按原时间回看，恢复公开批次前须核对目录引用是否齐全。[真实快照恢复验收](../reports/2026-12-04-public-archive-recovery/README.md)
 

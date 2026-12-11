@@ -59,6 +59,27 @@ class ExpansionApiTests(unittest.TestCase):
             with self.subTest(query=bad), self.assertRaises(InputError):
                 api.answer('status', bad, ROOT, NOW)
 
+    def test_price_followup_is_bound_to_its_actual_close_and_check_time(self):
+        now = datetime(2026, 12, 11, 10, 0, tzinfo=timezone.utc)
+        before = api.answer('status', 'asOf=2026-12-11T09:46:59Z', ROOT, now)
+        current = api.answer('status', 'asOf=2026-12-11T09:47:00Z', ROOT, now)
+        day = current['latestScheduledSession']
+        proof = day['priceFollowup']
+        self.assertEqual((proof['scheduledAgreement'], proof['reconciledAgreement'], proof['funds']), (7, 11, 12))
+        self.assertEqual(proof['fundChecks']['513180']['state'], 'missing_sohu')
+        self.assertFalse(proof['researchAdmission'])
+        self.assertNotIn('priceFollowup', before['latestScheduledSession'])
+        self.assertEqual(before['latestScheduledSession']['closeChecks'], day['closeChecks'])
+        self.assertEqual(before['scheduledPairs'], current['scheduledPairs'])
+
+    def test_archived_studies_match_the_shared_evidence(self):
+        for route, (path, _) in api.ARCHIVED_STUDIES.items():
+            with self.subTest(route=route):
+                self.assertIn(api.PREFIX + route, api.PATHS)
+                self.assertEqual(api.answer(route, '', ROOT, NOW), json.loads((ROOT / path).read_bytes()))
+                with self.assertRaises(InputError):
+                    api.answer(route, 'asOf=2026-10-01', ROOT, NOW)
+
     def test_reviewed_pairs_and_same_window_overlay(self):
         result = api.answer('comparisons', 'version=initial', ROOT, NOW)
         self.assertEqual(set(result['candidateQualifications']), {'510500', '512100', '510880', '511160'})

@@ -4,9 +4,9 @@ from datetime import date, timedelta, timezone
 import json
 from pathlib import Path
 
-from audit_suspensions import validate as validate_register
 from collect_etf_expansion import (ROOT, close_jobs, close_result, fund_universe, quote_observation,
-                                  register_jobs, sohu_retries, successful)
+                                  register_jobs, registration_checks, registration_intersects,
+                                  registration_scope, REGISTER_TARGETS, sohu_retries, successful)
 from etf_expansion_status import scheduled
 from etf_research.admission import completed_date, sessions_between
 from etf_research.exchange_calendar import calendar_at
@@ -84,26 +84,25 @@ def verify_registration(root, bundle, require_scheduled=False):
     if day >= start.astimezone(timezone.utc).date():
         raise ValueError('Registration did not cross the target UTC date')
     source = bundle / 'primary'
-    records = records_for(source, register_jobs(day, prior[0]), start, ready)
+    version = result['checks'].get('registrationVersion', 1)
+    if type(version) is not int or version not in REGISTER_TARGETS:
+        raise ValueError('Unknown expansion registration version')
+    records = records_for(source, register_jobs(day, prior[0], version), start, ready)
     records_for(bundle / 'retries', (), start, ready)
-    verified = {}
-    for name, row in records.items():
-        verified[name], _ = validate_register(dict(row, final_url=row['effective_url']),
-                                              (source / (name + '.body')).read_bytes())
-    all_rows, targeted = verified['register_all'], verified['register_513500']
-    if [row for row in all_rows if row['secCode']=='513500'] != targeted:
-        raise ValueError('Full and targeted registration records differ')
-    if (result['checks'] != dict(allRecords=len(all_rows), spRecords=len(targeted))
-            or result['tryCount'] != len(records) or result['failedAttempts']):
+    checks, all_rows = registration_checks(source, records, version, day)
+    if (result['checks'] != checks or result['tryCount'] != len(records) or result['failedAttempts']):
         raise ValueError('Recorded registration differs from sealed original responses')
     stamp = day.strftime('%Y%m%d')
-    funds = {row['code']:[] for row in fund_universe(root)}
+    scope = registration_scope(checks)
+    conflicts = {code for code, check in scope['targetedFundChecks'].items() if check['state'] == 'conflict'}
+    funds = {row['code']: [] if row['exchange'] == 'sh' and row['code'] not in conflicts else None
+             for row in fund_universe(root)}
     for row in all_rows:
-        if (row['secCode'] in funds and row['startStopDate'] <= stamp
-                and (not row['endStopDate'] or stamp <= row['endStopDate'])):
+        if funds.get(row['secCode']) is not None and registration_intersects(row, stamp):
             funds[row['secCode']].append(row)
     return dict(day=str(day), scheduled=scheduled_source, readyAt=result['readyAt'], sourceRequests=len(records),
-                allRegisterRows=len(all_rows), targetedSpRows=len(targeted), coveredFundIntervals=funds,
+                allRegisterRows=len(all_rows), targetedSpRows=checks['spRecords'], registrationChecks=scope,
+                coveredFundIntervals=funds,
                 receiptManifestSha256=sha(bundle/'manifest.json'), researchAdmission=False)
 
 
