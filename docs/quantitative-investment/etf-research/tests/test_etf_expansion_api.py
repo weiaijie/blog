@@ -18,6 +18,21 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_nasdaq_scope_keeps_full_history_blocked_and_worst_window_matched(self):
+        scope = api.answer('nasdaq-scope', '', ROOT, NOW)
+        worst = api.answer('nasdaq-scope-worst', '', ROOT, NOW)
+        candidate = scope['comparison']['periods']['candidate']
+        self.assertEqual((scope['admission'], scope['globalHistory']), ('qualified_scope', 'blocked'))
+        self.assertIn('nasdaq_100', api.answer('comparisons', '', ROOT, NOW)['waiting'])
+        self.assertEqual((scope['sessionCount'], candidate['1']['count'], candidate['2']['count']), (409, 167, 0))
+        self.assertEqual((worst['start'], worst['end']), (candidate['1']['worstStart'], candidate['1']['worstEnd']))
+        self.assertEqual([day['date'] for day in worst['lines']['candidate']],
+                         [day['date'] for day in worst['lines']['reference']])
+        self.assertEqual(D(worst['summary']['candidate']['pnl']), D(str(candidate['1']['worstPnl'])))
+        self.assertEqual(scope['opening']['blockedOrders'], sum(scope['opening']['ordersBySession'].values()))
+        with self.assertRaises(InputError):
+            api.answer('nasdaq-scope-worst', 'years=2', ROOT, NOW)
+
     def test_government_issue_prices_and_per_code_contributions_reconcile(self):
         now = datetime.fromisoformat('2026-12-11T21:00:00+08:00')
         result = api.answer('government-bonds', '', ROOT, now)

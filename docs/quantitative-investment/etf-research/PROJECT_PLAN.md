@@ -1,5 +1,7 @@
 # 项目计划与当前状态
 
+纳指 ETF 缺口后 409 日已独立复算并与标普、五年国债按同一起点比较。当前可研究 167 个一年窗口，两年仍无到期样本。纳指完整历史、正式跨日登记及同期未取证的指数权重继续核验。[连续区间对照与回放](reports/2026-12-11-nasdaq-post-gap/README.md)
+
 扩容历史准入按 Git 版次保存生产读回证据。v7 的八个新增交易日已经逐日核对，按实际读回时点展示原四只 ETF 的历史准入。12 月 11 日继续等 08:15 定时登记及独立发布验收。[版本证据与接续](reports/2026-12-11-expansion-release-registry/README.md)
 
 扩容工作台和 Agent 可查看核验日历支持的 30 日排期。当前预览 15 日，后 15 日等 2027 年双所证据，实际首日仍待定时收盘和登记匹配。[跨年排期与生产验收](reports/2026-12-11-expansion-calendar-plan/README.md) · [两所日历巡检](reports/2026-12-11-calendar-precheck-evening/README.md) · [境外授权基金的中证权重核验](reports/2026-12-11-csi-offshore-benchmark-scope/report.md)

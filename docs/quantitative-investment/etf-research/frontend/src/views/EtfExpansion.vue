@@ -6,6 +6,7 @@ import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
 import ExpansionQualifications from '../components/ExpansionQualifications.vue';
+import ExpansionNasdaqScope from '../components/ExpansionNasdaqScope.vue';
 import ExpansionCrossBorderTiming from '../components/ExpansionCrossBorderTiming.vue';
 import ExpansionCalendarPlan from '../components/ExpansionCalendarPlan.vue';
 import ExpansionDayEvidence from '../components/ExpansionDayEvidence.vue';
@@ -149,6 +150,8 @@ onBeforeUnmount(() => {
   </div>
 
   <ExpansionQualifications @compare="openComparison" />
+
+  <ExpansionNasdaqScope />
 
   <ExpansionCrossBorderTiming />
 
