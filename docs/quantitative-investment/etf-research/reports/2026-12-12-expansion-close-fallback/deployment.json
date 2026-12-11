@@ -1,0 +1,74 @@
+{
+  "status": "verified",
+  "commit": "81cf26328c48c380fb9b5e6952ea166d74d1dbe1",
+  "runtimeFiles": {
+    "scripts/collect_etf_expansion.py": "f40a4b1d27d8ee1898e5489f1f763db22eb4d98d51db3ef1c5b898b73559337b",
+    "scripts/verify_etf_expansion_close.py": "877fcdf54bc81859c13267767b0751c32c435e2532fdb4105c7b600c8ea7ca3b"
+  },
+  "recordedAt": "2026-12-11T17:28:02.750242+00:00",
+  "baseline": {
+    "scheduling": {
+      "timers": {
+        "etf-research-archive.timer": "enabled",
+        "etf-research-breadth-pilot.timer": "enabled",
+        "etf-research-calendar-watch.timer": "enabled",
+        "etf-research-daily.timer": "enabled",
+        "etf-research-decision.timer": "enabled",
+        "etf-research-evaluation.timer": "enabled",
+        "etf-research-expansion.timer": "enabled",
+        "etf-research-forecast.timer": "enabled",
+        "etf-research-health.timer": "enabled",
+        "etf-research-label.timer": "enabled",
+        "etf-research-model.timer": "enabled",
+        "etf-research-monthly-coverage.timer": "enabled",
+        "etf-research-observation-export.timer": "enabled",
+        "etf-research-observation.timer": "enabled",
+        "etf-research-opening.timer": "enabled"
+      },
+      "lastInvocation": "6d5109d0ac8048c3b7d2d166c1c7ee20",
+      "close": "2026-12-11T17:30:00+08:00",
+      "nextRegistration": "2026-12-12T08:15:00+08:00",
+      "registrationReceiptCount": 0
+    },
+    "account": {
+      "asOf": "2026-12-11",
+      "accounts": 18,
+      "valuations": 27,
+      "pointerSha256": "73b26dc6e74486bc71083f5c9dd53867f577ce3c3593864ae86ba01c9bd0653f",
+      "checkpointSha256": "2defc54063b81d28498856f17aa9b0bfe17496372434de8cea86493f1cd08da8",
+      "bundleManifestSha256": "1501b8d783487e2531f53d44062b549195cfa9ab6036cce297957694bd9e054d"
+    },
+    "workbench": {
+      "pid": "3340030",
+      "workbenchSha256": "72eb11f367fe3450b369509e21ee4d9f6b590c9653a90cfb054b367065a6b5cf",
+      "agentEndpointSha256": {
+        "/api/v8/market-data": "4748433a64fb65b89267d49c0b484e3f58eb493a8d05db12e8aad14964eada21",
+        "/api/v1/research/etf-expansion/comparisons": "e24cf9a3e699f52a6355b001e4bd5c38e39a451b9a5f4fde32440371d2e6cb4b",
+        "/api/v1/research/etf-expansion/nasdaq-pre-gap": "b5d18a24abc003b5e02cdbb0b9309a09ef72be4fd9267837f6403ba4a845331c",
+        "/api/v1/research/forward-milestones?asOf=2026-12-11T15%3A06%3A00%2B00%3A00": "fd6ef1a3ff7170ec13658fb5e2de9eb15251a3b57cb1d8e458da0baf4dd772f4",
+        "/api/v1/research/observation?asOf=2026-12-11T15%3A06%3A00%2B00%3A00": "6eb788eac5ec2b327555a2b23a9c44cacb815a73b3de685d844a636dcad5fe93",
+        "/api/v1/research/etf-expansion/status?asOf=2026-12-11T15%3A06%3A00%2B00%3A00": "78f1b656841212ccf61a72e285ff06839aab23184b0f685e4f5855ce3fb1cc27",
+        "/api/v1/research/etf-expansion/holdings-change": "95965684ad7ab235ce642e02a7c9cdc41deefedcd3906eb677eda0418409713a",
+        "/api/v1/research/etf-expansion/qualifications": "a4fead7c7802337d27c3c93be91527c3ea3ff84ac015f9a9def93b85e61c152f"
+      }
+    },
+    "officialClose": {
+      "day": "2026-12-11",
+      "scheduled": true,
+      "readyAt": "2026-12-11T09:30:03.209044+00:00",
+      "sourceRequests": 72,
+      "sourceRetries": 24,
+      "funds": 12,
+      "priceAgreement": 7,
+      "volumeAgreement": 12,
+      "verifiedCatalogs": 12,
+      "completeFundCount": 7,
+      "receiptManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+      "researchAdmission": false
+    },
+    "officialCloseFiles": 79,
+    "replayOutputSha256": "c7231cfd67bdff31de2e5ebaabb74f73380649ff61261246ba483736b10d1f6d"
+  },
+  "rawReceiptSha256": "f547e221b7dad34f19412e28dd44d579b368cb2e95a1aa9185bb29cfe4577973",
+  "originalScriptsVerifiedInBackup": true
+}
