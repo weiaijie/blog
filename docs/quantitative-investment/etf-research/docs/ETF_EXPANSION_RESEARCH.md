@@ -19,6 +19,8 @@
 
 工作台「组合穿透」和 Agent `/api/v1/research/etf-expansion/holdings-direct` 读取同一份中报全量直持证据。支持按查询日与实际核对时点复查。截止早于该份研究就绪时间时保留报告期和待核状态。[可用时间及逐券贡献](../reports/2026-12-12-hk-h1-direct-workbench/README.md)
 
+「中报全部境内直持股票」按基金列出指数投资与积极投资的披露金额。固定示例按同一境内证券代码与报告期合并贡献，Agent `/api/v1/research/etf-expansion/holdings-direct-domestic` 共用时点和原件校验。[境内上半年完整披露核对](../reports/2026-12-12-cn-h1-direct-workbench/README.md)
+
 ## 逐基金收盘证据
 
 收盘分列三源价格、两源成交量与交易所成交额范围、公告目录完整性。搜狐传输返回 HTTP 200 而没有目标日时保留原响应并补查同源窗口。页面和 Agent 可在首日尚等登记时显示最新定时收盘详表。正常空目录保留为目录查验结果，拟影响记账或交易的正文继续审核。[核验说明](../reports/2026-12-11-expansion-close-validation/README.md)。封存包可从独立副本复算收盘及跨 UTC 登记，按实际就绪时点读回逐日原件。

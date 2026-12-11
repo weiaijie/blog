@@ -18,7 +18,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'index', 'status', 'comparisons', 'worst-window', 'review', 'common-windows', 'holdings-coverage',
-    'holdings-change', 'holdings-direct',
+    'holdings-change', 'holdings-direct', 'holdings-direct-domestic',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications',
     'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
@@ -49,6 +49,7 @@ NASDAQ_SCOPE = 'reports/2026-12-11-nasdaq-post-gap/release'
 NASDAQ_SCOPE_MANIFEST_SHA = '0475a40d7f5cca1003102f463af76c80fa1c624339041caf93765b6327f44422'
 NASDAQ_PRE_GAP = 'reports/2026-12-11-nasdaq-pre-gap/release'
 NASDAQ_PRE_GAP_MANIFEST_SHA = '289a7e45ed2b499cbfda56af575e40ed3a9b373696447b6b0e4643ee1cf56695'
+TIMED_ARCHIVED_STUDIES = {'holdings-direct', 'holdings-direct-domestic'}
 ARCHIVED_STUDIES = {
     'common-windows': (
         'reports/2026-12-11-expansion-pair-scope/comparisons.json',
@@ -65,6 +66,10 @@ ARCHIVED_STUDIES = {
     'holdings-direct': (
         'reports/2026-12-12-hk-h1-full-direct-equity/results.json',
         '794d66c1d3623f5efe804a0596536cf2833124207861006e2cc9beb8828e8a6e',
+    ),
+    'holdings-direct-domestic': (
+        'reports/2026-12-12-cn-h1-full-direct-equity/results.json',
+        '0dde36daf72cc436e4df30e8f8334feea0b43b8d22843f5a0912c88d046b9a13',
     ),
     'cross-border-close': (
         'reports/2026-12-11-us-etf-nav-after-close/observations.json',
@@ -222,7 +227,7 @@ def drawdown_window(root, query):
 
 
 def answer(view, query, root, now):
-    if view == 'holdings-direct':
+    if view in TIMED_ARCHIVED_STUDIES:
         params = request_params(query, (), ('asOf', 'observedAt'))
         observed = observed_time(params.get('observedAt'), now)
         day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())

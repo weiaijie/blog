@@ -1,6 +1,6 @@
 # 自主接续入口
 
-境内四只基金的中报直接股票已经按投资类型对账，并可从原 PDF 复算沪深 300 和中证 500 的固定配比。后续接入「组合穿透」时按指数投资、积极投资和分母分别展示，并保留实际就绪时间。[口径与复算](reports/2026-12-12-cn-h1-full-direct-equity/README.md)
+工作台「组合穿透」可复查四只境内 ETF 的中报全部直接股票。Agent `holdings-direct-domestic` 与页面共用封存结果、分母和真实证据就绪时间。沪深 300 和中证 500 的组合可按证券查看两边投资类别与贡献。[工作台、时点与逐券复查](reports/2026-12-12-cn-h1-direct-workbench/README.md)
 
 工作台「组合穿透」新增两只港股 ETF 的中报全部直持及逐券组合贡献。Agent `holdings-direct` 可按带时区时点复查，核对完成前返回待核元信息。[19 只共同证券和可用时点](reports/2026-12-12-hk-h1-direct-workbench/README.md)
 

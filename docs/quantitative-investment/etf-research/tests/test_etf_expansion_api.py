@@ -1,5 +1,5 @@
 """The holdings page and Agent use the same cutoff, allocation and evidence."""
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal as D
 import json
 from pathlib import Path
@@ -7,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -19,31 +20,34 @@ from etf_expansion_qualifications import qualification_scope_summary
 
 NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 DIRECT_HOLDINGS = 'reports/2026-12-12-hk-h1-full-direct-equity/results.json'
+DIRECT_DOMESTIC_HOLDINGS = 'reports/2026-12-12-cn-h1-full-direct-equity/results.json'
 
 
 class ExpansionApiTests(unittest.TestCase):
-    def test_direct_holdings_respect_cutoff_and_preserve_interim_scope(self):
-        now = datetime.fromisoformat('2026-12-11T16:20:00+00:00')
-        ready = '2026-12-11T16:15:04.578087Z'
-        previous = '2026-12-11T16:15:04.578086Z'
-        sealed = json.loads((ROOT / DIRECT_HOLDINGS).read_bytes())
-        self.assertEqual(api.PATHS[api.PREFIX + 'holdings-direct'], 'holdings-direct')
+    def check_direct_holdings_release(self, route, archive, ready):
+        now = datetime.fromisoformat('2026-12-11T16:50:00+00:00')
+        ready = datetime.fromisoformat(ready)
+        previous = ready - timedelta(microseconds=1)
+        sealed = json.loads((ROOT / archive).read_bytes())
+        self.assertEqual(api.PATHS[api.PREFIX + route], route)
 
         for observed, day in ((previous, '2026-12-12'), (ready, '2026-12-11')):
-            with self.subTest(observed=observed, asOf=day):
-                query = f'asOf={day}&observedAt={observed}'
-                result = api.answer('holdings-direct', query, ROOT, now)
-                self.assertEqual(set(result), {'status', 'asOf', 'observedAt', 'periodEnd', 'checkedAt', 'scope'})
-                self.assertEqual((result['status'], result['asOf']), ('not_yet_available', day))
-                self.assertEqual(datetime.fromisoformat(result['observedAt']), datetime.fromisoformat(observed))
-                for key in ('periodEnd', 'checkedAt', 'scope'):
-                    self.assertEqual(result[key], sealed[key])
+            with self.subTest(route=route, observed=observed, asOf=day):
+                query = urlencode(dict(asOf=day, observedAt=observed.isoformat()))
+                result = api.answer(route, query, ROOT, now)
+                expected = dict(status='not_yet_available', periodEnd=sealed['periodEnd'],
+                                checkedAt=sealed['checkedAt'], scope=sealed['scope'],
+                                asOf=day, observedAt=observed.isoformat())
+                self.assertEqual(encode(result), encode(expected))
 
-        result = api.answer('holdings-direct', 'observedAt=' + ready, ROOT, now)
-        timing = {'status', 'asOf', 'observedAt'}
-        self.assertEqual((result['status'], result['asOf']), ('verified', '2026-12-12'))
-        self.assertEqual(datetime.fromisoformat(result['observedAt']), datetime.fromisoformat(ready))
-        self.assertEqual({name: value for name, value in result.items() if name not in timing}, sealed)
+        result = api.answer(route, urlencode(dict(observedAt=ready.isoformat())), ROOT, now)
+        self.assertEqual(encode(result),
+                         encode(dict(sealed, status='verified', asOf='2026-12-12', observedAt=ready.isoformat())))
+        return result
+
+    def test_direct_holdings_respect_cutoff_and_preserve_interim_scope(self):
+        result = self.check_direct_holdings_release('holdings-direct', DIRECT_HOLDINGS,
+                                                    '2026-12-11T16:15:04.578087Z')
         self.assertEqual(result['periodEnd'], '2026-06-30')
         self.assertEqual(result['scope'], 'all_direct_hong_kong_share_rows_of_two_disclosed_interim_fund_portfolios')
 
@@ -66,22 +70,54 @@ class ExpansionApiTests(unittest.TestCase):
                          D('28.30189939'))
         self.assertIsNone(portfolio['nestedFundLookthrough'])
 
-    def test_direct_holdings_reject_unsupported_parameters_and_changed_evidence(self):
-        now = datetime.fromisoformat('2026-12-11T16:20:00+00:00')
-        for query in ('weights=159920:0.25,513180:0.25,511010:0.50',
-                      'asOf=2026-12-12&asOf=2026-12-12', 'asOf=2026-12-13',
-                      'observedAt=2026-12-11T16:15:04Z&observedAt=2026-12-11T16:15:04Z',
-                      'observedAt=2026-12-11T16:20:00.000001Z'):
-            with self.subTest(query=query), self.assertRaises(InputError):
-                api.answer('holdings-direct', query, ROOT, now)
+    def test_direct_holdings_domestic_distinguish_index_and_active_positions(self):
+        result = self.check_direct_holdings_release('holdings-direct-domestic', DIRECT_DOMESTIC_HOLDINGS,
+                                                    '2026-12-11T16:42:25.529758Z')
+        self.assertEqual((result['periodEnd'], result['scope']),
+                         ('2026-06-30', 'official_interim_domestic_direct_equity_by_investment_role'))
+        expected = {
+            '510300': (300, 39, '91003211192.29', '0.00'),
+            '510500': (500, 35, '36230274854.26', '271125.20'),
+            '512100': (1000, 34, '10401909232.29', '1271179.29'),
+            '510880': (50, 6, '22100821608.54', '0.00'),
+        }
+        self.assertEqual(set(result['funds']), set(expected))
+        for code, (index_rows, active_rows, security_value, difference) in expected.items():
+            with self.subTest(fund=code):
+                fund = result['funds'][code]
+                groups = fund['equitySections']
+                self.assertEqual((groups['index']['rows'], groups['active']['rows']), (index_rows, active_rows))
+                self.assertEqual(fund['allDisclosedStockFairValueCny'], security_value)
+                self.assertEqual(fund['assetTableMinusSecurityRowsCny'], difference)
+                self.assertEqual(D(fund['assetTableStockFairValueCny']) - D(security_value), D(difference))
+                self.assertEqual(fund['assetTableIncludesRefundableSubstitutionValuation'], D(difference) > 0)
+        portfolio = result['portfolio']
+        self.assertEqual(portfolio['weights'], {'510300': '0.25', '510500': '0.25', '511010': '0.50'})
+        self.assertEqual(portfolio['indexOnly']['rows'], [])
+        self.assertEqual(portfolio['indexOnly']['count'], 0)
+        overlap = portfolio['allNamedEquity']
+        self.assertEqual((overlap['count'], overlap['bothActiveCount'], len(overlap['rows'])), (32, 31, 32))
+        cross_role = next(row for row in overlap['rows'] if row['code'] == '601112')
+        self.assertEqual(cross_role['byFund']['510300']['fairValueByRole'], {'active': '13632.25'})
+        self.assertEqual(cross_role['byFund']['510500']['fairValueByRole'], {'index': '9970858.25'})
 
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            archive = root / DIRECT_HOLDINGS
-            archive.parent.mkdir(parents=True)
-            archive.write_bytes((ROOT / DIRECT_HOLDINGS).read_bytes() + b' ')
-            with self.assertRaisesRegex(ValueError, 'digest'):
-                api.answer('holdings-direct', '', root, now)
+    def test_direct_holdings_reject_unsupported_parameters_and_changed_evidence(self):
+        now = datetime.fromisoformat('2026-12-11T16:50:00+00:00')
+        for route, evidence in (('holdings-direct', DIRECT_HOLDINGS),
+                                ('holdings-direct-domestic', DIRECT_DOMESTIC_HOLDINGS)):
+            for query in ('weights=511010:1', 'asOf=2026-12-12&asOf=2026-12-12', 'asOf=2026-12-13',
+                          'observedAt=2026-12-11T16:15:04Z&observedAt=2026-12-11T16:15:04Z',
+                          'observedAt=2026-12-11T16:50:00.000001Z'):
+                with self.subTest(route=route, query=query), self.assertRaises(InputError):
+                    api.answer(route, query, ROOT, now)
+
+            with self.subTest(route=route), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                archive = root / evidence
+                archive.parent.mkdir(parents=True)
+                archive.write_bytes((ROOT / evidence).read_bytes() + b' ')
+                with self.assertRaisesRegex(ValueError, 'digest'):
+                    api.answer(route, '', root, now)
 
     def test_holdings_change_preserves_common_scope_and_unlisted_sides(self):
         study = api.answer('holdings-change', '', ROOT, NOW)
@@ -571,7 +607,7 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertEqual(evidence['publishedAdmission']['profile'], 'verified-2026-12-10')
 
     def test_fixed_archived_studies_match_the_shared_evidence(self):
-        for route in api.ARCHIVED_STUDIES.keys() - {'holdings-direct'}:
+        for route in api.ARCHIVED_STUDIES.keys() - api.TIMED_ARCHIVED_STUDIES:
             with self.subTest(route=route):
                 path, _ = api.ARCHIVED_STUDIES[route]
                 self.assertIn(api.PREFIX + route, api.PATHS)

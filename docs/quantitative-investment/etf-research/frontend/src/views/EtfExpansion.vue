@@ -4,6 +4,7 @@ import {getJson} from '../state';
 import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionHoldingsChanges from '../components/ExpansionHoldingsChanges.vue';
+import ExpansionDomesticDirect from '../components/ExpansionDomesticDirect.vue';
 import ExpansionHongKongDirect from '../components/ExpansionHongKongDirect.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
@@ -319,6 +320,7 @@ onBeforeUnmount(() => {
       <ExpansionPortfolio :key="holdings.as_of" :report="holdings" :requested="custom"
         :request-error="customError" :busy="customPending" @request="loadPortfolio" />
       <ExpansionHongKongDirect v-if="section==='portfolio'" :as-of="holdings.as_of" />
+      <ExpansionDomesticDirect v-if="section==='portfolio'" :as-of="holdings.as_of" />
     </div>
   </template>
   <ExpansionComparisons ref="comparisons" />
