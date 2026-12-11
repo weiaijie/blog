@@ -487,8 +487,10 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         result=new_window_attribution.detail(interactive.request_params(url.query,('case',)))
                     body=interactive.encode(result)
-                elif profile in (recent_backtest.RECENT, recent_backtest.LATEST) and operation in ('data-change','data-change-detail'):
-                    if profile == recent_backtest.LATEST:
+                elif profile in (recent_backtest.RECENT, recent_backtest.LATEST, recent_backtest.DEC10) and operation in ('data-change','data-change-detail'):
+                    if profile == recent_backtest.DEC10:
+                        import dec10_change as comparison
+                    elif profile == recent_backtest.LATEST:
                         import november_change as comparison
                     else:
                         import data_change_report as comparison
