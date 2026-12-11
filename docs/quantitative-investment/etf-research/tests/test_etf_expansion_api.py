@@ -18,6 +18,39 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_cross_border_clocks_keep_close_references_and_evening_nav_separate(self):
+        current = datetime.fromisoformat('2026-12-11T20:22:00+08:00')
+        def rows_at(cutoff):
+            report = api.answer('cross-border-timing', 'observedAt=' + cutoff, ROOT, current)
+            return {(row['code'], row['tradingDay']):row for row in report['rows']}
+
+        self.assertEqual(rows_at('2026-12-11T11:32:33Z'), {})
+        self.assertEqual(len(rows_at('2026-12-11T11:32:34Z')), 4)
+        before = rows_at('2026-12-11T12:20:29.777353Z')
+        after_hk = rows_at('2026-12-11T12:20:29.777354Z')
+        self.assertIsNone(before['159920', '2026-12-11']['sameValuationNav'])
+        self.assertIsNone(after_hk['513100', '2026-12-10']['sameValuationNav'])
+        after = rows_at('2026-12-11T12:21:11.094765Z')
+        self.assertEqual(len(after), 8)
+        hs = after['159920', '2026-12-11']
+        self.assertEqual(hs['minuteIopv']['gapPct'], '-0.076570')
+        self.assertIsNone(hs['minuteIopv']['disseminatedAt'])
+        self.assertEqual(hs['sameValuationNav']['gapPct'], '-0.586577')
+        self.assertTrue(hs['sameValuationNav']['independentMatch'])
+        self.assertEqual(after['513180', '2026-12-11']['sameValuationNav']['gapPct'], '-0.763359')
+        self.assertEqual(after['513100', '2026-12-10']['sameValuationNav']['valueCny'], '1.7352')
+        self.assertIsNone(after['513500', '2026-12-11']['sameValuationNav'])
+        self.assertTrue(all(row['closingNavPremiumPct'] is None and row['navKnownAtClose'] is None
+                            for row in after.values()))
+        self.assertTrue(all((ROOT / source['path']).is_file()
+                            for source in api.answer('cross-border-timing', '', ROOT, current)['sources']))
+        fx = api.answer('cross-border-timing', '', ROOT, current)['fxRows']
+        hkd = [rate for rate in fx if rate['currency'] == 'HKD' and rate['day'] == '2026-12-11']
+        self.assertEqual([rate['cnyPerUnit'] for rate in hkd], ['0.85653', '0.85264', '0.85287'])
+        self.assertTrue(all('publishedAt' not in rate for rate in fx))
+        with self.assertRaises(InputError):
+            api.answer('cross-border-timing', 'observedAt=2026-12-12T00:00:00Z', ROOT, current)
+
     def test_candidate_qualifications_keep_history_fees_tracking_and_execution_distinct(self):
         report = api.answer('qualifications', '', ROOT, NOW)
         self.assertEqual(api.PATHS[api.PREFIX + 'qualifications'], 'qualifications')

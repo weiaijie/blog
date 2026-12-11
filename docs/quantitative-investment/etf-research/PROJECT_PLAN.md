@@ -42,6 +42,8 @@ Ubuntu 五日复盘依赖已补齐，定时采集失败仍会检查复盘是否�
 
 七只新增 ETF 完成 1 年及适用的 2 年历史配对回测。工作台和 Agent 可逐只查看 12 只基金的准入、流动性、费率、跟踪表现、分红和停复牌证据，以及既有的持仓穿透、同期指数证据、重叠敞口和最差窗口回放。纳指候选量额仍受阻，定时取证仍按真实回执累计。[逐只准入与验证](reports/2026-12-11-expansion-qualification/README.md) · [候选比较](reports/2026-12-11-expansion-next-pairs/README.md)
 
+跨境四基金的两日正式净值、申赎清单与 IOPV 已同源接入工作台和 Agent。港元和美元名义参考时点、晚间实收净值、15:00 可用性按各自证据查询。[跨境时点对照](reports/2026-12-11-etf-cross-border-timing/README.md)
+
 新增长期目标为[ETF 扩容与 30 个真实交易日验收](docs/ETF_EXPANSION_RESEARCH.md)。首批 12 只基金的调查包含同期前十大实际持仓、指数成分、重复公司和同一期国债。12 月 10 日旧四只历史补证为起始里程碑。正式新增候选及 30 日连续运行各自按验收条件推进。[已有证据与后续缺口](reports/2026-12-11-etf-expansion-kickoff/README.md)
 
 已将 30 日归档核验串接到六份复盘复算。隔离恢复与 Ubuntu 生产对齐首日收盘原件、定时与补采价格覆盖及跨日登记状态。运行计数按原排程累计。[整段验收命令和恢复回执](reports/2026-12-11-expansion-run-acceptance/README.md)

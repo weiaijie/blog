@@ -47,6 +47,8 @@ PYTHONPATH=src python scripts/etf_expansion_review.py --verify 1
 
 [固定配比和配对表](../config/etf_expansion_comparisons.json)在重算新增收益之前登记。三个境内股票候选分别与沪深300股债各半比较。港股、美国候选分别与恒生指数、标普500同市场的股债各半比较。短、长国债候选只替换原债券比例。黄金独立情景分配10%，从原股与债各扣5个百分点。回测需要绑定正式事件与市场约束证据，在对应基金共同可用的连续交易期内从相同现金开始，窗口沿用同年周年日或之后首个交易日。未满期窗口不纳入统计。
 
+跨境净值对照用同一工作台和 Agent 查看四只基金的交易日、申赎清单估值日、正式净值实际收报、日线或分钟 IOPV 及人民币参考汇率。当前两日 15:00 已公开的正式净值仍待证。晚间新增值只计入同估值日事后价差。[跨境时点、汇率和复算](../reports/2026-12-11-etf-cross-border-timing/README.md)
+
 各候选有两种回放入口。最差盈亏在该候选与其基准的原始到期区间中选取。最深回撤按各期限共同队列分别选取候选或基准，并在同一起止日叠加双方。Agent `/api/v1/research/etf-expansion/drawdown-window` 接受 `case`、`years`、`side`，逐日权益、回撤、恢复及模拟订单来自封存文件。[回放说明和复算](../reports/2026-12-11-expansion-drawdown-replays/README.md)
 
 「候选回测准入」与 Agent `/api/v1/research/etf-expansion/qualifications` 读取同一套封存数据。返回的 `asOf` 表示行情覆盖截止日，实时运行证据继续查逐日接口。展开候选可追溯成交额门槛、管理费和托管费、季报净值相对基准的收益差、正式分红折算及停复牌登记。年化跟踪误差、独立盘中停复牌完整性及真实可成交量继续保留未知。[候选准入与复算](../reports/2026-12-11-expansion-qualification/README.md)
