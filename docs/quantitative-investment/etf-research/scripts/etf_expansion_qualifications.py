@@ -30,6 +30,8 @@ GOLD = 'reports/2026-12-11-expansion-518880/admission.json'
 UNIVERSE = 'config/etf_expansion.json'
 COMPARISONS = 'config/etf_expansion_comparisons.json'
 BASELINE_ADMISSION = 'reports/2026-12-11-dec10-replay/admission.json'
+TRACKING_GATE = '跟踪表现'
+EXECUTION_GATE = '停复牌与执行'
 
 
 def checked_report(root, path, expected):
@@ -98,18 +100,52 @@ def candidate_gates(price, notice, tracking, period, manager_reports, daily_trac
              f'{latest["announced"]} 披露的年管理费 {latest["managementAnnualPct"]}%、托管费 {latest["custodyAnnualPct"]}%。'
              f'期内留档合同或费率变更 {len(changes)} 份。',
              latestDisclosure=latest, feeAndContractNotices=changes),
-        gate('跟踪表现', 'verified' if daily_tracking else 'unknown',
+        gate(TRACKING_GATE, 'verified' if daily_tracking else 'unknown',
              tracking_detail, reportPeriodEnd=period, managerReports=manager_reports,
              independentDailySample=daily_tracking, independentDailyBlocker=tracking_blocker, **tracking),
         gate('公告、分红和折算', 'verified' if admitted else 'unknown',
              events, officialCatalogRows=notice['catalogRows'], officialDividends=dividends,
              bookedDividends=admitted['bookedDividends'] if admitted else None,
              prelistingConversion=conversion, goldPrimaryMarketEvent=gold),
-        gate('停复牌与执行', 'unknown',
+        gate(EXECUTION_GATE, 'unknown',
              f'专项与季度市场登记{"一致" if aligns else "未对齐"}，已核登记 {halt_count} 条。独立盘中完整性和实际可成交量未知。',
              targetRegisterRows=halt_count, matchesQuarterMarketRegister=aligns,
              independentlyCompleteHistoricalHaltCensus=False, actualExecutablePricesVerified=False),
     ]
+
+
+def qualification_scope_summary(candidate_rows, minimum_admitted):
+    historical, both_horizons, daily_tracking = [], [], []
+    official_register, independent_intraday, unknown_intraday = [], [], []
+    for row in candidate_rows:
+        code = row['code']
+        if row['status'] == 'admitted':
+            historical.append(code)
+            if all(row['windowCounts'][years] > 0 for years in ('1', '2')):
+                both_horizons.append(code)
+        evidence = {gate['label']: gate['evidence'] for gate in row['gates']}
+        if evidence[TRACKING_GATE]['independentDailySample'] is not None:
+            daily_tracking.append(code)
+        execution = evidence[EXECUTION_GATE]
+        if execution['matchesQuarterMarketRegister'] is True:
+            official_register.append(code)
+        if execution['independentlyCompleteHistoricalHaltCensus'] is True:
+            independent_intraday.append(code)
+        else:
+            unknown_intraday.append(code)
+    return dict(
+        candidateCount=len(candidate_rows),
+        minimumAdmittedAdditions=minimum_admitted,
+        historicalAdmitted=historical,
+        historicalMinimumMet=len(historical) >= minimum_admitted,
+        dailyTrackingVerified=daily_tracking,
+        historicalAndDailyTracking=[code for code in historical if code in daily_tracking],
+        oneAndTwoYears=both_horizons,
+        oneAndTwoYearsAndDailyTracking=[code for code in both_horizons if code in daily_tracking],
+        officialRegisterAligned=official_register,
+        independentIntradayVerified=independent_intraday,
+        independentIntradayUnknown=unknown_intraday,
+    )
 
 
 def qualification_report(root, summary, scopes, archive_path):
@@ -220,4 +256,5 @@ def qualification_report(root, summary, scopes, archive_path):
         rows.append(row)
     counts = Counter(row['status'] for row in rows)
     return dict(asOf=summary['through'], scope='historical_comparison', rows=rows,
-                counts={key: counts[key] for key in ('baseline', 'admitted', 'blocked', 'unreviewed')})
+                counts={key: counts[key] for key in ('baseline', 'admitted', 'blocked', 'unreviewed')},
+                scopeSummary=qualification_scope_summary(rows[len(baseline):], universe['minAdmittedAdditions']))

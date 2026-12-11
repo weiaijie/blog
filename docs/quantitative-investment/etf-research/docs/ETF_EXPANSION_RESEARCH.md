@@ -43,6 +43,8 @@ PYTHONPATH=src python scripts/etf_expansion_review.py --verify 1
 
 用 `scripts/verify_etf_expansion_run.py` 复查整段验收。传同一个带时区的 `--as-of`，再用 `--reference-root` 对比生产和隔离恢复副本。工具重算已收的原定时回执及已封存复盘，保留缺日、失败和迟到。到期 30 日与六份复盘均可复算时，`archiveReady` 为真。另查 `scheduledPairs`、逐日准入和实际数据完整度，再做桌面、手机、Agent 及 GitHub 发布验收。[首日恢复实测](../reports/2026-12-11-expansion-run-acceptance/README.md)
 
+`runCoverage` 分列每个环节的按时、逾时、失败和缺采，汇总双回执按时日期、定时收盘完整日期、含补证价格齐全日期及逐日准入。请求、失败和重试总数仅对已起算区间汇总，首日待配对时使用 `firstClosePreview` 查实际请求。`acceptance` 区分本命令可验证的归档及独立目录对账与需要另取实际回执的终期验收。[实际回执及隔离对账](../reports/2026-12-12-expansion-acceptance-evidence/README.md)
+
 ## 候选纳入顺序
 
 - 先绑定官方基金名称、交易代码、跟踪对象、场内交易币种与资产类别。季报、指数资料、费率及生命周期事件保留来源和 SHA256。
@@ -64,6 +66,8 @@ v3 至 v8 的 14 个新增交易日对照覆盖完整的七模型和四基准，
 各候选有两种回放入口。最差盈亏在该候选与其基准的原始到期区间中选取。最深回撤按各期限共同队列分别选取候选或基准，并在同一起止日叠加双方。Agent `/api/v1/research/etf-expansion/drawdown-window` 接受 `case`、`years`、`side`，逐日权益、回撤、恢复及模拟订单来自封存文件。[回放说明和复算](../reports/2026-12-11-expansion-drawdown-replays/README.md)
 
 「候选回测准入」与 Agent `/api/v1/research/etf-expansion/qualifications` 读取同一套封存数据。`asOf` 表示历史行情覆盖截止日，实时证据另查逐日接口。可逐只核对流动性门槛、管理费和托管费、相对基准的收益差、分红折算及停复牌登记。历史配对回测准入和日频跟踪复核各有自己的证据。独立盘中停复牌完整性及真实可成交量仍为未知。[候选准入与复算](../reports/2026-12-11-expansion-qualification/README.md)
+
+Agent 的 `scopeSummary` 与工作台按相同候选分母列明正式历史配对、日频跟踪、两种期限及停复牌覆盖。至少四只的门槛取 `config/etf_expansion.json`，与已获准历史配对的候选数对照。其它证据独立显示实际覆盖及未知数量。[现行汇总与验收](../reports/2026-12-12-expansion-acceptance-evidence/README.md)
 
 扩容跟踪证据包括 2025 年报与 2026 年中报的同报告期净值收益与基准收益对照，保留各基金正式基准和对应页码。上证红利 2025 年报披露日跟踪误差 0.059%。[八只 ETF 两期原件](../reports/2026-12-11-etf-tracking-disclosures/README.md)
 

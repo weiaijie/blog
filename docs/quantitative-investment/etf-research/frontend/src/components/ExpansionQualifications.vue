@@ -10,9 +10,23 @@ type Qualification = {
   gates:{label:string; status:GateStatus; detail?:string}[];
   sources:{label:string; path:string}[];
 };
+type QualificationScopeSummary = {
+  candidateCount:number;
+  minimumAdmittedAdditions:number;
+  historicalAdmitted:string[];
+  historicalMinimumMet:boolean;
+  dailyTrackingVerified:string[];
+  historicalAndDailyTracking:string[];
+  oneAndTwoYears:string[];
+  oneAndTwoYearsAndDailyTracking:string[];
+  officialRegisterAligned:string[];
+  independentIntradayVerified:string[];
+  independentIntradayUnknown:string[];
+};
 type QualificationReport = {
   scope:'historical_comparison'; asOf:string;
   rows:Qualification[]; counts:Record<QualificationStatus,number>;
+  scopeSummary?:QualificationScopeSummary;
 };
 
 const emit = defineEmits<{compare:[pairId:string]}>();
@@ -76,6 +90,41 @@ onBeforeUnmount(() => request?.abort());
           <dt>{{labels[status]}}</dt><dd>{{report.counts[status]}} 只</dd>
         </div>
       </dl>
+      <dl v-if="report.scopeSummary" class="qualification-scope" aria-label="候选证据覆盖">
+        <div>
+          <dt>历史对照正式准入</dt>
+          <dd>
+            <strong>{{report.scopeSummary.historicalAdmitted.length}}/{{report.scopeSummary.candidateCount}}</strong>
+            <small>至少 {{report.scopeSummary.minimumAdmittedAdditions}} 只，{{report.scopeSummary.historicalMinimumMet ? '已达到' : '未达到'}}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>日频跟踪已验证</dt>
+          <dd><strong>{{report.scopeSummary.dailyTrackingVerified.length}}/{{report.scopeSummary.candidateCount}}</strong></dd>
+        </div>
+        <div>
+          <dt>历史准入且有日频跟踪</dt>
+          <dd><strong>{{report.scopeSummary.historicalAndDailyTracking.length}}/{{report.scopeSummary.candidateCount}}</strong></dd>
+        </div>
+        <div>
+          <dt>一年、两年均有同窗结果</dt>
+          <dd>
+            <strong>{{report.scopeSummary.oneAndTwoYears.length}}/{{report.scopeSummary.candidateCount}}</strong>
+            <small>同时有日频跟踪 {{report.scopeSummary.oneAndTwoYearsAndDailyTracking.length}}/{{report.scopeSummary.candidateCount}}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>官方停复牌登记已对照</dt>
+          <dd><strong>{{report.scopeSummary.officialRegisterAligned.length}}/{{report.scopeSummary.candidateCount}}</strong></dd>
+        </div>
+        <div>
+          <dt>独立盘中停复牌证据</dt>
+          <dd>
+            <strong>{{report.scopeSummary.independentIntradayVerified.length}}/{{report.scopeSummary.candidateCount}} 已证实</strong>
+            <small>{{report.scopeSummary.independentIntradayUnknown.length}} 只未知</small>
+          </dd>
+        </div>
+      </dl>
       <ul class="qualification-list">
         <li v-for="row in report.rows" :key="row.code">
           <details>
@@ -109,6 +158,11 @@ onBeforeUnmount(() => request?.abort());
 
 <style scoped>
 .qualification-counts { margin-bottom:12px; }
+.qualification-scope { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 12px; }
+.qualification-scope > div { min-width:0; padding:8px 10px; border:1px solid var(--workbench-border); border-radius:8px; overflow-wrap:anywhere; }
+.qualification-scope dt, .qualification-scope small { color:var(--workbench-muted); font-size:.83rem; }
+.qualification-scope dd { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; margin:3px 0 0; }
+.qualification-scope strong { font-variant-numeric:tabular-nums; }
 .qualification-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; list-style:none; margin:0; padding:0; }
 .qualification-list li { min-width:0; }
 .qualification-list details { border:1px solid var(--workbench-border); border-radius:8px; margin:0; padding:8px 10px; }
@@ -123,6 +177,6 @@ onBeforeUnmount(() => request?.abort());
 .qualification-gates > div { padding:4px 0; border-top:1px solid var(--workbench-border); }
 .qualification-gates dd { margin:0; }
 .qualification-gates dd span { margin-inline-start:6px; }
-@media(max-width:960px) { .qualification-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:960px) { .qualification-list, .qualification-scope { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:610px) { .qualification-list { grid-template-columns:1fr; } }
 </style>

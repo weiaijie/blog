@@ -14,6 +14,7 @@ from build_etf_nasdaq_pre_gap import opening_by_year
 from interactive_backtest import InputError, encode
 from etf_expansion_holdings import verified_fund_data
 from etf_expansion_lookthrough import ASSESSMENT, READY
+from etf_expansion_qualifications import qualification_scope_summary
 
 NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
@@ -271,6 +272,27 @@ class ExpansionApiTests(unittest.TestCase):
         self.assertIsNone(detail['authoritativeFinePrecisionAmountCny'])
         with self.assertRaises(InputError):
             api.answer('qualifications', 'asOf=2026-12-01', ROOT, NOW)
+
+    def test_qualification_scope_counts_only_published_history_toward_minimum(self):
+        report = api.answer('qualifications', '', ROOT, NOW)
+        candidates = [row for row in report['rows'] if row['status'] != 'baseline']
+        codes = ['510500', '512100', '510880', '513180', '513100', '511160', '511130', '518880']
+        self.assertEqual([row['code'] for row in candidates], codes)
+        self.assertEqual(report['scopeSummary'], dict(
+            candidateCount=8,
+            minimumAdmittedAdditions=4,
+            historicalAdmitted=['510500', '512100', '510880', '513180', '511160', '511130', '518880'],
+            historicalMinimumMet=True,
+            dailyTrackingVerified=['510500', '512100', '510880', '513180', '513100', '511160', '518880'],
+            historicalAndDailyTracking=['510500', '512100', '510880', '513180', '511160', '518880'],
+            oneAndTwoYears=['510500', '512100', '510880', '513180', '511130', '518880'],
+            oneAndTwoYearsAndDailyTracking=['510500', '512100', '510880', '513180', '518880'],
+            officialRegisterAligned=codes,
+            independentIntradayVerified=[],
+            independentIntradayUnknown=codes,
+        ))
+        self.assertTrue(qualification_scope_summary(candidates, 7)['historicalMinimumMet'])
+        self.assertFalse(qualification_scope_summary(candidates, 8)['historicalMinimumMet'])
 
     def test_holdings_match_sealed_report_and_custom_allocation(self):
         report = api.answer('holdings', 'asOf=2026-12-11', ROOT, NOW)

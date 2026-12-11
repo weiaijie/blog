@@ -1,12 +1,13 @@
 """Reproduce the expansion run and compare an isolated restore at the same cutoff."""
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 
 from collect_etf_expansion import ROOT
-from etf_expansion_review import verify_review
+from etf_expansion_review import GRACE, verify_review
 from etf_expansion_status import status
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import instant
@@ -14,12 +15,19 @@ from etf_research.publication import encoded, read
 from verify_etf_expansion_close import verify_close, verify_registration
 
 
+def phase_timing(phase):
+    if phase['state'] != 'captured':
+        return phase['state']
+    due = instant(phase['dueAt'])
+    return 'late' if instant(phase['readyAt']) >= due + GRACE else 'on_time'
+
+
 def audit_day(root, session, attempts):
     day = session['day']
     phase_checks = {}
     for phase, verify in (('close', verify_close), ('register', verify_registration)):
         summary = session['phases'][phase]
-        result = dict(summary, verification=None)
+        result = dict(summary, timing=phase_timing(summary), verification=None)
         if summary['state'] == 'captured':
             receipt = next(item for item in attempts if item['id'] == summary['receipt'])
             bundle = safe_path(root, f'data/snapshots/{receipt["id"]}')
@@ -32,11 +40,41 @@ def audit_day(root, session, attempts):
     evidence = session['evidence']
     return dict(day=day, phases=phase_checks,
                 attemptsSha256=sha256(encoded(attempts)).hexdigest(), attempts=len(attempts),
+                sourceRequests=sum(item.get('requestCount') or 0 for item in attempts),
                 failedRequests=sum(len(item.get('failedAttempts', [])) for item in attempts),
                 retryRequests=sum(item.get('retryCount') or 0 for item in attempts),
                 evidenceSha256=sha256(encoded(evidence)).hexdigest(),
-                scheduledPrices=evidence['scheduledPrices'], reconciledPrices=evidence['reconciledPrices'],
+                fundCount=evidence['fundCount'], scheduledPrices=evidence['scheduledPrices'],
+                reconciledPrices=evidence['reconciledPrices'],
                 benchmarkAdmission=evidence['benchmarkAdmission'], allAdmission=evidence['allAdmission'])
+
+
+def run_coverage(days, target):
+    timing_states = ('on_time', 'late', 'failed', 'not_captured', 'unsealed', 'awaiting_receipt', 'upcoming')
+    coverage = {}
+    for name in ('close', 'register'):
+        states = Counter(row['phases'][name]['timing'] for row in days)
+        coverage[name] = {state: states[state] for state in timing_states}
+        if sum(coverage[name].values()) != len(days):
+            raise ValueError('Unexpected phase state in the verified run')
+    admitted = {}
+    for key in ('benchmarkAdmission', 'allAdmission'):
+        counts = Counter(row[key] for row in days)
+        admitted[key] = {state: counts[state] for state in ('admitted', 'blocked', 'unreviewed')}
+        if sum(admitted[key].values()) != len(days):
+            raise ValueError('Unexpected research admission state in the verified run')
+    return dict(
+        phases=coverage,
+        sessionsNotYetObserved=target-len(days),
+        onTimePairDays=[row['day'] for row in days
+                        if all(phase['timing'] == 'on_time' for phase in row['phases'].values())],
+        fullScheduledCloseDays=[row['day'] for row in days if row['phases']['close']['coverage'] == 'complete'],
+        fullyReconciledPriceDays=[row['day'] for row in days if row['reconciledPrices'] == row['fundCount']],
+        admission=admitted,
+        sourceRequests=sum(row['sourceRequests'] for row in days),
+        failedRequests=sum(row['failedRequests'] for row in days),
+        retryRequests=sum(row['retryRequests'] for row in days),
+    )
 
 
 def audit_run(root, observed):
@@ -75,12 +113,25 @@ def audit_run(root, observed):
     reviews = sum(entry['verified'] for entry in period_audits)
     elapsed = len(day_audits)
     calendar_end = overview['calendarPlan']['verifiedThrough']
-    ready = elapsed == config['runDays'] and reviews == len(period_audits)
+    complete_session_window = elapsed == config['runDays']
+    complete_review_archive = reviews == len(period_audits)
+    ready = complete_session_window and complete_review_archive
+    acceptance = dict(
+        sessionWindow='verified' if complete_session_window else 'incomplete',
+        reviewArchive='verified' if complete_review_archive else 'incomplete',
+        archiveComparison='not_checked',
+        restoredWorkbench='not_checked',
+        desktop='not_checked',
+        mobile='not_checked',
+        agent='not_checked',
+        githubReadback='not_checked',
+    )
     return dict(asOf=overview['observedAt'], calendarSha256=overview['calendarSha256'],
                 calendarVerifiedThrough=calendar_end, firstScheduledDay=overview['firstScheduledDay'],
                 calendarPlan=overview['calendarPlan'], elapsedSessions=elapsed, targetSessions=config['runDays'],
                 scheduledPairs=pairs, verifiedReviews=reviews, targetReviews=len(period_audits),
-                archiveReady=ready, days=day_audits, reviews=period_audits, firstClosePreview=preview)
+                archiveReady=ready, runCoverage=run_coverage(day_audits, config['runDays']), acceptance=acceptance,
+                days=day_audits, reviews=period_audits, firstClosePreview=preview)
 
 
 def compare_archives(reference, restored):
@@ -108,6 +159,7 @@ def main():
     if args.reference_root is not None:
         compare_archives(audit_run(reference, args.as_of), result)
         result['restoreMatchesReference'] = True
+        result['acceptance']['archiveComparison'] = 'verified'
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if args.require_complete and not result['archiveReady']:
         raise SystemExit(2)
