@@ -5,6 +5,7 @@ import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type Expans
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
 import ExpansionPortfolio from '../components/ExpansionPortfolio.vue';
 import ExpansionComparisons from '../components/ExpansionComparisons.vue';
+import ExpansionQualifications from '../components/ExpansionQualifications.vue';
 import ExpansionCalendarPlan from '../components/ExpansionCalendarPlan.vue';
 import ExpansionDayEvidence from '../components/ExpansionDayEvidence.vue';
 import ExpansionWeeklyReview from '../components/ExpansionWeeklyReview.vue';
@@ -13,6 +14,7 @@ const holdings = shallowRef<Holdings>();
 const indexCoverage = shallowRef<IndexCoverage>();
 const status = shallowRef<ExpansionStatus>();
 const custom = shallowRef<Holdings>();
+const comparisons = ref<InstanceType<typeof ExpansionComparisons>>();
 const section = ref<'fund'|'portfolio'>('fund');
 const fundCode = ref('510300');
 const chosenDate = ref('');
@@ -55,6 +57,11 @@ function focusComparison() {
   const heading = document.getElementById('expansion-comparison-title');
   heading?.focus({preventScroll:true});
   heading?.scrollIntoView({block:'start'});
+}
+
+function openComparison(pairId:string) {
+  comparisons.value?.selectCase(pairId);
+  focusComparison();
 }
 
 async function loadEvidence(asOf = '') {
@@ -139,6 +146,8 @@ onBeforeUnmount(() => {
     </div>
     <el-button @click="focusComparison">看候选回测对照</el-button>
   </div>
+
+  <ExpansionQualifications @compare="openComparison" />
 
   <section class="panel" aria-labelledby="expansion-review-title">
     <div class="section-head">
@@ -286,7 +295,7 @@ onBeforeUnmount(() => {
         :request-error="customError" :busy="customPending" @request="loadPortfolio" />
     </div>
   </template>
-  <ExpansionComparisons />
+  <ExpansionComparisons ref="comparisons" />
   <section class="panel" aria-labelledby="expansion-common-windows-title">
     <h2 id="expansion-common-windows-title">各候选在同一起止日的比较</h2>
     <p>一年有 7 组共用 226 个窗口，两年有 6 组共用 171 个窗口。可对照盈利、年化达 4%、最差盈亏、回撤恢复及开盘拦单。</p>

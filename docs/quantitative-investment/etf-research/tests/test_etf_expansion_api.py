@@ -18,6 +18,41 @@ NOW = datetime(2026, 12, 11, 7, 30, tzinfo=timezone.utc)
 
 
 class ExpansionApiTests(unittest.TestCase):
+    def test_candidate_qualifications_keep_history_fees_tracking_and_execution_distinct(self):
+        report = api.answer('qualifications', '', ROOT, NOW)
+        self.assertEqual(api.PATHS[api.PREFIX + 'qualifications'], 'qualifications')
+        self.assertEqual(report['asOf'], '2026-12-10')
+        self.assertEqual(report['counts'], dict(baseline=4, admitted=7, blocked=1, unreviewed=0))
+        rows = {row['code']: row for row in report['rows']}
+        self.assertEqual(len(rows), 12)
+        candidates = {code: row for code, row in rows.items() if row['status'] != 'baseline'}
+        published = api.answer('comparisons', '', ROOT, NOW)
+        self.assertEqual({row['pairId'] for row in candidates.values() if row['status'] == 'admitted'},
+                         {row['name'] for row in published['comparisons']})
+        for code, row in candidates.items():
+            with self.subTest(code=code):
+                gates = {gate['label']: gate for gate in row['gates']}
+                self.assertEqual(gates['流动性']['status'], 'verified')
+                self.assertEqual(gates['流动性']['evidence']['thresholdCny'], '10000000')
+                tracking = gates['跟踪表现']['evidence']
+                self.assertEqual(tracking['reportPeriodEnd'], '2026-09-30')
+                self.assertEqual(D(tracking['fundReturnPct']) - D(tracking['benchmarkReturnPct']), D(tracking['gapPp']))
+                self.assertIsNone(tracking['measuredAnnualizedErrorPct'])
+                self.assertFalse(gates['停复牌与执行']['evidence']['independentlyCompleteHistoricalHaltCensus'])
+                self.assertTrue(all((ROOT / source['path']).is_file() for source in row['sources']))
+        short = rows['511160']
+        self.assertEqual(short['windowCounts'], {'1': 226, '2': 0})
+        self.assertEqual(short['from'], '2025-01-06')
+        block = rows['513100']
+        self.assertNotIn('pairId', block)
+        history = next(gate for gate in block['gates'] if gate['label'] == '日线与量额')
+        self.assertEqual(history['status'], 'blocked')
+        detail = history['evidence']['amountDiscrepancy']
+        self.assertEqual(D(detail['sseMinusImpliedCny']), D('-0.40'))
+        self.assertIsNone(detail['authoritativeFinePrecisionAmountCny'])
+        with self.assertRaises(InputError):
+            api.answer('qualifications', 'asOf=2026-12-01', ROOT, NOW)
+
     def test_holdings_match_sealed_report_and_custom_allocation(self):
         report = api.answer('holdings', 'asOf=2026-12-11', ROOT, NOW)
         archived = json.loads((ROOT/'reports/2026-12-11-etf-holdings-pilot/holdings.json').read_bytes())

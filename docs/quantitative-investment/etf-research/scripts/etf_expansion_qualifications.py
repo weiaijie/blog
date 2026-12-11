@@ -1,0 +1,154 @@
+"""Project the frozen ETF comparison archives into a candidate evidence ledger."""
+from collections import Counter
+from decimal import Decimal
+from hashlib import sha256
+import json
+
+
+PRICES = 'reports/2026-12-11-expansion-prices/prices.json'
+NOTICES = 'reports/2026-12-11-etf-official-notices/full-findings.json'
+TURNOVER = 'reports/2026-12-11-513100-official-turnover-proof/verification.json'
+MINUTE_CHECK = 'reports/2026-12-11-513100-official-minute-readback/verification.json'
+TRACKING = 'reports/2026-12-11-expansion-qualification/tracking.json'
+TRACKING_SHA = '126fe54f32046bd0b38c6fd80f9cb48b960ad70bc773d68274749fcaa4589572'
+GOLD = 'reports/2026-12-11-expansion-518880/admission.json'
+UNIVERSE = 'config/etf_expansion.json'
+COMPARISONS = 'config/etf_expansion_comparisons.json'
+BASELINE_ADMISSION = 'reports/2026-12-11-dec10-replay/admission.json'
+
+
+def checked_report(root, path, expected):
+    body = (root / path).read_bytes()
+    if sha256(body).hexdigest() != expected:
+        raise ValueError(f'ETF qualification checksum differs: {path}')
+    return json.loads(body)
+
+
+def gate(label, status, detail, **evidence):
+    return dict(label=label, status=status, detail=detail, evidence=evidence)
+
+
+def candidate_gates(price, notice, tracking, period, admitted, shortfall, turnover, gold):
+    liquid = price['liquidity']
+    latest = max(notice['productFeeObservations'], key=lambda row: row['announced'])
+    changes = notice['contractAndFeeChanges']
+    dividends = len(notice['dividends'])
+    conversion = notice['prelistingConversion']
+    aligns = notice['matchesQuarterMarketRegister']
+    halt_count = notice['targetRegisterRows']
+    amount = Decimal(liquid['medianAmountCny']) / 100_000_000
+    minimum = Decimal(liquid['thresholdCny']) / 10_000
+    verified, expected = price['verifiedPriceVolumeDays'], price['expectedDays']
+    history = f'{verified} / {expected} 个交易日通过价格和量额核验。'
+    if shortfall:
+        history += (f'{shortfall["date"]} 上交所公开成交额比按收盘价和成交份额推得的下界少 '
+                    f'{shortfall["exchangeAmountShortfallCny"]} 元。')
+
+    events = f'复核公告目录 {notice["catalogRows"]} 条，识别正式现金分红 {dividends} 次。'
+    if conversion:
+        events += f'{conversion["conversionDate"]} 上市前折算，每旧份折 {conversion["newSharesPerOldShare"]} 新份。'
+    if gold:
+        events += f'{gold["suspension"]} 暂停实物一级申赎，{gold["resumption"]} 恢复。现金申赎和二级交易正常。'
+
+    return [
+        gate('日线与量额', 'blocked' if shortfall else 'verified' if verified == expected else 'unknown',
+             history, verifiedPriceVolumeDays=verified, expectedDays=expected,
+             fromDate=price['firstExpected'], through=price['through'], amountDiscrepancy=turnover),
+        gate('流动性', 'verified' if liquid['passed'] else 'blocked',
+             f'{liquid["days"]} 日成交额中位数 {amount:.2f} 亿元，门槛 {minimum:f} 万元。',
+             **{key: liquid[key] for key in ('first', 'last', 'days', 'medianAmountCny', 'thresholdCny', 'passed')}),
+        gate('基金费率披露', 'verified',
+             f'{latest["announced"]} 披露的年管理费 {latest["managementAnnualPct"]}%、托管费 {latest["custodyAnnualPct"]}%。'
+             f'期内留档合同或费率变更 {len(changes)} 份。',
+             latestDisclosure=latest, feeAndContractNotices=changes),
+        gate('跟踪表现', 'unknown',
+             f'{period} 季报中，基金净值与基准收益相差 {tracking["gapPp"]} 个百分点。实测年化跟踪误差未知。',
+             reportPeriodEnd=period, **tracking),
+        gate('公告、分红和折算', 'verified' if admitted else 'unknown',
+             events, officialCatalogRows=notice['catalogRows'], officialDividends=dividends,
+             bookedDividends=admitted['bookedDividends'] if admitted else None,
+             prelistingConversion=conversion, goldPrimaryMarketEvent=gold),
+        gate('停复牌与执行', 'unknown',
+             f'专项与季度市场登记{"一致" if aligns else "未对齐"}，已核登记 {halt_count} 条。独立盘中完整性和实际可成交量未知。',
+             targetRegisterRows=halt_count, matchesQuarterMarketRegister=aligns,
+             independentlyCompleteHistoricalHaltCensus=False, actualExecutablePricesVerified=False),
+    ]
+
+
+def qualification_report(root, summary, scopes, archive_path):
+    universe = json.loads((root / UNIVERSE).read_bytes())
+    provenance = summary['provenance']
+    prices = checked_report(root, PRICES, provenance['priceReportSha256'])
+    notices = checked_report(root, NOTICES, provenance['additionalNoticeAuditSha256'])
+    config = checked_report(root, COMPARISONS, scopes['comparisonConfigSha256'])
+    tracking = checked_report(root, TRACKING, TRACKING_SHA)
+    digest = sha256((root / archive_path).read_bytes()).hexdigest()
+    if digest != scopes['releaseSha256'] or len({summary['through'], prices['through'], notices['through']}) != 1:
+        raise ValueError('ETF qualification archives are for different releases')
+    baseline = universe['benchmarkFunds']
+    candidates = {fund['code'] for fund in universe['candidates']}
+    pairs = {}
+    for pair in config['comparisons']:
+        code, = set(pair['weights']) & candidates
+        pairs[code] = pair['name']
+    published_pairs = {row['name']: row for row in summary['comparisons']}
+    rows = [
+        dict(code=fund['code'], name=fund['index'], status='baseline', through=summary['through'],
+             note='原四只基金，按原基准回测的独立版本查证。', gates=[],
+             sources=[dict(label='原四只历史版本准入', path=BASELINE_ADMISSION)])
+        for fund in baseline
+    ]
+    for fund in universe['candidates']:
+        code = fund['code']
+        pair = pairs[code]
+        admitted = summary['candidateQualifications'].get(code)
+        published = published_pairs.get(pair)
+        shortfall = scopes['globallyUnadmitted'].get(pair)
+        if bool(admitted) != bool(published) or (published and (shortfall or pair in summary['waiting'])):
+            raise ValueError('ETF candidate qualification disagrees with its comparison')
+        state = 'admitted' if admitted else 'blocked' if shortfall else 'unreviewed'
+        price, notice = prices['funds'][code], notices['securityEvidence'][code]
+        turnover = None
+        sources = [
+            dict(label='价格、量额与流动性', path=PRICES),
+            dict(label='官方公告与登记', path=NOTICES),
+            dict(label='同期季报跟踪核对', path=TRACKING),
+        ]
+        if code == '513100' and shortfall:
+            detail = checked_report(root, TURNOVER, '95dcfb318ba91637fda9db5098c2a57c9b7de38fb8a38252cf6910ce73e2b2e3')
+            turnover = detail['inheritedDiscrepancy']
+            if (turnover['code'] != code or turnover['day'] != shortfall['date']
+                    or turnover['day'] not in price['volumeIssues'] or shortfall['eligibleForReplay']
+                    or -Decimal(turnover['sseMinusImpliedCny']) != Decimal(shortfall['exchangeAmountShortfallCny'])):
+                raise ValueError('ETF amount discrepancy does not match its blocked comparison')
+            sources.append(dict(label='目标日的交易所量额核对', path=TURNOVER))
+            minute = checked_report(root, MINUTE_CHECK, '8cf2a89ad37aff1811b23df2f044cb8dba28165e333221cee0b789253d84292f')
+            if (minute['targetDay'] != shortfall['date'] or minute['code'] != code
+                    or minute['queries']['mink-target-day']['returnedRows'] != 0 or
+                    minute['authoritativeTargetDayAmountCny'] is not None):
+                raise ValueError('ETF minute evidence does not match the unresolved target')
+            sources.append(dict(label='上交所公开分钟查询与日期对照', path=MINUTE_CHECK))
+        gold = None
+        if code == '518880':
+            gold = checked_report(root, GOLD, '3a970bbfb534222688be11ee46765c3f3e6e043847111a5b3dfafe074edfdba7')['primaryMarketEvent']
+            sources.append(dict(label='黄金一级申赎调整', path=GOLD))
+        row = dict(code=code, name=fund['index'], status=state,
+                   gates=candidate_gates(price, notice, tracking['funds'][code], tracking['reportPeriodEnd'],
+                                         admitted, shortfall, turnover, gold),
+                   sources=sources)
+        if published:
+            if (admitted['fromDate'] != published['firstSession'] or admitted['through'] != published['lastSession']
+                    or admitted['verifiedSessions'] != published['sessionCount'] or not admitted['priceEvidence']):
+                raise ValueError('ETF candidate price history disagrees with its published coverage')
+            counts = {years: evidence['count'] for years, evidence in published['periods']['candidate'].items()}
+            detail = f'已发布 {counts["1"]} 个一年窗口。'
+            detail += f'已发布 {counts["2"]} 个两年窗口。' if counts['2'] else '两年窗口尚未到期。'
+            row.update(pairId=pair, note=detail, through=admitted['through'], windowCounts=counts)
+            row['from'] = admitted['fromDate']
+            sources.append(dict(label='配对回测与最差期回放', path=archive_path))
+        if shortfall:
+            row['note'] = f'{shortfall["date"]} 量额差 {shortfall["exchangeAmountShortfallCny"]} 元，目标日权威精确金额未知。'
+        rows.append(row)
+    counts = Counter(row['status'] for row in rows)
+    return dict(asOf=summary['through'], scope='historical_comparison', rows=rows,
+                counts={key: counts[key] for key in ('baseline', 'admitted', 'blocked', 'unreviewed')})

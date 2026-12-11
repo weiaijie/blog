@@ -47,6 +47,8 @@ PYTHONPATH=src python scripts/etf_expansion_review.py --verify 1
 
 各候选有两种回放入口。最差盈亏在该候选与其基准的原始到期区间中选取。最深回撤按各期限共同队列分别选取候选或基准，并在同一起止日叠加双方。Agent `/api/v1/research/etf-expansion/drawdown-window` 接受 `case`、`years`、`side`，逐日权益、回撤、恢复及模拟订单来自封存文件。[回放说明和复算](../reports/2026-12-11-expansion-drawdown-replays/README.md)
 
+「候选回测准入」与 Agent `/api/v1/research/etf-expansion/qualifications` 读取同一套封存数据。返回的 `asOf` 表示行情覆盖截止日，实时运行证据继续查逐日接口。展开候选可追溯成交额门槛、管理费和托管费、季报净值相对基准的收益差、正式分红折算及停复牌登记。年化跟踪误差、独立盘中停复牌完整性及真实可成交量继续保留未知。[候选准入与复算](../reports/2026-12-11-expansion-qualification/README.md)
+
 ## 前十大持仓与指数成分
 
 每只基金记录报告期、正式披露日期、实收时刻和资产净值分母。基金实际持仓与同日指数公司前十大成分分别取证。股票指数投资、积极投资、基金转投和衍生品名义额分别登记，避免二次计入。债券只披露五项时按五项报出，合并同一证券跨市场的代码须有正式映射。黄金按已披露资产和资金占比报告。

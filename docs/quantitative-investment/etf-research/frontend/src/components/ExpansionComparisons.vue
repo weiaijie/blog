@@ -70,6 +70,12 @@ const plot = computed<Line[]>(()=>{
 });
 const unknown = '未知';
 
+function selectCase(name:string) {
+  if (!report.value || report.value.comparisons.some(row=>row.name===name)) selected.value = name;
+}
+
+defineExpose({selectCase});
+
 async function load() {
   summaryRequest?.abort();
   const controller = new AbortController();
