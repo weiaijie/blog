@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11T18:10:12.608457+00:00",
+  "units": [
+    {
+      "timer": "etf-research-health.timer",
+      "unit": "etf-research-health.service",
+      "entry": "scripts/check_health.py",
+      "reachableModules": 36,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-model.timer",
+      "unit": "etf-research-model.service",
+      "entry": "scripts/train_observation_models.py",
+      "reachableModules": 41,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-calendar-watch.timer",
+      "unit": "etf-research-calendar-watch.service",
+      "entry": "scripts/discover_exchange_calendar.py",
+      "reachableModules": 12,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-expansion.timer",
+      "unit": "etf-research-expansion.service",
+      "entry": "scripts/collect_etf_expansion.py",
+      "reachableModules": 55,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-observation.timer",
+      "unit": "etf-research-observation.service",
+      "entry": "scripts/run_research_observation.py",
+      "reachableModules": 24,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-decision.timer",
+      "unit": "etf-research-decision.service",
+      "entry": "scripts/seal_observation_decision.py",
+      "reachableModules": 35,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-forecast.timer",
+      "unit": "etf-research-forecast.service",
+      "entry": "scripts/seal_observation_forecasts.py",
+      "reachableModules": 42,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-opening.timer",
+      "unit": "etf-research-opening.service",
+      "entry": "scripts/observe_opening_quotes.py",
+      "reachableModules": 17,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-archive.timer",
+      "unit": "etf-research-archive.service",
+      "entry": "scripts/archive_evidence.py",
+      "reachableModules": 7,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-label.timer",
+      "unit": "etf-research-label.service",
+      "entry": "scripts/seal_observation_labels.py",
+      "reachableModules": 26,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-evaluation.timer",
+      "unit": "etf-research-evaluation.service",
+      "entry": "scripts/seal_observation_evaluation.py",
+      "reachableModules": 55,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-monthly-coverage.timer",
+      "unit": "etf-research-monthly-coverage.service",
+      "entry": "scripts/seal_observation_monthly.py",
+      "reachableModules": 56,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-observation-export.timer",
+      "unit": "etf-research-observation-export.service",
+      "entry": "scripts/run_observation_export.py",
+      "reachableModules": 12,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-daily.timer",
+      "unit": "etf-research-daily.service",
+      "entry": "scripts/run_scheduled.py",
+      "reachableModules": 32,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": "etf-research-breadth-pilot.timer",
+      "unit": "etf-research-breadth-pilot.service",
+      "entry": "scripts/run_sse_market_breadth_pilot.py",
+      "reachableModules": 20,
+      "includesForwardReadbackModule": false
+    },
+    {
+      "timer": null,
+      "unit": "etf-research-dashboard.service",
+      "entry": "scripts/serve_market.py",
+      "reachableModules": 146,
+      "includesForwardReadbackModule": true
+    }
+  ],
+  "scannedLocalModules": 149,
+  "dynamicImportExpressions": {},
+  "resolvedProfileImports": {
+    "scripts/research_profile.py": [
+      "recent_market_data",
+      "november_market_data",
+      "nov23_market_data",
+      "nov26_market_data",
+      "nov27_market_data",
+      "dec09_market_data",
+      "dec10_market_data"
+    ]
+  },
+  "readerNameMentions": [
+    {
+      "file": "scripts/serve_market.py",
+      "lines": [
+        205
+      ]
+    }
+  ]
+}

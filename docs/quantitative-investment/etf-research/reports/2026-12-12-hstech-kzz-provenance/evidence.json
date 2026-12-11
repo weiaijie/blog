@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "index": "HSTECH",
+  "weightDate": "2026-09-30",
+  "officialWeightStatus": "unknown",
+  "officialFirstPublishedAt": null,
+  "sources": {
+    "kzz": {
+      "officialLink": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=/public-website/webapp/factsheets/en-hk/hstech.pdf",
+      "reportedDate": "2026-09-30",
+      "claimsIndexWeight": true
+    },
+    "hsi": {
+      "actualWeightDate": "2026-11-30",
+      "esgOnlyDate": "2026-09-30",
+      "page": 2,
+      "weightKind": "index_constituent"
+    },
+    "mirae": {
+      "actualWeightDate": "2026-09-30",
+      "page": 72,
+      "weightKind": "fund_net_assets"
+    },
+    "lion": {
+      "actualWeightDate": "2026-10-31",
+      "indexedViewDate": "2026-09-30",
+      "indexedViewBodyArchived": false,
+      "page": 3,
+      "weightKind": "fund_holdings"
+    }
+  },
+  "requests": {
+    "kzz": {
+      "name": "kzz",
+      "url": "https://kzzdata.com/temperature?index=HSTECH&range=all",
+      "requestedAt": "2026-12-11T18:07:39.018482+00:00",
+      "finishedAt": "2026-12-11T18:07:42.765344+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://kzzdata.com/temperature?index=HSTECH&range=all",
+      "bytes": 490922,
+      "sha256": "c4c88d16d9eae5bc62f6ab93f3d64e35cf259f16ffbc1b4cef856a076bf6beff"
+    },
+    "hsi": {
+      "name": "hsi",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=/public-website/webapp/factsheets/en-hk/hstech.pdf",
+      "requestedAt": "2026-12-11T18:07:39.019163+00:00",
+      "finishedAt": "2026-12-11T18:07:44.219228+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=/public-website/webapp/factsheets/en-hk/hstech.pdf",
+      "bytes": 1093438,
+      "sha256": "03e3799561fc2b79189ef12e380a05716601db4e6ab66725d4f244d476be7a5d"
+    },
+    "lion": {
+      "name": "lion",
+      "url": "https://fsm.global/sg/fsm/admin/etf/factsheet/factsheet_SGX_HST.pdf",
+      "requestedAt": "2026-12-11T18:07:39.022319+00:00",
+      "finishedAt": "2026-12-11T18:07:39.506759+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://fsm.global/sg/fsm/admin/etf/factsheet/factsheet_SGX_HST.pdf",
+      "bytes": 168018,
+      "sha256": "d68c0de5132c4c8b400d7e1e70184f3ed0ead42d2987b490ee4172f99b5e6f44"
+    },
+    "aminvest": {
+      "name": "aminvest",
+      "url": "https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/hong-kong-tech-index-fund/monthly-fund-factsheet.pdf?Status=Master",
+      "requestedAt": "2026-12-11T18:07:39.022603+00:00",
+      "finishedAt": "2026-12-11T18:07:40.365309+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.aminvest.com/docs/aminvestlibraries/funds-docs/offerings/hong-kong-tech-index-fund/monthly-fund-factsheet.pdf?Status=Master",
+      "bytes": 130990,
+      "sha256": "f935e02bab43ec4541d6e14697c995803aedd64b62e81dd18cad7582afcb1de0"
+    },
+    "wayback-cdx": {
+      "name": "wayback-cdx",
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhstech.pdf&from=20260930&to=20261106&output=json&filter=statuscode%3A200&limit=20",
+      "requestedAt": "2026-12-11T18:07:39.022898+00:00",
+      "finishedAt": "2026-12-11T18:07:55.034699+00:00",
+      "httpStatus": null,
+      "error": "<urlopen error timed out>"
+    },
+    "wayback-closest": {
+      "name": "wayback-closest",
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhstech.pdf&timestamp=20261029",
+      "requestedAt": "2026-12-11T18:07:39.023116+00:00",
+      "finishedAt": "2026-12-11T18:07:55.046341+00:00",
+      "httpStatus": null,
+      "error": "<urlopen error timed out>"
+    },
+    "arquivo": {
+      "name": "arquivo",
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhstech.pdf&from=20260930000000&to=20261106000000&maxItems=20",
+      "requestedAt": "2026-12-11T18:07:39.023329+00:00",
+      "finishedAt": "2026-12-11T18:07:39.818503+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhstech.pdf&from=20260930000000&to=20261106000000&maxItems=20",
+      "bytes": 439,
+      "sha256": "6888db20e8b911ec788e34608673e409309e1592bc5619422075aca85e5e84bb"
+    },
+    "wayback-replay": {
+      "name": "wayback-replay",
+      "url": "https://web.archive.org/web/20261119155133id_/https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=/public-website/webapp/factsheets/en-hk/hstech.pdf",
+      "requestedAt": "2026-12-11T18:07:39.023581+00:00",
+      "finishedAt": "2026-12-11T18:07:55.042292+00:00",
+      "httpStatus": null,
+      "error": "<urlopen error timed out>"
+    },
+    "mirae-alt": {
+      "name": "mirae-alt",
+      "url": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/passive-factsheet---october-2026.pdf",
+      "requestedAt": "2026-12-11T18:08:21.796494+00:00",
+      "finishedAt": "2026-12-11T18:08:23.056145+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/passive-factsheet---october-2026.pdf",
+      "bytes": 9536207,
+      "sha256": "e45ff4eb698c943517f0fd4997c113dfb59878419f0bf11a81b882c7d5a0ca9c"
+    },
+    "mirae": {
+      "name": "mirae",
+      "url": "https://miraeassetetf.co.in/wp-content/uploads/2026/10/Passive-Factsheet-October-2026.pdf",
+      "requestedAt": "2026-12-11T18:08:21.797567+00:00",
+      "finishedAt": "2026-12-11T18:08:31.413895+00:00",
+      "httpStatus": 200,
+      "urlFinal": "https://miraeassetetf.co.in/wp-content/uploads/2026/10/Passive-Factsheet-October-2026.pdf",
+      "bytes": 9536207,
+      "sha256": "e45ff4eb698c943517f0fd4997c113dfb59878419f0bf11a81b882c7d5a0ca9c"
+    },
+    "mirae-ubuntu-failure": {
+      "name": "mirae",
+      "url": "https://miraeassetetf.co.in/wp-content/uploads/2026/10/Passive-Factsheet-October-2026.pdf",
+      "requestedAt": "2026-12-11T18:07:39.021447+00:00",
+      "finishedAt": "2026-12-11T18:07:47.325420+00:00",
+      "httpStatus": null,
+      "error": "<urlopen error timed out>"
+    }
+  },
+  "archiveChecks": [
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhstech.pdf&from=20260930&to=20261106&output=json&filter=statuscode%3A200&limit=20",
+      "observedAt": "2026-12-11T18:05:48.015974+00:00",
+      "httpStatus": 200,
+      "matchedRecords": 0
+    },
+    {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%252Fpublic-website%252Fwebapp%252Ffactsheets%252Fen-hk%252Fhstech.pdf&timestamp=20261029",
+      "observedAt": "2026-12-11T18:05:47.491211+00:00",
+      "httpStatus": 200,
+      "closestCapturedAt": "2026-11-19T15:51:33+00:00",
+      "replayRequest": "wayback-replay"
+    },
+    {
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.hsi.com.hk%2Fapi%2Fwsit-hsi-ddoc-ea-public-website-proxy%2Fv1%2Fcontent%2Fgcs%2Fdownload%3Fresource%3D%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhstech.pdf&from=20260930000000&to=20261106000000&maxItems=20",
+      "observedAt": "2026-12-11T18:07:39.818503+00:00",
+      "httpStatus": 200,
+      "matchedRecords": 0,
+      "request": "arquivo"
+    }
+  ],
+  "positions": [
+    {
+      "rank": 1,
+      "code": "09999",
+      "kzz": "8.74",
+      "miraeFund": "8.74",
+      "lionIndexedFund": "8.74",
+      "chinaAmc03088Fund": "8.72",
+      "kzzMinus03088Pp": "0.02",
+      "company": "网易",
+      "miraePrintedCompany": "Netease Inc"
+    },
+    {
+      "rank": 2,
+      "code": "00700",
+      "kzz": "8.36",
+      "miraeFund": "8.36",
+      "lionIndexedFund": "8.36",
+      "chinaAmc03088Fund": "8.34",
+      "kzzMinus03088Pp": "0.02",
+      "company": "腾讯",
+      "miraePrintedCompany": "Tencent Holdings Ltd."
+    },
+    {
+      "rank": 3,
+      "code": "09988",
+      "kzz": "8.27",
+      "miraeFund": "8.27",
+      "lionIndexedFund": "8.27",
+      "chinaAmc03088Fund": "8.25",
+      "kzzMinus03088Pp": "0.02",
+      "company": "阿里巴巴",
+      "miraePrintedCompany": "Alibaba Group HoldingLtd."
+    },
+    {
+      "rank": 4,
+      "code": "03690",
+      "kzz": "8.01",
+      "miraeFund": "8.01",
+      "lionIndexedFund": "8.01",
+      "chinaAmc03088Fund": "7.99",
+      "kzzMinus03088Pp": "0.02",
+      "company": "美团",
+      "miraePrintedCompany": "Meituan"
+    },
+    {
+      "rank": 5,
+      "code": "00992",
+      "kzz": "7.94",
+      "miraeFund": "7.94",
+      "lionIndexedFund": "7.94",
+      "chinaAmc03088Fund": "7.92",
+      "kzzMinus03088Pp": "0.02",
+      "company": "联想",
+      "miraePrintedCompany": "Lenovo Group Ltd."
+    },
+    {
+      "rank": 6,
+      "code": "01810",
+      "kzz": "7.84",
+      "miraeFund": "7.84",
+      "lionIndexedFund": "7.84",
+      "chinaAmc03088Fund": "7.82",
+      "kzzMinus03088Pp": "0.02",
+      "company": "小米",
+      "miraePrintedCompany": "Xiaomi Corporation"
+    },
+    {
+      "rank": 7,
+      "code": "00981",
+      "kzz": "7.54",
+      "miraeFund": "7.54",
+      "lionIndexedFund": "7.54",
+      "chinaAmc03088Fund": "7.53",
+      "kzzMinus03088Pp": "0.01",
+      "company": "中芯国际",
+      "miraePrintedCompany": "Semiconductor Manufacturing International Corp"
+    },
+    {
+      "rank": 8,
+      "code": "01211",
+      "kzz": "7.34",
+      "miraeFund": "7.34",
+      "lionIndexedFund": "7.34",
+      "chinaAmc03088Fund": "7.32",
+      "kzzMinus03088Pp": "0.02",
+      "company": "比亚迪",
+      "miraePrintedCompany": "BYD Co Ltd."
+    },
+    {
+      "rank": 9,
+      "code": "09618",
+      "kzz": "5.00",
+      "miraeFund": "5.00",
+      "lionIndexedFund": "5.00",
+      "chinaAmc03088Fund": "4.98",
+      "kzzMinus03088Pp": "0.02",
+      "company": "京东",
+      "miraePrintedCompany": "JD.com Inc"
+    },
+    {
+      "rank": 10,
+      "code": "09888",
+      "kzz": "4.15",
+      "miraeFund": "4.15",
+      "lionIndexedFund": "4.15",
+      "chinaAmc03088Fund": "4.14",
+      "kzzMinus03088Pp": "0.01",
+      "company": "百度",
+      "miraePrintedCompany": "Baidu Inc"
+    }
+  ],
+  "summary": {
+    "kzzMiraeMatching": 10,
+    "kzzLionIndexedMatching": 10,
+    "kzz03088Different": 10,
+    "kzzTopTenPct": "73.19",
+    "chinaAmc03088TopTenPct": "73.01"
+  }
+}
