@@ -1,0 +1,38 @@
+{
+  "reviewedAt": "2026-12-11T17:16:53.433757+00:00",
+  "officialSse": {
+    "url": "https://www.sseinfo.com/services/assortment/historical/",
+    "formatUrl": "https://www.sseinfo.com/services/assortment/market/hqywwd/wdzsjk/c/10800481/files/43b75567ae224148bd576acf11d30bd3.pdf",
+    "targetDayFile": "sh1/20250407/Day.csv",
+    "targetTradeFile": "sh2/20250407/StockTick.csv",
+    "targetReceived": false,
+    "access": "official_subscription"
+  },
+  "dailyArchive": {
+    "url": "https://huggingface.co/datasets/alphat03/Tick-by-Tick-Orders-China",
+    "treeUrl": "https://huggingface.co/datasets/alphat03/Tick-by-Tick-Orders-China/tree/main/202504",
+    "publiclyListedFile": "202504/20250407.7z",
+    "displayedSize": "4.58 GB",
+    "access": "gated_noncommercial_research_no_redistribution",
+    "targetReceived": false
+  },
+  "vendorParquet": {
+    "url": "https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data",
+    "access": "gated_research_use",
+    "targetReceived": false,
+    "fullSessionCertified": false
+  },
+  "zhunData": {
+    "url": "https://docs.zhundata.cn/hist-quotes-api.html#etf-%E6%97%A5%E7%BA%BF%E8%A1%8C%E6%83%85%E6%9F%A5%E8%AF%A2",
+    "access": "api_key_and_subscription",
+    "targetReceived": false
+  },
+  "tencentFieldReference": {
+    "url": "https://github.com/akfamily/akshare/blob/main/akshare/index/index_stock_zh.py",
+    "unit": "10000 CNY",
+    "displayedDecimals": 2,
+    "amountFieldIndex": 8,
+    "volumeFieldIndex": 5,
+    "volumeMultiplier": 100
+  }
+}
