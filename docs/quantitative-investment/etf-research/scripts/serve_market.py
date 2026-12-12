@@ -53,6 +53,7 @@ guard = Lock()
 
 
 ASSETS['/strategy-catalog.json'] = ('strategy-catalog.json', 'application/json')
+ASSETS['/stock-research.json'] = ('stock-research.json', 'application/json')
 ASSETS.update(workbench_assets(SITE))
 
 

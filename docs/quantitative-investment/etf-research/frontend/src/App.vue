@@ -6,7 +6,7 @@ import {datasets,money,v9Enabled} from './domain';
 const PlanEditor=defineAsyncComponent(()=>import('./components/PlanEditor.vue'));
 const route=useRoute(),settings=ref(false),error=ref(''),mobileMenu=ref<HTMLDetailsElement>();
 const mainLinks=[['/','研究总览'],['/market','行情与数据'],['/research','模型回测'],['/compare','组合比较']];
-const moreLinks=[['/etf-expansion','ETF 持仓穿透'],['/entry-hold','入场与持有'],['/policy','政策与市场研究'],['/catalog','策略中心'],[v9Enabled?'/changes/dec11':'/changes/dec10','数据更新对比'],['/reports','研究报告']];
+const moreLinks=[['/etf-expansion','ETF 持仓穿透'],['/stock-research','股票专题'],['/entry-hold','入场与持有'],['/policy','政策与市场研究'],['/catalog','策略中心'],[v9Enabled?'/changes/dec11':'/changes/dec10','数据更新对比'],['/reports','研究报告']];
 const usesPlan=computed(()=>route.meta.usesPlan===true);
 function isSelected(path:string){
   const section=path.startsWith('/changes/')?'/changes':path;

@@ -18,6 +18,7 @@ import {v9Enabled} from './domain';
 const router = createRouter({history:createWebHashHistory(), routes:[
   {path:'/',component:()=>import('./views/Overview.vue'),meta:{title:'研究总览'}},
   {path:'/policy',component:()=>import('./views/PolicyResearch.vue'),meta:{title:'政策与市场研究'}},
+  {path:'/stock-research',component:()=>import('./views/StockResearch.vue'),meta:{title:'股票专题'}},
   {path:'/market',component:()=>import('./views/Market.vue'),meta:{title:'行情与数据'}},
   {path:'/etf-expansion',component:()=>import('./views/EtfExpansion.vue'),meta:{title:'ETF 持仓穿透'}},
   {path:'/catalog',component:()=>import('./views/Catalog.vue'),meta:{title:'策略中心'}},

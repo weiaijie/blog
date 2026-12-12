@@ -1,0 +1,101 @@
+{
+  "sina": {
+    "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh600900&scale=240&ma=no&datalen=700",
+    "requestedAt": "2026-12-12T04:28:18.420272+00:00",
+    "status": 200,
+    "finalUrl": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh600900&scale=240&ma=no&datalen=700",
+    "readyAt": "2026-12-12T04:28:18.721370+00:00",
+    "bytes": 73743,
+    "sha256": "65543d590128b100c24ebecf5f4d572cf62cdf83659ca888ee7da2368f2704bc"
+  },
+  "tencent_initial_rejected": {
+    "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600900,day,2025-01-01,2026-12-11,660",
+    "requestedAt": "2026-12-12T04:28:18.419272+00:00",
+    "status": 200,
+    "finalUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600900,day,2025-01-01,2026-12-11,660",
+    "readyAt": "2026-12-12T04:28:18.680411+00:00",
+    "bytes": 66,
+    "sha256": "bc1d0179c9740b91b736f97224b5ad8dd7188e1ef6c3f7ca30182eaf9ed18e29"
+  },
+  "sohu_initial_failed": {
+    "url": "https://q.stock.sohu.com/hisHq?code=cn_600900&start=20250101&end=20261211&stat=1&order=A&period=d&rt=json",
+    "requestedAt": "2026-12-12T04:28:18.420272+00:00",
+    "status": 500,
+    "error": "HTTP Error 500: Internal Server Error",
+    "readyAt": "2026-12-12T04:28:18.653005+00:00",
+    "bytes": 537,
+    "sha256": "3c264d74770fd706d59c68d90ca1eb893ac379a666ff136f9acc66ca01daec02"
+  },
+  "sse": {
+    "url": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600900?begin=0&end=-1&period=day",
+    "requestedAt": "2026-12-12T04:29:19.963494+00:00",
+    "status": 200,
+    "finalUrl": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/600900?begin=0&end=-1&period=day",
+    "readyAt": "2026-12-12T04:29:20.335666+00:00",
+    "bytes": 314791,
+    "sha256": "dd1e15d0dfb55ef0bc58e793c9be74e6e7626e260ed60d54bd316751f6bb1aa4"
+  },
+  "tencent": {
+    "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600900,day,2025-01-02,2026-12-11,500,",
+    "requestedAt": "2026-12-12T04:29:19.962495+00:00",
+    "status": 200,
+    "finalUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600900,day,2025-01-02,2026-12-11,500,",
+    "readyAt": "2026-12-12T04:29:20.439152+00:00",
+    "bytes": 32349,
+    "sha256": "af9b366017d3a9410e9cdd85d98f4c79e7203324f5e9cc5ab436c45dd3a210f1"
+  },
+  "sohu_2025": {
+    "url": "https://q.stock.sohu.com/hisHq?code=cn_600900&start=20250102&end=20251231&stat=1&order=D&period=d&rt=json",
+    "requestedAt": "2026-12-12T04:29:19.964494+00:00",
+    "status": 200,
+    "finalUrl": "https://q.stock.sohu.com/hisHq?code=cn_600900&start=20250102&end=20251231&stat=1&order=D&period=d&rt=json",
+    "readyAt": "2026-12-12T04:29:20.348357+00:00",
+    "bytes": 22570,
+    "sha256": "667f18904331dab069d8f0ea6149ffd25db41111c93e9efc97b7ca34f4c397fb"
+  },
+  "sohu_2026": {
+    "url": "https://q.stock.sohu.com/hisHq?code=cn_600900&start=20260101&end=20261211&stat=1&order=D&period=d&rt=json",
+    "requestedAt": "2026-12-12T04:29:19.964494+00:00",
+    "status": 503,
+    "error": "HTTP Error 503: Service Temporarily Unavailable",
+    "readyAt": "2026-12-12T04:29:20.272952+00:00",
+    "bytes": 206,
+    "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb"
+  },
+  "financial_2025": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262036.PDF",
+    "requestedAt": "2026-12-12T04:29:20.273486+00:00",
+    "status": 200,
+    "finalUrl": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262036.PDF",
+    "readyAt": "2026-12-12T04:29:20.523268+00:00",
+    "bytes": 1533692,
+    "sha256": "aa0cdb92e3aad81b1e6454594a64cacbcfeb9013b10dd31f47a93a94e7a70f91"
+  },
+  "financial_h1": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534923.PDF",
+    "requestedAt": "2026-12-12T04:29:20.348900+00:00",
+    "status": 200,
+    "finalUrl": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534923.PDF",
+    "readyAt": "2026-12-12T04:29:20.542602+00:00",
+    "bytes": 1296750,
+    "sha256": "738de3b36a31646f344cefaf90b4f149d653c3f68e89f4f8d14bdf02fc9c65a2"
+  },
+  "financial_q3": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648852.PDF",
+    "requestedAt": "2026-12-12T04:29:20.336295+00:00",
+    "status": 200,
+    "finalUrl": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648852.PDF",
+    "readyAt": "2026-12-12T04:29:20.554580+00:00",
+    "bytes": 190821,
+    "sha256": "ba9cad3b152085beb53f5753982e76002c607291738839c42d5dae150a9e179e"
+  },
+  "dividends_control": {
+    "url": "https://emweb.eastmoney.com/PC_HSF10/BonusFinancing/Index?code=SH600900&type=soft",
+    "requestedAt": "2026-12-12T04:29:20.444978+00:00",
+    "status": 200,
+    "finalUrl": "https://emweb.eastmoney.com/PC_HSF10/BonusFinancing/Index?code=SH600900&type=soft",
+    "readyAt": "2026-12-12T04:29:20.517064+00:00",
+    "bytes": 30424,
+    "sha256": "505bfe8d9958206596241bb63264466873c33b9d274fae94ad52f7cb34128d39"
+  }
+}
