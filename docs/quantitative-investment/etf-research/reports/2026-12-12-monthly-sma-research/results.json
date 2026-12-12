@@ -1,0 +1,1477 @@
+{
+  "schemaVersion": 1,
+  "profile": "verified-2026-12-11",
+  "historicalAdmissionPublicAt": "2026-12-12T00:36:11.615072+00:00",
+  "runtimeReleaseManifestSha256": "96cd8f76b0ebade7bab5a41a4a9bc74e5cc2f7cedef1338f3371614d75ebed97",
+  "domesticHistoryStart": "2018-09-14",
+  "end": "2026-12-11",
+  "firstCashMark": "2019-07-01",
+  "firstEligibleOpeningOrder": "2019-07-02",
+  "warmupDomesticSessions": 188,
+  "warmupFirstMonthlySignal": "2019-06-28",
+  "firstMonthlySignalKnownBeforeStart": true,
+  "comparisonSessions": 1809,
+  "verifiedMonthlySignals": 90,
+  "prefixAgreementChecks": 90,
+  "initialCapitalCny": "100000",
+  "officialDividendEvents": {
+    "510300": 8,
+    "511010": 5
+  },
+  "maturedWindowCounts": {
+    "1": 1567,
+    "2": 1324
+  },
+  "fees": {
+    "low": {
+      "commission_rate": "0.0001",
+      "minimum_commission": "5",
+      "slippage_bps": "1",
+      "sell_tax_rate": "0"
+    },
+    "base": {
+      "commission_rate": "0.0003",
+      "minimum_commission": "5",
+      "slippage_bps": "5",
+      "sell_tax_rate": "0"
+    },
+    "high": {
+      "commission_rate": "0.001",
+      "minimum_commission": "5",
+      "slippage_bps": "10",
+      "sell_tax_rate": "0"
+    }
+  },
+  "frozenParity": {
+    "low": {
+      "fixed_50_50_monthly": {
+        "matchingCloses": 1809,
+        "matchingOrders": 82,
+        "worst1y": {
+          "matchingCloses": 244,
+          "matchingOrders": 14
+        },
+        "worst2y": {
+          "matchingCloses": 487,
+          "matchingOrders": 24
+        }
+      },
+      "trend_120": {
+        "matchingCloses": 1809,
+        "matchingOrders": 76,
+        "worst1y": {
+          "matchingCloses": 239,
+          "matchingOrders": 15
+        },
+        "worst2y": {
+          "matchingCloses": 482,
+          "matchingOrders": 21
+        }
+      }
+    },
+    "base": {
+      "fixed_50_50_monthly": {
+        "matchingCloses": 1809,
+        "matchingOrders": 83,
+        "worst1y": {
+          "matchingCloses": 244,
+          "matchingOrders": 14
+        },
+        "worst2y": {
+          "matchingCloses": 487,
+          "matchingOrders": 24
+        }
+      },
+      "trend_120": {
+        "matchingCloses": 1809,
+        "matchingOrders": 75,
+        "worst1y": {
+          "matchingCloses": 239,
+          "matchingOrders": 15
+        },
+        "worst2y": {
+          "matchingCloses": 482,
+          "matchingOrders": 21
+        }
+      }
+    },
+    "high": {
+      "fixed_50_50_monthly": {
+        "matchingCloses": 1809,
+        "matchingOrders": 83,
+        "worst1y": {
+          "matchingCloses": 244,
+          "matchingOrders": 12
+        },
+        "worst2y": {
+          "matchingCloses": 487,
+          "matchingOrders": 25
+        }
+      },
+      "trend_120": {
+        "matchingCloses": 1809,
+        "matchingOrders": 77,
+        "worst1y": {
+          "matchingCloses": 239,
+          "matchingOrders": 15
+        },
+        "worst2y": {
+          "matchingCloses": 482,
+          "matchingOrders": 21
+        }
+      }
+    }
+  },
+  "results": {
+    "low": {
+      "fixed_50_50_monthly": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.221635",
+        "annualized_return": "0.027246732836354510514481635",
+        "max_drawdown": "-0.1969145684762043370688400524",
+        "peak": "2021-02-10",
+        "trough": "2024-02-02",
+        "recovery": "2025-08-29",
+        "trough_to_recovery_sessions": 379,
+        "peak_to_recovery_sessions": 1102,
+        "observed_since_trough_sessions": null,
+        "ending_drawdown": "-0.0989050268978289662163976294",
+        "endingEquity": "122163.5000",
+        "endingCash": "5607.8000",
+        "endingReceivables": "0",
+        "netPnl": "22163.5000",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 82,
+        "filledOrders": 80,
+        "commissions": "400.00",
+        "slippage": "45.7000",
+        "orderReasons": {
+          "cash_limited": 1,
+          "conservative_9pct_buffer": 1,
+          "filled": 80
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 922,
+            "reached": 768,
+            "worstPnl": "-12637.8000",
+            "worstReturn": "-0.126378",
+            "worstStart": "2021-10-29",
+            "worstEnd": "2022-10-31",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 4
+            },
+            "worstAccount": {
+              "start": "2021-10-29",
+              "end": "2022-10-31",
+              "total_return": "-0.126378",
+              "annualized_return": "-0.1258149915931978124110463883",
+              "max_drawdown": "-0.1460612873271101119202385025",
+              "peak": "2021-12-13",
+              "trough": "2022-10-31",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1460612873271101119202385025",
+              "endingEquity": "87362.2000",
+              "endingCash": "6751.3000",
+              "endingReceivables": "0",
+              "netPnl": "-12637.8000",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 14,
+              "filledOrders": 14,
+              "commissions": "70.00",
+              "slippage": "19.8000",
+              "orderReasons": {
+                "filled": 14
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 808,
+            "reached": 503,
+            "worstPnl": "-14438.4000",
+            "worstReturn": "-0.144384",
+            "worstStart": "2021-12-16",
+            "worstEnd": "2023-12-18",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 2,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2021-12-16",
+              "end": "2023-12-18",
+              "total_return": "-0.144384",
+              "annualized_return": "-0.0748570684167845376662212906",
+              "max_drawdown": "-0.144384",
+              "peak": "2021-12-16",
+              "trough": "2023-12-18",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.144384",
+              "endingEquity": "85561.6000",
+              "endingCash": "4306.5000",
+              "endingReceivables": "0",
+              "netPnl": "-14438.4000",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 24,
+              "filledOrders": 24,
+              "commissions": "120.00",
+              "slippage": "19.9000",
+              "orderReasons": {
+                "filled": 24
+              }
+            }
+          }
+        }
+      },
+      "trend_120": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.0763527",
+        "annualized_return": "0.009929278791943425896862503",
+        "max_drawdown": "-0.1944848076894194879620328210",
+        "peak": "2021-02-10",
+        "trough": "2023-08-23",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 799,
+        "ending_drawdown": "-0.0867018058117472584789047611",
+        "endingEquity": "107635.2700",
+        "endingCash": "8286.3700",
+        "endingReceivables": "0",
+        "netPnl": "7635.2700",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 76,
+        "filledOrders": 75,
+        "commissions": "385.44",
+        "slippage": "421.5000",
+        "orderReasons": {
+          "conservative_9pct_buffer": 1,
+          "filled": 75
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 838,
+            "reached": 499,
+            "worstPnl": "-11851.6500",
+            "worstReturn": "-0.1185165",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2022-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2022-02-10",
+              "total_return": "-0.1185165",
+              "annualized_return": "-0.1185926599001246591867244671",
+              "max_drawdown": "-0.1259975",
+              "peak": "2021-02-10",
+              "trough": "2022-01-28",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 4,
+              "ending_drawdown": "-0.1185165",
+              "endingEquity": "88148.3500",
+              "endingCash": "11536.1500",
+              "endingReceivables": "0",
+              "netPnl": "-11851.6500",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 15,
+              "filledOrders": 15,
+              "commissions": "75.15",
+              "slippage": "84.6000",
+              "orderReasons": {
+                "filled": 15
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 634,
+            "reached": 304,
+            "worstPnl": "-15059.3500",
+            "worstReturn": "-0.1505935",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2023-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 2,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2023-02-10",
+              "total_return": "-0.1505935",
+              "annualized_return": "-0.0784189955176159149988994388",
+              "max_drawdown": "-0.1538365",
+              "peak": "2021-02-10",
+              "trough": "2023-02-08",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 2,
+              "ending_drawdown": "-0.1505935",
+              "endingEquity": "84940.6500",
+              "endingCash": "4366.3500",
+              "endingReceivables": "0",
+              "netPnl": "-15059.3500",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 21,
+              "filledOrders": 21,
+              "commissions": "105.15",
+              "slippage": "125.9000",
+              "orderReasons": {
+                "filled": 21
+              }
+            }
+          }
+        }
+      },
+      "monthly_sma_bond": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.1518224",
+        "annualized_return": "0.019161565467885665503007808",
+        "max_drawdown": "-0.1329197439169645812337536628",
+        "peak": "2021-02-10",
+        "trough": "2025-04-07",
+        "recovery": "2026-01-06",
+        "trough_to_recovery_sessions": 184,
+        "peak_to_recovery_sessions": 1186,
+        "observed_since_trough_sessions": null,
+        "ending_drawdown": "-0.0349508888534387186461490614",
+        "endingEquity": "115182.2400",
+        "endingCash": "1640.6400",
+        "endingReceivables": "0",
+        "netPnl": "15182.2400",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 75,
+        "filledOrders": 74,
+        "commissions": "382.12",
+        "slippage": "384.9000",
+        "orderReasons": {
+          "cash_limited": 1,
+          "conservative_9pct_buffer": 1,
+          "filled": 73
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 899,
+            "reached": 502,
+            "worstPnl": "-7304.2400",
+            "worstReturn": "-0.0730424",
+            "worstStart": "2022-08-23",
+            "worstEnd": "2023-08-23",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2022-08-23",
+              "end": "2023-08-23",
+              "total_return": "-0.0730424",
+              "annualized_return": "-0.0730905544843570191211191135",
+              "max_drawdown": "-0.0743191915391101054315782242",
+              "peak": "2022-09-05",
+              "trough": "2023-08-23",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.0743191915391101054315782242",
+              "endingEquity": "92695.7600",
+              "endingCash": "8862.8600",
+              "endingReceivables": "0",
+              "netPnl": "-7304.2400",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 9,
+              "filledOrders": 9,
+              "commissions": "49.74",
+              "slippage": "61.4000",
+              "orderReasons": {
+                "filled": 9
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 733,
+            "reached": 362,
+            "worstPnl": "-8872.8200",
+            "worstReturn": "-0.0887282",
+            "worstStart": "2023-04-07",
+            "worstEnd": "2025-04-07",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 1,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2023-04-07",
+              "end": "2025-04-07",
+              "total_return": "-0.0887282",
+              "annualized_return": "-0.0453640926303571253799062190",
+              "max_drawdown": "-0.0915362614159632575708485073",
+              "peak": "2023-04-18",
+              "trough": "2025-04-07",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.0915362614159632575708485073",
+              "endingEquity": "91127.1800",
+              "endingCash": "5161.0800",
+              "endingReceivables": "0",
+              "netPnl": "-8872.8200",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 23,
+              "filledOrders": 22,
+              "commissions": "111.22",
+              "slippage": "156.7000",
+              "orderReasons": {
+                "conservative_9pct_buffer": 1,
+                "filled": 22
+              }
+            }
+          }
+        }
+      },
+      "monthly_sma_cash": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.1087462",
+        "annualized_return": "0.013958543301269845636386827",
+        "max_drawdown": "-0.1573348483130762605607229939",
+        "peak": "2021-02-10",
+        "trough": "2025-04-07",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 410,
+        "ending_drawdown": "-0.0619538162429968848722560733",
+        "endingEquity": "110874.6200",
+        "endingCash": "68296.5200",
+        "endingReceivables": "0",
+        "netPnl": "10874.6200",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 64,
+        "filledOrders": 63,
+        "commissions": "318.42",
+        "slippage": "284.0000",
+        "orderReasons": {
+          "conservative_9pct_buffer": 1,
+          "filled": 63
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 814,
+            "reached": 501,
+            "worstPnl": "-7517.2900",
+            "worstReturn": "-0.0751729",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2022-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2022-02-10",
+              "total_return": "-0.0751729",
+              "annualized_return": "-0.0752224012985657486693548817",
+              "max_drawdown": "-0.0877559",
+              "peak": "2021-02-10",
+              "trough": "2021-07-27",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 129,
+              "ending_drawdown": "-0.0751729",
+              "endingEquity": "92482.7100",
+              "endingCash": "54176.6100",
+              "endingReceivables": "0",
+              "netPnl": "-7517.2900",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 8,
+              "filledOrders": 8,
+              "commissions": "40.09",
+              "slippage": "24.9000",
+              "orderReasons": {
+                "filled": 8
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 698,
+            "reached": 304,
+            "worstPnl": "-10058.6000",
+            "worstReturn": "-0.100586",
+            "worstStart": "2023-04-07",
+            "worstEnd": "2025-04-07",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 1,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2023-04-07",
+              "end": "2025-04-07",
+              "total_return": "-0.100586",
+              "annualized_return": "-0.0515912167009762999778887953",
+              "max_drawdown": "-0.1033575218998076944165584179",
+              "peak": "2023-04-18",
+              "trough": "2025-04-07",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1033575218998076944165584179",
+              "endingEquity": "89941.4000",
+              "endingCash": "4714.3000",
+              "endingReceivables": "0",
+              "netPnl": "-10058.6000",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 15,
+              "filledOrders": 14,
+              "commissions": "70.00",
+              "slippage": "116.9000",
+              "orderReasons": {
+                "conservative_9pct_buffer": 1,
+                "filled": 14
+              }
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "fixed_50_50_monthly": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.2208248",
+        "annualized_return": "0.027155222201081333552598852",
+        "max_drawdown": "-0.1971937313277978585229900221",
+        "peak": "2021-02-10",
+        "trough": "2024-02-02",
+        "recovery": "2025-08-29",
+        "trough_to_recovery_sessions": 379,
+        "peak_to_recovery_sessions": 1102,
+        "observed_since_trough_sessions": null,
+        "ending_drawdown": "-0.0988491072380256692872932924",
+        "endingEquity": "122082.4800",
+        "endingCash": "5526.7800",
+        "endingReceivables": "0",
+        "netPnl": "22082.4800",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 83,
+        "filledOrders": 81,
+        "commissions": "424.02",
+        "slippage": "134.1000",
+        "orderReasons": {
+          "cash_limited": 1,
+          "conservative_9pct_buffer": 1,
+          "filled": 81
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 919,
+            "reached": 766,
+            "worstPnl": "-12677.7500",
+            "worstReturn": "-0.1267775",
+            "worstStart": "2021-10-29",
+            "worstEnd": "2022-10-31",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 4
+            },
+            "worstAccount": {
+              "start": "2021-10-29",
+              "end": "2022-10-31",
+              "total_return": "-0.1267775",
+              "annualized_return": "-0.1262128432856268183005791481",
+              "max_drawdown": "-0.1459087176783634968522578503",
+              "peak": "2021-12-13",
+              "trough": "2022-10-31",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1459087176783634968522578503",
+              "endingEquity": "87322.2500",
+              "endingCash": "6711.3500",
+              "endingReceivables": "0",
+              "netPnl": "-12677.7500",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 14,
+              "filledOrders": 14,
+              "commissions": "89.85",
+              "slippage": "71.3000",
+              "orderReasons": {
+                "filled": 14
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 806,
+            "reached": 501,
+            "worstPnl": "-14490.8500",
+            "worstReturn": "-0.1449085",
+            "worstStart": "2021-12-16",
+            "worstEnd": "2023-12-18",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 2,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2021-12-16",
+              "end": "2023-12-18",
+              "total_return": "-0.1449085",
+              "annualized_return": "-0.0751400911248317882351049265",
+              "max_drawdown": "-0.1449085",
+              "peak": "2021-12-16",
+              "trough": "2023-12-18",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1449085",
+              "endingEquity": "85509.1500",
+              "endingCash": "4254.0500",
+              "endingReceivables": "0",
+              "netPnl": "-14490.8500",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 24,
+              "filledOrders": 24,
+              "commissions": "136.15",
+              "slippage": "63.8000",
+              "orderReasons": {
+                "filled": 24
+              }
+            }
+          }
+        }
+      },
+      "trend_120": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.061087",
+        "annualized_return": "0.007993944187076909963199313",
+        "max_drawdown": "-0.1993257185647056401415669433",
+        "peak": "2021-02-10",
+        "trough": "2023-08-23",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 799,
+        "ending_drawdown": "-0.0972882670112967535073345483",
+        "endingEquity": "106108.7000",
+        "endingCash": "6759.8000",
+        "endingReceivables": "0",
+        "netPnl": "6108.7000",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 75,
+        "filledOrders": 74,
+        "commissions": "859.01",
+        "slippage": "1357.8000",
+        "orderReasons": {
+          "cash_limited": 1,
+          "conservative_9pct_buffer": 1,
+          "filled": 73
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 821,
+            "reached": 483,
+            "worstPnl": "-12150.7100",
+            "worstReturn": "-0.1215071",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2022-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2022-02-10",
+              "total_return": "-0.1215071",
+              "annualized_return": "-0.1215850462116683916183188064",
+              "max_drawdown": "-0.1285155",
+              "peak": "2021-02-10",
+              "trough": "2022-01-28",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 4,
+              "ending_drawdown": "-0.1215071",
+              "endingEquity": "87849.2900",
+              "endingCash": "11237.0900",
+              "endingReceivables": "0",
+              "netPnl": "-12150.7100",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 15,
+              "filledOrders": 15,
+              "commissions": "182.01",
+              "slippage": "309.3000",
+              "orderReasons": {
+                "filled": 15
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 632,
+            "reached": 271,
+            "worstPnl": "-15506.9000",
+            "worstReturn": "-0.155069",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2023-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 2,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2023-02-10",
+              "total_return": "-0.155069",
+              "annualized_return": "-0.0808517577944393962293918047",
+              "max_drawdown": "-0.158312",
+              "peak": "2021-02-10",
+              "trough": "2023-02-08",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 2,
+              "ending_drawdown": "-0.155069",
+              "endingEquity": "84493.1000",
+              "endingCash": "3918.8000",
+              "endingReceivables": "0",
+              "netPnl": "-15506.9000",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 21,
+              "filledOrders": 21,
+              "commissions": "254.80",
+              "slippage": "456.3000",
+              "orderReasons": {
+                "filled": 21
+              }
+            }
+          }
+        }
+      },
+      "monthly_sma_bond": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.1397761",
+        "annualized_return": "0.017723737362296321039072802",
+        "max_drawdown": "-0.1372981578368120703447870821",
+        "peak": "2021-02-10",
+        "trough": "2025-04-07",
+        "recovery": "2026-06-22",
+        "trough_to_recovery_sessions": 292,
+        "peak_to_recovery_sessions": 1294,
+        "observed_since_trough_sessions": null,
+        "ending_drawdown": "-0.0354674141852224044004865923",
+        "endingEquity": "113977.6100",
+        "endingCash": "436.0100",
+        "endingReceivables": "0",
+        "netPnl": "13977.6100",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 79,
+        "filledOrders": 78,
+        "commissions": "814.31",
+        "slippage": "1180.0000",
+        "orderReasons": {
+          "cash_limited": 2,
+          "conservative_9pct_buffer": 1,
+          "filled": 76
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 865,
+            "reached": 495,
+            "worstPnl": "-7540.2000",
+            "worstReturn": "-0.075402",
+            "worstStart": "2022-08-23",
+            "worstEnd": "2023-08-23",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2022-08-23",
+              "end": "2023-08-23",
+              "total_return": "-0.075402",
+              "annualized_return": "-0.0754516459259654095141283411",
+              "max_drawdown": "-0.0761723798524410494088979200",
+              "peak": "2022-09-05",
+              "trough": "2023-08-23",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.0761723798524410494088979200",
+              "endingEquity": "92459.8000",
+              "endingCash": "8626.9000",
+              "endingReceivables": "0",
+              "netPnl": "-7540.2000",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 9,
+              "filledOrders": 9,
+              "commissions": "127.20",
+              "slippage": "219.9000",
+              "orderReasons": {
+                "filled": 9
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 728,
+            "reached": 316,
+            "worstPnl": "-9293.7400",
+            "worstReturn": "-0.0929374",
+            "worstStart": "2023-04-07",
+            "worstEnd": "2025-04-07",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 1,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2023-04-07",
+              "end": "2025-04-07",
+              "total_return": "-0.0929374",
+              "annualized_return": "-0.0475698866991842226464246904",
+              "max_drawdown": "-0.0952231377870086799717872738",
+              "peak": "2023-04-18",
+              "trough": "2025-04-07",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.0952231377870086799717872738",
+              "endingEquity": "90706.2600",
+              "endingCash": "5109.6600",
+              "endingReceivables": "0",
+              "netPnl": "-9293.7400",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 22,
+              "filledOrders": 21,
+              "commissions": "267.04",
+              "slippage": "460.8000",
+              "orderReasons": {
+                "conservative_9pct_buffer": 1,
+                "filled": 21
+              }
+            }
+          }
+        }
+      },
+      "monthly_sma_cash": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.1015071",
+        "annualized_return": "0.013067036618383848513572845",
+        "max_drawdown": "-0.1593079665336300146411767910",
+        "peak": "2021-02-10",
+        "trough": "2025-04-07",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 410,
+        "ending_drawdown": "-0.0667576999195036047151689149",
+        "endingEquity": "110150.7100",
+        "endingCash": "67572.6100",
+        "endingReceivables": "0",
+        "netPnl": "10150.7100",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 65,
+        "filledOrders": 64,
+        "commissions": "537.49",
+        "slippage": "705.4000",
+        "orderReasons": {
+          "conservative_9pct_buffer": 1,
+          "filled": 64
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 803,
+            "reached": 496,
+            "worstPnl": "-7573.4700",
+            "worstReturn": "-0.0757347",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2022-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2022-02-10",
+              "total_return": "-0.0757347",
+              "annualized_return": "-0.0757845558852168692458321366",
+              "max_drawdown": "-0.0880567",
+              "peak": "2021-02-10",
+              "trough": "2021-07-27",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 129,
+              "ending_drawdown": "-0.0757347",
+              "endingEquity": "92426.5300",
+              "endingCash": "54120.4300",
+              "endingReceivables": "0",
+              "netPnl": "-7573.4700",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 8,
+              "filledOrders": 8,
+              "commissions": "67.97",
+              "slippage": "85.7000",
+              "orderReasons": {
+                "filled": 8
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 698,
+            "reached": 282,
+            "worstPnl": "-10298.3200",
+            "worstReturn": "-0.1029832",
+            "worstStart": "2023-04-07",
+            "worstEnd": "2025-04-07",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 1,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2023-04-07",
+              "end": "2025-04-07",
+              "total_return": "-0.1029832",
+              "annualized_return": "-0.0528550881661797048393450836",
+              "max_drawdown": "-0.1052436230351263602760346537",
+              "peak": "2023-04-18",
+              "trough": "2025-04-07",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1052436230351263602760346537",
+              "endingEquity": "89701.6800",
+              "endingCash": "4474.5800",
+              "endingReceivables": "0",
+              "netPnl": "-10298.3200",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 15,
+              "filledOrders": 14,
+              "commissions": "157.82",
+              "slippage": "269.2000",
+              "orderReasons": {
+                "conservative_9pct_buffer": 1,
+                "filled": 14
+              }
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "fixed_50_50_monthly": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.2191032",
+        "annualized_return": "0.026960595885418737403285614",
+        "max_drawdown": "-0.1973920809233684736017106519",
+        "peak": "2021-02-10",
+        "trough": "2024-02-02",
+        "recovery": "2025-08-29",
+        "trough_to_recovery_sessions": 379,
+        "peak_to_recovery_sessions": 1102,
+        "observed_since_trough_sessions": null,
+        "ending_drawdown": "-0.0985304850589824683088931794",
+        "endingEquity": "121910.3200",
+        "endingCash": "5354.6200",
+        "endingReceivables": "0",
+        "netPnl": "21910.3200",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 83,
+        "filledOrders": 81,
+        "commissions": "524.68",
+        "slippage": "258.0000",
+        "orderReasons": {
+          "cash_limited": 1,
+          "conservative_9pct_buffer": 1,
+          "filled": 81
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 914,
+            "reached": 758,
+            "worstPnl": "-12777.8800",
+            "worstReturn": "-0.1277788",
+            "worstStart": "2021-10-29",
+            "worstEnd": "2022-10-31",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 4
+            },
+            "worstAccount": {
+              "start": "2021-10-29",
+              "end": "2022-10-31",
+              "total_return": "-0.1277788",
+              "annualized_return": "-0.1272100158103068169322917860",
+              "max_drawdown": "-0.1458142487882354392877897497",
+              "peak": "2021-12-13",
+              "trough": "2022-10-31",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1458142487882354392877897497",
+              "endingEquity": "87222.1200",
+              "endingCash": "6967.7200",
+              "endingReceivables": "0",
+              "netPnl": "-12777.8800",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 12,
+              "filledOrders": 12,
+              "commissions": "157.08",
+              "slippage": "127.2000",
+              "orderReasons": {
+                "filled": 12
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 805,
+            "reached": 496,
+            "worstPnl": "-14620.9600",
+            "worstReturn": "-0.1462096",
+            "worstStart": "2021-12-14",
+            "worstEnd": "2023-12-14",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 2,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2021-12-14",
+              "end": "2023-12-14",
+              "total_return": "-0.1462096",
+              "annualized_return": "-0.0760422261611470673376127997",
+              "max_drawdown": "-0.1462096",
+              "peak": "2021-12-14",
+              "trough": "2023-12-14",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1462096",
+              "endingEquity": "85379.0400",
+              "endingCash": "3934.9400",
+              "endingReceivables": "0",
+              "netPnl": "-14620.9600",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 25,
+              "filledOrders": 25,
+              "commissions": "202.46",
+              "slippage": "123.6000",
+              "orderReasons": {
+                "filled": 25
+              }
+            }
+          }
+        }
+      },
+      "trend_120": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.0318849",
+        "annualized_return": "0.004223655320416163193628387",
+        "max_drawdown": "-0.2087664909938617955949255912",
+        "peak": "2021-02-10",
+        "trough": "2023-08-23",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 799,
+        "ending_drawdown": "-0.1166696271236642097013676455",
+        "endingEquity": "103188.4900",
+        "endingCash": "3839.5900",
+        "endingReceivables": "0",
+        "netPnl": "3188.4900",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 77,
+        "filledOrders": 76,
+        "commissions": "2503.02",
+        "slippage": "2512.0000",
+        "orderReasons": {
+          "conservative_9pct_buffer": 1,
+          "filled": 76
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 780,
+            "reached": 462,
+            "worstPnl": "-12753.5400",
+            "worstReturn": "-0.1275354",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2022-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 3,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2022-02-10",
+              "total_return": "-0.1275354",
+              "annualized_return": "-0.1276169257361081676469773544",
+              "max_drawdown": "-0.1335514",
+              "peak": "2021-02-10",
+              "trough": "2022-01-28",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 4,
+              "ending_drawdown": "-0.1275354",
+              "endingEquity": "87246.4600",
+              "endingCash": "10634.2600",
+              "endingReceivables": "0",
+              "netPnl": "-12753.5400",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 15,
+              "filledOrders": 15,
+              "commissions": "576.94",
+              "slippage": "597.4000",
+              "orderReasons": {
+                "filled": 15
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 625,
+            "reached": 233,
+            "worstPnl": "-16356.1000",
+            "worstReturn": "-0.163561",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2023-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 2,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2023-02-10",
+              "total_return": "-0.163561",
+              "annualized_return": "-0.0854855470022566972588053012",
+              "max_drawdown": "-0.166774",
+              "peak": "2021-02-10",
+              "trough": "2023-02-08",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 2,
+              "ending_drawdown": "-0.163561",
+              "endingEquity": "83643.9000",
+              "endingCash": "3479.9000",
+              "endingReceivables": "0",
+              "netPnl": "-16356.1000",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 21,
+              "filledOrders": 21,
+              "commissions": "818.30",
+              "slippage": "859.7000",
+              "orderReasons": {
+                "filled": 21
+              }
+            }
+          }
+        }
+      },
+      "monthly_sma_bond": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.1071315",
+        "annualized_return": "0.013760128002805385540475721",
+        "max_drawdown": "-0.1496173436156077282915745779",
+        "peak": "2021-02-10",
+        "trough": "2025-04-07",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 410,
+        "ending_drawdown": "-0.0573594623483248448999838399",
+        "endingEquity": "110713.1500",
+        "endingCash": "11364.2500",
+        "endingReceivables": "0",
+        "netPnl": "10713.1500",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 75,
+        "filledOrders": 74,
+        "commissions": "2259.51",
+        "slippage": "2235.0000",
+        "orderReasons": {
+          "conservative_9pct_buffer": 1,
+          "filled": 74
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 826,
+            "reached": 478,
+            "worstPnl": "-8005.7100",
+            "worstReturn": "-0.0800571",
+            "worstStart": "2022-08-23",
+            "worstEnd": "2023-08-23",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 3,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2022-08-23",
+              "end": "2023-08-23",
+              "total_return": "-0.0800571",
+              "annualized_return": "-0.0801096761806618277830997138",
+              "max_drawdown": "-0.0800571",
+              "peak": "2022-08-23",
+              "trough": "2023-08-23",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.0800571",
+              "endingEquity": "91994.2900",
+              "endingCash": "8161.3900",
+              "endingReceivables": "0",
+              "netPnl": "-8005.7100",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 9,
+              "filledOrders": 9,
+              "commissions": "400.71",
+              "slippage": "415.6000",
+              "orderReasons": {
+                "filled": 9
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 712,
+            "reached": 212,
+            "worstPnl": "-10269.8700",
+            "worstReturn": "-0.1026987",
+            "worstStart": "2023-04-07",
+            "worstEnd": "2025-04-07",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 1,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2023-04-07",
+              "end": "2025-04-07",
+              "total_return": "-0.1026987",
+              "annualized_return": "-0.0527050034331386255675243802",
+              "max_drawdown": "-0.1040128443611754639470288927",
+              "peak": "2023-04-18",
+              "trough": "2025-04-07",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1040128443611754639470288927",
+              "endingEquity": "89730.1300",
+              "endingCash": "4503.0300",
+              "endingReceivables": "0",
+              "netPnl": "-10269.8700",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 23,
+              "filledOrders": 22,
+              "commissions": "857.97",
+              "slippage": "894.7000",
+              "orderReasons": {
+                "conservative_9pct_buffer": 1,
+                "filled": 22
+              }
+            }
+          }
+        }
+      },
+      "monthly_sma_cash": {
+        "start": "2019-07-01",
+        "end": "2026-12-11",
+        "total_return": "0.0862825",
+        "annualized_return": "0.011175428915818678274261149",
+        "max_drawdown": "-0.1644970294374309943216239801",
+        "peak": "2021-02-10",
+        "trough": "2025-04-07",
+        "recovery": null,
+        "trough_to_recovery_sessions": null,
+        "peak_to_recovery_sessions": null,
+        "observed_since_trough_sessions": 410,
+        "ending_drawdown": "-0.0757131834710383763465892306",
+        "endingEquity": "108628.2500",
+        "endingCash": "66050.1500",
+        "endingReceivables": "0",
+        "netPnl": "8628.2500",
+        "markedEquityIncludesLiquidation": false,
+        "orders": 62,
+        "filledOrders": 61,
+        "commissions": "1328.05",
+        "slippage": "1285.6000",
+        "orderReasons": {
+          "conservative_9pct_buffer": 1,
+          "filled": 61
+        },
+        "maturities": {
+          "1": {
+            "count": 1567,
+            "profitable": 785,
+            "reached": 486,
+            "worstPnl": "-7785.0300",
+            "worstReturn": "-0.0778503",
+            "worstStart": "2021-02-10",
+            "worstEnd": "2022-02-10",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 7,
+              "profitable": 4,
+              "reached4Percent": 2
+            },
+            "worstAccount": {
+              "start": "2021-02-10",
+              "end": "2022-02-10",
+              "total_return": "-0.0778503",
+              "annualized_return": "-0.0779014890696560609293933586",
+              "max_drawdown": "-0.0896867",
+              "peak": "2021-02-10",
+              "trough": "2021-07-27",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 129,
+              "ending_drawdown": "-0.0778503",
+              "endingEquity": "92214.9700",
+              "endingCash": "53908.8700",
+              "endingReceivables": "0",
+              "netPnl": "-7785.0300",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 9,
+              "filledOrders": 9,
+              "commissions": "180.43",
+              "slippage": "162.4000",
+              "orderReasons": {
+                "filled": 9
+              }
+            }
+          },
+          "2": {
+            "count": 1324,
+            "profitable": 695,
+            "reached": 237,
+            "worstPnl": "-10789.4600",
+            "worstReturn": "-0.1078946",
+            "worstStart": "2023-04-07",
+            "worstEnd": "2025-04-07",
+            "worstTies": 1,
+            "nonoverlapping": {
+              "count": 3,
+              "profitable": 1,
+              "reached4Percent": 1
+            },
+            "worstAccount": {
+              "start": "2023-04-07",
+              "end": "2025-04-07",
+              "total_return": "-0.1078946",
+              "annualized_return": "-0.0554498058266440967912708813",
+              "max_drawdown": "-0.1092011346957417555671097202",
+              "peak": "2023-04-18",
+              "trough": "2025-04-07",
+              "recovery": null,
+              "trough_to_recovery_sessions": null,
+              "peak_to_recovery_sessions": null,
+              "observed_since_trough_sessions": 0,
+              "ending_drawdown": "-0.1092011346957417555671097202",
+              "endingEquity": "89210.5400",
+              "endingCash": "4352.9400",
+              "endingReceivables": "0",
+              "netPnl": "-10789.4600",
+              "markedEquityIncludesLiquidation": false,
+              "orders": 14,
+              "filledOrders": 13,
+              "commissions": "472.96",
+              "slippage": "512.1000",
+              "orderReasons": {
+                "conservative_9pct_buffer": 1,
+                "filled": 13
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

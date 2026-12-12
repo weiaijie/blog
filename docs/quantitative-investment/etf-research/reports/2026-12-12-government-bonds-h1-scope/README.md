@@ -39,3 +39,7 @@
 ```sh
 PYTHONPATH=src:scripts python -B reports/2026-12-12-government-bonds-h1-scope/reproduce.py --check
 ```
+
+## 生产工作台与独立读回
+
+北京时间 15:34:08 上线。1440、390、320 像素三种视口均通过现场核对，两个期末的份额、基金净资产和期次持仓可展开。Agent 在证据就绪前一微秒返回待就绪，到实收判定时刻才展示两期。原 9 月自定义入口、股票专题及 v9 接口逐字节对账。后验补齐了同一期中报复算摘要，当前生产库存包含本报告与原件链。 [原工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [两期 Agent](http://10.1.1.120:18766/api/v1/research/etf-expansion/government-bonds-periods) · [部署](deployment.json) · [桌面手机验收](browser-production.json) · [归档与时点后验](inventory-postflight.json) · [GitHub 读回](github-readback.json)

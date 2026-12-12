@@ -1,0 +1,57 @@
+{
+  "scope": "isolated audit sample of exact files observed in normal reads",
+  "observedAt": "2026-12-12T07:24:20.877910+00:00",
+  "captured": {
+    "snapshot": "7673be8e6530f7ea27402db194dad8c7b9fa2ac7afeb43d561f04f1a8d1f68c7",
+    "files": 3786,
+    "new_objects": 1418,
+    "new_bytes": 102923560
+  },
+  "verifiedPaths": 3786,
+  "restored": {
+    "snapshot": "7673be8e6530f7ea27402db194dad8c7b9fa2ac7afeb43d561f04f1a8d1f68c7",
+    "verified_files": 3786,
+    "destination_was_new": true,
+    "activates_services": false
+  },
+  "logicalBytes": 158906337,
+  "readbackByteIdentical": true,
+  "endpoints": {
+    "options": {
+      "path": "/api/v9/backtest/options",
+      "status": 200,
+      "sha256": "9dad8d99f3caf54ae97a84fe306528e7442b4c8978aee61ef87e1feda02247e3"
+    },
+    "change": {
+      "path": "/api/v9/backtest/data-change",
+      "status": 200,
+      "sha256": "76ac33f84d9faa3d2cec6725943affce79aa5af40614e49e590ac081399df07a"
+    },
+    "day": {
+      "path": "/api/v1/research/etf-expansion/day?day=2026-12-11&asOf=2026-12-12T04%3A30%3A00%2B00%3A00",
+      "status": 200,
+      "sha256": "f90067651bc82da56daf7e58b7f7edaf3ecb1d1f49ab15d495f71fccce4a471d"
+    },
+    "stock": {
+      "path": "/stock-research.json",
+      "status": 200,
+      "sha256": "f8dc7e2fda3f94d9eaee581dc415f3adc893be472f825b84a1f90ce9e9732e64"
+    }
+  },
+  "stockCli": {
+    "sha256": "f8dc7e2fda3f94d9eaee581dc415f3adc893be472f825b84a1f90ce9e9732e64",
+    "sessions": 471,
+    "through": "2026-12-11",
+    "cases": 2,
+    "candlesLatest": [
+      "2026-12-11",
+      30.48,
+      30.79,
+      30.31,
+      30.64
+    ]
+  },
+  "maturityWindows": 22,
+  "scheduledPrices": 7,
+  "reconciledPrices": 12
+}

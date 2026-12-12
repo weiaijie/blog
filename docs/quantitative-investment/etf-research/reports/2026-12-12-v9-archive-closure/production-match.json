@@ -1,0 +1,87 @@
+{
+  "observedAt": "2026-12-12T07:23:08.958738+00:00",
+  "stockCli": {
+    "sha256": "f8dc7e2fda3f94d9eaee581dc415f3adc893be472f825b84a1f90ce9e9732e64",
+    "sessions": 471,
+    "through": "2026-12-11",
+    "cases": 2,
+    "candlesLatest": [
+      "2026-12-11",
+      30.48,
+      30.79,
+      30.31,
+      30.64
+    ]
+  },
+  "endpoints": {
+    "options": {
+      "path": "/api/v9/backtest/options",
+      "status": 200,
+      "sha256": "9dad8d99f3caf54ae97a84fe306528e7442b4c8978aee61ef87e1feda02247e3"
+    },
+    "change": {
+      "path": "/api/v9/backtest/data-change",
+      "status": 200,
+      "sha256": "76ac33f84d9faa3d2cec6725943affce79aa5af40614e49e590ac081399df07a"
+    },
+    "day": {
+      "path": "/api/v1/research/etf-expansion/day?day=2026-12-11&asOf=2026-12-12T04%3A30%3A00%2B00%3A00",
+      "status": 200,
+      "sha256": "f90067651bc82da56daf7e58b7f7edaf3ecb1d1f49ab15d495f71fccce4a471d"
+    },
+    "stock": {
+      "path": "/stock-research.json",
+      "status": 200,
+      "sha256": "f8dc7e2fda3f94d9eaee581dc415f3adc893be472f825b84a1f90ce9e9732e64"
+    }
+  },
+  "scenarios": 11,
+  "maturityWindows": 22,
+  "through": "2026-12-11",
+  "dailyPhases": {
+    "close": {
+      "state": "captured",
+      "coverage": "partial",
+      "dueAt": "2026-12-11T17:30:00+08:00",
+      "readyAt": "2026-12-11T09:30:03.209044+00:00",
+      "receipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603"
+    },
+    "register": {
+      "state": "captured",
+      "coverage": "partial",
+      "dueAt": "2026-12-12T08:15:00+08:00",
+      "readyAt": "2026-12-12T00:15:00.830290+00:00",
+      "receipt": "etf-expansion-2026-12-11-register-20261212T001500Z-3235095b"
+    }
+  },
+  "scheduledPrices": 7,
+  "reconciledPrices": 12,
+  "published": {
+    "profile": "verified-2026-12-11",
+    "fundCodes": [
+      "159920",
+      "510300",
+      "511010",
+      "513500"
+    ],
+    "observedAt": "2026-12-12T00:36:11.615072+00:00",
+    "sourceSha256": "7c92ae36d807c0f9ac2a0de8586ea07078cf02c7e86e3df5f7ab6692755c38ce",
+    "readbackSha256": "cda39d2bd762a66ea73078ea3e8fea5a3c33feadc40561eb2ab347acb791664a",
+    "runtimeReleaseManifestSha256": "96cd8f76b0ebade7bab5a41a4a9bc74e5cc2f7cedef1338f3371614d75ebed97"
+  },
+  "paths": 3786,
+  "bytes": 158906337,
+  "missingFromArchive": [
+    "config/etf_backtest_v9.json",
+    "config/etf_expansion_day_evidence.json",
+    "reports/2026-12-11-dec10-version-change/comparison.json",
+    "scripts/etf_cross_border_timing.py",
+    "scripts/etf_expansion_government_bonds.py"
+  ],
+  "productionHandlersByteIdentical": true,
+  "productionWorkbenchAssetInventory": {
+    "files": 34,
+    "logicalBytes": 1470222,
+    "sha256": "6d46ac81e40e35e23fa66c9cb5a0bfdedfb3381cc8169e7be5953911db7bf0ef"
+  }
+}

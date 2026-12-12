@@ -1,0 +1,31 @@
+test_active_workbench_build_is_captured_from_its_manifest (test_evidence_archive.ArchiveTests.test_active_workbench_build_is_captured_from_its_manifest) ... ok
+test_automatic_archive_restores_an_active_backtest_release_marker (test_evidence_archive.ArchiveTests.test_automatic_archive_restores_an_active_backtest_release_marker) ... ok
+test_changed_snapshot_manifest_rejected (test_evidence_archive.ArchiveTests.test_changed_snapshot_manifest_rejected) ... ok
+test_compare_reports_conflict_without_write (test_evidence_archive.ArchiveTests.test_compare_reports_conflict_without_write) ... ok
+test_compressed_manifest_is_not_published_when_commit_is_interrupted (test_evidence_archive.ArchiveTests.test_compressed_manifest_is_not_published_when_commit_is_interrupted) ... ok
+test_compressed_manifest_preserves_identity_and_restores_alongside_legacy (test_evidence_archive.ArchiveTests.test_compressed_manifest_preserves_identity_and_restores_alongside_legacy) ... ok
+test_corrupt_object_rejected_before_destination_created (test_evidence_archive.ArchiveTests.test_corrupt_object_rejected_before_destination_created) ... ok
+test_delta_hashes_shared_objects_once_and_checks_all_path_sizes (test_evidence_archive.ArchiveTests.test_delta_hashes_shared_objects_once_and_checks_all_path_sizes) ... ok
+test_destination_conflict_no_overwrite (test_evidence_archive.ArchiveTests.test_destination_conflict_no_overwrite) ... ok
+test_explicit_archive_reproduces_with_only_archived_module_dependencies (test_evidence_archive.ArchiveTests.test_explicit_archive_reproduces_with_only_archived_module_dependencies) ... ok
+test_incomplete_object_is_never_published (test_evidence_archive.ArchiveTests.test_incomplete_object_is_never_published) ... ok
+test_incremental_and_new_directory_restore (test_evidence_archive.ArchiveTests.test_incremental_and_new_directory_restore) ... ok
+test_interrupted_capture_never_creates_a_complete_snapshot (test_evidence_archive.ArchiveTests.test_interrupted_capture_never_creates_a_complete_snapshot) ... ok
+test_malicious_paths_rejected (test_evidence_archive.ArchiveTests.test_malicious_paths_rejected) ... ok
+test_mirror_keeps_exact_manifest_and_reuses_objects_after_interruption (test_evidence_archive.ArchiveTests.test_mirror_keeps_exact_manifest_and_reuses_objects_after_interruption) ... ok
+test_mirror_preflight_counts_inodes_without_writing (test_evidence_archive.ArchiveTests.test_mirror_preflight_counts_inodes_without_writing) ... ok
+test_mirror_rejects_corrupt_or_undersized_destination (test_evidence_archive.ArchiveTests.test_mirror_rejects_corrupt_or_undersized_destination) ... ok
+test_missing_object_rejected (test_evidence_archive.ArchiveTests.test_missing_object_rejected) ... ok
+test_new_snapshot_formats_require_review_and_seal (test_evidence_archive.ArchiveTests.test_new_snapshot_formats_require_review_and_seal) ... ok
+test_private_runtime_file_blocked (test_evidence_archive.ArchiveTests.test_private_runtime_file_blocked) ... ok
+test_public_observation_catalog_restores_its_packs_and_readback (test_evidence_archive.ArchiveTests.test_public_observation_catalog_restores_its_packs_and_readback) ... ok
+test_restore_checks_capacity_before_creating_destination (test_evidence_archive.ArchiveTests.test_restore_checks_capacity_before_creating_destination) ... ok
+test_restore_preflight_counts_output_files_and_missing_directories (test_evidence_archive.ArchiveTests.test_restore_preflight_counts_output_files_and_missing_directories) ... ok
+test_snapshot_delta_counts_reused_bytes_once_and_preserves_old_objects (test_evidence_archive.ArchiveTests.test_snapshot_delta_counts_reused_bytes_once_and_preserves_old_objects) ... ok
+test_store_inside_project_rejected (test_evidence_archive.ArchiveTests.test_store_inside_project_rejected) ... ok
+test_symlink_rejected (test_evidence_archive.ArchiveTests.test_symlink_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.210s
+
+OK

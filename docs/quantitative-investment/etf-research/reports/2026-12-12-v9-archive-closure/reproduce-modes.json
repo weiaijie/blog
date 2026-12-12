@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-12T07:31:47.890341+00:00",
+  "reproduceSha256": "0da585be8f78c7d1b022b4177f19bfed3f8ef091409b4b4638b3600f23d79539",
+  "tests": [
+    {
+      "case": "historical_source",
+      "passed": true,
+      "exitCode": 0,
+      "verifiedPaths": 3786,
+      "logicalBytes": 158906337,
+      "snapshot": "cc53b14d45998eb4763a2c536deeb2948781ca347117ae0bf83b05f566864040",
+      "inventoryPhase": "preflight",
+      "archiveModuleSha256": "e1a749e4f68a09afbf50af31cbd43a64e0f5d3a1b02c7c5ad8a4edac8c0ff1a5",
+      "endpointCount": 4,
+      "stockCliVerified": true
+    },
+    {
+      "case": "postflight_source",
+      "passed": true,
+      "exitCode": 0,
+      "verifiedPaths": 3786,
+      "logicalBytes": 158909960,
+      "snapshot": "5b4be63593236359eea184a06e58ec1abae82233fb11bb1355c02ac4f7fc367f",
+      "inventoryPhase": "postflight",
+      "archiveModuleSha256": "19cd119592f78f8ee649d6d4519b525b16015f4d6743c98da47f7e2850a4b569",
+      "endpointCount": 4,
+      "stockCliVerified": true
+    },
+    {
+      "case": "reject_old_module_in_postflight",
+      "passed": true,
+      "exitCode": 1,
+      "rejectedFile": "evidence_archive.py",
+      "rejectedBy": "published_checksum"
+    },
+    {
+      "case": "reject_new_module_in_historical",
+      "passed": true,
+      "exitCode": 1,
+      "rejectedFile": "evidence_archive.py",
+      "rejectedBy": "published_checksum"
+    }
+  ]
+}
