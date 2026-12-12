@@ -1,0 +1,918 @@
+{
+  "schemaVersion": 1,
+  "through": "2026-12-11",
+  "inputsAsOf": "2026-12-12T08:54:10.278143+00:00",
+  "capitalCny": "100000",
+  "feeScenario": "base",
+  "jointWindowCount": 2213,
+  "targetAnnualized": "0.04",
+  "holdingPeriodDrawdownThreshold": "0.15",
+  "thresholdScope": "retrospective_strictly_beyond_holding_period",
+  "nonOverlappingRule": "earliest_mature_start_then_next_start_strictly_after_previous_end",
+  "sourcesSha256": {
+    "reports/2026-12-12-next-cohort-paired-target/reproduce.py": "51f2d02f052241871eb092e3a25e7f98754c68b80da05c6b95bf66717788bbfa",
+    "reports/2026-12-12-next-cohort-paired-target/windows.json": "fc2dd0c40941ff875fbe420dbc540bfadae54f8bf475b13200376e20ac65e3b5",
+    "reports/2026-12-12-next-cohort-paired-target/summary.json": "8c5bbc352b05d69ef4270b6917901cbb565a2bd135431d7f572a66293efe5fe2",
+    "config/research.json": "6d53fe70951d0bd0418c358124d732714540e6d1605d12ea0c26d2236e5b76fc",
+    "scripts/compare_three_markets.py": "f012b7f3c17b21c28b34eb9b384fbcf4f4d15290e9a38857c9c5eb60af2dcba6"
+  },
+  "windowsSha256": "56cd3e35e64bbe577f1bdedeb74073b697cce8ab0dfcfeef8599f4a8c9f1c0d5",
+  "comparisons": {
+    "hang_seng_tech": {
+      "1": {
+        "status": "mature",
+        "eligibleWindows": 486,
+        "allStarts": {
+          "windows": 486,
+          "sides": {
+            "candidate": {
+              "reached": 275,
+              "breached": 179,
+              "deepestDrawdownRecovered": 181,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 321,
+              "breached": 0,
+              "deepestDrawdownRecovered": 240,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 275,
+              "candidateOnly": 0,
+              "referenceOnly": 46,
+              "neither": 165
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 179,
+              "referenceOnly": 0,
+              "neither": 307
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 486
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 486
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 2,
+          "sides": {
+            "candidate": {
+              "reached": 2,
+              "breached": 0,
+              "deepestDrawdownRecovered": 2,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 2,
+              "breached": 0,
+              "deepestDrawdownRecovered": 2,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 2,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            }
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2024-12-11"
+            },
+            {
+              "start": "2024-12-12",
+              "end": "2025-12-12"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2024-12-12",
+                "end": "2025-12-12",
+                "max_drawdown": "-0.1233206422556601856630571347"
+              },
+              {
+                "start": "2023-12-11",
+                "end": "2024-12-11",
+                "max_drawdown": "-0.1006234280850982616417873951"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2024-12-12",
+                "end": "2025-12-12",
+                "max_drawdown": "-0.0868870909392640937933940040"
+              },
+              {
+                "start": "2023-12-11",
+                "end": "2024-12-11",
+                "max_drawdown": "-0.0696258822847006918637354626"
+              }
+            ]
+          }
+        }
+      },
+      "2": {
+        "status": "mature",
+        "eligibleWindows": 243,
+        "allStarts": {
+          "windows": 243,
+          "sides": {
+            "candidate": {
+              "reached": 191,
+              "breached": 177,
+              "deepestDrawdownRecovered": 50,
+              "reachedAndBreached": 125,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 125
+            },
+            "reference": {
+              "reached": 218,
+              "breached": 0,
+              "deepestDrawdownRecovered": 127,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 191,
+              "candidateOnly": 0,
+              "referenceOnly": 27,
+              "neither": 25
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 177,
+              "referenceOnly": 0,
+              "neither": 66
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 125,
+              "referenceOnly": 0,
+              "neither": 118
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 125,
+              "referenceOnly": 0,
+              "neither": 118
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "sides": {
+            "candidate": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 1,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            }
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2025-12-11"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2023-12-11",
+                "end": "2025-12-11",
+                "max_drawdown": "-0.1229580826002382298912503739"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2023-12-11",
+                "end": "2025-12-11",
+                "max_drawdown": "-0.0864053260223790273645981343"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "long_government": {
+      "1": {
+        "status": "mature",
+        "eligibleWindows": 415,
+        "allStarts": {
+          "windows": 415,
+          "sides": {
+            "candidate": {
+              "reached": 341,
+              "breached": 0,
+              "deepestDrawdownRecovered": 216,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 343,
+              "breached": 0,
+              "deepestDrawdownRecovered": 210,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 341,
+              "candidateOnly": 0,
+              "referenceOnly": 2,
+              "neither": 72
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 415
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 415
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 415
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 2,
+          "sides": {
+            "candidate": {
+              "reached": 2,
+              "breached": 0,
+              "deepestDrawdownRecovered": 0,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 2,
+              "breached": 0,
+              "deepestDrawdownRecovered": 0,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 2,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            }
+          },
+          "intervals": [
+            {
+              "start": "2024-03-28",
+              "end": "2025-03-28"
+            },
+            {
+              "start": "2025-03-31",
+              "end": "2026-03-31"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2024-03-28",
+                "end": "2025-03-28",
+                "max_drawdown": "-0.0631514699868852288946850164"
+              },
+              {
+                "start": "2025-03-31",
+                "end": "2026-03-31",
+                "max_drawdown": "-0.0491595499428318942081607650"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2024-03-28",
+                "end": "2025-03-28",
+                "max_drawdown": "-0.0678968832796199506783069673"
+              },
+              {
+                "start": "2025-03-31",
+                "end": "2026-03-31",
+                "max_drawdown": "-0.0355913956879968567073513606"
+              }
+            ]
+          }
+        }
+      },
+      "2": {
+        "status": "mature",
+        "eligibleWindows": 172,
+        "allStarts": {
+          "windows": 172,
+          "sides": {
+            "candidate": {
+              "reached": 138,
+              "breached": 0,
+              "deepestDrawdownRecovered": 124,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 132,
+              "breached": 0,
+              "deepestDrawdownRecovered": 124,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 132,
+              "candidateOnly": 6,
+              "referenceOnly": 0,
+              "neither": 34
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 172
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 172
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 172
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "sides": {
+            "candidate": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 1,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            }
+          },
+          "intervals": [
+            {
+              "start": "2024-03-28",
+              "end": "2026-03-30"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2024-03-28",
+                "end": "2026-03-30",
+                "max_drawdown": "-0.0631514699868852288946850164"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2024-03-28",
+                "end": "2026-03-30",
+                "max_drawdown": "-0.0804135931925508832135210624"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gold": {
+      "1": {
+        "status": "mature",
+        "eligibleWindows": 486,
+        "allStarts": {
+          "windows": 486,
+          "sides": {
+            "candidate": {
+              "reached": 426,
+              "breached": 0,
+              "deepestDrawdownRecovered": 270,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 414,
+              "breached": 0,
+              "deepestDrawdownRecovered": 210,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 414,
+              "candidateOnly": 12,
+              "referenceOnly": 0,
+              "neither": 60
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 486
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 486
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 486
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 2,
+          "sides": {
+            "candidate": {
+              "reached": 2,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 2,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 2,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 2
+            }
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2024-12-11"
+            },
+            {
+              "start": "2024-12-12",
+              "end": "2025-12-12"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2023-12-11",
+                "end": "2024-12-11",
+                "max_drawdown": "-0.0582920307690949892784755170"
+              },
+              {
+                "start": "2024-12-12",
+                "end": "2025-12-12",
+                "max_drawdown": "-0.0406225839191001686782749768"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2023-12-11",
+                "end": "2024-12-11",
+                "max_drawdown": "-0.0677702327105282818929124424"
+              },
+              {
+                "start": "2024-12-12",
+                "end": "2025-12-12",
+                "max_drawdown": "-0.0485314"
+              }
+            ]
+          }
+        }
+      },
+      "2": {
+        "status": "mature",
+        "eligibleWindows": 243,
+        "allStarts": {
+          "windows": 243,
+          "sides": {
+            "candidate": {
+              "reached": 224,
+              "breached": 0,
+              "deepestDrawdownRecovered": 192,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 203,
+              "breached": 0,
+              "deepestDrawdownRecovered": 195,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 203,
+              "candidateOnly": 21,
+              "referenceOnly": 0,
+              "neither": 19
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 243
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 243
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 243
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "sides": {
+            "candidate": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 1,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 1,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            }
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2025-12-11"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2023-12-11",
+                "end": "2025-12-11",
+                "max_drawdown": "-0.0582920307690949892784755170"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2023-12-11",
+                "end": "2025-12-11",
+                "max_drawdown": "-0.0805560829562894079730653208"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nasdaq_100": {
+      "1": {
+        "status": "mature",
+        "eligibleWindows": 168,
+        "allStarts": {
+          "windows": 168,
+          "sides": {
+            "candidate": {
+              "reached": 168,
+              "breached": 0,
+              "deepestDrawdownRecovered": 136,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 151,
+              "breached": 0,
+              "deepestDrawdownRecovered": 151,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 151,
+              "candidateOnly": 17,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 168
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 168
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 168
+            }
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "sides": {
+            "candidate": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 0,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            },
+            "reference": {
+              "reached": 1,
+              "breached": 0,
+              "deepestDrawdownRecovered": 0,
+              "reachedAndBreached": 0,
+              "reachedAndBreachedRecovered": 0,
+              "reachedAndBreachedUnrecovered": 0
+            }
+          },
+          "crossSide": {
+            "reached": {
+              "both": 1,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 0
+            },
+            "breached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreached": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            },
+            "reachedAndBreachedUnrecovered": {
+              "both": 0,
+              "candidateOnly": 0,
+              "referenceOnly": 0,
+              "neither": 1
+            }
+          },
+          "intervals": [
+            {
+              "start": "2025-04-08",
+              "end": "2026-04-08"
+            }
+          ],
+          "byDeepestDrawdown": {
+            "candidate": [
+              {
+                "start": "2025-04-08",
+                "end": "2026-04-08",
+                "max_drawdown": "-0.0806997180295529421330515243"
+              }
+            ],
+            "reference": [
+              {
+                "start": "2025-04-08",
+                "end": "2026-04-08",
+                "max_drawdown": "-0.0664761293935872686353278051"
+              }
+            ]
+          }
+        }
+      },
+      "2": {
+        "status": "insufficient_mature_windows",
+        "eligibleWindows": 0,
+        "allStarts": null,
+        "nonOverlapping": null
+      }
+    }
+  }
+}
