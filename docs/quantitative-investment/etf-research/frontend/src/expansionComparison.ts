@@ -98,7 +98,7 @@ export function matchesDrawdownWindow(
   });
 }
 
-function matchesReplayWindow(window:WorstWindow, comparison:string, duration:Horizon,
+export function matchesReplayWindow(window:WorstWindow, comparison:string, duration:Horizon,
   start:string|undefined, end:string|undefined) {
   const name = typeof window.comparison === 'string' ? window.comparison : window.comparison?.name;
   if (name !== comparison || Number(window.duration) !== duration || window.start !== start || window.end !== end)

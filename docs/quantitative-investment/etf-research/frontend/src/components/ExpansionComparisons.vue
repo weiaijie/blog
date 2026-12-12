@@ -10,6 +10,7 @@ import {
 } from '../expansionComparison';
 import type {Line} from './Chart.vue';
 import ExpansionRecovery from './ExpansionRecovery.vue';
+import ExpansionPilotPairs from './ExpansionPilotPairs.vue';
 
 type ReplayKind = 'worst'|ComparisonSide;
 
@@ -165,6 +166,7 @@ onBeforeUnmount(()=>{
       <h2 id="expansion-comparison-title" tabindex="-1">候选回测对照</h2>
       <a :href="comparisonsEndpoint" target="_blank" rel="noopener">Agent 对照 JSON ↗</a>
     </div>
+    <ExpansionPilotPairs />
     <p v-if="loading" class="muted" role="status">正在载入同起点回测…</p>
     <p v-else-if="error" role="alert">{{error}} <el-button @click="load">重试</el-button></p>
     <template v-else-if="report">

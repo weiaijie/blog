@@ -61,15 +61,15 @@ const attemptStates:Record<string,string> = {
   evidence_collected:'已收证据', failed:'失败', unsealed:'待封存', unsealed_as_of:'此时点待封存', invalid_receipt:'回执完整性异常',
 };
 
-function focusComparison() {
-  const heading = document.getElementById('expansion-comparison-title');
+function focusHeading(id:string) {
+  const heading = document.getElementById(id);
   heading?.focus({preventScroll:true});
   heading?.scrollIntoView({block:'start'});
 }
 
 function openComparison(pairId:string) {
   comparisons.value?.selectCase(pairId);
-  focusComparison();
+  focusHeading('expansion-comparison-title');
 }
 
 async function loadEvidence(asOf = '') {
@@ -152,7 +152,10 @@ onBeforeUnmount(() => {
       <h1>ETF 扩容与持仓穿透</h1>
       <p>查看每只基金公开披露的持仓，核对同期指数成分，计算多只 ETF 的重复敞口。</p>
     </div>
-    <el-button @click="focusComparison">看候选回测对照</el-button>
+    <div class="actions">
+      <el-button @click="focusHeading('expansion-comparison-title')">看候选回测对照</el-button>
+      <el-button @click="focusHeading('expansion-pilot-pairs-title')">看首批候选续接</el-button>
+    </div>
   </div>
 
   <ExpansionQualifications @compare="openComparison" />
