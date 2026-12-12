@@ -38,6 +38,10 @@ type Report = Clocks & {
   openingHaltReportPath?:string;
 };
 type Availability = Clocks & {status:'not_yet_available'};
+type WorstIndex = Clocks & {
+  status:'verified'; publishedAt:string; windowEndpoint:string;
+  windows:Record<string,Record<Horizon,{worst:{start:string; end:string}}|null>>;
+};
 type Kind = 'latest'|'worst';
 type Replay = WorstWindow & Clocks & {status:'verified'; kind:Kind; summary:Record<ComparisonSide,Outcome>};
 type Selection = {pair:Pair; years:Horizon; kind:Kind};
@@ -50,11 +54,12 @@ const windowId = next ? 'expansion-next-window' : 'expansion-pilot-window';
 const label = next ? '次批候选' : '首批候选';
 const reportEndpoint = expansionAPI+(next ? '/next-pairs' : '/pilot-pairs');
 const windowEndpoint = expansionAPI+(next ? '/next-pair-window' : '/pilot-pair-window');
+const worstEndpoint = expansionAPI+'/next-worst';
+const worstWindowEndpoint = expansionAPI+'/next-worst-window';
 const github = 'https://github.com/weiaijie/blog/blob/redesign-pc/docs/quantitative-investment/etf-research/';
 const horizons = [1,2] as const;
 const sides = ['candidate','reference'] as const;
 const kinds = [{id:'latest',label:'本次新增窗口'},{id:'worst',label:'候选最差窗口'}] as const;
-const availableKinds = next ? kinds.slice(0,1) : kinds;
 const benchmarks:Record<string,string> = {
   domestic_stock:'沪深300＋五年国债', hong_kong_stock:'恒生指数＋五年国债', us_stock:'标普500＋五年国债',
 };
@@ -76,6 +81,8 @@ const pnl = (value:Numeric) => pnlFormatter.format(Number(value));
 const signed = (value:number) => value>0 ? '+'+value : String(value);
 const Chart = defineAsyncComponent(()=>import('./Chart.vue'));
 const response = shallowRef<Report|Availability>();
+const worstIndex = shallowRef<WorstIndex|Availability>();
+const worstError = ref('');
 const replay = shallowRef<Replay>();
 const selected = shallowRef<Selection>();
 const loading = ref(true);
@@ -83,11 +90,13 @@ const replayLoading = ref(false);
 const error = ref('');
 const replayError = ref('');
 let reportRequest:AbortController|undefined;
+let worstRequest:AbortController|undefined;
 let windowRequest:AbortController|undefined;
 
 const report = computed(()=>response.value?.status==='verified' ? response.value : undefined);
 const agentQuery = computed(()=>response.value ? {asOf:response.value.asOf,observedAt:response.value.observedAt} : undefined);
 const agentUrl = computed(()=>agentQuery.value ? reportEndpoint+'?'+new URLSearchParams(agentQuery.value) : reportEndpoint);
+const worstAgentUrl = computed(()=>worstEndpoint+'?'+new URLSearchParams(agentQuery.value));
 const additions = computed(()=>report.value?.pairs.flatMap(pair=>horizons.flatMap(years=>pair.sides.candidate[years].newWindows)) ?? []);
 const groups = computed<{key:string; pair?:Pair; nasdaq?:boolean}[]>(()=>{
   const current = report.value;
@@ -132,7 +141,20 @@ function sideName(pair:Pair,side:ComparisonSide) {
 function pairedUrl(pair:Pair,years:Horizon,kind:Kind) {
   const query = new URLSearchParams({...agentQuery.value,case:pair.name,years:String(years)});
   if (!next) query.set('kind',kind);
-  return windowEndpoint+'?'+query;
+  return (next && kind==='worst' ? worstWindowEndpoint : windowEndpoint)+'?'+query;
+}
+function availableKinds(pair:Pair,years:Horizon) {
+  return kinds.filter(({id})=>id==='latest' ? pair.sides.candidate[years].newWindows.length>0
+    : !next || (worstIndex.value?.status==='verified' && worstIndex.value.windows[pair.name]?.[years]?.worst));
+}
+function matchesWorstIndex(index:WorstIndex,current:Report) {
+  if (!index.publishedAt || index.windowEndpoint!==worstWindowEndpoint || !index.windows) return false;
+  return current.pairs.every(pair=>horizons.every(years=>{
+    const row = index.windows[pair.name]?.[years];
+    const period = pair.sides.candidate[years].after;
+    if (!period.count) return row===null;
+    return !!row?.worst && row.worst.start===period.worstStart && row.worst.end===period.worstEnd;
+  }));
 }
 function selectedHere(pair:Pair,years:Horizon) {
   return selected.value?.pair.name===pair.name && selected.value.years===years;
@@ -153,6 +175,9 @@ function metricDelta(before:number|undefined,after:number|undefined) {
 
 async function load() {
   reportRequest?.abort();
+  worstRequest?.abort();
+  worstIndex.value = undefined;
+  worstError.value = '';
   resetReplay();
   const request = new AbortController();
   reportRequest = request;
@@ -169,10 +194,29 @@ async function load() {
       throw Error(label+'续接报告的字段不完整。');
     }
     response.value = data;
+    if (next && data.status==='verified') void loadWorstIndex(data);
   } catch (reason) {
     if (!request.signal.aborted) error.value = reason instanceof Error ? reason.message : label+'续接报告读取失败。';
   } finally {
     if (!request.signal.aborted) loading.value = false;
+  }
+}
+
+async function loadWorstIndex(current:Report) {
+  worstRequest?.abort();
+  const request = new AbortController();
+  worstRequest = request;
+  worstError.value = '';
+  try {
+    const data = await getJson<WorstIndex|Availability>(worstAgentUrl.value,request.signal);
+    if (request.signal.aborted) return;
+    if (data.asOf!==current.asOf || data.through!==current.through || data.observedAt!==current.observedAt ||
+        (data.status!=='not_yet_available' && (data.status!=='verified' || !matchesWorstIndex(data,current)))) {
+      throw Error('最差窗口索引与候选续接报告不一致。');
+    }
+    worstIndex.value = data;
+  } catch (reason) {
+    if (!request.signal.aborted) worstError.value = reason instanceof Error ? reason.message : '最差窗口索引读取失败。';
   }
 }
 
@@ -190,6 +234,9 @@ async function loadReplay(pair:Pair,years:Horizon,kind:Kind) {
     const data = await getJson<Replay>(pairedUrl(pair,years,kind),request.signal);
     if (request.signal.aborted) return;
     if (data.status!=='verified' || data.kind!==kind || data.through!==current.through ||
+      (next && kind==='worst' && (worstIndex.value?.status!=='verified' ||
+        data.asOf!==current.asOf || data.observedAt!==current.observedAt ||
+        Number(data.summary?.candidate?.pnl)!==Number(period.after.worstPnl))) ||
       !matchesReplayWindow(data,pair.name,years,expected.start,expected.end) ||
       !sides.every(id=>data.summary?.[id]?.start===data.start && data.summary[id].end===data.end && Array.isArray(data.orders?.[id]))) {
       throw Error('同窗回放与已封存报告的日期或账户口径不一致。');
@@ -210,6 +257,7 @@ async function loadReplay(pair:Pair,years:Horizon,kind:Kind) {
 onMounted(load);
 onBeforeUnmount(()=>{
   reportRequest?.abort();
+  worstRequest?.abort();
   windowRequest?.abort();
 });
 </script>
@@ -232,6 +280,12 @@ onBeforeUnmount(()=>{
         {{report.settings.feeScenario==='base'?'基准费用':report.settings.feeScenario}}、
         {{report.settings.rebalance==='monthly'?'月度再平衡':report.settings.rebalance}}，
         净年化目标 {{fraction(report.settings.annualTarget)}}。滚动窗口可重叠。</p>
+      <p v-if="worstIndex?.status==='verified'" class="muted">
+        最差期按候选期末净盈亏最低选取，基准使用相同起讫日。回撤和恢复时间在该窗口内计算。
+        <a :href="worstAgentUrl" target="_blank" rel="noopener">Agent 最差窗口索引 ↗</a>
+      </p>
+      <p v-else-if="worstIndex?.status==='not_yet_available'" class="muted">该时点的次批最差窗口尚未发布。</p>
+      <p v-else-if="worstError" role="alert">最差窗口暂不可用。{{worstError}} <el-button @click="loadWorstIndex(report)">重试最差窗口</el-button></p>
       <details class="pilot-evidence">
         <summary>核对原件与证据时点（北京时间）</summary>
         <dl class="pilot-facts">
@@ -295,10 +349,9 @@ onBeforeUnmount(()=>{
               </table>
             </div>
             <div class="actions">
-              <el-button v-for="{id,label} in availableKinds" :key="id"
+              <el-button v-for="{id,label} in availableKinds(pair,years)" :key="id"
                 :aria-pressed="selectedHere(pair,years) && selected?.kind===id"
                 :loading="replayLoading && selectedHere(pair,years) && selected?.kind===id"
-                v-show="id==='worst' || pair.sides.candidate[years].newWindows.length"
                 @click="loadReplay(pair,years,id)">查看{{label}}</el-button>
             </div>
             <template v-if="selected && selectedHere(pair,years)">
