@@ -47,3 +47,5 @@ Hartzmark 与 Solomon 用实际投资者交易研究了股息和价格涨跌如�
 ```bash
 python -B reports/2026-12-12-etf-equity-research-sources/reproduce.py --check
 ```
+
+逐日起点的独立版本随后完成了 229 个一年期，以及月末首单跨月的三笔预算对账。[逐日建仓、同窗比较和回放](../2026-12-12-stock-daily-entry/README.md)

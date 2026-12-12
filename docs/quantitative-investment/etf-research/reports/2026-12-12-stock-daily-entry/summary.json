@@ -1,0 +1,210 @@
+{
+  "version": "600900-daily-entry-v2",
+  "initialCapitalCny": "100000.00",
+  "monthlyBudgetsCny": [
+    "33333.33",
+    "33333.33",
+    "33333.34"
+  ],
+  "through": "2026-12-11",
+  "first": "2025-01-02",
+  "sessionCount": 471,
+  "quoteReadyAt": "2026-12-12T04:29:20.439152+00:00",
+  "dividendReadyAt": "2026-12-12T04:34:37.344114+00:00",
+  "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+  "quoteSeal": "6db9228d2f1a7217a8425bd42286aa9b7fbb2dea722c016921f39f2b9f5d0af0",
+  "dividendSeal": "f61a2f27683fd6857c3406f3d3cff4ad9d733de59500efddd9daa77c379690b5",
+  "monthlyControlSha256": "019e19729da7f466c2bde5fba9f67b435022c2f0a95701ec39c748640ac25188",
+  "identicalMonthlyStarts": 12,
+  "horizonYears": {
+    "1": {
+      "eligible": 471,
+      "matured": 229,
+      "notMatured": 242,
+      "comparisons": {
+        "byMethod": {
+          "single": {
+            "profitable": 110,
+            "meets4": 70,
+            "orderReasons": {
+              "modeled_buy": 206,
+              "modeled_price_unconfirmed_in_daily_range": 21,
+              "known_ex_dividend_day": 2
+            },
+            "worstStart": "2025-06-25",
+            "worstEnd": "2026-06-25",
+            "worstPnlCny": "-11989.05"
+          },
+          "monthly": {
+            "profitable": 122,
+            "meets4": 72,
+            "orderReasons": {
+              "modeled_buy": 578,
+              "modeled_price_unconfirmed_in_daily_range": 107,
+              "known_ex_dividend_day": 2
+            },
+            "worstStart": "2025-05-22",
+            "worstEnd": "2026-05-22",
+            "worstPnlCny": "-9322.00"
+          }
+        },
+        "singleAhead": 87,
+        "monthlyAhead": 142,
+        "ties": 0,
+        "extremes": {
+          "min": {
+            "start": "2025-04-30",
+            "end": "2026-04-30",
+            "monthlyMinusSingleCny": "-4209.39"
+          },
+          "max": {
+            "start": "2025-12-04",
+            "end": "2026-12-04",
+            "monthlyMinusSingleCny": "12664.01"
+          }
+        }
+      },
+      "byFirstExecution": {
+        "filled": {
+          "count": 206,
+          "comparisons": {
+            "byMethod": {
+              "single": {
+                "profitable": 110,
+                "meets4": 70,
+                "orderReasons": {
+                  "modeled_buy": 206
+                },
+                "worstStart": "2025-06-25",
+                "worstEnd": "2026-06-25",
+                "worstPnlCny": "-11989.05"
+              },
+              "monthly": {
+                "profitable": 108,
+                "meets4": 65,
+                "orderReasons": {
+                  "modeled_buy": 538,
+                  "modeled_price_unconfirmed_in_daily_range": 80
+                },
+                "worstStart": "2025-05-22",
+                "worstEnd": "2026-05-22",
+                "worstPnlCny": "-9322.00"
+              }
+            },
+            "singleAhead": 78,
+            "monthlyAhead": 128,
+            "ties": 0,
+            "extremes": {
+              "min": {
+                "start": "2025-04-02",
+                "end": "2026-04-02",
+                "monthlyMinusSingleCny": "-2870.95"
+              },
+              "max": {
+                "start": "2025-07-01",
+                "end": "2026-07-01",
+                "monthlyMinusSingleCny": "5196.65"
+              }
+            }
+          }
+        },
+        "blocked": {
+          "count": 23,
+          "comparisons": {
+            "byMethod": {
+              "single": {
+                "profitable": 0,
+                "meets4": 0,
+                "orderReasons": {
+                  "modeled_price_unconfirmed_in_daily_range": 21,
+                  "known_ex_dividend_day": 2
+                },
+                "worstStart": "2025-01-03",
+                "worstEnd": "2026-01-05",
+                "worstPnlCny": "0.00"
+              },
+              "monthly": {
+                "profitable": 14,
+                "meets4": 7,
+                "orderReasons": {
+                  "modeled_price_unconfirmed_in_daily_range": 27,
+                  "modeled_buy": 40,
+                  "known_ex_dividend_day": 2
+                },
+                "worstStart": "2025-04-30",
+                "worstEnd": "2026-04-30",
+                "worstPnlCny": "-4209.39"
+              }
+            },
+            "singleAhead": 9,
+            "monthlyAhead": 14,
+            "ties": 0,
+            "extremes": {
+              "min": {
+                "start": "2025-04-30",
+                "end": "2026-04-30",
+                "monthlyMinusSingleCny": "-4209.39"
+              },
+              "max": {
+                "start": "2025-12-04",
+                "end": "2026-12-04",
+                "monthlyMinusSingleCny": "12664.01"
+              }
+            }
+          }
+        }
+      },
+      "disjointStarts": [
+        "2025-01-02"
+      ],
+      "disjointComparisons": {
+        "byMethod": {
+          "single": {
+            "profitable": 0,
+            "meets4": 0,
+            "orderReasons": {
+              "modeled_buy": 1
+            },
+            "worstStart": "2025-01-02",
+            "worstEnd": "2026-01-05",
+            "worstPnlCny": "-3454.60"
+          },
+          "monthly": {
+            "profitable": 0,
+            "meets4": 0,
+            "orderReasons": {
+              "modeled_buy": 3
+            },
+            "worstStart": "2025-01-02",
+            "worstEnd": "2026-01-05",
+            "worstPnlCny": "-1355.81"
+          }
+        },
+        "singleAhead": 0,
+        "monthlyAhead": 1,
+        "ties": 0,
+        "extremes": {
+          "min": {
+            "start": "2025-01-02",
+            "end": "2026-01-05",
+            "monthlyMinusSingleCny": "2098.79"
+          },
+          "max": {
+            "start": "2025-01-02",
+            "end": "2026-01-05",
+            "monthlyMinusSingleCny": "2098.79"
+          }
+        }
+      }
+    },
+    "2": {
+      "eligible": 471,
+      "matured": 0,
+      "notMatured": 471,
+      "comparisons": null,
+      "byFirstExecution": null,
+      "disjointStarts": [],
+      "disjointComparisons": null
+    }
+  }
+}
