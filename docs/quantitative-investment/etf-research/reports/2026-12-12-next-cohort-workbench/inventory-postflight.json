@@ -1,0 +1,35 @@
+{
+  "state": "verified",
+  "observedAt": "2026-12-12T09:48:32.600229+00:00",
+  "release": "3c80583d572a15a9a35953f710d61209b4a9b96a",
+  "runningArchiveInventoryPaths": 29427,
+  "verifiedReadyForNextScheduledArchive": 90,
+  "nextReleaseRuntimePaths": 90,
+  "nextReleaseRuntimeDistinctContent": 82,
+  "missingInInventory": [],
+  "differentRuntimeBytes": [],
+  "priorArchiveSnapshot": "b2b9be6da11e4b3ea69d89e498775bbec58835011bb2d40a7ad71743345b5386",
+  "priorArchiveIdenticalAlreadyExistingMembers": 17,
+  "priorArchiveDidNotContainNewRelease": true,
+  "nextReleaseGateHashes": {
+    "config/etf_expansion_next_pair_releases.json": "bd4e8fec0d6c0c7fa78457ca0f92182a81e0cb07143da8562bbc9aad09374a26",
+    "reports/2026-12-12-next-cohort-dec11/release-manifest.json": "1c764b4aeec7389baa84939fe9927089dd20383f4750b5e6d8da34193f489b6c",
+    "reports/2026-12-12-next-cohort-dec11/public-readback.json": "d644a1ba2f462a6efd8ffdbd2063161a2ce353d6855bd9b4199c6ddd46ebe266"
+  },
+  "previousArchiveCompressedManifestSha256": "c78b3688b1fc31fba8bb594f0c114603c697dacfc087c366b46eb7d7ddd8e974",
+  "timer": {
+    "ActiveState": "active",
+    "UnitFileState": "enabled",
+    "NextElapseUSecRealtime": "Sun 2026-12-13 17:45:00 CST",
+    "LastTriggerUSec": "Sat 2026-12-12 17:45:00 CST"
+  },
+  "checks": {
+    "commit": true,
+    "archiveMemberCount": true,
+    "archiveStoreReadFromPrimary": true,
+    "noMissing": true,
+    "exactRuntimeBytes": true,
+    "timerEnabled": true,
+    "earlierSnapshotDoesNotContainNewRelease": true
+  }
+}

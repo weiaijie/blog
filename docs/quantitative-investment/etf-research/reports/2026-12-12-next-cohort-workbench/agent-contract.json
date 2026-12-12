@@ -1,0 +1,216 @@
+{
+  "nonBuildFiles": [
+    "config/etf_expansion_comparisons.json",
+    "config/etf_expansion_next_pair_releases.json",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/manifest.json",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/manifest.json",
+    "reports/2026-12-11-expansion-close-complete/complete.json",
+    "reports/2026-12-11-expansion-next-pairs/comparisons.json",
+    "reports/2026-12-11-nasdaq-post-gap/release/comparison.json",
+    "reports/2026-12-11-nasdaq-pre-gap/release/comparison.json",
+    "reports/2026-12-12-etf-v9-scheduled-release/notice-refresh/manifest.json",
+    "reports/2026-12-12-next-cohort-dec11/public-readback.json",
+    "reports/2026-12-12-next-cohort-dec11/release-manifest.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/gold-1.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/gold-2.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/hang_seng_tech-1.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/hang_seng_tech-2.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/index.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/long_government-1.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/long_government-2.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/nasdaq_100-1.json",
+    "reports/2026-12-12-next-cohort-dec11/reproduce.py",
+    "reports/2026-12-12-next-cohort-dec11/results.json",
+    "reports/2026-12-12-next-cohort-dec11/verification.json",
+    "reports/2026-12-12-next-cohort-notices/evidence.json",
+    "reports/2026-12-12-next-cohort-notices/raw/capture.json",
+    "reports/2026-12-12-next-cohort-notices/raw/dec11/catalog_511130.body",
+    "reports/2026-12-12-next-cohort-notices/raw/dec11/catalog_513100.body",
+    "reports/2026-12-12-next-cohort-notices/raw/dec11/catalog_513180.body",
+    "reports/2026-12-12-next-cohort-notices/raw/dec11/catalog_518880.body",
+    "reports/2026-12-12-next-cohort-notices/raw/dec11/manifest.json",
+    "reports/2026-12-12-next-cohort-notices/raw/dec11/requests.json",
+    "reports/2026-12-12-next-cohort-notices/raw/documents/document_391f1723d496b0b67b09c526.body",
+    "reports/2026-12-12-next-cohort-notices/raw/documents/document_ba3784db01d1720a99565f38.body",
+    "reports/2026-12-12-next-cohort-notices/raw/documents/document_bf17e8fb044ddaf5100828f8.body",
+    "reports/2026-12-12-next-cohort-notices/raw/documents/document_c409b3ab2faa765e174e1cad.body",
+    "reports/2026-12-12-next-cohort-notices/raw/documents/manifest.json",
+    "reports/2026-12-12-next-cohort-notices/raw/documents/requests.json",
+    "reports/2026-12-12-next-cohort-notices/raw/manifest.json",
+    "reports/2026-12-12-next-cohort-notices/raw/positive/catalog_513500.body",
+    "reports/2026-12-12-next-cohort-notices/raw/positive/manifest.json",
+    "reports/2026-12-12-next-cohort-notices/raw/positive/requests.json",
+    "reports/2026-12-12-next-cohort-notices/raw/publication_window/catalog_511130.body",
+    "reports/2026-12-12-next-cohort-notices/raw/publication_window/catalog_513100.body",
+    "reports/2026-12-12-next-cohort-notices/raw/publication_window/catalog_513180.body",
+    "reports/2026-12-12-next-cohort-notices/raw/publication_window/catalog_518880.body",
+    "reports/2026-12-12-next-cohort-notices/raw/publication_window/manifest.json",
+    "reports/2026-12-12-next-cohort-notices/raw/publication_window/requests.json",
+    "reports/2026-12-12-next-cohort-notices/raw/targeted_register_followup/manifest.json",
+    "reports/2026-12-12-next-cohort-notices/raw/targeted_register_followup/register_511130.body",
+    "reports/2026-12-12-next-cohort-notices/raw/targeted_register_followup/register_513180.body",
+    "reports/2026-12-12-next-cohort-notices/raw/targeted_register_followup/register_518880.body",
+    "reports/2026-12-12-next-cohort-notices/raw/targeted_register_followup/requests.json",
+    "reports/2026-12-12-next-cohort-notices/reproduce.py",
+    "reports/2026-12-12-next-cohort-open-halts/reproduce.py",
+    "reports/2026-12-12-next-cohort-open-halts/results.json",
+    "scripts/etf_expansion_api.py",
+    "scripts/etf_expansion_next_pairs.py"
+  ],
+  "publicationReadyAt": "2026-12-12T09:38:38.606133+00:00",
+  "probes": [
+    {
+      "label": "summary-exact",
+      "path": "/api/v1/research/etf-expansion/next-pairs?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00",
+      "status": 200,
+      "jsonSha256": "c46349899ab5bc121c53f0ba19b6a519fc2fe771f665810d07ceffdad7038eb5"
+    },
+    {
+      "label": "summary-one-microsecond-early",
+      "path": "/api/v1/research/etf-expansion/next-pairs?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606132%2B00%3A00",
+      "status": 200,
+      "equals": {
+        "status": "not_yet_available",
+        "publishedAt": null,
+        "through": "2026-12-11"
+      },
+      "absent": [
+        "pairs",
+        "lines",
+        "orders",
+        "summary",
+        "candidateEvidence",
+        "nasdaq",
+        "openingHaltStudy",
+        "openingHaltReportPath",
+        "releaseManifestSha256"
+      ]
+    },
+    {
+      "label": "summary-prior-date",
+      "path": "/api/v1/research/etf-expansion/next-pairs?asOf=2026-12-11&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00",
+      "status": 200,
+      "equals": {
+        "status": "not_yet_available",
+        "publishedAt": null,
+        "through": "2026-12-11"
+      },
+      "absent": [
+        "pairs",
+        "lines",
+        "orders",
+        "summary",
+        "candidateEvidence",
+        "nasdaq",
+        "openingHaltStudy",
+        "openingHaltReportPath",
+        "releaseManifestSha256"
+      ]
+    },
+    {
+      "label": "replay-one-microsecond-early",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606132%2B00%3A00&case=nasdaq_100&years=1",
+      "status": 200,
+      "equals": {
+        "status": "not_yet_available",
+        "publishedAt": null,
+        "through": "2026-12-11"
+      },
+      "absent": [
+        "pairs",
+        "lines",
+        "orders",
+        "summary",
+        "candidateEvidence",
+        "nasdaq",
+        "openingHaltStudy",
+        "openingHaltReportPath",
+        "releaseManifestSha256"
+      ]
+    },
+    {
+      "label": "replay-prior-date",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-11&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=nasdaq_100&years=1",
+      "status": 200,
+      "equals": {
+        "status": "not_yet_available",
+        "publishedAt": null,
+        "through": "2026-12-11"
+      },
+      "absent": [
+        "pairs",
+        "lines",
+        "orders",
+        "summary",
+        "candidateEvidence",
+        "nasdaq",
+        "openingHaltStudy",
+        "openingHaltReportPath",
+        "releaseManifestSha256"
+      ]
+    },
+    {
+      "label": "invalid-case",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=unregistered&years=1",
+      "status": 400
+    },
+    {
+      "label": "invalid-years",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=nasdaq_100&years=3",
+      "status": 400
+    },
+    {
+      "label": "future-observation",
+      "path": "/api/v1/research/etf-expansion/next-pairs?observedAt=2099-12-31T00%3A00%3A00Z",
+      "status": 400
+    },
+    {
+      "label": "hang_seng_tech-1-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=hang_seng_tech&years=1",
+      "status": 200,
+      "jsonSha256": "681b0e1ccdbb67abacf99f36c32d3bd8a9ca2041e0d887ed22993e8857e60b4b"
+    },
+    {
+      "label": "hang_seng_tech-2-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=hang_seng_tech&years=2",
+      "status": 200,
+      "jsonSha256": "bf1e37fca55f609b4b566c97050fd39db5f6a55a4d47d5ddbae496baa65a4423"
+    },
+    {
+      "label": "long_government-1-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=long_government&years=1",
+      "status": 200,
+      "jsonSha256": "9c95c35e441512fb56284120aa2f052cfaf98d3399a6b00c554a6ee651e8c35e"
+    },
+    {
+      "label": "long_government-2-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=long_government&years=2",
+      "status": 200,
+      "jsonSha256": "0978d675b870e5ef23c094215080b829ebd5990e9a1eb8c69a63dd11addc5e18"
+    },
+    {
+      "label": "gold-1-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=gold&years=1",
+      "status": 200,
+      "jsonSha256": "98e88159fbda40a87393fb7ec2f562c40584847097569ed4acaa68327fe7feb9"
+    },
+    {
+      "label": "gold-2-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=gold&years=2",
+      "status": 200,
+      "jsonSha256": "87c7132550cbe791ea6d6ef668fe638fab245c2dfcd1ddda1aff319b78e0a387"
+    },
+    {
+      "label": "nasdaq_100-1-latest",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=nasdaq_100&years=1",
+      "status": 200,
+      "jsonSha256": "3d25137e479a9cf984227b6645bf2646a5f9e0a94fe71b396b289f7dfbea0bf3"
+    },
+    {
+      "label": "immature-nasdaq_100-2",
+      "path": "/api/v1/research/etf-expansion/next-pair-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A38%3A38.606133%2B00%3A00&case=nasdaq_100&years=2",
+      "status": 200,
+      "jsonSha256": "21624f9b3f27cdb07c5105c8346e059845090241fa57f6a6693f059d9dabef1d"
+    }
+  ]
+}

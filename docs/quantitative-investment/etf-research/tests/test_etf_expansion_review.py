@@ -34,10 +34,12 @@ class ExpansionReviewTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for name in (BASE_PATH, 'config/etf_expansion.json', 'config/etf_expansion_releases.json'):
+        for name in (BASE_PATH, 'config/etf_expansion.json'):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             copyfile(ROOT / name, path)
+        # These synthetic sessions have no published historical admissions.
+        create(self.root / 'config/etf_expansion_releases.json', dict(schemaVersion=1, releases=[]))
         self.mock_reference = patch('etf_expansion_review.research_evidence', return_value=REFERENCE)
         self.mock_reference.start()
         self.addCleanup(self.mock_reference.stop)

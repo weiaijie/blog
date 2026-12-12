@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "scope": "production_browser_read_only",
+  "commit": "3c80583d572a15a9a35953f710d61209b4a9b96a",
+  "checkedAt": "2026-12-12T09:48:51.094Z",
+  "browser": "153.0.8010.12",
+  "route": "/workbench/#/etf-expansion",
+  "agent": [
+    "/api/v1/research/etf-expansion/next-pairs",
+    "/api/v1/research/etf-expansion/next-pair-window"
+  ],
+  "publishedAt": "2026-12-12T09:38:38.606133+00:00",
+  "verificationFinishedAt": "2026-12-12T09:02:04.512468+00:00",
+  "noticeReviewedAt": "2026-12-12T08:54:10.278143+00:00",
+  "boundary": {
+    "asOf": "2026-12-12",
+    "observedAt": "2026-12-12T09:38:38.606133+00:00",
+    "summarySha256": "75bcedd08b02fbc5947b4aa6f5d5858fc042dfe75ccc216e53e7214ba1600689",
+    "replaySha256": "2aae92180d17780aec567ac92dd04a87a3358c493cc846eede4d48494467182e"
+  },
+  "servedBuild": {
+    "/workbench/index.html": "fea4040ae24fd059a516085c76cb92bcd9793a85ebb9d6a9efb6ff4da64954db",
+    "/workbench/assets/EtfExpansion-B_Oibx2Y.js": "a043f8d0e4c33166ec6d88ce5b6f581e3d14f2dbadd835da8adb62c828000b4f",
+    "/workbench/assets/index-D6VZdeMS.js": "f312d047e71f2e3057bbcae9f2e0fb4f2251ff77a681feeb007150605d8d0c51"
+  },
+  "runs": [
+    {
+      "checkedAt": "2026-12-12T09:48:41.633Z",
+      "mode": "production",
+      "browser": "153.0.8010.12",
+      "width": 1440,
+      "maturities": 7,
+      "replayed": [
+        {
+          "case": "hang_seng_tech",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "78336.6600",
+            "92353.6600"
+          ],
+          "orders": [
+            15,
+            13
+          ]
+        },
+        {
+          "case": "hang_seng_tech",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "86904.5500",
+            "104825.2500"
+          ],
+          "orders": [
+            28,
+            28
+          ]
+        },
+        {
+          "case": "long_government",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "97556.3500",
+            "95785.7500"
+          ],
+          "orders": [
+            12,
+            12
+          ]
+        },
+        {
+          "case": "long_government",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "105182.1000",
+            "104345.9200"
+          ],
+          "orders": [
+            26,
+            25
+          ]
+        },
+        {
+          "case": "gold",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "94572.4000",
+            "95785.7500"
+          ],
+          "orders": [
+            21,
+            12
+          ]
+        },
+        {
+          "case": "gold",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "106753.5500",
+            "104345.9200"
+          ],
+          "orders": [
+            38,
+            25
+          ]
+        },
+        {
+          "case": "nasdaq_100",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "104924.0000",
+            "103014.3000"
+          ],
+          "orders": [
+            13,
+            13
+          ]
+        }
+      ],
+      "haltOrders": [
+        {
+          "symbol": "513100",
+          "start": "2026-12-10",
+          "blocked": 23700,
+          "deltaCny": "530.6500"
+        },
+        {
+          "symbol": "513500",
+          "start": "2026-12-10",
+          "blocked": 19600,
+          "deltaCny": "769.3700"
+        }
+      ],
+      "earlierGatesClosed": true,
+      "nasdaqTwoMature": false,
+      "viewportOverflow": false
+    },
+    {
+      "checkedAt": "2026-12-12T09:48:45.055Z",
+      "mode": "production",
+      "browser": "153.0.8010.12",
+      "width": 390,
+      "maturities": 7,
+      "replayed": [
+        {
+          "case": "hang_seng_tech",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "78336.6600",
+            "92353.6600"
+          ],
+          "orders": [
+            15,
+            13
+          ]
+        },
+        {
+          "case": "hang_seng_tech",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "86904.5500",
+            "104825.2500"
+          ],
+          "orders": [
+            28,
+            28
+          ]
+        },
+        {
+          "case": "long_government",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "97556.3500",
+            "95785.7500"
+          ],
+          "orders": [
+            12,
+            12
+          ]
+        },
+        {
+          "case": "long_government",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "105182.1000",
+            "104345.9200"
+          ],
+          "orders": [
+            26,
+            25
+          ]
+        },
+        {
+          "case": "gold",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "94572.4000",
+            "95785.7500"
+          ],
+          "orders": [
+            21,
+            12
+          ]
+        },
+        {
+          "case": "gold",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "106753.5500",
+            "104345.9200"
+          ],
+          "orders": [
+            38,
+            25
+          ]
+        },
+        {
+          "case": "nasdaq_100",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "104924.0000",
+            "103014.3000"
+          ],
+          "orders": [
+            13,
+            13
+          ]
+        }
+      ],
+      "haltOrders": [
+        {
+          "symbol": "513100",
+          "start": "2026-12-10",
+          "blocked": 23700,
+          "deltaCny": "530.6500"
+        },
+        {
+          "symbol": "513500",
+          "start": "2026-12-10",
+          "blocked": 19600,
+          "deltaCny": "769.3700"
+        }
+      ],
+      "earlierGatesClosed": true,
+      "nasdaqTwoMature": false,
+      "viewportOverflow": false
+    },
+    {
+      "checkedAt": "2026-12-12T09:48:48.303Z",
+      "mode": "production",
+      "browser": "153.0.8010.12",
+      "width": 320,
+      "maturities": 7,
+      "replayed": [
+        {
+          "case": "hang_seng_tech",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "78336.6600",
+            "92353.6600"
+          ],
+          "orders": [
+            15,
+            13
+          ]
+        },
+        {
+          "case": "hang_seng_tech",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "86904.5500",
+            "104825.2500"
+          ],
+          "orders": [
+            28,
+            28
+          ]
+        },
+        {
+          "case": "long_government",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "97556.3500",
+            "95785.7500"
+          ],
+          "orders": [
+            12,
+            12
+          ]
+        },
+        {
+          "case": "long_government",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "105182.1000",
+            "104345.9200"
+          ],
+          "orders": [
+            26,
+            25
+          ]
+        },
+        {
+          "case": "gold",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "94572.4000",
+            "95785.7500"
+          ],
+          "orders": [
+            21,
+            12
+          ]
+        },
+        {
+          "case": "gold",
+          "years": 2,
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "endingEquityCny": [
+            "106753.5500",
+            "104345.9200"
+          ],
+          "orders": [
+            38,
+            25
+          ]
+        },
+        {
+          "case": "nasdaq_100",
+          "years": 1,
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "endingEquityCny": [
+            "104924.0000",
+            "103014.3000"
+          ],
+          "orders": [
+            13,
+            13
+          ]
+        }
+      ],
+      "haltOrders": [
+        {
+          "symbol": "513100",
+          "start": "2026-12-10",
+          "blocked": 23700,
+          "deltaCny": "530.6500"
+        },
+        {
+          "symbol": "513500",
+          "start": "2026-12-10",
+          "blocked": 19600,
+          "deltaCny": "769.3700"
+        }
+      ],
+      "earlierGatesClosed": true,
+      "nasdaqTwoMature": false,
+      "viewportOverflow": false
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 1440,
+      "view": "gold-two-year-replay",
+      "file": "browser-live-1440.jpg",
+      "bytes": 88075,
+      "sha256": "f717e8026017441067e99c7cbea74627e18b4e6bc8be227f01ee479cc2e83418"
+    },
+    {
+      "width": 390,
+      "view": "nasdaq-and-sp500-opening-halt-stress",
+      "file": "browser-live-390.jpg",
+      "bytes": 42079,
+      "sha256": "4d4b8c3d0c54932f39b69b22c9c1841719784a4ce2c8476bdf842c4b0b8435f7"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # 当前进度
 
+12 月 12 日 17:48，原网址的「ETF 扩容」已上线次批 7 个到期窗口与开盘拦单明细。纳指股债的一年期净赚 4,924.00 元，恒生科技股债的一年期净亏 21,663.34 元。原 17:45 定时双盘归档已各验证 29,355 件，镜像中另外恢复 3,906 件。30 日运行验收进度为 1/30，五日复盘 0/6。[工作台与验收说明](../reports/2026-12-12-next-cohort-workbench/README.md) · [双盘实收](../reports/2026-12-12-1745-archive/README.md)
+
+长江电力的独立逐日起点模拟有 229 个已满一年。用相同 10 万元、价格、费用和现金规则，一次投入盈利 110 次、分批 122 次；各有 70 次、72 次达到 4% 净年化。另已核实组合通过境内与香港 ETF 重复持有四大行的敞口。[逐日模拟](../reports/2026-12-12-stock-daily-entry/README.md) · [四行 A/H 敞口](../reports/2026-12-12-etf-equity-research-sources/README.md)
+
 12 月 12 日 16:32，首批四只候选上线验收完毕。打开「ETF 扩容 → 看首批候选续接」即可查 7 个新增到期窗口与 7 个最差期、双账户净值和委托。Agent 与桌面、手机使用同一份结果。中证 500 最新两年年化 4.48%，同时有 129 天低于本金；红利一年有 8 天低于本金。另已核对加入长江电力与工农中建后的公司权重。[工作台与验收](../reports/2026-12-12-pilot-pairs-workbench/README.md) · [持有期间明细](../reports/2026-12-12-pilot-pairs-workbench/DURATION.md) · [个股权重](../reports/2026-12-12-research-scope-expansion/STOCK_SLEEVE.md) · [黄金压力日实证](../reports/2026-12-12-gold-downside/README.md)
 
 Ubuntu 原工作台现行回测为 v9，截至 2026 年 12 月 11 日。四只原 ETF 通过本版历史准入，扩容定时证据累计 1/30。定时三源行情覆盖 7/12，只计当批实收；正式补价对账覆盖 12/12。 [上线和回测结果](../reports/2026-12-12-etf-v9-scheduled-release/README.md) · [首日 GitHub 恢复](../reports/2026-12-12-expansion-first-paired-receipt/README.md)

@@ -1,5 +1,7 @@
 # 个人量化投资研究系统
 
+[打开研究工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [桌面实拍](reports/2026-12-12-next-cohort-workbench/browser-live-1440.jpg) · [手机实拍](reports/2026-12-12-next-cohort-workbench/browser-live-390.jpg) · [Agent 接口及核验](reports/2026-12-12-next-cohort-workbench/README.md)
+
 选「ETF 扩容」可比较不同资产的股债组合；选「股票专题」可看长江电力实际使用的行情、分红和模拟委托。长江电力逐日起步有 229 个一年期，分三批盈利 122 次，一次投入盈利 110 次；可点报告按日期查到每笔模拟买入。[全部起点与最差期](reports/2026-12-12-stock-daily-entry/README.md)加入恒生 ETF 后，还能按同一家银行合并 A 股和 H 股敞口。[股票建仓与银行重复持仓](reports/2026-12-12-etf-equity-research-sources/README.md) · [第二批 ETF 的收益和回撤](reports/2026-12-12-next-cohort-dec11/README.md)
 
 打开「ETF 扩容」，点「看首批候选续接」，能按 1 年、2 年比较中证 500、中证 1000、上证红利及短债组合，回放候选和同期基准。研究报告另列低于本金的日数，以及在同一股债预算下加入长江电力或四大行后的公司敞口。[原工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [七组持有期与恢复](reports/2026-12-12-pilot-pairs-workbench/DURATION.md) · [十个个股持仓情景](reports/2026-12-12-research-scope-expansion/STOCK_SLEEVE.md)
