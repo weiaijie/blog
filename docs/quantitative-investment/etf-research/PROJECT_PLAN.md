@@ -1,6 +1,6 @@
 # 项目计划与当前状态
 
-首批四只候选已在隔离副本续入 12 月 11 日。四个一年、三个两年新增配对窗口逐日对账，正式工作台的候选版本尚待单独发布。510500 新增 249 个期内交易日的分时量额证据。 [新增窗口](reports/2026-12-12-pilot-dec11-pairs/README.md) · [盘口取证范围与恢复](reports/2026-12-12-domestic-candidate-followup/README.md)
+截至 12 月 11 日，四个一年、三个两年新增配对窗口及七个最差期已在原网址发布。按候选和沪深 300 同窗核对 9,718 条账户收盘记录，可分别查收益、回撤、恢复与委托。十个静态持仓情景分析了股债各半时加入长江电力或四大行的集中度。下一步按原排程核五日新证据、追加财报和真实行情。[候选回放与上线](reports/2026-12-12-pilot-pairs-workbench/README.md) · [持仓情景](reports/2026-12-12-research-scope-expansion/STOCK_SLEEVE.md) · [510500 的 249 日分时量额证据](reports/2026-12-12-domestic-candidate-followup/README.md)
 
 按登记配比完成黄金在股债同跌时的实证。115 天的相对日收益、逐年结果、回撤与恢复状态已复核。华安和博时两期同类资产另行对照，博时仅用于研究产品结构。 [黄金回测](reports/2026-12-12-gold-downside/README.md) · [两只产品的资产口径](reports/2026-12-12-gold-asset-comparison/README.md)
 

@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "periodEnd": "2026-06-30",
+  "checkedAt": "2026-12-12T08:30:55.879265+00:00",
+  "filingEvidenceCheckedAt": "2026-12-11T16:42:25.529758+00:00",
+  "sourceInputs": {
+    "reports/2026-12-12-cn-h1-full-direct-equity/results.json": "0dde36daf72cc436e4df30e8f8334feea0b43b8d22843f5a0912c88d046b9a13",
+    "reports/2026-12-12-research-scope-expansion/direct-stock-overlap.json": "e51f76ea2176f4c87751062807d793f791aba5bf16bb13db213755460b0cbdf1"
+  },
+  "scope": "static_disclosed_direct_a_share_exposure",
+  "weightDenominator": "whole_hypothetical_portfolio_net_assets",
+  "stockSleeveFraction": "0.50",
+  "bondSleeveFraction": "0.50",
+  "issuerNames": {
+    "600900": "长江电力",
+    "601398": "工商银行",
+    "601288": "农业银行",
+    "601988": "中国银行",
+    "601939": "建设银行"
+  },
+  "fundNetAssetsCny": {
+    "510300": "94872183996.40",
+    "510880": "22275800372.94"
+  },
+  "scenarios": [
+    {
+      "equityEtf": "510300",
+      "replacement": "none",
+      "replacedPortfolioFraction": "0",
+      "allocation": {
+        "511010": "0.50",
+        "510300": "0.50"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0.01098396009877397000110787259",
+          "baselinePortfolioFraction": "0.005491980049386985000553936295",
+          "throughEquityEtfPortfolioFraction": "0.005491980049386985000553936295",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.005491980049386985000553936295",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601398": {
+          "fundNavFraction": "0.007759704169221348746532459456",
+          "baselinePortfolioFraction": "0.003879852084610674373266229728",
+          "throughEquityEtfPortfolioFraction": "0.003879852084610674373266229728",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.003879852084610674373266229728",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601288": {
+          "fundNavFraction": "0.005920237538763868397290716173",
+          "baselinePortfolioFraction": "0.002960118769381934198645358086",
+          "throughEquityEtfPortfolioFraction": "0.002960118769381934198645358086",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.002960118769381934198645358086",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601988": {
+          "fundNavFraction": "0.002777561606571629275274804103",
+          "baselinePortfolioFraction": "0.001388780803285814637637402052",
+          "throughEquityEtfPortfolioFraction": "0.001388780803285814637637402052",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.001388780803285814637637402052",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601939": {
+          "fundNavFraction": "0.002763254787303596987229607249",
+          "baselinePortfolioFraction": "0.001381627393651798493614803624",
+          "throughEquityEtfPortfolioFraction": "0.001381627393651798493614803624",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.001381627393651798493614803624",
+          "changePortfolioFraction": "0E-30"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.01922075810186044340632758698",
+        "baselinePortfolioFraction": "0.009610379050930221703163793490",
+        "throughEquityEtfPortfolioFraction": "0.009610379050930221703163793490",
+        "directPortfolioFraction": "0",
+        "combinedPortfolioFraction": "0.009610379050930221703163793490",
+        "changePortfolioFraction": "0E-30"
+      }
+    },
+    {
+      "equityEtf": "510300",
+      "replacement": "yangtze_power",
+      "replacedPortfolioFraction": "0.05",
+      "allocation": {
+        "511010": "0.50",
+        "510300": "0.45",
+        "600900": "0.05"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0.01098396009877397000110787259",
+          "baselinePortfolioFraction": "0.005491980049386985000553936295",
+          "throughEquityEtfPortfolioFraction": "0.004942782044448286500498542666",
+          "directPortfolioFraction": "0.05",
+          "combinedPortfolioFraction": "0.05494278204444828650049854267",
+          "changePortfolioFraction": "0.04945080199506130149994460638"
+        },
+        "601398": {
+          "fundNavFraction": "0.007759704169221348746532459456",
+          "baselinePortfolioFraction": "0.003879852084610674373266229728",
+          "throughEquityEtfPortfolioFraction": "0.003491866876149606935939606755",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.003491866876149606935939606755",
+          "changePortfolioFraction": "-0.000387985208461067437326622973"
+        },
+        "601288": {
+          "fundNavFraction": "0.005920237538763868397290716173",
+          "baselinePortfolioFraction": "0.002960118769381934198645358086",
+          "throughEquityEtfPortfolioFraction": "0.002664106892443740778780822278",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.002664106892443740778780822278",
+          "changePortfolioFraction": "-0.000296011876938193419864535808"
+        },
+        "601988": {
+          "fundNavFraction": "0.002777561606571629275274804103",
+          "baselinePortfolioFraction": "0.001388780803285814637637402052",
+          "throughEquityEtfPortfolioFraction": "0.001249902722957233173873661846",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.001249902722957233173873661846",
+          "changePortfolioFraction": "-0.000138878080328581463763740206"
+        },
+        "601939": {
+          "fundNavFraction": "0.002763254787303596987229607249",
+          "baselinePortfolioFraction": "0.001381627393651798493614803624",
+          "throughEquityEtfPortfolioFraction": "0.001243464654286618644253323262",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.001243464654286618644253323262",
+          "changePortfolioFraction": "-0.000138162739365179849361480362"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.01922075810186044340632758698",
+        "baselinePortfolioFraction": "0.009610379050930221703163793490",
+        "throughEquityEtfPortfolioFraction": "0.008649341145837199532847414141",
+        "directPortfolioFraction": "0",
+        "combinedPortfolioFraction": "0.008649341145837199532847414141",
+        "changePortfolioFraction": "-0.000961037905093022170316379349"
+      }
+    },
+    {
+      "equityEtf": "510300",
+      "replacement": "big_four_equal",
+      "replacedPortfolioFraction": "0.05",
+      "allocation": {
+        "511010": "0.50",
+        "510300": "0.45",
+        "601398": "0.0125",
+        "601288": "0.0125",
+        "601988": "0.0125",
+        "601939": "0.0125"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0.01098396009877397000110787259",
+          "baselinePortfolioFraction": "0.005491980049386985000553936295",
+          "throughEquityEtfPortfolioFraction": "0.004942782044448286500498542666",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.004942782044448286500498542666",
+          "changePortfolioFraction": "-0.000549198004938698500055393629"
+        },
+        "601398": {
+          "fundNavFraction": "0.007759704169221348746532459456",
+          "baselinePortfolioFraction": "0.003879852084610674373266229728",
+          "throughEquityEtfPortfolioFraction": "0.003491866876149606935939606755",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.01599186687614960693593960676",
+          "changePortfolioFraction": "0.01211201479153893256267337703"
+        },
+        "601288": {
+          "fundNavFraction": "0.005920237538763868397290716173",
+          "baselinePortfolioFraction": "0.002960118769381934198645358086",
+          "throughEquityEtfPortfolioFraction": "0.002664106892443740778780822278",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.01516410689244374077878082228",
+          "changePortfolioFraction": "0.01220398812306180658013546419"
+        },
+        "601988": {
+          "fundNavFraction": "0.002777561606571629275274804103",
+          "baselinePortfolioFraction": "0.001388780803285814637637402052",
+          "throughEquityEtfPortfolioFraction": "0.001249902722957233173873661846",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.01374990272295723317387366185",
+          "changePortfolioFraction": "0.01236112191967141853623625980"
+        },
+        "601939": {
+          "fundNavFraction": "0.002763254787303596987229607249",
+          "baselinePortfolioFraction": "0.001381627393651798493614803624",
+          "throughEquityEtfPortfolioFraction": "0.001243464654286618644253323262",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.01374346465428661864425332326",
+          "changePortfolioFraction": "0.01236183726063482015063851964"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.01922075810186044340632758698",
+        "baselinePortfolioFraction": "0.009610379050930221703163793490",
+        "throughEquityEtfPortfolioFraction": "0.008649341145837199532847414141",
+        "directPortfolioFraction": "0.0500",
+        "combinedPortfolioFraction": "0.05864934114583719953284741415",
+        "changePortfolioFraction": "0.04903896209490697782968362066"
+      }
+    },
+    {
+      "equityEtf": "510300",
+      "replacement": "yangtze_power",
+      "replacedPortfolioFraction": "0.10",
+      "allocation": {
+        "511010": "0.50",
+        "510300": "0.40",
+        "600900": "0.10"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0.01098396009877397000110787259",
+          "baselinePortfolioFraction": "0.005491980049386985000553936295",
+          "throughEquityEtfPortfolioFraction": "0.004393584039509588000443149036",
+          "directPortfolioFraction": "0.10",
+          "combinedPortfolioFraction": "0.1043935840395095880004431490",
+          "changePortfolioFraction": "0.09890160399012260299988921270"
+        },
+        "601398": {
+          "fundNavFraction": "0.007759704169221348746532459456",
+          "baselinePortfolioFraction": "0.003879852084610674373266229728",
+          "throughEquityEtfPortfolioFraction": "0.003103881667688539498612983782",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.003103881667688539498612983782",
+          "changePortfolioFraction": "-0.000775970416922134874653245946"
+        },
+        "601288": {
+          "fundNavFraction": "0.005920237538763868397290716173",
+          "baselinePortfolioFraction": "0.002960118769381934198645358086",
+          "throughEquityEtfPortfolioFraction": "0.002368095015505547358916286469",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.002368095015505547358916286469",
+          "changePortfolioFraction": "-0.000592023753876386839729071617"
+        },
+        "601988": {
+          "fundNavFraction": "0.002777561606571629275274804103",
+          "baselinePortfolioFraction": "0.001388780803285814637637402052",
+          "throughEquityEtfPortfolioFraction": "0.001111024642628651710109921641",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.001111024642628651710109921641",
+          "changePortfolioFraction": "-0.000277756160657162927527480411"
+        },
+        "601939": {
+          "fundNavFraction": "0.002763254787303596987229607249",
+          "baselinePortfolioFraction": "0.001381627393651798493614803624",
+          "throughEquityEtfPortfolioFraction": "0.001105301914921438794891842900",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.001105301914921438794891842900",
+          "changePortfolioFraction": "-0.000276325478730359698722960724"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.01922075810186044340632758698",
+        "baselinePortfolioFraction": "0.009610379050930221703163793490",
+        "throughEquityEtfPortfolioFraction": "0.007688303240744177362531034792",
+        "directPortfolioFraction": "0",
+        "combinedPortfolioFraction": "0.007688303240744177362531034792",
+        "changePortfolioFraction": "-0.001922075810186044340632758698"
+      }
+    },
+    {
+      "equityEtf": "510300",
+      "replacement": "big_four_equal",
+      "replacedPortfolioFraction": "0.10",
+      "allocation": {
+        "511010": "0.50",
+        "510300": "0.40",
+        "601398": "0.025",
+        "601288": "0.025",
+        "601988": "0.025",
+        "601939": "0.025"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0.01098396009877397000110787259",
+          "baselinePortfolioFraction": "0.005491980049386985000553936295",
+          "throughEquityEtfPortfolioFraction": "0.004393584039509588000443149036",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.004393584039509588000443149036",
+          "changePortfolioFraction": "-0.001098396009877397000110787259"
+        },
+        "601398": {
+          "fundNavFraction": "0.007759704169221348746532459456",
+          "baselinePortfolioFraction": "0.003879852084610674373266229728",
+          "throughEquityEtfPortfolioFraction": "0.003103881667688539498612983782",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.02810388166768853949861298378",
+          "changePortfolioFraction": "0.02422402958307786512534675405"
+        },
+        "601288": {
+          "fundNavFraction": "0.005920237538763868397290716173",
+          "baselinePortfolioFraction": "0.002960118769381934198645358086",
+          "throughEquityEtfPortfolioFraction": "0.002368095015505547358916286469",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.02736809501550554735891628647",
+          "changePortfolioFraction": "0.02440797624612361316027092838"
+        },
+        "601988": {
+          "fundNavFraction": "0.002777561606571629275274804103",
+          "baselinePortfolioFraction": "0.001388780803285814637637402052",
+          "throughEquityEtfPortfolioFraction": "0.001111024642628651710109921641",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.02611102464262865171010992164",
+          "changePortfolioFraction": "0.02472224383934283707247251959"
+        },
+        "601939": {
+          "fundNavFraction": "0.002763254787303596987229607249",
+          "baselinePortfolioFraction": "0.001381627393651798493614803624",
+          "throughEquityEtfPortfolioFraction": "0.001105301914921438794891842900",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.02610530191492143879489184290",
+          "changePortfolioFraction": "0.02472367452126964030127703928"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.01922075810186044340632758698",
+        "baselinePortfolioFraction": "0.009610379050930221703163793490",
+        "throughEquityEtfPortfolioFraction": "0.007688303240744177362531034792",
+        "directPortfolioFraction": "0.100",
+        "combinedPortfolioFraction": "0.1076883032407441773625310348",
+        "changePortfolioFraction": "0.09807792418981395565936724130"
+      }
+    },
+    {
+      "equityEtf": "510880",
+      "replacement": "none",
+      "replacedPortfolioFraction": "0",
+      "allocation": {
+        "511010": "0.50",
+        "510880": "0.50"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0E+2",
+          "baselinePortfolioFraction": "0",
+          "throughEquityEtfPortfolioFraction": "0",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0",
+          "changePortfolioFraction": "0"
+        },
+        "601398": {
+          "fundNavFraction": "0.01649920335282176629340586998",
+          "baselinePortfolioFraction": "0.008249601676410883146702934990",
+          "throughEquityEtfPortfolioFraction": "0.008249601676410883146702934990",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.008249601676410883146702934990",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601288": {
+          "fundNavFraction": "0.01425314715720339108775295737",
+          "baselinePortfolioFraction": "0.007126573578601695543876478685",
+          "throughEquityEtfPortfolioFraction": "0.007126573578601695543876478685",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.007126573578601695543876478685",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601988": {
+          "fundNavFraction": "0.01797108839628037123206342096",
+          "baselinePortfolioFraction": "0.008985544198140185616031710480",
+          "throughEquityEtfPortfolioFraction": "0.008985544198140185616031710480",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.008985544198140185616031710480",
+          "changePortfolioFraction": "0E-30"
+        },
+        "601939": {
+          "fundNavFraction": "0.01809528232752787369125933908",
+          "baselinePortfolioFraction": "0.009047641163763936845629669540",
+          "throughEquityEtfPortfolioFraction": "0.009047641163763936845629669540",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.009047641163763936845629669540",
+          "changePortfolioFraction": "0E-30"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.06681872123383340230448158739",
+        "baselinePortfolioFraction": "0.03340936061691670115224079370",
+        "throughEquityEtfPortfolioFraction": "0.03340936061691670115224079370",
+        "directPortfolioFraction": "0",
+        "combinedPortfolioFraction": "0.03340936061691670115224079370",
+        "changePortfolioFraction": "0E-30"
+      }
+    },
+    {
+      "equityEtf": "510880",
+      "replacement": "yangtze_power",
+      "replacedPortfolioFraction": "0.05",
+      "allocation": {
+        "511010": "0.50",
+        "510880": "0.45",
+        "600900": "0.05"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0E+2",
+          "baselinePortfolioFraction": "0",
+          "throughEquityEtfPortfolioFraction": "0",
+          "directPortfolioFraction": "0.05",
+          "combinedPortfolioFraction": "0.05",
+          "changePortfolioFraction": "0.05"
+        },
+        "601398": {
+          "fundNavFraction": "0.01649920335282176629340586998",
+          "baselinePortfolioFraction": "0.008249601676410883146702934990",
+          "throughEquityEtfPortfolioFraction": "0.007424641508769794832032641491",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.007424641508769794832032641491",
+          "changePortfolioFraction": "-0.000824960167641088314670293499"
+        },
+        "601288": {
+          "fundNavFraction": "0.01425314715720339108775295737",
+          "baselinePortfolioFraction": "0.007126573578601695543876478685",
+          "throughEquityEtfPortfolioFraction": "0.006413916220741525989488830816",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.006413916220741525989488830816",
+          "changePortfolioFraction": "-0.000712657357860169554387647869"
+        },
+        "601988": {
+          "fundNavFraction": "0.01797108839628037123206342096",
+          "baselinePortfolioFraction": "0.008985544198140185616031710480",
+          "throughEquityEtfPortfolioFraction": "0.008086989778326167054428539432",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.008086989778326167054428539432",
+          "changePortfolioFraction": "-0.000898554419814018561603171048"
+        },
+        "601939": {
+          "fundNavFraction": "0.01809528232752787369125933908",
+          "baselinePortfolioFraction": "0.009047641163763936845629669540",
+          "throughEquityEtfPortfolioFraction": "0.008142877047387543161066702586",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.008142877047387543161066702586",
+          "changePortfolioFraction": "-0.000904764116376393684562966954"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.06681872123383340230448158739",
+        "baselinePortfolioFraction": "0.03340936061691670115224079370",
+        "throughEquityEtfPortfolioFraction": "0.03006842455522503103701671433",
+        "directPortfolioFraction": "0",
+        "combinedPortfolioFraction": "0.03006842455522503103701671433",
+        "changePortfolioFraction": "-0.003340936061691670115224079370"
+      }
+    },
+    {
+      "equityEtf": "510880",
+      "replacement": "big_four_equal",
+      "replacedPortfolioFraction": "0.05",
+      "allocation": {
+        "511010": "0.50",
+        "510880": "0.45",
+        "601398": "0.0125",
+        "601288": "0.0125",
+        "601988": "0.0125",
+        "601939": "0.0125"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0E+2",
+          "baselinePortfolioFraction": "0",
+          "throughEquityEtfPortfolioFraction": "0",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0",
+          "changePortfolioFraction": "0"
+        },
+        "601398": {
+          "fundNavFraction": "0.01649920335282176629340586998",
+          "baselinePortfolioFraction": "0.008249601676410883146702934990",
+          "throughEquityEtfPortfolioFraction": "0.007424641508769794832032641491",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.01992464150876979483203264149",
+          "changePortfolioFraction": "0.01167503983235891168532970650"
+        },
+        "601288": {
+          "fundNavFraction": "0.01425314715720339108775295737",
+          "baselinePortfolioFraction": "0.007126573578601695543876478685",
+          "throughEquityEtfPortfolioFraction": "0.006413916220741525989488830816",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.01891391622074152598948883082",
+          "changePortfolioFraction": "0.01178734264213983044561235214"
+        },
+        "601988": {
+          "fundNavFraction": "0.01797108839628037123206342096",
+          "baselinePortfolioFraction": "0.008985544198140185616031710480",
+          "throughEquityEtfPortfolioFraction": "0.008086989778326167054428539432",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.02058698977832616705442853943",
+          "changePortfolioFraction": "0.01160144558018598143839682895"
+        },
+        "601939": {
+          "fundNavFraction": "0.01809528232752787369125933908",
+          "baselinePortfolioFraction": "0.009047641163763936845629669540",
+          "throughEquityEtfPortfolioFraction": "0.008142877047387543161066702586",
+          "directPortfolioFraction": "0.0125",
+          "combinedPortfolioFraction": "0.02064287704738754316106670259",
+          "changePortfolioFraction": "0.01159523588362360631543703305"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.06681872123383340230448158739",
+        "baselinePortfolioFraction": "0.03340936061691670115224079370",
+        "throughEquityEtfPortfolioFraction": "0.03006842455522503103701671433",
+        "directPortfolioFraction": "0.0500",
+        "combinedPortfolioFraction": "0.08006842455522503103701671433",
+        "changePortfolioFraction": "0.04665906393830832988477592064"
+      }
+    },
+    {
+      "equityEtf": "510880",
+      "replacement": "yangtze_power",
+      "replacedPortfolioFraction": "0.10",
+      "allocation": {
+        "511010": "0.50",
+        "510880": "0.40",
+        "600900": "0.10"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0E+2",
+          "baselinePortfolioFraction": "0",
+          "throughEquityEtfPortfolioFraction": "0",
+          "directPortfolioFraction": "0.10",
+          "combinedPortfolioFraction": "0.10",
+          "changePortfolioFraction": "0.10"
+        },
+        "601398": {
+          "fundNavFraction": "0.01649920335282176629340586998",
+          "baselinePortfolioFraction": "0.008249601676410883146702934990",
+          "throughEquityEtfPortfolioFraction": "0.006599681341128706517362347992",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.006599681341128706517362347992",
+          "changePortfolioFraction": "-0.001649920335282176629340586998"
+        },
+        "601288": {
+          "fundNavFraction": "0.01425314715720339108775295737",
+          "baselinePortfolioFraction": "0.007126573578601695543876478685",
+          "throughEquityEtfPortfolioFraction": "0.005701258862881356435101182948",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.005701258862881356435101182948",
+          "changePortfolioFraction": "-0.001425314715720339108775295737"
+        },
+        "601988": {
+          "fundNavFraction": "0.01797108839628037123206342096",
+          "baselinePortfolioFraction": "0.008985544198140185616031710480",
+          "throughEquityEtfPortfolioFraction": "0.007188435358512148492825368384",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.007188435358512148492825368384",
+          "changePortfolioFraction": "-0.001797108839628037123206342096"
+        },
+        "601939": {
+          "fundNavFraction": "0.01809528232752787369125933908",
+          "baselinePortfolioFraction": "0.009047641163763936845629669540",
+          "throughEquityEtfPortfolioFraction": "0.007238112931011149476503735632",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0.007238112931011149476503735632",
+          "changePortfolioFraction": "-0.001809528232752787369125933908"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.06681872123383340230448158739",
+        "baselinePortfolioFraction": "0.03340936061691670115224079370",
+        "throughEquityEtfPortfolioFraction": "0.02672748849353336092179263495",
+        "directPortfolioFraction": "0",
+        "combinedPortfolioFraction": "0.02672748849353336092179263495",
+        "changePortfolioFraction": "-0.006681872123383340230448158739"
+      }
+    },
+    {
+      "equityEtf": "510880",
+      "replacement": "big_four_equal",
+      "replacedPortfolioFraction": "0.10",
+      "allocation": {
+        "511010": "0.50",
+        "510880": "0.40",
+        "601398": "0.025",
+        "601288": "0.025",
+        "601988": "0.025",
+        "601939": "0.025"
+      },
+      "issuers": {
+        "600900": {
+          "fundNavFraction": "0E+2",
+          "baselinePortfolioFraction": "0",
+          "throughEquityEtfPortfolioFraction": "0",
+          "directPortfolioFraction": "0",
+          "combinedPortfolioFraction": "0",
+          "changePortfolioFraction": "0"
+        },
+        "601398": {
+          "fundNavFraction": "0.01649920335282176629340586998",
+          "baselinePortfolioFraction": "0.008249601676410883146702934990",
+          "throughEquityEtfPortfolioFraction": "0.006599681341128706517362347992",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.03159968134112870651736234799",
+          "changePortfolioFraction": "0.02335007966471782337065941300"
+        },
+        "601288": {
+          "fundNavFraction": "0.01425314715720339108775295737",
+          "baselinePortfolioFraction": "0.007126573578601695543876478685",
+          "throughEquityEtfPortfolioFraction": "0.005701258862881356435101182948",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.03070125886288135643510118295",
+          "changePortfolioFraction": "0.02357468528427966089122470426"
+        },
+        "601988": {
+          "fundNavFraction": "0.01797108839628037123206342096",
+          "baselinePortfolioFraction": "0.008985544198140185616031710480",
+          "throughEquityEtfPortfolioFraction": "0.007188435358512148492825368384",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.03218843535851214849282536838",
+          "changePortfolioFraction": "0.02320289116037196287679365790"
+        },
+        "601939": {
+          "fundNavFraction": "0.01809528232752787369125933908",
+          "baselinePortfolioFraction": "0.009047641163763936845629669540",
+          "throughEquityEtfPortfolioFraction": "0.007238112931011149476503735632",
+          "directPortfolioFraction": "0.025",
+          "combinedPortfolioFraction": "0.03223811293101114947650373563",
+          "changePortfolioFraction": "0.02319047176724721263087406609"
+        }
+      },
+      "fourBanks": {
+        "fundNavFraction": "0.06681872123383340230448158739",
+        "baselinePortfolioFraction": "0.03340936061691670115224079370",
+        "throughEquityEtfPortfolioFraction": "0.02672748849353336092179263495",
+        "directPortfolioFraction": "0.100",
+        "combinedPortfolioFraction": "0.1267274884935333609217926350",
+        "changePortfolioFraction": "0.09331812787661665976955184125"
+      }
+    }
+  ]
+}

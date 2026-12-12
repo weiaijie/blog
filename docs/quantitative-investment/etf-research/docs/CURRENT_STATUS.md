@@ -1,6 +1,6 @@
 # 当前进度
 
-12 月 12 日下午，首批四只候选已续算到 12 月 11 日，核对 7 个新增满期窗口和 4,860 个收盘账户记录。登记后再次取得四只基金的公告目录，均无新增公告。新结果可从公开研究报告逐项复核，正式候选工作台版本待发布。另完成 10% 黄金在 115 个股债同跌日的归因。 [候选窗口](../reports/2026-12-12-pilot-dec11-pairs/README.md) · [下午公告复查](../reports/2026-12-12-pilot-post-register-notices/README.md) · [黄金净值与逐日拆解](../reports/2026-12-12-gold-downside/README.md)
+12 月 12 日 16:32，首批四只候选上线验收完毕。打开「ETF 扩容 → 看首批候选续接」即可查 7 个新增到期窗口与 7 个最差期、双账户净值和委托。Agent 与桌面、手机使用同一份结果。中证 500 最新两年年化 4.48%，同时有 129 天低于本金；红利一年有 8 天低于本金。另已核对加入长江电力与工农中建后的公司权重。[工作台与验收](../reports/2026-12-12-pilot-pairs-workbench/README.md) · [持有期间明细](../reports/2026-12-12-pilot-pairs-workbench/DURATION.md) · [个股权重](../reports/2026-12-12-research-scope-expansion/STOCK_SLEEVE.md) · [黄金压力日实证](../reports/2026-12-12-gold-downside/README.md)
 
 Ubuntu 原工作台现行回测为 v9，截至 2026 年 12 月 11 日。四只原 ETF 通过本版历史准入，扩容定时证据累计 1/30。定时三源行情覆盖 7/12，只计当批实收；正式补价对账覆盖 12/12。 [上线和回测结果](../reports/2026-12-12-etf-v9-scheduled-release/README.md) · [首日 GitHub 恢复](../reports/2026-12-12-expansion-first-paired-receipt/README.md)
 

@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-12T08:28:52.577802+00:00",
+  "through": "2026-12-11",
+  "index": "reports/2026-12-12-pilot-pairs-workbench/replays/index.json",
+  "indexSha256": "406daa3c56ee23c6b92cb96ea31ef183615d0c7060c840fd7ad0fc5894bd8caa",
+  "capitalCny": "100000",
+  "rule": "Each date is one observation. Strict comparisons use exact Decimal equity. A matching high ends the underwater run. Initial zero-risk close is counted as an observation but is excluded by either strict test.",
+  "windowCount": 14,
+  "windows": {
+    "csi_500/1/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/csi_500-1.json",
+      "sourceSha256": "3e1176fb529f0f039804d847cea2d553d1eeb157c98b7456f21a232da8c87ec9",
+      "start": "2025-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 243,
+      "candidate": {
+        "belowInitialCapitalDays": 37,
+        "belowRollingHighDays": 216,
+        "longestBelowRollingHighDays": 112,
+        "endingBelowRollingHighDays": 112,
+        "longestBelowInitialCapitalDays": 22,
+        "endingBelowInitialCapitalDays": 22
+      },
+      "reference": {
+        "belowInitialCapitalDays": 63,
+        "belowRollingHighDays": 223,
+        "longestBelowRollingHighDays": 118,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 50,
+        "endingBelowInitialCapitalDays": 50
+      }
+    },
+    "csi_500/1/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/csi_500-1.json",
+      "sourceSha256": "205a7c480f753c486de0ed5a58174511a2bdc8c219888ec418778d3735c72966",
+      "start": "2025-11-26",
+      "end": "2026-11-26",
+      "closingObservations": 243,
+      "reference": {
+        "belowInitialCapitalDays": 46,
+        "belowRollingHighDays": 222,
+        "longestBelowRollingHighDays": 107,
+        "endingBelowRollingHighDays": 107,
+        "longestBelowInitialCapitalDays": 36,
+        "endingBelowInitialCapitalDays": 36
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 16,
+        "belowRollingHighDays": 213,
+        "longestBelowRollingHighDays": 101,
+        "endingBelowRollingHighDays": 101,
+        "longestBelowInitialCapitalDays": 10,
+        "endingBelowInitialCapitalDays": 10
+      }
+    },
+    "csi_500/2/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/csi_500-2.json",
+      "sourceSha256": "c5fd4aebc92deef43a02a81df944b7dfe8d07ba8d681abf0cd1366c872db699a",
+      "start": "2024-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 486,
+      "candidate": {
+        "belowInitialCapitalDays": 129,
+        "belowRollingHighDays": 432,
+        "longestBelowRollingHighDays": 112,
+        "endingBelowRollingHighDays": 112,
+        "longestBelowInitialCapitalDays": 73,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "reference": {
+        "belowInitialCapitalDays": 119,
+        "belowRollingHighDays": 442,
+        "longestBelowRollingHighDays": 132,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 64,
+        "endingBelowInitialCapitalDays": 0
+      }
+    },
+    "csi_500/2/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/csi_500-2.json",
+      "sourceSha256": "c94640eaeb47b8183bd4e3d726c4288c703e77b59c02793e041d8bef0c4d0715",
+      "start": "2024-11-20",
+      "end": "2026-11-20",
+      "closingObservations": 486,
+      "reference": {
+        "belowInitialCapitalDays": 112,
+        "belowRollingHighDays": 440,
+        "longestBelowRollingHighDays": 132,
+        "endingBelowRollingHighDays": 103,
+        "longestBelowInitialCapitalDays": 34,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 112,
+        "belowRollingHighDays": 429,
+        "longestBelowRollingHighDays": 97,
+        "endingBelowRollingHighDays": 97,
+        "longestBelowInitialCapitalDays": 58,
+        "endingBelowInitialCapitalDays": 0
+      }
+    },
+    "csi_1000/1/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/csi_1000-1.json",
+      "sourceSha256": "8824cd2d2ec89ea4311da2efece8838ff1d553e8c484e0d91f8a2299a27e293a",
+      "start": "2025-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 243,
+      "candidate": {
+        "belowInitialCapitalDays": 50,
+        "belowRollingHighDays": 222,
+        "longestBelowRollingHighDays": 145,
+        "endingBelowRollingHighDays": 145,
+        "longestBelowInitialCapitalDays": 43,
+        "endingBelowInitialCapitalDays": 43
+      },
+      "reference": {
+        "belowInitialCapitalDays": 63,
+        "belowRollingHighDays": 223,
+        "longestBelowRollingHighDays": 118,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 50,
+        "endingBelowInitialCapitalDays": 50
+      }
+    },
+    "csi_1000/1/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/csi_1000-1.json",
+      "sourceSha256": "4b93b474291d8c87f7e68f42865011c7cd7e8150b68d34c6df6dceca448209c2",
+      "start": "2025-11-25",
+      "end": "2026-11-25",
+      "closingObservations": 243,
+      "reference": {
+        "belowInitialCapitalDays": 38,
+        "belowRollingHighDays": 220,
+        "longestBelowRollingHighDays": 106,
+        "endingBelowRollingHighDays": 106,
+        "longestBelowInitialCapitalDays": 35,
+        "endingBelowInitialCapitalDays": 35
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 36,
+        "belowRollingHighDays": 220,
+        "longestBelowRollingHighDays": 133,
+        "endingBelowRollingHighDays": 133,
+        "longestBelowInitialCapitalDays": 30,
+        "endingBelowInitialCapitalDays": 30
+      }
+    },
+    "csi_1000/2/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/csi_1000-2.json",
+      "sourceSha256": "270c32e46799f1398c9cbc8ef57aa3185dd99dcbe00e307f94a523a3d196597d",
+      "start": "2024-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 486,
+      "candidate": {
+        "belowInitialCapitalDays": 121,
+        "belowRollingHighDays": 441,
+        "longestBelowRollingHighDays": 145,
+        "endingBelowRollingHighDays": 145,
+        "longestBelowInitialCapitalDays": 66,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "reference": {
+        "belowInitialCapitalDays": 119,
+        "belowRollingHighDays": 442,
+        "longestBelowRollingHighDays": 132,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 64,
+        "endingBelowInitialCapitalDays": 0
+      }
+    },
+    "csi_1000/2/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/csi_1000-2.json",
+      "sourceSha256": "3f2ecc06ca37b895a4002b4032972d852a284232132379c8bb57f5f3d55366a0",
+      "start": "2024-11-20",
+      "end": "2026-11-20",
+      "closingObservations": 486,
+      "reference": {
+        "belowInitialCapitalDays": 112,
+        "belowRollingHighDays": 440,
+        "longestBelowRollingHighDays": 132,
+        "endingBelowRollingHighDays": 103,
+        "longestBelowInitialCapitalDays": 34,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 76,
+        "belowRollingHighDays": 436,
+        "longestBelowRollingHighDays": 130,
+        "endingBelowRollingHighDays": 130,
+        "longestBelowInitialCapitalDays": 23,
+        "endingBelowInitialCapitalDays": 0
+      }
+    },
+    "sse_dividend/1/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/sse_dividend-1.json",
+      "sourceSha256": "d6054120cc5a8b36ebaf9a51d4b05e01edef5fe832162907bce29c4252a61198",
+      "start": "2025-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 243,
+      "candidate": {
+        "belowInitialCapitalDays": 8,
+        "belowRollingHighDays": 214,
+        "longestBelowRollingHighDays": 107,
+        "endingBelowRollingHighDays": 42,
+        "longestBelowInitialCapitalDays": 4,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "reference": {
+        "belowInitialCapitalDays": 63,
+        "belowRollingHighDays": 223,
+        "longestBelowRollingHighDays": 118,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 50,
+        "endingBelowInitialCapitalDays": 50
+      }
+    },
+    "sse_dividend/1/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/sse_dividend-1.json",
+      "sourceSha256": "cd5d45ab796f86927a60e783479a14a4c092cdd6ff9f40d45c8d66eade940ab8",
+      "start": "2025-06-30",
+      "end": "2026-06-30",
+      "closingObservations": 243,
+      "reference": {
+        "belowInitialCapitalDays": 0,
+        "belowRollingHighDays": 198,
+        "longestBelowRollingHighDays": 66,
+        "endingBelowRollingHighDays": 6,
+        "longestBelowInitialCapitalDays": 0,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 23,
+        "belowRollingHighDays": 224,
+        "longestBelowRollingHighDays": 73,
+        "endingBelowRollingHighDays": 73,
+        "longestBelowInitialCapitalDays": 16,
+        "endingBelowInitialCapitalDays": 1
+      }
+    },
+    "sse_dividend/2/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/sse_dividend-2.json",
+      "sourceSha256": "cef85f9a6655b76922d49f9c5d3be78a0eb1bb5ee49cd5b166f55d81a7552978",
+      "start": "2024-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 486,
+      "candidate": {
+        "belowInitialCapitalDays": 144,
+        "belowRollingHighDays": 455,
+        "longestBelowRollingHighDays": 121,
+        "endingBelowRollingHighDays": 42,
+        "longestBelowInitialCapitalDays": 113,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "reference": {
+        "belowInitialCapitalDays": 119,
+        "belowRollingHighDays": 442,
+        "longestBelowRollingHighDays": 132,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 64,
+        "endingBelowInitialCapitalDays": 0
+      }
+    },
+    "sse_dividend/2/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/sse_dividend-2.json",
+      "sourceSha256": "c9e45d693d9b004efdfebeab8d07709d98a3cf05807a5560c81150b798dc23df",
+      "start": "2024-07-01",
+      "end": "2026-07-01",
+      "closingObservations": 485,
+      "reference": {
+        "belowInitialCapitalDays": 48,
+        "belowRollingHighDays": 445,
+        "longestBelowRollingHighDays": 210,
+        "endingBelowRollingHighDays": 7,
+        "longestBelowInitialCapitalDays": 36,
+        "endingBelowInitialCapitalDays": 0
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 113,
+        "belowRollingHighDays": 464,
+        "longestBelowRollingHighDays": 121,
+        "endingBelowRollingHighDays": 74,
+        "longestBelowInitialCapitalDays": 61,
+        "endingBelowInitialCapitalDays": 0
+      }
+    },
+    "short_government/1/latest": {
+      "source": "reports/2026-12-12-pilot-pairs-workbench/replays/short_government-1.json",
+      "sourceSha256": "23338eed36d489c02f2d73a88bc9f740d3399eddf2b28754bc567e7ffba7f4b9",
+      "start": "2025-12-11",
+      "end": "2026-12-11",
+      "closingObservations": 243,
+      "candidate": {
+        "belowInitialCapitalDays": 64,
+        "belowRollingHighDays": 224,
+        "longestBelowRollingHighDays": 118,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 50,
+        "endingBelowInitialCapitalDays": 50
+      },
+      "reference": {
+        "belowInitialCapitalDays": 63,
+        "belowRollingHighDays": 223,
+        "longestBelowRollingHighDays": 118,
+        "endingBelowRollingHighDays": 118,
+        "longestBelowInitialCapitalDays": 50,
+        "endingBelowInitialCapitalDays": 50
+      }
+    },
+    "short_government/1/worst": {
+      "source": "reports/2026-12-11-expansion-first-pairs/worst/short_government-1.json",
+      "sourceSha256": "0aa6e6dc5ef225434b171bee6b1bf0b6d86bcbe54c27962629d1bebe9900a350",
+      "start": "2025-10-30",
+      "end": "2026-10-30",
+      "closingObservations": 243,
+      "reference": {
+        "belowInitialCapitalDays": 108,
+        "belowRollingHighDays": 230,
+        "longestBelowRollingHighDays": 88,
+        "endingBelowRollingHighDays": 88,
+        "longestBelowInitialCapitalDays": 44,
+        "endingBelowInitialCapitalDays": 22
+      },
+      "candidate": {
+        "belowInitialCapitalDays": 119,
+        "belowRollingHighDays": 231,
+        "longestBelowRollingHighDays": 88,
+        "endingBelowRollingHighDays": 88,
+        "longestBelowInitialCapitalDays": 44,
+        "endingBelowInitialCapitalDays": 37
+      }
+    }
+  }
+}

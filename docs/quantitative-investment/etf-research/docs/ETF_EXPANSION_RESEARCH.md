@@ -1,5 +1,7 @@
 # ETF 扩容与 30 个交易日验收
 
+12 月 12 日，首批四只候选已在工作台单独发布截至 12 月 11 日的 7 个新增窗口及 7 个最差期。桌面、手机和 Agent 均实测通过。新增回撤持续时间实证及十种个股持仓情景，分别研究持有体验与公司集中度。运行验收为 1/30 个真实交易日、0/6 份五日复盘。[工作台上线与回放](../reports/2026-12-12-pilot-pairs-workbench/README.md) · [持有体验](../reports/2026-12-12-pilot-pairs-workbench/DURATION.md) · [公司权重](../reports/2026-12-12-research-scope-expansion/STOCK_SLEEVE.md)
+
 黄金 10% 实验已完成股债同跌及股票尾部下跌日的逐日归因。可从同一日核对两组净收益、各 ETF 的贡献、分红、佣金与滑点。 [曲线和分组结果](../reports/2026-12-12-gold-downside/README.md) · [半年、季末资产分母核验](../reports/2026-12-12-gold-asset-comparison/README.md)
 
 ## 交付范围

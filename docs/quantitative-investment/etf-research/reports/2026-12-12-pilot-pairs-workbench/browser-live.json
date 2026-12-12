@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "scope": "production_browser_read_only",
+  "commit": "9dac1ff3b8af49fff477f07718fa1053c8e88e3a",
+  "finishedAt": "2026-12-12T08:32:04.447Z",
+  "browser": "153.0.8010.12",
+  "path": "/workbench/#/etf-expansion",
+  "agent": [
+    "/api/v1/research/etf-expansion/pilot-pairs",
+    "/api/v1/research/etf-expansion/pilot-pair-window"
+  ],
+  "runs": [
+    {
+      "checkedAt": "2026-12-12T08:31:57.462Z",
+      "mode": "production",
+      "browser": "153.0.8010.12",
+      "width": 1440,
+      "mature": 7,
+      "earlyNoData": true,
+      "horizontalOverflow": false,
+      "tested": [
+        {
+          "name": "csi_500",
+          "years": 2,
+          "kind": "latest",
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "orders": [
+            28,
+            25
+          ]
+        },
+        {
+          "name": "csi_500",
+          "years": 2,
+          "kind": "worst",
+          "start": "2024-11-20",
+          "end": "2026-11-20",
+          "days": 486,
+          "orders": [
+            26,
+            23
+          ]
+        },
+        {
+          "name": "sse_dividend",
+          "years": 1,
+          "kind": "latest",
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "orders": [
+            14,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-12T08:31:59.797Z",
+      "mode": "production",
+      "browser": "153.0.8010.12",
+      "width": 390,
+      "mature": 7,
+      "earlyNoData": true,
+      "horizontalOverflow": false,
+      "tested": [
+        {
+          "name": "csi_500",
+          "years": 2,
+          "kind": "latest",
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "orders": [
+            28,
+            25
+          ]
+        },
+        {
+          "name": "csi_500",
+          "years": 2,
+          "kind": "worst",
+          "start": "2024-11-20",
+          "end": "2026-11-20",
+          "days": 486,
+          "orders": [
+            26,
+            23
+          ]
+        },
+        {
+          "name": "sse_dividend",
+          "years": 1,
+          "kind": "latest",
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "orders": [
+            14,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-12T08:32:02.248Z",
+      "mode": "production",
+      "browser": "153.0.8010.12",
+      "width": 320,
+      "mature": 7,
+      "earlyNoData": true,
+      "horizontalOverflow": false,
+      "tested": [
+        {
+          "name": "csi_500",
+          "years": 2,
+          "kind": "latest",
+          "start": "2024-12-11",
+          "end": "2026-12-11",
+          "days": 486,
+          "orders": [
+            28,
+            25
+          ]
+        },
+        {
+          "name": "csi_500",
+          "years": 2,
+          "kind": "worst",
+          "start": "2024-11-20",
+          "end": "2026-11-20",
+          "days": 486,
+          "orders": [
+            26,
+            23
+          ]
+        },
+        {
+          "name": "sse_dividend",
+          "years": 1,
+          "kind": "latest",
+          "start": "2025-12-11",
+          "end": "2026-12-11",
+          "days": 243,
+          "orders": [
+            14,
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "clockChecks": [
+    {
+      "name": "calendar-previous-day",
+      "asOf": "2026-12-11",
+      "observedAt": "2026-12-12T08:20:14.711128+00:00",
+      "status": "not_yet_available",
+      "summarySha256": "2c4f5e9a36a98ef1e8e9319acdb56ee852caa570f7c832acc7980ad826400a74",
+      "replaySha256": "2c4f5e9a36a98ef1e8e9319acdb56ee852caa570f7c832acc7980ad826400a74"
+    },
+    {
+      "name": "previous-microsecond",
+      "asOf": "2026-12-12",
+      "observedAt": "2026-12-12T08:20:14.711127Z",
+      "status": "not_yet_available",
+      "summarySha256": "d0a1ed99358bed5780d6ac1910dadc18795a2a9045bbf9855df0ff6458894f14",
+      "replaySha256": "d0a1ed99358bed5780d6ac1910dadc18795a2a9045bbf9855df0ff6458894f14"
+    },
+    {
+      "name": "published-microsecond",
+      "asOf": "2026-12-12",
+      "observedAt": "2026-12-12T08:20:14.711128+00:00",
+      "status": "verified",
+      "summarySha256": "f06b264a1f4d6d85a074e9ba2124d6ce0085a5e45e456d2740e90e9b41fc9845",
+      "replaySha256": "4b56cd6bf981656bf592b616d34864dbab3966c962e655ba84806c3c9901bc76"
+    },
+    {
+      "name": "latest-read",
+      "asOf": "2026-12-12",
+      "observedAt": "2026-12-12T08:32:09.420281+00:00",
+      "status": "verified",
+      "summarySha256": "ca5f3ad6b6ca38e9fc5473581b6c4e9dab473369a2d97ae7f000c4f26bc24e8b",
+      "publishedAt": "2026-12-12T08:20:14.711128+00:00",
+      "inputsAsOf": "2026-12-12T00:36:11.615072+00:00",
+      "noticeReviewedAt": "2026-12-12T07:56:03.906825+00:00"
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 1440,
+      "name": "browser-live-1440.jpg",
+      "sha256": "097ddfe08d8054256734551d4a7d292eb4206ee10af5aec7fd9458ad884ee73e",
+      "bytes": 83090,
+      "case": "csi_500",
+      "years": 2,
+      "kind": "latest",
+      "start": "2024-12-11",
+      "end": "2026-12-11"
+    },
+    {
+      "width": 390,
+      "name": "browser-live-390.jpg",
+      "sha256": "953904f2da5bc5148d2888d13bc39d18dda38bd22d48dcfe153ce55e54cf33e3",
+      "bytes": 49508,
+      "case": "csi_500",
+      "years": 2,
+      "kind": "latest",
+      "start": "2024-12-11",
+      "end": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "state": "rolled_back_and_verified",
+  "commit": "9dac1ff3b8af49fff477f07718fa1053c8e88e3a",
+  "restartFromJournalAt": "2026-12-12T16:26:40+08:00",
+  "workbenchFirstHttp200FromJournalAt": "2026-12-12T16:26:44+08:00",
+  "verificationFailure": {
+    "coldProtectedRequestTimeoutSeconds": 45,
+    "error": "TimeoutError",
+    "controlRouteCompletedAt": "2026-12-12T16:27:58+08:00",
+    "controlRoute": "/api/v9/backtest/data-change",
+    "serverLoggedStatus": 200,
+    "serverWriteError": "BrokenPipeError"
+  },
+  "rollbackFailure": {
+    "error": "OSError",
+    "errno": 18,
+    "operation": "moving an immutable content asset across filesystems"
+  },
+  "previousVersionRecovery": {
+    "workbenchRecoveredAt": "2026-12-12T08:28:17.065746+00:00",
+    "inactiveRegistryIsolatedAt": "2026-12-12T08:28:47.491009+00:00",
+    "protectedResponsesCheckedAt": "2026-12-12T08:30:23.916680+00:00",
+    "protectedResponseBytesMatched": 15,
+    "oldCandidateRoutesHttpStatus": 404,
+    "timerUnitDefinitionsMatched": 15
+  },
+  "retryChanges": {
+    "serialColdProbeTimeoutSeconds": 180,
+    "priorImmutableAssetsPreserved": true,
+    "newInactiveRegistryMovedWithinSameFilesystemOnRollback": true,
+    "rollbackRestoresMutablePointersUsingAtomicSameDirectoryReplacement": true
+  }
+}
