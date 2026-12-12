@@ -1,5 +1,7 @@
 # 个人量化投资研究系统
 
+在 ETF 扩围工作台的隔离候选版，点“查指数权重与重叠”可对照基金净值、股票市值和指数权重，或查看港股重叠。页面和 Agent 支持分别查询当时已知、事后核实的材料。生产原址仍按原发布顺序更新。[桌面与手机实拍、使用方法](reports/2026-12-12-index-weight-workbench/README.md)
+
 查看基金买了哪些股票时，可以把同一批证券分别按基金净资产、直接股票市值和指数总权重对照。三只可对齐的 ETF 已列出 30 行证券及差额来源。恒生指数、恒生科技另有 12 月 4、7、11 日的收盘快照。[基金与指数持仓对照](reports/2026-12-12-etf-index-weight-gaps/README.md) · [港股指数调样前后](reports/2026-12-12-hk-index-daily-weights/README.md)
 
 [打开研究工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [桌面实拍](reports/2026-12-12-next-cohort-workbench/browser-live-1440.jpg) · [手机实拍](reports/2026-12-12-next-cohort-workbench/browser-live-390.jpg) · [Agent 接口及核验](reports/2026-12-12-next-cohort-workbench/README.md)

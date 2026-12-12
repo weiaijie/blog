@@ -3,6 +3,7 @@ import {computed, onBeforeUnmount, onMounted, ref, shallowRef} from 'vue';
 import {getJson} from '../state';
 import {expansionPhaseLabel, expansionUrl, fundLabel, shanghaiClock, type ExpansionStatus, type Holdings, type IndexCoverage} from '../etfExpansion';
 import ExpansionFundSnapshot from '../components/ExpansionFundSnapshot.vue';
+import ExpansionIndexWeights from '../components/ExpansionIndexWeights.vue';
 import ExpansionHoldingsChanges from '../components/ExpansionHoldingsChanges.vue';
 import ExpansionGoldHoldings from '../components/ExpansionGoldHoldings.vue';
 import ExpansionDomesticDirect from '../components/ExpansionDomesticDirect.vue';
@@ -156,6 +157,7 @@ onBeforeUnmount(() => {
       <el-button @click="focusHeading('expansion-comparison-title')">看候选回测对照</el-button>
       <el-button @click="focusHeading('expansion-pilot-pairs-title')">看首批候选续接</el-button>
       <el-button @click="focusHeading('expansion-next-pairs-title')">看次批候选续接</el-button>
+      <el-button :disabled="!holdings || pending" @click="focusHeading('expansion-index-weights-title')">查指数权重与重叠</el-button>
     </div>
   </div>
 
@@ -303,6 +305,7 @@ onBeforeUnmount(() => {
       <span v-if="indexCoverage">同期股票指数前十已核 {{indexCoverage.verifiedIndexes}} / {{indexCoverage.requestedIndexes}} 个。</span>
     </p>
   </section>
+  <ExpansionIndexWeights v-if="holdings && !pending" :holdings="holdings" :server-observed-at="status?.observedAt" />
   <p v-if="pending" role="status" class="muted">正在载入持仓及指数证据…</p>
   <div v-else-if="holdingsError" role="alert">
     <p>{{holdingsError}}</p><el-button @click="loadEvidence(activeDate)">重新加载</el-button>

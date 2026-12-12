@@ -1,6 +1,6 @@
 """Read-only workbench and Agent views of ETF expansion evidence."""
 import csv
-from datetime import date
+from datetime import date, datetime, time
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -21,7 +21,7 @@ from etf_expansion_status import InvalidTradingDay, daily_status, status
 PREFIX = '/api/v1/research/etf-expansion/'
 PATHS = {PREFIX + view: view for view in (
     'holdings', 'holdings-restrictions', 'index', 'status', 'runtime', 'comparisons', 'worst-window', 'review', 'common-windows', 'recovery-windows',
-    'holdings-coverage', 'holdings-gold',
+    'holdings-coverage', 'holdings-gold', 'index-weight-evidence',
     'holdings-change', 'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
     'holdings-nested-hk',
     'holdings-nested-hk-september',
@@ -31,6 +31,13 @@ PATHS = {PREFIX + view: view for view in (
     'government-bonds', 'government-bonds-periods', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
+INDEX_WEIGHT_READBACK = 'reports/2026-12-12-index-weight-workbench/public-readback.json'
+INDEX_WEIGHT_READBACK_SHA = '94539ff72d3d3b36d82d0b4271d05d4ff124367d69faf61fcef34a122000d21c'
+INDEX_WEIGHT_REPORTS = (
+    ('quarterFunds', '2026-09-30', 'reports/2026-12-12-etf-index-weight-gaps/results.json'),
+    ('spxAmd', '2026-09-30', 'reports/2026-12-12-spx-amd-index-weight/results.json'),
+    ('hkDaily', '2026-12-04', 'reports/2026-12-12-hk-index-daily-weights/results.json'),
+)
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
 # The first verified deployment records this digest and the archive verification time.
 # The source receipts record when the requests began, without a separate completion time.
@@ -129,6 +136,38 @@ def archived_study(root, view, query):
     if sha256(body).hexdigest() != expected:
         raise ValueError('ETF study digest differs')
     return json.loads(body)
+
+
+def index_weight_evidence(root, day, observed):
+    """Separate the weight-date cutoff from the verified public readback clock."""
+    readback = checked_json(root, INDEX_WEIGHT_READBACK, INDEX_WEIGHT_READBACK_SHA)
+    as_of = day.isoformat()
+    response = dict(schemaVersion=1, status='not_yet_available', asOf=as_of,
+                    observedAt=observed.isoformat(), publishedAt=None, studies={})
+    if observed < instant(readback['observedAt']):
+        return response
+    response['publishedAt'] = readback['observedAt']
+    for key, first_weight_day, path in INDEX_WEIGHT_REPORTS:
+        if as_of < first_weight_day:
+            continue
+        digest = readback['files'][path]
+        report = checked_json(root, path, digest)
+        if key == 'spxAmd' and as_of < '2026-10-01':
+            del report['conclusions']['octoberFirstDayChartPercent']
+        if key == 'hkDaily':
+            # The independently retrieved source is frozen. Only its dated observations
+            # and changes that ended by the requested day belong in the response.
+            for index in report['indexes'].values():
+                index['dates'] = {d: v for d, v in index['dates'].items() if d <= as_of}
+                if as_of < '2026-12-07':
+                    del index['december4To7']
+            overlap = report['portfolioOverlap']
+            overlap['dates'] = {d: v for d, v in overlap['dates'].items() if d <= as_of}
+        response['studies'][key] = dict(sourcePath=path, sourceCommit=readback['commit'],
+                                        sha256=digest, report=report)
+    if response['studies']:
+        response['status'] = 'verified'
+    return response
 
 
 def ah_issuer_identities(root, report):
@@ -467,10 +506,16 @@ def answer(view, query, root, now):
         ledger = {entry['day']: entry for entry in overview['sessionLedger']}
         progress = period_progress(root, period, sessions, ledger, observed, interval)
         return dict(period=period, sessions=sessions, **progress)
-    if view in ('index', 'holdings-restrictions'):
+    if view in ('index', 'holdings-restrictions', 'index-weight-evidence'):
         params = request_params(query, (), ('asOf', 'observedAt'))
         observed = observed_time(params.get('observedAt'), now)
         day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
+        if view == 'index-weight-evidence':
+            if 'asOf' in params and 'observedAt' not in params:
+                # The shared workbench date selector asks what was known that day.
+                cutoff = datetime.combine(day, time.max, TZ).astimezone(observed.tzinfo)
+                observed = min(observed, cutoff)
+            return index_weight_evidence(root, day, observed)
         if view == 'holdings-restrictions':
             return restrictions_report(root, day, observed)
         return index_report(root, day, observed)
