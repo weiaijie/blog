@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-12T00:27:02.696944+00:00",
+  "state": "preflight_refused",
+  "error": "The v9 runtime artifacts do not reproduce from the official registration",
+  "readyAt": "2026-12-12T00:15:00.830290+00:00",
+  "registerManifestSha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+  "runtimeManifestSha256": "96cd8f76b0ebade7bab5a41a4a9bc74e5cc2f7cedef1338f3371614d75ebed97",
+  "confirmed": {
+    "admission.json": {
+      "sealedSha256": "6f4af7086e34d28cb2847a360167398bb08922f40d6c639db73458c33ab38f00",
+      "canonicalWriterSha256": "6f4af7086e34d28cb2847a360167398bb08922f40d6c639db73458c33ab38f00",
+      "priorValidatorSha256": "0ed38daa1ee9186cb48deb6d39a914c8e557585e4633c58e1527ddbe2342a1b9",
+      "decodedValuesEqual": true,
+      "sealedBytesMatchCanonicalWriter": true
+    },
+    "volume.json": {
+      "sealedSha256": "44db342d26b6e4916ed7d6152dcadaf09a1e947b9da47519ea7d297d77ca2813",
+      "canonicalWriterSha256": "44db342d26b6e4916ed7d6152dcadaf09a1e947b9da47519ea7d297d77ca2813",
+      "priorValidatorSha256": "0eb5da15e9fd5ff3d5876fb0645f77e5413955753e2fe88393a3d5e6192a859c",
+      "decodedValuesEqual": true,
+      "sealedBytesMatchCanonicalWriter": true
+    }
+  },
+  "httpAfterRefusal": {
+    "v8": 200,
+    "v8OptionsSha256": "9b39a5f4f535eeb23141f4e4f8f06e66f163d3f04df7d73caa2c8801ac865ca9",
+    "v9": 404
+  },
+  "installedMarker": false
+}

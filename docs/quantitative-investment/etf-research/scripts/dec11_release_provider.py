@@ -11,7 +11,8 @@ import dec10_market_data
 import dec11_market_data
 from etf_research.evidence_archive import safe_path
 from etf_research.policy_events import instant
-from etf_research.publication import create, encoded, read, sha, verify_bundle
+from etf_research.publication import create, read, sha, verify_bundle
+from interactive_backtest import encode
 from prepare_etf_v9_change import reviewed_halts
 from prepare_etf_v9_release import RUNTIME_FILES, comparison_scope, runtime_payload, verify_maturity_paths
 from prepare_etf_v9_provider import RECEIPT_ID, ROOT, THROUGH, clock
@@ -69,8 +70,8 @@ def verify_release(root, marker, observed, *, verify_replay=False):
     official = audit['registration']
     if (registered_at != instant(official['readyAt'])
             or official['receiptManifestSha256'] != release['sourceRegisterManifestSha256']
-            or payloads.pop('admission.json') != encoded(audit)
-            or payloads.pop('volume.json') != encoded(volumes[1])):
+            or payloads.pop('admission.json') != encode(audit)
+            or payloads.pop('volume.json') != encode(volumes[1])):
         raise ValueError('The v9 runtime artifacts do not reproduce from the official registration')
     refreshed = sealed_folder(root, marker['noticeRefreshDirectory'])
     notice = verify(root, refreshed)

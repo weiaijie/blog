@@ -11,7 +11,8 @@ import dec11_release_provider as provider
 import prepare_etf_v9_release as package
 import recent_backtest as api
 from etf_research.policy_events import instant
-from etf_research.publication import create, read, seal, sha
+from etf_research.publication import create, encoded, read, seal, sha
+from interactive_backtest import encode
 from test_etf_v9_release import v8_comparison_with_drawdowns
 
 
@@ -37,8 +38,9 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
         audit = dict(registration=dict(receiptManifestSha256=REGISTRATION['manifestSha256'], readyAt=REGISTRATION['readyAt']),
                      researchAdmission=False, replayVersionPublished=False)
         volumes = {'510300': 'test-only'}
-        create(self.folder / 'admission.json', audit)
-        create(self.folder / 'volume.json', volumes)
+        self.folder.mkdir(parents=True)
+        (self.folder / 'admission.json').write_bytes(encode(audit))
+        (self.folder / 'volume.json').write_bytes(encode(volumes))
         for filename in provider.REPORTS.values():
             result = read(ROOT / 'reports/2026-12-11-dec10-replay' / filename)
             result['dataVersion'] = 'isolated-2026-12-10-' + CANDIDATE
@@ -87,6 +89,28 @@ class Dec11ReleaseRuntimeTests(unittest.TestCase):
         (self.folder / 'comparison.json').write_text('{}', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Bundle hash mismatch'):
             provider.verify_release(self.root, self.marker, AT)
+
+    def test_runtime_rejects_pretty_printed_admission_or_volume_even_if_resealed(self):
+        release = self.folder / 'release.json'
+        original_release = release.read_bytes()
+        for filename in ('admission.json', 'volume.json'):
+            with self.subTest(filename=filename):
+                file = self.folder / filename
+                raw = file.read_bytes()
+                payload = json.loads(raw)
+                pretty = encoded(payload)
+                self.assertNotEqual(raw, pretty)
+                self.assertEqual(payload, json.loads(pretty))
+                file.write_bytes(pretty)
+                result = json.loads(original_release)
+                result['runtimeFileSha256'][filename] = sha(file)
+                release.write_bytes(encoded(result))
+                (self.folder / 'manifest.json').unlink()
+                seal(self.folder)
+                marker = dict(self.marker, releaseManifestSha256=sha(self.folder / 'manifest.json'))
+                with self.assertRaisesRegex(ValueError, 'artifacts do not reproduce'):
+                    provider.verify_release(self.root, marker, AT)
+                file.write_bytes(raw)
 
     def test_runtime_requires_the_offline_replay_receipt(self):
         result = read(self.folder / 'release.json')
