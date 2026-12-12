@@ -1,5 +1,7 @@
 # 当前进度
 
+Ubuntu 原工作台现行回测为 v9，截至 2026 年 12 月 11 日。四只原 ETF 通过本版历史准入，扩容定时证据累计 1/30。定时三源行情覆盖 7/12，只计当批实收；正式补价对账覆盖 12/12。 [上线和回测结果](../reports/2026-12-12-etf-v9-scheduled-release/README.md) · [首日 GitHub 恢复](../reports/2026-12-12-expansion-first-paired-receipt/README.md)
+
 ## 12 月 11 日盘后
 
 - **扩容运行 0/30。** 17:30 的首份定时收盘回执已封存，三源开高低收 7/12，成交量额及公告目录各 12/12。其他批次补证将三源覆盖补到 12/12。跨日停复牌登记计划为 12 月 12 日 08:15。[工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [定时回执](../reports/2026-12-11-expansion-first-scheduled-close/README.md) · [跨批次补证](../reports/2026-12-11-expansion-close-complete/README.md)

@@ -11,3 +11,9 @@
 08:30:51，生产 v9 options 读取到 12 月 11 日，正式公开登记及旧工作台仍处于原版。旧 v7、v8 接口和两个固定时点扩容接口已逐字节核对，15 个定时器照原排程。第一次独立端到端验收查到 v9 同起点比较汇总与详情仍返回 404。运行服务的路由文件缺失 GitHub 已有的 DEC11 分支；该次 options 回执仅用于调试，尚未登记为正式发布。 [运行时启动](runtime-activation.json) · [首次接口回执](runtime-options-readback/receipt.json) · [首次端到端失败](browser-runtime-first-failure.json)
 
 同步 GitHub 的完整路由后，实际 v9 比较与临停明细均返回 HTTP 200。生产专用浏览器验收覆盖 1440、390、320 像素，核对四只 ETF 的 K 线末日、默认文字和因子结果、11 组对照、22 个新增到期窗及一笔真实规则拦截案例。该阶段工作台默认仍为 v8，原 18 户与独立观察固定截点回证一致。验收完成后再采正式 options 回执并准备公开登记和工作台构建。 [实际路由同步](route-runtime-deployment.json) · [三宽与 Agent](browser-runtime-only.json) · [正式 HTTP 回执](publication-readback/receipt.json) · [登记候选](registry-proposal-final/preparation.json)
+
+## Ubuntu 正式上线和三宽实测
+
+北京时间 08:38:08，Ubuntu 原网址的默认版已更新为 v9，旧研究版仍可选。GitHub 发布提交中 34 个变更文件均独立读回，另逐字节核对生产所需的 37 个文件。生产重新载入同一登记和前端构建，实际 34 个静态访问路径及独立 Agent 均通过，15 个定时器的设置和下次排程保持一致。1440、390、320 像素访问生产工作台通过。回证在 08:36:11.615072 之前一微秒不显示正式准入，到原时点只显示四只原 ETF 已准入。159920 的深市独立停复牌证据保持未知。原 18 户截至 12 月 11 日，每户 27 个估值日。 [上线回执](workbench-publication.json) · [GitHub 字节核对](github-publication-readback.json) · [生产三宽和 Agent](browser-live-published.json)
+
+新增到期统计使用同一本金、配比、费用与执行规则。11 个一年期新增窗口中 2 个赚钱、0 个净年化达到 4%。11 个两年期新增窗口中 9 个赚钱、1 个达到 4%。标普组新增的两年期也是本版最差两年期，净赚 8,289.69 元，年化 4.0652%，最大回撤为 13.10%，谷底后第 116 个交易日恢复。22 个到期窗口没有触发该日开盘临停拦单，未到期对照的拦单及差额另列。 [11 组比较明细](runtime/comparison.json)
