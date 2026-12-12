@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "isolated_ubuntu_full_project_integrity_and_selected_regressions",
+  "commit": "603d2589f5b1d580c13eb560b74acc076b5ca907",
+  "projectGitBlobsVerifiedBeforeChecks": 32177,
+  "transferControl": {
+    "initialWindowsGitArchiveConvertedSomeLineEndings": true,
+    "initialHistoricalFailure": ".gitignore hash differed",
+    "retransferredFromGitBlobs": 3405,
+    "mismatchesBeforeRunningChecks": 0
+  },
+  "startedAt": "2026-12-12T13:35:20.383144+00:00",
+  "python": "Python 3.12.16",
+  "ntpSynchronized": true,
+  "checks": [
+    {
+      "arguments": [
+        "scripts/verify_project.py"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS integrity: 609 source manifests / 9910 source files; 23181 immutable entries; account 2026-12-11 operation phase success",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "-m",
+        "unittest",
+        "test_publication",
+        "test_portable_bundle_verification",
+        "test_etf_expansion_api",
+        "test_etf_index_weight_evidence"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ".............................................................\n----------------------------------------------------------------------\nRan 61 tests in 6.195s\n\nOK"
+    }
+  ],
+  "finishedAt": "2026-12-12T13:35:40.923088+00:00"
+}

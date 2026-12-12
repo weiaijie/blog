@@ -37,4 +37,8 @@ node reports/2026-12-12-index-weight-workbench/verify-browser.mjs "$PREVIEW_URL"
 python -B reports/2026-12-12-index-weight-workbench/verify_candidate.py --commit "$CANDIDATE" --out "$OUTPUT_DIR/github.json"
 ~~~
 
+候选代码已按 [603d2589](https://github.com/weiaijie/blog/commit/603d2589f5b1d580c13eb560b74acc076b5ca907) 推送。39 个变更文件已逐件从 GitHub 读回；另按实际运行依赖核对 44 件，包括完整 Vite 构建、隔离回执、服务和研究输入。[候选逐件 SHA256](github-candidate.json)
+
+独立 Ubuntu 以候选提交的 32,177 个 Git 文件逐字节复核后，完整校验通过 609 个来源清单、9,910 个来源文件和 23,181 条不可变记录。另有 61 项相关回归通过。首次搬运曾改变部分换行，原 SHA 校验拦下该批，改以 Git 对象重取后再验。[完整校验回执](ubuntu-full-integrity.json)
+
 12 月 13 日原定 17:45 双盘封存完成、两盘各恢复上版 90 件且校验通过后，先启用已指定的 f8774588 版本。本批指数查询需要以该版实际运行状态另做切换和原址验收；旧定时任务、18 户检查点和前瞻日计数沿用原有流程。
