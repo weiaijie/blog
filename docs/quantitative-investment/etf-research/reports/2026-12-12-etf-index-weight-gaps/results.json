@@ -1,0 +1,771 @@
+{
+  "periodEnd": "2026-09-30",
+  "inputs": {
+    "holdings": {
+      "reportRelativePath": "2026-12-11-etf-holdings-pilot/holdings.json",
+      "sha256": "c926413196c7a1cd5381dd272d6f9873239f2d78892b4474fa2beef32063227a"
+    },
+    "assets": {
+      "reportRelativePath": "2026-12-11-etf-holdings-nav-coverage/coverage.json",
+      "sha256": "6ef2955f34c357acaa6120932288bd7a7ef23d29aca8d1126d4a7c77bd55aa42"
+    },
+    "510300": {
+      "reportRelativePath": "2026-12-11-csi-q3-weight-evidence/index-update.json",
+      "sha256": "6024a84bd544ae0cfb851532f9658a1f7854d7a3b8c2f607c01b3635e848afe9"
+    },
+    "513500": {
+      "reportRelativePath": "2026-12-11-spx-quarter-index-weights/index-update.json",
+      "sha256": "8143c7fc67184fa1481fc82154befffb0d471bd8349d5e7642747f6a6e9f4202"
+    },
+    "513100": {
+      "reportRelativePath": "2026-12-11-etf-index-coverage/index-coverage.json",
+      "sha256": "ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4"
+    }
+  },
+  "units": "weights in percent, differences in percentage points, amounts in CNY",
+  "method": "F=identified security value/NAV; q=identified security value/direct stocks; s=direct stocks/NAV; b=published index weight. F-b=(s-1)*b+s*(q-b).",
+  "precision": "Published index weights retain original rounding. Fractions are exact relative to those values. Display rounds each component independently to 8 decimals.",
+  "interpretation": "Quarter-end direct-stock structure only. Performance impact and derivative exposure are not inferred. GOOGL and GOOG are separate securities.",
+  "funds": {
+    "510300": {
+      "index": "沪深300",
+      "weightDate": "2026-09-30",
+      "scope": "identified_direct_equity_across_disclosed_index_and_active_rows",
+      "source": {
+        "path": "data/snapshots/2026-11-06-holdings-windows-1720/quarterly_510300.pdf",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/510300_20261027_82OP.pdf",
+        "sha256": "fd19ca5832055d08712a104814792c2461c7280602f661c97f4d2f02d559cff1",
+        "published_date": "2026-10-27",
+        "captured_at_utc": "2026-11-06T09:19:42.082237+00:00"
+      },
+      "indexSourceReport": "2026-12-11-csi-q3-weight-evidence/index-update.json",
+      "navCny": "106879396730.03",
+      "directStocksCny": "103881848894.77",
+      "directStocksToNavPct": "97.19539226",
+      "rows": [
+        {
+          "ticker": "300308",
+          "rank": 1,
+          "name": "中际旭创",
+          "identifiedFairValueCny": "3804796743.36",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "中际旭创",
+              "quantity": "4706344",
+              "fairValueCny": "3804796743.36"
+            }
+          ],
+          "indexWeightPct": "3.64000000",
+          "fundNavWeightPct": "3.55989729",
+          "normalizedStockWeightPct": "3.66261939",
+          "gapPp": "-0.08010271",
+          "stockAllocationEffectPp": "-0.10208772",
+          "stockMixEffectPp": "0.02198501"
+        },
+        {
+          "ticker": "600519",
+          "rank": 2,
+          "name": "贵州茅台",
+          "identifiedFairValueCny": "3306859170.78",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "贵州茅台",
+              "quantity": "2627369",
+              "fairValueCny": "3306859170.78"
+            }
+          ],
+          "indexWeightPct": "3.18000000",
+          "fundNavWeightPct": "3.09400995",
+          "normalizedStockWeightPct": "3.18328871",
+          "gapPp": "-0.08599005",
+          "stockAllocationEffectPp": "-0.08918653",
+          "stockMixEffectPp": "0.00319648"
+        },
+        {
+          "ticker": "300750",
+          "rank": 3,
+          "name": "宁德时代",
+          "identifiedFairValueCny": "3235090874.50",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "宁德时代",
+              "quantity": "11112950",
+              "fairValueCny": "3235090874.50"
+            }
+          ],
+          "indexWeightPct": "3.11000000",
+          "fundNavWeightPct": "3.02686109",
+          "normalizedStockWeightPct": "3.11420225",
+          "gapPp": "-0.08313891",
+          "stockAllocationEffectPp": "-0.08722330",
+          "stockMixEffectPp": "0.00408439"
+        },
+        {
+          "ticker": "601318",
+          "rank": 4,
+          "name": "中国平安",
+          "identifiedFairValueCny": "2387245292.63",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "中国平安",
+              "quantity": "44797247",
+              "fairValueCny": "2387245292.63"
+            }
+          ],
+          "indexWeightPct": "2.29000000",
+          "fundNavWeightPct": "2.23358792",
+          "normalizedStockWeightPct": "2.29803890",
+          "gapPp": "-0.05641208",
+          "stockAllocationEffectPp": "-0.06422552",
+          "stockMixEffectPp": "0.00781344"
+        },
+        {
+          "ticker": "300502",
+          "rank": 5,
+          "name": "新易盛",
+          "identifiedFairValueCny": "2281175745.00",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "新易盛",
+              "quantity": "5864205",
+              "fairValueCny": "2281175745.00"
+            }
+          ],
+          "indexWeightPct": "2.19000000",
+          "fundNavWeightPct": "2.13434564",
+          "normalizedStockWeightPct": "2.19593295",
+          "gapPp": "-0.05565436",
+          "stockAllocationEffectPp": "-0.06142091",
+          "stockMixEffectPp": "0.00576655"
+        },
+        {
+          "ticker": "600036",
+          "rank": 6,
+          "name": "招商银行",
+          "identifiedFairValueCny": "2145932311.18",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "招商银行",
+              "quantity": "52009993",
+              "fairValueCny": "2145932311.18"
+            }
+          ],
+          "indexWeightPct": "2.06000000",
+          "fundNavWeightPct": "2.00780728",
+          "normalizedStockWeightPct": "2.06574328",
+          "gapPp": "-0.05219272",
+          "stockAllocationEffectPp": "-0.05777492",
+          "stockMixEffectPp": "0.00558220"
+        },
+        {
+          "ticker": "601899",
+          "rank": 7,
+          "name": "紫金矿业",
+          "identifiedFairValueCny": "2065427150.58",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "紫金矿业",
+              "quantity": "69332902",
+              "fairValueCny": "2065427150.58"
+            }
+          ],
+          "indexWeightPct": "1.98000000",
+          "fundNavWeightPct": "1.93248392",
+          "normalizedStockWeightPct": "1.98824643",
+          "gapPp": "-0.04751608",
+          "stockAllocationEffectPp": "-0.05553123",
+          "stockMixEffectPp": "0.00801515"
+        },
+        {
+          "ticker": "603259",
+          "rank": 8,
+          "name": "药明康德",
+          "identifiedFairValueCny": "1739330955.96",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "药明康德",
+              "quantity": "10393994",
+              "fairValueCny": "1739330955.96"
+            }
+          ],
+          "indexWeightPct": "1.67000000",
+          "fundNavWeightPct": "1.62737722",
+          "normalizedStockWeightPct": "1.67433577",
+          "gapPp": "-0.04262278",
+          "stockAllocationEffectPp": "-0.04683695",
+          "stockMixEffectPp": "0.00421417"
+        },
+        {
+          "ticker": "000333",
+          "rank": 9,
+          "name": "美的集团",
+          "identifiedFairValueCny": "1639358239.50",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "美的集团",
+              "quantity": "20466395",
+              "fairValueCny": "1639358239.50"
+            }
+          ],
+          "indexWeightPct": "1.57000000",
+          "fundNavWeightPct": "1.53383935",
+          "normalizedStockWeightPct": "1.57809883",
+          "gapPp": "-0.03616065",
+          "stockAllocationEffectPp": "-0.04403234",
+          "stockMixEffectPp": "0.00787169"
+        },
+        {
+          "ticker": "600900",
+          "rank": 10,
+          "name": "长江电力",
+          "identifiedFairValueCny": "1464701254.38",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "长江电力",
+              "quantity": "51320997",
+              "fairValueCny": "1464701254.38"
+            }
+          ],
+          "indexWeightPct": "1.41000000",
+          "fundNavWeightPct": "1.37042433",
+          "normalizedStockWeightPct": "1.40996841",
+          "gapPp": "-0.03957567",
+          "stockAllocationEffectPp": "-0.03954497",
+          "stockMixEffectPp": "-0.00003070"
+        }
+      ],
+      "total": {
+        "identifiedFairValueCny": "24069917737.87",
+        "indexWeightPct": "23.10000000",
+        "fundNavWeightPct": "22.52063398",
+        "normalizedStockWeightPct": "23.17047491",
+        "gapPp": "-0.57936602",
+        "stockAllocationEffectPp": "-0.64786439",
+        "stockMixEffectPp": "0.06849837"
+      },
+      "validation": {
+        "rowsVerified": 10,
+        "rowAndTotalExactReconciliation": true
+      },
+      "activeInvestmentDisclosure": {
+        "pdfPages": [
+          8,
+          9,
+          10
+        ],
+        "indexInvestmentCny": "103859055584.25",
+        "activeInvestmentCny": "22793310.52",
+        "activeOutsideDisclosedFiveCny": "3254733.73",
+        "disclosedActiveFive": [
+          {
+            "ticker": "688825",
+            "name": "长鑫科技",
+            "fairValueCny": "11411296.55"
+          },
+          {
+            "ticker": "688795",
+            "name": "摩尔线程",
+            "fairValueCny": "4265582.32"
+          },
+          {
+            "ticker": "688836",
+            "name": "宇树科技",
+            "fairValueCny": "1826519.96"
+          },
+          {
+            "ticker": "688801",
+            "name": "燧原科技",
+            "fairValueCny": "1194138.40"
+          },
+          {
+            "ticker": "001248",
+            "name": "华润新能源",
+            "fairValueCny": "841039.56"
+          }
+        ],
+        "disclosedActiveMatches": [],
+        "unlistedActiveValueInMatchedTenCny": null,
+        "maxUnlistedActiveAcrossMatchedTenCny": "3254733.73",
+        "maxUnlistedActiveAcrossMatchedTenPp": "0.00304524"
+      }
+    },
+    "513500": {
+      "index": "标普500",
+      "weightDate": "2026-09-30",
+      "scope": "identified_direct_equity",
+      "source": {
+        "path": "data/snapshots/2026-11-08-markets-051007b/q3_513500.body",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/513500_20261027_WI0V.pdf",
+        "sha256": "a71729a06e1777e49c80b8ac33cbef40a5209925825d50ccef62bd84fc989a42",
+        "published_date": "2026-10-27",
+        "captured_at_utc": "2026-11-08T05:11:11.712446+00:00"
+      },
+      "indexSourceReport": "2026-12-11-spx-quarter-index-weights/index-update.json",
+      "navCny": "25181037712.79",
+      "directStocksCny": "24222877701.87",
+      "directStocksToNavPct": "96.19491452",
+      "rows": [
+        {
+          "ticker": "NVDA",
+          "rank": 1,
+          "name": "Nvidia",
+          "identifiedFairValueCny": "2043762185.41",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "英伟达",
+              "quantity": "1328704.00",
+              "fairValueCny": "2043762185.41"
+            }
+          ],
+          "indexWeightPct": "8.38000000",
+          "fundNavWeightPct": "8.11627467",
+          "normalizedStockWeightPct": "8.43732198",
+          "gapPp": "-0.26372533",
+          "stockAllocationEffectPp": "-0.31886616",
+          "stockMixEffectPp": "0.05514083"
+        },
+        {
+          "ticker": "AAPL",
+          "rank": 2,
+          "name": "Apple",
+          "identifiedFairValueCny": "1797242986.89",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "苹果",
+              "quantity": "801295.00",
+              "fairValueCny": "1797242986.89"
+            }
+          ],
+          "indexWeightPct": "7.37000000",
+          "fundNavWeightPct": "7.13728722",
+          "normalizedStockWeightPct": "7.41960971",
+          "gapPp": "-0.23271278",
+          "stockAllocationEffectPp": "-0.28043480",
+          "stockMixEffectPp": "0.04772202"
+        },
+        {
+          "ticker": "MSFT",
+          "rank": 3,
+          "name": "Microsoft",
+          "identifiedFairValueCny": "1408372248.48",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "微软",
+              "quantity": "407700.00",
+              "fairValueCny": "1408372248.48"
+            }
+          ],
+          "indexWeightPct": "5.78000000",
+          "fundNavWeightPct": "5.59298733",
+          "normalizedStockWeightPct": "5.81422350",
+          "gapPp": "-0.18701267",
+          "stockAllocationEffectPp": "-0.21993394",
+          "stockMixEffectPp": "0.03292127"
+        },
+        {
+          "ticker": "AMZN",
+          "rank": 4,
+          "name": "Amazon",
+          "identifiedFairValueCny": "904339829.07",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "亚马逊",
+              "quantity": "538923.00",
+              "fairValueCny": "904339829.07"
+            }
+          ],
+          "indexWeightPct": "3.71000000",
+          "fundNavWeightPct": "3.59135251",
+          "normalizedStockWeightPct": "3.73341203",
+          "gapPp": "-0.11864749",
+          "stockAllocationEffectPp": "-0.14116867",
+          "stockMixEffectPp": "0.02252118"
+        },
+        {
+          "ticker": "GOOGL",
+          "rank": 5,
+          "name": "Alphabet A",
+          "identifiedFairValueCny": "746631139.59",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "Alphabet",
+              "quantity": "322183.00",
+              "fairValueCny": "746631139.59"
+            }
+          ],
+          "indexWeightPct": "3.06000000",
+          "fundNavWeightPct": "2.96505310",
+          "normalizedStockWeightPct": "3.08233872",
+          "gapPp": "-0.09494690",
+          "stockAllocationEffectPp": "-0.11643562",
+          "stockMixEffectPp": "0.02148872"
+        },
+        {
+          "ticker": "AVGO",
+          "rank": 6,
+          "name": "Broadcom",
+          "identifiedFairValueCny": "617851779.16",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "博通",
+              "quantity": "261215.00",
+              "fairValueCny": "617851779.16"
+            }
+          ],
+          "indexWeightPct": "2.53000000",
+          "fundNavWeightPct": "2.45363907",
+          "normalizedStockWeightPct": "2.55069520",
+          "gapPp": "-0.07636093",
+          "stockAllocationEffectPp": "-0.09626866",
+          "stockMixEffectPp": "0.01990773"
+        },
+        {
+          "ticker": "GOOG",
+          "rank": 7,
+          "name": "Alphabet C",
+          "identifiedFairValueCny": "598918513.18",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "Alphabet",
+              "quantity": "260976.00",
+              "fairValueCny": "598918513.18"
+            }
+          ],
+          "indexWeightPct": "2.46000000",
+          "fundNavWeightPct": "2.37845048",
+          "normalizedStockWeightPct": "2.47253246",
+          "gapPp": "-0.08154952",
+          "stockAllocationEffectPp": "-0.09360510",
+          "stockMixEffectPp": "0.01205559"
+        },
+        {
+          "ticker": "META",
+          "rank": 8,
+          "name": "Meta A",
+          "identifiedFairValueCny": "591334997.48",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "Meta",
+              "quantity": "121072.00",
+              "fairValueCny": "591334997.48"
+            }
+          ],
+          "indexWeightPct": "2.43000000",
+          "fundNavWeightPct": "2.34833451",
+          "normalizedStockWeightPct": "2.44122521",
+          "gapPp": "-0.08166549",
+          "stockAllocationEffectPp": "-0.09246358",
+          "stockMixEffectPp": "0.01079808"
+        },
+        {
+          "ticker": "MU",
+          "rank": 9,
+          "name": "Micron",
+          "identifiedFairValueCny": "444829148.98",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "美光",
+              "quantity": "62009.00",
+              "fairValueCny": "444829148.98"
+            }
+          ],
+          "indexWeightPct": "1.82000000",
+          "fundNavWeightPct": "1.76652430",
+          "normalizedStockWeightPct": "1.83640092",
+          "gapPp": "-0.05347570",
+          "stockAllocationEffectPp": "-0.06925256",
+          "stockMixEffectPp": "0.01577685"
+        },
+        {
+          "ticker": "TSLA",
+          "rank": 10,
+          "name": "Tesla",
+          "identifiedFairValueCny": "369769653.07",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "特斯拉",
+              "quantity": "154736.00",
+              "fairValueCny": "369769653.07"
+            }
+          ],
+          "indexWeightPct": "1.52000000",
+          "fundNavWeightPct": "1.46844486",
+          "normalizedStockWeightPct": "1.52653065",
+          "gapPp": "-0.05155514",
+          "stockAllocationEffectPp": "-0.05783730",
+          "stockMixEffectPp": "0.00628216"
+        }
+      ],
+      "total": {
+        "identifiedFairValueCny": "9523052481.31",
+        "indexWeightPct": "39.06000000",
+        "fundNavWeightPct": "37.81834804",
+        "normalizedStockWeightPct": "39.31429039",
+        "gapPp": "-1.24165196",
+        "stockAllocationEffectPp": "-1.48626639",
+        "stockMixEffectPp": "0.24461443"
+      },
+      "validation": {
+        "rowsVerified": 10,
+        "rowAndTotalExactReconciliation": true
+      }
+    },
+    "513100": {
+      "index": "纳斯达克100",
+      "weightDate": "2026-09-30",
+      "scope": "identified_direct_equity",
+      "source": {
+        "path": "data/snapshots/20261211T070616Z-q3-pdf-and-price-retry/q3_513100.body",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/513100_20261027_GUVP.pdf",
+        "sha256": "47951c5144ad88ab6c70e57cdc379233dd03b09a0d760d3c23b59816aaf82c0a",
+        "published_date": "2026-10-27",
+        "captured_at_utc": "2026-12-11T07:06:16.865623+00:00",
+        "title": "纳斯达克100交易型开放式指数证券投资基金2026年第3季度报告",
+        "catalog": {
+          "path": "data/snapshots/20261211T070555Z-retry-and-fund-catalogs/candidate_catalog_513100.body",
+          "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513100&TITLE=&START_DATE=2026-10-01&END_DATE=2026-10-31",
+          "sha256": "600d11eaa2a2dd2976597235a192555cb44adb45254212bf81f225fc3390d25f"
+        }
+      },
+      "indexSourceReport": "2026-12-11-etf-index-coverage/index-coverage.json",
+      "navCny": "19765601284.11",
+      "directStocksCny": "17845163327.47",
+      "directStocksToNavPct": "90.28393860",
+      "rows": [
+        {
+          "ticker": "NVDA",
+          "rank": 1,
+          "name": "NVIDIA CORPORATION",
+          "identifiedFairValueCny": "1491660420.24",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "英伟达",
+              "quantity": "969768",
+              "fairValueCny": "1491660420.24"
+            }
+          ],
+          "indexWeightPct": "8.36000000",
+          "fundNavWeightPct": "7.54674952",
+          "normalizedStockWeightPct": "8.35890596",
+          "gapPp": "-0.81325048",
+          "stockAllocationEffectPp": "-0.81226273",
+          "stockMixEffectPp": "-0.00098775"
+        },
+        {
+          "ticker": "AAPL",
+          "rank": 2,
+          "name": "APPLE INC.",
+          "identifiedFairValueCny": "1317178962.15",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "苹果",
+              "quantity": "587260",
+              "fairValueCny": "1317178962.15"
+            }
+          ],
+          "indexWeightPct": "7.38000000",
+          "fundNavWeightPct": "6.66399642",
+          "normalizedStockWeightPct": "7.38115386",
+          "gapPp": "-0.71600358",
+          "stockAllocationEffectPp": "-0.71704533",
+          "stockMixEffectPp": "0.00104175"
+        },
+        {
+          "ticker": "MSFT",
+          "rank": 3,
+          "name": "MICROSOFT CORP",
+          "identifiedFairValueCny": "1032181063.22",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "微软",
+              "quantity": "298799",
+              "fairValueCny": "1032181063.22"
+            }
+          ],
+          "indexWeightPct": "5.78000000",
+          "fundNavWeightPct": "5.22210809",
+          "normalizedStockWeightPct": "5.78409423",
+          "gapPp": "-0.55789191",
+          "stockAllocationEffectPp": "-0.56158835",
+          "stockMixEffectPp": "0.00369644"
+        },
+        {
+          "ticker": "MU",
+          "rank": 4,
+          "name": "MICRON TECHNOLOGY",
+          "identifiedFairValueCny": "900017008.66",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "美光",
+              "quantity": "125462",
+              "fairValueCny": "900017008.66"
+            }
+          ],
+          "indexWeightPct": "5.04000000",
+          "fundNavWeightPct": "4.55345120",
+          "normalizedStockWeightPct": "5.04347868",
+          "gapPp": "-0.48654880",
+          "stockAllocationEffectPp": "-0.48968949",
+          "stockMixEffectPp": "0.00314069"
+        },
+        {
+          "ticker": "AMD",
+          "rank": 5,
+          "name": "ADV MICRO DEVICES",
+          "identifiedFairValueCny": "747201776.60",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "AMD",
+              "quantity": "181348",
+              "fairValueCny": "747201776.60"
+            }
+          ],
+          "indexWeightPct": "4.19000000",
+          "fundNavWeightPct": "3.78031392",
+          "normalizedStockWeightPct": "4.18713891",
+          "gapPp": "-0.40968608",
+          "stockAllocationEffectPp": "-0.40710297",
+          "stockMixEffectPp": "-0.00258311"
+        },
+        {
+          "ticker": "AMZN",
+          "rank": 6,
+          "name": "AMAZON.COM INC",
+          "identifiedFairValueCny": "728330825.32",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "亚马逊",
+              "quantity": "434034",
+              "fairValueCny": "728330825.32"
+            }
+          ],
+          "indexWeightPct": "4.08000000",
+          "fundNavWeightPct": "3.68484022",
+          "normalizedStockWeightPct": "4.08139064",
+          "gapPp": "-0.39515978",
+          "stockAllocationEffectPp": "-0.39641531",
+          "stockMixEffectPp": "0.00125552"
+        },
+        {
+          "ticker": "META",
+          "rank": 7,
+          "name": "META PLATFORMS INC.",
+          "identifiedFairValueCny": "584409258.86",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "Meta",
+              "quantity": "119654",
+              "fairValueCny": "584409258.86"
+            }
+          ],
+          "indexWeightPct": "3.27000000",
+          "fundNavWeightPct": "2.95669861",
+          "normalizedStockWeightPct": "3.27488882",
+          "gapPp": "-0.31330139",
+          "stockAllocationEffectPp": "-0.31771521",
+          "stockMixEffectPp": "0.00441382"
+        },
+        {
+          "ticker": "GOOGL",
+          "rank": 8,
+          "name": "ALPHABET CL A CMN",
+          "identifiedFairValueCny": "547196876.33",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "Alphabet",
+              "quantity": "236124",
+              "fairValueCny": "547196876.33"
+            }
+          ],
+          "indexWeightPct": "3.07000000",
+          "fundNavWeightPct": "2.76843021",
+          "normalizedStockWeightPct": "3.06635959",
+          "gapPp": "-0.30156979",
+          "stockAllocationEffectPp": "-0.29828308",
+          "stockMixEffectPp": "-0.00328671"
+        },
+        {
+          "ticker": "GOOG",
+          "rank": 9,
+          "name": "ALPHABET CL C CAP",
+          "identifiedFairValueCny": "510394347.25",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "Alphabet",
+              "quantity": "222402",
+              "fairValueCny": "510394347.25"
+            }
+          ],
+          "indexWeightPct": "2.86000000",
+          "fundNavWeightPct": "2.58223537",
+          "normalizedStockWeightPct": "2.86012707",
+          "gapPp": "-0.27776463",
+          "stockAllocationEffectPp": "-0.27787936",
+          "stockMixEffectPp": "0.00011472"
+        },
+        {
+          "ticker": "TSLA",
+          "rank": 10,
+          "name": "TESLA INC.",
+          "identifiedFairValueCny": "505149851.50",
+          "matchedRows": [
+            {
+              "sleeve": "primary",
+              "name": "特斯拉",
+              "quantity": "211388",
+              "fairValueCny": "505149851.50"
+            }
+          ],
+          "indexWeightPct": "2.83000000",
+          "fundNavWeightPct": "2.55570192",
+          "normalizedStockWeightPct": "2.83073818",
+          "gapPp": "-0.27429808",
+          "stockAllocationEffectPp": "-0.27496454",
+          "stockMixEffectPp": "0.00066646"
+        }
+      ],
+      "total": {
+        "identifiedFairValueCny": "8363720390.13",
+        "indexWeightPct": "46.86000000",
+        "fundNavWeightPct": "42.31452547",
+        "normalizedStockWeightPct": "46.86827594",
+        "gapPp": "-4.54547453",
+        "stockAllocationEffectPp": "-4.55294637",
+        "stockMixEffectPp": "0.00747184"
+      },
+      "validation": {
+        "rowsVerified": 10,
+        "rowAndTotalExactReconciliation": true
+      }
+    }
+  }
+}

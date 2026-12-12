@@ -1,5 +1,7 @@
 # 个人量化投资研究系统
 
+查看基金买了哪些股票时，可以把同一批证券分别按基金净资产、直接股票市值和指数总权重对照。三只可对齐的 ETF 已列出 30 行证券及差额来源。恒生指数、恒生科技另有 12 月 4、7、11 日的收盘快照。[基金与指数持仓对照](reports/2026-12-12-etf-index-weight-gaps/README.md) · [港股指数调样前后](reports/2026-12-12-hk-index-daily-weights/README.md)
+
 [打开研究工作台](http://10.1.1.120:18766/workbench/#/etf-expansion) · [桌面实拍](reports/2026-12-12-next-cohort-workbench/browser-live-1440.jpg) · [手机实拍](reports/2026-12-12-next-cohort-workbench/browser-live-390.jpg) · [Agent 接口及核验](reports/2026-12-12-next-cohort-workbench/README.md)
 
 最差一期可以先在 GitHub 按候选查看。表中列出每种组合投入 10 万元后期末净盈亏最低的一年、两年，以及基准在同一段时间的收益和回撤。[七个最差持有期](reports/2026-12-12-next-cohort-worst/README.md) · [新按钮桌面预演](reports/2026-12-12-next-worst-workbench/browser-1440.jpg) · [手机预演](reports/2026-12-12-next-worst-workbench/browser-390.jpg)

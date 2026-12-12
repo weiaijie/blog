@@ -1,0 +1,232 @@
+{
+  "kind": "manual_private_historical_index_capture",
+  "archiveSnapshotSha256": "7d3ecf61444671c529e249c0341f9e1d136da2093d0508ac7f090523b89b109e",
+  "archiveCreatedAt": "2026-12-12T12:52:06.833578+00:00",
+  "finishedAtUtc": "2026-12-12T12:52:09.436498+00:00",
+  "ntpSynchronized": true,
+  "archiveMembers": 21,
+  "originalResponses": 10,
+  "actualHttpAttempts": 10,
+  "matchedRestoredMembers": 21,
+  "restoredInNewDirectory": true,
+  "identicalSemanticReplay": true,
+  "comparedEquityWeightRows": 415,
+  "checkedOnEachRow": [
+    "PDF layout",
+    "native text order"
+  ],
+  "resultsSha256": "09003ca145250f725747918b6932f1756df8f728aaffe93f977582f55295ba8f",
+  "originalRequestJournalSha256": "0f55be4e4c1213bbc10afb2ec3605d016d1cfbcc76c12f5e99dd584ef6fd7daa",
+  "requests": [
+    {
+      "name": "hsi_directory",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/series/metadata/v2?data=dailyReport&seriesCode=hsi",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:04.592519+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:05.631490+00:00",
+      "bytes": 9442,
+      "sha256": "102c322d7d212704bc083e7e52ca0932c3d2676be3d20d1ea0745207019c95ea",
+      "attempts": [
+        {
+          "name": "hsi_directory_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:04.592519+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 9442,
+          "sha256": "102c322d7d212704bc083e7e52ca0932c3d2676be3d20d1ea0745207019c95ea"
+        }
+      ]
+    },
+    {
+      "name": "hstech_directory",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/series/metadata/v2?data=dailyReport&seriesCode=hstech",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:05.631808+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:07.986725+00:00",
+      "bytes": 9625,
+      "sha256": "7de9abc38a3669a008a3e05929f4d12fa5085ad81e6456749d33bf65b4801620",
+      "attempts": [
+        {
+          "name": "hstech_directory_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:05.631808+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 9625,
+          "sha256": "7de9abc38a3669a008a3e05929f4d12fa5085ad81e6456749d33bf65b4801620"
+        }
+      ]
+    },
+    {
+      "name": "hsi_20260930",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_30Sep26.pdf",
+      "status": 404,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:07.987012+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:08.924135+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attempts": [
+        {
+          "name": "hsi_20260930_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:07.987012+00:00",
+          "status": 404,
+          "curl_exit": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "hsi_20261204",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_4Dec26.pdf",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:08.924463+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:11.910537+00:00",
+      "bytes": 130587,
+      "sha256": "124a0738412a24802f3797540d54ad41bd3ca314c0e8697d74153efc7d075a37",
+      "attempts": [
+        {
+          "name": "hsi_20261204_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:08.924463+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 130587,
+          "sha256": "124a0738412a24802f3797540d54ad41bd3ca314c0e8697d74153efc7d075a37"
+        }
+      ]
+    },
+    {
+      "name": "hsi_20261207",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_7Dec26.pdf",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:11.910826+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:14.724753+00:00",
+      "bytes": 130410,
+      "sha256": "d8a31f24b030386d08234041f24db612c5658a5cd242a1f7129cb56d32f7ec04",
+      "attempts": [
+        {
+          "name": "hsi_20261207_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:11.910826+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 130410,
+          "sha256": "d8a31f24b030386d08234041f24db612c5658a5cd242a1f7129cb56d32f7ec04"
+        }
+      ]
+    },
+    {
+      "name": "hsi_20261211",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fcon_11Dec26.pdf",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:14.725011+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:16.501060+00:00",
+      "bytes": 130452,
+      "sha256": "e9efaafc6c767446a346a9ac30b571f2cd46d344b754a258f5064ba387b9bf44",
+      "attempts": [
+        {
+          "name": "hsi_20261211_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:14.725011+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 130452,
+          "sha256": "e9efaafc6c767446a346a9ac30b571f2cd46d344b754a258f5064ba387b9bf44"
+        }
+      ]
+    },
+    {
+      "name": "hstech_20260930",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_30Sep26.pdf",
+      "status": 404,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:16.501421+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:17.256509+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attempts": [
+        {
+          "name": "hstech_20260930_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:16.501421+00:00",
+          "status": 404,
+          "curl_exit": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "hstech_20261204",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_4Dec26.pdf",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:17.256804+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:18.654758+00:00",
+      "bytes": 52747,
+      "sha256": "0bdfc7edaee02e031a00168b47ef4efffce158196fe39ea150c08edf235b4c7b",
+      "attempts": [
+        {
+          "name": "hstech_20261204_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:17.256804+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 52747,
+          "sha256": "0bdfc7edaee02e031a00168b47ef4efffce158196fe39ea150c08edf235b4c7b"
+        }
+      ]
+    },
+    {
+      "name": "hstech_20261207",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_7Dec26.pdf",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:18.655049+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:20.336592+00:00",
+      "bytes": 72352,
+      "sha256": "9b8192027d1a8cc94f44b964d9b53879b78275dc128e5d162b59873d1d0ce5b3",
+      "attempts": [
+        {
+          "name": "hstech_20261207_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:18.655049+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 72352,
+          "sha256": "9b8192027d1a8cc94f44b964d9b53879b78275dc128e5d162b59873d1d0ce5b3"
+        }
+      ]
+    },
+    {
+      "name": "hstech_20261211",
+      "url": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhstech%2Fcon_11Dec26.pdf",
+      "status": 200,
+      "curl_exit": 0,
+      "requested_at_utc": "2026-12-12T12:41:20.336895+00:00",
+      "finishedAtUtc": "2026-12-12T12:41:21.754867+00:00",
+      "bytes": 72376,
+      "sha256": "44a07ffda9df386978420a664761593f10fa6148ea164e3df0de0e47afc8b7ed",
+      "attempts": [
+        {
+          "name": "hstech_20261211_attempt_01",
+          "requested_at_utc": "2026-12-12T12:41:20.336895+00:00",
+          "status": 200,
+          "curl_exit": 0,
+          "bytes": 72376,
+          "sha256": "44a07ffda9df386978420a664761593f10fa6148ea164e3df0de0e47afc8b7ed"
+        }
+      ]
+    }
+  ],
+  "overlapCheckedAtUtc": "2026-12-12T12:56:20.567982+00:00",
+  "portfolioOverlapReproducedFromOriginalAndRestored": true,
+  "independentSecurityCodeInnerJoinChecks": 3,
+  "overlapReplayCompared": [
+    "security count",
+    "both sleeve contributions",
+    "combined exposure",
+    "sum of minima",
+    "top three codes and contributions"
+  ]
+}

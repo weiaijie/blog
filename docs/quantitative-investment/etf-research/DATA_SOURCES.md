@@ -1,5 +1,7 @@
 # 数据源与证据
 
+恒生指数公司的定日收盘报告提供 2026 年 12 月 4、7、11 日的指数成分权重。按逐证券日期行及总权重检查，9 月 30 日的两份同路径文件均返回 HTTP 404。标普 500 的 9 月末 AMD 权重分别来自 Natixis 和高盛的基准列，精确的发行人排名仍留空。国内基金的三季报资产负债、股票市值和证券行独立取数。[香港日报与实际收报](reports/2026-12-12-hk-index-daily-weights/README.md) · [标普两家来源与独立盘恢复](reports/2026-12-12-spx-amd-index-weight/README.md) · [基金和指数权重对账](reports/2026-12-12-etf-index-weight-gaps/README.md)
+
 12 月 11 日收盘的次批研究已复核两组公告目录、原定时登记、实际补齐的行情及已公布材料。另对境内收盘前后两个美国交易时段分别取证，各次失败均保留。12 月 12 日周六查询时，标普、纳指 ETF 对应 12 月 11 日的正式人民币单位净值继续留空。四家银行的 A/H 同一发行人关系另有香港交易所对应表核对。[四只 ETF 公告](reports/2026-12-12-next-cohort-notices/README.md) · [净值与时差](reports/2026-12-12-us-etf-weekend-nav/README.md) · [四行身份及分母](reports/2026-12-12-etf-equity-research-sources/README.md)
 
 上交所 510500 的 249 个候选期内交易日可用 15 分钟量价逐日对账，12 月 11 日另作一期对照。三个逐分钟样本需读取第 241 行才能核对日线。七份分时原件在私有证据库完成隔离恢复，公开部分可核对请求与摘要。 [分时量额、分页与恢复证明](reports/2026-12-12-domestic-candidate-followup/README.md)
