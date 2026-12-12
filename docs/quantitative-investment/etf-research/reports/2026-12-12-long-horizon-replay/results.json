@@ -1,0 +1,879 @@
+{
+  "annualDays": "365.25",
+  "scenarios": [
+    {
+      "id": "domestic-allocation",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "122098.0900",
+      "annualPercent": "2.6169",
+      "maxDrawdownPercent": "20.3202",
+      "responseSha256": "c364706d5d139d4cf982c6e01739a4d04ff66d838a8dd0961bee2cb4a8cc31bd"
+    },
+    {
+      "id": "domestic-installments",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "installments",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "121853.9000",
+      "annualPercent": "2.5903",
+      "maxDrawdownPercent": "20.0264",
+      "responseSha256": "d88642eb08713135ddd0bcd5d52efb966c8ca10c1a14d5bc25d32bce8e568bd5"
+    },
+    {
+      "id": "domestic-trend_120",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "trend_120",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "108123.2900",
+      "annualPercent": "1.0156",
+      "maxDrawdownPercent": "19.9822",
+      "responseSha256": "3a130484b3ebcf80df71be18b9ad40609754c6c8801748c4e8515d7908179a27"
+    },
+    {
+      "id": "domestic-multifactor_v1",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "112581.7300",
+      "annualPercent": "1.5451",
+      "maxDrawdownPercent": "14.2584",
+      "responseSha256": "cbc2f86eaea5abd8962bde45a98ee9d055088859248fa20f83254e81ac6e7b4f"
+    },
+    {
+      "id": "domestic-multifactor_volume_v1",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_volume_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "89558.9600",
+      "annualPercent": "-1.4166",
+      "maxDrawdownPercent": "14.3829",
+      "responseSha256": "5ba8698689ffb2527d55d8d8fa7f31992d78444280da9eab8cc7c77c508ae00a"
+    },
+    {
+      "id": "domestic-multifactor_kdj_v1",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_kdj_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "97797.1700",
+      "annualPercent": "-0.2878",
+      "maxDrawdownPercent": "12.4853",
+      "responseSha256": "88729d7011c4f75a5ed318875a3b394fe34ecc1865300823a7332455c2ff6e29"
+    },
+    {
+      "id": "domestic-multifactor_adx_v1",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_adx_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "129371.3900",
+      "annualPercent": "3.3880",
+      "maxDrawdownPercent": "7.2553",
+      "responseSha256": "4d74b3b80ed925c0a7984189a698be3b990db97e8d9428b9d62b892850f3ad4c"
+    },
+    {
+      "id": "market-csi300",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "124672.9900",
+      "annualPercent": "2.8943",
+      "maxDrawdownPercent": "19.7927",
+      "responseSha256": "0413ab58f5ef87a1df01a5a913f3dc957ca420bf3e1a2edd5129e33f125a3fa5"
+    },
+    {
+      "id": "market-sp500",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,1,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 400,
+      "reason": {
+        "error": "标普 ETF 于 2022-03-29 拆分停牌，无场内收盘价。请选择截至 2022-03-28 或自 2022-03-30 起的区间。"
+      }
+    },
+    {
+      "id": "market-hangseng",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,0,1,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1877,
+      "finalCny": "105908.8500",
+      "annualPercent": "0.7455",
+      "maxDrawdownPercent": "23.8598",
+      "responseSha256": "ce588b58acf316db16daf24bd7bec08ba8fba66515e071195934491d42a0ebd6"
+    },
+    {
+      "id": "market-equal",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,1,1,3",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 400,
+      "reason": {
+        "error": "标普 ETF 于 2022-03-29 拆分停牌，无场内收盘价。请选择截至 2022-03-28 或自 2022-03-30 起的区间。"
+      }
+    }
+  ],
+  "fiveYearStarts": [
+    {
+      "id": "domestic-allocation",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "114382.7500",
+      "annualPercent": "2.7229",
+      "maxDrawdownPercent": "20.4402",
+      "responseSha256": "4876a6f72eb5434f8acc7dbb9c65a4786741c27fa48af611633f8c70ccdbc479"
+    },
+    {
+      "id": "domestic-allocation",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "109281.0300",
+      "annualPercent": "1.7911",
+      "maxDrawdownPercent": "17.4229",
+      "responseSha256": "b1ecdc17268772614ae308727a444e46f85d68fd52246317a1427b8519859561"
+    },
+    {
+      "id": "domestic-allocation",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "99705.8100",
+      "annualPercent": "-0.0589",
+      "maxDrawdownPercent": "14.6799",
+      "responseSha256": "8912d19ce7ec283915f9905fca3adee85c779c2b567ca07c3491f82d407a72fa"
+    },
+    {
+      "id": "domestic-installments",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "installments",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "113602.9500",
+      "annualPercent": "2.5825",
+      "maxDrawdownPercent": "20.0641",
+      "responseSha256": "b82eb4e781484b2694fa6b9ad5a4a58289c817306261aaad06ce3e604b80ed3a"
+    },
+    {
+      "id": "domestic-installments",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "installments",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "106596.4700",
+      "annualPercent": "1.2860",
+      "maxDrawdownPercent": "16.7988",
+      "responseSha256": "0ade9ac1f3a8d67949eb24506825f083390f2c252e396c5369bd098320b72b32"
+    },
+    {
+      "id": "domestic-installments",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "installments",
+        "rebalance": "hold"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "101167.7700",
+      "annualPercent": "0.2325",
+      "maxDrawdownPercent": "14.2224",
+      "responseSha256": "a141a2a1eba6c241143b20ecddf3939c0699ec9f46b4225b3863bd13dc4bcee8"
+    },
+    {
+      "id": "domestic-trend_120",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "trend_120",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "101868.2400",
+      "annualPercent": "0.3707",
+      "maxDrawdownPercent": "20.0424",
+      "responseSha256": "04a5db625f40dd76b340a19402ad92e2d29670413a803b8633ca118201dd5e64"
+    },
+    {
+      "id": "domestic-trend_120",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "trend_120",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "99770.1400",
+      "annualPercent": "-0.0460",
+      "maxDrawdownPercent": "20.0337",
+      "responseSha256": "5cb57f2688c36d49fb8850d38f7b850b4554eb0041d6f95aee0e8fa53f14cc23"
+    },
+    {
+      "id": "domestic-trend_120",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "trend_120",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "97590.1600",
+      "annualPercent": "-0.4867",
+      "maxDrawdownPercent": "13.4694",
+      "responseSha256": "4a8b0daeb638f506835ee07e94f41db048a60e458e2f48a092f3cc7691205545"
+    },
+    {
+      "id": "domestic-multifactor_v1",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "105469.4200",
+      "annualPercent": "1.0703",
+      "maxDrawdownPercent": "14.2619",
+      "responseSha256": "c1a3d65359b3affa25ebc86cd940a015339ff965cc39ea2b72bb46afd13349dc"
+    },
+    {
+      "id": "domestic-multifactor_v1",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "110881.6600",
+      "annualPercent": "2.0876",
+      "maxDrawdownPercent": "13.5837",
+      "responseSha256": "92147799cb97f220cfe872860f5629511bd934789bcd850efca5d1b7cacc8463"
+    },
+    {
+      "id": "domestic-multifactor_v1",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "111628.6000",
+      "annualPercent": "2.2248",
+      "maxDrawdownPercent": "6.6761",
+      "responseSha256": "41a92b7dcd1df84cbdce1166055cf51969915bc92248b5f0913ff83df3759f09"
+    },
+    {
+      "id": "domestic-multifactor_volume_v1",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_volume_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "96266.2600",
+      "annualPercent": "-0.7578",
+      "maxDrawdownPercent": "12.5019",
+      "responseSha256": "2e711b409bf74988530b46152f763bbf6a4c2511619a784c23342b903c6b83f4"
+    },
+    {
+      "id": "domestic-multifactor_volume_v1",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_volume_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "94742.7600",
+      "annualPercent": "-1.0744",
+      "maxDrawdownPercent": "9.9918",
+      "responseSha256": "a8ad92ba6fca8d60d1fbbd7d840f25fc307811f805bd4ecd80279cc73e930a17"
+    },
+    {
+      "id": "domestic-multifactor_volume_v1",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_volume_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "93669.3600",
+      "annualPercent": "-1.2996",
+      "maxDrawdownPercent": "14.2675",
+      "responseSha256": "8205f544592d57694dec5d4458df868d920d0406dafc4d7a66650965850e1777"
+    },
+    {
+      "id": "domestic-multifactor_kdj_v1",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_kdj_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "103143.4400",
+      "annualPercent": "0.6207",
+      "maxDrawdownPercent": "12.4132",
+      "responseSha256": "fc0ab856ab840bfb99a9360586519e4b6e3aa479a7862759bac7545e87b20562"
+    },
+    {
+      "id": "domestic-multifactor_kdj_v1",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_kdj_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "98594.9500",
+      "annualPercent": "-0.2826",
+      "maxDrawdownPercent": "10.4889",
+      "responseSha256": "fc311f4b053c7b313488f0cec0cb156e8a6843a9d1596eb908f1751d096dc14b"
+    },
+    {
+      "id": "domestic-multifactor_kdj_v1",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_kdj_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "92415.2700",
+      "annualPercent": "-1.5654",
+      "maxDrawdownPercent": "9.3177",
+      "responseSha256": "61e89ebff4dc67c57d14397ba81952908b190d040b253ea0504573a95fcd9f8a"
+    },
+    {
+      "id": "domestic-multifactor_adx_v1",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_adx_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "123477.0700",
+      "annualPercent": "4.3061",
+      "maxDrawdownPercent": "6.6234",
+      "responseSha256": "bb26842ce5b5a31e2ab431d5407696120148a243d5ae74572f59a632055acead"
+    },
+    {
+      "id": "domestic-multifactor_adx_v1",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_adx_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "120850.5800",
+      "annualPercent": "3.8609",
+      "maxDrawdownPercent": "7.1100",
+      "responseSha256": "0cd21f4c99608d5e40425693c2db5d907581bab166256ee118a0fe21b6d522ce"
+    },
+    {
+      "id": "domestic-multifactor_adx_v1",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "multifactor_adx_v1",
+        "rebalance": "signal"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "116036.0400",
+      "annualPercent": "3.0197",
+      "maxDrawdownPercent": "7.3816",
+      "responseSha256": "9ff7aa13b27f93fc6c5da2389f974a7f81517bdb37c3e5ec799991a042f55d82"
+    },
+    {
+      "id": "market-csi300",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "115864.5500",
+      "annualPercent": "2.9876",
+      "maxDrawdownPercent": "19.6917",
+      "responseSha256": "8678589c7080f0722c2ec2ef49ca5bac860822dc755169db541d6fb682ee8451"
+    },
+    {
+      "id": "market-csi300",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "110607.5300",
+      "annualPercent": "2.0371",
+      "maxDrawdownPercent": "19.6889",
+      "responseSha256": "aa3041cae4d2d9830df36a5fd730b2fe43b42d35ddb52ebafd9625e6fe3d371c"
+    },
+    {
+      "id": "market-csi300",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "101484.1100",
+      "annualPercent": "0.2951",
+      "maxDrawdownPercent": "16.3625",
+      "responseSha256": "3811a7a0a817856c51a80053cf0c2c00b117d6f76fd409d24a12440994244b2f"
+    },
+    {
+      "id": "market-hangseng",
+      "query": {
+        "start": "2019-12-11",
+        "end": "2024-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,0,1,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "101006.8000",
+      "annualPercent": "0.2005",
+      "maxDrawdownPercent": "23.8473",
+      "responseSha256": "26357267271a1be6fbb276dd0b3969bef777f63a4834efe669d94542078c664d"
+    },
+    {
+      "id": "market-hangseng",
+      "query": {
+        "start": "2020-12-11",
+        "end": "2025-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,0,1,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1213,
+      "finalCny": "116611.2500",
+      "annualPercent": "3.1217",
+      "maxDrawdownPercent": "23.8641",
+      "responseSha256": "f165e3a6489e4fa3aeb8c8b36ecfd3af8201d5b201a95710ad2d26f83d2fe451"
+    },
+    {
+      "id": "market-hangseng",
+      "query": {
+        "start": "2021-12-10",
+        "end": "2026-12-10",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,0,1,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1212,
+      "finalCny": "112689.6100",
+      "annualPercent": "2.4184",
+      "maxDrawdownPercent": "17.0019",
+      "responseSha256": "dbb46757b3bb8530139670a3ad454239be6214817d5de75ec4deb12c3ac33ba7"
+    }
+  ],
+  "splitBenchmarks": [
+    {
+      "id": "market-csi300",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2022-03-28",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 735,
+      "finalCny": "111661.4900",
+      "annualPercent": "3.7167",
+      "maxDrawdownPercent": "14.7408",
+      "responseSha256": "b7dbacab29df9ad91b1f4c7e73c5c3c410429461b410a556e13ad02106e8079f"
+    },
+    {
+      "id": "market-csi300",
+      "query": {
+        "start": "2022-03-30",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,0,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1141,
+      "finalCny": "110023.8700",
+      "annualPercent": "2.0529",
+      "maxDrawdownPercent": "12.1858",
+      "responseSha256": "c11771eebb21bfe35664666d0b8a1c2b20875996c1bea9de29b7691ee0648b6a"
+    },
+    {
+      "id": "market-sp500",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2022-03-28",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,1,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 735,
+      "finalCny": "130932.4700",
+      "annualPercent": "9.3262",
+      "maxDrawdownPercent": "15.4226",
+      "responseSha256": "d643485ebcc355808ab2c974e146752ffd1e4e9e937d9da559b2b472fa1b7244"
+    },
+    {
+      "id": "market-sp500",
+      "query": {
+        "start": "2022-03-30",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,1,0,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1141,
+      "finalCny": "145535.4200",
+      "annualPercent": "8.3098",
+      "maxDrawdownPercent": "13.1051",
+      "responseSha256": "a9532720c53eecdb300b0f09a2b54c9cc8e2b669ba33168f8fb4dabb1add1cc1"
+    },
+    {
+      "id": "market-hangseng",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2022-03-28",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,0,1,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 735,
+      "finalCny": "89361.5300",
+      "annualPercent": "-3.6529",
+      "maxDrawdownPercent": "20.8880",
+      "responseSha256": "2f8a12a6e58d0cf28123fd23cccef70141b14b8cccc28c9d72a1ef189b8e8b1e"
+    },
+    {
+      "id": "market-hangseng",
+      "query": {
+        "start": "2022-03-30",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "0,0,1,1",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1141,
+      "finalCny": "116683.8700",
+      "annualPercent": "3.3368",
+      "maxDrawdownPercent": "14.5768",
+      "responseSha256": "71b576146e21a0ce01888ff63b643abacd914c41ba5ecd9d3a458670086871d8"
+    },
+    {
+      "id": "market-equal",
+      "query": {
+        "start": "2019-03-20",
+        "end": "2022-03-28",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,1,1,3",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 735,
+      "finalCny": "109329.3200",
+      "annualPercent": "2.9949",
+      "maxDrawdownPercent": "10.6668",
+      "responseSha256": "eae05b31f198038cce70a0ca551aed905d36de555d154504fdebf173254ca8f5"
+    },
+    {
+      "id": "market-equal",
+      "query": {
+        "start": "2022-03-30",
+        "end": "2026-12-11",
+        "capital": "100000",
+        "fees": "base",
+        "step": "all",
+        "weights": "1,1,1,3",
+        "model": "allocation",
+        "rebalance": "monthly"
+      },
+      "status": 200,
+      "sessions": 1141,
+      "finalCny": "123886.0600",
+      "annualPercent": "4.6618",
+      "maxDrawdownPercent": "7.5099",
+      "responseSha256": "1efa4cc72eddfc998be62a77fbb91450d823355d8925120f0a2c3f8f0e35b96b"
+    }
+  ]
+}
