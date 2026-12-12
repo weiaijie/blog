@@ -1,0 +1,522 @@
+{
+  "through": "2026-12-11",
+  "inputsAsOf": "2026-12-12T08:54:10.278143+00:00",
+  "sourceSha256": {
+    "reports/2026-12-12-next-cohort-dec11/results.json": "8b274818872dabd0437c57a4d80a3ac06fd2e040f624d21169a8c13c6d3bd0e7",
+    "reports/2026-12-12-next-cohort-worst/index.json": "ed5450cce88d1439762349ddcb17e3c1520eb075181083066fab3f944ab7303e",
+    "reports/2026-12-12-next-cohort-open-halts/reproduce.py": "ab3adb0df64ba0df88cf0dea8c96974bcf585b4c92e4ea144d483e53fed6e9f9"
+  },
+  "jointWindowCount": 2213,
+  "capitalCny": "100000",
+  "feeScenario": "base",
+  "targetAnnualized": "0.04",
+  "nonOverlappingRule": "earliest_mature_start_then_next_start_strictly_after_previous_end",
+  "windowsSha256": "fc2dd0c40941ff875fbe420dbc540bfadae54f8bf475b13200376e20ac65e3b5",
+  "comparisons": {
+    "hang_seng_tech": {
+      "1": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 486,
+          "target": {
+            "both": 275,
+            "candidateOnly": 0,
+            "referenceOnly": 46,
+            "neither": 165
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 209,
+            "equal": 0,
+            "candidateLower": 277
+          },
+          "profitable": {
+            "candidate": 281,
+            "reference": 374
+          }
+        },
+        "nonOverlapping": {
+          "windows": 2,
+          "target": {
+            "both": 2,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 0,
+            "equal": 0,
+            "candidateLower": 2
+          },
+          "profitable": {
+            "candidate": 2,
+            "reference": 2
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2024-12-11",
+              "candidate": {
+                "pnlCny": "15936.0200",
+                "annualized": "0.159008956858366876373160733"
+              },
+              "reference": {
+                "pnlCny": "16551.4400",
+                "annualized": "0.165148651785400689201286363"
+              }
+            },
+            {
+              "start": "2024-12-12",
+              "end": "2025-12-12",
+              "candidate": {
+                "pnlCny": "10846.4300",
+                "annualized": "0.108542484068240847071953045"
+              },
+              "reference": {
+                "pnlCny": "13480.2400",
+                "annualized": "0.134900695663337382920140884"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2025-11-25",
+            "end": "2026-11-25",
+            "pnlCny": "-23794.1500"
+          },
+          "reference": {
+            "start": "2025-11-25",
+            "end": "2026-11-25",
+            "pnlCny": "-9047.6000"
+          }
+        }
+      },
+      "2": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 243,
+          "target": {
+            "both": 191,
+            "candidateOnly": 0,
+            "referenceOnly": 27,
+            "neither": 25
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 22,
+            "equal": 0,
+            "candidateLower": 221
+          },
+          "profitable": {
+            "candidate": 194,
+            "reference": 243
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "target": {
+            "both": 1,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 0,
+            "equal": 0,
+            "candidateLower": 1
+          },
+          "profitable": {
+            "candidate": 1,
+            "reference": 1
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2025-12-11",
+              "candidate": {
+                "pnlCny": "28393.2200",
+                "annualized": "0.133010472973244695299083634"
+              },
+              "reference": {
+                "pnlCny": "31957.3400",
+                "annualized": "0.148617921832428685626474260"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2024-12-09",
+            "end": "2026-12-09",
+            "pnlCny": "-16037.0600"
+          },
+          "reference": {
+            "start": "2024-12-09",
+            "end": "2026-12-09",
+            "pnlCny": "3232.4600"
+          }
+        }
+      }
+    },
+    "long_government": {
+      "1": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 415,
+          "target": {
+            "both": 341,
+            "candidateOnly": 0,
+            "referenceOnly": 2,
+            "neither": 72
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 209,
+            "equal": 0,
+            "candidateLower": 206
+          },
+          "profitable": {
+            "candidate": 368,
+            "reference": 365
+          }
+        },
+        "nonOverlapping": {
+          "windows": 2,
+          "target": {
+            "both": 2,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 1,
+            "equal": 0,
+            "candidateLower": 1
+          },
+          "profitable": {
+            "candidate": 2,
+            "reference": 2
+          },
+          "intervals": [
+            {
+              "start": "2024-03-28",
+              "end": "2025-03-28",
+              "candidate": {
+                "pnlCny": "12814.5000",
+                "annualized": "0.128238172158702582604499633"
+              },
+              "reference": {
+                "pnlCny": "8849.4100",
+                "annualized": "0.088557320366438330025201876"
+              }
+            },
+            {
+              "start": "2025-03-31",
+              "end": "2026-03-31",
+              "candidate": {
+                "pnlCny": "6814.2200",
+                "annualized": "0.068190429082888584227145487"
+              },
+              "reference": {
+                "pnlCny": "9379.0200",
+                "annualized": "0.093857364460475328674527548"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2025-10-30",
+            "end": "2026-10-30",
+            "pnlCny": "-5855.7100"
+          },
+          "reference": {
+            "start": "2025-10-30",
+            "end": "2026-10-30",
+            "pnlCny": "-5848.3200"
+          }
+        }
+      },
+      "2": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 172,
+          "target": {
+            "both": 132,
+            "candidateOnly": 6,
+            "referenceOnly": 0,
+            "neither": 34
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 172,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 172,
+            "reference": 172
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "target": {
+            "both": 1,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 1,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 1,
+            "reference": 1
+          },
+          "intervals": [
+            {
+              "start": "2024-03-28",
+              "end": "2026-03-30",
+              "candidate": {
+                "pnlCny": "21171.4000",
+                "annualized": "0.100562249383039695050404660"
+              },
+              "reference": {
+                "pnlCny": "19418.0900",
+                "annualized": "0.092587166660642448592411397"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2024-12-09",
+            "end": "2026-12-09",
+            "pnlCny": "4148.5700"
+          },
+          "reference": {
+            "start": "2024-11-07",
+            "end": "2026-11-09",
+            "pnlCny": "2999.0200"
+          }
+        }
+      }
+    },
+    "gold": {
+      "1": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 486,
+          "target": {
+            "both": 414,
+            "candidateOnly": 12,
+            "referenceOnly": 0,
+            "neither": 60
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 451,
+            "equal": 0,
+            "candidateLower": 35
+          },
+          "profitable": {
+            "candidate": 438,
+            "reference": 436
+          }
+        },
+        "nonOverlapping": {
+          "windows": 2,
+          "target": {
+            "both": 2,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 2,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 2,
+            "reference": 2
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2024-12-11",
+              "candidate": {
+                "pnlCny": "14480.6200",
+                "annualized": "0.144488993371746504424293584"
+              },
+              "reference": {
+                "pnlCny": "12341.9600",
+                "annualized": "0.123151721120340033690297243"
+              }
+            },
+            {
+              "start": "2024-12-12",
+              "end": "2025-12-12",
+              "candidate": {
+                "pnlCny": "12566.1300",
+                "annualized": "0.125752567603418931924266853"
+              },
+              "reference": {
+                "pnlCny": "8695.8600",
+                "annualized": "0.087020680153004950161007373"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2025-11-26",
+            "end": "2026-11-26",
+            "pnlCny": "-6142.6800"
+          },
+          "reference": {
+            "start": "2025-10-30",
+            "end": "2026-10-30",
+            "pnlCny": "-5848.3200"
+          }
+        }
+      },
+      "2": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 243,
+          "target": {
+            "both": 203,
+            "candidateOnly": 21,
+            "referenceOnly": 0,
+            "neither": 19
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 243,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 243,
+            "reference": 243
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "target": {
+            "both": 1,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 1,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 1,
+            "reference": 1
+          },
+          "intervals": [
+            {
+              "start": "2023-12-11",
+              "end": "2025-12-11",
+              "candidate": {
+                "pnlCny": "28925.4200",
+                "annualized": "0.135354647249082380842990954"
+              },
+              "reference": {
+                "pnlCny": "22342.8600",
+                "annualized": "0.106010787077023413190302715"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2024-12-09",
+            "end": "2026-12-09",
+            "pnlCny": "6085.7200"
+          },
+          "reference": {
+            "start": "2024-11-07",
+            "end": "2026-11-09",
+            "pnlCny": "2999.0200"
+          }
+        }
+      }
+    },
+    "nasdaq_100": {
+      "1": {
+        "status": "mature",
+        "allStarts": {
+          "windows": 168,
+          "target": {
+            "both": 151,
+            "candidateOnly": 17,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 168,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 168,
+            "reference": 168
+          }
+        },
+        "nonOverlapping": {
+          "windows": 1,
+          "target": {
+            "both": 1,
+            "candidateOnly": 0,
+            "referenceOnly": 0,
+            "neither": 0
+          },
+          "endingPnlComparison": {
+            "candidateHigher": 1,
+            "equal": 0,
+            "candidateLower": 0
+          },
+          "profitable": {
+            "candidate": 1,
+            "reference": 1
+          },
+          "intervals": [
+            {
+              "start": "2025-04-08",
+              "end": "2026-04-08",
+              "candidate": {
+                "pnlCny": "21137.8100",
+                "annualized": "0.211537214704793488710264463"
+              },
+              "reference": {
+                "pnlCny": "16632.1700",
+                "annualized": "0.166444613577093552020296741"
+              }
+            }
+          ]
+        },
+        "minimumTerminalPnl": {
+          "candidate": {
+            "start": "2025-12-11",
+            "end": "2026-12-11",
+            "pnlCny": "4924.0000"
+          },
+          "reference": {
+            "start": "2025-11-26",
+            "end": "2026-11-26",
+            "pnlCny": "1971.5300"
+          }
+        }
+      },
+      "2": {
+        "status": "insufficient_mature_windows",
+        "eligibleWindows": 0,
+        "allStarts": null,
+        "nonOverlapping": null
+      }
+    }
+  }
+}
