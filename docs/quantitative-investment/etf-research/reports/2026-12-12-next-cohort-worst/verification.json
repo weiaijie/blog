@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "environment": "isolated_ubuntu",
+  "verificationStartedAt": "2026-12-12T09:54:15.929150+00:00",
+  "verificationFinishedAt": "2026-12-12T09:54:58.604812+00:00",
+  "ntpSynchronized": true,
+  "command": "python -B reports/2026-12-12-next-cohort-worst/reproduce.py --verify-market",
+  "exitCode": 0,
+  "indexSha256": "ed5450cce88d1439762349ddcb17e3c1520eb075181083066fab3f944ab7303e",
+  "reproduceSha256": "f154bf1b81db458f6f5bcaa1f726cff8ed90eafbdeed8ed77926b21049dca988",
+  "windows": [
+    {
+      "case": "hang_seng_tech",
+      "years": 1,
+      "maturePairedStarts": 486,
+      "start": "2025-11-25",
+      "end": "2026-11-25",
+      "sessions": 243,
+      "orderCounts": {
+        "candidate": 15,
+        "reference": 14
+      },
+      "pnlCny": {
+        "candidate": "-23794.1500",
+        "reference": "-9047.6000"
+      }
+    },
+    {
+      "case": "hang_seng_tech",
+      "years": 2,
+      "maturePairedStarts": 243,
+      "start": "2024-12-09",
+      "end": "2026-12-09",
+      "sessions": 486,
+      "orderCounts": {
+        "candidate": 28,
+        "reference": 30
+      },
+      "pnlCny": {
+        "candidate": "-16037.0600",
+        "reference": "3232.4600"
+      }
+    },
+    {
+      "case": "long_government",
+      "years": 1,
+      "maturePairedStarts": 415,
+      "start": "2025-10-30",
+      "end": "2026-10-30",
+      "sessions": 243,
+      "orderCounts": {
+        "candidate": 13,
+        "reference": 12
+      },
+      "pnlCny": {
+        "candidate": "-5855.7100",
+        "reference": "-5848.3200"
+      }
+    },
+    {
+      "case": "long_government",
+      "years": 2,
+      "maturePairedStarts": 172,
+      "start": "2024-12-09",
+      "end": "2026-12-09",
+      "sessions": 486,
+      "orderCounts": {
+        "candidate": 25,
+        "reference": 24
+      },
+      "pnlCny": {
+        "candidate": "4148.5700",
+        "reference": "3108.6200"
+      }
+    },
+    {
+      "case": "gold",
+      "years": 1,
+      "maturePairedStarts": 486,
+      "start": "2025-11-26",
+      "end": "2026-11-26",
+      "sessions": 243,
+      "orderCounts": {
+        "candidate": 19,
+        "reference": 13
+      },
+      "pnlCny": {
+        "candidate": "-6142.6800",
+        "reference": "-5077.9100"
+      }
+    },
+    {
+      "case": "gold",
+      "years": 2,
+      "maturePairedStarts": 243,
+      "start": "2024-12-09",
+      "end": "2026-12-09",
+      "sessions": 486,
+      "orderCounts": {
+        "candidate": 38,
+        "reference": 24
+      },
+      "pnlCny": {
+        "candidate": "6085.7200",
+        "reference": "3108.6200"
+      }
+    },
+    {
+      "case": "nasdaq_100",
+      "years": 1,
+      "maturePairedStarts": 168,
+      "start": "2025-12-11",
+      "end": "2026-12-11",
+      "sessions": 243,
+      "orderCounts": {
+        "candidate": 13,
+        "reference": 13
+      },
+      "pnlCny": {
+        "candidate": "4924.0000",
+        "reference": "3014.3000"
+      }
+    }
+  ],
+  "rankedPairedWindows": 2213,
+  "verifiedAccountCloses": 4860,
+  "verifiedOrders": 281
+}

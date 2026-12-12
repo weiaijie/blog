@@ -27,7 +27,7 @@ PATHS = {PREFIX + view: view for view in (
     'holdings-nested-hk-september',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications', 'pilot-execution',
     'pilot-pairs', 'pilot-pair-window',
-    'next-pairs', 'next-pair-window',
+    'next-pairs', 'next-pair-window', 'next-worst', 'next-worst-window',
     'government-bonds', 'government-bonds-periods', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
@@ -424,16 +424,20 @@ def answer(view, query, root, now):
         if window and (params['case'] not in CANDIDATES or params['years'] not in YEARS or params['kind'] not in KINDS):
             raise InputError('请选择已登记的候选组合、1 或 2 年及回放种类 latest 或 worst。')
         return pilot_pair_report(root, day, observed, tuple(params[key] for key in keys) if window else None)
-    if view in ('next-pairs', 'next-pair-window'):
+    if view in ('next-pairs', 'next-pair-window', 'next-worst', 'next-worst-window'):
         from etf_expansion_next_pairs import CASE_TO_CODE, YEARS, pair_report
 
-        keys = ('case', 'years') if view == 'next-pair-window' else ()
+        keys = ('case', 'years') if view.endswith('-window') else ()
         params = request_params(query, keys, ('asOf', 'observedAt'))
         observed = observed_time(params.get('observedAt'), now)
         day = as_of_day(params.get('asOf'), observed.astimezone(TZ).date())
         if keys and (params['case'] not in CASE_TO_CODE or params['years'] not in YEARS):
             raise InputError('请选择已登记的第二批候选组合和 1 或 2 年持有期。')
-        return pair_report(root, day, observed, tuple(params[key] for key in keys) if keys else None)
+        selection = tuple(params[key] for key in keys) if keys else None
+        if view in ('next-worst', 'next-worst-window'):
+            from etf_expansion_next_worst import worst_report
+            return worst_report(root, day, observed, selection)
+        return pair_report(root, day, observed, selection)
     if view in ('comparisons', 'worst-window'):
         return paired_reports(root, query, view == 'worst-window')
     if view == 'drawdown-window':
