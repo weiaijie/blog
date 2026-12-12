@@ -1,0 +1,1401 @@
+{
+  "holdings": {
+    "periodEnd": "2026-06-30",
+    "weights": {
+      "510300": "0.25",
+      "159920": "0.25",
+      "511010": "0.50"
+    },
+    "alternateWeights": {
+      "510300": "0.225",
+      "159920": "0.225",
+      "511010": "0.50",
+      "eachOfFourDirectAShares": "0.0125"
+    },
+    "navCny": {
+      "510300": "94872183996.40",
+      "159920": "8711769055.61"
+    },
+    "inputsSha256": {
+      "2026-12-12-ah-interim-full-holdings/results.json": "8dfc265538cac71ac23fcdf75e3193407173e6405b8b4ba6fbe9955b1a0f2e68",
+      "2026-12-12-hk-h1-full-direct-equity/results.json": "794d66c1d3623f5efe804a0596536cf2833124207861006e2cc9beb8828e8a6e",
+      "2026-12-12-research-scope-expansion/direct-stock-overlap.json": "e51f76ea2176f4c87751062807d793f791aba5bf16bb13db213755460b0cbdf1"
+    },
+    "banks": [
+      {
+        "a": "601398",
+        "h": "01398",
+        "issuer": "工商银行",
+        "aFairValueCny": "736180081.70",
+        "hFairValueCny": "287286197.53",
+        "hDirectRow": true,
+        "baselineA": "0.001939926042305337186633114864",
+        "baselineH": "0.008244198041068369344525547080",
+        "baselineCombined": "0.01018412408337370653115866194",
+        "withASleeve": "0.02166571167503633587804279575"
+      },
+      {
+        "a": "601288",
+        "h": "01288",
+        "issuer": "农业银行",
+        "aFairValueCny": "561665865.08",
+        "hFairValueCny": "0",
+        "hDirectRow": false,
+        "baselineA": "0.001480059384690967099322679043",
+        "baselineH": "0",
+        "baselineCombined": "0.001480059384690967099322679043",
+        "withASleeve": "0.01383205344622187038939041114"
+      },
+      {
+        "a": "601988",
+        "h": "03988",
+        "issuer": "中国银行",
+        "aFairValueCny": "263513335.80",
+        "hFairValueCny": "192196200.94",
+        "hDirectRow": true,
+        "baselineA": "0.0006943904016429073188187010258",
+        "baselineH": "0.005515418272487205510957246632",
+        "baselineCombined": "0.006209808674130112829775947658",
+        "withASleeve": "0.01808882780671710154679835289"
+      },
+      {
+        "a": "601939",
+        "h": "00939",
+        "issuer": "建设银行",
+        "aFairValueCny": "262156016.61",
+        "hFairValueCny": "420520123.29",
+        "hDirectRow": true,
+        "baselineA": "0.0006908136968258992468074018122",
+        "baselineH": "0.01206758697934041732269064902",
+        "baselineCombined": "0.01275840067616631656949805083",
+        "withASleeve": "0.02398256060854968491254824574"
+      }
+    ],
+    "sumOfFourIssuers": {
+      "baselineA": "0.004805189525465110851581896745",
+      "baselineH": "0.02582720329289599217817344273",
+      "baselineCombined": "0.03063239281836110302975533947",
+      "withASleeve": "0.07756915353652499272677980552"
+    }
+  },
+  "changjiangMonthlyStarts": {
+    "symbol": "600900",
+    "initialCashCny": "100000",
+    "first": "2025-01-02",
+    "through": "2026-12-11",
+    "sessions": 471,
+    "sourceReadyAt": "2026-12-12T04:29:20.439152+00:00",
+    "dividendsCheckedAt": "2026-12-12T04:34:37.344114+00:00",
+    "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+    "priceManifest": "6db9228d2f1a7217a8425bd42286aa9b7fbb2dea722c016921f39f2b9f5d0af0",
+    "dividendManifest": "f61a2f27683fd6857c3406f3d3cff4ad9d733de59500efddd9daa77c379690b5",
+    "byYears": {
+      "1": {
+        "startCount": 24,
+        "matured": 12,
+        "immature": 12,
+        "nonOverlapping": [
+          {
+            "start": "2025-01-02",
+            "end": "2026-01-05"
+          }
+        ],
+        "singleAhead": 6,
+        "monthlyAhead": 6,
+        "ties": 0,
+        "byMethod": {
+          "single": {
+            "profitable": 6,
+            "meets4": 5,
+            "worstStart": "2025-07-01",
+            "worstEnd": "2026-07-01",
+            "worstPnlCny": "-9108.57"
+          },
+          "monthly": {
+            "profitable": 6,
+            "meets4": 5,
+            "worstStart": "2025-05-06",
+            "worstEnd": "2026-05-06",
+            "worstPnlCny": "-5744.08"
+          }
+        },
+        "windows": [
+          {
+            "start": "2025-01-02",
+            "end": "2026-01-05",
+            "observations": 244,
+            "single": {
+              "pnlCny": "-3454.60",
+              "endingEquityCny": "96545.40",
+              "maxDrawdownPct": "-10.3421",
+              "peak": "2025-06-26",
+              "trough": "2025-09-22",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-01-03",
+                  "signalDay": "2025-01-02",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "29.21",
+                  "fillPrice": "29.23",
+                  "reason": "modeled_buy",
+                  "shares": 3400,
+                  "notionalCny": "99382.00",
+                  "commissionCny": "29.81",
+                  "transferFeeCny": "0.99",
+                  "slippageCny": "68.00",
+                  "totalDebitCny": "99412.80"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-6562.00",
+                "dividendsCny": "3206.20",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.81",
+                "transferFeesCny": "0.99",
+                "slippageCny": "68.00"
+              },
+              "annualizedPct": "-3.429232181525650865161088660",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "-1355.81",
+              "endingEquityCny": "98644.19",
+              "maxDrawdownPct": "-10.1433",
+              "peak": "2025-06-26",
+              "trough": "2025-09-22",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-01-03",
+                  "signalDay": "2025-01-02",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "29.21",
+                  "fillPrice": "29.23",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "32153.00",
+                  "commissionCny": "9.65",
+                  "transferFeeCny": "0.32",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "32162.97"
+                },
+                {
+                  "day": "2025-02-05",
+                  "signalDay": "2025-01-27",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.86",
+                  "fillPrice": "28.88",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "31768.00",
+                  "commissionCny": "9.53",
+                  "transferFeeCny": "0.32",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "31777.85"
+                },
+                {
+                  "day": "2025-03-03",
+                  "signalDay": "2025-02-28",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "27.38",
+                  "fillPrice": "27.40",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32880.00",
+                  "commissionCny": "9.86",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32890.19"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-3981.00",
+                "dividendsCny": "2723.20",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.04",
+                "transferFeesCny": "0.97",
+                "slippageCny": "68.00"
+              },
+              "annualizedPct": "-1.345746750441202264097604050",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "2098.79"
+          },
+          {
+            "start": "2025-02-05",
+            "end": "2026-02-05",
+            "observations": 249,
+            "single": {
+              "pnlCny": "-3695.29",
+              "endingEquityCny": "96304.71",
+              "maxDrawdownPct": "-15.1058",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-02-06",
+                  "signalDay": "2025-02-05",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "28.36",
+                  "fillPrice": "28.38",
+                  "reason": "modeled_buy",
+                  "shares": 3500,
+                  "notionalCny": "99330.00",
+                  "commissionCny": "29.80",
+                  "transferFeeCny": "0.99",
+                  "slippageCny": "70.00",
+                  "totalDebitCny": "99360.79"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-6160.00",
+                "dividendsCny": "2565.50",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.80",
+                "transferFeesCny": "0.99",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "-3.697773637337045432748640100",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "-1852.18",
+              "endingEquityCny": "98147.82",
+              "maxDrawdownPct": "-14.4805",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-02-06",
+                  "signalDay": "2025-02-05",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.36",
+                  "fillPrice": "28.38",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "31218.00",
+                  "commissionCny": "9.37",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "31227.68"
+                },
+                {
+                  "day": "2025-03-03",
+                  "signalDay": "2025-02-28",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.38",
+                  "fillPrice": "27.40",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32880.00",
+                  "commissionCny": "9.86",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32890.19"
+                },
+                {
+                  "day": "2025-04-01",
+                  "signalDay": "2025-03-31",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "27.85",
+                  "fillPrice": "27.87",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30657.00",
+                  "commissionCny": "9.20",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30666.51"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-4247.00",
+                "dividendsCny": "2492.20",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "28.43",
+                "transferFeesCny": "0.95",
+                "slippageCny": "68.00"
+              },
+              "annualizedPct": "-1.853436786647777226720578490",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "1843.11"
+          },
+          {
+            "start": "2025-03-03",
+            "end": "2026-03-03",
+            "observations": 243,
+            "single": {
+              "pnlCny": "2860.54",
+              "endingEquityCny": "102860.54",
+              "maxDrawdownPct": "-14.8791",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-03-04",
+                  "signalDay": "2025-03-03",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "27.09",
+                  "fillPrice": "27.11",
+                  "reason": "modeled_buy",
+                  "shares": 3600,
+                  "notionalCny": "97596.00",
+                  "commissionCny": "29.28",
+                  "transferFeeCny": "0.98",
+                  "slippageCny": "72.00",
+                  "totalDebitCny": "97626.26"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-432.00",
+                "dividendsCny": "3394.80",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.28",
+                "transferFeesCny": "0.98",
+                "slippageCny": "72.00"
+              },
+              "annualizedPct": "2.862527052628257037974319100",
+              "profitable": true,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "991.30",
+              "endingEquityCny": "100991.30",
+              "maxDrawdownPct": "-10.0348",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-03-04",
+                  "signalDay": "2025-03-03",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.09",
+                  "fillPrice": "27.11",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32532.00",
+                  "commissionCny": "9.76",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32542.09"
+                },
+                {
+                  "day": "2025-04-01",
+                  "signalDay": "2025-03-31",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.85",
+                  "fillPrice": "27.87",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30657.00",
+                  "commissionCny": "9.20",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30666.51"
+                },
+                {
+                  "day": "2025-05-06",
+                  "signalDay": "2025-04-30",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "29.65",
+                  "fillPrice": "29.67",
+                  "reason": "modeled_price_unconfirmed_in_daily_range",
+                  "shares": 0,
+                  "notionalCny": "0.00",
+                  "commissionCny": "0.00",
+                  "transferFeeCny": "0.00",
+                  "slippageCny": "0.00",
+                  "totalDebitCny": "0.00"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-1112.00",
+                "dividendsCny": "2168.90",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "18.96",
+                "transferFeesCny": "0.64",
+                "slippageCny": "46.00"
+              },
+              "annualizedPct": "0.991982329170077589147019700",
+              "profitable": true,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "-1869.24"
+          },
+          {
+            "start": "2025-04-01",
+            "end": "2026-04-01",
+            "observations": 243,
+            "single": {
+              "pnlCny": "-369.80",
+              "endingEquityCny": "99630.20",
+              "maxDrawdownPct": "-14.8869",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-04-02",
+                  "signalDay": "2025-04-01",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "27.90",
+                  "fillPrice": "27.92",
+                  "reason": "modeled_buy",
+                  "shares": 3500,
+                  "notionalCny": "97720.00",
+                  "commissionCny": "29.32",
+                  "transferFeeCny": "0.98",
+                  "slippageCny": "70.00",
+                  "totalDebitCny": "97750.30"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-3570.00",
+                "dividendsCny": "3300.50",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.32",
+                "transferFeesCny": "0.98",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "-0.3700528184431929644488806700",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "-2602.61",
+              "endingEquityCny": "97397.39",
+              "maxDrawdownPct": "-9.5174",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-04-02",
+                  "signalDay": "2025-04-01",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.90",
+                  "fillPrice": "27.92",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30712.00",
+                  "commissionCny": "9.21",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30721.52"
+                },
+                {
+                  "day": "2025-05-06",
+                  "signalDay": "2025-04-30",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "29.65",
+                  "fillPrice": "29.67",
+                  "reason": "modeled_price_unconfirmed_in_daily_range",
+                  "shares": 0,
+                  "notionalCny": "0.00",
+                  "commissionCny": "0.00",
+                  "transferFeeCny": "0.00",
+                  "slippageCny": "0.00",
+                  "totalDebitCny": "0.00"
+                },
+                {
+                  "day": "2025-06-03",
+                  "signalDay": "2025-05-30",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "30.28",
+                  "fillPrice": "30.30",
+                  "reason": "modeled_buy",
+                  "shares": 1000,
+                  "notionalCny": "30300.00",
+                  "commissionCny": "9.09",
+                  "transferFeeCny": "0.30",
+                  "slippageCny": "20.00",
+                  "totalDebitCny": "30309.39"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-4522.00",
+                "dividendsCny": "1980.30",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "18.30",
+                "transferFeesCny": "0.61",
+                "slippageCny": "42.00"
+              },
+              "annualizedPct": "-2.604369192609334092962355950",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "-2232.81"
+          },
+          {
+            "start": "2025-05-06",
+            "end": "2026-05-06",
+            "observations": 243,
+            "single": {
+              "pnlCny": "-3964.69",
+              "endingEquityCny": "96035.31",
+              "maxDrawdownPct": "-15.1445",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-05-07",
+                  "signalDay": "2025-05-06",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "29.28",
+                  "fillPrice": "29.30",
+                  "reason": "modeled_buy",
+                  "shares": 3400,
+                  "notionalCny": "99620.00",
+                  "commissionCny": "29.89",
+                  "transferFeeCny": "1.00",
+                  "slippageCny": "68.00",
+                  "totalDebitCny": "99650.89"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-7072.00",
+                "dividendsCny": "3206.20",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.89",
+                "transferFeesCny": "1.00",
+                "slippageCny": "68.00"
+              },
+              "annualizedPct": "-3.967350946974028887370799730",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "-5744.08",
+              "endingEquityCny": "94255.92",
+              "maxDrawdownPct": "-13.7745",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-05-07",
+                  "signalDay": "2025-05-06",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "29.28",
+                  "fillPrice": "29.30",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "32230.00",
+                  "commissionCny": "9.67",
+                  "transferFeeCny": "0.32",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "32239.99"
+                },
+                {
+                  "day": "2025-06-03",
+                  "signalDay": "2025-05-30",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "30.28",
+                  "fillPrice": "30.30",
+                  "reason": "modeled_buy",
+                  "shares": 1000,
+                  "notionalCny": "30300.00",
+                  "commissionCny": "9.09",
+                  "transferFeeCny": "0.30",
+                  "slippageCny": "20.00",
+                  "totalDebitCny": "30309.39"
+                },
+                {
+                  "day": "2025-07-01",
+                  "signalDay": "2025-06-30",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "30.20",
+                  "fillPrice": "30.22",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "33242.00",
+                  "commissionCny": "9.97",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "33252.30"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-8668.00",
+                "dividendsCny": "3017.60",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "28.73",
+                "transferFeesCny": "0.95",
+                "slippageCny": "64.00"
+              },
+              "annualizedPct": "-5.747899001424935413478472150",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "-1779.39"
+          },
+          {
+            "start": "2025-06-03",
+            "end": "2026-06-03",
+            "observations": 244,
+            "single": {
+              "pnlCny": "-4409.96",
+              "endingEquityCny": "95590.04",
+              "maxDrawdownPct": "-15.1295",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-06-04",
+                  "signalDay": "2025-06-03",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "30.14",
+                  "fillPrice": "30.16",
+                  "reason": "modeled_buy",
+                  "shares": 3300,
+                  "notionalCny": "99528.00",
+                  "commissionCny": "29.86",
+                  "transferFeeCny": "1.00",
+                  "slippageCny": "66.00",
+                  "totalDebitCny": "99558.86"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-7425.00",
+                "dividendsCny": "3111.90",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.86",
+                "transferFeesCny": "1.00",
+                "slippageCny": "66.00"
+              },
+              "annualizedPct": "-4.412912871849629619217476190",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "-2696.47",
+              "endingEquityCny": "97303.53",
+              "maxDrawdownPct": "-11.6952",
+              "peak": "2025-06-26",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-06-04",
+                  "signalDay": "2025-06-03",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "30.14",
+                  "fillPrice": "30.16",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "33176.00",
+                  "commissionCny": "9.95",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "33186.28"
+                },
+                {
+                  "day": "2025-07-01",
+                  "signalDay": "2025-06-30",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "30.20",
+                  "fillPrice": "30.22",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "33242.00",
+                  "commissionCny": "9.97",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "33252.30"
+                },
+                {
+                  "day": "2025-08-01",
+                  "signalDay": "2025-07-31",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "27.79",
+                  "fillPrice": "27.81",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30591.00",
+                  "commissionCny": "9.18",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30600.49"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-4906.00",
+                "dividendsCny": "2305.60",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.10",
+                "transferFeesCny": "0.97",
+                "slippageCny": "66.00"
+              },
+              "annualizedPct": "-2.698291752812154950556228430",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "1713.49"
+          },
+          {
+            "start": "2025-07-01",
+            "end": "2026-07-01",
+            "observations": 243,
+            "single": {
+              "pnlCny": "-9108.57",
+              "endingEquityCny": "90891.43",
+              "maxDrawdownPct": "-13.4487",
+              "peak": "2025-07-14",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-07-02",
+                  "signalDay": "2025-07-01",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "30.40",
+                  "fillPrice": "30.42",
+                  "reason": "modeled_buy",
+                  "shares": 3200,
+                  "notionalCny": "97344.00",
+                  "commissionCny": "29.20",
+                  "transferFeeCny": "0.97",
+                  "slippageCny": "64.00",
+                  "totalDebitCny": "97374.17"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-12032.00",
+                "dividendsCny": "3017.60",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.20",
+                "transferFeesCny": "0.97",
+                "slippageCny": "64.00"
+              },
+              "annualizedPct": "-9.114515379329600960609661260",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthly": {
+              "pnlCny": "-3911.92",
+              "endingEquityCny": "96088.08",
+              "maxDrawdownPct": "-6.6006",
+              "peak": "2025-07-14",
+              "trough": "2026-01-28",
+              "recovery": null,
+              "orders": [
+                {
+                  "day": "2025-07-02",
+                  "signalDay": "2025-07-01",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "30.40",
+                  "fillPrice": "30.42",
+                  "reason": "modeled_buy",
+                  "shares": 1000,
+                  "notionalCny": "30420.00",
+                  "commissionCny": "9.13",
+                  "transferFeeCny": "0.30",
+                  "slippageCny": "20.00",
+                  "totalDebitCny": "30429.43"
+                },
+                {
+                  "day": "2025-08-01",
+                  "signalDay": "2025-07-31",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.79",
+                  "fillPrice": "27.81",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30591.00",
+                  "commissionCny": "9.18",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30600.49"
+                },
+                {
+                  "day": "2025-09-01",
+                  "signalDay": "2025-08-29",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "28.10",
+                  "fillPrice": "28.12",
+                  "reason": "modeled_price_unconfirmed_in_daily_range",
+                  "shares": 0,
+                  "notionalCny": "0.00",
+                  "commissionCny": "0.00",
+                  "transferFeeCny": "0.00",
+                  "slippageCny": "0.00",
+                  "totalDebitCny": "0.00"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "-5025.00",
+                "dividendsCny": "1174.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "18.31",
+                "transferFeesCny": "0.61",
+                "slippageCny": "42.00"
+              },
+              "annualizedPct": "-3.914546256356415500559231940",
+              "profitable": false,
+              "meets4": false
+            },
+            "monthlyMinusSingleCny": "5196.65"
+          },
+          {
+            "start": "2025-08-01",
+            "end": "2026-08-03",
+            "observations": 243,
+            "single": {
+              "pnlCny": "7424.70",
+              "endingEquityCny": "107424.70",
+              "maxDrawdownPct": "-10.1494",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-08-04",
+                  "signalDay": "2025-08-01",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "27.90",
+                  "fillPrice": "27.92",
+                  "reason": "modeled_buy",
+                  "shares": 3500,
+                  "notionalCny": "97720.00",
+                  "commissionCny": "29.32",
+                  "transferFeeCny": "0.98",
+                  "slippageCny": "70.00",
+                  "totalDebitCny": "97750.30"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "4025.00",
+                "dividendsCny": "3500.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.32",
+                "transferFeesCny": "0.98",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "7.388019436624818764876065600",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthly": {
+              "pnlCny": "5707.35",
+              "endingEquityCny": "105707.35",
+              "maxDrawdownPct": "-6.6697",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-08-04",
+                  "signalDay": "2025-08-01",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.90",
+                  "fillPrice": "27.92",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30712.00",
+                  "commissionCny": "9.21",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30721.52"
+                },
+                {
+                  "day": "2025-09-01",
+                  "signalDay": "2025-08-29",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.10",
+                  "fillPrice": "28.12",
+                  "reason": "modeled_price_unconfirmed_in_daily_range",
+                  "shares": 0,
+                  "notionalCny": "0.00",
+                  "commissionCny": "0.00",
+                  "transferFeeCny": "0.00",
+                  "slippageCny": "0.00",
+                  "totalDebitCny": "0.00"
+                },
+                {
+                  "day": "2025-10-09",
+                  "signalDay": "2025-09-30",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "27.21",
+                  "fillPrice": "27.23",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32676.00",
+                  "commissionCny": "9.80",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32686.13"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "3473.00",
+                "dividendsCny": "2300.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "19.01",
+                "transferFeesCny": "0.64",
+                "slippageCny": "46.00"
+              },
+              "annualizedPct": "5.679376560602567276179101700",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthlyMinusSingleCny": "-1717.35"
+          },
+          {
+            "start": "2025-09-01",
+            "end": "2026-09-01",
+            "observations": 243,
+            "single": {
+              "pnlCny": "6017.06",
+              "endingEquityCny": "106017.06",
+              "maxDrawdownPct": "-10.3596",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-09-02",
+                  "signalDay": "2025-09-01",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "27.70",
+                  "fillPrice": "27.72",
+                  "reason": "modeled_buy",
+                  "shares": 3600,
+                  "notionalCny": "99792.00",
+                  "commissionCny": "29.94",
+                  "transferFeeCny": "1.00",
+                  "slippageCny": "72.00",
+                  "totalDebitCny": "99822.94"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "2520.00",
+                "dividendsCny": "3600.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.94",
+                "transferFeesCny": "1.00",
+                "slippageCny": "72.00"
+              },
+              "annualizedPct": "6.021302934012079072319608700",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthly": {
+              "pnlCny": "5986.97",
+              "endingEquityCny": "105986.97",
+              "maxDrawdownPct": "-10.0671",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-09-02",
+                  "signalDay": "2025-09-01",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.70",
+                  "fillPrice": "27.72",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "33264.00",
+                  "commissionCny": "9.98",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "33274.31"
+                },
+                {
+                  "day": "2025-10-09",
+                  "signalDay": "2025-09-30",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.21",
+                  "fillPrice": "27.23",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32676.00",
+                  "commissionCny": "9.80",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32686.13"
+                },
+                {
+                  "day": "2025-11-03",
+                  "signalDay": "2025-10-31",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "28.11",
+                  "fillPrice": "28.13",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30943.00",
+                  "commissionCny": "9.28",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30952.59"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "2587.00",
+                "dividendsCny": "3500.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.06",
+                "transferFeesCny": "0.97",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "5.991191122286286148244088700",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthlyMinusSingleCny": "-30.09"
+          },
+          {
+            "start": "2025-10-09",
+            "end": "2026-10-09",
+            "observations": 243,
+            "single": {
+              "pnlCny": "8321.12",
+              "endingEquityCny": "108321.12",
+              "maxDrawdownPct": "-10.3415",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-10-10",
+                  "signalDay": "2025-10-09",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "27.65",
+                  "fillPrice": "27.67",
+                  "reason": "modeled_buy",
+                  "shares": 3600,
+                  "notionalCny": "99612.00",
+                  "commissionCny": "29.88",
+                  "transferFeeCny": "1.00",
+                  "slippageCny": "72.00",
+                  "totalDebitCny": "99642.88"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "4824.00",
+                "dividendsCny": "3600.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.88",
+                "transferFeesCny": "1.00",
+                "slippageCny": "72.00"
+              },
+              "annualizedPct": "8.327050369933657885460754000",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthly": {
+              "pnlCny": "6912.55",
+              "endingEquityCny": "106912.55",
+              "maxDrawdownPct": "-9.3475",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-06-12",
+              "orders": [
+                {
+                  "day": "2025-10-10",
+                  "signalDay": "2025-10-09",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.65",
+                  "fillPrice": "27.67",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "33204.00",
+                  "commissionCny": "9.96",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "33214.29"
+                },
+                {
+                  "day": "2025-11-03",
+                  "signalDay": "2025-10-31",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.11",
+                  "fillPrice": "28.13",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30943.00",
+                  "commissionCny": "9.28",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30952.59"
+                },
+                {
+                  "day": "2025-12-01",
+                  "signalDay": "2025-11-28",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "28.05",
+                  "fillPrice": "28.07",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30877.00",
+                  "commissionCny": "9.26",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30886.57"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "3610.00",
+                "dividendsCny": "3400.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "28.50",
+                "transferFeesCny": "0.95",
+                "slippageCny": "68.00"
+              },
+              "annualizedPct": "6.917444731484114541225524500",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthlyMinusSingleCny": "-1408.57"
+          },
+          {
+            "start": "2025-11-03",
+            "end": "2026-11-03",
+            "observations": 243,
+            "single": {
+              "pnlCny": "8824.26",
+              "endingEquityCny": "108824.26",
+              "maxDrawdownPct": "-10.2937",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-11-04",
+                  "signalDay": "2025-11-03",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "28.31",
+                  "fillPrice": "28.33",
+                  "reason": "modeled_buy",
+                  "shares": 3500,
+                  "notionalCny": "99155.00",
+                  "commissionCny": "29.75",
+                  "transferFeeCny": "0.99",
+                  "slippageCny": "70.00",
+                  "totalDebitCny": "99185.74"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "5425.00",
+                "dividendsCny": "3500.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.75",
+                "transferFeesCny": "0.99",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "8.830563350881098360358484900",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthly": {
+              "pnlCny": "10190.64",
+              "endingEquityCny": "110190.64",
+              "maxDrawdownPct": "-7.8085",
+              "peak": "2025-11-11",
+              "trough": "2026-01-28",
+              "recovery": "2026-05-29",
+              "orders": [
+                {
+                  "day": "2025-11-04",
+                  "signalDay": "2025-11-03",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.31",
+                  "fillPrice": "28.33",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "31163.00",
+                  "commissionCny": "9.35",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "31172.66"
+                },
+                {
+                  "day": "2025-12-01",
+                  "signalDay": "2025-11-28",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.05",
+                  "fillPrice": "28.07",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30877.00",
+                  "commissionCny": "9.26",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30886.57"
+                },
+                {
+                  "day": "2026-01-05",
+                  "signalDay": "2025-12-31",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "27.20",
+                  "fillPrice": "27.22",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32664.00",
+                  "commissionCny": "9.80",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32674.13"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "6888.00",
+                "dividendsCny": "3400.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "28.41",
+                "transferFeesCny": "0.95",
+                "slippageCny": "68.00"
+              },
+              "annualizedPct": "10.19796428095252500237003150",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthlyMinusSingleCny": "1366.38"
+          },
+          {
+            "start": "2025-12-01",
+            "end": "2026-12-01",
+            "observations": 243,
+            "single": {
+              "pnlCny": "14704.57",
+              "endingEquityCny": "114704.57",
+              "maxDrawdownPct": "-9.1027",
+              "peak": "2025-12-03",
+              "trough": "2026-01-28",
+              "recovery": "2026-06-12",
+              "orders": [
+                {
+                  "day": "2025-12-02",
+                  "signalDay": "2025-12-01",
+                  "budgetCny": "100000.00",
+                  "rawPrice": "28.03",
+                  "fillPrice": "28.05",
+                  "reason": "modeled_buy",
+                  "shares": 3500,
+                  "notionalCny": "98175.00",
+                  "commissionCny": "29.45",
+                  "transferFeeCny": "0.98",
+                  "slippageCny": "70.00",
+                  "totalDebitCny": "98205.43"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "11305.00",
+                "dividendsCny": "3500.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "29.45",
+                "transferFeesCny": "0.98",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "14.71534878264286444821929350",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthly": {
+              "pnlCny": "17549.44",
+              "endingEquityCny": "117549.44",
+              "maxDrawdownPct": "-6.9091",
+              "peak": "2026-06-12",
+              "trough": "2026-06-25",
+              "recovery": "2026-07-13",
+              "orders": [
+                {
+                  "day": "2025-12-02",
+                  "signalDay": "2025-12-01",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "28.03",
+                  "fillPrice": "28.05",
+                  "reason": "modeled_buy",
+                  "shares": 1100,
+                  "notionalCny": "30855.00",
+                  "commissionCny": "9.26",
+                  "transferFeeCny": "0.31",
+                  "slippageCny": "22.00",
+                  "totalDebitCny": "30864.57"
+                },
+                {
+                  "day": "2026-01-05",
+                  "signalDay": "2025-12-31",
+                  "budgetCny": "33333.33",
+                  "rawPrice": "27.20",
+                  "fillPrice": "27.22",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "32664.00",
+                  "commissionCny": "9.80",
+                  "transferFeeCny": "0.33",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "32674.13"
+                },
+                {
+                  "day": "2026-02-02",
+                  "signalDay": "2026-01-30",
+                  "budgetCny": "33333.34",
+                  "rawPrice": "26.49",
+                  "fillPrice": "26.51",
+                  "reason": "modeled_buy",
+                  "shares": 1200,
+                  "notionalCny": "31812.00",
+                  "commissionCny": "9.54",
+                  "transferFeeCny": "0.32",
+                  "slippageCny": "24.00",
+                  "totalDebitCny": "31821.86"
+                }
+              ],
+              "attribution": {
+                "pricePnlCny": "14149.00",
+                "dividendsCny": "3500.00",
+                "pendingDividendCny": "0.00",
+                "commissionCny": "28.60",
+                "transferFeesCny": "0.96",
+                "slippageCny": "70.00"
+              },
+              "annualizedPct": "17.56245882419137285855733440",
+              "profitable": true,
+              "meets4": true
+            },
+            "monthlyMinusSingleCny": "2844.87"
+          }
+        ]
+      },
+      "2": {
+        "startCount": 24,
+        "matured": 0,
+        "immature": 24,
+        "nonOverlapping": [],
+        "singleAhead": 0,
+        "monthlyAhead": 0,
+        "ties": 0,
+        "byMethod": {
+          "single": {
+            "profitable": 0,
+            "meets4": 0,
+            "worstStart": null,
+            "worstEnd": null,
+            "worstPnlCny": null
+          },
+          "monthly": {
+            "profitable": 0,
+            "meets4": 0,
+            "worstStart": null,
+            "worstEnd": null,
+            "worstPnlCny": null
+          }
+        },
+        "windows": []
+      }
+    }
+  }
+}
