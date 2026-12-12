@@ -51,3 +51,7 @@ python -B scripts/a_share_research.py --verify
 python -B scripts/a_share_research.py --capital 50000
 python -B reports/2026-12-12-stock-research/verify.py
 ```
+
+## 生产验收
+
+北京时间 12 月 12 日 12:45:46 在原 Ubuntu 工作台发布股票专题。GitHub 读回 68 个变更文件及生产所需 67 个文件。Ubuntu 从同批行情、日历和分红原件直接复算，生产 36 个静态响应匹配构建，15 个定时器按原排程运行。桌面 1440 和手机 390、320 像素实测通过，长江电力 K 线、模拟费用、估值与四大行数据均对上同一份 Agent JSON。原 v7、v8、v9 与账户接口也完成字节复核。 [打开股票专题](http://10.1.1.120:18766/workbench/#/stock-research) · [Agent 原回包](http://10.1.1.120:18766/stock-research.json) · [上线回执](deployment.json) · [桌面与手机验证](browser-production-actual.json) · [GitHub 读回](github-readback.json)
