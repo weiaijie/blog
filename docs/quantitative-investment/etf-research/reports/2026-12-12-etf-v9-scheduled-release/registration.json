@@ -1,0 +1,80 @@
+{
+  "day": "2026-12-11",
+  "scheduled": true,
+  "readyAt": "2026-12-12T00:15:00.830290+00:00",
+  "sourceRequests": 3,
+  "allRegisterRows": 87,
+  "targetedSpRows": 6,
+  "registrationChecks": {
+    "allRecords": 87,
+    "spRecords": 6,
+    "registrationVersion": 2,
+    "targetedFundChecks": {
+      "513500": {
+        "state": "rows_agree",
+        "fullRows": 6,
+        "targetedRows": 6,
+        "fullRowsOnDay": 1,
+        "targetedRowsOnDay": 1
+      },
+      "513100": {
+        "state": "rows_agree",
+        "fullRows": 13,
+        "targetedRows": 13,
+        "fullRowsOnDay": 1,
+        "targetedRowsOnDay": 1
+      }
+    },
+    "sseRegisterScope": "shanghai_funds",
+    "szseRegisterState": "unknown",
+    "absenceProvesNoSuspensions": false
+  },
+  "coveredFundIntervals": {
+    "510300": [],
+    "513500": [
+      {
+        "endStopType": "LSTP",
+        "startStopReason": "根据基金管理人申请",
+        "endStopDate": "20261211",
+        "endType": "",
+        "secCode": "513500",
+        "expandAbbr": "标普500ETF博时",
+        "startType": "null",
+        "startStopDate": "20261211",
+        "endStopReason": "根据基金管理人申请",
+        "startStopType": "LSTP",
+        "dateSource": "2",
+        "secAbbr": "标普500",
+        "stopTime": "915"
+      }
+    ],
+    "159920": null,
+    "511010": [],
+    "510500": [],
+    "512100": [],
+    "510880": [],
+    "513180": [],
+    "513100": [
+      {
+        "endStopType": "LSTP",
+        "startStopReason": "根据基金管理人申请",
+        "endStopDate": "20261211",
+        "endType": "",
+        "secCode": "513100",
+        "expandAbbr": "纳指ETF国泰",
+        "startType": "null",
+        "startStopDate": "20261211",
+        "endStopReason": "根据基金管理人申请",
+        "startStopType": "LSTP",
+        "dateSource": "2",
+        "secAbbr": "纳指ETF",
+        "stopTime": "915"
+      }
+    ],
+    "511160": [],
+    "511130": [],
+    "518880": []
+  },
+  "receiptManifestSha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+  "researchAdmission": false
+}
