@@ -12,11 +12,44 @@ CANDIDATES = {"510500", "512100", "510880", "511160"}
 CONTROL = "513500"
 CANDIDATE_SHA = "0d56d550c84c99d8787d2520ea8f898a631d935315bd47fa575624526a284afb"
 CONTROL_SHA = "916778c7c63bf266f13d23fbce973f4a646de79a06465c37d0c01d4c4a3676ce"
+PREPARATION = "reports/2026-12-12-expansion-first-paired-receipt/preparation.json"
+PREPARATION_SHA = "340e0325c8d3842e21538bfdb1a1f977163de2376e8e00525a7d01a04709268a"
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def archived_registration(project, day, observed):
+    from etf_expansion_status import phase_summary, read_attempts
+    from etf_research.evidence_archive import safe_path
+    from etf_research.policy_events import instant
+    from etf_research.publication import read, sha
+    from verify_etf_expansion_close import verify_registration
+
+    preparation_path = safe_path(project, PREPARATION)
+    require(sha(preparation_path) == PREPARATION_SHA, "The original paired preparation differs")
+    preparation = read(preparation_path)
+    cutoff = instant(preparation["asOf"])
+    state = preparation["phases"]["register"]
+    require(preparation["status"] == "prepared" and preparation["day"] == str(day)
+            and preparation["completeScheduledPair"] is True
+            and state["state"] == "captured" and instant(state["readyAt"]) <= cutoff <= observed,
+            "The original scheduled registration was unavailable at the capture cutoff")
+    for as_of in (cutoff, observed):
+        attempts = read_attempts(project, as_of, target_day=day).get(day, [])
+        require(phase_summary(day, "register", attempts, as_of) == state,
+                "The original registration is not the selected scheduled receipt")
+    relative = "data/snapshots/" + state["receipt"]
+    proof = verify_registration(project, safe_path(project, relative), require_scheduled=True)
+    digest = proof["receiptManifestSha256"]
+    require(proof == preparation["comparisons"]["register"] and proof["day"] == str(day)
+            and proof["scheduled"] is True and proof["readyAt"] == state["readyAt"]
+            and proof["registrationChecks"]["registrationVersion"] == 2
+            and preparation["fileSha256"][relative + "/manifest.json"] == digest,
+            "The registration scope or original archived manifest differs")
+    return {"receipt": state["receipt"], "readyAt": proof["readyAt"], "manifestSha256": digest}
 
 
 def verify_report(project):
@@ -25,7 +58,7 @@ def verify_report(project):
     from etf_research.policy_events import instant
     from etf_research.publication import read, sha, verify_bundle
     from verify_dec11_replay_inputs import CLOSE, CLOSE_SHA
-    from verify_etf_v9_announcement_refresh import DAY, THROUGH, source_registration
+    from verify_etf_v9_announcement_refresh import DAY, THROUGH
 
     candidate, control = RAW / "candidates", RAW / "positive"
     for path, digest in ((candidate, CANDIDATE_SHA), (control, CONTROL_SHA), (CLOSE, CLOSE_SHA)):
@@ -34,8 +67,8 @@ def verify_report(project):
     result = read(candidate / "result.json")
     positive = read(control / "control.json")
     start, finished = instant(result["startedAt"]), instant(result["checkedAt"])
-    state, registration = source_registration(project, start)
-    require(state["state"] == "captured" and registration == result["sourceRegistration"]
+    registration = archived_registration(project, DAY, start)
+    require(registration == result["sourceRegistration"]
             and instant(registration["readyAt"]) < start <= finished,
             "This capture is not after the original scheduled registration")
     require(result["marketDay"] == DAY.isoformat() and result["priorCloseManifestSha256"] == CLOSE_SHA

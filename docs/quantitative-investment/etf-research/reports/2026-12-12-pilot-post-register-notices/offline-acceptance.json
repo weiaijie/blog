@@ -1,0 +1,45 @@
+{
+  "scope": "fresh_offline_linux_git_data_with_report_verifier",
+  "dataCommit": "3f884510d2a2dd33f41abd6ba81c8a3511f2de64",
+  "verifiedGitBlobCount": 31876,
+  "changedOrMissingGitBlobs": 0,
+  "python": "3.12.16",
+  "startedAt": "2026-12-12T08:07:57.866742+00:00",
+  "finishedAt": "2026-12-12T08:08:38.305595+00:00",
+  "noticeVerifierSha256": "c94797a636cffef5a3cb9ac0bd7fc9d3e1bdc72bee56e9127eb32c3c99a9f5a1",
+  "pairedArchiveCutoffUtc": "2026-12-12T00:15:43.458839+00:00",
+  "oneMicrosecondBeforePairedCutoffRejected": true,
+  "atPairedCutoffRegistrationSha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+  "checks": {
+    "snapshot": {
+      "exitCode": 0,
+      "output": "PASS: 36 snapshot files match SHA256 manifest"
+    },
+    "integrity": {
+      "exitCode": 0,
+      "output": "PASS integrity: 609 source manifests / 9910 source files; 23181 immutable entries; account 2026-12-11 operation phase success"
+    },
+    "candidatePairs": {
+      "exitCode": 0,
+      "output": "December 11 candidate pairs verified"
+    },
+    "notice": {
+      "exitCode": 0,
+      "output": "{\"status\": \"verified\", \"candidateCatalogs\": 8, \"emptyCatalogs\": 8, \"positiveControlRows\": 2, \"verifiedAt\": \"2026-12-12T07:55:32.242002+00:00\", \"positiveControlCompletedAt\": \"2026-12-12T07:56:03.906825+00:00\", \"newCandidateDocuments\": 0}"
+    },
+    "gold": {
+      "exitCode": 0,
+      "output": "Verified 726 daily returns for both accounts and both published worst windows."
+    },
+    "goldHoldings": {
+      "exitCode": 0,
+      "output": "PASS 4 official filings, 2 dates, share-class denominators, cash and balance-sheet reconciliations"
+    },
+    "tests": {
+      "exitCode": 0,
+      "output": "....................................\n----------------------------------------------------------------------\nRan 36 tests in 3.936s\n\nOK"
+    }
+  },
+  "privateMinuteBodiesInPublicGit": false,
+  "researchOnly": true
+}
