@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "source": "production_live_runtime",
+  "failedCheck": "GET /api/v9/backtest/data-change expected 200; received 404 before Chromium launch",
+  "cases": [
+    {
+      "path": "/api/v9/backtest/options",
+      "startedAt": "2026-12-12T08:32:07.333097+08:00",
+      "receivedAt": "2026-12-12T08:32:07.344835+08:00",
+      "httpStatus": 200,
+      "sha256": "9dad8d99f3caf54ae97a84fe306528e7442b4c8978aee61ef87e1feda02247e3",
+      "bytes": 9548
+    },
+    {
+      "path": "/api/v9/backtest/data-change",
+      "startedAt": "2026-12-12T08:32:07.345380+08:00",
+      "receivedAt": "2026-12-12T08:32:07.371776+08:00",
+      "httpStatus": 404,
+      "sha256": "c96cf8ce66abd86013abd1e0052663681b6d57a5b0920274cea85b3060759aaa",
+      "bytes": 330
+    },
+    {
+      "path": "/api/v9/backtest/data-change-detail",
+      "startedAt": "2026-12-12T08:32:07.371776+08:00",
+      "receivedAt": "2026-12-12T08:32:07.389973+08:00",
+      "httpStatus": 404,
+      "sha256": "c96cf8ce66abd86013abd1e0052663681b6d57a5b0920274cea85b3060759aaa",
+      "bytes": 330
+    },
+    {
+      "path": "/api/v8/backtest/data-change",
+      "startedAt": "2026-12-12T08:32:07.389973+08:00",
+      "receivedAt": "2026-12-12T08:32:07.421870+08:00",
+      "httpStatus": 200,
+      "sha256": "fc21c1ca5f661a5ecb63b0246b62350e70a16c82229a7f0bca723259db23ce86",
+      "bytes": 61930
+    }
+  ]
+}
