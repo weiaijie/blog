@@ -1,5 +1,7 @@
 # 数据源与证据
 
+股票专题与 ETF 敞口按 2026 年 6 月末相同报告期对账，四只基金以公允价值和基金净资产复算。上证红利全收益代码 H00015 的事实表为 2018 年 1 月，母指数可取得的权重表为 2026 年 11 月末。9 月末前十权重继续留空。 [个股重复贡献](reports/2026-12-12-research-scope-expansion/README.md) · [官方正负对照](reports/2026-12-12-sse-dividend-total-return-control/README.md)
+
 BaoStock 两个公开查询口径在 2025 年 4 月 7 日均返回纳指 ETF 513100 成交额 474,276,266.0000 元。两路同属一个供应商，当日 1,117 只 ETF 的成交额小数位均为零。交易所精确金额及整元转换规则仍待证。[公开行情原件与复算](reports/2026-12-12-513100-baostock-amount-control/README.md)
 
 159920 招募书的份额交收为 T 日，T+2 清算、T+3 交收用于现金差额。深交所 12 月 11 日公开规模和中国结算发送给机构的正式业务文件各有自己的范围，实际最终清算份额继续未知。511130 的三份法定报告波动证据仍不足以唯一确定高精度指数路径。[份额交收原件](reports/2026-12-12-159920-csdc-share-settlement-boundary/README.md) · [长债复算](reports/2026-12-12-950175-report-volatility-control/README.md)

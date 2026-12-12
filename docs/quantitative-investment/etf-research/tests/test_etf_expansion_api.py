@@ -53,6 +53,47 @@ class ExpansionApiTests(unittest.TestCase):
         )))
         return result
 
+    def test_government_bond_periods_use_review_clock_and_preserve_fixed_allocation(self):
+        route = 'government-bonds-periods'
+        archive = 'reports/2026-12-12-government-bonds-h1-scope/results.json'
+        sealed = json.loads((ROOT / archive).read_bytes())
+        ready = datetime.fromisoformat(sealed['checkedAt'])
+        now = ready + timedelta(minutes=1)
+        self.assertEqual(api.PATHS[api.PREFIX + route], route)
+        for before in ((ready - timedelta(microseconds=1), '2026-12-12'), (ready, '2026-12-11'),
+                       (ready, '2026-09-30')):
+            observed, as_of = before
+            early = api.answer(route, urlencode(dict(asOf=as_of, observedAt=observed.isoformat())), ROOT, now)
+            self.assertEqual(early, dict(status='not_yet_available', periodEnd='2026-09-30',
+                                        checkedAt=sealed['checkedAt'], scope=sealed['scope'],
+                                        asOf=as_of, observedAt=observed.isoformat()))
+
+        result = api.answer(route, urlencode(dict(observedAt=ready.isoformat())), ROOT, now)
+        self.assertEqual(result, dict(sealed, periodEnd='2026-09-30', status='verified', asOf='2026-12-12',
+                                      observedAt=ready.isoformat()))
+        june, september = result['periods']
+        self.assertEqual([item['periodEnd'] for item in result['periods']], ['2026-06-30', '2026-09-30'])
+        self.assertEqual(result['weights'], {'510300': '0.50', '511010': '0.25', '511160': '0.125', '511130': '0.125'})
+        for period in (june, september):
+            self.assertEqual((period['securityRows'], period['namedIssueCount'], period['repeatedAcrossFundCount']),
+                             (15, 13, 0))
+            self.assertIsNone(period['fullCrossFundOverlap'])
+        leading = june['issues'][0]
+        self.assertEqual(leading['exchangeCode'], '019793')
+        self.assertEqual(leading['interbankCode'], '250020')
+        self.assertEqual(set(leading['byMarket']), {'SSE', 'CIBM'})
+        self.assertEqual(set(leading['byFund']), {'511010'})
+        self.assertEqual((D(leading['portfolioFraction']) * 100).quantize(D('0.00001')), D('10.35487'))
+        self.assertIsNone(result['juneSameDayIndependentBondValuation'])
+        with self.assertRaises(InputError):
+            api.answer(route, 'weights=511010:1', ROOT, now)
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / archive
+            path.parent.mkdir(parents=True)
+            path.write_bytes((ROOT / archive).read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'digest differs'):
+                api.answer(route, '', Path(temp), now)
+
     def test_direct_ah_holdings_require_timed_and_official_issuer_evidence(self):
         route = 'holdings-direct-ah'
         result = self.check_direct_holdings_release(route, DIRECT_AH_HOLDINGS,

@@ -53,6 +53,33 @@ type BondReport = {
   portfolios:Record<string,PortfolioBonds>;
 };
 
+
+type PeriodIssue = Pick<BondIssue,'id'|'name'|'exchangeCode'|'interbankCode'|'portfolioFraction'> & {
+  byMarket:Record<string,Numeric>;
+  byFund:Record<string,{
+    portfolioFraction:Numeric;
+    positions:{code:string; market:string; portfolioFraction:Numeric; fairValueCny:Numeric; fundNavFraction:Numeric}[];
+  }>;
+};
+type BondPeriod = {
+  periodEnd:string;
+  governmentPortfolioFraction:Numeric;
+  namedPortfolioFraction:Numeric;
+  unnamedGovernmentPortfolioFraction:Numeric;
+  namedGovernmentCoverage:Numeric;
+  namedIssueCount:number;
+  securityRows:number;
+  repeatedAcrossFundCount:number;
+  funds:Record<string,Pick<FundBonds,'governmentFundNavFraction'|'namedFundNavFraction'|'namedGovernmentCoverage'> & {
+    fundNavCny:Numeric; governmentFairValueCny:Numeric;
+    source:{url:string; publishedDate?:string; published_date?:string; categoryPdfPage:number};
+  }>;
+  issues:PeriodIssue[];
+};
+type PeriodReport = {
+  asOf:string; observedAt:string; checkedAt:string;
+} & ({status:'verified'; weights:Record<string,Numeric>; periods:BondPeriod[]} | {status:'not_yet_available'});
+
 const props=defineProps<{
   asOf:string;
   periodEnd:string;
@@ -76,6 +103,16 @@ const selected=computed(()=>{
 });
 const maturityFormat=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
 const years=(value:Numeric|null)=>value===null?'未知':maturityFormat.format(Number(value))+' 年';
+const periodsReport=shallowRef<PeriodReport>();
+const periodsLoading=ref(false);
+const periodsError=ref('');
+const periodsUrl=computed(()=>{
+  const query=new URLSearchParams({asOf:props.asOf});
+  if(periodsReport.value) query.set('observedAt',periodsReport.value.observedAt);
+  return expansionAPI+'/government-bonds-periods?'+query;
+});
+const marketNames:Record<string,string>={SSE:'上交所',CIBM:'银行间'};
+const money=(value:Numeric)=>maturityFormat.format(Number(value))+' 元';
 
 function endpoint(weights:string,observedAt?:string|null){
   const query=new URLSearchParams({asOf:props.asOf});
@@ -104,6 +141,23 @@ watch(requestUrl,async (url,_,onCleanup)=>{
     if(!controller.signal.aborted) error.value=(reason as Error).message;
   }finally{
     if(!controller.signal.aborted) loading.value=false;
+  }
+},{immediate:true});
+
+watch(()=>props.asOf,async (asOf,_,onCleanup)=>{
+  periodsReport.value=undefined;
+  periodsError.value='';
+  periodsLoading.value=true;
+  const controller=new AbortController();
+  onCleanup(()=>controller.abort());
+  try{
+    const query=new URLSearchParams({asOf});
+    const result=await getJson<PeriodReport>(expansionAPI+'/government-bonds-periods?'+query,controller.signal);
+    if(!controller.signal.aborted) periodsReport.value=result;
+  }catch(reason){
+    if(!controller.signal.aborted) periodsError.value=(reason as Error).message;
+  }finally{
+    if(!controller.signal.aborted) periodsLoading.value=false;
   }
 },{immediate:true});
 </script>
@@ -186,6 +240,59 @@ watch(requestUrl,async (url,_,onCleanup)=>{
         证据查询时点 <time :datetime="report.observedAt">{{shanghaiClock(report.observedAt)}}（北京时间）</time>。
       </p>
     </template>
+    <section class="bond-periods" aria-labelledby="expansion-bond-periods-title">
+      <div class="section-head">
+        <h4 id="expansion-bond-periods-title">国债两期覆盖对照</h4>
+        <a v-if="periodsReport" :href="periodsUrl" target="_blank" rel="noopener">Agent 两期国债 JSON ↗</a>
+      </div>
+      <p v-if="periodsLoading" class="muted" role="status">正在读取两期国债证据…</p>
+      <p v-else-if="periodsError" class="muted" role="status">两期国债查询失败。{{periodsError}}</p>
+      <p v-else-if="periodsReport?.status==='not_yet_available'" class="muted">该查询时点尚无已复核的两期证据。<time :datetime="periodsReport.checkedAt">{{shanghaiClock(periodsReport.checkedAt)}}</time>（北京时间）后可查。</p>
+      <template v-else-if="periodsReport?.status==='verified'">
+        <p class="muted">此对照采用固定配比。<span v-for="(weight,code) in periodsReport.weights" :key="code" class="bond-weight">{{fundLabel(code)}} {{fraction(weight)}}</span></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="国债两期覆盖及分母">
+          <table>
+            <thead><tr><th scope="col">报告期末</th><th scope="col">国债／组合净值</th><th scope="col">具名／组合净值</th><th scope="col">未逐券披露／组合净值</th><th scope="col">具名／国债公允价值</th></tr></thead>
+            <tbody><tr v-for="period in periodsReport.periods" :key="period.periodEnd">
+              <th scope="row">{{period.periodEnd}}</th><td>{{fraction(period.governmentPortfolioFraction)}}</td>
+              <td>{{fraction(period.namedPortfolioFraction)}}</td><td>{{fraction(period.unnamedGovernmentPortfolioFraction)}}</td>
+              <td>{{fraction(period.namedGovernmentCoverage)}}</td>
+            </tr></tbody>
+          </table>
+        </div>
+        <details v-for="period in periodsReport.periods" :key="period.periodEnd" class="bond-details">
+          <summary>{{period.periodEnd}} 基金分母与逐期国债（{{period.namedIssueCount}} 期）</summary>
+          <p class="muted">前五明细共 {{period.securityRows}} 行。具名国债中跨 ETF 重复 {{period.repeatedAcrossFundCount}} 期。</p>
+          <ul class="bond-funds">
+            <li v-for="(fund,code) in period.funds" :key="code">
+              <strong>{{fundLabel(code)}} · 具名占国债公允价值 {{fraction(fund.namedGovernmentCoverage)}}</strong>
+              <small>基金净值 {{money(fund.fundNavCny)}} · 国债公允价值 {{money(fund.governmentFairValueCny)}}</small>
+              <small>国债占基金净值 {{fraction(fund.governmentFundNavFraction)}} · 具名占基金净值 {{fraction(fund.namedFundNavFraction)}}</small>
+              <small>披露日 {{fund.source.publishedDate??fund.source.published_date}} · <a :href="fund.source.url+'#page='+fund.source.categoryPdfPage" target="_blank" rel="noopener">分类原件第 {{fund.source.categoryPdfPage}} 页 ↗</a></small>
+            </li>
+          </ul>
+          <ul class="bond-issues">
+            <li v-for="issue in period.issues" :key="issue.id">
+              <details>
+                <summary><strong>{{issue.name}}</strong> · 占组合 {{fraction(issue.portfolioFraction)}}</summary>
+                <dl class="bond-identities">
+                  <div><dt>上交所代码</dt><dd>{{issue.exchangeCode}}</dd></div>
+                  <div><dt>银行间代码</dt><dd>{{issue.interbankCode}}</dd></div>
+                  <div v-for="(value,market) in issue.byMarket" :key="market"><dt>{{marketNames[market]??market}}占组合</dt><dd>{{fraction(value)}}</dd></div>
+                </dl>
+                <ul class="bond-fund-contributions">
+                  <li v-for="(fund,code) in issue.byFund" :key="code">
+                    <strong>{{fundLabel(code)}} · 占组合 {{fraction(fund.portfolioFraction)}}</strong>
+                    <small v-for="position in fund.positions" :key="position.code">{{marketNames[position.market]??position.market}} {{position.code}} · 公允价值 {{money(position.fairValueCny)}} · 占基金净值 {{fraction(position.fundNavFraction)}} · 占组合 {{fraction(position.portfolioFraction)}}</small>
+                  </li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </details>
+        <p class="muted">未逐券披露国债的发行期和跨基金重复情况仍未知。6 月同日独立逐券估值与整仓实际久期也保持未知。<a :href="sourceUrl('reports/2026-12-12-government-bonds-h1-scope/README.md')" target="_blank" rel="noopener">原报告和离线复算 ↗</a></p>
+      </template>
+    </section>
   </section>
 </template>
 
@@ -205,4 +312,7 @@ watch(requestUrl,async (url,_,onCleanup)=>{
 .bond-identities { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 8px; }
 .bond-identities dd { margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
 .bond-sources { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:10px; overflow-wrap:anywhere; }
+.bond-periods { border-top:1px solid var(--workbench-border); margin-top:14px; padding-top:12px; }
+.bond-periods h4 { margin:0; }
+.bond-weight { display:inline-block; margin-inline:0 10px; }
 </style>

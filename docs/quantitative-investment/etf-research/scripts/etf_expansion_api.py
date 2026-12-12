@@ -26,7 +26,7 @@ PATHS = {PREFIX + view: view for view in (
     'holdings-nested-hk',
     'holdings-nested-hk-september',
     'cross-border-close', 'cross-border-timing', 'drawdown-window', 'day', 'lookthrough', 'qualifications', 'pilot-execution',
-    'government-bonds', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
+    'government-bonds', 'government-bonds-periods', 'nasdaq-scope', 'nasdaq-scope-worst', 'nasdaq-pre-gap', 'nasdaq-pre-gap-worst',
 )}
 INDEX_REPORT = 'reports/2026-12-11-etf-index-coverage/index-coverage.json'
 INDEX_SHA = 'ba93cb39c3965348f32816c111cb92b02c388bef64489403a73c132b3a13d5f4'
@@ -62,7 +62,7 @@ NASDAQ_PRE_GAP_MANIFEST_SHA = '289a7e45ed2b499cbfda56af575e40ed3a9b373696447b6b0
 AH_IDENTITIES = 'reports/2026-12-12-ah-interim-full-holdings/identities.json'
 TIMED_ARCHIVED_STUDIES = {
     'holdings-direct', 'holdings-direct-domestic', 'holdings-direct-us', 'holdings-direct-ah',
-    'holdings-nested-hk', 'holdings-nested-hk-september', 'holdings-gold',
+    'holdings-nested-hk', 'holdings-nested-hk-september', 'holdings-gold', 'government-bonds-periods',
 }
 ARCHIVED_STUDIES = {
     'common-windows': (
@@ -80,6 +80,10 @@ ARCHIVED_STUDIES = {
     'holdings-change': (
         'reports/2026-12-11-etf-holdings-quarter-change/results.json',
         '17ee99a1da3a00bd7a55daa5c56baacf7746efc794b977e01d4b4349f94e9b29',
+    ),
+    'government-bonds-periods': (
+        'reports/2026-12-12-government-bonds-h1-scope/results.json',
+        '8e1886818ca33e71c125fa6d3ad364e8eb1952b956a3a0443b3df01d81a917ad',
     ),
     'holdings-gold': (
         'reports/2026-12-12-518880-gold-asset-exposure/results.json',
@@ -373,7 +377,11 @@ def answer(view, query, root, now):
         report = archived_study(root, view, '')
         checked = instant(report['checkedAt'])
         clock = dict(asOf=day.isoformat(), observedAt=observed.isoformat())
-        if observed < checked or day < checked.astimezone(TZ).date():
+        release_day = checked.astimezone(TZ).date()
+        if view == 'government-bonds-periods':
+            report['periodEnd'] = max(period['periodEnd'] for period in report['periods'])
+            release_day = max(release_day, date.fromisoformat(report['periodEnd']))
+        if observed < checked or day < release_day:
             return dict(status='not_yet_available', periodEnd=report['periodEnd'], checkedAt=report['checkedAt'],
                         scope=report['scope'], **clock)
         if view == 'holdings-direct-ah':

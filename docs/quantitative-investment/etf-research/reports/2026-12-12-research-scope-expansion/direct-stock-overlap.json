@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "periodEnd": "2026-06-30",
+  "checkedAt": "2026-12-12T07:27:22.016353+00:00",
+  "existingDisclosureVerifiedAt": "2026-12-11T16:42:25.529758+00:00",
+  "sourceInputs": {
+    "reports/2026-12-12-cn-h1-full-direct-equity/results.json": "0dde36daf72cc436e4df30e8f8334feea0b43b8d22843f5a0912c88d046b9a13",
+    "reports/2026-12-11-etf-holdings-quarter-change/results.json": "17ee99a1da3a00bd7a55daa5c56baacf7746efc794b977e01d4b4349f94e9b29",
+    "config/a_share_research.json": "4b08b18880e5244b6133512c5390cc16a310738c938405cb5a991ea17c29938e"
+  },
+  "scope": "direct_disclosed_domestic_a_share_positions_only",
+  "referencePortfolio": {
+    "510300": "0.50",
+    "511010": "0.50"
+  },
+  "referencePortfolioGroupFractions": {
+    "长江电力": "0.005491980049386985000553936295",
+    "水电同业": "0.001292235250161965775981114515",
+    "四大行": "0.009610379050930221703163793490"
+  },
+  "referencePortfolioNamedStockFraction": "0.01639459435047917247969884430",
+  "allFundSources": {
+    "510300": {
+      "netAssetsCny": "94872183996.40",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-29/510300_20260829_2Q86.pdf",
+        "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金2026年中期报告",
+        "publishedDate": "2026-08-29",
+        "requestedAt": "2026-12-11T15:16:13.740107+00:00",
+        "sha256": "c58a800bd564014e2d49826a0e9ccd965fdee8333a37f138e41442ad71dfe0ad",
+        "path": "reports/2026-12-11-etf-holdings-quarter-change/holdings-h1-baseline/interim_510300.body",
+        "navPage": 6,
+        "priorTopHoldingsPages": [
+          48
+        ],
+        "requestReceipt": "reports/2026-12-11-etf-holdings-quarter-change/holdings-h1-baseline/requests.json",
+        "requestName": "interim_510300",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "reconciledDirectStockNavFraction": "0.9592191025742928904141961611"
+    },
+    "510500": {
+      "netAssetsCny": "38087347510.01",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/510500_20260831_5WK8.pdf",
+        "publishedDate": "2026-08-31",
+        "requestedAt": "2026-12-11T13:26:37.152160+00:00",
+        "sha256": "d447211d6621606fe3cad7b7ab47347bba138d84801c2e7b7d0178cfd72f9e45",
+        "path": "reports/2026-12-11-etf-tracking-disclosures/sources/510500_interim2026.body",
+        "navPage": 6,
+        "priorTopHoldingsPages": [
+          45
+        ],
+        "requestReceipt": "reports/2026-12-11-etf-tracking-disclosures/sources/requests.json",
+        "requestName": "510500_interim2026",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "reconciledDirectStockNavFraction": "0.9512417435931465205507577898"
+    },
+    "512100": {
+      "netAssetsCny": "10961362350.93",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/512100_20260831_LWTY.pdf",
+        "publishedDate": "2026-08-31",
+        "requestedAt": "2026-12-11T13:26:37.152999+00:00",
+        "sha256": "cc20a7b5811a12e73300a60203fd68b0fe9f5e82643cb41da58067d6f432ed34",
+        "path": "reports/2026-12-11-etf-tracking-disclosures/sources/512100_interim2026.body",
+        "navPage": 6,
+        "priorTopHoldingsPages": [
+          44
+        ],
+        "requestReceipt": "reports/2026-12-11-etf-tracking-disclosures/sources/requests.json",
+        "requestName": "512100_interim2026",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "reconciledDirectStockNavFraction": "0.9489613516341302176713699185"
+    },
+    "510880": {
+      "netAssetsCny": "22275800372.94",
+      "source": {
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-29/510880_20260829_3VF2.pdf",
+        "publishedDate": "2026-08-29",
+        "requestedAt": "2026-12-11T13:26:37.287449+00:00",
+        "sha256": "e0731c4554c38b803dc3ecffda3ddcd8f521c5fc5f571847bc894061998f609b",
+        "path": "reports/2026-12-11-etf-tracking-disclosures/sources/510880_interim2026.body",
+        "navPage": 6,
+        "priorTopHoldingsPages": [
+          41,
+          42
+        ],
+        "requestReceipt": "reports/2026-12-11-etf-tracking-disclosures/sources/requests.json",
+        "requestName": "510880_interim2026",
+        "firstPublishedAt": null,
+        "receivedAt": null
+      },
+      "reconciledDirectStockNavFraction": "0.9921448943934441449873378540"
+    }
+  },
+  "stocks": [
+    {
+      "code": "600900",
+      "name": "长江电力",
+      "group": "长江电力",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "1042072283.50",
+          "fundNavFraction": "0.01098396009877397000110787259",
+          "fairValueByInvestmentRole": {
+            "index": "1042072283.50"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        }
+      },
+      "referenceDirectStockFraction": "0.005491980049386985000553936295"
+    },
+    {
+      "code": "600025",
+      "name": "华能水电",
+      "group": "水电同业",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "53297123.53",
+          "fundNavFraction": "0.0005617781870819206762805725484",
+          "fairValueByInvestmentRole": {
+            "index": "53297123.53"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        }
+      },
+      "referenceDirectStockFraction": "0.0002808890935409603381402862742"
+    },
+    {
+      "code": "600886",
+      "name": "国投电力",
+      "group": "水电同业",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "102592002.59",
+          "fundNavFraction": "0.001081370727102613497519667183",
+          "fairValueByInvestmentRole": {
+            "index": "102592002.59"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        }
+      },
+      "referenceDirectStockFraction": "0.0005406853635513067487598335915"
+    },
+    {
+      "code": "600674",
+      "name": "川投能源",
+      "group": "水电同业",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "89305234.72",
+          "fundNavFraction": "0.0009413215861393973781619892988",
+          "fairValueByInvestmentRole": {
+            "index": "89305234.72"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        }
+      },
+      "referenceDirectStockFraction": "0.0004706607930696986890809946494"
+    },
+    {
+      "code": "600236",
+      "name": "桂冠电力",
+      "group": "水电同业",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        }
+      },
+      "referenceDirectStockFraction": "0"
+    },
+    {
+      "code": "601398",
+      "name": "工商银行",
+      "group": "四大行",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "736180081.70",
+          "fundNavFraction": "0.007759704169221348746532459456",
+          "fairValueByInvestmentRole": {
+            "index": "736180081.70"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "367532960.20",
+          "fundNavFraction": "0.01649920335282176629340586998",
+          "fairValueByInvestmentRole": {
+            "index": "367532960.20"
+          }
+        }
+      },
+      "referenceDirectStockFraction": "0.003879852084610674373266229728"
+    },
+    {
+      "code": "601288",
+      "name": "农业银行",
+      "group": "四大行",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "561665865.08",
+          "fundNavFraction": "0.005920237538763868397290716173",
+          "fairValueByInvestmentRole": {
+            "index": "561665865.08"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "317500260.76",
+          "fundNavFraction": "0.01425314715720339108775295737",
+          "fairValueByInvestmentRole": {
+            "index": "317500260.76"
+          }
+        }
+      },
+      "referenceDirectStockFraction": "0.002960118769381934198645358086"
+    },
+    {
+      "code": "601988",
+      "name": "中国银行",
+      "group": "四大行",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "263513335.80",
+          "fundNavFraction": "0.002777561606571629275274804103",
+          "fairValueByInvestmentRole": {
+            "index": "263513335.80"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "400320377.60",
+          "fundNavFraction": "0.01797108839628037123206342096",
+          "fairValueByInvestmentRole": {
+            "index": "400320377.60"
+          }
+        }
+      },
+      "referenceDirectStockFraction": "0.001388780803285814637637402052"
+    },
+    {
+      "code": "601939",
+      "name": "建设银行",
+      "group": "四大行",
+      "byFund": {
+        "510300": {
+          "fairValueCny": "262156016.61",
+          "fundNavFraction": "0.002763254787303596987229607249",
+          "fairValueByInvestmentRole": {
+            "index": "262156016.61"
+          }
+        },
+        "510500": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "512100": {
+          "fairValueCny": "0",
+          "fundNavFraction": "0E+2",
+          "fairValueByInvestmentRole": {}
+        },
+        "510880": {
+          "fairValueCny": "403086896.82",
+          "fundNavFraction": "0.01809528232752787369125933908",
+          "fairValueByInvestmentRole": {
+            "index": "403086896.82"
+          }
+        }
+      },
+      "referenceDirectStockFraction": "0.001381627393651798493614803624"
+    }
+  ]
+}
