@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "researchOnly": true,
+  "through": "2026-12-10",
+  "firstClose": "2023-12-11",
+  "sourceHashes": {
+    "config/etf_expansion_comparisons.json": "b94db215076abb0f7c6b797d80a6f66e5733eb7d8a9c24b9719ef7ca50280656",
+    "reports/2026-12-11-expansion-next-pairs/comparisons.json": "952237f7900ba6b9ec8de33cb46cb2c3533a59218a6a0e14d5d5430db311aec1"
+  },
+  "allocations": {
+    "reference": {
+      "510300": "0.5",
+      "511010": "0.5"
+    },
+    "candidate": {
+      "510300": "0.45",
+      "511010": "0.45",
+      "518880": "0.1"
+    }
+  },
+  "capitalCny": "100000",
+  "fee": "base",
+  "stockBottom5FullSampleInclusive": "-0.0167313288069835111542192047",
+  "accounts": {
+    "reference": {
+      "start": "2023-12-11",
+      "end": "2026-12-10",
+      "total_return": "0.1789556",
+      "annualized_return": "0.056449657972165332277407490",
+      "max_drawdown": "-0.1121775298964126758520044376",
+      "peak": "2026-06-22",
+      "trough": "2026-11-26",
+      "recovery": null,
+      "trough_to_recovery_sessions": null,
+      "peak_to_recovery_sessions": null,
+      "observed_since_trough_sessions": 10,
+      "ending_drawdown": "-0.0959875056014079508861189673",
+      "lastEquity": "117895.5600",
+      "filledOrders": 30
+    },
+    "candidate": {
+      "start": "2023-12-11",
+      "end": "2026-12-10",
+      "total_return": "0.2317532",
+      "annualized_return": "0.072001107209463460316150709",
+      "max_drawdown": "-0.1190860384033447602897427838",
+      "peak": "2026-05-13",
+      "trough": "2026-11-26",
+      "recovery": null,
+      "trough_to_recovery_sessions": null,
+      "peak_to_recovery_sessions": null,
+      "observed_since_trough_sessions": 10,
+      "ending_drawdown": "-0.0996680091513109326004487943",
+      "lastEquity": "123175.3200",
+      "filledOrders": 57
+    }
+  },
+  "groups": {
+    "all": {
+      "days": 726,
+      "goldUp": 396,
+      "goldFlat": 7,
+      "candidateHigher": 390,
+      "sameReturn": 0,
+      "candidateLost": 337,
+      "referenceLost": 353,
+      "bothLost": 315,
+      "referenceLossAvoided": 38,
+      "referenceLossReduced": 195,
+      "cnyDailyComparison": {
+        "candidateHigher": 388,
+        "samePnl": 0,
+        "referenceLossReduced": 180,
+        "referenceLossAvoided": 38,
+        "candidateLower": 338
+      },
+      "mean": {
+        "stockReturn": "0.0003862467642369605240465584056",
+        "bondReturn": "0.0001353753216603786524534369591",
+        "goldReturn": "0.0008222893369956689014568004165",
+        "candidateReturn": "0.0003043028216774841176111078777",
+        "referenceReturn": "0.0002444127521557166025604468744",
+        "edgeBp": "0.5989006952176751505066100209"
+      },
+      "median": {
+        "stockReturn": "0.000218018696279565844783236",
+        "bondReturn": "0.000113762412388591628183718",
+        "goldReturn": "0.000850073987887714722850806",
+        "candidateReturn": "0.0002526843218754504683408033608",
+        "referenceReturn": "0.0001522418741039837842295586800",
+        "edgeBp": "1.150296376384870260964157680"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "-106.5675273520516316829425922",
+        "edgePart_511010": "-0.3582848264191410821811654458",
+        "edgePart_518880": "606.5863774397772312119683579",
+        "edgePart_dividend": "-52.15447266417831092027596816",
+        "edgePart_commission": "-10.90781725462214096396878598",
+        "edgePart_slippage": "-1.796370614473847294800970776"
+      },
+      "extremeDays": {
+        "helpedMost": "2026-01-29",
+        "hurtMost": "2026-02-02"
+      }
+    },
+    "jointDown": {
+      "days": 115,
+      "goldUp": 57,
+      "goldFlat": 1,
+      "candidateHigher": 74,
+      "sameReturn": 0,
+      "candidateLost": 107,
+      "referenceLost": 115,
+      "bothLost": 107,
+      "referenceLossAvoided": 8,
+      "referenceLossReduced": 66,
+      "cnyDailyComparison": {
+        "candidateHigher": 68,
+        "samePnl": 0,
+        "referenceLossReduced": 60,
+        "referenceLossAvoided": 8,
+        "candidateLower": 47
+      },
+      "mean": {
+        "stockReturn": "-0.007289589742066549841365497564",
+        "bondReturn": "-0.0005225742214041325457109389870",
+        "goldReturn": "-0.003073522695791694673220095083",
+        "candidateReturn": "-0.003761780222458780432895851263",
+        "referenceReturn": "-0.003833258112691520564422451466",
+        "edgeBp": "0.7147789023274013152660020338"
+      },
+      "median": {
+        "stockReturn": "-0.0050010871928680147858230050",
+        "bondReturn": "-0.0002701703495151153200807667",
+        "goldReturn": "0",
+        "candidateReturn": "-0.002378885166060877421006222993",
+        "referenceReturn": "-0.002725491346343510732077409073",
+        "edgeBp": "3.464857000898444453901366600"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "420.5323050385395708625067520",
+        "edgePart_511010": "10.81819930108801068712595091",
+        "edgePart_518880": "-346.9531893977682074114343777",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "-1.977821447357404040247068389",
+        "edgePart_slippage": "-0.2199197268508188423610226126"
+      },
+      "extremeDays": {
+        "helpedMost": "2025-02-05",
+        "hurtMost": "2026-01-30"
+      }
+    },
+    "stockBottom5": {
+      "days": 37,
+      "goldUp": 8,
+      "goldFlat": 1,
+      "candidateHigher": 27,
+      "sameReturn": 0,
+      "candidateLost": 37,
+      "referenceLost": 37,
+      "bothLost": 37,
+      "referenceLossAvoided": 0,
+      "referenceLossReduced": 27,
+      "cnyDailyComparison": {
+        "candidateHigher": 21,
+        "samePnl": 0,
+        "referenceLossReduced": 21,
+        "referenceLossAvoided": 0,
+        "candidateLower": 16
+      },
+      "mean": {
+        "stockReturn": "-0.02540134740296348109936626409",
+        "bondReturn": "0.0005520347368199101820791500486",
+        "goldReturn": "-0.01066987916245753705688919785",
+        "candidateReturn": "-0.01242678935551149355491975764",
+        "referenceReturn": "-0.01262520414363627694197685005",
+        "edgeBp": "1.984147881247833870570924145"
+      },
+      "median": {
+        "stockReturn": "-0.0214742927937228990295271526",
+        "bondReturn": "0.000260025424708193690049694",
+        "goldReturn": "-0.0062178644027262943919646060",
+        "candidateReturn": "-0.01044833766443008305570367182",
+        "referenceReturn": "-0.01054207509462640957103579473",
+        "edgeBp": "4.370403338140553570912651100"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "471.6505074169487160537156656",
+        "edgePart_511010": "-2.867201243309091616339645592",
+        "edgePart_518880": "-395.3325473868388470991109604",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "0.00092275043255743146717400510",
+        "edgePart_slippage": "-0.03820993106348155860803988745"
+      },
+      "extremeDays": {
+        "helpedMost": "2025-10-17",
+        "hurtMost": "2026-02-02"
+      }
+    },
+    "jointDownAndStockBottom5": {
+      "days": 12,
+      "goldUp": 0,
+      "goldFlat": 0,
+      "candidateHigher": 6,
+      "sameReturn": 0,
+      "candidateLost": 12,
+      "referenceLost": 12,
+      "bothLost": 12,
+      "referenceLossAvoided": 0,
+      "referenceLossReduced": 6,
+      "cnyDailyComparison": {
+        "candidateHigher": 2,
+        "samePnl": 0,
+        "referenceLossReduced": 2,
+        "referenceLossAvoided": 0,
+        "candidateLower": 10
+      },
+      "mean": {
+        "stockReturn": "-0.02278314069311372786557197702",
+        "bondReturn": "-0.0002356954434082787826676341",
+        "goldReturn": "-0.02050765578870930090198289936",
+        "candidateReturn": "-0.01217098313143144341953831859",
+        "referenceReturn": "-0.01137203233033140592631626467",
+        "edgeBp": "-7.989508011000374932220539291"
+      },
+      "median": {
+        "stockReturn": "-0.0215898595751560231581744290",
+        "bondReturn": "-0.00021356852391903893434253965",
+        "goldReturn": "-0.0131406094080468844827271370",
+        "candidateReturn": "-0.01180375372753441753757243823",
+        "referenceReturn": "-0.01079767254723740359848422748",
+        "edgeBp": "-1.450307646768807022791389150"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "136.2953377112424766092450101",
+        "edgePart_511010": "0.6237615465649795193407271592",
+        "edgePart_518880": "-232.7931953898119553152322083",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "0",
+        "edgePart_slippage": "0"
+      },
+      "extremeDays": {
+        "helpedMost": "2026-07-16",
+        "hurtMost": "2026-03-23"
+      }
+    }
+  },
+  "jointDownByYear": {
+    "2023": {
+      "days": 2,
+      "goldUp": 2,
+      "goldFlat": 0,
+      "candidateHigher": 2,
+      "sameReturn": 0,
+      "candidateLost": 2,
+      "referenceLost": 2,
+      "bothLost": 2,
+      "referenceLossAvoided": 0,
+      "referenceLossReduced": 2,
+      "cnyDailyComparison": {
+        "candidateHigher": 2,
+        "samePnl": 0,
+        "referenceLossReduced": 2,
+        "referenceLossAvoided": 0,
+        "candidateLower": 0
+      },
+      "mean": {
+        "stockReturn": "-0.0068877900505180238034078260",
+        "bondReturn": "-0.0008106978369952105771562727",
+        "goldReturn": "0.009251918617874369195568367",
+        "candidateReturn": "-0.002492680603647783133404363444",
+        "referenceReturn": "-0.003716989963941523010366416475",
+        "edgeBp": "12.24309360293739876962053030"
+      },
+      "median": {
+        "stockReturn": "-0.0068877900505180238034078260",
+        "bondReturn": "-0.0008106978369952105771562727",
+        "goldReturn": "0.009251918617874369195568367",
+        "candidateReturn": "-0.002492680603647783133404363444",
+        "referenceReturn": "-0.003716989963941523010366416475",
+        "edgeBp": "12.24309360293739876962053030"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "6.725696658571985173918723670",
+        "edgePart_511010": "0.006246088682974551896751249000",
+        "edgePart_518880": "17.75424445861983781342558568",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "0",
+        "edgePart_slippage": "0"
+      },
+      "extremeDays": {
+        "helpedMost": "2023-12-14",
+        "hurtMost": "2023-12-20"
+      }
+    },
+    "2024": {
+      "days": 30,
+      "goldUp": 21,
+      "goldFlat": 1,
+      "candidateHigher": 26,
+      "sameReturn": 0,
+      "candidateLost": 30,
+      "referenceLost": 30,
+      "bothLost": 30,
+      "referenceLossAvoided": 0,
+      "referenceLossReduced": 26,
+      "cnyDailyComparison": {
+        "candidateHigher": 26,
+        "samePnl": 0,
+        "referenceLossReduced": 26,
+        "referenceLossAvoided": 0,
+        "candidateLower": 4
+      },
+      "mean": {
+        "stockReturn": "-0.00479913545193424136157242552",
+        "bondReturn": "-0.0006754829759843456127874663767",
+        "goldReturn": "0.002169199360725061209046479713",
+        "candidateReturn": "-0.002191503398101088534674768985",
+        "referenceReturn": "-0.002647782370267087017702710326",
+        "edgeBp": "4.5627897216599848302794134"
+      },
+      "median": {
+        "stockReturn": "-0.00424517469324015418369906625",
+        "bondReturn": "-0.0005104889805885213040304846",
+        "goldReturn": "0.0031030096327234991945190035",
+        "candidateReturn": "-0.002045756706012703494465488361",
+        "referenceReturn": "-0.002366635929594752170862995760",
+        "edgeBp": "5.134008760509897728875653635"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "72.40350465801131440497742296",
+        "edgePart_511010": "1.168983979835083590612817759",
+        "edgePart_518880": "63.30788821622623883105539348",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "0.002511208884021274043005901200",
+        "edgePart_slippage": "0.0008035868428868076937618884000"
+      },
+      "extremeDays": {
+        "helpedMost": "2024-11-18",
+        "hurtMost": "2024-11-26"
+      }
+    },
+    "2025": {
+      "days": 42,
+      "goldUp": 24,
+      "goldFlat": 0,
+      "candidateHigher": 28,
+      "sameReturn": 0,
+      "candidateLost": 36,
+      "referenceLost": 42,
+      "bothLost": 36,
+      "referenceLossAvoided": 6,
+      "referenceLossReduced": 22,
+      "cnyDailyComparison": {
+        "candidateHigher": 26,
+        "samePnl": 0,
+        "referenceLossReduced": 20,
+        "referenceLossAvoided": 6,
+        "candidateLower": 16
+      },
+      "mean": {
+        "stockReturn": "-0.005510653416460363370614860590",
+        "bondReturn": "-0.0005775737096237637888124198952",
+        "goldReturn": "0.001362560172327506557473054088",
+        "candidateReturn": "-0.002555113540306427870239412545",
+        "referenceReturn": "-0.002986534625263187989282421105",
+        "edgeBp": "4.314210849567601190430085614"
+      },
+      "median": {
+        "stockReturn": "-0.00442695891065456282847587195",
+        "bondReturn": "-0.00026980923860258244217739065",
+        "goldReturn": "0.001728993458611567341294252",
+        "candidateReturn": "-0.001793058308436096566670698724",
+        "referenceReturn": "-0.002529478787049595589283001642",
+        "edgeBp": "3.994509214953768366848687825"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "118.5102020082181642703230084",
+        "edgePart_511010": "4.403787059784522041362086760",
+        "edgePart_518880": "59.68636532461235212462493577",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "-1.282559683442470835057206509",
+        "edgePart_slippage": "-0.1209390273333176031892281478"
+      },
+      "extremeDays": {
+        "helpedMost": "2025-02-05",
+        "hurtMost": "2025-05-15"
+      }
+    },
+    "2026": {
+      "days": 41,
+      "goldUp": 10,
+      "goldFlat": 0,
+      "candidateHigher": 18,
+      "sameReturn": 0,
+      "candidateLost": 39,
+      "referenceLost": 41,
+      "bothLost": 39,
+      "referenceLossAvoided": 2,
+      "referenceLossReduced": 16,
+      "cnyDailyComparison": {
+        "candidateHigher": 14,
+        "samePnl": 0,
+        "referenceLossReduced": 12,
+        "referenceLossAvoided": 2,
+        "candidateLower": 27
+      },
+      "mean": {
+        "stockReturn": "-0.01095379837042084589602974774",
+        "bondReturn": "-0.0003402940171647896119195075902",
+        "goldReturn": "-0.01205518183686099359748073980",
+        "candidateReturn": "-0.006208768139989306266485750532",
+        "referenceReturn": "-0.005573726284453056409924538766",
+        "edgeBp": "-6.350418555362498565612117671"
+      },
+      "median": {
+        "stockReturn": "-0.0087028595109821798590965603",
+        "bondReturn": "-0.0002121400690162357866153759",
+        "goldReturn": "-0.0094679290572076276836911588",
+        "candidateReturn": "-0.005310359437892804180495727703",
+        "referenceReturn": "-0.004579820756178936139500760916",
+        "edgeBp": "-3.067948510661808369944384600"
+      },
+      "edgeAttributionBpSum": {
+        "edgePart_510300": "222.8929017137381070132875972",
+        "edgePart_511010": "5.239182172785430503254295133",
+        "edgePart_518880": "-487.7016873972266361805402923",
+        "edgePart_dividend": "0",
+        "edgePart_commission": "-0.6977729727989544792328677820",
+        "edgePart_slippage": "-0.09978428636038804686555635321"
+      },
+      "extremeDays": {
+        "helpedMost": "2026-08-20",
+        "hurtMost": "2026-01-30"
+      }
+    }
+  },
+  "pairedMaturityCounts": {
+    "reference": {
+      "1": {
+        "count": 485,
+        "worstPnl": -5848.32,
+        "maximumDrawdown": "-0.1126935282817759738891130368",
+        "worstStart": "2025-10-30",
+        "worstEnd": "2026-10-30"
+      },
+      "2": {
+        "count": 242,
+        "worstPnl": 2999.02,
+        "maximumDrawdown": "-0.1126889705887356279604002975",
+        "worstStart": "2024-11-07",
+        "worstEnd": "2026-11-09"
+      }
+    },
+    "candidate": {
+      "1": {
+        "count": 485,
+        "worstPnl": -6142.68,
+        "maximumDrawdown": "-0.1191880395556871577766019460",
+        "worstStart": "2025-11-26",
+        "worstEnd": "2026-11-26"
+      },
+      "2": {
+        "count": 242,
+        "worstPnl": 6085.72,
+        "maximumDrawdown": "-0.1196201397718556587183253801",
+        "worstStart": "2024-12-09",
+        "worstEnd": "2026-12-09"
+      }
+    }
+  },
+  "dailySha256": "678762fee74bf0271549a25d75e4cb3cbca1fa7fab052334e1ecbad5460fdcc0"
+}
