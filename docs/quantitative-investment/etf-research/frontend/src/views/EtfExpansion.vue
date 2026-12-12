@@ -155,6 +155,7 @@ onBeforeUnmount(() => {
     <div class="actions">
       <el-button @click="focusHeading('expansion-comparison-title')">看候选回测对照</el-button>
       <el-button @click="focusHeading('expansion-pilot-pairs-title')">看首批候选续接</el-button>
+      <el-button @click="focusHeading('expansion-next-pairs-title')">看次批候选续接</el-button>
     </div>
   </div>
 
