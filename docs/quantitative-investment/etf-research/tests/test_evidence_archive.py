@@ -19,6 +19,22 @@ class ArchiveTests(unittest.TestCase):
         first=self.snapshot();second=capture(self.root,self.store,['evidence.json']);self.assertEqual(second['new_objects'],0)
         result=restore(self.store,first,self.base/'recovered');self.assertEqual(result['verified_files'],1)
         self.assertEqual((self.base/'recovered/evidence.json').read_bytes(),(self.root/'evidence.json').read_bytes())
+
+    def test_automatic_archive_restores_an_active_backtest_release_marker(self):
+        create(self.root/'config/archive_inventory.json', {'files': ['evidence.json']})
+        marker = 'config/etf_backtest_v9.json'
+        before = capture(self.root, self.store)['snapshot']
+        self.assertNotIn(marker, verify(self.store, before)['files'])
+
+        create(self.root/marker, {'schemaVersion': 1, 'profile': 'verified-2026-12-11'})
+        create(self.root/'config/unrelated.json', {'ignored': True})
+        self.assertEqual(inventory(self.root), [marker, 'evidence.json'])
+        after = capture(self.root, self.store)['snapshot']
+        recovered = self.base/'recovered'
+        restore(self.store, after, recovered)
+        self.assertEqual((recovered/marker).read_bytes(), (self.root/marker).read_bytes())
+        self.assertNotIn(marker, verify(self.store, before)['files'])
+
     def test_snapshot_delta_counts_reused_bytes_once_and_preserves_old_objects(self):
         old_file = self.root/'evidence.json'
         old_body = old_file.read_bytes()

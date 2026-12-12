@@ -11,7 +11,9 @@ from .publication import read, encoded, create, lock, sha, sync_dir, atomic
 
 DYNAMIC = ('data/snapshots', 'reports/daily', 'reports/operations', 'reports/health',
            'reports/notice-reviews', 'reports/notice-decisions')
-POINTERS = ('config/active_run.json', 'site/operation_status.json', 'site/health_status.json')
+# Runtime markers are optional in Git and in snapshots created before activation.
+POINTERS = ('config/active_run.json', 'config/etf_backtest_v9.json',
+            'site/operation_status.json', 'site/health_status.json')
 EXTENSIONS = {'.json', '.body', '.py', '.txt', '.md', '.csv', '.html', '.css', '.js', '.log', '.pdf', '.png', '.svg', '.headers'}
 MIN_ARCHIVE_FREE_BYTES = 100 * 1024 * 1024
 
@@ -183,7 +185,7 @@ def inventory(root, *, public_files=None):
                         read(manifest).get(p.name) != sha(p)):
                     raise ValueError('Unreviewed runtime file type: ' + rel)
             names.add(rel)
-    names.update(p for p in POINTERS if (root / p).exists())
+    names.update(name for name in POINTERS if safe_path(root, name).exists())
     for name in names:
         if any(x in ('.env', '.git', '.ssh', '.runtime', '__pycache__') or x.startswith('.env.') for x in PurePosixPath(name).parts): raise ValueError('Private/cache path excluded')
         if not safe_path(root, name).is_file(): raise ValueError('Missing inventory file: ' + name)

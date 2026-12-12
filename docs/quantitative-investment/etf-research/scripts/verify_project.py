@@ -81,6 +81,7 @@ VERSIONED_RELEASE_FILES = {
     'src/etf_research/evidence_archive.py',
     'src/etf_research/observation_decision_receipt.py',
     'tests/test_audit_forward_ledger.py',
+    'tests/test_evidence_archive.py',
     'tests/test_forward_milestones.py',
     'tests/test_health.py',
     'tests/test_observation_baseline_audit.py',
