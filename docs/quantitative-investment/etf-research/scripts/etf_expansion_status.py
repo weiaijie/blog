@@ -9,10 +9,11 @@ from collect_etf_expansion import ROOT, SERVICE, SLOTS, TIMER, registration_scop
 from etf_expansion_day import day_evidence, price_followup
 from etf_expansion_review import GRACE, period_progress
 from etf_research.admission import completed_date, sessions_between
+from etf_research.archived_bundle import verify_archived_bundle
 from etf_research.exchange_calendar import calendar_at
 from etf_research.forward_timer import confirmed_service_activation
 from etf_research.policy_events import TZ, instant
-from etf_research.publication import read, sha, verify_bundle
+from etf_research.publication import read, sha
 
 
 def scheduled(start):
@@ -53,7 +54,7 @@ def pending_terminal(folder, observed, started):
 
 
 def sealed_attempt(folder, start, observed):
-    verify_bundle(folder)
+    verify_archived_bundle(folder)
     path = terminal_path(folder)
     success = path.name == 'result.json'
     result = read(path)

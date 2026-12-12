@@ -9,9 +9,10 @@ IMMUTABLE_MANIFEST = 'reports/2026-12-04-first-formal-five-session-label/manifes
 sys.path.insert(0, str(ROOT/'src'))
 
 from audit_observation_repository import CATALOG, audit
+from etf_research.archived_bundle import verify_archived_bundle
 from etf_research.evidence_archive import compare, public_catalog_history_path, read_archive_manifest
 from etf_research.forward import PROTOCOL, digest, engine_digest
-from etf_research.publication import inside, read, sha, verify_bundle
+from etf_research.publication import inside, read, sha
 from etf_research.workbench_assets import workbench_assets
 
 ENGINE_FILES = ('forward.py', 'baselines.py', 'accounting.py', 'data.py')
@@ -140,7 +141,7 @@ def verify_runtime_records(root):
         raise ValueError('Active checkpoint integrity failed')
     if active['checkpoint_sha256'] != state['checkpoint_sha256'] or active['as_of'] != state['as_of']:
         raise ValueError('Active pointer mismatch')
-    verify_bundle(bundle)
+    verify_archived_bundle(bundle)
     if sha(bundle/'manifest.json') != active['bundle_manifest_sha256']:
         raise ValueError('Active bundle mismatch')
 
@@ -153,7 +154,7 @@ def verify_runtime_records(root):
         if phase == 'running':
             read(operation/'started.json')
         elif phase in ('success', 'failed'):
-            verify_bundle(operation)
+            verify_archived_bundle(operation)
             if read(operation/'result.json') != status:
                 raise ValueError('Live operation status differs from sealed record')
         else:
@@ -162,7 +163,7 @@ def verify_runtime_records(root):
     if health_pointer.exists():
         health = read(health_pointer)
         observation = inside(root, health['observation'])
-        verify_bundle(observation)
+        verify_archived_bundle(observation)
         if read(observation/'result.json') != health:
             raise ValueError('Health status differs from sealed observation')
     return dict(accountThrough=active['as_of'], checkpointSha256=active['checkpoint_sha256'], operationPhase=phase)
