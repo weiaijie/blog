@@ -1,0 +1,16 @@
+{
+  "inputsAsOf": "2026-12-12T08:54:10.278143+00:00",
+  "verificationStartedAt": "2026-12-12T09:05:49.832461+00:00",
+  "verificationFinishedAt": "2026-12-12T09:06:23.097317+00:00",
+  "scope": "isolated_historical_counterfactual",
+  "command": "python -B reports/2026-12-12-next-cohort-open-halts/reproduce.py",
+  "exitCode": 0,
+  "byteIdentical": true,
+  "startsPerSide": 410,
+  "sourceSha256": {
+    "reports/2026-12-12-next-cohort-dec11/results.json": "8b274818872dabd0437c57a4d80a3ac06fd2e040f624d21169a8c13c6d3bd0e7",
+    "reports/2026-12-12-next-cohort-open-halts/results.json": "49af3bb2d78b3ea4fa33bb4f401891e27e02268d60c0e8530e09c17abb86aeeb",
+    "reports/2026-12-12-next-cohort-open-halts/reproduce.py": "ab3adb0df64ba0df88cf0dea8c96974bcf585b4c92e4ea144d483e53fed6e9f9"
+  },
+  "conclusion": "Reconciled the real and conditional ledgers for every eligible start on both sides."
+}

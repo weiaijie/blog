@@ -1,0 +1,79 @@
+[
+  {
+    "name": "sp500_fred",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-09&coed=2026-12-11",
+    "requestedAt": "2026-12-12T08:54:54.316282+00:00",
+    "error": "TimeoutError The read operation timed out",
+    "receivedAt": "2026-12-12T08:55:30.874365+00:00"
+  },
+  {
+    "name": "nasdaq_fred",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX&cosd=2026-12-09&coed=2026-12-11",
+    "requestedAt": "2026-12-12T08:54:54.317281+00:00",
+    "error": "TimeoutError The read operation timed out",
+    "receivedAt": "2026-12-12T08:55:29.837738+00:00"
+  },
+  {
+    "name": "nasdaq_issuer",
+    "url": "https://indexes.nasdaqomx.com/Index/ExportHistory/XNDX?startDate=2026-12-09T00%3A00%3A00.000&endDate=2026-12-11T00%3A00%3A00.000&timeOfDay=EOD",
+    "requestedAt": "2026-12-12T08:54:54.318274+00:00",
+    "status": 200,
+    "finalUrl": "https://indexes.nasdaqomx.com/Index/ExportHistory/XNDX?startDate=2026-12-09T00%3A00%3A00.000&endDate=2026-12-11T00%3A00%3A00.000&timeOfDay=EOD",
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 7517,
+    "sha256": "4e8a9fbdeb9a49617781e78a89c30e705663b57461f062c2e359809cb40798fb",
+    "receivedAt": "2026-12-12T08:54:55.652646+00:00"
+  },
+  {
+    "name": "sp500_full",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+    "requestedAt": "2026-12-12T08:56:00.258490+00:00",
+    "error": "TimeoutError: The read operation timed out",
+    "receivedAt": "2026-12-12T08:56:15.666939+00:00"
+  },
+  {
+    "name": "ndx_full",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX",
+    "requestedAt": "2026-12-12T08:56:00.259491+00:00",
+    "error": "TimeoutError: The read operation timed out",
+    "receivedAt": "2026-12-12T08:56:15.682934+00:00"
+  },
+  {
+    "name": "sp500_series",
+    "url": "https://fred.stlouisfed.org/series/SP500",
+    "requestedAt": "2026-12-12T08:56:00.259491+00:00",
+    "error": "TimeoutError: The read operation timed out",
+    "receivedAt": "2026-12-12T08:56:15.512019+00:00"
+  },
+  {
+    "name": "ndx_series",
+    "url": "https://fred.stlouisfed.org/series/NASDAQXNDX",
+    "requestedAt": "2026-12-12T08:56:00.260492+00:00",
+    "error": "TimeoutError: The read operation timed out",
+    "receivedAt": "2026-12-12T08:56:15.682934+00:00"
+  },
+  {
+    "name": "sp500_fred_ubuntu",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-09&coed=2026-12-11",
+    "requestedAt": "2026-12-12T08:57:43.933118+00:00",
+    "receivedAt": "2026-12-12T08:57:54.656586+00:00",
+    "status": 200,
+    "curlExit": 0,
+    "sslVerify": 0,
+    "finalUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-09&coed=2026-12-11",
+    "sha256": "43d3fac9205954c9fe6f02d9b4f7357c6884a5deff52f2dd921bfaf09efd0760",
+    "size": 80
+  },
+  {
+    "name": "nasdaq_fred_ubuntu",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX&cosd=2026-12-09&coed=2026-12-11",
+    "requestedAt": "2026-12-12T08:57:43.933479+00:00",
+    "receivedAt": "2026-12-12T08:57:55.716743+00:00",
+    "status": 200,
+    "curlExit": 0,
+    "sslVerify": 0,
+    "finalUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQXNDX&cosd=2026-12-09&coed=2026-12-11",
+    "sha256": "189d2ef0fa737ed20d824792a06f0cce46337ecf64ee6963baae47e89a07b1ab",
+    "size": 88
+  }
+]

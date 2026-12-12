@@ -1,0 +1,433 @@
+{
+  "status": "verified",
+  "marketDay": "2026-12-11",
+  "catalogThrough": "2026-12-14",
+  "startedAt": "2026-12-12T08:50:31.673456+00:00",
+  "capturedAt": "2026-12-12T08:50:32.006817+00:00",
+  "checkedAt": "2026-12-12T08:54:10.278143+00:00",
+  "rawManifestSha256": "bad17f2d36a1b3701079be1e310e6611edc6f69748448be4ab372c5238088b15",
+  "frozenEvidence": {
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/manifest.json": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/manifest.json": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+    "reports/2026-12-12-expansion-first-paired-receipt/preparation.json": "340e0325c8d3842e21538bfdb1a1f977163de2376e8e00525a7d01a04709268a",
+    "reports/2026-12-12-etf-v9-scheduled-release/notice-refresh/verification.json": "e80eeb459b5d48f69c85044751a24b7946fef16dcdd22905021cb75627c49260",
+    "reports/2026-12-11-expansion-close-official-notices/review.json": "866d77361bcdc86afe4bc73f4965bbb2b39ea4bf652ae5436cefce633fef6964"
+  },
+  "sourceRegistration": {
+    "receipt": "etf-expansion-2026-12-11-register-20261212T001500Z-3235095b",
+    "readyAt": "2026-12-12T00:15:00.830290+00:00",
+    "manifestSha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9"
+  },
+  "priorCloseManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+  "priorV9": {
+    "path": "reports/2026-12-12-etf-v9-scheduled-release/notice-refresh/verification.json",
+    "readyAt": "2026-12-12T00:15:19.189755+00:00"
+  },
+  "candidates": {
+    "513180": {
+      "state": "verified",
+      "register": {
+        "state": "aligned",
+        "rows": [],
+        "sourceScope": "shanghai_funds",
+        "targeted": {
+          "state": "agrees",
+          "rows": [],
+          "source": {
+            "url": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do?isPagination=true&sqlId=SSE_PL_JYTS_TFPXX_JJ&secCode=513180&stopReason=&order=startStopDate%7Cdesc%2CsecCode%7Casc&startDate=20261127&endDate=20261211&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+            "effectiveUrl": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do?isPagination=true&sqlId=SSE_PL_JYTS_TFPXX_JJ&secCode=513180&stopReason=&order=startStopDate%7Cdesc%2CsecCode%7Casc&startDate=20261127&endDate=20261211&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+            "requestedAt": "2026-12-12T08:50:31.824157+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.911595+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 486,
+            "sha256": "143d5b1608525bd505c019ecae2963c2f0e5d66210cbfb598e6043d4a92ed1fc",
+            "path": "raw/targeted_register_followup/register_513180.body"
+          }
+        },
+        "absenceProvesNoSuspensions": false
+      },
+      "catalogs": {
+        "dec11": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513180&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513180&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "requestedAt": "2026-12-12T08:50:31.674716+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.757457+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 491,
+            "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+            "path": "raw/dec11/catalog_513180.body"
+          },
+          "rows": [],
+          "start": "2026-12-11",
+          "end": "2026-12-11"
+        },
+        "publication_window": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513180&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513180&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "requestedAt": "2026-12-12T08:50:31.675395+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.759081+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 491,
+            "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+            "path": "raw/publication_window/catalog_513180.body"
+          },
+          "rows": [],
+          "start": "2026-12-11",
+          "end": "2026-12-14"
+        }
+      },
+      "announcements": [],
+      "blocking": [],
+      "unknown": [
+        "complete_independent_intraday_coverage",
+        "exact_execution_availability"
+      ]
+    },
+    "511130": {
+      "state": "verified",
+      "register": {
+        "state": "aligned",
+        "rows": [],
+        "sourceScope": "shanghai_funds",
+        "targeted": {
+          "state": "agrees",
+          "rows": [],
+          "source": {
+            "url": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do?isPagination=true&sqlId=SSE_PL_JYTS_TFPXX_JJ&secCode=511130&stopReason=&order=startStopDate%7Cdesc%2CsecCode%7Casc&startDate=20261127&endDate=20261211&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+            "effectiveUrl": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do?isPagination=true&sqlId=SSE_PL_JYTS_TFPXX_JJ&secCode=511130&stopReason=&order=startStopDate%7Cdesc%2CsecCode%7Casc&startDate=20261127&endDate=20261211&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+            "requestedAt": "2026-12-12T08:50:31.824346+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.911595+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 486,
+            "sha256": "143d5b1608525bd505c019ecae2963c2f0e5d66210cbfb598e6043d4a92ed1fc",
+            "path": "raw/targeted_register_followup/register_511130.body"
+          }
+        },
+        "absenceProvesNoSuspensions": false
+      },
+      "catalogs": {
+        "dec11": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511130&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511130&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "requestedAt": "2026-12-12T08:50:31.674992+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.757457+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 491,
+            "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+            "path": "raw/dec11/catalog_511130.body"
+          },
+          "rows": [],
+          "start": "2026-12-11",
+          "end": "2026-12-11"
+        },
+        "publication_window": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511130&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=511130&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "requestedAt": "2026-12-12T08:50:31.675784+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.759081+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 491,
+            "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+            "path": "raw/publication_window/catalog_511130.body"
+          },
+          "rows": [],
+          "start": "2026-12-11",
+          "end": "2026-12-14"
+        }
+      },
+      "announcements": [],
+      "blocking": [],
+      "unknown": [
+        "complete_independent_intraday_coverage",
+        "exact_execution_availability"
+      ]
+    },
+    "518880": {
+      "state": "verified",
+      "register": {
+        "state": "aligned",
+        "rows": [],
+        "sourceScope": "shanghai_funds",
+        "targeted": {
+          "state": "agrees",
+          "rows": [],
+          "source": {
+            "url": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do?isPagination=true&sqlId=SSE_PL_JYTS_TFPXX_JJ&secCode=518880&stopReason=&order=startStopDate%7Cdesc%2CsecCode%7Casc&startDate=20261127&endDate=20261211&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+            "effectiveUrl": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do?isPagination=true&sqlId=SSE_PL_JYTS_TFPXX_JJ&secCode=518880&stopReason=&order=startStopDate%7Cdesc%2CsecCode%7Casc&startDate=20261127&endDate=20261211&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+            "requestedAt": "2026-12-12T08:50:31.824547+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.911595+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 486,
+            "sha256": "143d5b1608525bd505c019ecae2963c2f0e5d66210cbfb598e6043d4a92ed1fc",
+            "path": "raw/targeted_register_followup/register_518880.body"
+          }
+        },
+        "absenceProvesNoSuspensions": false
+      },
+      "catalogs": {
+        "dec11": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=518880&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=518880&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "requestedAt": "2026-12-12T08:50:31.676745+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.757457+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 491,
+            "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+            "path": "raw/dec11/catalog_518880.body"
+          },
+          "rows": [],
+          "start": "2026-12-11",
+          "end": "2026-12-11"
+        },
+        "publication_window": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=518880&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=518880&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "requestedAt": "2026-12-12T08:50:31.676030+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.759081+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 491,
+            "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+            "path": "raw/publication_window/catalog_518880.body"
+          },
+          "rows": [],
+          "start": "2026-12-11",
+          "end": "2026-12-14"
+        }
+      },
+      "announcements": [],
+      "blocking": [],
+      "unknown": [
+        "complete_independent_intraday_coverage",
+        "exact_execution_availability"
+      ]
+    },
+    "513100": {
+      "state": "verified",
+      "register": {
+        "state": "aligned",
+        "rows": [
+          {
+            "endStopType": "LSTP",
+            "startStopReason": "根据基金管理人申请",
+            "endStopDate": "20261211",
+            "endType": "",
+            "secCode": "513100",
+            "expandAbbr": "纳指ETF国泰",
+            "startType": "null",
+            "startStopDate": "20261211",
+            "endStopReason": "根据基金管理人申请",
+            "startStopType": "LSTP",
+            "dateSource": "2",
+            "secAbbr": "纳指ETF",
+            "stopTime": "915"
+          }
+        ],
+        "sourceScope": "shanghai_funds",
+        "targeted": {
+          "state": "rows_agree",
+          "fullRows": 13,
+          "targetedRows": 13,
+          "fullRowsOnDay": 1,
+          "targetedRowsOnDay": 1
+        },
+        "absenceProvesNoSuspensions": false
+      },
+      "catalogs": {
+        "dec11": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513100&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513100&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+            "requestedAt": "2026-12-12T08:50:31.677049+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.757457+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 2211,
+            "sha256": "c3a81dcfcd6151ab0dd1096dc5513f78c9d8b9361a2b1389904ebf434095d7d7",
+            "path": "raw/dec11/catalog_513100.body"
+          },
+          "rows": [
+            {
+              "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf"
+            },
+            {
+              "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf"
+            }
+          ],
+          "start": "2026-12-11",
+          "end": "2026-12-11"
+        },
+        "publication_window": {
+          "state": "verified",
+          "source": {
+            "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513100&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513100&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-14",
+            "requestedAt": "2026-12-12T08:50:31.676382+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:31.759081+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 2211,
+            "sha256": "c3a81dcfcd6151ab0dd1096dc5513f78c9d8b9361a2b1389904ebf434095d7d7",
+            "path": "raw/publication_window/catalog_513100.body"
+          },
+          "rows": [
+            {
+              "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf"
+            },
+            {
+              "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+              "date": "2026-12-11",
+              "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf"
+            }
+          ],
+          "start": "2026-12-11",
+          "end": "2026-12-14"
+        }
+      },
+      "announcements": [
+        {
+          "source": {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf",
+            "effectiveUrl": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf",
+            "requestedAt": "2026-12-12T08:50:31.912153+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:32.006738+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 108314,
+            "sha256": "0aea1e8a4f9a73cc2f77ae422d576985e13b2d908aa59f625c254822f64f1b15",
+            "path": "raw/documents/document_bf17e8fb044ddaf5100828f8.body"
+          },
+          "state": "verified_unchanged",
+          "publishedDay": "2026-12-11",
+          "pages": 2,
+          "code": "513100",
+          "sha256": "0aea1e8a4f9a73cc2f77ae422d576985e13b2d908aa59f625c254822f64f1b15",
+          "openingHaltUntil": null,
+          "explicitResumeAt": null,
+          "distributions": [],
+          "shareConversions": [],
+          "primaryChanges": [],
+          "premiumRisk": true,
+          "firstPublishedAt": null,
+          "earlierBodyPath": "data/snapshots/20261211T080718Z-expansion-cross-border-disclosure/gt_premium_20261211.body"
+        },
+        {
+          "source": {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf",
+            "effectiveUrl": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf",
+            "requestedAt": "2026-12-12T08:50:31.911934+00:00",
+            "bundleReadyAt": "2026-12-12T08:50:32.006738+00:00",
+            "httpStatus": 200,
+            "exitCode": 0,
+            "error": null,
+            "bytes": 79482,
+            "sha256": "0fac05f2306566e96aa177ab7e177d16bd0d16fff3975d2022470eafe078a275",
+            "path": "raw/documents/document_391f1723d496b0b67b09c526.body"
+          },
+          "state": "verified_unchanged",
+          "publishedDay": "2026-12-11",
+          "pages": 2,
+          "code": "513100",
+          "sha256": "0fac05f2306566e96aa177ab7e177d16bd0d16fff3975d2022470eafe078a275",
+          "openingHaltUntil": "10:30",
+          "explicitResumeAt": null,
+          "distributions": [],
+          "shareConversions": [],
+          "primaryChanges": [],
+          "premiumRisk": true,
+          "firstPublishedAt": null,
+          "earlierBodyPath": "data/snapshots/20261211T080718Z-expansion-cross-border-disclosure/gt_halt_20261211.body"
+        }
+      ],
+      "blocking": [],
+      "unknown": [
+        "complete_independent_intraday_coverage",
+        "exact_execution_availability"
+      ],
+      "separateMarketStatus": {
+        "pcfEffectiveDay": "2026-12-11",
+        "pcfAsOfRequestUtc": "2026-12-11T08:08:47.332877+00:00",
+        "primaryMarketState": "仅允许赎回",
+        "firstPositiveVolumeMinuteShanghai": "10:31:00",
+        "firstPositiveMinuteShares": 8598400,
+        "exactFirstMatchTime": null,
+        "pcfDataBody": "data/snapshots/20261211T080847Z-expansion-cross-border-pcf/sse_pcf_data_513100.body",
+        "pcfXmlBody": "data/snapshots/20261211T080847Z-expansion-cross-border-pcf/sse_pcf_download_513100.body",
+        "minuteBody": "data/snapshots/20261211T080930Z-expansion-cross-border-minute/sse_minute_513100.body"
+      }
+    }
+  },
+  "positiveControl": {
+    "state": "verified",
+    "source": {
+      "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513500&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+      "effectiveUrl": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_PL_JJXX_JJGG_NEW_L&isPagination=true&pageHelp.pageSize=1000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1&SECURITY_CODE=513500&TITLE=&START_DATE=2026-12-11&END_DATE=2026-12-11",
+      "requestedAt": "2026-12-12T08:50:31.759909+00:00",
+      "bundleReadyAt": "2026-12-12T08:50:31.823470+00:00",
+      "httpStatus": 200,
+      "exitCode": 0,
+      "error": null,
+      "bytes": 1977,
+      "sha256": "9eb7cddc795ccfbfdff62d4df93f541a2695a5215504bf344cc4ea3f0720ecab",
+      "path": "raw/positive/catalog_513500.body"
+    },
+    "rows": [
+      {
+        "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示公告",
+        "date": "2026-12-11",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_FB6F.pdf"
+      },
+      {
+        "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示及停复牌公告",
+        "date": "2026-12-11",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_5X6V.pdf"
+      }
+    ],
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "code": "513500",
+    "matchesScheduled": true,
+    "documentCount": 2
+  },
+  "researchAdmission": false,
+  "replayVersionPublished": false
+}
