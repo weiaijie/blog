@@ -1,0 +1,157 @@
+{
+  "nonBuildFiles": [
+    "config/etf_expansion_next_worst_releases.json",
+    "reports/2026-12-11-expansion-next-pairs/manifest.json",
+    "reports/2026-12-11-expansion-next-pairs/worst/gold-1.json",
+    "reports/2026-12-11-expansion-next-pairs/worst/gold-2.json",
+    "reports/2026-12-11-expansion-next-pairs/worst/hang_seng_tech-1.json",
+    "reports/2026-12-11-expansion-next-pairs/worst/hang_seng_tech-2.json",
+    "reports/2026-12-11-expansion-next-pairs/worst/long_government-1.json",
+    "reports/2026-12-11-expansion-next-pairs/worst/long_government-2.json",
+    "reports/2026-12-12-next-cohort-dec11/public-readback.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/index.json",
+    "reports/2026-12-12-next-cohort-dec11/replays/nasdaq_100-1.json",
+    "reports/2026-12-12-next-cohort-dec11/results.json",
+    "reports/2026-12-12-next-cohort-worst/index.json",
+    "reports/2026-12-12-next-cohort-worst/public-readback.json",
+    "reports/2026-12-12-next-cohort-worst/release-manifest.json",
+    "reports/2026-12-12-next-cohort-worst/reproduce.py",
+    "reports/2026-12-12-next-cohort-worst/verification.json",
+    "scripts/etf_expansion_api.py",
+    "scripts/etf_expansion_next_worst.py"
+  ],
+  "probes": [
+    {
+      "label": "summary",
+      "path": "/api/v1/research/etf-expansion/next-worst?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00",
+      "status": 200,
+      "jsonSha256": "23b7938cfc73ee13f190927cd26ac2b6c6c799e66fd5198a8b805f0e502e0ddb"
+    },
+    {
+      "label": "one-microsecond-before-next-worst",
+      "path": "/api/v1/research/etf-expansion/next-worst?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993578%2B00%3A00",
+      "status": 200,
+      "jsonSha256": "83078b5489033a0c816d6099f04abe40df7b6e204324bfb3c788513fb0f198d3",
+      "absent": [
+        "windows",
+        "lines",
+        "orders",
+        "summary"
+      ]
+    },
+    {
+      "label": "one-microsecond-before-next-worst-window",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993578%2B00%3A00&case=gold&years=2",
+      "status": 200,
+      "jsonSha256": "83078b5489033a0c816d6099f04abe40df7b6e204324bfb3c788513fb0f198d3",
+      "absent": [
+        "windows",
+        "lines",
+        "orders",
+        "summary"
+      ]
+    },
+    {
+      "label": "day-before-next-worst",
+      "path": "/api/v1/research/etf-expansion/next-worst?asOf=2026-12-11&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00",
+      "status": 200,
+      "jsonSha256": "3cf40de08c629227c11c8823ca62961e68ad5e1b1987040f8b85df67946b9733",
+      "absent": [
+        "windows",
+        "lines",
+        "orders",
+        "summary"
+      ]
+    },
+    {
+      "label": "day-before-next-worst-window",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-11&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=gold&years=2",
+      "status": 200,
+      "jsonSha256": "3cf40de08c629227c11c8823ca62961e68ad5e1b1987040f8b85df67946b9733",
+      "absent": [
+        "windows",
+        "lines",
+        "orders",
+        "summary"
+      ]
+    },
+    {
+      "label": "hang_seng_tech-1",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=hang_seng_tech&years=1",
+      "status": 200,
+      "jsonSha256": "eb34747bd59f4eaf99d47e9e08de6ec636a99ee90e433ca91b63b6e05d125540"
+    },
+    {
+      "label": "hang_seng_tech-2",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=hang_seng_tech&years=2",
+      "status": 200,
+      "jsonSha256": "028f6dc37f49f6b72c39333737bc68e7b0927c13a1a1d26fec0a7d0c8074d2dd"
+    },
+    {
+      "label": "long_government-1",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=long_government&years=1",
+      "status": 200,
+      "jsonSha256": "5d895172cda78fa37f8f074bd4d0bc81fffd826cc67d4fb7e5814521568ff8e1"
+    },
+    {
+      "label": "long_government-2",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=long_government&years=2",
+      "status": 200,
+      "jsonSha256": "7bc65a63e0372ec636ba48fcf7a57307236dd279d2a078ae980fee5c0b1d4265"
+    },
+    {
+      "label": "gold-1",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=gold&years=1",
+      "status": 200,
+      "jsonSha256": "9ccef6ff077b5bd176eb77b75769a17d535d4020b9f229dd7825ab239babea9a"
+    },
+    {
+      "label": "gold-2",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=gold&years=2",
+      "status": 200,
+      "jsonSha256": "60c6f4d9b70a53c4ae11e57835e2fcc62cf3858815f4151848175c200cd524ba"
+    },
+    {
+      "label": "nasdaq_100-1",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=nasdaq_100&years=1",
+      "status": 200,
+      "jsonSha256": "527b29497e28f59749b0d8acc12d24dad468090015f9809c1ff1baf9c4def498"
+    },
+    {
+      "label": "nasdaq_100-2",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=nasdaq_100&years=2",
+      "status": 200,
+      "jsonSha256": "fc168e8d4db7cf6bd0805ec2c22b7113513a3467c1da206e4f480dcfabb6d3af"
+    },
+    {
+      "label": "unknown-case",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=bad&years=1",
+      "status": 400,
+      "absent": [
+        "lines",
+        "orders",
+        "summary"
+      ]
+    },
+    {
+      "label": "wrong-duration",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=gold&years=3",
+      "status": 400,
+      "absent": [
+        "lines",
+        "orders",
+        "summary"
+      ]
+    },
+    {
+      "label": "extra-selector",
+      "path": "/api/v1/research/etf-expansion/next-worst-window?asOf=2026-12-12&observedAt=2026-12-12T09%3A56%3A22.993579%2B00%3A00&case=gold&years=2&kind=latest",
+      "status": 400,
+      "absent": [
+        "lines",
+        "orders",
+        "summary"
+      ]
+    }
+  ]
+}

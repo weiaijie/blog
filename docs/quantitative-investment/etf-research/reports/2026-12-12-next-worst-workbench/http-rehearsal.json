@@ -1,0 +1,75 @@
+{
+  "state": "verified_isolated_http",
+  "observedAt": "2026-12-12T10:14:48.264287+00:00",
+  "commit": "f877458863ab332bca16e324dd5798273fada774",
+  "changedProduction": false,
+  "originalRoutesChecked": 30,
+  "newRoutesOnOriginal": 0,
+  "newRoutesOnlyInIsolatedPreview": 2,
+  "probes": {
+    "summary": {
+      "httpStatus": 200,
+      "responseSha256": "ed6c86ca4e59c24e8d1b36f58ee0aad85102ccd45370a25d25b46ab0b99610cf"
+    },
+    "one-microsecond-before-next-worst": {
+      "httpStatus": 200,
+      "responseSha256": "81d61c7f1acdb19efc679e1b981677dca1689e4df79c09b8e75d63cb0e1e21f9"
+    },
+    "one-microsecond-before-next-worst-window": {
+      "httpStatus": 200,
+      "responseSha256": "81d61c7f1acdb19efc679e1b981677dca1689e4df79c09b8e75d63cb0e1e21f9"
+    },
+    "day-before-next-worst": {
+      "httpStatus": 200,
+      "responseSha256": "e335d4d0d5a6aa4f724018547240c4cff3777d49476ea429bdd1b60b7327805c"
+    },
+    "day-before-next-worst-window": {
+      "httpStatus": 200,
+      "responseSha256": "e335d4d0d5a6aa4f724018547240c4cff3777d49476ea429bdd1b60b7327805c"
+    },
+    "hang_seng_tech-1": {
+      "httpStatus": 200,
+      "responseSha256": "426ecf620139a5a42510d10d61d4e0c2ffa0cb1163a4cd6affa5ab7f14558a85"
+    },
+    "hang_seng_tech-2": {
+      "httpStatus": 200,
+      "responseSha256": "eaa33e5690e6c24378af82d86703e26b5f04c650fe7d76bd635b98ed855fcfc1"
+    },
+    "long_government-1": {
+      "httpStatus": 200,
+      "responseSha256": "c4dc4d8c585175404939139434a8c476cfdd8c26c75806b110681bbf9c51cf2d"
+    },
+    "long_government-2": {
+      "httpStatus": 200,
+      "responseSha256": "ece9a711c89ec54abc120e01058cd5d479b8ef0a01ac5e707df06dcf7f0e73af"
+    },
+    "gold-1": {
+      "httpStatus": 200,
+      "responseSha256": "13c3f53768e63baab33ec40fd37f8d1f8f2f7190997d63d950f96a6bb9a4b1a9"
+    },
+    "gold-2": {
+      "httpStatus": 200,
+      "responseSha256": "e2a282b9575b1a4e6b427810504523d4d372f3315f25e1f25e3826c20c104aa0"
+    },
+    "nasdaq_100-1": {
+      "httpStatus": 200,
+      "responseSha256": "4c7f28d3050df349c844a364cbb34d3671fb09c212c3221b97317f9aaaf5b915"
+    },
+    "nasdaq_100-2": {
+      "httpStatus": 200,
+      "responseSha256": "fa5463a0d8619bbfeb13022667ade5f750a3a329681305aa0b7b3659709584d0"
+    },
+    "unknown-case": {
+      "httpStatus": 400,
+      "responseSha256": "399731ec7af91193b7168a07e61a5c30027da5d71ef14480f895bc2b2eacb217"
+    },
+    "wrong-duration": {
+      "httpStatus": 400,
+      "responseSha256": "399731ec7af91193b7168a07e61a5c30027da5d71ef14480f895bc2b2eacb217"
+    },
+    "extra-selector": {
+      "httpStatus": 400,
+      "responseSha256": "8c3a690748beb0995443b62ce8ec74d2aed48c6fcc1227fde307680477f4c1a9"
+    }
+  }
+}
