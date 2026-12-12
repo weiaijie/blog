@@ -1,0 +1,317 @@
+{
+  "status": "verified",
+  "day": "2026-12-11",
+  "asOf": "2026-12-12T00:15:43.458839+00:00",
+  "completeScheduledPair": true,
+  "universeConfigSha256": "d4060324d2f8a0df89fc35896861384009565f95bda26ffff38d71e3122ab3b0",
+  "calendarSha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+  "phases": {
+    "close": {
+      "state": "captured",
+      "coverage": "partial",
+      "dueAt": "2026-12-11T17:30:00+08:00",
+      "readyAt": "2026-12-11T09:30:03.209044+00:00",
+      "receipt": "etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603"
+    },
+    "register": {
+      "state": "captured",
+      "coverage": "partial",
+      "dueAt": "2026-12-12T08:15:00+08:00",
+      "readyAt": "2026-12-12T00:15:00.830290+00:00",
+      "receipt": "etf-expansion-2026-12-11-register-20261212T001500Z-3235095b"
+    }
+  },
+  "scheduledAttempts": 2,
+  "comparisons": {
+    "close": {
+      "day": "2026-12-11",
+      "scheduled": true,
+      "readyAt": "2026-12-11T09:30:03.209044+00:00",
+      "sourceRequests": 72,
+      "sourceRetries": 24,
+      "funds": 12,
+      "priceAgreement": 7,
+      "volumeAgreement": 12,
+      "verifiedCatalogs": 12,
+      "completeFundCount": 7,
+      "receiptManifestSha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+      "researchAdmission": false
+    },
+    "register": {
+      "day": "2026-12-11",
+      "scheduled": true,
+      "readyAt": "2026-12-12T00:15:00.830290+00:00",
+      "sourceRequests": 3,
+      "allRegisterRows": 87,
+      "targetedSpRows": 6,
+      "registrationChecks": {
+        "allRecords": 87,
+        "spRecords": 6,
+        "registrationVersion": 2,
+        "targetedFundChecks": {
+          "513500": {
+            "state": "rows_agree",
+            "fullRows": 6,
+            "targetedRows": 6,
+            "fullRowsOnDay": 1,
+            "targetedRowsOnDay": 1
+          },
+          "513100": {
+            "state": "rows_agree",
+            "fullRows": 13,
+            "targetedRows": 13,
+            "fullRowsOnDay": 1,
+            "targetedRowsOnDay": 1
+          }
+        },
+        "sseRegisterScope": "shanghai_funds",
+        "szseRegisterState": "unknown",
+        "absenceProvesNoSuspensions": false
+      },
+      "coveredFundIntervals": {
+        "510300": [],
+        "513500": [
+          {
+            "endStopType": "LSTP",
+            "startStopReason": "根据基金管理人申请",
+            "endStopDate": "20261211",
+            "endType": "",
+            "secCode": "513500",
+            "expandAbbr": "标普500ETF博时",
+            "startType": "null",
+            "startStopDate": "20261211",
+            "endStopReason": "根据基金管理人申请",
+            "startStopType": "LSTP",
+            "dateSource": "2",
+            "secAbbr": "标普500",
+            "stopTime": "915"
+          }
+        ],
+        "159920": null,
+        "511010": [],
+        "510500": [],
+        "512100": [],
+        "510880": [],
+        "513180": [],
+        "513100": [
+          {
+            "endStopType": "LSTP",
+            "startStopReason": "根据基金管理人申请",
+            "endStopDate": "20261211",
+            "endType": "",
+            "secCode": "513100",
+            "expandAbbr": "纳指ETF国泰",
+            "startType": "null",
+            "startStopDate": "20261211",
+            "endStopReason": "根据基金管理人申请",
+            "startStopType": "LSTP",
+            "dateSource": "2",
+            "secAbbr": "纳指ETF",
+            "stopTime": "915"
+          }
+        ],
+        "511160": [],
+        "511130": [],
+        "518880": []
+      },
+      "receiptManifestSha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+      "researchAdmission": false
+    }
+  },
+  "researchAdmission": false,
+  "marketEvidence": {
+    "fundCount": 12,
+    "scheduledPrices": 7,
+    "reconciledPrices": 12,
+    "benchmarkAdmission": "unreviewed",
+    "allAdmission": "unreviewed",
+    "priceReport": {
+      "verifiedAt": "2026-12-11T18:26:34+08:00",
+      "reportSha256": "42ca5950c30cc7c2d8c348495212ea04ea0cdacd70bc9264b22a69e6ccf5a8b2",
+      "reportUrl": "https://github.com/weiaijie/blog/blob/e8d52b7bf6c730fa9f61c83f89774b9823496eee/docs/quantitative-investment/etf-research/reports/2026-12-11-expansion-close-complete/README.md"
+    },
+    "publishedAdmission": null,
+    "funds": {
+      "510300": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "513500": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 2,
+        "reviewedNotices": [
+          {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_FB6F.pdf",
+            "bodySha256": "8157f6f44170013413c949f8b070cdd7512e6175cadd5cdea57f1056cb6af624"
+          },
+          {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513500_20261211_5X6V.pdf",
+            "bodySha256": "9ae9a2ca6791f5c7b7d0a671ea0137ba20dc192f9e3922e03efb9fbb91c61109"
+          }
+        ],
+        "registration": "rows_reported",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "159920": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "unknown",
+        "admission": "unreviewed",
+        "reasons": [
+          "register_scope_unknown"
+        ]
+      },
+      "511010": {
+        "scheduledPrice": false,
+        "price": "supplemental",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "510500": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "512100": {
+        "scheduledPrice": false,
+        "price": "supplemental",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "510880": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "513180": {
+        "scheduledPrice": false,
+        "price": "supplemental",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "513100": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 2,
+        "reviewedNotices": [
+          {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_MYS9.pdf",
+            "bodySha256": "0aea1e8a4f9a73cc2f77ae422d576985e13b2d908aa59f625c254822f64f1b15"
+          },
+          {
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-11/513100_20261211_5ZIM.pdf",
+            "bodySha256": "0fac05f2306566e96aa177ab7e177d16bd0d16fff3975d2022470eafe078a275"
+          }
+        ],
+        "registration": "rows_reported",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "511160": {
+        "scheduledPrice": false,
+        "price": "supplemental",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "511130": {
+        "scheduledPrice": true,
+        "price": "scheduled",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      },
+      "518880": {
+        "scheduledPrice": false,
+        "price": "supplemental",
+        "volume": "confirmed",
+        "catalog": "complete",
+        "noticeCount": 0,
+        "reviewedNotices": [],
+        "registration": "query_empty",
+        "admission": "unreviewed",
+        "reasons": [
+          "release_pending"
+        ]
+      }
+    }
+  },
+  "manualAttempts": 0,
+  "startedOnlyAttempts": 0,
+  "fileCount": 88,
+  "baselineStatus": "git_verified",
+  "baselineFileCount": 6,
+  "gitCommit": "70fee1b5a3afc858b9eaa8a64442fb849652cf19"
+}

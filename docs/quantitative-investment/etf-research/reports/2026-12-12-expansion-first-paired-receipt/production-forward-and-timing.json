@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "mode": "production_read_only_before_v9_runtime",
+  "day": "2026-12-11",
+  "systemd": {
+    "observedAt": "2026-12-12T08:15:10.747616357+08:00",
+    "timer": "etf-research-expansion.timer",
+    "unit": "etf-research-expansion.service",
+    "lastTrigger": "2026-12-12T08:15:00+08:00",
+    "nextTrigger": "2026-12-13T08:15:00+08:00",
+    "serviceState": "inactive",
+    "serviceSubState": "dead",
+    "result": "success",
+    "invocationId": "99ae3600b9a3400b892dde89a0813d16",
+    "startedAt": "2026-12-12T08:15:00+08:00",
+    "exitedAt": "2026-12-12T08:15:01+08:00"
+  },
+  "registration": {
+    "id": "etf-expansion-2026-12-11-register-20261212T001500Z-3235095b",
+    "readyAt": "2026-12-12T00:15:00.830290Z",
+    "manifestSha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+    "source": "https://query.sse.com.cn/sseQuery/commonSoaQuery.do",
+    "sqlId": "SSE_PL_JYTS_TFPXX_JJ",
+    "queryFrom": "2026-11-27",
+    "queryThrough": "2026-12-11",
+    "httpSuccesses": 3,
+    "allRows": 87,
+    "shanghaiRowsOnDay": {
+      "513100": 1,
+      "513500": 1
+    },
+    "szseRegistrationState": "unknown",
+    "officialRequestReceipts": [
+      {
+        "query": "register_all",
+        "requestedAt": "2026-12-12T00:15:00.687688+00:00",
+        "status": 200,
+        "sha256": "b8745c69fedafc424fffb5723816522c36e93c10070451ddd6ec2e307d1c85e6"
+      },
+      {
+        "query": "register_513500",
+        "requestedAt": "2026-12-12T00:15:00.687985+00:00",
+        "status": 200,
+        "sha256": "c673ca3aaeb5ac4967e33fc1dcc83039f5e9f4baccb8a2705e8dc140072f4670"
+      },
+      {
+        "query": "register_513100",
+        "requestedAt": "2026-12-12T00:15:00.688317+00:00",
+        "status": 200,
+        "sha256": "dc88913c063a7051f5897e92b389c244a4ced99c27cce944d874fd471425368d"
+      }
+    ]
+  },
+  "microsecondBoundary": {
+    "early": {
+      "asOf": "2026-12-12T00:15:00.830289Z",
+      "firstScheduledDay": null,
+      "tradingDaysInWindow": 0,
+      "scheduledPairs": 0,
+      "register": {
+        "state": "awaiting_receipt",
+        "coverage": null,
+        "dueAt": "2026-12-12T08:15:00+08:00",
+        "readyAt": null,
+        "receipt": null
+      },
+      "scheduledPrices": 7,
+      "reconciledPrices": 12,
+      "fundCount": 12,
+      "status": {
+        "path": "/api/v1/research/etf-expansion/status?asOf=2026-12-12T00%3A15%3A00.830289Z",
+        "requestedAt": "2026-12-12T00:17:44.145Z",
+        "receivedAt": "2026-12-12T00:17:44.372Z",
+        "status": 200,
+        "bytes": 55371,
+        "sha256": "acee6b25e0c3b2488adbe1b181907953e5499090d6b38f90544874a590bf03e7"
+      },
+      "session": {
+        "path": "/api/v1/research/etf-expansion/day?day=2026-12-11&asOf=2026-12-12T00%3A15%3A00.830289Z",
+        "requestedAt": "2026-12-12T00:17:44.373Z",
+        "receivedAt": "2026-12-12T00:17:44.560Z",
+        "status": 200,
+        "bytes": 48970,
+        "sha256": "ed1161fc123a0e3cadd4a769f7a7f423ab4d10b46bcbfd9610836d54ee370556"
+      }
+    },
+    "arrival": {
+      "asOf": "2026-12-12T00:15:00.830290Z",
+      "firstScheduledDay": "2026-12-11",
+      "tradingDaysInWindow": 1,
+      "scheduledPairs": 1,
+      "register": {
+        "state": "captured",
+        "coverage": "partial",
+        "dueAt": "2026-12-12T08:15:00+08:00",
+        "readyAt": "2026-12-12T00:15:00.830290+00:00",
+        "receipt": "etf-expansion-2026-12-11-register-20261212T001500Z-3235095b"
+      },
+      "scheduledPrices": 7,
+      "reconciledPrices": 12,
+      "fundCount": 12,
+      "status": {
+        "path": "/api/v1/research/etf-expansion/status?asOf=2026-12-12T00%3A15%3A00.830290Z",
+        "requestedAt": "2026-12-12T00:17:44.146Z",
+        "receivedAt": "2026-12-12T00:17:44.326Z",
+        "status": 200,
+        "bytes": 60922,
+        "sha256": "e28b5eda57c66af7ffe3a02772a77be1b800ca958c47b02ad5177bf4f2814a5e"
+      },
+      "session": {
+        "path": "/api/v1/research/etf-expansion/day?day=2026-12-11&asOf=2026-12-12T00%3A15%3A00.830290Z",
+        "requestedAt": "2026-12-12T00:17:44.327Z",
+        "receivedAt": "2026-12-12T00:17:44.539Z",
+        "status": 200,
+        "bytes": 50074,
+        "sha256": "e876e27e9fe98c9862bd74e36e4af5326d0f77e3bbd15be2a3142e28c4f0430b"
+      }
+    }
+  },
+  "forwardIsolation": {
+    "asOf": "2026-12-12T08:08:08.638833+08:00",
+    "account": {
+      "through": "2026-12-11",
+      "accounts": 18,
+      "valuationSessions": 27,
+      "checkpointSha256": "77b6c1978db0d7bf0dd97fae05236f92daaef056c82baf4b718b40f268e5bf60",
+      "sha256": "e47407b11e2a1753ef11e9fd52971d991bc6748012f197df0f5fdc1013c2a900"
+    },
+    "independent": {
+      "batches": 15,
+      "publicEvidenceSha256": "5735a2755ede27a0bd8cf5dcdd8f554ca9bf65902e1f93cd39b0f0410efa1c76"
+    },
+    "liveMarket": {
+      "through": "2026-12-11",
+      "valuationSessions": 27,
+      "sha256": "d2badda593c1b111b4209c9c0f3adf2cfa073900041b32f6010eadb242cbfef9",
+      "forwardPortfolioSha256": "ef2ca873b0474541a0c4f9d9a2491a374c6f90b113c090fd53536824d6c2c4c4"
+    },
+    "priorBytesMatched": true,
+    "sameLiveMarketCutoff": null
+  },
+  "sourceSha256": {
+    "before.json": "e54f5ab68b3ab04910503ffddc46cf2f4de3aafd4c23cbb3da5dac90b41faab0",
+    "after.json": "5a84178f5b7abd2dc82778a7dee2d66e1e9247456648618ef571f064f9331982"
+  },
+  "observationsBeforeRuntime": {
+    "beforeCutoff": "2026-12-12T08:08:08.638833+08:00",
+    "afterCutoff": "2026-12-12T08:15:15.277981+08:00",
+    "sameHistoricalEndpointBytes": {
+      "status": true,
+      "day": true,
+      "forward": true,
+      "observation": true
+    },
+    "forward": {
+      "path": "/api/v1/research/forward-milestones?asOf=2026-12-12T08%3A08%3A08.638833%2B08%3A00",
+      "requestedAt": "2026-12-12T00:17:44.560Z",
+      "receivedAt": "2026-12-12T00:17:46.510Z",
+      "status": 200,
+      "bytes": 11804,
+      "sha256": "e47407b11e2a1753ef11e9fd52971d991bc6748012f197df0f5fdc1013c2a900"
+    },
+    "observation": {
+      "path": "/api/v1/research/observation?asOf=2026-12-12T08%3A08%3A08.638833%2B08%3A00",
+      "requestedAt": "2026-12-12T00:17:44.561Z",
+      "receivedAt": "2026-12-12T00:17:46.262Z",
+      "status": 200,
+      "bytes": 34421,
+      "sha256": "268ef88ac72a3ab03c848eee7ad22ec22f83a56b0a21b6ef4c07b96d7604952c"
+    },
+    "latestQualifiedIndependent": "2026-12-10",
+    "v8": {
+      "path": "/api/v8/backtest/options",
+      "requestedAt": "2026-12-12T00:17:44.562Z",
+      "receivedAt": "2026-12-12T00:17:44.567Z",
+      "status": 200,
+      "bytes": 15390,
+      "sha256": "9b39a5f4f535eeb23141f4e4f8f06e66f163d3f04df7d73caa2c8801ac865ca9"
+    },
+    "v9Before": {
+      "path": "/api/v9/backtest/options",
+      "requestedAt": "2026-12-12T00:17:44.112Z",
+      "receivedAt": "2026-12-12T00:17:44.145Z",
+      "status": 404,
+      "bytes": 330,
+      "sha256": "c96cf8ce66abd86013abd1e0052663681b6d57a5b0920274cea85b3060759aaa"
+    },
+    "v9After": {
+      "path": "/api/v9/backtest/options",
+      "requestedAt": "2026-12-12T00:17:46.510Z",
+      "receivedAt": "2026-12-12T00:17:46.512Z",
+      "status": 404,
+      "bytes": 330,
+      "sha256": "c96cf8ce66abd86013abd1e0052663681b6d57a5b0920274cea85b3060759aaa"
+    },
+    "market": {
+      "path": "/market-data.json",
+      "requestedAt": "2026-12-12T00:17:44.561Z",
+      "receivedAt": "2026-12-12T00:17:44.570Z",
+      "status": 200,
+      "bytes": 321632,
+      "sha256": "d2badda593c1b111b4209c9c0f3adf2cfa073900041b32f6010eadb242cbfef9"
+    }
+  }
+}

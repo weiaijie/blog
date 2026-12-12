@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "remoteTip": "daa588f64913f5036662042c8b9104c1155745f1",
+  "release": "daa588f64913f5036662042c8b9104c1155745f1",
+  "baseline": "70fee1b5a3afc858b9eaa8a64442fb849652cf19",
+  "startedAt": "2026-12-12T00:18:12.125064+00:00",
+  "finishedAt": "2026-12-12T00:18:24.558158+00:00",
+  "preparation": {
+    "sha256": "340e0325c8d3842e21538bfdb1a1f977163de2376e8e00525a7d01a04709268a",
+    "blob": "62deeb7dbf7b4692c0a82b6f099cb480cd15412d",
+    "firstReadAt": "2026-12-12T00:18:12.964036+00:00",
+    "lastByteAt": "2026-12-12T00:18:13.817654+00:00",
+    "size": 25677,
+    "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/reports/2026-12-12-expansion-first-paired-receipt/preparation.json"
+  },
+  "asOf": "2026-12-12T00:15:43.458839+00:00",
+  "rawFiles": {
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_159920.body": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510300.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510500.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510880.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511010.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511130.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511160.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_512100.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513100.body": "c3a81dcfcd6151ab0dd1096dc5513f78c9d8b9361a2b1389904ebf434095d7d7",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513180.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513500.body": "9eb7cddc795ccfbfdff62d4df93f541a2695a5215504bf344cc4ea3f0720ecab",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_518880.body": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/manifest.json": "1974c55daa8b6629c808bcaf26e7ea323d7062624c05eee3f6cb0cd3988dfeef",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_159920.body": "f825e455fcb2c89451a3bb1b63e48d4c63a0f5bef7b72720b4b3a9355c863695",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510300.body": "468bdd4f5c676b0ab3bc9a176825161f73cb64dda73779c349d2fba9bec538ab",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510500.body": "6ebec3153a1fe1ebe48a86defeda7c4c4c57050ee5d8d348905fe6fbf18d8ff8",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510880.body": "7906989a03f3db3655b3ff49b0c71ee0bc3459b12c22d5b0b3a5f96e422b4178",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511010.body": "1a5e537c7926d82c87da68b6803c979b66860270cb9094215df1867959e6f224",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511130.body": "cd304e66e46a0380c1073c81033aa78ac22cdf3bda2b15bcbc24cc41f5695668",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511160.body": "e46a3e3ebf80b4484ab7bf92667c1650ee8afc6f8494882829c298b4053d35d7",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_512100.body": "8af4623c3568567d799f65544591ec806598b0ea639a00e4a18ebd02e4c11903",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513100.body": "25bddf940bbfde22c93547b5b5cac31423195f7c2570449deca7364e79b025de",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513180.body": "8a860f5ca5c210103d2e0de98f5ceca85fe37fdc5ac557c359ab5532907bf2b6",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513500.body": "3aed6e4920fdb1552312fd7de527bbc8c117b7bb0cdbff0cb503b08b22662fde",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_518880.body": "4f4ff020b6ad698974817b5fd617713e18f85ded5c3434875b3293fde16f2550",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/requests.json": "6f580ef8eb75716d1d9b2c22720c80af5edfc0a7d397c5171aaacf426f8daec8",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_159920.body": "6a0e7577f655cbf8028a4c6e5057ad847b290e81e059766c5cab4e9972ab19a2",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510300.body": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510500.body": "2d96d3908f4a621154e690a05f2baf9f6a6b265d6fd275f42737a4a02f6291bc",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510880.body": "7c372da75263a67b8a1cd08a165612718608cdce946b333facb6d5bd8bba34c1",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511010.body": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511130.body": "99184cf160ab67c7ceab5b07458e5e86bb5472c3368ec039f16d5eafd107de62",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511160.body": "6cd318fbb2899b4a218b3166009c59c4a7b10a68a132ab03c4f907ee712e35e4",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_512100.body": "4141b01292aad90ca82261148cebe6b80f1be026864781aae859ca27b4c5b7df",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513100.body": "044a03f6d59cd2ddac6ecceb16ef43a1e70fcc85a904321cd177602266e6ad78",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513180.body": "438365273445f41d5ac22a96eab4c68b9009f07e7b4e763343a280d8b26e24c7",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513500.body": "94edd42d6d8b13f42e323733593680425461801c1c01d952fb4c262b82ba437c",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_518880.body": "e4304b1157d8b8cf3863c17d5d297a9d6df15435c3ea0d9a7c3d246e02c4175b",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_159920.body": "2280ca829f1b04e0cd27158e47f2285849f55242e9f91a6ef0706131762c33f5",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510300.body": "bc74d2152c626102b7c992f6ecd908b086a42ccf887443dd881403efe1b1d22c",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510500.body": "b12f0c64c205714d3e475c3777bb29ad6fae56bf39b3c191a0d9e36d2f5d4123",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510880.body": "880e1835188e7339c0e7d120e04ebc39ad4f8141a5c2c3e0b16a1950de5f9a52",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511010.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511130.body": "ef791c1a05c0c17b8f97b1fc7324ce304e85218dec9ddf648025e0cf84ac47de",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511160.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_512100.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513100.body": "305d9db9e86b26ef918ee3956296235c4db45db4634309332cf009feb3ad6e04",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513180.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513500.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_518880.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/result.json": "0c6288f9aa27c389115a857ba4874219dd04ef6775e9e713b1895a28fef399b2",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/manifest.json": "86916a12d35a33eff932d031741a19d788d3d77fbb963ea540d5c1ff61685b3f",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/requests.json": "d0138959bb413b57e891068937ec36d93165e2c9794d68ea7cb59ec4a11dd051",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20260614.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20260912.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20261101.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20261211.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20260614.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20260912.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20261101.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20261211.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20260614.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20260912.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20261101.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20261211.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20260614.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20260912.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20261101.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20261211.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20260614.body": "2df339a4ad118240fb8410f73bf929d39907495b31acbbf30cc95d1d714d8370",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20260912.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20261101.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20261211.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20260614.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20260912.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20261101.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20261211.body": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/started.json": "ebe86bbf5726254028d96a31057e486672e6ad4135a0227c43957664ea58e5c1",
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/manifest.json": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/capture-primary.json": "eea5dc9b51284d6f9c067469b749604a4bd92946b47e76524371c8515b3c8fcd",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/manifest.json": "bc00103f32aa4b8333771ee863b8ff754e98fa40aab46dca490fcbadae405e4f",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_513100.body": "dc88913c063a7051f5897e92b389c244a4ced99c27cce944d874fd471425368d",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_513500.body": "c673ca3aaeb5ac4967e33fc1dcc83039f5e9f4baccb8a2705e8dc140072f4670",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_all.body": "b8745c69fedafc424fffb5723816522c36e93c10070451ddd6ec2e307d1c85e6",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/requests.json": "16ecae438898af3bb65b68bfa2fabd8e084a178d52539065c3f0ef7202a4195d",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/result.json": "a75d4b9cad093eb7f54c51207dd0b56ba84e99dea073ad1bfb6ccaaa86dc3cba",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/started.json": "bac6f35a83366997a5a63b13f982f678575ad65b6b9792f5eafe8875a37b8bc1",
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/manifest.json": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9"
+  },
+  "baselineFiles": {
+    "config/etf_expansion.json": "d4060324d2f8a0df89fc35896861384009565f95bda26ffff38d71e3122ab3b0",
+    "config/etf_expansion_day_evidence.json": "5809ead847471abef51a2ea6750dc5675dca878cdf4ddd2abb0371914d0bd26a",
+    "config/etf_expansion_releases.json": "dc77bafc314ebd6af9bb1632eb530f89a9a1babb3f212cbc2bfed4b79ff6a84c",
+    "data/snapshots/2026-11-04-calendar-08/calendar.json": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+    "reports/2026-12-11-expansion-close-complete/complete.json": "42ca5950c30cc7c2d8c348495212ea04ea0cdacd70bc9264b22a69e6ccf5a8b2",
+    "reports/2026-12-11-expansion-close-official-notices/scheduled-close-comparison.json": "d1a2b54e1aaacde8620d25224b355d479a9ee97f8b2fae22c509294cf7d2a680"
+  },
+  "rawReadback": {
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_159920.body": {
+      "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+      "blob": "7a075f964e8299c6c6911c7ac079a62ecad4a829",
+      "firstReadAt": "2026-12-12T00:18:13.922624+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.232791+00:00",
+      "size": 165,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_159920.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510300.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:13.952629+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.041646+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510300.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510500.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.066442+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.073392+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510880.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.100300+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.129382+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_510880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511010.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.215265+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.125959+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511010.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511130.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.251056+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.124374+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511130.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511160.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.367481+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.122284+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_511160.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_512100.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.445127+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.439520+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_512100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513100.body": {
+      "sha256": "c3a81dcfcd6151ab0dd1096dc5513f78c9d8b9361a2b1389904ebf434095d7d7",
+      "blob": "1e08a13d4f7fb1ff8dcd6d6e54cdf65f47fea97b",
+      "firstReadAt": "2026-12-12T00:18:14.475253+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.601035+00:00",
+      "size": 2211,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513180.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.475840+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.556455+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513180.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513500.body": {
+      "sha256": "9eb7cddc795ccfbfdff62d4df93f541a2695a5215504bf344cc4ea3f0720ecab",
+      "blob": "2504b13a22b50d9569c147f9871ef1e0e302d4e5",
+      "firstReadAt": "2026-12-12T00:18:14.580772+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.733630+00:00",
+      "size": 1977,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_513500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_518880.body": {
+      "sha256": "5a9d0a06f737c6887815433eb0ff035188566cd6abc7a775da387007d416c996",
+      "blob": "9e1695f6112902e25ab536e403b8f6cbe090e230",
+      "firstReadAt": "2026-12-12T00:18:14.724755+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.602866+00:00",
+      "size": 491,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/catalog_518880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/manifest.json": {
+      "sha256": "1974c55daa8b6629c808bcaf26e7ea323d7062624c05eee3f6cb0cd3988dfeef",
+      "blob": "10f152ca513a84af19830ee5662b7d6ce22f9a9a",
+      "firstReadAt": "2026-12-12T00:18:14.799027+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.599074+00:00",
+      "size": 4494,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/manifest.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_159920.body": {
+      "sha256": "f825e455fcb2c89451a3bb1b63e48d4c63a0f5bef7b72720b4b3a9355c863695",
+      "blob": "a99b660967ae9901e2ce0ee313e2bb954bf5f615",
+      "firstReadAt": "2026-12-12T00:18:14.871229+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.752751+00:00",
+      "size": 199515,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_159920.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510300.body": {
+      "sha256": "468bdd4f5c676b0ab3bc9a176825161f73cb64dda73779c349d2fba9bec538ab",
+      "blob": "cf0c0e45694227c27f09ae4252ef4e4d98361813",
+      "firstReadAt": "2026-12-12T00:18:14.906229+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.746263+00:00",
+      "size": 211309,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510300.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510500.body": {
+      "sha256": "6ebec3153a1fe1ebe48a86defeda7c4c4c57050ee5d8d348905fe6fbf18d8ff8",
+      "blob": "64e23f4a667d8c8b12162bd7802d6ae6bd020c39",
+      "firstReadAt": "2026-12-12T00:18:14.976120+00:00",
+      "lastByteAt": "2026-12-12T00:18:15.741493+00:00",
+      "size": 196346,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510880.body": {
+      "sha256": "7906989a03f3db3655b3ff49b0c71ee0bc3459b12c22d5b0b3a5f96e422b4178",
+      "blob": "f1b2fa1a7604106bc01f4bd3eaf895a4743c3c54",
+      "firstReadAt": "2026-12-12T00:18:15.135926+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.593353+00:00",
+      "size": 275813,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_510880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511010.body": {
+      "sha256": "1a5e537c7926d82c87da68b6803c979b66860270cb9094215df1867959e6f224",
+      "blob": "1570fa2c97ab36499484a8f9fb740c2ad2a47d97",
+      "firstReadAt": "2026-12-12T00:18:15.233526+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.585689+00:00",
+      "size": 214402,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511010.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511130.body": {
+      "sha256": "cd304e66e46a0380c1073c81033aa78ac22cdf3bda2b15bcbc24cc41f5695668",
+      "blob": "fe128f64d9d4dbf234fd4a4d04976f3f5b1c0b51",
+      "firstReadAt": "2026-12-12T00:18:15.268919+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.591349+00:00",
+      "size": 43849,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511130.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511160.body": {
+      "sha256": "e46a3e3ebf80b4484ab7bf92667c1650ee8afc6f8494882829c298b4053d35d7",
+      "blob": "b827252b1921fa36c7d66f09d37bffeb055e6b2e",
+      "firstReadAt": "2026-12-12T00:18:15.353863+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.588176+00:00",
+      "size": 29836,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_511160.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_512100.body": {
+      "sha256": "8af4623c3568567d799f65544591ec806598b0ea639a00e4a18ebd02e4c11903",
+      "blob": "cf5e227c8c05bad91459151bff3e2b2dd3d251cc",
+      "firstReadAt": "2026-12-12T00:18:15.395370+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.583777+00:00",
+      "size": 142196,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_512100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513100.body": {
+      "sha256": "25bddf940bbfde22c93547b5b5cac31423195f7c2570449deca7364e79b025de",
+      "blob": "67e898baa09384e9464b0c0fde9b770398c10313",
+      "firstReadAt": "2026-12-12T00:18:15.395370+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.596208+00:00",
+      "size": 188353,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513180.body": {
+      "sha256": "8a860f5ca5c210103d2e0de98f5ceca85fe37fdc5ac557c359ab5532907bf2b6",
+      "blob": "6dd80e6d2853e97b3f26ef0ab65c285c589aea14",
+      "firstReadAt": "2026-12-12T00:18:15.603375+00:00",
+      "lastByteAt": "2026-12-12T00:18:16.713419+00:00",
+      "size": 81875,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513180.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513500.body": {
+      "sha256": "3aed6e4920fdb1552312fd7de527bbc8c117b7bb0cdbff0cb503b08b22662fde",
+      "blob": "5a3eff99e475ca36954e5653003349306994c5f1",
+      "firstReadAt": "2026-12-12T00:18:15.814059+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.164851+00:00",
+      "size": 178331,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_513500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_518880.body": {
+      "sha256": "4f4ff020b6ad698974817b5fd617713e18f85ded5c3434875b3293fde16f2550",
+      "blob": "c75b8ae1317bf4f647509c4c014c796eb11b1c91",
+      "firstReadAt": "2026-12-12T00:18:15.814059+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.683295+00:00",
+      "size": 191818,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/official_518880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/requests.json": {
+      "sha256": "6f580ef8eb75716d1d9b2c22720c80af5edfc0a7d397c5171aaacf426f8daec8",
+      "blob": "9d4614bf4cebb3b3bed091fea4deaa6f6e3ec1db",
+      "firstReadAt": "2026-12-12T00:18:15.814059+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.160694+00:00",
+      "size": 32011,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/requests.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_159920.body": {
+      "sha256": "6a0e7577f655cbf8028a4c6e5057ad847b290e81e059766c5cab4e9972ab19a2",
+      "blob": "5c0c4c763a81701de128279c9ca2bb14a07b393a",
+      "firstReadAt": "2026-12-12T00:18:15.814059+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.602226+00:00",
+      "size": 201161,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_159920.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510300.body": {
+      "sha256": "251fca766c53e518f3cc19d98cf925f8d763e292e41e3b369e97c25c40be291a",
+      "blob": "736660bfa6de5f7d63204c539cc3009643b9cb79",
+      "firstReadAt": "2026-12-12T00:18:15.978266+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.200841+00:00",
+      "size": 201409,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510300.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510500.body": {
+      "sha256": "2d96d3908f4a621154e690a05f2baf9f6a6b265d6fd275f42737a4a02f6291bc",
+      "blob": "1892659c83e9fffa8c9e590397dcdbf66622787d",
+      "firstReadAt": "2026-12-12T00:18:16.015647+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.162184+00:00",
+      "size": 200975,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510880.body": {
+      "sha256": "7c372da75263a67b8a1cd08a165612718608cdce946b333facb6d5bd8bba34c1",
+      "blob": "71cc41cb80c83ddf98c42e26bd1a08d6814d0109",
+      "firstReadAt": "2026-12-12T00:18:16.090002+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.600300+00:00",
+      "size": 199646,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_510880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511010.body": {
+      "sha256": "7fcbafaaecca2110eaf7b67e9fac9e1ba6dbb9dfa0b0c4910838050c437cbbef",
+      "blob": "fd7a56f93a133a0ac000bb02aea108330b0aeaa3",
+      "firstReadAt": "2026-12-12T00:18:16.090505+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.518384+00:00",
+      "size": 212250,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511010.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511130.body": {
+      "sha256": "99184cf160ab67c7ceab5b07458e5e86bb5472c3368ec039f16d5eafd107de62",
+      "blob": "d735ec761015b612df8f9c8c9039af592a09b1ee",
+      "firstReadAt": "2026-12-12T00:18:16.483565+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.434601+00:00",
+      "size": 71486,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511130.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511160.body": {
+      "sha256": "6cd318fbb2899b4a218b3166009c59c4a7b10a68a132ab03c4f907ee712e35e4",
+      "blob": "df658d7995d8706c82789b556be8fba1584f1a21",
+      "firstReadAt": "2026-12-12T00:18:16.631814+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.690519+00:00",
+      "size": 50201,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_511160.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_512100.body": {
+      "sha256": "4141b01292aad90ca82261148cebe6b80f1be026864781aae859ca27b4c5b7df",
+      "blob": "b09f367cedf84e811e471ac1b69accee322b1dcd",
+      "firstReadAt": "2026-12-12T00:18:16.709877+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.250604+00:00",
+      "size": 200602,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_512100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513100.body": {
+      "sha256": "044a03f6d59cd2ddac6ecceb16ef43a1e70fcc85a904321cd177602266e6ad78",
+      "blob": "9589b23c52eb46ff530afacdc016f7b8617408ae",
+      "firstReadAt": "2026-12-12T00:18:16.710877+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.239423+00:00",
+      "size": 200140,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513180.body": {
+      "sha256": "438365273445f41d5ac22a96eab4c68b9009f07e7b4e763343a280d8b26e24c7",
+      "blob": "fe941144d79d00a40185bdb53e4af37892932b66",
+      "firstReadAt": "2026-12-12T00:18:16.711212+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.104153+00:00",
+      "size": 138779,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513180.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513500.body": {
+      "sha256": "94edd42d6d8b13f42e323733593680425461801c1c01d952fb4c262b82ba437c",
+      "blob": "91fe22c12a60b9a3b4611dea0adb45068b9f7f7a",
+      "firstReadAt": "2026-12-12T00:18:16.713922+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.255666+00:00",
+      "size": 199898,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_513500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_518880.body": {
+      "sha256": "e4304b1157d8b8cf3863c17d5d297a9d6df15435c3ea0d9a7c3d246e02c4175b",
+      "blob": "8d19b0237261e9c77c72da7af2e1ae65f8b00a15",
+      "firstReadAt": "2026-12-12T00:18:16.921969+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.686021+00:00",
+      "size": 201150,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sina_518880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_159920.body": {
+      "sha256": "2280ca829f1b04e0cd27158e47f2285849f55242e9f91a6ef0706131762c33f5",
+      "blob": "7487af7a87dd09141880a3b89f93039b2198434d",
+      "firstReadAt": "2026-12-12T00:18:17.086221+00:00",
+      "lastByteAt": "2026-12-12T00:18:17.688692+00:00",
+      "size": 2335,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_159920.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510300.body": {
+      "sha256": "bc74d2152c626102b7c992f6ecd908b086a42ccf887443dd881403efe1b1d22c",
+      "blob": "d9bf35ccbc8166a9fac4a2aae10ec9be6d72b364",
+      "firstReadAt": "2026-12-12T00:18:17.201902+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.115448+00:00",
+      "size": 2419,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510300.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510500.body": {
+      "sha256": "b12f0c64c205714d3e475c3777bb29ad6fae56bf39b3c191a0d9e36d2f5d4123",
+      "blob": "1072c4e70c06851e4fd97e0ff776e53c70de305f",
+      "firstReadAt": "2026-12-12T00:18:17.201902+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.099325+00:00",
+      "size": 2406,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510880.body": {
+      "sha256": "880e1835188e7339c0e7d120e04ebc39ad4f8141a5c2c3e0b16a1950de5f9a52",
+      "blob": "81b584eb7d86578c0d7626a8667e11dd52e87227",
+      "firstReadAt": "2026-12-12T00:18:17.313994+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.067367+00:00",
+      "size": 2338,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_510880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511010.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:17.436463+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.101767+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511010.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511130.body": {
+      "sha256": "ef791c1a05c0c17b8f97b1fc7324ce304e85218dec9ddf648025e0cf84ac47de",
+      "blob": "200f257e660fd6c5235f6988e3c10d81a0a0e6ee",
+      "firstReadAt": "2026-12-12T00:18:17.520028+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.243616+00:00",
+      "size": 2495,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511130.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511160.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:17.602226+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.405300+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_511160.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_512100.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:17.762517+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.976177+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_512100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513100.body": {
+      "sha256": "305d9db9e86b26ef918ee3956296235c4db45db4634309332cf009feb3ad6e04",
+      "blob": "800ac44ce4821eeb52427ceab33b4ac314c3d3dd",
+      "firstReadAt": "2026-12-12T00:18:17.763025+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.149401+00:00",
+      "size": 2336,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513180.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:17.763025+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.005426+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513180.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513500.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:17.987155+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.883374+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_513500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_518880.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.063957+00:00",
+      "lastByteAt": "2026-12-12T00:18:18.974173+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/primary/sohu_518880.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/result.json": {
+      "sha256": "0c6288f9aa27c389115a857ba4874219dd04ef6775e9e713b1895a28fef399b2",
+      "blob": "fec2febd954ccced422aab61e844fbd73ccc923c",
+      "firstReadAt": "2026-12-12T00:18:18.097137+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.153823+00:00",
+      "size": 24452,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/result.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/manifest.json": {
+      "sha256": "86916a12d35a33eff932d031741a19d788d3d77fbb963ea540d5c1ff61685b3f",
+      "blob": "b0f3e2c7e193af0a694ac98e5e7af21cfdc4f571",
+      "firstReadAt": "2026-12-12T00:18:18.291719+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.543786+00:00",
+      "size": 2466,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/manifest.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/requests.json": {
+      "sha256": "d0138959bb413b57e891068937ec36d93165e2c9794d68ea7cb59ec4a11dd051",
+      "blob": "f2add752b182b4379841127d86bed61c3f2999b2",
+      "firstReadAt": "2026-12-12T00:18:18.292228+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.644168+00:00",
+      "size": 15221,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/requests.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20260614.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.292733+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.549811+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20260614.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20260912.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.400092+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.813509+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20260912.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20261101.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.405300+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.810349+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20261101.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20261211.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.549243+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.646399+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511010_20261211.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20260614.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.696779+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.811280+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20260614.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20260912.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.865501+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.805691+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20260912.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20261101.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:18.866817+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.807333+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20261101.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20261211.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.006418+00:00",
+      "lastByteAt": "2026-12-12T00:18:19.984071+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_511160_20261211.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20260614.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.151119+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.192588+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20260614.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20260912.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.151645+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.265320+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20260912.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20261101.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.153823+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.262245+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20261101.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20261211.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.386843+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.195639+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_512100_20261211.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20260614.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.387349+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.086857+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20260614.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20260912.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.551043+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.415993+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20260912.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20261101.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.647444+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.461592+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20261101.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20261211.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.647444+00:00",
+      "lastByteAt": "2026-12-12T00:18:20.720521+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513180_20261211.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20260614.body": {
+      "sha256": "2df339a4ad118240fb8410f73bf929d39907495b31acbbf30cc95d1d714d8370",
+      "blob": "8734f70ed2378ad2a217eaeea303d275c9514df3",
+      "firstReadAt": "2026-12-12T00:18:19.814251+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.396429+00:00",
+      "size": 12813,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20260614.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20260912.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.899338+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.062834+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20260912.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20261101.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.984574+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.216357+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20261101.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20261211.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:19.984574+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.573216+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_513500_20261211.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20260614.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:20.073182+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.065889+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20260614.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20260912.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:20.195639+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.399073+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20260912.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20261101.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:20.415993+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.570935+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20261101.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20261211.body": {
+      "sha256": "1e2ea44c8bb71ad3a3195b4625c66b931827a2eb5e4099533860bf4270f67bcb",
+      "blob": "9430b71693e440b78066fc2b6690c3f8707d145f",
+      "firstReadAt": "2026-12-12T00:18:20.463103+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.772002+00:00",
+      "size": 206,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/retries/sohu_518880_20261211.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/started.json": {
+      "sha256": "ebe86bbf5726254028d96a31057e486672e6ad4135a0227c43957664ea58e5c1",
+      "blob": "836b8956024ace050f458d794e1591654b50fecc",
+      "firstReadAt": "2026-12-12T00:18:20.618742+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.767092+00:00",
+      "size": 588,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/started.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/manifest.json": {
+      "sha256": "02434f694da922b5e76c3bd22b30a24ccda75f6e0e52f3ff32b8748c07315a09",
+      "blob": "55c79b2f6239ca5145815e3f4c80d3974d395c1a",
+      "firstReadAt": "2026-12-12T00:18:20.718820+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.141338+00:00",
+      "size": 7910,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-close-20261211T093000Z-7a1d7603/manifest.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/capture-primary.json": {
+      "sha256": "eea5dc9b51284d6f9c067469b749604a4bd92946b47e76524371c8515b3c8fcd",
+      "blob": "b8ecb22b36e4de0a839e73105386e0cd0d5ef63d",
+      "firstReadAt": "2026-12-12T00:18:20.719821+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.769707+00:00",
+      "size": 271,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/capture-primary.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/manifest.json": {
+      "sha256": "bc00103f32aa4b8333771ee863b8ff754e98fa40aab46dca490fcbadae405e4f",
+      "blob": "3c4d63c3140a5dad5e429b3d8b27d1b3cd30be3f",
+      "firstReadAt": "2026-12-12T00:18:20.721524+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.775153+00:00",
+      "size": 369,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/manifest.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_513100.body": {
+      "sha256": "dc88913c063a7051f5897e92b389c244a4ced99c27cce944d874fd471425368d",
+      "blob": "c4abadff9f7e614b081bffaebf60e0a99dd5ff56",
+      "firstReadAt": "2026-12-12T00:18:20.756774+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.962752+00:00",
+      "size": 8961,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_513100.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_513500.body": {
+      "sha256": "c673ca3aaeb5ac4967e33fc1dcc83039f5e9f4baccb8a2705e8dc140072f4670",
+      "blob": "b8be0d4de20ddabf5224586cddfc3af4b96affd9",
+      "firstReadAt": "2026-12-12T00:18:20.853206+00:00",
+      "lastByteAt": "2026-12-12T00:18:21.959758+00:00",
+      "size": 4480,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_513500.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_all.body": {
+      "sha256": "b8745c69fedafc424fffb5723816522c36e93c10070451ddd6ec2e307d1c85e6",
+      "blob": "8e222c378f69d1511253dafb6a809abb0bae6a62",
+      "firstReadAt": "2026-12-12T00:18:21.061748+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.146321+00:00",
+      "size": 57981,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/register_all.body"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/requests.json": {
+      "sha256": "16ecae438898af3bb65b68bfa2fabd8e084a178d52539065c3f0ef7202a4195d",
+      "blob": "82f3cb03a7afb6d383bb5813b167ab0294025f0b",
+      "firstReadAt": "2026-12-12T00:18:21.217950+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.138945+00:00",
+      "size": 2827,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/primary/requests.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/result.json": {
+      "sha256": "a75d4b9cad093eb7f54c51207dd0b56ba84e99dea073ad1bfb6ccaaa86dc3cba",
+      "blob": "be901b115449b76c8b867c0e7de8342cd5e4fcfa",
+      "firstReadAt": "2026-12-12T00:18:21.258685+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.149477+00:00",
+      "size": 800,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/result.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/started.json": {
+      "sha256": "bac6f35a83366997a5a63b13f982f678575ad65b6b9792f5eafe8875a37b8bc1",
+      "blob": "a05576d6cdd6a1f51a075ea9351d339dd36b6d24",
+      "firstReadAt": "2026-12-12T00:18:21.399936+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.423918+00:00",
+      "size": 591,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/started.json"
+    },
+    "data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/manifest.json": {
+      "sha256": "1ce6e03d43810ce791e6e52fa273f2e2d52551861ada940186e4d41e0afd98b9",
+      "blob": "dcc6cd2ce867091cfaa04c452d1a37ddec109b36",
+      "firstReadAt": "2026-12-12T00:18:21.400482+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.391762+00:00",
+      "size": 761,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/daa588f64913f5036662042c8b9104c1155745f1/docs/quantitative-investment/etf-research/data/snapshots/etf-expansion-2026-12-11-register-20261212T001500Z-3235095b/manifest.json"
+    }
+  },
+  "baselineReadback": {
+    "config/etf_expansion.json": {
+      "sha256": "d4060324d2f8a0df89fc35896861384009565f95bda26ffff38d71e3122ab3b0",
+      "blob": "e5833c1918f375a7ac25b9da709810fd92a99df6",
+      "firstReadAt": "2026-12-12T00:18:21.573725+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.445389+00:00",
+      "size": 1405,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/70fee1b5a3afc858b9eaa8a64442fb849652cf19/docs/quantitative-investment/etf-research/config/etf_expansion.json"
+    },
+    "config/etf_expansion_day_evidence.json": {
+      "sha256": "5809ead847471abef51a2ea6750dc5675dca878cdf4ddd2abb0371914d0bd26a",
+      "blob": "88e3ddaf63e552f5b5ee11afd9d681cf58d87ba6",
+      "firstReadAt": "2026-12-12T00:18:21.573725+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.449110+00:00",
+      "size": 39,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/70fee1b5a3afc858b9eaa8a64442fb849652cf19/docs/quantitative-investment/etf-research/config/etf_expansion_day_evidence.json"
+    },
+    "config/etf_expansion_releases.json": {
+      "sha256": "dc77bafc314ebd6af9bb1632eb530f89a9a1babb3f212cbc2bfed4b79ff6a84c",
+      "blob": "b31855371ac6d033bddf12c39cad25ac47dabbcd",
+      "firstReadAt": "2026-12-12T00:18:21.775153+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.467236+00:00",
+      "size": 1310,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/70fee1b5a3afc858b9eaa8a64442fb849652cf19/docs/quantitative-investment/etf-research/config/etf_expansion_releases.json"
+    },
+    "data/snapshots/2026-11-04-calendar-08/calendar.json": {
+      "sha256": "950a3bfe2bab7ad484abc03aa27207bc70a49a4a144f495899cf1bd2aa10c8c6",
+      "blob": "ca200bb3318cfc5e1a471ec14c56a267d8bec590",
+      "firstReadAt": "2026-12-12T00:18:21.776244+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.534007+00:00",
+      "size": 42763,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/70fee1b5a3afc858b9eaa8a64442fb849652cf19/docs/quantitative-investment/etf-research/data/snapshots/2026-11-04-calendar-08/calendar.json"
+    },
+    "reports/2026-12-11-expansion-close-complete/complete.json": {
+      "sha256": "42ca5950c30cc7c2d8c348495212ea04ea0cdacd70bc9264b22a69e6ccf5a8b2",
+      "blob": "672ad08a4e5509d98328575805511f909d70d612",
+      "firstReadAt": "2026-12-12T00:18:21.959758+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.496669+00:00",
+      "size": 21968,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/70fee1b5a3afc858b9eaa8a64442fb849652cf19/docs/quantitative-investment/etf-research/reports/2026-12-11-expansion-close-complete/complete.json"
+    },
+    "reports/2026-12-11-expansion-close-official-notices/scheduled-close-comparison.json": {
+      "sha256": "d1a2b54e1aaacde8620d25224b355d479a9ee97f8b2fae22c509294cf7d2a680",
+      "blob": "0e3832477846a06a142b51c8cd568ceb957d1ae9",
+      "firstReadAt": "2026-12-12T00:18:21.960600+00:00",
+      "lastByteAt": "2026-12-12T00:18:22.490780+00:00",
+      "size": 5793,
+      "url": "https://raw.githubusercontent.com/weiaijie/blog/70fee1b5a3afc858b9eaa8a64442fb849652cf19/docs/quantitative-investment/etf-research/reports/2026-12-11-expansion-close-official-notices/scheduled-close-comparison.json"
+    }
+  },
+  "baselinePack": {
+    "objectCount": 18,
+    "size": 51871,
+    "sha256": "364f0cafc4e9b315c82bc44ad280e0166bdb0a65edb48249dd79464e4424951b"
+  }
+}

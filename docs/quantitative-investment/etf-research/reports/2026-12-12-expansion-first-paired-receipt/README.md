@@ -11,3 +11,11 @@
 归档截止为 2026-12-12T00:15:43.458839+00:00。登记、四 ETF 的研究准入和正式回测版本分开验收。159920 的独立盘中停复牌覆盖仍待证。原 18 户及独立前瞻继续使用各自既有口径。
 
 [双回执与原件 SHA256](preparation.json) · [实际定时读回](terminal.json)
+
+## GitHub 独立恢复和工作台读回
+
+从已推送的提交 `daa588f64913f5036662042c8b9104c1155745f1` 和正式基线 `70fee1b5a3afc858b9eaa8a64442fb849652cf19` 复核全部 88 份原件和 6 份基线。逐文件读取 GitHub 的原字节，同时校对 HTTP 取证时间、Git 对象 ID 和 SHA256。将证据置于独立 Ubuntu 目录，使用 GitHub 同次代码和原截止运行 `--verify-package --git-commit --require-pair`，复算通过。 [GitHub 读回](github-readback.json) · [隔离复算](restored-verification.json)
+
+工作台和 Agent 等到北京时间 08:15:00.830290 才显示 1 对，早一微秒仍为 0 对。三次上交所请求均为 HTTP 200。标普 500 ETF 513500 和纳指 ETF 513100 各有一条当日开盘临停记录，159920 的深市登记保持未知。原 18 户仍为 27 个估值交易日，独立前瞻公开批次为 15。登记前后的同一固定截点查得的原 18 户和独立观察响应逐字节一致。 [工作台读回及原前瞻基线](production-forward-and-timing.json)
+
+北京时间 08:19，生产工作台在 1440、390 和 320 像素均通过四个真实时点和 Agent 对照，仍可选择 v8 原版。 [三宽验收](browser-live-pair-v8.json)
