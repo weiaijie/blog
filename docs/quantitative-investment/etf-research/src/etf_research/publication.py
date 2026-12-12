@@ -43,9 +43,14 @@ def seal(folder):
     for p in sorted((p for p in folder.rglob('*') if p.is_dir()),reverse=True):sync_dir(p)
     create(folder/'manifest.json',files);sync_dir(folder)
 def verify_bundle(folder):
-    folder=Path(folder);manifest=read(folder/'manifest.json')
-    actual={str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file() and p!=folder/'manifest.json'}
-    if set(manifest)!=actual:raise ValueError('Bundle file set changed')
+    folder = Path(folder)
+    manifest_path = folder / 'manifest.json'
+    manifest = read(manifest_path)
+    members = [p.relative_to(folder) for p in folder.rglob('*') if p.is_file() and p != manifest_path]
+    names = set(manifest)
+    # Ubuntu seals use POSIX paths; existing locally sealed bundles use native paths.
+    if names != {p.as_posix() for p in members} and names != {str(p) for p in members}:
+        raise ValueError('Bundle file set changed')
     for name,value in manifest.items():
         if sha(inside(folder,name))!=value:raise ValueError('Bundle hash mismatch: '+name)
 def promote(root,folder,pointer,hook=lambda stage:None):
