@@ -1,5 +1,7 @@
 # 当前进度
 
+12 月 12 日下午，首批四只候选已续算到 12 月 11 日，核对 7 个新增满期窗口和 4,860 个收盘账户记录。登记后再次取得四只基金的公告目录，均无新增公告。新结果可从公开研究报告逐项复核，正式候选工作台版本待发布。另完成 10% 黄金在 115 个股债同跌日的归因。 [候选窗口](../reports/2026-12-12-pilot-dec11-pairs/README.md) · [下午公告复查](../reports/2026-12-12-pilot-post-register-notices/README.md) · [黄金净值与逐日拆解](../reports/2026-12-12-gold-downside/README.md)
+
 Ubuntu 原工作台现行回测为 v9，截至 2026 年 12 月 11 日。四只原 ETF 通过本版历史准入，扩容定时证据累计 1/30。定时三源行情覆盖 7/12，只计当批实收；正式补价对账覆盖 12/12。 [上线和回测结果](../reports/2026-12-12-etf-v9-scheduled-release/README.md) · [首日 GitHub 恢复](../reports/2026-12-12-expansion-first-paired-receipt/README.md)
 
 ## 12 月 11 日盘后
