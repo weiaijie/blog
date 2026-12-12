@@ -1,0 +1,51 @@
+diff --git a/docs/quantitative-investment/etf-research/src/etf_research/evidence_archive.py b/docs/quantitative-investment/etf-research/src/etf_research/evidence_archive.py
+index 4f8418c1..02d2b1e5 100644
+--- a/docs/quantitative-investment/etf-research/src/etf_research/evidence_archive.py
++++ b/docs/quantitative-investment/etf-research/src/etf_research/evidence_archive.py
+@@ -11,7 +11,9 @@ from .publication import read, encoded, create, lock, sha, sync_dir, atomic
+ 
+ DYNAMIC = ('data/snapshots', 'reports/daily', 'reports/operations', 'reports/health',
+            'reports/notice-reviews', 'reports/notice-decisions')
+-POINTERS = ('config/active_run.json', 'site/operation_status.json', 'site/health_status.json')
++# Runtime markers are optional in Git and in snapshots created before activation.
++POINTERS = ('config/active_run.json', 'config/etf_backtest_v9.json',
++            'site/operation_status.json', 'site/health_status.json')
+ EXTENSIONS = {'.json', '.body', '.py', '.txt', '.md', '.csv', '.html', '.css', '.js', '.log', '.pdf', '.png', '.svg', '.headers'}
+ MIN_ARCHIVE_FREE_BYTES = 100 * 1024 * 1024
+ 
+@@ -183,7 +185,7 @@ def inventory(root, *, public_files=None):
+                         read(manifest).get(p.name) != sha(p)):
+                     raise ValueError('Unreviewed runtime file type: ' + rel)
+             names.add(rel)
+-    names.update(p for p in POINTERS if (root / p).exists())
++    names.update(name for name in POINTERS if safe_path(root, name).exists())
+     for name in names:
+         if any(x in ('.env', '.git', '.ssh', '.runtime', '__pycache__') or x.startswith('.env.') for x in PurePosixPath(name).parts): raise ValueError('Private/cache path excluded')
+         if not safe_path(root, name).is_file(): raise ValueError('Missing inventory file: ' + name)
+diff --git a/docs/quantitative-investment/etf-research/tests/test_evidence_archive.py b/docs/quantitative-investment/etf-research/tests/test_evidence_archive.py
+index 12d645d3..ffb29fbe 100644
+--- a/docs/quantitative-investment/etf-research/tests/test_evidence_archive.py
++++ b/docs/quantitative-investment/etf-research/tests/test_evidence_archive.py
+@@ -19,6 +19,22 @@ class ArchiveTests(unittest.TestCase):
+         first=self.snapshot();second=capture(self.root,self.store,['evidence.json']);self.assertEqual(second['new_objects'],0)
+         result=restore(self.store,first,self.base/'recovered');self.assertEqual(result['verified_files'],1)
+         self.assertEqual((self.base/'recovered/evidence.json').read_bytes(),(self.root/'evidence.json').read_bytes())
++
++    def test_automatic_archive_restores_an_active_backtest_release_marker(self):
++        create(self.root/'config/archive_inventory.json', {'files': ['evidence.json']})
++        marker = 'config/etf_backtest_v9.json'
++        before = capture(self.root, self.store)['snapshot']
++        self.assertNotIn(marker, verify(self.store, before)['files'])
++
++        create(self.root/marker, {'schemaVersion': 1, 'profile': 'verified-2026-12-11'})
++        create(self.root/'config/unrelated.json', {'ignored': True})
++        self.assertEqual(inventory(self.root), [marker, 'evidence.json'])
++        after = capture(self.root, self.store)['snapshot']
++        recovered = self.base/'recovered'
++        restore(self.store, after, recovered)
++        self.assertEqual((recovered/marker).read_bytes(), (self.root/marker).read_bytes())
++        self.assertNotIn(marker, verify(self.store, before)['files'])
++
+     def test_snapshot_delta_counts_reused_bytes_once_and_preserves_old_objects(self):
+         old_file = self.root/'evidence.json'
+         old_body = old_file.read_bytes()
