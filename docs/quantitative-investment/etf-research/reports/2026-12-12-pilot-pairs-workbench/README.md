@@ -36,8 +36,21 @@
 
 ## 复算
 
-在包含原始封存证据的完整 Git 副本中，使用项目的 Python 3.12 环境和锁定依赖运行。最新窗口复用已有同窗回放与独立回撤核验，最差窗口用现有计算器在追加行情后的队列上重新选择并复放。输入证据或回放字节不匹配时退出报错。
+12 月 12 日 16:36，从公开 Git 原提交恢复 512100 和 511160 的两批搜狐补采，包含两份清单和全部成功、失败响应等 30 个文件。原请求时间仍为 12 月 11 日，恢复时刻另记。Ubuntu 归档程序的实际库存已含全部 30 件。16:44 核对时，原双盘任务排在 17:45，该次实收尚待核验。[两批原件、失败、恢复与复算时刻](supplemental-recovery.json)
+
+线上服务目录第一次直接运行两条复算命令均因缺离线研究工具而退出。随后在独立 Ubuntu 副本核对固定公开提交的 4,075 个 Git 对象，将刚恢复的 30 件从运行盘逐件独立复制，并核对五份运行标记与回执。16:43，两条命令均退出成功，候选汇总和 14 份同窗回放逐字节复现。运行盘保留历史失败、研究发布和模拟账户各自的时间。
+
+从完整 Git 检出复算时，使用项目时点的 Python 3.12 锁定依赖。在独立副本中，按下表将已发布原件复制到程序读取的位置。表中后三行的源和目标均位于 `reports/2026-12-12-etf-v9-scheduled-release/`。本次逐份从固定 [GitHub 提交](https://github.com/weiaijie/blog/commit/9dac1ff3b8af49fff477f07718fa1053c8e88e3a) 读回，五份 SHA256 均与回执中的 `fixedProductionV9Artifacts` 相同。已有同名文件时先核摘要，避免替换其他版本的活动指针。
+
+| 已封存的原件 | 独立副本的读取位置 |
+| --- | --- |
+| [approved-marker.json](../2026-12-12-etf-v9-scheduled-release/approved-marker.json) | 项目根目录下 `config/etf_backtest_v9.json` |
+| [publication-admission.json](../2026-12-12-etf-v9-scheduled-release/publication-admission.json) | 原文件同目录下 `production-admission.json` |
+| [runtime-options-readback/manifest.json](../2026-12-12-etf-v9-scheduled-release/runtime-options-readback/manifest.json) | `production-readback/manifest.json` |
+| [runtime-options-readback/receipt.json](../2026-12-12-etf-v9-scheduled-release/runtime-options-readback/receipt.json) | `production-readback/receipt.json` |
+| [runtime-options-readback/response.body](../2026-12-12-etf-v9-scheduled-release/runtime-options-readback/response.body) | `production-readback/response.body` |
 
 ~~~bash
+python -B reports/2026-12-12-pilot-dec11-pairs/reproduce.py
 python -B reports/2026-12-12-pilot-pairs-workbench/reproduce_windows.py --check
 ~~~
