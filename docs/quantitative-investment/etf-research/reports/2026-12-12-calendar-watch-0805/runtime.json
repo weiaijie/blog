@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-12T08:08:00.591147+08:00",
+  "timerUnit": "etf-research-calendar-watch.timer",
+  "serviceUnit": "etf-research-calendar-watch.service",
+  "serviceInvocationId": "bbb64fee80c84164a377afd22c529b18",
+  "serviceResult": "success",
+  "serviceExitStatus": 0,
+  "serviceAfterState": "inactive",
+  "timerLastTriggerAt": "2026-12-12T08:05:00.572880+08:00",
+  "timerNextTriggerAt": "2026-12-12T21:35:00+08:00",
+  "inheritedTimerRealtimeUsec": 1796996100573455,
+  "inheritedTimerRealtime": "2026-12-11T21:35:00.573455+08:00",
+  "journal": [
+    {
+      "observedAt": "2026-12-12T08:05:00.574079+08:00",
+      "message": "Starting etf-research-calendar-watch.service - Archive official annual exchange calendar discovery...",
+      "invocationId": null
+    },
+    {
+      "observedAt": "2026-12-12T08:05:01.111548+08:00",
+      "message": "{\"schemaVersion\": 1, \"year\": 2027, \"checkedAt\": \"2026-12-12T00:05:01.004093+00:00\", \"status\": \"waiting_for_both_exchanges\", \"sources\": {\"sse\": {\"url\": \"https://www.sse.com.cn/disclosure/dealinstruc/closed/list/\", \"receivedAt\": \"2026-12-12T00:05:00.768227+00:00\", \"httpStatus\": 200, \"sha256\": \"36d8dd35dcf1379c504473a14666868e9452caaa165971ff04d96af4b69d74ac\", \"status\": \"not_listed\", \"candidates\": []}, \"szse\": {\"url\": \"https://www.szse.cn/api/search/content\", \"receivedAt\": \"2026-12-12T00:05:00.993530+00:00\", \"httpStatus\": 200, \"sha256\": \"f5abb12ea220c4226853409dc38b6ee9f335d8a77ae2e168095273e562b0d457\", \"status\": \"not_listed\", \"candidates\": []}}, \"annualManifestSha256\": null, \"receipt\": {\"schemaVersion\": 1, \"path\": \"reports/research-calendar-watch/2027/20261212T000500Z-e862ec4b\", \"year\": 2027, \"status\": \"waiting_for_both_exchanges\", \"trigger\": {\"unit\": \"etf-research-calendar-watch.timer\", \"invocationId\": \"bbb64fee80c84164a377afd22c529b18\", \"timerRealtimeUsec\": 1796996100573455}, \"archiveSha256\": \"de401ff1f6dffebc7ea89ede04dfabdee8bbaebad040fcb17b0882240e55c6ec\", \"manifestSha256\": \"ceb4fd22d36ac0c9eac7f76e5d800a04fc61cc958a488004c70fcd4c6c685441\", \"archiveVerifiedAt\": \"2026-12-12T00:05:01.109793+00:00\"}}",
+      "invocationId": "bbb64fee80c84164a377afd22c529b18"
+    },
+    {
+      "observedAt": "2026-12-12T08:05:01.121502+08:00",
+      "message": "Finished etf-research-calendar-watch.service - Archive official annual exchange calendar discovery.",
+      "invocationId": null
+    }
+  ],
+  "agent": {
+    "observedAt": "2026-12-12T00:08:41.096992+00:00",
+    "calendarVerifiedThrough": "2026-12-31",
+    "path": "/api/v1/research/etf-expansion/status"
+  },
+  "archiveVerifiedFilesOnUbuntu": 18,
+  "preservedPriorBodies": {
+    "sse": "../2026-12-11-calendar-precheck-evening/scheduled-2135/records/sse.body",
+    "szse": "../2026-12-11-calendar-precheck-evening/scheduled-2135/records/szse.body"
+  },
+  "schemaVersion": 1
+}
